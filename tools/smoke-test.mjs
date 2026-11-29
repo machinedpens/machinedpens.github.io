@@ -190,6 +190,19 @@ function checks(byName) {
   add("theme-notebook-dark", "Notebook dark applies", byName["theme-notebook-dark"]?.obs?.themeFamily === "notebook" && byName["theme-notebook-dark"]?.obs?.themeMode === "dark", byName["theme-notebook-dark"]?.obs?.themeFamily + "/" + byName["theme-notebook-dark"]?.obs?.themeMode);
   add("theme-coffee", "Coffee theme applies", byName["theme-coffee"]?.obs?.themeFamily === "coffee", byName["theme-coffee"]?.obs?.themeFamily);
 
+  // ---- Coffee order ticket ----
+  const tactileIndex = MAKERS.findIndex((m) => m.slug === "tactile-turn") + 1;
+  const padded = (tactileIndex < 10 ? "00" : tactileIndex < 100 ? "0" : "") + tactileIndex;
+  const ticket = byName["coffee-ticket"]?.obs?.ticket || {};
+  add("coffee-ticket", "order line is visible in Coffee", ticket.orderVisible === true);
+  add("coffee-ticket", "order number matches the maker's place in the data", ticket.orderText === `\u2116 ${padded}`, `${ticket.orderText} vs \u2116 ${padded}`);
+  const stamp = byName["coffee-stamp-closed"]?.obs?.ticket || {};
+  add("coffee-stamp-closed", "closed maker gets a stamp", stamp.stampVisible === true);
+  add("coffee-stamp-closed", "stamp carries the status text", /closed/i.test(stamp.stampText || ""), stamp.stampText);
+  add("coffee-stamp-closed", "the status pill is hidden where the stamp is used", stamp.tagVisible === false);
+  const plain = byName["default-ticket-hidden"]?.obs?.ticket || {};
+  add("default-ticket-hidden", "order line and stamp stay out of other themes", plain.orderVisible === false && plain.stampVisible === false, `${plain.orderVisible}/${plain.stampVisible}`);
+
   // ---- subscribe CTA ----
   const cta = base?.obs?.subscribe || {};
   add("baseline", "subscribe CTA exists", cta.exists === true);
@@ -229,6 +242,8 @@ function checks(byName) {
   add("interactive", "country chip narrows the count", st.countryAfterChip === "1 of 53 makers", st.countryAfterChip);
   add("interactive", "turning it off drops the param", has(st.afterCountryChip, "country=JP") && !has(st.afterCountryOff, "country="), st.afterCountryOff);
   add("interactive", "turning it off returns home", st.viewAfterCountryOff === "home", st.viewAfterCountryOff);
+  add("interactive", "year slider still moves the timeline", st.yearAfterDrag === "2015", st.yearAfterDrag);
+  add("interactive", "year slider still writes ?year=", has(st.yearParamAfterDrag, "year=2015"), st.yearParamAfterDrag);
   add("interactive", "CTA hidden when the list has no matches", st.ctaHiddenOnEmptyList === true, st.ctaHiddenOnEmptyList);
   add("interactive", "CTA returns when the filter clears", st.ctaBackAfterClear === true, st.ctaBackAfterClear);
   add("interactive", "Reset clears the URL", st.afterReset === "" || st.afterReset === "?", st.afterReset);
@@ -319,6 +334,7 @@ if (!payload.done) {
   console.error(`\nHarness stopped early: ${payload.results.length} scenarios completed.\n`);
 }
 
+const MAKERS = JSON.parse(await readFile(join(ROOT, "makers.json"), "utf8")).makers;
 const byName = Object.fromEntries(payload.results.map((r) => [r.name, r]));
 const failures = payload.results.filter((r) => !r.ok);
 if (!payload.done) failures.push({ name: "harness", error: "did not finish every scenario under the time budget" });

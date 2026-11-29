@@ -109,6 +109,21 @@
           afterList: afterList
         };
       })(),
+      // Coffee's order ticket: number line, the status stamp, and the pill it replaces.
+      ticket: (function () {
+        function vis(id) {
+          var el = doc.getElementById(id);
+          return !!el && !el.hidden && el.getClientRects().length > 0;
+        }
+        var no = doc.getElementById("card-order-no");
+        return {
+          orderVisible: vis("card-order"),
+          orderText: no ? no.textContent.trim() : null,
+          stampVisible: vis("card-stamp"),
+          stampText: (doc.getElementById("card-stamp") || {}).textContent || "",
+          tagVisible: vis("card-tag")
+        };
+      })(),
       mapRendered: !!(root && root.querySelector("path")) || doc.querySelectorAll("svg#map path").length > 0
     };
   }
@@ -178,7 +193,10 @@
     { name: "card-default", url: "../index.html?maker=tactile-turn" },
     { name: "card-coffee", url: "../index.html?mode=coffee&maker=tactile-turn" },
     { name: "card-terminal", url: "../index.html?mode=terminal&maker=tactile-turn" },
-    { name: "card-notebook", url: "../index.html?mode=notebook&maker=tactile-turn" }
+    { name: "card-notebook", url: "../index.html?mode=notebook&maker=tactile-turn" },
+    { name: "coffee-ticket", url: "../index.html?mode=coffee&maker=tactile-turn" },
+    { name: "coffee-stamp-closed", url: "../index.html?mode=coffee&maker=spp" },
+    { name: "default-ticket-hidden", url: "../index.html?maker=spp" }
   ];
 
   function emit(done) {
@@ -246,6 +264,18 @@
         listSearch.dispatchEvent(new f.contentWindow.Event("input", { bubbles: true }));
         await sleep(500);
         steps.ctaBackAfterClear = !!doc.getElementById("subscribe").getClientRects().length;
+      }
+      var slider = doc.getElementById("year");
+      if (slider) {
+        slider.value = "2015";
+        slider.dispatchEvent(new f.contentWindow.Event("input", { bubbles: true }));
+        await sleep(700);
+        steps.yearAfterDrag = text(doc, "#year-value");
+        steps.yearParamAfterDrag = win.location.search;
+        // Put the timeline back so the later "Reset clears the URL" step measures filters only.
+        slider.value = "2026";
+        slider.dispatchEvent(new f.contentWindow.Event("input", { bubbles: true }));
+        await sleep(700);
       }
       var resetBtn = doc.getElementById("filters-reset");
       if (resetBtn) resetBtn.click();
