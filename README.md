@@ -197,6 +197,34 @@ The list panel’s “Find a maker” box is unchanged: it is a simple substring
 - **Do not add Share link or Share image buttons.** They were removed from the UI. Incoming shared-favorite links can still open a “Viewing shared favorites” banner; leave that as is unless asked to change it.
 - Featured Maker Index pins keep the ring. Inactive/closed pins stay hollow. Cards show location, shop founded, price (when present), first pen (when present), mechanism and material tags (when tagged), website, and “Update this entry” (opens a GitHub issue). When a Lists chip is on, a matching maker’s card also shows that list’s rank or unranked tag and credit (for example `PP Budget #1 · Pocket Priorities`, or `lyfl's fav · lyfl`). When two list chips are on, a maker on both shows both tags (for example `lyfl's fav · PP New #6`).
 
+## Deep links
+
+A filtered view is a URL, so the address bar can answer a question in a thread. `?mech=side-click&mat=titanium&price=under-250` opens "titanium side-click makers under $250" with the chips already ticked; `?maker=autmog` opens that maker's card.
+
+| Parameter | Values | Example |
+| --- | --- | --- |
+| `maker` | a maker slug (`name` lowercased, punctuation stripped, spaces to hyphens) | `?maker=autmog` |
+| `mech` (alias `mechanism`) | mechanism chip ids: `bolt-action`, `side-click`, `top-click`, `twist`, `capped`, `magnetic`, `unique` | `?mech=side-click,top-click` |
+| `mat` (alias `material`) | material ids: `titanium`, `heavy-metals`, `zirconium`, `aluminum`, `stainless-steel`, or any other id in the data | `?mat=titanium` |
+| `type` (alias `pen`) | `regular`, `fountain`, `multi-pen`, `marker` | `?type=fountain` |
+| `price` | `under-100`, `100-250`, `over-250`, plus the composites `under-250` (both cheaper tiers) and `over-100` (the two dearer ones) | `?price=under-250` |
+| `list` | a list id from `makers.json`, e.g. `lyfls-favs`, `pp-top-10-new-2026` | `?list=lyfls-favs` |
+| `q` (alias `search`) | free text, run through the drawer parser exactly as if typed | `?q=fountain%20under%20100` |
+| `sort` | `state` (default), `az`, `newest`, `price` | `?sort=price` |
+| `country` | `US`, `CA`, `EU`, `HU`, `JP`, `PH`, `ZA`, `AU`, `NZ` (the list's "Filter by country") | `?country=EU` |
+| `year` | a founded-by year for the timeline slider | `?year=2015` |
+
+Rules:
+
+- **Commas are OR inside a group; groups are AND**, which is what the chips do. `?mech=side-click,top-click` means either action; adding `?mat=titanium` narrows to titanium.
+- Values are matched ignoring case, spaces and punctuation, so `?mech=Side%20Click` and `?mech=side-click` are the same thing. Unknown values are dropped silently, so a stale link still lands on a working page rather than an empty map.
+- `?maker=` outranks facets that would hide it. If the maker does not match the facet parameters in the same link, the facet parameters are dropped so the card's pin is actually on the map. A coherent link such as `?mech=side-click&maker=autmog` keeps both.
+- Deep links are ignored on `?still=1` and the print view, which are fixed exports.
+
+**The address bar follows the view.** Every chip, drawer search, list sort, list country, timeline year and open card is written back with `history.replaceState` (debounced 200 ms), so any state reached by clicking can be copied and shared and the back button still works. The `#fav=` hash is never touched, so shared-favorites links keep working alongside. `?mode=` and other unrelated parameters are preserved.
+
+The parser lives in the "Deep links" block of `map.js` (`DEEP_GROUPS`, `DEEP_COMPOSITE`, `readDeepLink`, `applyDeepLink`, `deepUrlNow`). To expose a new facet in links, add its chip id list to `deepChipsFor` and a `DEEP_GROUPS` entry; adding a maker or a material needs no change because both are derived from the data.
+
 ## Themes
 
 There are exactly **four themes, Default, Terminal, Notebook and Coffee, and each has a Light and a Dark mode** (eight looks). The header picker has two controls: **Theme** (Default / Terminal / Notebook / Coffee) and **Mode** (Auto / Light / Dark; Auto follows the device's `prefers-color-scheme` and switches live if the device changes).
@@ -243,7 +271,7 @@ Source templates live in the working folder, not the site: `tools/terminal.css.t
 
 Owner approval is required before any push. Show preview screenshots first and wait. Do not publish, force-push, or go live unasked.
 
-**Cache bust.** Every asset URL is versioned with `?v=YYYYMMDD` plus a letter. Current version in this folder: `20261127d`. Do not publish until the owner asks. Live remains whatever was last published until then. Same calendar day: increment the letter. New day: start at `a` (e.g. `20261127a`). Update **every** `?v=` reference in `index.html` and `map.js` together:
+**Cache bust.** Every asset URL is versioned with `?v=YYYYMMDD` plus a letter. Current version in this folder: `20261128a`. Do not publish until the owner asks. Live remains whatever was last published until then. Same calendar day: increment the letter. New day: start at `a` (e.g. `20261127a`). Update **every** `?v=` reference in `index.html` and `map.js` together:
 
 - `style.css` (this also covers the `url("vendor/…woff2?v=")` font references inside it: four IBM Plex Mono, one Architects Daughter and two Fraunces; the Fraunces preload URL in the `THEMES` list in `index.html` must match), `vendor/d3.min.js`, `vendor/topojson-client.min.js`, `vendor/qrcode-generator.js`, `vendor/fuse.min.js`, `map.js` (in `index.html`)
 - `makers.json`, `data/us-canada.topo.json`, `data/world-110m.topo.json` (in `map.js`)
@@ -254,7 +282,7 @@ Owner approval is required before any push. Show preview screenshots first and w
 
 **Light and dark mode.** Every theme has both; see Themes for the picker, the saved keys, the `?mode=` combos and the pre-paint script. With nothing saved, a visitor gets Default in the device's mode. Colors are CSS custom properties, and the map is a D3/SVG drawing, so land, water, borders and labels follow them. Native form controls use `color-scheme`.
 
-**Test locally.** Serve this folder over HTTP (so `makers.json` and the topo files load), then check home, World (including Australia, New Zealand, Hungary, and Philippines pins; New Zealand must sit comfortably in the frame), a Europe zoom, Japan, the Philippines, South Africa, Australia or New Zealand, a new maker’s card, the list/country filter, the Filters drawer (search at the top, Price, Pen type, Mechanism, Material, and Lists, plus searches such as `bolt titanium` and `zirc`, including a typo query such as `fountian pens over 250`, a unique list query such as `pp new` or `lyfl`, and an ambiguous list query such as `pp top 10` or `pocket priorities` (which should suggest both PP lists, not the owner’s list), a maker-name suggestion such as `shon`, a no-match query, and a zero-count chip), the list “Find a maker” box, the timeline with filters on, light, dark, Terminal, and Notebook (`?mode=light`, `?mode=dark`, `?mode=terminal`, `?mode=notebook`, the Notebook handwriting and paper choices (all 3 × 4 combinations, `?nbfont=italic&paper=ruled`, no horizontal overflow from 320 to 430 px), the header picker, that the choice persists across a reload, and that Auto returns to the device setting), a start-of-word name query such as `Makar` or `Kasa`, and `?still=1`. Confirm the map panel does not change size when Filters opens, search suggestions appear, or a filter is applied.
+**Test locally.** Serve this folder over HTTP (so `makers.json` and the topo files load), then check home, World (including Australia, New Zealand, Hungary, and Philippines pins; New Zealand must sit comfortably in the frame), a Europe zoom, Japan, the Philippines, South Africa, Australia or New Zealand, a new maker’s card, the list/country filter, the Filters drawer (search at the top, Price, Pen type, Mechanism, Material, and Lists, plus searches such as `bolt titanium` and `zirc`, including a typo query such as `fountian pens over 250`, a unique list query such as `pp new` or `lyfl`, and an ambiguous list query such as `pp top 10` or `pocket priorities` (which should suggest both PP lists, not the owner’s list), a maker-name suggestion such as `shon`, a no-match query, and a zero-count chip), the list “Find a maker” box, the timeline with filters on, light, dark, Terminal, and Notebook (`?mode=light`, `?mode=dark`, `?mode=terminal`, `?mode=notebook`, the Notebook handwriting and paper choices (all 3 × 4 combinations, `?nbfont=italic&paper=ruled`, no horizontal overflow from 320 to 430 px), the header picker, that the choice persists across a reload, and that Auto returns to the device setting), a start-of-word name query such as `Makar` or `Kasa`, `?still=1`, and the deep links (`?maker=autmog` opens that card; `?mech=side-click` ticks the chip; `?mat=titanium&mech=side-click&price=under-250`; `?q=pp top 10`; `?sort=price&country=US`; `?year=2015`; a bad value such as `?mech=zzz` is ignored; then click a chip and confirm the address bar updates). Confirm the map panel does not change size when Filters opens, search suggestions appear, or a filter is applied.
 
 **Publish**, only after the owner approves the previews: commit to `main` in `machinedpens/machinedpens.github.io`, keep `.nojekyll` and this `README.md`, and verify the live site at https://machinedpens.github.io (hard-refresh so the new `?v=` assets load).
 

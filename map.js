@@ -84,9 +84,9 @@
   var state = { makers: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], listFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", listCountry: "", view: "home", focusCountry: null };
 
   Promise.all([
-    d3.json("makers.json?v=20261127d"),
-    d3.json("data/us-canada.topo.json?v=20261127d"),
-    d3.json("data/world-110m.topo.json?v=20261127d")
+    d3.json("makers.json?v=20261128a"),
+    d3.json("data/us-canada.topo.json?v=20261128a"),
+    d3.json("data/world-110m.topo.json?v=20261128a")
   ]).then(function (res) { init(res[0], res[1], res[2]); })
     .catch(function (err) {
       console.error(err);
@@ -139,6 +139,14 @@
     setupSuggestLink();
     if (!STILL) bindFavorites();
     bindFilters();
+
+    // Deep links are read last: the chips, list controls and search index all exist by now,
+    // and applying a filter must not race the first render.
+    if (!STILL && !PRINT) {
+      applyDeepLink();
+      deepReady = true;
+      deepUrlNow();
+    }
 
     if (window.ResizeObserver) {
       var el = svg.node();
@@ -1259,6 +1267,7 @@
     }
     applyYear();
     if (state.view === "world") render();
+    deepUrlSoon();
   }
 
   function isYearHidden(m) {
@@ -1535,6 +1544,7 @@
     // Bring the active pin to the top.
     var node = svg.select('g.pin[data-id="' + m.id + '"]').node();
     if (node) node.parentNode.appendChild(node);
+    deepUrlSoon();
   }
   // Coffee only: restart the one-shot "pour" reveal on every card open (CSS does the rest; off under reduced motion).
   var pourTimer = null;
@@ -1579,6 +1589,7 @@
     d3.selectAll(".maker-row").classed("is-active", false);
     var back = state.returnFocus;
     state.active = null; state.returnFocus = null;
+    deepUrlSoon();
     if (!silent && back && document.activeElement && card.contains(document.activeElement)) back.focus();
   }
 
@@ -1759,6 +1770,7 @@
     else appendGroupedList(root, makers);
     applyYear();
     syncListActive();
+    deepUrlSoon();
   }
   function setListSort(mode) {
     if (mode !== "state" && mode !== "az" && mode !== "newest" && mode !== "price") mode = "state";
@@ -3082,6 +3094,7 @@
     if (state.active && isHidden(state.active)) closeCard(true);
     else if (state.active && card && !card.hidden) openCard(state.active, state.returnFocus);
     setYear(state.year);
+    deepUrlSoon();
   }
   function toggleFilter(group, value) {
     if (STILL || PRINT || !value) return;
@@ -3115,6 +3128,181 @@
     renderSearchFeedback({ showing: [], listSuggestions: [], suggestions: [] });
     applyFilters();
   }
+  /* ---------- Deep links ---------- */
+
+  // A filtered view is a link, so the address bar can answer a question in a thread:
+  //   ?mech=side-click&mat=titanium&price=under-250  -> titanium side-click makers under $250
+  //   ?maker=autmog                                  -> that maker's card
+  // Values are the same ids the Filters drawer uses. Case, spaces and punctuation are
+  // normalised ("Side Click" -> side-click), and unknown values are dropped so a stale
+  // link still lands on a working page instead of an empty map.
+  var DEEP_GROUPS = [
+    { group: "price", key: "price" },
+    { group: "type", key: "type", alt: "pen" },
+    { group: "mech", key: "mech", alt: "mechanism" },
+    { group: "material", key: "mat", alt: "material" },
+    { group: "list", key: "list" }
+  ];
+  // Values that stand for several chips, so a link can say "under $250" instead of
+  // listing both price tiers.
+  var DEEP_COMPOSITE = {
+    price: {
+      "under-250": ["under-100", "100-250"],
+      "over-100": ["100-250", "over-250"]
+    }
+  };
+  var DEEP_PARAM_KEYS = ["maker", "q", "search", "sort", "country", "year"];
+  DEEP_GROUPS.forEach(function (def) {
+    DEEP_PARAM_KEYS.push(def.key);
+    if (def.alt) DEEP_PARAM_KEYS.push(def.alt);
+  });
+
+  function deepChipsFor(group) {
+    if (group === "price") return PRICE_CHIPS;
+    if (group === "type") return TYPE_CHIPS;
+    if (group === "mech") return MECH_CHIPS;
+    if (group === "list") return LIST_CHIPS;
+    return MATERIAL_CHIPS.concat(MATERIAL_MORE_CHIPS);
+  }
+  // Chip ids plus any id the catalog actually uses, so a rare material that has no chip
+  // still works in a link.
+  function deepAllowedIds(group) {
+    var ids = [];
+    function add(id) { if (id && ids.indexOf(id) < 0) ids.push(id); }
+    deepChipsFor(group).forEach(function (c) { add(c.value); });
+    if (group === "mech" || group === "material") {
+      state.makers.forEach(function (m) {
+        (group === "mech" ? makerMechs(m) : makerMaterials(m)).forEach(add);
+      });
+    }
+    return ids;
+  }
+  function deepNormalize(group, raw, allowed) {
+    var v = String(raw == null ? "" : raw).trim().toLowerCase();
+    if (!v) return [];
+    var composite = (DEEP_COMPOSITE[group] || {})[v];
+    if (composite) return composite.slice();
+    var slug = slugify(v);
+    if (allowed.indexOf(v) >= 0) return [v];
+    if (slug && allowed.indexOf(slug) >= 0) return [slug];
+    var byLabel = "";
+    deepChipsFor(group).forEach(function (c) {
+      if (byLabel) return;
+      if (slugify(c.label) === slug || (c.shortLabel && slugify(c.shortLabel) === slug)) byLabel = c.value;
+    });
+    return byLabel ? [byLabel] : [];
+  }
+  function readDeepLink() {
+    var params;
+    try { params = new URLSearchParams(location.search); } catch (e) { return null; }
+    var link = { groups: {}, maker: null, query: "", sort: "", country: "", year: 0 };
+    DEEP_GROUPS.forEach(function (def) {
+      var allowed = deepAllowedIds(def.group);
+      var values = [];
+      [def.key, def.alt].forEach(function (key) {
+        if (!key) return;
+        var raw = params.get(key);
+        if (!raw) return;
+        raw.split(",").forEach(function (part) {
+          deepNormalize(def.group, part, allowed).forEach(function (v) {
+            if (values.indexOf(v) < 0) values.push(v);
+          });
+        });
+      });
+      if (values.length) link.groups[def.group] = values;
+    });
+    var makerRaw = (params.get("maker") || "").trim();
+    if (makerRaw) {
+      var wanted = slugify(makerRaw);
+      link.maker = state.makers.filter(function (m) { return m.slug === wanted; })[0] || null;
+    }
+    link.query = (params.get("q") || params.get("search") || "").trim();
+    var sort = (params.get("sort") || "").trim();
+    if (["state", "az", "newest", "price"].indexOf(sort) >= 0) link.sort = sort;
+    var country = (params.get("country") || "").trim().toUpperCase();
+    if (COUNTRY_ORDER.indexOf(country) >= 0) link.country = country;
+    var year = parseInt(params.get("year"), 10);
+    if (year && year >= state.minYear && year <= MAX_YEAR) link.year = year;
+    return link;
+  }
+  function deepLinkIsEmpty(link) {
+    if (!link) return true;
+    if (link.maker || link.query || link.sort || link.country || link.year) return false;
+    return !DEEP_GROUPS.some(function (def) { return link.groups[def.group]; });
+  }
+  function clearFacetFilters() {
+    state.priceFilters = [];
+    state.typeFilters = [];
+    state.mechFilters = [];
+    state.materialFilters = [];
+    state.listFilters = [];
+    searchOwned = { price: [], type: [], mech: [], material: [], list: [] };
+    var searchEl = document.getElementById("filter-search");
+    if (searchEl) searchEl.value = "";
+    renderSearchFeedback({ showing: [], listSuggestions: [], suggestions: [] });
+  }
+  function applyDeepLink() {
+    var link = readDeepLink();
+    if (!link || deepLinkIsEmpty(link)) return false;
+    DEEP_GROUPS.forEach(function (def) {
+      var values = link.groups[def.group];
+      if (!values) return;
+      var arr = filtersFor(def.group);
+      arr.length = 0;
+      values.forEach(function (v) { arr.push(v); });
+      // URL chips behave like hand-picked ones: the search box must not clear them
+      // when its query changes, so they are not in `searchOwned`.
+      searchOwned[def.group] = [];
+    });
+    if (link.query) {
+      var searchEl = document.getElementById("filter-search");
+      if (searchEl) { searchEl.value = link.query; onFilterSearchInput(); }
+    }
+    applyFilters();
+    if (link.sort) setListSort(link.sort);
+    if (link.country) {
+      state.listCountry = link.country;
+      var countrySel = document.getElementById("list-country");
+      if (countrySel) countrySel.value = link.country;
+      buildList();
+    }
+    if (link.year) setYear(link.year);
+    if (link.maker) {
+      // The link is about this maker, so it outranks facets that would hide it.
+      if (hasFacetFilters() && isHidden(link.maker)) {
+        clearFacetFilters();
+        applyFilters();
+      }
+      focusMaker(link.maker);
+    }
+    track("opened-deep-link", "Opened deep link");
+    return true;
+  }
+
+  // Keep the address bar equal to the view, so any state a reader reaches by clicking
+  // can be copied and shared. Uses replaceState: no history entries, back button intact.
+  var deepReady = false;
+  function deepUrlNow() {
+    if (!deepReady || STILL || PRINT) return;
+    var url;
+    try { url = new URL(location.href); } catch (e) { return; }
+    var params = url.searchParams;
+    DEEP_PARAM_KEYS.forEach(function (k) { params.delete(k); });
+    DEEP_GROUPS.forEach(function (def) {
+      var arr = filtersFor(def.group);
+      if (arr.length) params.set(def.key, arr.join(","));
+    });
+    var searchEl = document.getElementById("filter-search");
+    if (searchEl && searchEl.value.trim()) params.set("q", searchEl.value.trim());
+    if (state.active) params.set("maker", state.active.slug);
+    if (state.listSort && state.listSort !== "state") params.set("sort", state.listSort);
+    if (state.listCountry) params.set("country", state.listCountry);
+    if (state.year != null && +state.year !== MAX_YEAR) params.set("year", String(state.year));
+    var next = url.pathname + (url.search || "") + (url.hash || "");
+    if (next !== location.pathname + location.search + location.hash) history.replaceState(null, "", next);
+  }
+  var deepUrlSoon = debounce(deepUrlNow, 200);
+
   function setFiltersOpen(open) {
     if (STILL || PRINT) open = false;
     state.filtersOpen = !!open;
