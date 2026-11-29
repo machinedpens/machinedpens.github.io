@@ -45,6 +45,7 @@
     return {
       ready: body.getAttribute("data-ready"),
       bodyClass: body.className,
+      brew: body.hasAttribute("data-brew"),
       view: body.getAttribute("data-view"),
       pins: doc.querySelectorAll("g.pin").length,
       pinsShown: doc.querySelectorAll("g.pin:not(.hidden)").length,
@@ -286,6 +287,42 @@
       results.push({ name: "interactive-url-sync", url: "../index.html?mech=side-click", ok: true, steps: steps });
     } catch (e) {
       results.push({ name: "interactive-url-sync", ok: false, error: e.message });
+    }
+
+    // The Coffee chalkboard drawer: computed colours, so contrast can be judged for real.
+    try {
+      ctx = await load("../index.html?mode=coffee-dark");
+      var dd = ctx.doc, ww = ctx.win;
+      var fbtn = dd.getElementById("filters-btn");
+      if (fbtn) fbtn.click();
+      await sleep(450);
+      var panel = dd.getElementById("filter-panel");
+      var chip = dd.querySelector("#price-chips .filter-chip");
+      if (chip) chip.click();
+      await sleep(450);
+      var pressed = dd.querySelector("#price-chips .filter-chip[aria-pressed='true']");
+      // Ticking a chip re-renders the list, so the pre-click node is detached and
+      // getComputedStyle on it returns empty strings. Re-query both states.
+      var chipAfter = dd.querySelector("#price-chips .filter-chip[aria-pressed='false']");
+      function css(el, prop) { return el ? ww.getComputedStyle(el)[prop] : null; }
+      var fg = panel ? panel.querySelector(".fg") : null;
+      results.push({
+        name: "coffee-chalkboard",
+        ok: true,
+        obs: {
+          trayVisible: !!(panel && panel.getClientRects().length),
+          panelBg: css(panel, "backgroundColor"),
+          groupRule: css(fg, "borderTopStyle"),
+          chipBg: css(chipAfter, "backgroundColor"),
+          chipInk: css(chipAfter, "color"),
+          chipEdge: css(chipAfter, "borderTopStyle"),
+          pressedBg: css(pressed, "backgroundColor"),
+          pressedInk: css(pressed, "color"),
+          pressedCount: dd.querySelectorAll("#price-chips .filter-chip[aria-pressed='true']").length
+        }
+      });
+    } catch (e) {
+      results.push({ name: "coffee-chalkboard", ok: false, error: e.message });
     }
 
     emit(true);

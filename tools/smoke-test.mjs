@@ -190,6 +190,26 @@ function checks(byName) {
   add("theme-notebook-dark", "Notebook dark applies", byName["theme-notebook-dark"]?.obs?.themeFamily === "notebook" && byName["theme-notebook-dark"]?.obs?.themeMode === "dark", byName["theme-notebook-dark"]?.obs?.themeFamily + "/" + byName["theme-notebook-dark"]?.obs?.themeMode);
   add("theme-coffee", "Coffee theme applies", byName["theme-coffee"]?.obs?.themeFamily === "coffee", byName["theme-coffee"]?.obs?.themeFamily);
 
+  // ---- Coffee brew-in reveal ----
+  add("coffee-ticket", "map brews in on first paint", byName["coffee-ticket"]?.obs?.brew === true);
+  add("coffee-stamp-closed", "brew marker set in dark too", byName["coffee-stamp-closed"]?.obs?.brew === true);
+  add("default-ticket-hidden", "no brew reveal outside Coffee", byName["default-ticket-hidden"]?.obs?.brew === false);
+  add("still", "no brew reveal in still mode", byName["still"]?.obs?.brew === false);
+  add("print", "no brew reveal in the print view", byName["print"]?.obs?.brew === false);
+
+  // ---- Coffee chalkboard drawer (dark) ----
+  const board = byName["coffee-chalkboard"]?.obs || {};
+  add("coffee-chalkboard", "drawer opens", board.trayVisible === true);
+  const panelBg = rgb(board.panelBg);
+  add("coffee-chalkboard", "drawer is a dark board, not cream", !!panelBg && lum(panelBg) < 0.06, board.panelBg);
+  add("coffee-chalkboard", "chips are drawn in chalk (dashed)", board.chipEdge === "dashed", board.chipEdge);
+  add("coffee-chalkboard", "group rules are chalk lines", board.groupRule === "dashed", board.groupRule);
+  const chipRatio = contrast(board.chipInk, board.chipBg, board.panelBg);
+  add("coffee-chalkboard", "chip text passes AA (4.5:1)", chipRatio >= 4.5, `${chipRatio}:1`);
+  const pressRatio = contrast(board.pressedInk, board.pressedBg, board.panelBg);
+  add("coffee-chalkboard", "selected chip passes AA (4.5:1)", pressRatio >= 4.5, `${pressRatio}:1`);
+  add("coffee-chalkboard", "a chip really is selected", board.pressedCount >= 1, board.pressedCount);
+
   // ---- Coffee order ticket ----
   const tactileIndex = MAKERS.findIndex((m) => m.slug === "tactile-turn") + 1;
   const padded = (tactileIndex < 10 ? "00" : tactileIndex < 100 ? "0" : "") + tactileIndex;
@@ -332,6 +352,26 @@ if (!payload.done) {
   // Report what did complete rather than throwing the run away: a partial result still
   // says which scenarios broke.
   console.error(`\nHarness stopped early: ${payload.results.length} scenarios completed.\n`);
+}
+
+/* WCAG contrast from computed colours. A transparent background falls back to its parent. */
+function rgb(str) {
+  const m = String(str || "").match(/rgba?\(([^)]+)\)/);
+  if (!m) return null;
+  const parts = m[1].split(",").map((n) => parseFloat(n));
+  return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+}
+function lum(c) {
+  const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+}
+function contrast(fgStr, bgStr, fallbackBg) {
+  let fg = rgb(fgStr), bg = rgb(bgStr);
+  if (!bg || bg.a === 0) bg = rgb(fallbackBg);
+  if (!fg || !bg) return null;
+  const a = lum(fg), b = lum(bg);
+  const hi = Math.max(a, b), lo = Math.min(a, b);
+  return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
 }
 
 const MAKERS = JSON.parse(await readFile(join(ROOT, "makers.json"), "utf8")).makers;
