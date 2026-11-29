@@ -145,10 +145,30 @@ function checks(byName) {
   add("deep-query-material-synonym", "single synonym ticks one chip", is(badge("deep-query-material-synonym"), "1"), badge("deep-query-material-synonym"));
   add("deep-query-typo", "typo still ticks Fountain + Over $250", is(badge("deep-query-typo"), "2"), badge("deep-query-typo"));
 
+  // ---- country facet ----
+  add("baseline", "list panel no longer has a country select", base?.obs?.listSelectGone === true);
+  add("baseline", "all 9 country chips render", base?.obs?.countryChips === 9, base?.obs?.countryChips);
+  add("deep-country-jp", "?country=JP ticks one chip", is(badge("deep-country-jp"), "1"), badge("deep-country-jp"));
+  add("deep-country-jp", "?country=JP narrows to 1 of 53", count("deep-country-jp") === "1 of 53 makers", count("deep-country-jp"));
+  add("deep-country-jp", "?country=JP zooms to Japan", byName["deep-country-jp"]?.obs?.view === "country", byName["deep-country-jp"]?.obs?.view);
+  add("deep-country-eu", "?country=EU covers UK+PL", count("deep-country-eu") === "4 of 53 makers", count("deep-country-eu"));
+  add("deep-country-eu", "Europe chip count is 4", (byName["deep-country-eu"]?.obs?.chipNumbers || {})["EU"] === "4", (byName["deep-country-eu"]?.obs?.chipNumbers || {})["EU"]);
+  add("deep-country-us", "?country=US narrows to 38 of 53", count("deep-country-us") === "38 of 53 makers", count("deep-country-us"));
+  add("deep-country-multi", "two countries OR together", count("deep-country-multi") === "2 of 53 makers", count("deep-country-multi"));
+  add("deep-country-multi", "two countries use the World view", byName["deep-country-multi"]?.obs?.view === "world", byName["deep-country-multi"]?.obs?.view);
+  add("deep-country-and", "country ANDs with type", count("deep-country-and") === "1 of 53 makers", count("deep-country-and"));
+  add("deep-country-label", "?country=japan accepted as a label", is(badge("deep-country-label"), "1"), badge("deep-country-label"));
+  add("deep-country-alias", "?in= is an alias for country", is(badge("deep-country-alias"), "1"), badge("deep-country-alias"));
+  add("q-country", "typing japan now narrows (was dead)", count("q-country") === "1 of 53 makers", count("q-country"));
+  add("q-country", "typing japan ticks the JP chip", is(badge("q-country"), "1"), badge("q-country"));
+  add("q-country-europe", "typing europe narrows to 4 (was dead)", count("q-country-europe") === "4 of 53 makers", count("q-country-europe"));
+  add("q-country-and", "fountain europe combines", count("q-country-and") === "1 of 53 makers", count("q-country-and"));
+  add("q-country-price", "japan under 250 combines", count("q-country-price") === "1 of 53 makers", count("q-country-price"));
+  add("q-country-price", "japan under 250 ticks 3 chips", is(badge("q-country-price"), "3"), badge("q-country-price"));
+
   add("deep-year", "year param moves the timeline", byName["deep-year"]?.obs?.year === "2015", byName["deep-year"]?.obs?.year);
-  add("deep-sort-country", "country select is US", byName["deep-sort-country"]?.obs?.listCountry === "US", byName["deep-sort-country"]?.obs?.listCountry);
-  add("deep-sort-country", "price sort is active", (byName["deep-sort-country"]?.obs?.sortPressed || []).includes("price"), (byName["deep-sort-country"]?.obs?.sortPressed || []).join(","));
-  add("deep-sort-country", "list reorders vs baseline", JSON.stringify(byName["deep-sort-country"]?.obs?.firstRows) !== JSON.stringify(base?.obs?.firstRows), JSON.stringify(byName["deep-sort-country"]?.obs?.firstRows));
+  add("deep-sort", "price sort is active", (byName["deep-sort"]?.obs?.sortPressed || []).includes("price"), (byName["deep-sort"]?.obs?.sortPressed || []).join(","));
+  add("deep-sort", "list reorders vs baseline", JSON.stringify(byName["deep-sort"]?.obs?.firstRows) !== JSON.stringify(base?.obs?.firstRows), JSON.stringify(byName["deep-sort"]?.obs?.firstRows));
 
   add("shared-favorites", "shared-favorites banner shows", byName["shared-favorites"]?.obs?.favBanner === true);
   add("shared-favorites", "hash survives", has(byName["shared-favorites"]?.obs?.hash, "fav=autmog"), byName["shared-favorites"]?.obs?.hash);
@@ -176,6 +196,11 @@ function checks(byName) {
   add("interactive", "opening a card writes maker=", has(st.afterMakerClick, "maker="), st.afterMakerClick);
   add("interactive", "card really opened", st.cardOpen === true);
   add("interactive", "closing the card removes maker=", !has(st.afterClose, "maker="), st.afterClose);
+  add("interactive", "country chip writes ?country=", has(st.afterCountryChip, "country=JP"), st.afterCountryChip);
+  add("interactive", "country chip moves the map", st.viewAfterCountryChip === "country", st.viewAfterCountryChip);
+  add("interactive", "country chip narrows the count", st.countryAfterChip === "1 of 53 makers", st.countryAfterChip);
+  add("interactive", "turning it off drops the param", has(st.afterCountryChip, "country=JP") && !has(st.afterCountryOff, "country="), st.afterCountryOff);
+  add("interactive", "turning it off returns home", st.viewAfterCountryOff === "home", st.viewAfterCountryOff);
   add("interactive", "Reset clears the URL", st.afterReset === "" || st.afterReset === "?", st.afterReset);
   add("interactive", "Reset clears the badge", is(st.badgeAfterReset, "0"), st.badgeAfterReset);
   add("interactive", "Reset restores 53 of 53", st.countAfterReset === "53 of 53 makers", st.countAfterReset);

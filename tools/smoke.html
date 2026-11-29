@@ -53,7 +53,7 @@
       activeChips: pressedChips(doc),
       chipNumbers: (function () {
         var out = {};
-        Array.prototype.forEach.call(doc.querySelectorAll("#price-chips .filter-chip, #mech-chips .filter-chip, #material-chips .filter-chip, #type-chips .filter-chip"), function (el) {
+        Array.prototype.forEach.call(doc.querySelectorAll("#price-chips .filter-chip, #mech-chips .filter-chip, #material-chips .filter-chip, #type-chips .filter-chip, #country-chips .filter-chip"), function (el) {
           var n = el.querySelector(".chip-n");
           out[el.getAttribute("data-filter")] = n ? n.textContent.trim() : null;
         });
@@ -63,7 +63,8 @@
       cardName: text(doc, "#card-name"),
       cardMeta: text(doc, "#card-meta"),
       year: text(doc, "#year-value"),
-      listCountry: (doc.getElementById("list-country") || {}).value || null,
+      countryChips: doc.querySelectorAll("#country-chips .filter-chip").length,
+      listSelectGone: doc.getElementById("list-country") === null,
       sortPressed: sortPressed(doc),
       firstRows: rowNames(doc, 3),
       listVisible: !hidden(doc, "#maker-list"),
@@ -121,7 +122,18 @@
     { name: "deep-query-material-synonym", url: "../index.html?q=zirc" },
     { name: "deep-query-typo", url: "../index.html?q=fountian%20pens%20over%20250" },
     { name: "deep-year", url: "../index.html?year=2015" },
-    { name: "deep-sort-country", url: "../index.html?sort=price&country=US" },
+    { name: "deep-sort", url: "../index.html?sort=price" },
+    { name: "deep-country-jp", url: "../index.html?country=JP" },
+    { name: "deep-country-eu", url: "../index.html?country=EU" },
+    { name: "deep-country-us", url: "../index.html?country=US" },
+    { name: "deep-country-multi", url: "../index.html?country=JP,PH" },
+    { name: "deep-country-and", url: "../index.html?country=EU&type=fountain" },
+    { name: "deep-country-label", url: "../index.html?country=japan" },
+    { name: "deep-country-alias", url: "../index.html?in=NZ" },
+    { name: "q-country", url: "../index.html?q=japan" },
+    { name: "q-country-europe", url: "../index.html?q=europe" },
+    { name: "q-country-and", url: "../index.html?q=fountain%20europe" },
+    { name: "q-country-price", url: "../index.html?q=japan%20under%20250" },
     { name: "shared-favorites", url: "../index.html#fav=autmog,spoke-design" },
     { name: "shared-favorites-plus-filter", url: "../index.html?mech=side-click#fav=autmog,spoke-design" },
     { name: "still", url: "../index.html?still=1" },
@@ -169,6 +181,24 @@
       if (closeBtn) closeBtn.click();
       await sleep(700);
       steps.afterClose = win.location.search;
+      var resetFirst = doc.getElementById("filters-reset");
+      if (resetFirst) { resetFirst.click(); await sleep(700); }
+      var jpChip = doc.querySelector('#country-chips .filter-chip[data-filter="JP"]');
+      if (jpChip) {
+        jpChip.click();
+        await sleep(800);
+        steps.afterCountryChip = win.location.search;
+        steps.viewAfterCountryChip = doc.body.getAttribute("data-view");
+        steps.countryAfterChip = text(doc, "#drawer-count");
+        // Chips are re-rendered after every toggle, so the old node is detached and its
+        // clicks no longer reach the panel's delegated handler: re-query before clicking.
+        var jpAgain = doc.querySelector('#country-chips .filter-chip[data-filter="JP"]');
+        steps.chipStillOn = jpAgain ? jpAgain.getAttribute("aria-pressed") : null;
+        if (jpAgain) jpAgain.click();
+        await sleep(800);
+        steps.afterCountryOff = win.location.search;
+        steps.viewAfterCountryOff = doc.body.getAttribute("data-view");
+      }
       var resetBtn = doc.getElementById("filters-reset");
       if (resetBtn) resetBtn.click();
       await sleep(700);

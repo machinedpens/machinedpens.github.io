@@ -38,6 +38,11 @@
   var COUNTRY_LABELS = { US: "US", CA: "Canada", EU: "Europe", HU: "Hungary", JP: "Japan", PH: "Philippines", ZA: "South Africa", AU: "Australia", NZ: "New Zealand" };
   // Alpha-2 codes in the Europe unit. Future makers with these country codes
   // automatically join the Europe pin, Europe zoom, and Europe list group.
+  // Country is a facet like the others, but also the only one that moves the map:
+  // a filter to "Japan" that leaves the US + Canada map on screen reads as broken.
+  var COUNTRY_CHIPS = COUNTRY_ORDER.map(function (code) {
+    return { value: code, label: COUNTRY_LABELS[code] || code };
+  });
   var EUROPE_COUNTRIES = {
     AL:1, AD:1, AT:1, BY:1, BE:1, BA:1, BG:1, HR:1, CY:1, CZ:1, DK:1, EE:1, FI:1, FR:1,
     DE:1, GR:1, IS:1, IE:1, IT:1, XK:1, LV:1, LI:1, LT:1, LU:1, MT:1, MD:1, MC:1,
@@ -81,12 +86,12 @@
   var playBtn = document.getElementById("play");
   var mqMobile = window.matchMedia("(max-width: 640px)");
 
-  var state = { makers: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], listFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", listCountry: "", view: "home", focusCountry: null };
+  var state = { makers: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], countryFilters: [], listFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", view: "home", focusCountry: null };
 
   Promise.all([
-    d3.json("makers.json?v=20261128b"),
-    d3.json("data/us-canada.topo.json?v=20261128b"),
-    d3.json("data/world-110m.topo.json?v=20261128b")
+    d3.json("makers.json?v=20261128c"),
+    d3.json("data/us-canada.topo.json?v=20261128c"),
+    d3.json("data/world-110m.topo.json?v=20261128c")
   ]).then(function (res) { init(res[0], res[1], res[2]); })
     .catch(function (err) {
       console.error(err);
@@ -1091,6 +1096,13 @@
     });
     keywordFuse = null;
   }
+  // Countries use the map's own unit codes: UK and Poland fold into "EU", which is
+  // why the chip says Europe rather than naming a country with two makers.
+  function matchesCountry(m, code) {
+    if (!code) return true;
+    if (code === "EU") return isEuropeMaker(m);
+    return unitCode(m) === code;
+  }
   function makerMechs(m) { return (m && Array.isArray(m.mechanisms)) ? m.mechanisms : []; }
   function makerMaterials(m) { return (m && Array.isArray(m.materials)) ? m.materials : []; }
   function matchesMech(m, id) { return makerMechs(m).indexOf(id) >= 0; }
@@ -1141,19 +1153,42 @@
     if (group === "list") return state.listFilters;
     if (group === "mech") return state.mechFilters;
     if (group === "material") return state.materialFilters;
+    if (group === "country") return state.countryFilters;
     return state.typeFilters;
+  }
+  // One country on -> that country's view; several -> World; none -> the landing view.
+  // Only re-run when the country chips actually change, so manual map navigation is
+  // not yanked back on every unrelated filter edit.
+  function countryViewTarget() {
+    var picked = state.countryFilters;
+    if (!picked.length) return "home";
+    if (picked.length > 1) return "world";
+    return (picked[0] === "US" || picked[0] === "CA") ? "home" : picked[0];
+  }
+  var lastCountrySig = "";
+  function syncCountryView() {
+    if (STILL || PRINT) return;
+    var sig = state.countryFilters.join(",");
+    if (sig === lastCountrySig) return;
+    lastCountrySig = sig;
+    var target = countryViewTarget();
+    if (target === "home") { if (state.view !== "home") showHome(); return; }
+    if (target === "world") { if (state.view !== "world") showWorld(); return; }
+    if (state.view === "country" && state.focusCountry === target) return;
+    showCountry(target);
   }
   function hasFacetFilters() {
     return activeFilterCount() > 0;
   }
   function activeFilterCount() {
-    return state.priceFilters.length + state.typeFilters.length + state.mechFilters.length + state.materialFilters.length + state.listFilters.length;
+    return state.priceFilters.length + state.typeFilters.length + state.mechFilters.length + state.materialFilters.length + state.countryFilters.length + state.listFilters.length;
   }
   function matchesGroup(m, group, value) {
     if (group === "price") return matchesPriceTier(m, value);
     if (group === "list") return matchesList(m, value);
     if (group === "mech") return matchesMech(m, value);
     if (group === "material") return matchesMaterial(m, value);
+    if (group === "country") return matchesCountry(m, value);
     return matchesType(m, value);
   }
   function matchesFacets(m, except) {
@@ -1163,6 +1198,7 @@
     if (!skip("type") && state.typeFilters.length && !state.typeFilters.some(function (type) { return matchesType(m, type); })) return false;
     if (!skip("mech") && state.mechFilters.length && !state.mechFilters.some(function (id) { return matchesMech(m, id); })) return false;
     if (!skip("material") && state.materialFilters.length && !state.materialFilters.some(function (id) { return matchesMaterial(m, id); })) return false;
+    if (!skip("country") && state.countryFilters.length && !state.countryFilters.some(function (code) { return matchesCountry(m, code); })) return false;
     if (!skip("list") && state.listFilters.length && !state.listFilters.some(function (id) { return matchesList(m, id); })) return false;
     return true;
   }
@@ -1218,6 +1254,7 @@
     if (group === "list") return LIST_CHIPS;
     if (group === "mech") return MECH_CHIPS;
     if (group === "material") return MATERIAL_CHIPS.concat(MATERIAL_MORE_CHIPS);
+    if (group === "country") return COUNTRY_CHIPS;
     return TYPE_CHIPS;
   }
   function chipLabel(group, value) {
@@ -1670,10 +1707,6 @@
     return row;
   }
   function matchesListQuery(m) {
-    if (state.listCountry) {
-      if (state.listCountry === "EU") { if (!isEuropeMaker(m)) return false; }
-      else if (m.country !== state.listCountry) return false;
-    }
     var q = (state.listQuery || "").trim().toLowerCase();
     if (!q) return true;
     return (m.name || "").toLowerCase().indexOf(q) !== -1
@@ -1805,21 +1838,6 @@
         var btn = ev.target.closest("[data-sort]");
         if (!btn) return;
         setListSort(btn.getAttribute("data-sort"));
-      });
-    }
-    var countrySel = document.getElementById("list-country");
-    if (countrySel) {
-      COUNTRY_ORDER.forEach(function (c) {
-        if (!countrySel.querySelector('option[value="' + c + '"]')) {
-          var opt = document.createElement("option");
-          opt.value = c; opt.textContent = COUNTRY_NAMES[c] || c;
-          countrySel.appendChild(opt);
-        }
-      });
-      countrySel.value = state.listCountry || "";
-      countrySel.addEventListener("change", function () {
-        state.listCountry = countrySel.value || "";
-        buildList();
       });
     }
   }
@@ -2941,6 +2959,8 @@
   function renderFilterChips() {
     // Pen type, Mechanism and Material chips with no matching makers (given the other
     // groups) are hidden, unless the chip is on so it can still be turned off.
+    // Country chips stay put even at 0: the list is fixed geography, not data-driven tags,
+    // and hiding them while another filter excludes a country would be a dead end.
     var HIDE_ZERO = { type: 1, mech: 1, material: 1 };
     function fill(el, chips, group) {
       if (!el) return 0;
@@ -2962,6 +2982,7 @@
     fill(document.getElementById("price-chips"), PRICE_CHIPS, "price");
     section("type-filter", fill(document.getElementById("type-chips"), TYPE_CHIPS, "type"));
     section("mech-filter", fill(document.getElementById("mech-chips"), MECH_CHIPS, "mech"));
+    section("country-filter", fill(document.getElementById("country-chips"), COUNTRY_CHIPS, "country"));
     var matMain = fill(document.getElementById("material-chips"), MATERIAL_CHIPS, "material");
     var matMore = fill(document.getElementById("material-more-chips"), MATERIAL_MORE_CHIPS, "material");
     var moreLabel = document.getElementById("material-more-label");
@@ -2983,6 +3004,7 @@
     state.typeFilters.forEach(function (v) { items.push({ group: "type", value: v, label: chipLabel("type", v), shortLabel: chipShortLabel("type", v) }); });
     state.mechFilters.forEach(function (v) { items.push({ group: "mech", value: v, label: chipLabel("mech", v), shortLabel: chipShortLabel("mech", v) }); });
     state.materialFilters.forEach(function (v) { items.push({ group: "material", value: v, label: chipLabel("material", v), shortLabel: chipShortLabel("material", v) }); });
+    state.countryFilters.forEach(function (v) { items.push({ group: "country", value: v, label: chipLabel("country", v), shortLabel: chipShortLabel("country", v) }); });
     state.listFilters.forEach(function (v) { items.push({ group: "list", value: v, label: chipLabel("list", v), shortLabel: chipShortLabel("list", v) }); });
     wrap.innerHTML = items.map(function (it) {
       return '<span class="af-chip">' + chipLabelHtml(it.label, it.shortLabel) +
@@ -3049,7 +3071,7 @@
   }
   var lastFilterSig = "";
   function filterSig() {
-    return state.priceFilters.join(",") + "|" + state.typeFilters.join(",") + "|" + state.mechFilters.join(",") + "|" + state.materialFilters.join(",") + "|" + state.listFilters.join(",") + "|" + (state.favOnly ? "1" : "0");
+    return state.priceFilters.join(",") + "|" + state.typeFilters.join(",") + "|" + state.mechFilters.join(",") + "|" + state.materialFilters.join(",") + "|" + state.countryFilters.join(",") + "|" + state.listFilters.join(",") + "|" + (state.favOnly ? "1" : "0");
   }
   function syncFilterUI() {
     var countText = filterCountText();
@@ -3096,6 +3118,7 @@
     if (state.active && isHidden(state.active)) closeCard(true);
     else if (state.active && card && !card.hidden) openCard(state.active, state.returnFocus);
     setYear(state.year);
+    syncCountryView();
     deepUrlSoon();
   }
   function toggleFilter(group, value) {
@@ -3112,6 +3135,7 @@
       else if (group === "list") track("filter-list/" + value, "Filter list");
       else if (group === "mech") track("filter-mechanism/" + value, "Filter mechanism");
       else if (group === "material") track("filter-material/" + value, "Filter material");
+      else if (group === "country") track("filter-country/" + value, "Filter country");
       else track("filter-type/" + value, "Filter type");
     }
     applyFilters();
@@ -3124,8 +3148,9 @@
     state.typeFilters = [];
     state.mechFilters = [];
     state.materialFilters = [];
+    state.countryFilters = [];
     state.listFilters = [];
-    searchOwned = { price: [], type: [], mech: [], material: [], list: [] };
+    searchOwned = { price: [], type: [], mech: [], material: [], list: [], country: [] };
     if (searchEl) searchEl.value = "";
     renderSearchFeedback({ showing: [], listSuggestions: [], suggestions: [] });
     applyFilters();
@@ -3143,6 +3168,7 @@
     { group: "type", key: "type", alt: "pen" },
     { group: "mech", key: "mech", alt: "mechanism" },
     { group: "material", key: "mat", alt: "material" },
+    { group: "country", key: "country", alt: "in" },
     { group: "list", key: "list" }
   ];
   // Values that stand for several chips, so a link can say "under $250" instead of
@@ -3163,6 +3189,7 @@
     if (group === "price") return PRICE_CHIPS;
     if (group === "type") return TYPE_CHIPS;
     if (group === "mech") return MECH_CHIPS;
+    if (group === "country") return COUNTRY_CHIPS;
     if (group === "list") return LIST_CHIPS;
     return MATERIAL_CHIPS.concat(MATERIAL_MORE_CHIPS);
   }
@@ -3185,8 +3212,15 @@
     var composite = (DEEP_COMPOSITE[group] || {})[v];
     if (composite) return composite.slice();
     var slug = slugify(v);
-    if (allowed.indexOf(v) >= 0) return [v];
-    if (slug && allowed.indexOf(slug) >= 0) return [slug];
+    // Compare case-insensitively but keep the canonical id: country codes are uppercase
+    // ("JP"), every other chip id is lowercase.
+    var byId = "";
+    allowed.forEach(function (id) {
+      if (byId) return;
+      var low = String(id).toLowerCase();
+      if (low === v || (slug && low === slug)) byId = id;
+    });
+    if (byId) return [byId];
     var byLabel = "";
     deepChipsFor(group).forEach(function (c) {
       if (byLabel) return;
@@ -3237,8 +3271,9 @@
     state.typeFilters = [];
     state.mechFilters = [];
     state.materialFilters = [];
+    state.countryFilters = [];
     state.listFilters = [];
-    searchOwned = { price: [], type: [], mech: [], material: [], list: [] };
+    searchOwned = { price: [], type: [], mech: [], material: [], list: [], country: [] };
     var searchEl = document.getElementById("filter-search");
     if (searchEl) searchEl.value = "";
     renderSearchFeedback({ showing: [], listSuggestions: [], suggestions: [] });
@@ -3262,12 +3297,6 @@
     }
     applyFilters();
     if (link.sort) setListSort(link.sort);
-    if (link.country) {
-      state.listCountry = link.country;
-      var countrySel = document.getElementById("list-country");
-      if (countrySel) countrySel.value = link.country;
-      buildList();
-    }
     if (link.year) setYear(link.year);
     if (link.maker) {
       // The link is about this maker, so it outranks facets that would hide it.
@@ -3304,7 +3333,6 @@
     var makerSlug = state.active ? state.active.slug : deepMakerPending;
     if (makerSlug) params.set("maker", makerSlug);
     if (state.listSort && state.listSort !== "state") params.set("sort", state.listSort);
-    if (state.listCountry) params.set("country", state.listCountry);
     if (state.year != null && +state.year !== MAX_YEAR) params.set("year", String(state.year));
     var next = url.pathname + (url.search || "") + (url.hash || "");
     if (next !== location.pathname + location.search + location.hash) history.replaceState(null, "", next);
@@ -3339,6 +3367,15 @@
   // tick several chips of the same group at once (e.g. "click" ticks Side click and Top click).
   var SEARCH_SYNONYMS = [
     { group: "type", value: "fountain", terms: ["fountain", "fountain pen", "fountain pens", "fp"] },
+    { group: "country", value: "US", terms: ["us", "usa", "u.s.", "u.s.a.", "america", "american", "united states"] },
+    { group: "country", value: "CA", terms: ["canada", "canadian"] },
+    { group: "country", value: "EU", terms: ["europe", "european", "eu"] },
+    { group: "country", value: "JP", terms: ["japan", "japanese"] },
+    { group: "country", value: "HU", terms: ["hungary", "hungarian"] },
+    { group: "country", value: "PH", terms: ["philippines", "philippine"] },
+    { group: "country", value: "ZA", terms: ["south africa", "south african"] },
+    { group: "country", value: "AU", terms: ["australia", "australian"] },
+    { group: "country", value: "NZ", terms: ["new zealand"] },
     { group: "type", value: "regular", terms: ["regular", "ballpoint", "ball point", "rollerball", "roller ball", "gel"] },
     { group: "type", value: "multi-pen", terms: ["multi pen", "multi pens", "multipen", "multi-pen", "multi"] },
     { group: "type", value: "marker", terms: ["marker", "markers", "sharpie"] },
@@ -3368,7 +3405,7 @@
   var makerNameFuse = null;
   var makerLocFuse = null;
   var searchSuggestIndex = -1;
-  var searchOwned = { price: [], type: [], mech: [], material: [], list: [] };
+  var searchOwned = { price: [], type: [], mech: [], material: [], list: [], country: [] };
 
   function searchTermIndex() {
     var items = [];
@@ -3569,6 +3606,7 @@
     var types = [];
     var mechs = [];
     var materials = [];
+    var countries = [];
     var lists = [];
     var suggestions = [];
     function addHit(hit) {
@@ -3577,10 +3615,11 @@
         else if (hit.group === "list") uniqPush(lists, v);
         else if (hit.group === "mech") uniqPush(mechs, v);
         else if (hit.group === "material") uniqPush(materials, v);
+        else if (hit.group === "country") uniqPush(countries, v);
         else uniqPush(types, v);
       });
     }
-    if (!q) return { prices: prices, types: types, mechs: mechs, materials: materials, lists: lists, listSuggestions: [], suggestions: suggestions, showing: [] };
+    if (!q) return { prices: prices, types: types, mechs: mechs, materials: materials, countries: countries, lists: lists, listSuggestions: [], suggestions: suggestions, showing: [] };
 
     var priced = parsePricePatterns(q);
     priced.prices.forEach(function (v) { uniqPush(prices, v); });
@@ -3638,8 +3677,9 @@
     TYPE_CHIPS.forEach(function (c) { if (types.indexOf(c.value) >= 0) showing.push(c.label); });
     MECH_CHIPS.forEach(function (c) { if (mechs.indexOf(c.value) >= 0) showing.push(c.label); });
     chipList("material").forEach(function (c) { if (materials.indexOf(c.value) >= 0) showing.push(c.label); });
+    COUNTRY_CHIPS.forEach(function (c) { if (countries.indexOf(c.value) >= 0) showing.push(c.label); });
     LIST_CHIPS.forEach(function (c) { if (lists.indexOf(c.value) >= 0) showing.push(c.label); });
-    return { prices: prices, types: types, mechs: mechs, materials: materials, lists: lists, listSuggestions: listSuggestions, suggestions: suggestions, showing: showing };
+    return { prices: prices, types: types, mechs: mechs, materials: materials, countries: countries, lists: lists, listSuggestions: listSuggestions, suggestions: suggestions, showing: showing };
   }
   function applyParsedSearch(parsed) {
     var changed = false;
@@ -3661,6 +3701,7 @@
           else if (group === "list") track("filter-list/" + v, "Filter list");
           else if (group === "mech") track("filter-mechanism/" + v, "Filter mechanism");
           else if (group === "material") track("filter-material/" + v, "Filter material");
+          else if (group === "country") track("filter-country/" + v, "Filter country");
           else track("filter-type/" + v, "Filter type");
         }
       });
@@ -3670,6 +3711,7 @@
     syncGroup(state.mechFilters, searchOwned.mech, parsed.mechs || [], "mech");
     syncGroup(state.materialFilters, searchOwned.material, parsed.materials || [], "material");
     syncGroup(state.listFilters, searchOwned.list, parsed.lists || [], "list");
+    syncGroup(state.countryFilters, searchOwned.country, parsed.countries || [], "country");
     if (changed) applyFilters();
     else syncFilterUI();
     renderSearchFeedback(parsed);

@@ -42,7 +42,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["vendor/fraunces-latin-600-normal.woff2?v=20261128b"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["vendor/fraunces-latin-600-normal.woff2?v=20261128c"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -306,7 +306,7 @@
     })();
   </script>
   <!-- === End seasonal block === -->
-  <link rel="stylesheet" href="style.css?v=20261128b">
+  <link rel="stylesheet" href="style.css?v=20261128c">
 </head>
 <body>
   <a class="skip" href="#maker-list">Skip to the list of makers</a>
@@ -542,6 +542,10 @@
             <h4 class="fg-sublabel" id="material-more-label">More</h4>
             <div class="fg-chips" id="material-more-chips" role="group" aria-labelledby="material-more-label"></div>
           </section>
+          <section class="fg" id="country-filter">
+            <h3 class="fg-label" id="country-filter-label">Country</h3>
+            <div class="fg-chips" id="country-chips" role="group" aria-labelledby="country-filter-label"></div>
+          </section>
           <section class="fg" id="list-filter">
             <h3 class="fg-label" id="list-filter-label">Lists</h3>
             <div class="fg-chips" id="list-chips" role="group" aria-labelledby="list-filter-label"></div>
@@ -556,12 +560,6 @@
         <label class="list-search-wrap" for="list-search">
           <span class="sr-only">Find a maker</span>
           <input type="search" id="list-search" class="list-search" placeholder="Find a maker" autocomplete="off" spellcheck="false" enterkeyhint="search">
-        </label>
-        <label class="list-filter-wrap" for="list-country">
-          <span class="sr-only">Filter by country</span>
-          <select id="list-country" class="list-filter" aria-label="Filter by country">
-            <option value="">All countries</option>
-          </select>
         </label>
         <div class="list-sort" id="list-sort" role="group" aria-label="Sort makers">
           <button type="button" class="list-sort-btn" data-sort="state" aria-pressed="true">By state</button>
@@ -595,11 +593,11 @@
 
   <noscript><p class="noscript">The map needs JavaScript. You can read <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> on <a href="https://machinedpens.substack.com">Machined Pens</a>.</p></noscript>
 
-  <script src="vendor/d3.min.js?v=20261128b"></script>
-  <script src="vendor/topojson-client.min.js?v=20261128b"></script>
-  <script src="vendor/qrcode-generator.js?v=20261128b"></script>
-  <script src="vendor/fuse.min.js?v=20261128b"></script>
-  <script src="map.js?v=20261128b"></script>
+  <script src="vendor/d3.min.js?v=20261128c"></script>
+  <script src="vendor/topojson-client.min.js?v=20261128c"></script>
+  <script src="vendor/qrcode-generator.js?v=20261128c"></script>
+  <script src="vendor/fuse.min.js?v=20261128c"></script>
+  <script src="map.js?v=20261128c"></script>
   <script>
     (function () {
       if (/[?&]still=1\b/.test(location.search)) return;
