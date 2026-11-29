@@ -188,6 +188,20 @@ function checks(byName) {
   add("theme-notebook-dark", "Notebook dark applies", byName["theme-notebook-dark"]?.obs?.themeFamily === "notebook" && byName["theme-notebook-dark"]?.obs?.themeMode === "dark", byName["theme-notebook-dark"]?.obs?.themeFamily + "/" + byName["theme-notebook-dark"]?.obs?.themeMode);
   add("theme-coffee", "Coffee theme applies", byName["theme-coffee"]?.obs?.themeFamily === "coffee", byName["theme-coffee"]?.obs?.themeFamily);
 
+  // ---- subscribe CTA ----
+  const cta = base?.obs?.subscribe || {};
+  add("baseline", "subscribe CTA exists", cta.exists === true);
+  add("baseline", "subscribe CTA is visible while browsing", cta.visible === true);
+  add("baseline", "subscribe CTA sits after the list", cta.afterList === true);
+  add("baseline", "subscribe CTA asks for a subscribe", /subscribe/i.test(cta.text || ""), cta.text);
+  add("baseline", "subscribe CTA points at Substack /subscribe", /substack\.com\/subscribe/.test(cta.href || ""), cta.href);
+  add("baseline", "subscribe CTA carries a campaign source", /utm_source=maker-map/.test(cta.href || ""), cta.href);
+  ["theme-terminal", "theme-notebook-dark", "theme-coffee"].forEach(function (sc) {
+    add(sc, "subscribe CTA survives the theme", byName[sc]?.obs?.subscribe?.visible === true);
+  });
+  add("still", "subscribe CTA hidden in still mode", byName["still"]?.obs?.subscribe?.visible !== true);
+  add("print", "subscribe CTA hidden in the print view", byName["print"]?.obs?.subscribe?.visible !== true);
+
   // ---- card attribute rows: the label must fit and must not run under the tags ----
   // Regression: .attr-k had a fixed 66px width while "Mechanism" renders 76px wide, so the
   // word slid underneath the "Bolt action" chip. Checked in every theme that restyles it.
@@ -213,6 +227,8 @@ function checks(byName) {
   add("interactive", "country chip narrows the count", st.countryAfterChip === "1 of 53 makers", st.countryAfterChip);
   add("interactive", "turning it off drops the param", has(st.afterCountryChip, "country=JP") && !has(st.afterCountryOff, "country="), st.afterCountryOff);
   add("interactive", "turning it off returns home", st.viewAfterCountryOff === "home", st.viewAfterCountryOff);
+  add("interactive", "CTA hidden when the list has no matches", st.ctaHiddenOnEmptyList === true, st.ctaHiddenOnEmptyList);
+  add("interactive", "CTA returns when the filter clears", st.ctaBackAfterClear === true, st.ctaBackAfterClear);
   add("interactive", "Reset clears the URL", st.afterReset === "" || st.afterReset === "?", st.afterReset);
   add("interactive", "Reset clears the badge", is(st.badgeAfterReset, "0"), st.badgeAfterReset);
   add("interactive", "Reset restores 53 of 53", st.countAfterReset === "53 of 53 makers", st.countAfterReset);

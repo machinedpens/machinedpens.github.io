@@ -93,6 +93,22 @@
           coversTag: kb.left + k.scrollWidth > tb.left + 0.5
         };
       }).filter(Boolean),
+      // The subscribe prompt: present, pointing at Substack's /subscribe, after the list,
+      // and hidden wherever the list panel is hidden.
+      subscribe: (function () {
+        var el = doc.getElementById("subscribe");
+        if (!el) return { exists: false };
+        var a = el.querySelector("a");
+        var list = doc.getElementById("list");
+        var afterList = !!(list && el.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_PRECEDING);
+        return {
+          exists: true,
+          visible: !!(el.getClientRects().length && !el.hidden),
+          text: a ? a.textContent.replace(/\s+/g, " ").trim() : null,
+          href: a ? a.getAttribute("href") : null,
+          afterList: afterList
+        };
+      })(),
       mapRendered: !!(root && root.querySelector("path")) || doc.querySelectorAll("svg#map path").length > 0
     };
   }
@@ -219,6 +235,17 @@
         await sleep(800);
         steps.afterCountryOff = win.location.search;
         steps.viewAfterCountryOff = doc.body.getAttribute("data-view");
+      }
+      var listSearch = doc.getElementById("list-search");
+      if (listSearch) {
+        listSearch.value = "zzzzz-no-such-maker";
+        listSearch.dispatchEvent(new f.contentWindow.Event("input", { bubbles: true }));
+        await sleep(500);
+        steps.ctaHiddenOnEmptyList = !doc.getElementById("subscribe").getClientRects().length;
+        listSearch.value = "";
+        listSearch.dispatchEvent(new f.contentWindow.Event("input", { bubbles: true }));
+        await sleep(500);
+        steps.ctaBackAfterClear = !!doc.getElementById("subscribe").getClientRects().length;
       }
       var resetBtn = doc.getElementById("filters-reset");
       if (resetBtn) resetBtn.click();

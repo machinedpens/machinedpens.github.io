@@ -89,9 +89,9 @@
   var state = { makers: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], countryFilters: [], listFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", view: "home", focusCountry: null };
 
   Promise.all([
-    d3.json("makers.json?v=20261128d"),
-    d3.json("data/us-canada.topo.json?v=20261128d"),
-    d3.json("data/world-110m.topo.json?v=20261128d")
+    d3.json("makers.json?v=20261128e"),
+    d3.json("data/us-canada.topo.json?v=20261128e"),
+    d3.json("data/world-110m.topo.json?v=20261128e")
   ]).then(function (res) { init(res[0], res[1], res[2]); })
     .catch(function (err) {
       console.error(err);
@@ -1739,6 +1739,9 @@
     var visible = document.querySelectorAll("#list .maker-row:not(.fav-hidden)");
     var filtering = !!(q || state.favOnly || hasFacetFilters());
     empty.hidden = !filtering || visible.length > 0;
+    // No subscribe prompt under "No makers match": it would read as the consolation prize.
+    var cta = document.getElementById("subscribe");
+    if (cta) cta.hidden = !empty.hidden;
     var reset = document.getElementById("list-empty-reset");
     if (reset) reset.hidden = !hasFacetFilters();
   }
@@ -3994,6 +3997,8 @@
       if (wrap.contains(ev.target)) return; // handled by the svg handler
       closeCard(true);
     });
+    var ctaBtn = document.getElementById("subscribe-btn");
+    if (ctaBtn) ctaBtn.addEventListener("click", function () { track("subscribe-cta", "Subscribe CTA"); });
     var onMq = function () { if (state.active) positionCard(state.active); };
     if (mqMobile.addEventListener) mqMobile.addEventListener("change", onMq); else mqMobile.addListener(onMq);
   }
