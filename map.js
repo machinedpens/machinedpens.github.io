@@ -89,14 +89,61 @@
   var state = { makers: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], countryFilters: [], listFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", view: "home", focusCountry: null };
 
   Promise.all([
-    d3.json("makers.json?v=20261128i"),
-    d3.json("data/us-canada.topo.json?v=20261128i"),
-    d3.json("data/world-110m.topo.json?v=20261128i")
+    d3.json("makers.json?v=20261128j"),
+    d3.json("data/us-canada.topo.json?v=20261128j"),
+    d3.json("data/world-110m.topo.json?v=20261128j")
   ]).then(function (res) { init(res[0], res[1], res[2]); })
     .catch(function (err) {
       console.error(err);
       wrap.insertAdjacentHTML("beforeend", '<p class="noscript">The map could not load. Please refresh.</p>');
     });
+
+  // Footer provenance: the asset stamp (one source of truth for the build) and the page's
+  // Last-Modified (GitHub Pages sets it to the deploy time), so the version line can never
+  // drift from what is actually deployed.
+  function fmtDate(input, withTime) {
+    var d = input instanceof Date ? input : new Date(input);
+    if (!d || isNaN(d.getTime())) return "";
+    try {
+      return withTime
+        ? d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })
+        : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    } catch (e) {
+      return d.toISOString().slice(0, withTime ? 16 : 10).replace("T", " ");
+    }
+  }
+  // "2026-11-26" means that date in the reader's own calendar, not UTC midnight minus hours.
+  function calendarDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value || ""));
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function showBuildInfo(dataUpdated) {
+    var vEl = document.getElementById("site-version");
+    if (vEl) {
+      var tag = document.querySelector('script[src*="map.js"]');
+      var m = tag && /[?&]v=([0-9a-z]+)/.exec(tag.getAttribute("src") || "");
+      vEl.textContent = m ? "v" + m[1] : "vdev";
+      vEl.title = "Asset version (?v= stamp in index.html)";
+    }
+    var uEl = document.getElementById("site-updated");
+    if (uEl) {
+      var deployed = new Date(document.lastModified);
+      var text = fmtDate(deployed, true);
+      if (text) {
+        uEl.dateTime = deployed.toISOString();
+        uEl.textContent = text;
+        uEl.title = "Last-Modified of this page: " + deployed.toISOString();
+      } else {
+        uEl.textContent = "unknown";
+      }
+    }
+    var dEl = document.getElementById("site-data");
+    if (dEl) {
+      var day = calendarDate(dataUpdated);
+      dEl.textContent = day ? "maker data " + fmtDate(day, false) : "maker data unknown";
+      if (day) dEl.title = "updated field in makers.json";
+    }
+  }
 
   function init(data, topo, worldTopo) {
     var makers = (data && data.makers) || [];
@@ -111,6 +158,7 @@
     });
     state.makers = makers;
     buildAttrChips(makers);
+    if (!STILL && !PRINT) showBuildInfo(data && data.updated);
     if (!STILL) initFavorites();
     state.topo = topo;
     var obj = topo.objects.usca;

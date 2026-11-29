@@ -210,6 +210,16 @@ function checks(byName) {
   add("coffee-chalkboard", "selected chip passes AA (4.5:1)", pressRatio >= 4.5, `${pressRatio}:1`);
   add("coffee-chalkboard", "a chip really is selected", board.pressedCount >= 1, board.pressedCount);
 
+  // ---- footer provenance (version + deploy time + data date) ----
+  const prov = base?.obs?.provenance || {};
+  const stampMatch = INDEX_HTML.match(/style\.css\?v=([0-9a-z]+)/);
+  const builtVersion = stampMatch ? `v${stampMatch[1]}` : null;
+  add("baseline", "footer shows the deployed version", prov.version === builtVersion, `${prov.version} vs ${builtVersion}`);
+  add("baseline", "footer shows when the page was last modified", /\d/.test(prov.updated || ""), prov.updated);
+  add("baseline", "that timestamp is machine-readable", !!prov.datetime && !isNaN(Date.parse(prov.datetime)), prov.datetime);
+  add("baseline", "footer shows the maker-data date", /maker data \w{3} \d{1,2}, \d{4}/.test(prov.data || ""), prov.data);
+  add("still", "no provenance line in the still export", byName["still"]?.obs?.provenance?.visible !== true);
+
   // ---- Coffee order ticket ----
   const tactileIndex = MAKERS.findIndex((m) => m.slug === "tactile-turn") + 1;
   const padded = (tactileIndex < 10 ? "00" : tactileIndex < 100 ? "0" : "") + tactileIndex;
@@ -392,6 +402,7 @@ function contrast(fgStr, bgStr, fallbackBg) {
   return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
 }
 
+const INDEX_HTML = await readFile(join(ROOT, "index.html"), "utf8");
 const MAKERS = JSON.parse(await readFile(join(ROOT, "makers.json"), "utf8")).makers;
 const byName = Object.fromEntries(payload.results.map((r) => [r.name, r]));
 const failures = payload.results.filter((r) => !r.ok);

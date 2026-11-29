@@ -48,6 +48,19 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
       ready: body.getAttribute("data-ready"),
       bodyClass: body.className,
       brew: body.hasAttribute("data-brew"),
+      // Footer provenance: build stamp, deploy time, maker-data date.
+      provenance: (function () {
+        var v = doc.getElementById("site-version");
+        var u = doc.getElementById("site-updated");
+        var m = doc.getElementById("site-data");
+        return {
+          visible: !!(v && v.getClientRects().length),
+          version: v ? v.textContent.trim() : null,
+          updated: u ? u.textContent.trim() : null,
+          datetime: u ? u.getAttribute("datetime") : null,
+          data: m ? m.textContent.trim() : null
+        };
+      })(),
       view: body.getAttribute("data-view"),
       pins: doc.querySelectorAll("g.pin").length,
       pinsShown: doc.querySelectorAll("g.pin:not(.hidden)").length,
