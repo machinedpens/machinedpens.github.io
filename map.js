@@ -89,9 +89,9 @@
   var state = { makers: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], countryFilters: [], listFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", view: "home", focusCountry: null };
 
   Promise.all([
-    d3.json("makers.json?v=20261128j"),
-    d3.json("data/us-canada.topo.json?v=20261128j"),
-    d3.json("data/world-110m.topo.json?v=20261128j")
+    d3.json("makers.json?v=20261128k"),
+    d3.json("data/us-canada.topo.json?v=20261128k"),
+    d3.json("data/world-110m.topo.json?v=20261128k")
   ]).then(function (res) { init(res[0], res[1], res[2]); })
     .catch(function (err) {
       console.error(err);
@@ -105,11 +105,16 @@
     var d = input instanceof Date ? input : new Date(input);
     if (!d || isNaN(d.getTime())) return "";
     try {
+      // Explicit fields, not dateStyle/timeStyle: Chrome throws "Invalid option" when a
+      // style is combined with timeZoneName, and the zone is the whole point here.
       return withTime
-        ? d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })
+        ? d.toLocaleString(undefined, {
+            year: "numeric", month: "short", day: "numeric",
+            hour: "numeric", minute: "2-digit", timeZoneName: "short"
+          })
         : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
     } catch (e) {
-      return d.toISOString().slice(0, withTime ? 16 : 10).replace("T", " ");
+      return d.toISOString().slice(0, withTime ? 16 : 10).replace("T", " ") + (withTime ? " UTC" : "");
     }
   }
   // "2026-11-26" means that date in the reader's own calendar, not UTC midnight minus hours.
@@ -132,7 +137,8 @@
       if (text) {
         uEl.dateTime = deployed.toISOString();
         uEl.textContent = text;
-        uEl.title = "Last-Modified of this page: " + deployed.toISOString();
+        uEl.title = "Last-Modified of this page: " + deployed.toISOString() +
+          " (" + deployed.toISOString().slice(11, 16) + " UTC); shown in your own time zone";
       } else {
         uEl.textContent = "unknown";
       }

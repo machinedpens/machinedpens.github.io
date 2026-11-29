@@ -217,6 +217,7 @@ function checks(byName) {
   add("baseline", "footer shows the deployed version", prov.version === builtVersion, `${prov.version} vs ${builtVersion}`);
   add("baseline", "footer shows when the page was last modified", /\d/.test(prov.updated || ""), prov.updated);
   add("baseline", "that timestamp is machine-readable", !!prov.datetime && !isNaN(Date.parse(prov.datetime)), prov.datetime);
+  add("baseline", "that timestamp names its time zone", /(?:[A-Z]{2,5}|GMT[+-]\d{1,2}|UTC)$/.test(prov.updated || ""), prov.updated);
   add("baseline", "footer shows the maker-data date", /maker data \w{3} \d{1,2}, \d{4}/.test(prov.data || ""), prov.data);
   add("still", "no provenance line in the still export", byName["still"]?.obs?.provenance?.visible !== true);
 
