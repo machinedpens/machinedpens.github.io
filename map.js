@@ -89,9 +89,9 @@
   var state = { makers: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], countryFilters: [], listFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", view: "home", focusCountry: null };
 
   Promise.all([
-    d3.json("makers.json?v=20261128h"),
-    d3.json("data/us-canada.topo.json?v=20261128h"),
-    d3.json("data/world-110m.topo.json?v=20261128h")
+    d3.json("makers.json?v=20261128i"),
+    d3.json("data/us-canada.topo.json?v=20261128i"),
+    d3.json("data/world-110m.topo.json?v=20261128i")
   ]).then(function (res) { init(res[0], res[1], res[2]); })
     .catch(function (err) {
       console.error(err);
@@ -235,12 +235,25 @@
     if (usca) usca.hidden = hideChrome || state.view === "home";
     if (!hideChrome) syncDiscoverStatus();
   }
+  // A view change re-renders the whole map, so the swap reads as a jump cut. Fading the
+  // finished drawing in makes it a fade-through without a second layer.
+  function fadeMapIn() {
+    if (STILL || PRINT) return;
+    var el = svg.node();
+    if (!el || !el.classList) return;
+    el.classList.remove("view-in");
+    void el.getBoundingClientRect();
+    el.classList.add("view-in");
+    clearTimeout(fadeMapIn.t);
+    fadeMapIn.t = setTimeout(function () { el.classList.remove("view-in"); }, 240);
+  }
   function showHome() {
     state.view = "home";
     state.focusCountry = null;
     document.body.setAttribute("data-view", "home");
     closeCard(true);
     render();
+    fadeMapIn();
   }
   function showWorld() {
     state.view = "world";
@@ -248,6 +261,7 @@
     document.body.setAttribute("data-view", "world");
     closeCard(true);
     render();
+    fadeMapIn();
   }
   function showCountry(code) {
     if (!code || code === "US" || code === "CA") return showHome();
@@ -257,6 +271,7 @@
     document.body.setAttribute("data-view", "country");
     closeCard(true);
     render();
+    fadeMapIn();
   }
   function makersOnMap() {
     return state.makers.filter(function (m) {
@@ -854,6 +869,17 @@
       .attr("r", function (d) { return focusRingRadius(d, S); });
     raiseFavPins();
   }
+  // One-shot nudge on the pin that was just starred (the marker class is removed after,
+  // so re-starring replays it).
+  function settleFavPin(m) {
+    if (STILL || PRINT) return;
+    var node = svg.select('g.pin[data-id="' + m.id + '"]').node();
+    if (!node || !node.classList) return;
+    node.classList.remove("just-fav");
+    void node.getBoundingClientRect();
+    node.classList.add("just-fav");
+    setTimeout(function () { node.classList.remove("just-fav"); }, 300);
+  }
   function raiseFavPins() {
     var g = svg.select("g.pins").node();
     if (!g) return;
@@ -1118,6 +1144,7 @@
   function makerMaterials(m) { return (m && Array.isArray(m.materials)) ? m.materials : []; }
   function matchesMech(m, id) { return makerMechs(m).indexOf(id) >= 0; }
   function matchesMaterial(m, id) { return makerMaterials(m).indexOf(id) >= 0; }
+  var lastChipCounts = {};   // group:id -> last rendered count, for the "count moved" bump
   var LIST_CHIPS = [];
   function loadLists(lists) {
     state.lists = Array.isArray(lists) ? lists : [];
@@ -1300,7 +1327,18 @@
     var pct = (y - slider.min) / (slider.max - slider.min) * 100;
     slider.style.setProperty("--fill", pct + "%");
     slider.setAttribute("aria-valuetext", "Founded by " + y);
-    document.getElementById("year-value").textContent = y;
+    // Compare against what is on screen: state.year was already assigned above, so it
+    // cannot tell us whether the number actually moved.
+    var yearEl = document.getElementById("year-value");
+    if (yearEl) {
+      var yearMoved = yearEl.textContent !== String(y);
+      yearEl.textContent = y;
+      if (yearMoved) {
+        yearEl.classList.remove("tick");
+        void yearEl.offsetWidth;
+        yearEl.classList.add("tick");
+      }
+    }
     var pool = filteredMakers();
     var known = pool.filter(function (m) { return m.est_year && m.est_year <= y; }).length;
     var unknown = pool.filter(function (m) { return !m.est_year; }).length;
@@ -2127,6 +2165,7 @@
     } else {
       adoptSharedOnEdit();
       state.favorites[m.slug] = true;
+      settleFavPin(m);
       track("star/" + m.slug, m.name);
     }
     hideFavLimitNote();
@@ -2996,7 +3035,12 @@
         if (HIDE_ZERO[group] && n === 0 && !on) return "";
         shown++;
         var curated = group === "list";
-        var cls = "filter-chip" + (curated ? " chip-curated" : "") + (n === 0 ? " is-zero" : "");
+        // Bump only a count that actually moved; a freshly rendered chip list would
+        // otherwise flash every number at once.
+        var key = group + ":" + c.value;
+        var bumped = lastChipCounts[key] !== undefined && lastChipCounts[key] !== n;
+        lastChipCounts[key] = n;
+        var cls = "filter-chip" + (curated ? " chip-curated" : "") + (n === 0 ? " is-zero" : "") + (bumped ? " chip-bump" : "");
         var ico = curated ? chipIconSvg(c.icon) + " " : "";
         return '<button type="button" class="' + cls + '" data-filter-group="' + group + '" data-filter="' + c.value + '" aria-pressed="' + (on ? "true" : "false") + '">' +
           ico + escapeHtml(c.label) + ' <span class="chip-n">' + n + "</span></button>";
@@ -3105,8 +3149,14 @@
     var n = activeFilterCount();
     var badge = document.getElementById("filters-badge");
     if (badge) {
+      var had = badge.textContent;
       badge.textContent = String(n);
       badge.hidden = n === 0;
+      if (had !== String(n)) {
+        badge.classList.remove("bump");
+        void badge.offsetWidth;
+        badge.classList.add("bump");
+      }
     }
     var btn = document.getElementById("filters-btn");
     if (btn) btn.classList.toggle("has-filters", n > 0);
@@ -4019,6 +4069,25 @@
       if (wrap.contains(ev.target)) return; // handled by the svg handler
       closeCard(true);
     });
+    // The subscribe prompt rises once, the first time it comes into view. A self-removing
+    // scroll check rather than an IntersectionObserver: fewer moving parts, and it is
+    // verifiable (an IO callback cannot be observed in a headless run).
+    (function armCtaReveal() {
+      var cta = document.getElementById("subscribe");
+      if (!cta || STILL || PRINT) return;
+      function revealIfSeen() {
+        var r = cta.getBoundingClientRect();
+        var seen = r.top < window.innerHeight - 40 && r.bottom > 0;
+        if (!seen) return false;
+        cta.classList.add("cta-in");
+        window.removeEventListener("scroll", revealIfSeen);
+        window.removeEventListener("resize", revealIfSeen);
+        return true;
+      }
+      if (revealIfSeen()) return;
+      window.addEventListener("scroll", revealIfSeen, { passive: true });
+      window.addEventListener("resize", revealIfSeen);
+    })();
     var ctaBtn = document.getElementById("subscribe-btn");
     if (ctaBtn) ctaBtn.addEventListener("click", function () { track("subscribe-cta", "Subscribe CTA"); });
     var onMq = function () { if (state.active) positionCard(state.active); };

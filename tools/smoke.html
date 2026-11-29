@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Maker Map smoke scenarios</title>
-<style>body{font:13px/1.4 ui-monospace,monospace;margin:0}pre{white-space:pre-wrap;padding:12px}iframe{position:absolute;left:-9999px;width:1200px;height:900px;border:0}</style>
+<style>body{font:13px/1.4 ui-monospace,monospace;margin:0}pre{white-space:pre-wrap;padding:12px}/* On-screen but invisible: IntersectionObserver reports nothing for an iframe parked at
+   left:-9999px, which is how the CTA reveal is measured. */
+iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1;opacity:0;pointer-events:none}</style>
 </head>
 <body>
 <pre id="out">{"done":false}</pre>
@@ -323,6 +325,124 @@
       });
     } catch (e) {
       results.push({ name: "coffee-chalkboard", ok: false, error: e.message });
+    }
+
+    // ---- motion: does each interaction actually start an animation? ----
+    try {
+      ctx = await load("../index.html");
+      var md = ctx.doc, mw = ctx.win;
+      var m = {};
+      function anims(el) { return el && el.getAnimations ? el.getAnimations().length : 0; }
+
+      // (10) year pop
+      var yr = md.getElementById("year");
+      yr.value = "2014";
+      yr.dispatchEvent(new mw.Event("input", { bubbles: true }));
+      m.yearTickClass = md.getElementById("year-value").classList.contains("tick");
+      m.yearTickAnims = anims(md.getElementById("year-value"));
+      yr.value = "2026";
+      yr.dispatchEvent(new mw.Event("input", { bubbles: true }));
+      await sleep(400);
+
+      // (6) count bump + (7) active pill + (8) badge pulse, all from one chip click
+      var chip = md.querySelector("#price-chips .filter-chip");
+      chip.click();
+      await sleep(60);
+      m.badgeBumpClass = md.getElementById("filters-badge").classList.contains("bump");
+      m.badgeAnims = anims(md.getElementById("filters-badge"));
+      m.chipBump = md.querySelectorAll(".filter-chip.chip-bump").length;
+      var pill = md.querySelector(".af-chip");
+      m.pillAnims = anims(pill);
+      await sleep(500);
+
+      // (3) view fade-through
+      var worldBtn = md.getElementById("world-btn");
+      if (worldBtn) worldBtn.click();
+      await sleep(60);
+      m.viewClass = md.getElementById("map").classList.contains("view-in");
+      m.viewAnims = anims(md.getElementById("map"));
+      var usca = md.getElementById("usca-btn");
+      if (usca) usca.click();
+      await sleep(500);
+
+      // (12) card lines stagger, (4) starring settles the pin, (11) play icons
+      node = md.querySelector(".maker-btn");
+      if (node) node.click();
+      await sleep(700);
+      m.metaAnims = md.querySelector(".card-meta") ? anims(md.querySelector(".card-meta").firstElementChild) : 0;
+      var starBtn = md.getElementById("card-star");
+      var favSlug = starBtn && starBtn.getAttribute("data-slug");
+      if (starBtn) starBtn.click();
+      await sleep(60);
+      m.justFavPins = md.querySelectorAll("g.pin.just-fav").length;
+      m.favSlug = favSlug;
+      if (starBtn) starBtn.click();
+      var playBtn = md.getElementById("play");
+      if (playBtn) { playBtn.click(); await sleep(60); m.playingClass = playBtn.classList.contains("playing"); playBtn.click(); }
+      await sleep(400);
+
+      // (9) theme menu
+      var toggle = md.getElementById("theme-toggle");
+      if (toggle) { toggle.click(); await sleep(60); }
+      m.menuAnims = anims(md.getElementById("theme-menu"));
+      if (toggle) toggle.click();
+
+      // (13) empty state fade
+      var listSearch = md.getElementById("list-search");
+      listSearch.value = "zzzz-no-match";
+      listSearch.dispatchEvent(new mw.Event("input", { bubbles: true }));
+      await sleep(300);
+      m.emptyAnims = anims(md.getElementById("list-empty"));
+      m.emptyVisible = md.getElementById("list-empty").getClientRects().length > 0;
+      listSearch.value = "";
+      listSearch.dispatchEvent(new mw.Event("input", { bubbles: true }));
+      await sleep(300);
+
+      // (14) the subscribe prompt reveals once when scrolled into view
+      var ctaEl = md.getElementById("subscribe");
+      mw.scrollTo(0, md.documentElement.scrollHeight);
+      mw.dispatchEvent(new mw.Event("scroll"));
+      await sleep(400);
+      m.ctaIn = ctaEl.classList.contains("cta-in");
+      m.ctaDebug = {
+        io: typeof mw.IntersectionObserver === "function",
+        scrollY: Math.round(mw.scrollY),
+        innerH: mw.innerHeight,
+        top: Math.round(ctaEl.getBoundingClientRect().top),
+        pageH: md.documentElement.scrollHeight
+      };
+
+      results.push({ name: "motion", ok: true, obs: m });
+    } catch (e) {
+      results.push({ name: "motion", ok: false, error: e.message });
+    }
+
+    // ---- motion-in-themes: the CSS-only ambient pieces ----
+    try {
+      var themes = {};
+      await load("../index.html?mode=terminal");
+      var td = frame.contentDocument, tw = frame.contentWindow;
+      var tchip = td.querySelector("#price-chips .filter-chip");
+      if (tchip) tchip.click();
+      await sleep(80);
+      var tPressed = td.querySelector("#price-chips .filter-chip[aria-pressed='true']");
+      themes.terminalCatch = tw.getComputedStyle(tPressed, "::before").animationName;
+
+      await load("../index.html?mode=notebook");
+      var nd = frame.contentDocument, nw = frame.contentWindow;
+      themes.notebookDraw = nw.getComputedStyle(nd.querySelector(".list-title"), "::after").animationName;
+
+      await load("../index.html?mode=coffee&maker=tactile-turn");
+      var cd = frame.contentDocument, cw = frame.contentWindow;
+      themes.coffeeSteam = cw.getComputedStyle(cd.querySelector(".card-name"), "::after").animationName;
+
+      await load("../index.html?mode=default&maker=tactile-turn");
+      var xd = frame.contentDocument, xw = frame.contentWindow;
+      themes.defaultHasSteam = xw.getComputedStyle(xd.querySelector(".card-name"), "::after").animationName;
+
+      results.push({ name: "motion-themes", ok: true, obs: themes });
+    } catch (e) {
+      results.push({ name: "motion-themes", ok: false, error: e.message });
     }
 
     emit(true);

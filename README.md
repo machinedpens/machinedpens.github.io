@@ -281,6 +281,39 @@ Source templates live in the working folder, not the site: `tools/terminal.css.t
 
 **Add another theme.** Add an entry to `THEMES` in the head script (`id`, `label`, `fun: true`, and a `light` and `dark` object, each with the browser `color` and the menu swatch `sw`), add a `:root[data-theme="<id>"]` variable block plus its other mode as `:root[data-theme="<id>"][data-mode="…"]`, self-host any font in `vendor/` with its license, check all views at 390 px and desktop, run the AA audit for both modes, and bump the `?v=` letter everywhere. Default Light and Dark are never restyled by another theme.
 
+## Motion
+
+Subtle motion only: `transform` and `opacity` (never layout properties), 120–220 ms for
+feedback, one-shot over looping, and **every rule has a `prefers-reduced-motion` off-switch**
+in the same block it is defined in (the `v20261128i` block at the end of `style.css`). Default
+stays the calm theme; ambient loops are Coffee/Notebook/Terminal only.
+
+| # | Where | What moves |
+| --- | --- | --- |
+| 1 | pins, on filter change | Already existed: `.pin .body` transitions opacity + scale and `.pin.hidden` drives it |
+| 2 | pin hover | 1.5px lift on top of the existing dot-radius growth |
+| 3 | map view change | 200 ms fade-through (`#map.view-in`, added by `fadeMapIn()` in `showHome`/`showWorld`/`showCountry`) |
+| 4 | starring a maker | the pin's star pops once (`settleFavPin()`, class `just-fav`) |
+| 5 | pins, during timeline play | Already existed (same `.pin.hidden` transition as 1) |
+| 6 | filter chips | only a count that moved bumps (`.chip-bump`, tracked in `lastChipCounts`) |
+| 7 | active-filter pills | 160 ms fade + 3px rise on render |
+| 8 | Filters badge | nudges when its number changes |
+| 9 | theme menu | 140 ms scale/fade from the button's corner |
+| 10 | year readout | 160 ms scale-pop when the year changes |
+| 11 | play button | play/pause cross-fade in place (both icons absolutely stacked) |
+| 12 | card lines | 25 ms stagger, capped at 125 ms; `:not(.cf-pour)` so Coffee's pour is not fighting it |
+| 13 | empty states | 180 ms fade in |
+| 14 | subscribe prompt | rises once, the first time it is scrolled into view |
+| 15 | Notebook | section-head underline draws itself once |
+| 16 | Terminal | a ticked chip's brackets catch, like typing |
+| 17 | Coffee | a faint steam wisp over the card's name only |
+
+Notes for whoever touches this next:
+
+- **`?still=1`, the print view and `prefers-reduced-motion` are the guard rails.** `fadeMapIn`, `settleFavPin`, the brew reveal and the CTA reveal all return early in still/print; the CSS block ends with one media query that disables the lot (verified: every animation reports `none` and the map is unclipped under forced reduced motion).
+- **The CTA reveal is a self-removing scroll check, not an `IntersectionObserver`.** An IO callback never fires under headless virtual time, so the reveal could not be verified; the scroll check removes its own listeners after firing and is measurable.
+- **Tests assert that animations actually run**, not just that CSS exists: `element.getAnimations()` after each interaction (year, chip, badge, view change, card open, star, menu), and `getComputedStyle(el, "::after").animationName` for the CSS-only theme pieces. If you add motion, add it to the `motion` block in `tools/smoke.html` the same way.
+
 ## Search engines
 
 The crawl metadata is in place: `robots.txt` allows everything, `sitemap.xml` lists the root, and the head carries `<link rel="canonical">`, `og:url`/`og:type`/`og:site_name`, Twitter card tags and a `WebSite` JSON-LD block naming Machined Pens as the publisher. Every `?maker=`/`?country=` view is the same document, so the canonical points at the root for all of them.
@@ -296,12 +329,12 @@ Use Google Search Console and Bing Webmaster Tools for the real status. `site:` 
 
 Owner approval is required before any push. Show preview screenshots first and wait. Do not publish, force-push, or go live unasked.
 
-**Cache bust.** Every asset URL is versioned with `?v=YYYYMMDD` plus a letter. Current version in this folder: `20261128h`. Do not publish until the owner asks. Live remains whatever was last published until then. Same calendar day: increment the letter. New day: start at `a` (e.g. `20261127a`). Update **every** `?v=` reference in `index.html` and `map.js` together:
+**Cache bust.** Every asset URL is versioned with `?v=YYYYMMDD` plus a letter. Current version in this folder: `20261128i`. Do not publish until the owner asks. Live remains whatever was last published until then. Same calendar day: increment the letter. New day: start at `a` (e.g. `20261127a`). Update **every** `?v=` reference in `index.html` and `map.js` together:
 
 - `style.css` (this also covers the `url("vendor/…woff2?v=")` font references inside it: four IBM Plex Mono, one Architects Daughter and two Fraunces; the Fraunces preload URL in the `THEMES` list in `index.html` must match), `vendor/d3.min.js`, `vendor/topojson-client.min.js`, `vendor/qrcode-generator.js`, `vendor/fuse.min.js`, `map.js` (in `index.html`)
 - `makers.json`, `data/us-canada.topo.json`, `data/world-110m.topo.json` (in `map.js`)
 
-**Smoke test.** `node tools/smoke-test.mjs` serves this folder, loads `tools/smoke.html` in headless Chrome, and checks 135 behaviours end to end: every deep-link parameter including the forgiving and invalid cases, the address bar following chip clicks and card opens, shared-favorites links (`#fav=`) with and without a deep link, `?still=1` and the print view, the four themes, the drawer search parser (`?q=`, including a typo query), the Country chips (`?country=JP` zooms and narrows, `?country=JP,PH` covers two, `?country=japan` accepts a label, `?q=japan` and `?q=europe` now narrow), the list sort, the card layout (the Mechanism and Material labels must fit their column and clear the chips, checked in all four themes), the subscribe prompt (present, after the list, pointing at Substack `/subscribe`, hidden in `?still=1` and the print view, hidden under "No makers match", and visible in every theme), and the crawler files over HTTP (`robots.txt` allows crawling and names the sitemap; `sitemap.xml` is well-formed XML with only canonical URLs and a `lastmod` that still matches `makers.json`; canonical and `og:url` agree; the JSON-LD parses; unknown paths 404 rather than soft-200). No install step; it needs Node 18+ and Chrome or Chromium (set `CHROME=/path/to/chrome` if yours is elsewhere). Exit code 0 means all passed, 1 means a check failed, 2 means the harness itself did not finish. Run it before every publish and after adding a maker — the count assertions (`6 of 53`, `7 of 53`) are data-anchored on purpose, so adding a maker that changes a filtered count means updating the expected numbers in the check list.
+**Smoke test.** `node tools/smoke-test.mjs` serves this folder, loads `tools/smoke.html` in headless Chrome, and checks 170 behaviours end to end: every deep-link parameter including the forgiving and invalid cases, the address bar following chip clicks and card opens, shared-favorites links (`#fav=`) with and without a deep link, `?still=1` and the print view, the four themes, the drawer search parser (`?q=`, including a typo query), the Country chips (`?country=JP` zooms and narrows, `?country=JP,PH` covers two, `?country=japan` accepts a label, `?q=japan` and `?q=europe` now narrow), the list sort, the card layout (the Mechanism and Material labels must fit their column and clear the chips, checked in all four themes), the subscribe prompt (present, after the list, pointing at Substack `/subscribe`, hidden in `?still=1` and the print view, hidden under "No makers match", and visible in every theme), and the crawler files over HTTP (`robots.txt` allows crawling and names the sitemap; `sitemap.xml` is well-formed XML with only canonical URLs and a `lastmod` that still matches `makers.json`; canonical and `og:url` agree; the JSON-LD parses; unknown paths 404 rather than soft-200). No install step; it needs Node 18+ and Chrome or Chromium (set `CHROME=/path/to/chrome` if yours is elsewhere). Exit code 0 means all passed, 1 means a check failed, 2 means the harness itself did not finish. Run it before every publish and after adding a maker — the count assertions (`6 of 53`, `7 of 53`) are data-anchored on purpose, so adding a maker that changes a filtered count means updating the expected numbers in the check list.
 
 **`?still=1`.** Opens a chrome-free home map (no header, list, timeline, mode bar, nav pills, cards, or stars; labels are drawn on the map). Used to recapture `maker-map-still.png` and as the Open Graph image. Recapture it whenever US + Canada pins change (the still is the home view, 1600×1000 in the current file). Confirm the still page actually renders, with no UI chrome.
 

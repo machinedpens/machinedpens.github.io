@@ -249,6 +249,25 @@ function checks(byName) {
     });
   });
 
+  // ---- motion ----
+  const mo = byName["motion"]?.obs || {};
+  add("motion", "(10) the year pops when it changes", mo.yearTickClass === true && mo.yearTickAnims > 0, `${mo.yearTickClass}/${mo.yearTickAnims}`);
+  add("motion", "(6) only changed counts bump", mo.chipBump >= 1, mo.chipBump);
+  add("motion", "(7) active pills animate in", mo.pillAnims > 0, mo.pillAnims);
+  add("motion", "(8) the Filters badge nudges", mo.badgeBumpClass === true && mo.badgeAnims > 0, `${mo.badgeBumpClass}/${mo.badgeAnims}`);
+  add("motion", "(3) a view change fades through", mo.viewClass === true && mo.viewAnims > 0, `${mo.viewClass}/${mo.viewAnims}`);
+  add("motion", "(12) card lines stagger in", mo.metaAnims > 0, mo.metaAnims);
+  add("motion", "(4) starring settles that pin", mo.justFavPins >= 1, mo.justFavPins);
+  add("motion", "(11) play/pause cross-fades in place", mo.playingClass === true);
+  add("motion", "(9) the theme menu animates open", mo.menuAnims > 0, mo.menuAnims);
+  add("motion", "(13) empty states fade in", mo.emptyVisible === true && mo.emptyAnims > 0, `${mo.emptyVisible}/${mo.emptyAnims}`);
+  add("motion", "(14) the subscribe prompt reveals on scroll", mo.ctaIn === true, JSON.stringify(mo.ctaDebug));
+  const mt = byName["motion-themes"]?.obs || {};
+  add("motion-themes", "(16) Terminal chips catch on tick", mt.terminalCatch === "t-catch", mt.terminalCatch);
+  add("motion-themes", "(15) Notebook underline draws", mt.notebookDraw === "nb-draw", mt.notebookDraw);
+  add("motion-themes", "(17) Coffee steam over the card name", mt.coffeeSteam === "cf-card-steam", mt.coffeeSteam);
+  add("motion-themes", "(17) and stays out of other themes", mt.defaultHasSteam === "none", mt.defaultHasSteam);
+
   const act = byName["interactive-url-sync"];
   const st = act?.steps || {};
   add("interactive", "URL starts with the deep link", has(st.afterLoad, "mech=side-click"), st.afterLoad);
@@ -330,14 +349,13 @@ try { staticChecksCached = await staticChecks(port); } catch (e) {
 let payload = null;
 try {
   // Retry with a longer budget before giving up; 40+ scenarios reload the page repeatedly.
-  for (const budget of [35000, 60000]) {
+  for (const budget of [90000, 150000]) {
     const { stdout, stderr } = await runChrome(chrome, url, profile, budget);
     payload = extractPayload(stdout);
     if (payload?.done) break;
-    if (stderr && /error/i.test(stderr)) {
-      const first = stderr.split("\n").find((l) => /error/i.test(l));
-      if (first) console.error("chrome:", first.trim().slice(0, 200));
-    }
+    // Only report page-level failures; Chrome's crashpad/compositor noise is not ours.
+    const pageError = (stderr || "").split("\n").find((l) => /Uncaught|SyntaxError|ReferenceError|TypeError/.test(l));
+    if (pageError) console.error("page error:", pageError.trim().slice(0, 240));
   }
 } finally {
   server.close();
