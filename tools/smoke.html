@@ -470,6 +470,22 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
       var cd = frame.contentDocument, cw = frame.contentWindow;
       themes.coffeeSteam = cw.getComputedStyle(cd.querySelector(".card-name"), "::after").animationName;
 
+      // Regression: after the pour class is removed the card must still be fully opaque.
+      // (Removing .cf-pour used to restart the base `pop` animation from opacity 0, so the
+      // card poured in, vanished, then popped back.)
+      await sleep(1300);
+      themes.cardSettled = {
+        opacity: cw.getComputedStyle(cd.getElementById("card")).opacity,
+        pour: cd.getElementById("card").classList.contains("cf-pour"),
+        notes: cd.getElementById("card").classList.contains("cf-notes"),
+        // Rows cannot be read by opacity here (the frozen clock pins them to the 0% frame
+        // of note-in); assert the animation is attached instead.
+        rows: Array.prototype.map.call(
+          cd.querySelectorAll(".card-meta > *"),
+          function (e) { return cw.getComputedStyle(e).animationName; }
+        ).join(",")
+      };
+
       // card notes land after the pour wave, and the playing state drives the shimmer
       themes.notesAfterPour = cd.getElementById("card").classList.contains("cf-notes");
       var pbtn = cd.getElementById("play");

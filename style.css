@@ -1779,13 +1779,13 @@ body.print .thanks-leaves { display: none !important; }
    Terminal "flavor" and is optional for a simple recolor theme.
    ========================================================================== */
 @font-face { font-family: "IBM Plex Mono"; font-weight: 300; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-300-normal.woff2?v=20261128l") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-300-normal.woff2?v=20261128m") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-400-normal.woff2?v=20261128l") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-400-normal.woff2?v=20261128m") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: italic; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-400-italic.woff2?v=20261128l") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-400-italic.woff2?v=20261128m") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-600-normal.woff2?v=20261128l") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-600-normal.woff2?v=20261128m") format("woff2"); }
 
 :root[data-theme="terminal"] {
   color-scheme: dark;
@@ -2224,7 +2224,7 @@ body.print .thanks-leaves { display: none !important; }
 /* ==== Theme: Notebook (dot-grid paper, Architect handwriting). Light = blue pen on cream; Dark = fluorescent markers on black ==== */
 /* Architects Daughter, Latin subset, SIL OFL. Loads only when Notebook is on. size-adjust keeps its wide caps in step with the layout. */
 @font-face { font-family: "Architects Daughter"; font-weight: 400 700; font-style: normal; font-display: swap; size-adjust: 80%;
-  src: url("vendor/architects-daughter-latin-400-normal.woff2?v=20261128l") format("woff2"); }
+  src: url("vendor/architects-daughter-latin-400-normal.woff2?v=20261128m") format("woff2"); }
 :root[data-theme="notebook"] {
   color-scheme: light;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -2430,9 +2430,9 @@ body.print .thanks-leaves { display: none !important; }
    Decoration is limited to: a stamped roaster seal by the title (wide screens), the cup with a slow steam wisp
    (static under prefers-reduced-motion), and one faint coffee-ring on the map's ocean corner. */
 @font-face { font-family: "Fraunces"; font-weight: 600; font-style: normal; font-display: swap;
-  src: url("vendor/fraunces-latin-600-normal.woff2?v=20261128l") format("woff2"); }
+  src: url("vendor/fraunces-latin-600-normal.woff2?v=20261128m") format("woff2"); }
 @font-face { font-family: "Fraunces"; font-weight: 400; font-style: italic; font-display: swap;
-  src: url("vendor/fraunces-latin-400-italic.woff2?v=20261128l") format("woff2"); }
+  src: url("vendor/fraunces-latin-400-italic.woff2?v=20261128m") format("woff2"); }
 :root[data-theme="coffee"] {
   color-scheme: light;
   --cf-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -2717,7 +2717,7 @@ body.print .thanks-leaves { display: none !important; }
 :root[data-mode="dark"] .theme-opt[data-theme-choice="coffee"] .theme-sw { border-color: rgba(233, 168, 87, .45); --cf-sw-crease: #1a0f08; box-shadow: inset 0 0 10px rgba(233, 168, 87, .18); }
 /* ==== End Coffee ==== */
 
-/* ---- v20261128l: Coffee signature. Three surfaces, all Coffee-only.
+/* ---- v20261128m: Coffee signature. Three surfaces, all Coffee-only.
    (1) the year slider is a roast profile, (2) the card reads as an order ticket,
    (3) beans settle when you point at them. Nothing here touches other themes, adds a
    font, or changes the map-panel size. Motion is off under prefers-reduced-motion. ---- */
@@ -2796,7 +2796,7 @@ body.print .thanks-leaves { display: none !important; }
   :root[data-theme="coffee"] .maker-btn .m-lead { transition: none; }
 }
 
-/* ---- v20261128l: (3) the brew-in reveal, (5) chalkboard Filters drawer in dark,
+/* ---- v20261128m: (3) the brew-in reveal, (5) chalkboard Filters drawer in dark,
    and the rest of (4): the list's bean markers lean when you point at a row. ---- */
 
 /* (3) One pour-over pass over the map on first paint. map.js sets body[data-brew] once
@@ -2854,7 +2854,7 @@ body.still.cf-brew #map, body.print.cf-brew #map { animation: none; }
 :root[data-theme="coffee"][data-mode="dark"] .filter-panel .drawer-title { color: var(--ink); }
 :root[data-theme="coffee"][data-mode="dark"] .filter-panel .sheet-handle { background: rgba(241, 237, 228, .35); }
 
-/* ---- v20261128l: subtle motion, all 17 items. Only transform/opacity animate; every
+/* ---- v20261128m: subtle motion, all 17 items. Only transform/opacity animate; every
    rule is off under prefers-reduced-motion at the bottom of this block.
    (1) pins fading on filter changes and (5) on timeline play already existed:
    `.pin .body` transitions opacity + scale and `.pin.hidden` drives it. ---- */
@@ -2965,7 +2965,7 @@ body.still.cf-brew #map, body.print.cf-brew #map { animation: none; }
   :root[data-theme="coffee"] .card-name::after { animation: none !important; opacity: 0; }
 }
 
-/* ---- v20261128l: coffee-craft motion. All Coffee-only; nothing here changes .map-panel
+/* ---- v20261128m: coffee-craft motion. All Coffee-only; nothing here changes .map-panel
    geometry, and every continuous/decorative animation is off under reduced motion.
    (1) crema ripple + steam on pins, (2) bean-hopper drop, (3) set-down mug + roast bloom,
    (4) card stamp + tasting notes, (5) timeline ticks/shimmer, (6) café-menu wipe. ---- */
@@ -3038,6 +3038,14 @@ body.cf-warming #cf-roast stop { animation: roast-bloom 700ms ease-out both; }
   0% { transform: scale(1.05); }
   100% { transform: scale(1); }
 }
+/* The pour already owns the card's entrance in Coffee. Leaving the base `pop` on .card
+   means every change to the animation list (adding .cf-pour, then removing it) RESTARTS
+   pop from opacity 0 — the card poured in, then blinked out and popped back. Measured:
+   opacity 0 at t=900ms. So Coffee drops pop and lets the pour be the entrance. */
+:root[data-theme="coffee"] .card { animation: none; }
+/* Rows stay hidden until the wave lands, so the tasting notes arrive once instead of
+   being visible during the pour and then re-fading from zero (a flicker). */
+:root[data-theme="coffee"] .card.cf-pour .card-meta > * { opacity: 0; }
 :root[data-theme="coffee"] .card.cf-notes::before { animation: band-press 180ms ease-out both; }
 @keyframes note-in {
   0% { opacity: 0; transform: translateY(3px); }

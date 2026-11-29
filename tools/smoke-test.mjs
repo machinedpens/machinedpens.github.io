@@ -291,6 +291,9 @@ function checks(byName) {
   add("motion-themes", "(17) Coffee steam over the card name", mt.coffeeSteam === "cf-card-steam", mt.coffeeSteam);
   add("motion-themes", "(17) and stays out of other themes", mt.defaultHasSteam === "none", mt.defaultHasSteam);
   add("motion-themes", "(4) card notes land after the pour", mt.notesAfterPour === true);
+  add("motion-themes", "(4) the card stays visible once the pour ends", mt.cardSettled?.opacity === "1", JSON.stringify(mt.cardSettled));
+  add("motion-themes", "(4) the pour class is cleared", mt.cardSettled?.pour === false);
+  add("motion-themes", "(4) tasting-note rows carry the note animation", mt.cardSettled?.rows && mt.cardSettled.rows.split(",").every((n) => n === "note-in"), mt.cardSettled?.rows);
   add("motion-themes", "(5) playing sets the shimmer state", mt.isPlaying === true);
   add("motion-themes", "(5) the year glows while playing", mt.yearGlow === "year-glow", mt.yearGlow);
   add("motion-themes", "(5) the track shimmers while playing", mt.trackShimmer === "track-shimmer", mt.trackShimmer);
