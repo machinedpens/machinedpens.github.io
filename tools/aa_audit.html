@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>aa</title>
+<style>body{margin:0}iframe{position:fixed;top:0;left:0;width:1280px;height:1000px;border:0;z-index:-1;opacity:0;pointer-events:none}</style>
+</head>
+<body>
+<pre id="out">{"done":false}</pre>
+<iframe id="f"></iframe>
+<script>
+/* Contrast probe for tools/aa_audit.js. Measures real computed colours against the first
+   opaque ancestor background, in three states: closed, card open, Filters drawer open. */
+(function () {
+  var frame = document.getElementById("f");
+  var out = document.getElementById("out");
+  var MODE = new URLSearchParams(location.search).get("mode") || "coffee";
+  var results = { done: false, mode: MODE, states: [] };
+
+  function parseColor(str) {
+    var m = String(str || "").match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    var p = m[1].split(",").map(function (n) { return parseFloat(n); });
+    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+  }
+  function lum(c) {
+    function f(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+  }
+  function ratio(fg, bg) {
+    var a = lum(fg), b = lum(bg);
+    var hi = Math.max(a, b), lo = Math.min(a, b);
+    return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+  }
+  function over(fg, bg) {   // composite a translucent foreground onto its background
+    var a = fg.a;
+    return { r: fg.r * a + bg.r * (1 - a), g: fg.g * a + bg.g * (1 - a), b: fg.b * a + bg.b * (1 - a), a: 1 };
+  }
+  function bgOf(el, win) {
+    var node = el;
+    while (node && node.nodeType === 1) {
+      var c = parseColor(win.getComputedStyle(node).backgroundColor);
+      if (c && c.a >= 0.5) return c;
+      node = node.parentElement;
+    }
+    var bodyBg = parseColor(win.getComputedStyle(win.document.body).backgroundColor);
+    return bodyBg && bodyBg.a > 0 ? bodyBg : { r: 255, g: 255, b: 255, a: 1 };
+  }
+  function describe(el) {
+    if (!el) return "?";
+    if (el.id) return "#" + el.id;
+    var cls = (el.className && el.className.baseVal !== undefined) ? el.className.baseVal : el.className;
+    return el.tagName.toLowerCase() + (cls ? "." + String(cls).split(/\s+/).filter(Boolean).slice(0, 2).join(".") : "");
+  }
+  function audit(win, label) {
+    var doc = win.document, fails = [], checked = 0;
+    var els = doc.querySelectorAll("body *");
+    Array.prototype.forEach.call(els, function (el) {
+      if (el.closest(".theme-defs") || el.closest("#map svg")) return;  // SVG labels are not text runs here
+      if (!el.getClientRects().length) return;
+      var own = Array.prototype.some.call(el.childNodes, function (n) {
+        return n.nodeType === 3 && n.textContent.trim().length > 1;
+      });
+      if (!own) return;
+      var cs = win.getComputedStyle(el);
+      if (cs.visibility === "hidden" || parseFloat(cs.opacity) < 0.15) return;
+      var fg = parseColor(cs.color);
+      if (!fg) return;
+      var bg = bgOf(el, win);
+      if (fg.a < 1) fg = over(fg, bg);
+      var size = parseFloat(cs.fontSize) || 16;
+      var weight = parseInt(cs.fontWeight, 10) || 400;
+      var large = size >= 18.66 || (size >= 14 && weight >= 700);
+      var need = large ? 3 : 4.5;
+      var got = ratio(fg, bg);
+      checked++;
+      if (got + 0.005 < need) {
+        fails.push({
+          state: label, el: describe(el), text: el.textContent.trim().slice(0, 40),
+          ratio: got, need: need, size: Math.round(size * 10) / 10, weight: weight
+        });
+      }
+    });
+    results.states.push({ state: label, checked: checked, failures: fails.length, worst: fails.slice(0, 8) });
+  }
+
+  function load(url) {
+    return new Promise(function (resolve) {
+      frame.addEventListener("load", function () { resolve(); }, { once: true });
+      frame.src = url;
+    });
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function ready(win) {
+    return new Promise(function (resolve, reject) {
+      var t0 = Date.now();
+      (function poll() {
+        if (win.document.body && win.document.body.getAttribute("data-ready") === "1") return resolve();
+        if (Date.now() - t0 > 15000) return reject(new Error("not ready"));
+        setTimeout(poll, 80);
+      })();
+    });
+  }
+
+  (async function run() {
+    try {
+      await load("../index.html?mode=" + MODE);
+      var win = frame.contentWindow, doc = frame.contentDocument;
+      await ready(win);
+      await sleep(400);
+      audit(win, "page");
+
+      var maker = doc.querySelector(".maker-btn");
+      if (maker) { maker.click(); await sleep(700); }
+      audit(win, "card");
+
+      var close = doc.getElementById("card-close");
+      if (close) close.click();
+      var fb = doc.getElementById("filters-btn");
+      if (fb) fb.click();
+      await sleep(400);
+      var chip = doc.querySelector("#mech-chips .filter-chip, #price-chips .filter-chip");
+      if (chip) chip.click();
+      await sleep(400);
+      audit(win, "drawer");
+      results.done = true;
+    } catch (e) {
+      results.error = e.message;
+      results.done = true;
+    }
+    out.textContent = JSON.stringify(results);
+  })();
+})();
+</script>
+</body>
+</html>

@@ -48,6 +48,25 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
       ready: body.getAttribute("data-ready"),
       bodyClass: body.className,
       brew: body.hasAttribute("data-brew"),
+      craft: {
+        cremaRings: doc.querySelectorAll("g.pin .crema-ring").length,
+        steamWisps: doc.querySelectorAll("g.pin .pin-steam-wisp").length,
+        activeCrema: doc.querySelectorAll("g.pin.active .crema-ring").length,
+        activeSteam: (function () {
+          var w = doc.querySelector("g.pin.active .pin-steam-wisp");
+          return w ? getComputedStyle(w).animationName : null;
+        })(),
+        cremaOnDefault: (function () {
+          var c = doc.querySelector("g.pin .crema-ring");
+          return c ? getComputedStyle(c).display : null;
+        })(),
+        hops: 0, listWipe: false,
+        listWipe: !!(doc.getElementById("maker-list") || {}).classList &&
+          doc.getElementById("maker-list").classList.contains("cf-wipe"),
+        playing: doc.body.classList.contains("is-playing"),
+        notes: !!(doc.getElementById("card") || {}).classList &&
+          doc.getElementById("card").classList.contains("cf-notes")
+      },
       // Footer provenance: build stamp, deploy time, maker-data date.
       provenance: (function () {
         var v = doc.getElementById("site-version");
@@ -364,6 +383,7 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
       m.badgeBumpClass = md.getElementById("filters-badge").classList.contains("bump");
       m.badgeAnims = anims(md.getElementById("filters-badge"));
       m.chipBump = md.querySelectorAll(".filter-chip.chip-bump").length;
+      m.hops = md.querySelectorAll("g.pin.pin-hop").length;
       var pill = md.querySelector(".af-chip");
       m.pillAnims = anims(pill);
       await sleep(500);
@@ -406,6 +426,7 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
       listSearch.dispatchEvent(new mw.Event("input", { bubbles: true }));
       await sleep(300);
       m.emptyAnims = anims(md.getElementById("list-empty"));
+      m.listWipe = md.getElementById("maker-list").classList.contains("cf-wipe");
       m.emptyVisible = md.getElementById("list-empty").getClientRects().length > 0;
       listSearch.value = "";
       listSearch.dispatchEvent(new mw.Event("input", { bubbles: true }));
@@ -449,9 +470,27 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
       var cd = frame.contentDocument, cw = frame.contentWindow;
       themes.coffeeSteam = cw.getComputedStyle(cd.querySelector(".card-name"), "::after").animationName;
 
+      // card notes land after the pour wave, and the playing state drives the shimmer
+      themes.notesAfterPour = cd.getElementById("card").classList.contains("cf-notes");
+      var pbtn = cd.getElementById("play");
+      if (pbtn) {
+        pbtn.click();
+        await sleep(120);
+        themes.isPlaying = cd.body.classList.contains("is-playing");
+        themes.yearGlow = cw.getComputedStyle(cd.getElementById("year-value")).animationName;
+        themes.trackShimmer = cw.getComputedStyle(cd.querySelector(".slider-wrap"), "::after").animationName;
+        pbtn.click();
+      }
+
       await load("../index.html?mode=default&maker=tactile-turn");
       var xd = frame.contentDocument, xw = frame.contentWindow;
       themes.defaultHasSteam = xw.getComputedStyle(xd.querySelector(".card-name"), "::after").animationName;
+      // entering Coffee should set down the mug and bloom the roast
+      xd.documentElement.setAttribute("data-family", "coffee");
+      xd.documentElement.setAttribute("data-theme", "coffee");
+      await sleep(80);
+      themes.warming = xd.body.classList.contains("cf-warming");
+      themes.defaultCrema = xw.getComputedStyle(xd.querySelector("g.pin .crema-ring") || xd.body).display;
 
       results.push({ name: "motion-themes", ok: true, obs: themes });
     } catch (e) {

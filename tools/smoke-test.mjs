@@ -221,6 +221,16 @@ function checks(byName) {
   add("baseline", "footer shows the maker-data date", /maker data \w{3} \d{1,2}, \d{4}/.test(prov.data || ""), prov.data);
   add("still", "no provenance line in the still export", byName["still"]?.obs?.provenance?.visible !== true);
 
+  // ---- Coffee craft motion (ripple, steam, hopper, wipe, notes) ----
+  const craft = byName["coffee-ticket"]?.obs?.craft || {};
+  add("coffee-ticket", "(1) every pin carries a crema ring", craft.cremaRings > 40, craft.cremaRings);
+  add("coffee-ticket", "(1) two steam wisps per pin", craft.steamWisps === craft.cremaRings * 2, `${craft.steamWisps} vs ${craft.cremaRings * 2}`);
+  add("coffee-ticket", "(1) the open card's pin has the ring", craft.activeCrema === 1, craft.activeCrema);
+  add("coffee-ticket", "(1) the active pin steams", craft.activeSteam === "steam-rise", craft.activeSteam);
+  const plainCraft = byName["default-ticket-hidden"]?.obs?.craft || {};
+  add("default-ticket-hidden", "(1) rings/steam hidden outside Coffee", plainCraft.cremaOnDefault === "none", plainCraft.cremaOnDefault);
+
+
   // ---- Coffee order ticket ----
   const tactileIndex = MAKERS.findIndex((m) => m.slug === "tactile-turn") + 1;
   const padded = (tactileIndex < 10 ? "00" : tactileIndex < 100 ? "0" : "") + tactileIndex;
@@ -271,6 +281,8 @@ function checks(byName) {
   add("motion", "(4) starring settles that pin", mo.justFavPins >= 1, mo.justFavPins);
   add("motion", "(11) play/pause cross-fades in place", mo.playingClass === true);
   add("motion", "(9) the theme menu animates open", mo.menuAnims > 0, mo.menuAnims);
+  add("motion", "(2) reappearing pins get the hopper drop", mo.hops >= 1, mo.hops);
+  add("motion", "(6) the list wipes when it re-renders", mo.listWipe === true, mo.listWipe);
   add("motion", "(13) empty states fade in", mo.emptyVisible === true && mo.emptyAnims > 0, `${mo.emptyVisible}/${mo.emptyAnims}`);
   add("motion", "(14) the subscribe prompt reveals on scroll", mo.ctaIn === true, JSON.stringify(mo.ctaDebug));
   const mt = byName["motion-themes"]?.obs || {};
@@ -278,6 +290,11 @@ function checks(byName) {
   add("motion-themes", "(15) Notebook underline draws", mt.notebookDraw === "nb-draw", mt.notebookDraw);
   add("motion-themes", "(17) Coffee steam over the card name", mt.coffeeSteam === "cf-card-steam", mt.coffeeSteam);
   add("motion-themes", "(17) and stays out of other themes", mt.defaultHasSteam === "none", mt.defaultHasSteam);
+  add("motion-themes", "(4) card notes land after the pour", mt.notesAfterPour === true);
+  add("motion-themes", "(5) playing sets the shimmer state", mt.isPlaying === true);
+  add("motion-themes", "(5) the year glows while playing", mt.yearGlow === "year-glow", mt.yearGlow);
+  add("motion-themes", "(5) the track shimmers while playing", mt.trackShimmer === "track-shimmer", mt.trackShimmer);
+  add("motion-themes", "(3) entering Coffee warms the map in", mt.warming === true, mt.warming);
 
   const act = byName["interactive-url-sync"];
   const st = act?.steps || {};

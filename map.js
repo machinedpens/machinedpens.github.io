@@ -89,9 +89,9 @@
   var state = { makers: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], countryFilters: [], listFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", view: "home", focusCountry: null };
 
   Promise.all([
-    d3.json("makers.json?v=20261128k"),
-    d3.json("data/us-canada.topo.json?v=20261128k"),
-    d3.json("data/world-110m.topo.json?v=20261128k")
+    d3.json("makers.json?v=20261128l"),
+    d3.json("data/us-canada.topo.json?v=20261128l"),
+    d3.json("data/world-110m.topo.json?v=20261128l")
   ]).then(function (res) { init(res[0], res[1], res[2]); })
     .catch(function (err) {
       console.error(err);
@@ -630,6 +630,7 @@
       .append("circle").attr("class", "ring").attr("r", S.ring);
     body.append("circle").attr("class", "dot").attr("r", S.dot);
     addBean(body, S.dot);
+    addPinExtras(body, S);
     if (!STILL) {
       var mark = body.append("g").attr("class", "star-mark");
       mark.append("path").attr("class", "star-border")
@@ -696,6 +697,25 @@
       "A" + rx.toFixed(2) + "," + ry.toFixed(2) + " -32 1 0 " + pt(-rx, 0) + "Z";
     var crease = "M" + pt(-rx * 0.74, ry * 0.12) + "C" + pt(-rx * 0.25, -ry * 0.55) + " " + pt(rx * 0.25, ry * 0.55) + " " + pt(rx * 0.74, -ry * 0.12);
     return { body: body, crease: crease };
+  }
+  // Two wisps rising from a pin, in pin-local coordinates (the pin group is translated).
+  function steamPath(side, r) {
+    var x = (side * r).toFixed(2);
+    var up = (r * 2.1).toFixed(2);
+    var wob = (r * 0.55).toFixed(2);
+    return "M" + x + "," + (-r * 1.2).toFixed(2) +
+      "c" + wob + ",-" + (r * 0.7).toFixed(2) + " -" + wob + ",-" + (r * 1.1).toFixed(2) + " 0,-" + up;
+  }
+  // Crema ring + steam wisps. Kept in one place because pins are drawn by more than one
+  // path (renderDetailed for the home map, drawMakerPins for country zooms); CSS shows
+  // these in Coffee only.
+  function addPinExtras(body, S) {
+    if (STILL) return;
+    body.append("circle").attr("class", "crema-ring").attr("r", S.dot * 1.9);
+    var steam = body.append("g").attr("class", "pin-steam").attr("aria-hidden", "true");
+    [-0.62, 0.62].forEach(function (side, i) {
+      steam.append("path").attr("class", "pin-steam-wisp w" + (i + 1)).attr("d", steamPath(side, S.dot));
+    });
   }
   function addBean(sel, r) {
     var b = beanPaths(r), g = sel.append("g").attr("class", "bean-g").attr("aria-hidden", "true");
@@ -894,6 +914,7 @@
       .append("circle").attr("class", "ring").attr("r", S.ring);
     body.append("circle").attr("class", "dot").attr("r", S.dot);
     addBean(body, S.dot);
+    addPinExtras(body, S);
     if (!STILL) {
       var mark = body.append("g").attr("class", "star-mark");
       mark.append("path").attr("class", "star-border")
@@ -1419,6 +1440,14 @@
 
   function applyYear() {
     var full = state.year >= MAX_YEAR;
+    // Only pins that were hidden and are visible again get the hopper drop, so a plain
+    // re-render of 44 already-visible pins does not animate the whole map.
+    var reappeared = [];
+    svg.selectAll("g.pin").each(function (d) {
+      var hid = isHidden(d.m);
+      if (!this.__hopHidden && hid) this.__hopHidden = true;
+      else if (this.__hopHidden && !hid) { this.__hopHidden = false; reappeared.push(this); }
+    });
     svg.selectAll("g.pin")
       .classed("hidden", function (d) { return isHidden(d.m); })
       .classed("faded", function (d) { return !isHidden(d.m) && !d.m.est_year && !full; })
@@ -1447,6 +1476,24 @@
     if (state.active && isHidden(state.active)) closeCard(true);
     updateListEmpty();
     syncFilterUI();
+
+    // 10ms per pin, capped at 240ms, so a big reveal still settles quickly.
+    if (reappeared.length && !STILL && !PRINT &&
+        !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      reappeared.forEach(function (node, i) {
+        node.classList.remove("pin-hop");
+        void node.getBoundingClientRect();
+        node.style.setProperty("--hop-delay", Math.min(i * 10, 240) + "ms");
+        node.classList.add("pin-hop");
+      });
+      clearTimeout(applyYear.hopTimer);
+      applyYear.hopTimer = setTimeout(function () {
+        reappeared.forEach(function (node) {
+          node.classList.remove("pin-hop");
+          node.style.removeProperty("--hop-delay");
+        });
+      }, 900);
+    }
   }
 
   function togglePlay() {
@@ -1455,6 +1502,7 @@
     var y = +slider.value >= MAX_YEAR ? state.minYear : +slider.value;
     setYear(y);
     playBtn.classList.add("playing");
+    document.body.classList.add("is-playing");
     playBtn.setAttribute("aria-label", "Pause timeline");
     state.playing = setInterval(function () {
       var next = state.year + 1;
@@ -1466,6 +1514,7 @@
   function stopPlay() {
     clearInterval(state.playing); state.playing = null;
     playBtn.classList.remove("playing");
+    document.body.classList.remove("is-playing");
     playBtn.setAttribute("aria-label", "Play timeline");
   }
 
@@ -1700,14 +1749,19 @@
   }
   // Coffee only: restart the one-shot "pour" reveal on every card open (CSS does the rest; off under reduced motion).
   var pourTimer = null;
+  var pourNoteTimer = null;
   function pourCard() {
     if (document.documentElement.getAttribute("data-theme") !== "coffee") return;
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     card.classList.remove("cf-pour");
     void card.offsetWidth;
     card.classList.add("cf-pour");
+    card.classList.remove("cf-notes");
     clearTimeout(pourTimer);
+    clearTimeout(pourNoteTimer);
     pourTimer = setTimeout(function () { card.classList.remove("cf-pour"); }, 700);
+    // The wave lands at ~420ms; the stamp and the tasting notes follow it.
+    pourNoteTimer = setTimeout(function () { card.classList.add("cf-notes"); }, 400);
   }
   function link(href, text, primary) {
     var a = document.createElement("a");
@@ -1922,6 +1976,14 @@
     else appendGroupedList(root, makers);
     applyYear();
     syncListActive();
+    var listPanel = document.getElementById("maker-list");
+    if (listPanel && !STILL && !PRINT) {
+      listPanel.classList.remove("cf-wipe");
+      void listPanel.offsetWidth;
+      listPanel.classList.add("cf-wipe");
+      clearTimeout(buildList.wipeTimer);
+      buildList.wipeTimer = setTimeout(function () { listPanel.classList.remove("cf-wipe"); }, 520);
+    }
     deepUrlSoon();
   }
   function setListSort(mode) {
@@ -4144,6 +4206,26 @@
     })();
     var ctaBtn = document.getElementById("subscribe-btn");
     if (ctaBtn) ctaBtn.addEventListener("click", function () { track("subscribe-cta", "Subscribe CTA"); });
+    // Entering Coffee warms the map in: the ocean-corner ring is set down and the roast
+    // gradient blooms. Driven off the root attributes the head script already writes, so the
+    // picker code stays untouched.
+    if (window.MutationObserver && !STILL && !PRINT) {
+      var rootEl = document.documentElement;
+      var warm = new MutationObserver(function (records) {
+        var entered = records.some(function (r) {
+          return (r.attributeName === "data-theme" || r.attributeName === "data-family") &&
+            rootEl.getAttribute("data-theme") === "coffee";
+        });
+        if (!entered) return;
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        document.body.classList.remove("cf-warming");
+        void document.body.offsetWidth;
+        document.body.classList.add("cf-warming");
+        clearTimeout(warm.timer);
+        warm.timer = setTimeout(function () { document.body.classList.remove("cf-warming"); }, 1000);
+      });
+      warm.observe(rootEl, { attributes: true, attributeFilter: ["data-theme", "data-family"] });
+    }
     var onMq = function () { if (state.active) positionCard(state.active); };
     if (mqMobile.addEventListener) mqMobile.addEventListener("change", onMq); else mqMobile.addListener(onMq);
   }
