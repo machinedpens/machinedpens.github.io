@@ -89,9 +89,9 @@
   var state = { makers: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], countryFilters: [], listFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", view: "home", focusCountry: null };
 
   Promise.all([
-    d3.json("makers.json?v=20261128e"),
-    d3.json("data/us-canada.topo.json?v=20261128e"),
-    d3.json("data/world-110m.topo.json?v=20261128e")
+    d3.json("makers.json?v=20261128f"),
+    d3.json("data/us-canada.topo.json?v=20261128f"),
+    d3.json("data/world-110m.topo.json?v=20261128f")
   ]).then(function (res) { init(res[0], res[1], res[2]); })
     .catch(function (err) {
       console.error(err);

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One URL on purpose: the map, the list and every ?maker= / ?country= view are the same
+     document, rendered by map.js from makers.json. Listing query-string variants would
+     only add duplicate URLs. Update <lastmod> when the maker data changes. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://machinedpens.github.io/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

@@ -26,7 +26,9 @@ const MIME = {
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
   ".svg": "image/svg+xml",
-  ".woff2": "font/woff2"
+  ".woff2": "font/woff2",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8"
 };
 
 function findChrome() {
@@ -236,11 +238,60 @@ function checks(byName) {
   return checks;
 }
 
+const ROOT_URL = "https://machinedpens.github.io/";
+
+/* Files crawlers read before any JavaScript runs: they cannot be checked in the iframe
+   harness, so they are checked over HTTP here. */
+async function staticChecks(port) {
+  const base = `http://127.0.0.1:${port}`;
+  const out = [];
+  const add = (desc, ok, detail) => out.push({ scenario: "static", desc, ok: !!ok, detail });
+  async function get(path) {
+    const res = await fetch(base + path);
+    return { status: res.status, body: await res.text(), type: res.headers.get("content-type") || "" };
+  }
+  const robots = await get("/robots.txt");
+  add("robots.txt is served", robots.status === 200, robots.status);
+  add("robots.txt allows crawling", /^\s*User-agent:\s*\*/im.test(robots.body) && /^\s*Allow:\s*\//im.test(robots.body));
+  add("robots.txt points at the sitemap", robots.body.includes(`${ROOT_URL}sitemap.xml`));
+  add("robots.txt has no blanket disallow", !/^\s*Disallow:\s*\/?\s*$/im.test(robots.body));
+
+  const sitemap = await get("/sitemap.xml");
+  add("sitemap.xml is served", sitemap.status === 200, sitemap.status);
+  add("sitemap.xml is XML", /xml/.test(sitemap.type), sitemap.type);
+  add("sitemap.xml is well formed", /^<\?xml/.test(sitemap.body.trim()) && sitemap.body.includes("</urlset>"));
+  add("sitemap.xml lists the site root", sitemap.body.includes(`<loc>${ROOT_URL}</loc>`));
+  const locs = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  add("sitemap.xml lists only canonical URLs", locs.every((u) => !u.includes("?")), locs.join(" "));
+  const makersUpdated = JSON.parse(await readFile(join(ROOT, "makers.json"), "utf8")).updated;
+  const lastmod = (sitemap.body.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1];
+  add("sitemap lastmod matches makers.json updated", lastmod === makersUpdated, `${lastmod} vs ${makersUpdated}`);
+
+  const index = await get("/");
+  add("no noindex directive", !/name=["']robots["'][^>]*noindex/i.test(index.body));
+  add("canonical points at the site root", index.body.includes(`<link rel="canonical" href="${ROOT_URL}">`));
+  add("og:url matches the canonical", index.body.includes(`<meta property="og:url" content="${ROOT_URL}">`));
+  add("twitter card is declared", /name="twitter:card"/.test(index.body));
+  const jsonld = (index.body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1];
+  let parsed = null;
+  try { parsed = JSON.parse(jsonld); } catch { /* left null */ }
+  add("JSON-LD is valid JSON", !!parsed);
+  add("JSON-LD describes the site", parsed?.["@type"] === "WebSite" && parsed?.url === ROOT_URL, parsed?.["@type"]);
+
+  const missing = await fetch(`${base}/definitely-not-a-page`);
+  add("unknown paths 404 rather than soft-200", missing.status === 404, missing.status);
+  return out;
+}
+
 const { server, port } = await serve();
 const chrome = findChrome();
 const profile = mkdtempSync(join(tmpdir(), "map-smoke-"));
 const url = `http://127.0.0.1:${port}/tools/smoke.html`;
 
+let staticChecksCached = [];
+try { staticChecksCached = await staticChecks(port); } catch (e) {
+  staticChecksCached = [{ scenario: "static", desc: "static file checks ran", ok: false, detail: e.message }];
+}
 let payload = null;
 try {
   // Retry with a longer budget before giving up; 40+ scenarios reload the page repeatedly.
@@ -271,7 +322,7 @@ if (!payload.done) {
 const byName = Object.fromEntries(payload.results.map((r) => [r.name, r]));
 const failures = payload.results.filter((r) => !r.ok);
 if (!payload.done) failures.push({ name: "harness", error: "did not finish every scenario under the time budget" });
-const results = checks(byName);
+const results = checks(byName).concat(await staticChecksCached);
 const failed = results.filter((c) => !c.ok);
 
 const green = (s) => `\x1b[32m${s}\x1b[0m`;
