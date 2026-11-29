@@ -1399,15 +1399,25 @@ body[data-view="world"] .legend { display: none; }
 }
 .list-panel .untagged-note { padding: 0; margin: 0 0 12px; border: 0; }
 /* Mechanism and material tags on a maker card */
-.card-attrs { margin: 10px 0 0; display: grid; gap: 6px; }
-.attr-row { display: flex; align-items: baseline; gap: 8px; }
+/* Two columns sized by content: the label column is as wide as its widest label, so the
+   word can never be overrun by the chips. A fixed 66px was narrower than "Mechanism"
+   renders (76px), which pushed the text underneath the first tag. `display: contents`
+   keeps the markup as rows while the label and tags land in the shared columns. */
+.card-attrs {
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 8px; row-gap: 6px;
+  align-items: baseline;
+}
+.attr-row { display: contents; }
 .attr-k {
-  flex: none; width: 66px;
+  min-width: 66px; white-space: nowrap;
   font-size: 10.5px; font-weight: 700;
   letter-spacing: .08em; text-transform: uppercase;
   color: var(--ink-3);
 }
-.attr-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.attr-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
 .attr-tag {
   margin: 0; padding: 1px 8px;
   border: 1px solid var(--line); border-radius: 999px;
@@ -1728,13 +1738,13 @@ body.print .thanks-leaves { display: none !important; }
    Terminal "flavor" and is optional for a simple recolor theme.
    ========================================================================== */
 @font-face { font-family: "IBM Plex Mono"; font-weight: 300; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-300-normal.woff2?v=20261128c") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-300-normal.woff2?v=20261128d") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-400-normal.woff2?v=20261128c") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-400-normal.woff2?v=20261128d") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: italic; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-400-italic.woff2?v=20261128c") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-400-italic.woff2?v=20261128d") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-600-normal.woff2?v=20261128c") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-600-normal.woff2?v=20261128d") format("woff2"); }
 
 :root[data-theme="terminal"] {
   color-scheme: dark;
@@ -2048,7 +2058,7 @@ body.print .thanks-leaves { display: none !important; }
 :root[data-theme="terminal"] .untagged-note::before { content: "// "; }
 :root[data-theme="terminal"] .list-panel .untagged-note { border: 0; }
 :root[data-theme="terminal"] .attr-tags { gap: 2px 1.4ch; }
-:root[data-theme="terminal"] .attr-k { color: var(--ink-3); font-weight: 400; font-size: 12px; letter-spacing: 0; text-transform: lowercase; width: 74px; }
+:root[data-theme="terminal"] .attr-k { color: var(--ink-3); font-weight: 400; font-size: 12px; letter-spacing: 0; text-transform: lowercase; min-width: 74px; }
 :root[data-theme="terminal"] .attr-k::after { content: ":"; }
 :root[data-theme="terminal"] .attr-tag { border: 0; background: transparent; padding: 0; font-size: 12px; font-weight: 400; color: var(--t-blue); }
 :root[data-theme="terminal"] .attr-tag::before { content: "["; color: var(--ink-3); margin-right: .15ch; }
@@ -2173,7 +2183,7 @@ body.print .thanks-leaves { display: none !important; }
 /* ==== Theme: Notebook (dot-grid paper, Architect handwriting). Light = blue pen on cream; Dark = fluorescent markers on black ==== */
 /* Architects Daughter, Latin subset, SIL OFL. Loads only when Notebook is on. size-adjust keeps its wide caps in step with the layout. */
 @font-face { font-family: "Architects Daughter"; font-weight: 400 700; font-style: normal; font-display: swap; size-adjust: 80%;
-  src: url("vendor/architects-daughter-latin-400-normal.woff2?v=20261128c") format("woff2"); }
+  src: url("vendor/architects-daughter-latin-400-normal.woff2?v=20261128d") format("woff2"); }
 :root[data-theme="notebook"] {
   color-scheme: light;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -2379,9 +2389,9 @@ body.print .thanks-leaves { display: none !important; }
    Decoration is limited to: a stamped roaster seal by the title (wide screens), the cup with a slow steam wisp
    (static under prefers-reduced-motion), and one faint coffee-ring on the map's ocean corner. */
 @font-face { font-family: "Fraunces"; font-weight: 600; font-style: normal; font-display: swap;
-  src: url("vendor/fraunces-latin-600-normal.woff2?v=20261128c") format("woff2"); }
+  src: url("vendor/fraunces-latin-600-normal.woff2?v=20261128d") format("woff2"); }
 @font-face { font-family: "Fraunces"; font-weight: 400; font-style: italic; font-display: swap;
-  src: url("vendor/fraunces-latin-400-italic.woff2?v=20261128c") format("woff2"); }
+  src: url("vendor/fraunces-latin-400-italic.woff2?v=20261128d") format("woff2"); }
 :root[data-theme="coffee"] {
   color-scheme: light;
   --cf-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -2521,7 +2531,7 @@ body.print .thanks-leaves { display: none !important; }
 :root[data-theme="coffee"] .card-meta .loc::before, :root[data-theme="coffee"] .card-meta .founded .k, :root[data-theme="coffee"] .card-meta .price .k, :root[data-theme="coffee"] .card-meta .pen .k, :root[data-theme="coffee"] .attr-k {
   font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cf-label); }
 :root[data-theme="coffee"] .card-attrs { margin-top: 8px; gap: 7px; }
-:root[data-theme="coffee"] .attr-k { width: 98px; }
+:root[data-theme="coffee"] .attr-k { min-width: 98px; }
 :root[data-theme="coffee"] .attr-tag { border-radius: 2px; border: 1px solid var(--cf-kraft-line); background-color: var(--cf-kraft); background-image: var(--cf-grain); color: var(--ink);
   font-weight: 700; box-shadow: 0 1px 0 rgba(34, 21, 13, .12); }
 :root[data-theme="coffee"] .attr-mech .attr-tag { background: var(--accent); color: var(--cf-on-accent); border-color: transparent; }

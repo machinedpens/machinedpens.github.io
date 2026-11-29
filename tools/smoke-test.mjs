@@ -188,6 +188,18 @@ function checks(byName) {
   add("theme-notebook-dark", "Notebook dark applies", byName["theme-notebook-dark"]?.obs?.themeFamily === "notebook" && byName["theme-notebook-dark"]?.obs?.themeMode === "dark", byName["theme-notebook-dark"]?.obs?.themeFamily + "/" + byName["theme-notebook-dark"]?.obs?.themeMode);
   add("theme-coffee", "Coffee theme applies", byName["theme-coffee"]?.obs?.themeFamily === "coffee", byName["theme-coffee"]?.obs?.themeFamily);
 
+  // ---- card attribute rows: the label must fit and must not run under the tags ----
+  // Regression: .attr-k had a fixed 66px width while "Mechanism" renders 76px wide, so the
+  // word slid underneath the "Bolt action" chip. Checked in every theme that restyles it.
+  ["card-default", "card-coffee", "card-terminal", "card-notebook"].forEach(function (sc) {
+    const rows = byName[sc]?.obs?.attrRows || [];
+    add(sc, "card shows a Mechanism row", rows.some((r) => r.label === "Mechanism"), rows.map((r) => r.label).join(","));
+    rows.forEach(function (r) {
+      add(sc, `"${r.label}" label text fits its box`, !r.overflowsBox, `${r.textW}px text in ${r.boxW}px box`);
+      add(sc, `"${r.label}" label clears the tags`, !r.coversTag, `label ends ${r.textRight}, first tag starts ${r.tagLeft}`);
+    });
+  });
+
   const act = byName["interactive-url-sync"];
   const st = act?.steps || {};
   add("interactive", "URL starts with the deep link", has(st.afterLoad, "mech=side-click"), st.afterLoad);
@@ -215,7 +227,8 @@ const url = `http://127.0.0.1:${port}/tools/smoke.html`;
 
 let payload = null;
 try {
-  for (const budget of [25000, 45000]) {
+  // Retry with a longer budget before giving up; 40+ scenarios reload the page repeatedly.
+  for (const budget of [35000, 60000]) {
     const { stdout, stderr } = await runChrome(chrome, url, profile, budget);
     payload = extractPayload(stdout);
     if (payload?.done) break;
@@ -229,13 +242,19 @@ try {
   rmSync(profile, { recursive: true, force: true });
 }
 
-if (!payload || !payload.done) {
-  console.error("\nHarness did not finish. Serve the folder and open tools/smoke.html to debug.\n");
+if (!payload) {
+  console.error("\nHarness produced no output. Serve the folder and open tools/smoke.html to debug.\n");
   process.exit(2);
+}
+if (!payload.done) {
+  // Report what did complete rather than throwing the run away: a partial result still
+  // says which scenarios broke.
+  console.error(`\nHarness stopped early: ${payload.results.length} scenarios completed.\n`);
 }
 
 const byName = Object.fromEntries(payload.results.map((r) => [r.name, r]));
 const failures = payload.results.filter((r) => !r.ok);
+if (!payload.done) failures.push({ name: "harness", error: "did not finish every scenario under the time budget" });
 const results = checks(byName);
 const failed = results.filter((c) => !c.ok);
 

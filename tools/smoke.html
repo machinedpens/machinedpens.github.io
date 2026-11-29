@@ -76,6 +76,23 @@
       themeMode: doc.documentElement.getAttribute("data-mode"),
       search: win.location.search,
       hash: win.location.hash,
+      // Card "Mechanism"/"Material" rows: the label sits in a fixed column and the tags
+      // begin after it. If the label's text is wider than its box, it runs under the chips.
+      attrRows: Array.prototype.slice.call(doc.querySelectorAll(".attr-row")).map(function (row) {
+        var k = row.querySelector(".attr-k");
+        var firstTag = row.querySelector(".attr-tag");
+        if (!k || !firstTag) return null;
+        var kb = k.getBoundingClientRect(), tb = firstTag.getBoundingClientRect();
+        return {
+          label: k.textContent.trim(),
+          boxW: Math.round(kb.width),
+          textW: k.scrollWidth,
+          textRight: Math.round(kb.left + k.scrollWidth),
+          tagLeft: Math.round(tb.left),
+          overflowsBox: k.scrollWidth > k.clientWidth + 1,
+          coversTag: kb.left + k.scrollWidth > tb.left + 0.5
+        };
+      }).filter(Boolean),
       mapRendered: !!(root && root.querySelector("path")) || doc.querySelectorAll("svg#map path").length > 0
     };
   }
@@ -141,7 +158,11 @@
     { name: "print", url: "../index.html?print=1" },
     { name: "theme-terminal", url: "../index.html?mode=terminal" },
     { name: "theme-notebook-dark", url: "../index.html?mode=notebook-dark" },
-    { name: "theme-coffee", url: "../index.html?mode=coffee" }
+    { name: "theme-coffee", url: "../index.html?mode=coffee" },
+    { name: "card-default", url: "../index.html?maker=tactile-turn" },
+    { name: "card-coffee", url: "../index.html?mode=coffee&maker=tactile-turn" },
+    { name: "card-terminal", url: "../index.html?mode=terminal&maker=tactile-turn" },
+    { name: "card-notebook", url: "../index.html?mode=notebook&maker=tactile-turn" }
   ];
 
   function emit(done) {
