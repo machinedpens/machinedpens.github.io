@@ -84,9 +84,9 @@
   var state = { makers: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], listFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", listCountry: "", view: "home", focusCountry: null };
 
   Promise.all([
-    d3.json("makers.json?v=20261128a"),
-    d3.json("data/us-canada.topo.json?v=20261128a"),
-    d3.json("data/world-110m.topo.json?v=20261128a")
+    d3.json("makers.json?v=20261128b"),
+    d3.json("data/us-canada.topo.json?v=20261128b"),
+    d3.json("data/world-110m.topo.json?v=20261128b")
   ]).then(function (res) { init(res[0], res[1], res[2]); })
     .catch(function (err) {
       console.error(err);
@@ -1482,6 +1482,7 @@
     if (state.playing) stopPlay();
     state.active = m;
     state.returnFocus = fromEl || null;
+    deepMakerPending = null;
     var nameEl = document.getElementById("card-name");
     nameEl.innerHTML = "";
     nameEl.appendChild(document.createTextNode(m.name));
@@ -1589,6 +1590,7 @@
     d3.selectAll(".maker-row").classed("is-active", false);
     var back = state.returnFocus;
     state.active = null; state.returnFocus = null;
+    deepMakerPending = null;
     deepUrlSoon();
     if (!silent && back && document.activeElement && card.contains(document.activeElement)) back.focus();
   }
@@ -3273,6 +3275,7 @@
         clearFacetFilters();
         applyFilters();
       }
+      deepMakerPending = link.maker.slug;
       focusMaker(link.maker);
     }
     track("opened-deep-link", "Opened deep link");
@@ -3282,6 +3285,10 @@
   // Keep the address bar equal to the view, so any state a reader reaches by clicking
   // can be copied and shared. Uses replaceState: no history entries, back button intact.
   var deepReady = false;
+  // A ?maker= link opens its card inside a setTimeout (focusMaker waits for a scroll), so
+  // the first sync can run before state.active exists. Remembering the slug keeps the
+  // parameter in the URL instead of stripping it in that window.
+  var deepMakerPending = null;
   function deepUrlNow() {
     if (!deepReady || STILL || PRINT) return;
     var url;
@@ -3294,7 +3301,8 @@
     });
     var searchEl = document.getElementById("filter-search");
     if (searchEl && searchEl.value.trim()) params.set("q", searchEl.value.trim());
-    if (state.active) params.set("maker", state.active.slug);
+    var makerSlug = state.active ? state.active.slug : deepMakerPending;
+    if (makerSlug) params.set("maker", makerSlug);
     if (state.listSort && state.listSort !== "state") params.set("sort", state.listSort);
     if (state.listCountry) params.set("country", state.listCountry);
     if (state.year != null && +state.year !== MAX_YEAR) params.set("year", String(state.year));

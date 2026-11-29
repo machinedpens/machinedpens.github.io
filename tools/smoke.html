@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maker Map smoke scenarios</title>
+<style>body{font:13px/1.4 ui-monospace,monospace;margin:0}pre{white-space:pre-wrap;padding:12px}iframe{position:absolute;left:-9999px;width:1200px;height:900px;border:0}</style>
+</head>
+<body>
+<pre id="out">{"done":false}</pre>
+<iframe id="f" src="about:blank" title="scenario frame"></iframe>
+<script>
+/* Runs fixed scenarios against ../index.html and reports what the page looks like
+   after each load. Assertions live in tools/smoke-test.mjs; this file only observes.
+   Opened directly in a browser it also works, if the folder is served over HTTP. */
+(function () {
+  var READY_TIMEOUT = 12000;
+  var results = [];
+  var frame = document.getElementById("f");
+  var out = document.getElementById("out");
+
+  function text(root, sel) {
+    var el = root.querySelector(sel);
+    return el ? el.textContent.replace(/\s+/g, " ").trim() : null;
+  }
+  function pressedChips(doc) {
+    return Array.prototype.slice.call(doc.querySelectorAll(".filter-chip[aria-pressed='true']"))
+      .map(function (el) { return el.getAttribute("data-filter") || el.textContent.trim(); });
+  }
+  function sortPressed(doc) {
+    return Array.prototype.slice.call(doc.querySelectorAll(".list-sort-btn[aria-pressed='true']"))
+      .map(function (el) { return el.getAttribute("data-sort"); });
+  }
+  function rowNames(doc, n) {
+    return Array.prototype.slice.call(doc.querySelectorAll("#list .m-name")).slice(0, n)
+      .map(function (el) { return el.textContent.trim(); });
+  }
+  function hidden(doc, sel) {
+    var el = doc.querySelector(sel);
+    if (!el) return null;
+    return !!(el.hidden || el.getClientRects().length === 0);
+  }
+  function observe(doc, win) {
+    var body = doc.body;
+    var root = doc.getElementById("map");
+    return {
+      ready: body.getAttribute("data-ready"),
+      bodyClass: body.className,
+      view: body.getAttribute("data-view"),
+      pins: doc.querySelectorAll("g.pin").length,
+      pinsShown: doc.querySelectorAll("g.pin:not(.hidden)").length,
+      drawerCount: text(doc, "#drawer-count"),
+      badge: text(doc, "#filters-badge"),
+      activeChips: pressedChips(doc),
+      chipNumbers: (function () {
+        var out = {};
+        Array.prototype.forEach.call(doc.querySelectorAll("#price-chips .filter-chip, #mech-chips .filter-chip, #material-chips .filter-chip, #type-chips .filter-chip"), function (el) {
+          var n = el.querySelector(".chip-n");
+          out[el.getAttribute("data-filter")] = n ? n.textContent.trim() : null;
+        });
+        return out;
+      })(),
+      cardOpen: !hidden(doc, "#card"),
+      cardName: text(doc, "#card-name"),
+      cardMeta: text(doc, "#card-meta"),
+      year: text(doc, "#year-value"),
+      listCountry: (doc.getElementById("list-country") || {}).value || null,
+      sortPressed: sortPressed(doc),
+      firstRows: rowNames(doc, 3),
+      listVisible: !hidden(doc, "#maker-list"),
+      printVisible: !hidden(doc, "#print-list"),
+      discoverVisible: !hidden(doc, "#discover-bar"),
+      favBanner: !hidden(doc, "#fav-banner"),
+      favCount: (text(doc, "#fav-count") || ""),
+      themeFamily: doc.documentElement.getAttribute("data-family"),
+      themeMode: doc.documentElement.getAttribute("data-mode"),
+      search: win.location.search,
+      hash: win.location.hash,
+      mapRendered: !!(root && root.querySelector("path")) || doc.querySelectorAll("svg#map path").length > 0
+    };
+  }
+  function waitReady(win, doc) {
+    return new Promise(function (resolve, reject) {
+      var start = Date.now();
+      (function poll() {
+        if (doc.body && doc.body.getAttribute("data-ready") === "1") return resolve();
+        if (Date.now() - start > READY_TIMEOUT) return reject(new Error("page never became ready"));
+        setTimeout(poll, 60);
+      })();
+    });
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function navigate(url) {
+    return new Promise(function (resolve) {
+      frame.addEventListener("load", function () { resolve(); }, { once: true });
+      frame.src = url;
+    });
+  }
+  // Navigate, wait for init(), then let the 200 ms URL debounce settle.
+  async function load(url) {
+    await navigate(url);
+    var win = frame.contentWindow, doc = frame.contentDocument;
+    await waitReady(win, doc);
+    await sleep(900);
+    return { win: win, doc: doc };
+  }
+
+  var SCENARIOS = [
+    { name: "baseline", url: "../index.html" },
+    { name: "deep-mech", url: "../index.html?mech=side-click" },
+    { name: "deep-combo", url: "../index.html?mat=titanium&mech=side-click&price=under-250" },
+    { name: "deep-price-composite", url: "../index.html?price=under-250" },
+    { name: "deep-maker-us", url: "../index.html?maker=autmog" },
+    { name: "deep-maker-jp", url: "../index.html?maker=araki-f-machine" },
+    { name: "deep-maker-bad", url: "../index.html?maker=no-such-maker" },
+    { name: "deep-values-bad", url: "../index.html?mech=zzz&mat=qqq" },
+    { name: "deep-alias-keys", url: "../index.html?mechanism=side-click&material=titanium" },
+    { name: "deep-forgiving", url: "../index.html?mech=Side%20Click" },
+    { name: "deep-query", url: "../index.html?q=fountain%20under%20100" },
+    { name: "deep-query-ambiguous", url: "../index.html?q=pp%20top%2010" },
+    { name: "deep-query-mech", url: "../index.html?q=bolt%20titanium" },
+    { name: "deep-query-material-synonym", url: "../index.html?q=zirc" },
+    { name: "deep-query-typo", url: "../index.html?q=fountian%20pens%20over%20250" },
+    { name: "deep-year", url: "../index.html?year=2015" },
+    { name: "deep-sort-country", url: "../index.html?sort=price&country=US" },
+    { name: "shared-favorites", url: "../index.html#fav=autmog,spoke-design" },
+    { name: "shared-favorites-plus-filter", url: "../index.html?mech=side-click#fav=autmog,spoke-design" },
+    { name: "still", url: "../index.html?still=1" },
+    { name: "still-ignores-deep-link", url: "../index.html?still=1&mech=side-click" },
+    { name: "print", url: "../index.html?print=1" },
+    { name: "theme-terminal", url: "../index.html?mode=terminal" },
+    { name: "theme-notebook-dark", url: "../index.html?mode=notebook-dark" },
+    { name: "theme-coffee", url: "../index.html?mode=coffee" }
+  ];
+
+  function emit(done) {
+    out.textContent = JSON.stringify({ done: done, results: results }, null, 1);
+  }
+
+  async function run() {
+    var i, sc, ctx;
+    for (i = 0; i < SCENARIOS.length; i++) {
+      sc = SCENARIOS[i];
+      try {
+        ctx = await load(sc.url);
+        results.push({ name: sc.name, url: sc.url, ok: true, obs: observe(ctx.doc, ctx.win) });
+      } catch (e) {
+        results.push({ name: sc.name, url: sc.url, ok: false, error: e.message });
+      }
+      emit(false);
+    }
+
+    // Interactive: does the address bar follow clicks, and does Reset undo a deep link?
+    try {
+      ctx = await load("../index.html?mech=side-click");
+      var doc = ctx.doc, win = ctx.win;
+      var steps = { afterLoad: win.location.search };
+      var priceChip = doc.querySelector("#price-chips .filter-chip");
+      steps.priceChipLabel = priceChip ? priceChip.textContent.trim() : null;
+      if (priceChip) priceChip.click();
+      await sleep(700);
+      steps.afterChip = win.location.search;
+      var makerBtn = doc.querySelector(".maker-btn");
+      steps.makerLabel = makerBtn ? (makerBtn.querySelector(".m-name") || {}).textContent : null;
+      if (makerBtn) makerBtn.click();
+      await sleep(700);
+      steps.afterMakerClick = win.location.search;
+      steps.cardOpen = !hidden(doc, "#card");
+      var closeBtn = doc.getElementById("card-close");
+      if (closeBtn) closeBtn.click();
+      await sleep(700);
+      steps.afterClose = win.location.search;
+      var resetBtn = doc.getElementById("filters-reset");
+      if (resetBtn) resetBtn.click();
+      await sleep(700);
+      steps.afterReset = win.location.search;
+      steps.badgeAfterReset = text(doc, "#filters-badge");
+      steps.countAfterReset = text(doc, "#drawer-count");
+      results.push({ name: "interactive-url-sync", url: "../index.html?mech=side-click", ok: true, steps: steps });
+    } catch (e) {
+      results.push({ name: "interactive-url-sync", ok: false, error: e.message });
+    }
+
+    emit(true);
+  }
+
+  run().catch(function (e) {
+    results.push({ name: "harness", ok: false, error: e.message });
+    emit(true);
+  });
+})();
+</script>
+</body>
+</html>

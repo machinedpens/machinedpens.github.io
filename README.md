@@ -271,10 +271,12 @@ Source templates live in the working folder, not the site: `tools/terminal.css.t
 
 Owner approval is required before any push. Show preview screenshots first and wait. Do not publish, force-push, or go live unasked.
 
-**Cache bust.** Every asset URL is versioned with `?v=YYYYMMDD` plus a letter. Current version in this folder: `20261128a`. Do not publish until the owner asks. Live remains whatever was last published until then. Same calendar day: increment the letter. New day: start at `a` (e.g. `20261127a`). Update **every** `?v=` reference in `index.html` and `map.js` together:
+**Cache bust.** Every asset URL is versioned with `?v=YYYYMMDD` plus a letter. Current version in this folder: `20261128b`. Do not publish until the owner asks. Live remains whatever was last published until then. Same calendar day: increment the letter. New day: start at `a` (e.g. `20261127a`). Update **every** `?v=` reference in `index.html` and `map.js` together:
 
 - `style.css` (this also covers the `url("vendor/…woff2?v=")` font references inside it: four IBM Plex Mono, one Architects Daughter and two Fraunces; the Fraunces preload URL in the `THEMES` list in `index.html` must match), `vendor/d3.min.js`, `vendor/topojson-client.min.js`, `vendor/qrcode-generator.js`, `vendor/fuse.min.js`, `map.js` (in `index.html`)
 - `makers.json`, `data/us-canada.topo.json`, `data/world-110m.topo.json` (in `map.js`)
+
+**Smoke test.** `node tools/smoke-test.mjs` serves this folder, loads `tools/smoke.html` in headless Chrome, and checks 62 behaviours end to end: every deep-link parameter including the forgiving and invalid cases, the address bar following chip clicks and card opens, shared-favorites links (`#fav=`) with and without a deep link, `?still=1` and the print view, the four themes, the drawer search parser (`?q=`, including a typo query), and the list sort and country filter. No install step; it needs Node 18+ and Chrome or Chromium (set `CHROME=/path/to/chrome` if yours is elsewhere). Exit code 0 means all passed, 1 means a check failed, 2 means the harness itself did not finish. Run it before every publish and after adding a maker — the count assertions (`6 of 53`, `7 of 53`) are data-anchored on purpose, so adding a maker that changes a filtered count means updating the expected numbers in the check list.
 
 **`?still=1`.** Opens a chrome-free home map (no header, list, timeline, mode bar, nav pills, cards, or stars; labels are drawn on the map). Used to recapture `maker-map-still.png` and as the Open Graph image. Recapture it whenever US + Canada pins change (the still is the home view, 1600×1000 in the current file). Confirm the still page actually renders, with no UI chrome.
 

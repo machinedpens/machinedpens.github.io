@@ -1,0 +1,238 @@
+#!/usr/bin/env node
+/* Smoke test for the Maker Map.
+ *
+ * Serves this folder over HTTP, runs tools/smoke.html in headless Chrome, and checks
+ * the observations against what the site is supposed to do. No dependencies: it needs
+ * Node 18+ and a Chrome/Chromium binary (set CHROME=/path/to/chrome to override).
+ *
+ *   node tools/smoke-test.mjs
+ *
+ * Exit code 0 means every check passed. Run this before every publish.
+ */
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { execFile } from "node:child_process";
+import { tmpdir } from "node:os";
+import { extname, join, normalize, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = normalize(join(dirname(fileURLToPath(import.meta.url)), ".."));
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".woff2": "font/woff2"
+};
+
+function findChrome() {
+  const candidates = [
+    process.env.CHROME,
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser"
+  ].filter(Boolean);
+  const hit = candidates.find((p) => existsSync(p));
+  if (!hit) {
+    console.error("No Chrome found. Set CHROME=/path/to/chrome and re-run.");
+    process.exit(2);
+  }
+  return hit;
+}
+
+function serve() {
+  const server = createServer(async (req, res) => {
+    const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    const file = normalize(join(ROOT, path === "/" ? "/index.html" : path));
+    if (!file.startsWith(ROOT)) { res.writeHead(403).end("nope"); return; }
+    try {
+      const body = await readFile(file);
+      res.writeHead(200, { "content-type": MIME[extname(file)] || "application/octet-stream" });
+      res.end(body);
+    } catch {
+      res.writeHead(404).end("not found");
+    }
+  });
+  return new Promise((resolve) => {
+    server.listen(0, "127.0.0.1", () => resolve({ server, port: server.address().port }));
+  });
+}
+
+function runChrome(chrome, url, profile, budget) {
+  const args = [
+    "--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
+    "--hide-scrollbars", "--mute-audio", "--window-size=1280,1000",
+    `--user-data-dir=${profile}`, `--virtual-time-budget=${budget}`, "--dump-dom", url
+  ];
+  return new Promise((resolve, reject) => {
+    execFile(chrome, args, { maxBuffer: 64 * 1024 * 1024, timeout: 180000 }, (err, stdout, stderr) => {
+      if (err && !stdout) return reject(new Error(err.message.split("\n")[0]));
+      resolve({ stdout, stderr });
+    });
+  });
+}
+
+function extractPayload(dom) {
+  const m = dom.match(/<pre id="out">([\s\S]*?)<\/pre>/);
+  if (!m) return null;
+  let text = m[1];
+  const entities = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
+  text = text.replace(/&(?:amp|lt|gt|quot|#39);/g, (k) => entities[k]);
+  try { return JSON.parse(text); } catch { return null; }
+}
+
+const has = (haystack, needle) => String(haystack || "").includes(needle);
+const is = (a, b) => String(a) === String(b);
+
+/* Each check: [description, boolean, optional detail] */
+function checks(byName) {
+  const checks = [];
+  const add = (scenario, desc, ok, detail) => checks.push({ scenario, desc, ok: !!ok, detail });
+  const badge = (n) => { const s = byName[n]; return s && s.obs ? s.obs.badge : undefined; };
+  const count = (n) => { const s = byName[n]; return s && s.obs ? s.obs.drawerCount : undefined; };
+  const chips = (n) => { const s = byName[n]; return s && s.obs ? s.obs.activeChips : []; };
+
+  const base = byName["baseline"];
+  add("baseline", "page reaches init (data-ready=1)", base?.obs?.ready === "1");
+  add("baseline", "map SVG renders", base?.obs?.mapRendered);
+  add("baseline", "drawer reports all 53 makers", base?.obs?.drawerCount === "53 of 53 makers", base?.obs?.drawerCount);
+  add("baseline", "no filter badge", is(badge("baseline"), "0"), badge("baseline"));
+  add("baseline", "no card open on load", base?.obs?.cardOpen === false);
+  add("baseline", "list panel visible", base?.obs?.listVisible === true);
+  add("baseline", "discover bar visible", base?.obs?.discoverVisible === true);
+  add("baseline", "unfiltered URL stays clean", base?.obs?.search === "", base?.obs?.search);
+
+  add("deep-mech", "one chip ticked", is(badge("deep-mech"), "1"), badge("deep-mech"));
+  add("deep-mech", "side-click chip is on", chips("deep-mech").includes("side-click"), chips("deep-mech").join(","));
+  add("deep-mech", "count narrows to 6 of 53", count("deep-mech") === "6 of 53 makers", count("deep-mech"));
+
+  add("deep-mech", "drawer chip numbers agree (side-click = 6)", (byName["deep-mech"]?.obs?.chipNumbers || {})["side-click"] === "6", (byName["deep-mech"]?.obs?.chipNumbers || {})["side-click"]);
+  add("deep-combo", "three params -> 4 chips", is(badge("deep-combo"), "4"), badge("deep-combo"));
+  add("deep-combo", "combo count is 6 of 53", count("deep-combo") === "6 of 53 makers", count("deep-combo"));
+  add("deep-combo", "material chip count agrees (titanium = 6)", (byName["deep-combo"]?.obs?.chipNumbers || {})["titanium"] === "6", (byName["deep-combo"]?.obs?.chipNumbers || {})["titanium"]);
+
+  add("deep-price-composite", "under-250 expands to 2 tiers", is(badge("deep-price-composite"), "2"), badge("deep-price-composite"));
+
+  add("deep-maker-us", "card opens", byName["deep-maker-us"]?.obs?.cardOpen === true);
+  add("deep-maker-us", "card is Autmog", has(byName["deep-maker-us"]?.obs?.cardName, "Autmog"), byName["deep-maker-us"]?.obs?.cardName);
+  add("deep-maker-us", "US maker stays on home view", byName["deep-maker-us"]?.obs?.view === "home", byName["deep-maker-us"]?.obs?.view);
+  add("deep-maker-us", "URL keeps the maker param", has(byName["deep-maker-us"]?.obs?.search, "maker=autmog"), byName["deep-maker-us"]?.obs?.search);
+
+  add("deep-maker-jp", "Japan maker zooms to country view", byName["deep-maker-jp"]?.obs?.view === "country", byName["deep-maker-jp"]?.obs?.view);
+  add("deep-maker-jp", "card opens for Araki", has(byName["deep-maker-jp"]?.obs?.cardName, "Araki"), byName["deep-maker-jp"]?.obs?.cardName);
+
+  add("deep-maker-bad", "unknown maker opens no card", byName["deep-maker-bad"]?.obs?.cardOpen === false);
+  add("deep-maker-bad", "unknown maker leaves filters alone", is(badge("deep-maker-bad"), "0"));
+
+  add("deep-values-bad", "junk values are ignored", is(badge("deep-values-bad"), "0"), badge("deep-values-bad"));
+  add("deep-values-bad", "junk values do not empty the map", count("deep-values-bad") === "53 of 53 makers", count("deep-values-bad"));
+
+  add("deep-alias-keys", "alias keys mechanism=/material= work", is(badge("deep-alias-keys"), "2"), badge("deep-alias-keys"));
+  add("deep-forgiving", "spaces/case normalise", is(badge("deep-forgiving"), "1"), badge("deep-forgiving"));
+
+  add("deep-query", "?q= ticks chips", is(badge("deep-query"), "2"), badge("deep-query"));
+  add("deep-query", "?q= narrows to 7 of 53", count("deep-query") === "7 of 53 makers", count("deep-query"));
+  add("deep-query-ambiguous", "ambiguous list query ticks nothing", is(badge("deep-query-ambiguous"), "0"), badge("deep-query-ambiguous"));
+  add("deep-query-ambiguous", "ambiguous list query stays in the URL", has(byName["deep-query-ambiguous"]?.obs?.search, "q="), byName["deep-query-ambiguous"]?.obs?.search);
+
+  add("deep-query-mech", "search ticks mechanism + material", is(badge("deep-query-mech"), "2"), badge("deep-query-mech"));
+  add("deep-query-material-synonym", "single synonym ticks one chip", is(badge("deep-query-material-synonym"), "1"), badge("deep-query-material-synonym"));
+  add("deep-query-typo", "typo still ticks Fountain + Over $250", is(badge("deep-query-typo"), "2"), badge("deep-query-typo"));
+
+  add("deep-year", "year param moves the timeline", byName["deep-year"]?.obs?.year === "2015", byName["deep-year"]?.obs?.year);
+  add("deep-sort-country", "country select is US", byName["deep-sort-country"]?.obs?.listCountry === "US", byName["deep-sort-country"]?.obs?.listCountry);
+  add("deep-sort-country", "price sort is active", (byName["deep-sort-country"]?.obs?.sortPressed || []).includes("price"), (byName["deep-sort-country"]?.obs?.sortPressed || []).join(","));
+  add("deep-sort-country", "list reorders vs baseline", JSON.stringify(byName["deep-sort-country"]?.obs?.firstRows) !== JSON.stringify(base?.obs?.firstRows), JSON.stringify(byName["deep-sort-country"]?.obs?.firstRows));
+
+  add("shared-favorites", "shared-favorites banner shows", byName["shared-favorites"]?.obs?.favBanner === true);
+  add("shared-favorites", "hash survives", has(byName["shared-favorites"]?.obs?.hash, "fav=autmog"), byName["shared-favorites"]?.obs?.hash);
+  add("shared-favorites-plus-filter", "hash survives alongside a deep link", has(byName["shared-favorites-plus-filter"]?.obs?.hash, "fav=autmog"), byName["shared-favorites-plus-filter"]?.obs?.hash);
+  add("shared-favorites-plus-filter", "deep link still applies", is(badge("shared-favorites-plus-filter"), "1"), badge("shared-favorites-plus-filter"));
+
+  add("still", "body is marked still", has(byName["still"]?.obs?.bodyClass, "still"), byName["still"]?.obs?.bodyClass);
+  add("still", "chrome is hidden", byName["still"]?.obs?.discoverVisible === false);
+  add("still", "list is hidden", byName["still"]?.obs?.listVisible === false);
+  add("still", "map still draws", byName["still"]?.obs?.mapRendered === true);
+  add("still-ignores-deep-link", "deep links ignored in still mode", is(badge("still-ignores-deep-link"), "0"), badge("still-ignores-deep-link"));
+
+  add("print", "body is marked print", has(byName["print"]?.obs?.bodyClass, "print"), byName["print"]?.obs?.bodyClass);
+  add("print", "list is hidden in print view", byName["print"]?.obs?.listVisible === false);
+
+  add("theme-terminal", "Terminal theme applies", byName["theme-terminal"]?.obs?.themeFamily === "terminal", byName["theme-terminal"]?.obs?.themeFamily);
+  add("theme-notebook-dark", "Notebook dark applies", byName["theme-notebook-dark"]?.obs?.themeFamily === "notebook" && byName["theme-notebook-dark"]?.obs?.themeMode === "dark", byName["theme-notebook-dark"]?.obs?.themeFamily + "/" + byName["theme-notebook-dark"]?.obs?.themeMode);
+  add("theme-coffee", "Coffee theme applies", byName["theme-coffee"]?.obs?.themeFamily === "coffee", byName["theme-coffee"]?.obs?.themeFamily);
+
+  const act = byName["interactive-url-sync"];
+  const st = act?.steps || {};
+  add("interactive", "URL starts with the deep link", has(st.afterLoad, "mech=side-click"), st.afterLoad);
+  add("interactive", "clicking a chip writes to the URL", has(st.afterChip, "price="), st.afterChip);
+  add("interactive", "chip click keeps the original chip", has(st.afterChip, "mech=side-click"), st.afterChip);
+  add("interactive", "opening a card writes maker=", has(st.afterMakerClick, "maker="), st.afterMakerClick);
+  add("interactive", "card really opened", st.cardOpen === true);
+  add("interactive", "closing the card removes maker=", !has(st.afterClose, "maker="), st.afterClose);
+  add("interactive", "Reset clears the URL", st.afterReset === "" || st.afterReset === "?", st.afterReset);
+  add("interactive", "Reset clears the badge", is(st.badgeAfterReset, "0"), st.badgeAfterReset);
+  add("interactive", "Reset restores 53 of 53", st.countAfterReset === "53 of 53 makers", st.countAfterReset);
+
+  return checks;
+}
+
+const { server, port } = await serve();
+const chrome = findChrome();
+const profile = mkdtempSync(join(tmpdir(), "map-smoke-"));
+const url = `http://127.0.0.1:${port}/tools/smoke.html`;
+
+let payload = null;
+try {
+  for (const budget of [25000, 45000]) {
+    const { stdout, stderr } = await runChrome(chrome, url, profile, budget);
+    payload = extractPayload(stdout);
+    if (payload?.done) break;
+    if (stderr && /error/i.test(stderr)) {
+      const first = stderr.split("\n").find((l) => /error/i.test(l));
+      if (first) console.error("chrome:", first.trim().slice(0, 200));
+    }
+  }
+} finally {
+  server.close();
+  rmSync(profile, { recursive: true, force: true });
+}
+
+if (!payload || !payload.done) {
+  console.error("\nHarness did not finish. Serve the folder and open tools/smoke.html to debug.\n");
+  process.exit(2);
+}
+
+const byName = Object.fromEntries(payload.results.map((r) => [r.name, r]));
+const failures = payload.results.filter((r) => !r.ok);
+const results = checks(byName);
+const failed = results.filter((c) => !c.ok);
+
+const green = (s) => `\x1b[32m${s}\x1b[0m`;
+const red = (s) => `\x1b[31m${s}\x1b[0m`;
+const dim = (s) => `\x1b[2m${s}\x1b[0m`;
+
+console.log(`\nMaker Map smoke test — ${payload.results.length} scenarios, ${results.length} checks\n`);
+let lastScenario = null;
+for (const c of results) {
+  if (c.scenario !== lastScenario) { console.log(`  ${c.scenario}`); lastScenario = c.scenario; }
+  const mark = c.ok ? green("PASS") : red("FAIL");
+  const detail = !c.ok && c.detail !== undefined ? dim(`  got: ${JSON.stringify(c.detail)}`) : "";
+  console.log(`    ${mark}  ${c.desc}${detail}`);
+}
+for (const f of failures) console.log(`    ${red("FAIL")}  scenario crashed: ${f.name} — ${f.error}`);
+
+const total = results.length + failures.length;
+const bad = failed.length + failures.length;
+if (bad === 0) {
+  console.log(`\n${green(`All ${total} checks passed.`)}\n`);
+  process.exit(0);
+}
+console.log(`\n${red(`${bad} of ${total} checks failed.`)}\n`);
+process.exit(1);
