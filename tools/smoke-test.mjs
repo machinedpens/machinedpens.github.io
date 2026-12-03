@@ -110,14 +110,14 @@ function checks(byName) {
   add("baseline", "discover bar visible", base?.obs?.discoverVisible === true);
   add("baseline", "unfiltered URL stays clean", base?.obs?.search === "", base?.obs?.search);
 
-  // ---- upcoming drops (7 committed: Modern Fuel plus the Dec 3 IG approvals) ----
+  // ---- upcoming drops (6 pen drops, all ongoing; the watch was removed) ----
   const drops = (n) => (byName[n] && byName[n].obs ? byName[n].obs.drops : {}) || {};
-  add("baseline", "drops panel shows the committed drops", drops("baseline").panelHidden === false && drops("baseline").ongoingRows === 2 && drops("baseline").upcomingRows === 5, JSON.stringify(drops("baseline")));
-  add("baseline", "pin badges for the US and Canada drops", drops("baseline").badges === 5, drops("baseline").badges);
-  add("baseline", "ongoing rows are tagged Ongoing", drops("baseline").ongoingRows === 2 && drops("baseline").ongoingTag === "Ongoing");
+  add("baseline", "drops panel shows the committed drops", drops("baseline").panelHidden === false && drops("baseline").ongoingRows === 6 && drops("baseline").upcomingRows === 0, JSON.stringify(drops("baseline")));
+  add("baseline", "pin badges for the US and Canada drops", drops("baseline").badges === 4, drops("baseline").badges);
+  add("baseline", "ongoing rows are tagged Ongoing", drops("baseline").ongoingRows === 6 && drops("baseline").ongoingTag === "Ongoing");
   add("baseline", "Drops filter chip is present", drops("baseline").dropChipPresent === true);
   add("drops-soon", "?drop=soon registers the drop filter", drops("drops-soon").dropChipOn === true, JSON.stringify(drops("drops-soon")));
-  add("drops-soon", "?drop=soon keeps the makers with a drop", count("drops-soon") === "7 of 53 makers", count("drops-soon"));
+  add("drops-soon", "?drop=soon keeps the makers with a drop", count("drops-soon") === "6 of 53 makers", count("drops-soon"));
   add("drops-bad", "?drop=zzz is ignored", drops("drops-bad").dropChipOn === false, JSON.stringify(drops("drops-bad")));
   add("drops-bad", "?drop=zzz keeps all makers", count("drops-bad") === "53 of 53 makers", count("drops-bad"));
   add("baseline", "pins carry no links (the drop dot is decorative)", drops("baseline").badgeLinks === 0, drops("baseline").badgeLinks);

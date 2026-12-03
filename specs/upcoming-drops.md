@@ -64,7 +64,7 @@ Slugs already on the map for the examples below: `modern-fuel`, `focusworks`, `b
 
 Show upcoming pen drops on the Maker Map so a reader can come back, and put the full write-up on a per-maker page.
 
-A drop is a release, restock, preorder, or Kickstarter. Rumors stay in the review queue until Teja approves them, and even then they are labeled unconfirmed or tentative.
+A drop is a release, restock, preorder, or Kickstarter. Only pen drops go on the map: pens, pencils, and refills that belong to a pen. No watches, knives, or other gear. Rumors stay in the review queue until Teja approves them, and even then they are labeled unconfirmed or tentative.
 
 The map stays a static site. Approved drops are a JSON file the page fetches. Nothing is computed on a server at request time.
 

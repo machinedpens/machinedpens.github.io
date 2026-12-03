@@ -90,15 +90,15 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261203h").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20261203i").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261203h"),
-    d3.json("data/us-canada.topo.json?v=20261203h"),
-    d3.json("data/world-110m.topo.json?v=20261203h"),
+    d3.json("makers.json?v=20261203i"),
+    d3.json("data/us-canada.topo.json?v=20261203i"),
+    d3.json("data/world-110m.topo.json?v=20261203i"),
     dropsPromise
   ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
@@ -1823,9 +1823,15 @@
     if (!isDropOpen(d) || !d.ends_at) return "";
     return '<span class="drop-timer" data-ends="' + escapeHtml(d.ends_at) + '">' + escapeHtml(dropTimerText(d.ends_at)) + "</span>";
   }
+  // Short line where a countdown would go, when an open drop has no close time.
+  function dropStockNote(d) {
+    if (d.drop_type === "preorder") return "Pre-order open";
+    if (d.status !== "confirmed") return "New release";
+    return "In stock";
+  }
   // The one line of timing a drop gets in the panel and the card.
   function dropWhenText(d) {
-    if (isDropOpen(d)) return d.ends_at ? dropTimerText(d.ends_at) : "Ongoing";
+    if (isDropOpen(d)) return d.ends_at ? dropTimerText(d.ends_at) : dropStockNote(d);
     if (d.starts_at && Date.parse(d.starts_at) > Date.now()) return dropOpensInText(d.starts_at);
     if (d.lifecycle === "past" || (d.ends_at && Date.parse(d.ends_at) < Date.now())) {
       return d.ends_at ? "Closed " + fmtDropTime(d.ends_at, d.timezone, true) : "Closed";
