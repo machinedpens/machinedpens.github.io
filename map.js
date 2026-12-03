@@ -90,15 +90,15 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261203c").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20261203d").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261203c"),
-    d3.json("data/us-canada.topo.json?v=20261203c"),
-    d3.json("data/world-110m.topo.json?v=20261203c"),
+    d3.json("makers.json?v=20261203d"),
+    d3.json("data/us-canada.topo.json?v=20261203d"),
+    d3.json("data/world-110m.topo.json?v=20261203d"),
     dropsPromise
   ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
@@ -647,17 +647,13 @@
         .attr("d", function (d) { return starPath(favBorderRadius(d, S)); });
       mark.append("path").attr("class", "star").attr("d", starPath(S.star));
     }
-    // Upcoming-drop badge: a link to the maker page at the pin's upper right.
-    // It navigates (not opens the card), so it stops the pin's open-card handlers.
-    var dropPins = pins.filter(function (d) { return hasDropSoon(d.m); });
-    var dropLink = dropPins.append("a").attr("class", "drop-badge-link")
-      .attr("href", function (d) { return "/makers/" + encodeURIComponent(d.m.slug) + "/"; })
-      .attr("aria-label", function (d) { return d.m.name + " upcoming drop"; })
-      .on("click", function (ev) { ev.stopPropagation(); })
-      .on("keydown", function (ev) { ev.stopPropagation(); });
-    dropLink.append("path").attr("class", "drop-badge")
-      .attr("transform", "translate(" + (S.ring + 4) + "," + (-(S.ring + 4)) + ") scale(0.85)")
-      .attr("d", "M0,-7 L-3,2 L-0.5,2 L-1.5,7 L4,0 L1.5,0 Z");
+    // Upcoming drop: a quiet 6.5px accent dot at the pin's upper right. Decorative
+    // only (the pin's aria-label already says "upcoming drop"); the pin opens the
+    // card, and the card links to the maker page.
+    pins.filter(function (d) { return hasDropSoon(d.m); }).append("circle")
+      .attr("class", "drop-badge")
+      .attr("aria-hidden", "true")
+      .attr("cx", S.ring * 0.74).attr("cy", -S.ring * 0.74).attr("r", 3.25);
     pins.on("click", function (ev, d) { ev.stopPropagation(); openCard(d.m, this); })
       .on("keydown", function (ev, d) {
         if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openCard(d.m, this); }
@@ -942,16 +938,13 @@
         .attr("d", function (d) { return starPath(favBorderRadius(d, S)); });
       mark.append("path").attr("class", "star").attr("d", starPath(S.star));
     }
-    // Upcoming-drop badge: a link to the maker page at the pin's upper right.
-    var dropPins = pins.filter(function (d) { return hasDropSoon(d.m); });
-    var dropLink = dropPins.append("a").attr("class", "drop-badge-link")
-      .attr("href", function (d) { return "/makers/" + encodeURIComponent(d.m.slug) + "/"; })
-      .attr("aria-label", function (d) { return d.m.name + " upcoming drop"; })
-      .on("click", function (ev) { ev.stopPropagation(); })
-      .on("keydown", function (ev) { ev.stopPropagation(); });
-    dropLink.append("path").attr("class", "drop-badge")
-      .attr("transform", "translate(" + (S.ring + 4) + "," + (-(S.ring + 4)) + ") scale(0.85)")
-      .attr("d", "M0,-7 L-3,2 L-0.5,2 L-1.5,7 L4,0 L1.5,0 Z");
+    // Upcoming drop: a quiet 6.5px accent dot at the pin's upper right. Decorative
+    // only (the pin's aria-label already says "upcoming drop"); the pin opens the
+    // card, and the card links to the maker page.
+    pins.filter(function (d) { return hasDropSoon(d.m); }).append("circle")
+      .attr("class", "drop-badge")
+      .attr("aria-hidden", "true")
+      .attr("cx", S.ring * 0.74).attr("cy", -S.ring * 0.74).attr("r", 3.25);
 
     pins.on("click", function (ev, d) { ev.stopPropagation(); openCard(d.m, this); })
       .on("keydown", function (ev, d) {
@@ -1195,10 +1188,10 @@
     { value: "multi-pen", label: "Multi pen" },
     { value: "marker", label: "Marker" }
   ];
-  // A single drop filter chip. "Has a drop soon" matches any maker with at least
-  // one active upcoming drop, matching the pin badge.
+  // A single drop filter chip. "Drops" matches any maker with at least one
+  // active upcoming drop, the same makers whose pins carry the accent dot.
   var DROP_CHIPS = [
-    { value: "soon", label: "Has a drop soon", shortLabel: "Drop soon" }
+    { value: "soon", label: "Drops" }
   ];
   // Mechanism and material tags come from makers.json (`mechanisms`, `materials`),
   // derived from the product catalog. Values are lowercase-hyphen ids.
@@ -1766,53 +1759,77 @@
     return d.drop_type === "restock" ? "Restock" : d.drop_type === "preorder" ? "Pre-order" :
       d.drop_type === "kickstarter" ? "Kickstarter" : "Release";
   }
-  function dropTimingText(d) {
-    if (d.starts_at) {
-      var t = Date.parse(d.starts_at);
-      if (!isNaN(t)) {
-        if (t > Date.now()) {
-          var days = Math.ceil((t - Date.now()) / 86400000);
-          if (days <= 0) return "Starts today";
-          return "Starts in " + days + (days === 1 ? " day" : " days");
-        }
-        // Open now: the state pill says "Open now"; keep only the close date.
-        if (d.ends_at && Date.parse(d.ends_at) > Date.now()) {
-          try {
-            return "Closes " + new Date(d.ends_at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-          } catch (e) { return ""; }
-        }
-        return "";
-      }
+  // Short US-style zone names for the drop's own IANA zone ("America/Chicago" -> "CT").
+  // Anything not listed falls back to Intl's short name (e.g. "GMT+1").
+  var ZONE_ABBR = {
+    "America/New_York": "ET", "America/Detroit": "ET", "America/Toronto": "ET", "America/Montreal": "ET", "America/Indiana/Indianapolis": "ET",
+    "America/Chicago": "CT", "America/Winnipeg": "CT", "America/Mexico_City": "CT",
+    "America/Denver": "MT", "America/Edmonton": "MT", "America/Boise": "MT", "America/Phoenix": "MT",
+    "America/Los_Angeles": "PT", "America/Vancouver": "PT",
+    "America/Anchorage": "AKT", "Pacific/Honolulu": "HT", "America/Halifax": "AT"
+  };
+  function zoneAbbr(tz, date) {
+    if (tz && ZONE_ABBR[tz]) return ZONE_ABBR[tz];
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: tz || undefined, timeZoneName: "short" }).formatToParts(date);
+      var z = parts.filter(function (x) { return x.type === "timeZoneName"; })[0];
+      return z ? z.value : "";
+    } catch (e) { return ""; }
+  }
+  // "Sun, Dec 6, 11:59 PM CT", always in the drop's own zone so a visitor in
+  // another zone never sees Sunday night turn into Monday.
+  function fmtDropTime(iso, tz, short) {
+    var t = Date.parse(iso);
+    if (!iso || isNaN(t)) return "";
+    var date = new Date(t);
+    try {
+      var opts = short
+        ? { month: "short", day: "numeric" }
+        : { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
+      if (tz) opts.timeZone = tz;
+      var out = new Intl.DateTimeFormat("en-US", opts).format(date);
+      return short ? out : out + " " + zoneAbbr(tz, date);
+    } catch (e) { return ""; }
+  }
+  // The one line of timing a drop gets in the panel and the card.
+  function dropWhenText(d) {
+    if (isDropOpen(d)) return d.ends_at ? "Closes " + fmtDropTime(d.ends_at, d.timezone) : "Open now";
+    if (d.starts_at && Date.parse(d.starts_at) > Date.now()) return fmtDropTime(d.starts_at, d.timezone);
+    if (d.lifecycle === "past" || (d.ends_at && Date.parse(d.ends_at) < Date.now())) {
+      return d.ends_at ? "Closed " + fmtDropTime(d.ends_at, d.timezone, true) : "Closed";
     }
     return d.date_text || "";
   }
-  // "12:00 PM CT" — the source zone when starts_at is present (visitor's locale).
-  function dropZoneText(d) {
-    if (!d.starts_at) return "";
-    try {
-      var opts = { hour: "numeric", minute: "2-digit", timeZoneName: "short" };
-      if (d.timezone) opts.timeZone = d.timezone;
-      return new Date(d.starts_at).toLocaleString(undefined, opts);
-    } catch (e) { return ""; }
+  // Left column: "Open", a short start date, or "TBA" when the maker gave no date.
+  function dropWhenTag(d) {
+    if (isDropOpen(d)) return "Open";
+    if (d.lifecycle === "past" || (d.ends_at && Date.parse(d.ends_at) < Date.now())) return "Past";
+    if (d.starts_at && !isNaN(Date.parse(d.starts_at))) return fmtDropTime(d.starts_at, d.timezone, true);
+    return "TBA";
   }
+  function fmtMoney(p) {
+    if (!p || p.amount == null) return "";
+    try {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD", maximumFractionDigits: p.amount % 1 ? 2 : 0 }).format(p.amount);
+    } catch (e) { return String(p.amount); }
+  }
+  function dropPriceText(d) {
+    return d.prices && d.prices.length ? fmtMoney(d.prices[0]) : "";
+  }
+  function makerPageHref(slug) { return "/makers/" + encodeURIComponent(slug) + "/"; }
   function dropsPanelRow(d) {
     var maker = state.makers.filter(function (m) { return m.slug === d.maker_slug; })[0];
     var who = maker ? maker.name : d.maker_slug;
-    var zone = dropZoneText(d);
-    var timing = dropTimingText(d);
     var open = isDropOpen(d);
-    var statePill = open
-      ? '<span class="drop-state is-open">Open now</span>'
-      : '<span class="drop-state is-upcoming">Upcoming</span>';
+    var when = dropWhenText(d);
+    var unsure = d.status !== "confirmed" ? '<span class="drop-unsure">' + escapeHtml(dropStatusLabel(d).toLowerCase()) + "</span>" : "";
+    var meta = [when ? escapeHtml(when) : "", unsure].filter(Boolean).join('<span class="drop-sep" aria-hidden="true"> · </span>');
     return '<li class="drop-row' + (open ? " is-open" : "") + '">' +
-      statePill +
-      '<a class="drop-maker" href="/makers/' + encodeURIComponent(d.maker_slug) + '/">' + escapeHtml(who) + "</a>" +
-      '<span class="drop-product">' + escapeHtml(d.product_name || "") + "</span>" +
-      '<span class="drop-type">' + escapeHtml(dropTypeLabel(d)) + "</span>" +
-      '<span class="drop-status">' + escapeHtml(dropStatusLabel(d)) + "</span>" +
-      (timing ? '<span class="drop-timing">' + escapeHtml(timing) + "</span>" : "") +
-      (zone ? '<span class="drop-zone">' + escapeHtml(zone) + "</span>" : "") +
-      '<a class="drop-details" href="/makers/' + encodeURIComponent(d.maker_slug) + '/">Details</a>' +
+      '<span class="drop-tag">' + escapeHtml(dropWhenTag(d)) + "</span>" +
+      '<span class="drop-what"><a class="drop-maker" href="' + makerPageHref(d.maker_slug) + '">' + escapeHtml(who) + "</a>" +
+      (d.product_name ? '<span class="drop-sep" aria-hidden="true"> · </span><span class="drop-product">' + escapeHtml(d.product_name) + "</span>" : "") +
+      "</span>" +
+      (meta ? '<span class="drop-meta">' + meta + "</span>" : "") +
       "</li>";
   }
   function renderDropsPanel() {
@@ -1824,15 +1841,51 @@
     var pastList = document.getElementById("drops-past-list");
     var pastWrap = document.getElementById("drops-past");
     var label = document.getElementById("drops-toggle-label");
+    var countEl = document.getElementById("drops-count");
+    var subEl = document.getElementById("drops-toggle-sub");
+    var openNow = upcoming.filter(isDropOpen).length;
     if (upList) upList.innerHTML = upcoming.map(dropsPanelRow).join("");
     if (pastList) pastList.innerHTML = past.map(dropsPanelRow).join("");
     if (pastWrap) pastWrap.hidden = !past.length;
-    if (label) {
-      label.textContent = upcoming.length
-        ? upcoming.length + (upcoming.length === 1 ? " upcoming drop" : " upcoming drops")
-        : (past.length ? "Past drops" : "Upcoming drops");
-    }
+    if (countEl) { countEl.textContent = String(upcoming.length); countEl.hidden = !upcoming.length; }
+    if (label) label.textContent = upcoming.length ? (upcoming.length === 1 ? "Upcoming drop" : "Upcoming drops") : "Past drops";
+    if (subEl) { subEl.textContent = openNow ? openNow + " open now" : ""; subEl.hidden = !openNow; }
+    var legendDrop = document.getElementById("legend-drop");
+    if (legendDrop) legendDrop.hidden = !upcoming.length;
     panel.hidden = !upcoming.length && !past.length;
+  }
+  // The list opens inline on wide screens and as a sheet over the map on phones.
+  var dropsReturnFocus = null;
+  function dropsIsSheet() { return !!(window.matchMedia && matchMedia("(max-width: 640px)").matches); }
+  function setDropsOpen(open) {
+    var toggle = document.getElementById("drops-toggle");
+    var body = document.getElementById("drops-body");
+    var scrim = document.getElementById("drops-scrim");
+    var panel = document.getElementById("drops-panel");
+    if (!toggle || !body) return;
+    body.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (panel) panel.classList.toggle("is-open", open);
+    var sheet = open && dropsIsSheet();
+    if (scrim) scrim.hidden = !sheet;
+    document.body.classList.toggle("drops-sheet-open", sheet);
+    if (sheet) {
+      body.setAttribute("role", "dialog");
+      body.setAttribute("aria-modal", "true");
+      body.setAttribute("aria-label", "Upcoming drops");
+      dropsReturnFocus = toggle;
+      var c = document.getElementById("drops-close");
+      if (c) c.focus();
+    } else {
+      body.removeAttribute("role");
+      body.removeAttribute("aria-modal");
+      body.removeAttribute("aria-label");
+      if (!open && dropsReturnFocus) { dropsReturnFocus.focus(); dropsReturnFocus = null; }
+    }
+  }
+  function dropsOpen() {
+    var body = document.getElementById("drops-body");
+    return !!(body && !body.hidden);
   }
 
   function openCard(m, fromEl) {
@@ -1878,6 +1931,36 @@
     addLine("founded", foundedLine(m), "Shop founded");
     addLine("price", priceLine(m), "Price");
     addLine("pen", m.first_pen ? "First pen " + m.first_pen : null, "First pen");
+    // Drops use the card's label/value pattern: "Drop" in the key column, the
+    // product, then one quiet line of timing, price and (if not confirmed) status.
+    dropsForMaker(m).forEach(function (d) {
+      var el = document.createElement("p");
+      el.className = "drop";
+      var k = document.createElement("span");
+      k.className = "k";
+      k.textContent = "Drop";
+      el.appendChild(k);
+      el.appendChild(document.createTextNode(" "));
+      var v = document.createElement("span");
+      v.className = "v";
+      var name = document.createElement("span");
+      name.className = "drop-name";
+      name.textContent = d.product_name || dropTypeLabel(d);
+      v.appendChild(name);
+      var bits = [isDropOpen(d) ? "Open now" : null, dropWhenText(d) === "Open now" ? null : dropWhenText(d), dropPriceText(d)].filter(Boolean);
+      var sub = document.createElement("span");
+      sub.className = "drop-sub";
+      sub.textContent = bits.join(" \u00b7 ");
+      if (d.status !== "confirmed") {
+        var u = document.createElement("span");
+        u.className = "drop-unsure";
+        u.textContent = (bits.length ? " \u00b7 " : "") + dropStatusLabel(d).toLowerCase();
+        sub.appendChild(u);
+      }
+      if (sub.textContent) v.appendChild(sub);
+      el.appendChild(v);
+      meta.appendChild(el);
+    });
     addAttrTags(meta, m);
     if (m.previously) {
       var prev = document.createElement("p");
@@ -1890,9 +1973,6 @@
       meta.appendChild(prev);
     }
     addListCredits(m, meta);
-    dropsForMaker(m).forEach(function (d) {
-      addLine("drop", "Drop " + d.product_name + " \u2014 " + dropStatusLabel(d), "Drop");
-    });
     var note = document.getElementById("card-note");
     if (m.status_note) { note.hidden = false; note.textContent = m.status_note; }
     else { note.hidden = true; note.textContent = ""; }
@@ -1900,12 +1980,12 @@
     links.innerHTML = "";
     if (m.website) links.appendChild(link(m.website, "Website", false));
     if (m.maker_index_url) links.appendChild(link(m.maker_index_url, "Read my Maker Index post", true));
-    if (hasDropSoon(m)) {
-      var makerPage = document.createElement("a");
-      makerPage.href = "/makers/" + encodeURIComponent(m.slug) + "/";
-      makerPage.textContent = "Maker page";
-      links.appendChild(makerPage);
-    }
+    // Every maker has a page; the link says "Drop details" while a drop is live.
+    var makerPage = document.createElement("a");
+    makerPage.href = makerPageHref(m.slug);
+    makerPage.className = "maker-page-link";
+    makerPage.textContent = hasDropSoon(m) ? "Drop details" : "Maker page";
+    links.appendChild(makerPage);
     fillUpdateLink(m);
     syncCardStar(m);
 
@@ -4358,11 +4438,18 @@
     var dropsToggle = document.getElementById("drops-toggle");
     var dropsBody = document.getElementById("drops-body");
     if (dropsToggle && dropsBody) {
-      dropsToggle.addEventListener("click", function () {
-        var open = dropsBody.hidden;
-        dropsBody.hidden = !open;
-        dropsToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      });
+      dropsToggle.addEventListener("click", function () { setDropsOpen(dropsBody.hidden); });
+      var dropsClose = document.getElementById("drops-close");
+      if (dropsClose) dropsClose.addEventListener("click", function () { setDropsOpen(false); });
+      var dropsScrim = document.getElementById("drops-scrim");
+      if (dropsScrim) dropsScrim.addEventListener("click", function () { setDropsOpen(false); });
+      // Crossing the phone breakpoint while open turns the sheet into the inline list (and back).
+      if (window.matchMedia) {
+        var dropsMq = matchMedia("(max-width: 640px)");
+        var onDropsMq = function () { if (dropsOpen()) setDropsOpen(true); };
+        if (dropsMq.addEventListener) dropsMq.addEventListener("change", onDropsMq);
+        else if (dropsMq.addListener) dropsMq.addListener(onDropsMq);
+      }
     }
     bindListControls();
     slider.addEventListener("input", function () { if (state.playing) stopPlay(); setYear(+slider.value); });
@@ -4371,6 +4458,7 @@
     document.addEventListener("keydown", function (ev) {
       if (ev.key !== "Escape") return;
       if (state.filtersOpen) { setFiltersOpen(false); return; }
+      if (dropsOpen() && document.body.classList.contains("drops-sheet-open")) { setDropsOpen(false); return; }
       closeCard();
     });
     document.addEventListener("click", function (ev) {
