@@ -327,11 +327,11 @@ Unconfirmed. Slug `q3d`. Product "redesigned Swift Click". `status`: `unconfirme
 
 ## Shipped: ongoing, upcoming, and the time left
 
-The panel splits active drops into **Ongoing now** (`starts_at` has passed and `ends_at` has not) and **Upcoming** (not started, or no start time). A group with no rows hides its heading. Ongoing rows are tagged Ongoing. Upcoming rows are tagged Upcoming. Tentative and unconfirmed stay muted italics.
+The panel splits active drops into **Live now** (`starts_at` has passed and `ends_at` has not) and **Upcoming** (not started, or no start time). A group with no rows hides its heading. The card and the maker page say **Live** for that open state. Tentative and unconfirmed stay muted italics.
 
-An ongoing drop shows a live time-left line in the panel row, on the maker card, and on the maker page beside the close date. More than 48 hours left is whole days (`3 days left`). From 24 through 48 hours it reads `1 day left`. Under 24 hours it reads hours (`18 hrs left`). Under one hour it reads minutes (`45 min left`). After `ends_at` it reads `Closed`. The clock updates in the browser. An upcoming drop with a start time shows `Opens in …` in the same units instead.
+A live drop shows a time-left line in the panel row, on the maker card, and on the maker page beside the close date. More than 48 hours left is whole days (`3 days left`). From 24 through 48 hours it reads `1 day left`. Under 24 hours it reads hours (`18 hrs left`). Under one hour it reads minutes (`45 min left`). After `ends_at` it reads `Closed`. The clock updates in the browser. An upcoming drop with a start time shows `Opens in …` in the same units instead.
 
-Ongoing markers use a warm yellow-green (`--drop-live`). Upcoming markers use a cool blue-teal (`--drop-soon`). Default light is `#3f6b12` and `#0c6e86`. Terminal, Notebook, and Coffee each set a light and a dark pair so the two stay distinct and meet WCAG AA (4.5:1 for the tag and timer, 3:1 for the pin dot against paper and land). The maker pin, name, and logo keep the theme's maker color.
+Live markers use a warm yellow-green (`--drop-live`). Upcoming markers use a cool blue-teal (`--drop-soon`). Default light is `#3f6b12` and `#0c6e86`. Terminal, Notebook, and Coffee each set a light and a dark pair so the two stay distinct and meet WCAG AA (4.5:1 for the tag and timer, 3:1 for the pin dot against paper and land). The maker pin, name, and logo keep the theme's maker color.
 
 ## Milestones
 

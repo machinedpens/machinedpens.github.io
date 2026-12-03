@@ -46,7 +46,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261203j"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261203k"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -269,7 +269,7 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="../../style.css?v=20261203j">
+  <link rel="stylesheet" href="../../style.css?v=20261203k">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -314,7 +314,7 @@
       <h2 class="maker-kicker" id="drops-h">Upcoming drop</h2>
       <article class="drop-card is-open" data-starts="2026-11-23T12:00:00+00:00" data-ends="" data-lifecycle="upcoming">
         <h3 class="drop-title">Jet Fuel finish limited run (fountain pen, mechanical pen, pencil)</h3>
-        <p class="drop-line"><span class="drop-state">Ongoing</span> <span class="drop-sep" aria-hidden="true">·</span> Release <span class="drop-sep" aria-hidden="true">·</span> Confirmed</p>
+        <p class="drop-line"><span class="drop-state">Live</span> <span class="drop-sep" aria-hidden="true">·</span> Release <span class="drop-sep" aria-hidden="true">·</span> Confirmed</p>
         <dl class="drop-facts">
           <div><dt>Opens</dt><dd><time datetime="2026-11-23T12:00:00+00:00">Mon, Nov 23, 12:00 PM GMT</time></dd></div>
           <div><dt>Price</dt><dd><span class="mute">No prices on IG; not checked on shop.</span></dd></div>
@@ -354,10 +354,10 @@
       var l = c.getAttribute("data-lifecycle");
       if (l === "cancelled" || l === "postponed") return;
       var s = Date.parse(c.getAttribute("data-starts")), e = Date.parse(c.getAttribute("data-ends"));
-      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Ongoing" : "Upcoming");
+      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Live" : "Upcoming");
       var el = c.querySelector(".drop-state");
       if (el) el.textContent = t;
-      c.classList.toggle("is-open", t === "Ongoing");
+      c.classList.toggle("is-open", t === "Live");
       c.classList.toggle("is-upcoming", t === "Upcoming");
     });
     function spanText(ms, prefix) {

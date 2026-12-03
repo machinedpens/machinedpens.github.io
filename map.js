@@ -90,15 +90,15 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261203j").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20261203k").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261203j"),
-    d3.json("data/us-canada.topo.json?v=20261203j"),
-    d3.json("data/world-110m.topo.json?v=20261203j"),
+    d3.json("makers.json?v=20261203k"),
+    d3.json("data/us-canada.topo.json?v=20261203k"),
+    d3.json("data/world-110m.topo.json?v=20261203k"),
     dropsPromise
   ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
@@ -630,7 +630,7 @@
       .attr("role", "button")
       .attr("tabindex", 0)
       .attr("aria-haspopup", "dialog")
-      .attr("aria-label", function (d) { return ariaLabel(d.m) + (hasDropSoon(d.m) ? ", upcoming drop" : ""); })
+      .attr("aria-label", function (d) { return ariaLabel(d.m) + dropPinAria(d.m); })
       .classed("inactive", function (d) { return !!d.m.status; })
       .classed("fav", function (d) { return !STILL && isFav(d.m); });
     pins.append("circle").attr("class", "hit").attr("r", S.hit);
@@ -923,7 +923,7 @@
       .attr("role", "button")
       .attr("tabindex", 0)
       .attr("aria-haspopup", "dialog")
-      .attr("aria-label", function (d) { return ariaLabel(d.m) + (hasDropSoon(d.m) ? ", upcoming drop" : ""); })
+      .attr("aria-label", function (d) { return ariaLabel(d.m) + dropPinAria(d.m); })
       .classed("inactive", function (d) { return !!d.m.status; })
       .classed("fav", function (d) { return !STILL && isFav(d.m); });
     pins.append("circle").attr("class", "hit").attr("r", S.hit);
@@ -1838,9 +1838,15 @@
     }
     return d.date_text || "";
   }
-  // Left column: Ongoing, Upcoming, or Past.
+  function dropPinAria(m) {
+    var ds = dropsForMaker(m);
+    if (!ds.length) return "";
+    for (var i = 0; i < ds.length; i++) if (isDropOpen(ds[i])) return ", live drop";
+    return ", upcoming drop";
+  }
+  // Left column: Live, Upcoming, or Past.
   function dropWhenTag(d) {
-    if (isDropOpen(d)) return "Ongoing";
+    if (isDropOpen(d)) return "Live";
     if (d.lifecycle === "past" || (d.ends_at && Date.parse(d.ends_at) < Date.now())) return "Past";
     return "Upcoming";
   }
@@ -1919,6 +1925,8 @@
       legendDrop.hidden = !upcoming.length;
       legendDrop.classList.toggle("is-ongoing", ongoing.length > 0);
       legendDrop.classList.toggle("is-upcoming", !ongoing.length && later.length > 0);
+      var legendLabel = legendDrop.querySelector("span");
+      if (legendLabel) legendLabel.textContent = ongoing.length ? "Live" : "Upcoming";
     }
     panel.hidden = !upcoming.length && !past.length;
   }
@@ -2020,7 +2028,7 @@
       sub.className = "drop-sub";
       var kind = document.createElement("span");
       kind.className = "drop-kind " + (open ? "is-ongoing" : "is-upcoming");
-      kind.textContent = open ? "Ongoing" : "Upcoming";
+      kind.textContent = open ? "Live" : "Upcoming";
       sub.appendChild(kind);
       if (open && d.ends_at) {
         sub.appendChild(document.createTextNode(" \u00b7 "));

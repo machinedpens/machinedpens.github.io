@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
-const VERSION = "20261203j";
+const VERSION = "20261203k";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
 
 // --- display helpers (mirror map.js wording) --------------------------------
@@ -146,7 +146,7 @@ function dropState(d, now) {
   if (d.lifecycle === "postponed") return "Postponed";
   const s = Date.parse(d.starts_at || ""), e = Date.parse(d.ends_at || "");
   if (!Number.isNaN(e) && e < now) return "Closed";
-  if (!Number.isNaN(s) && s <= now) return "Ongoing";
+  if (!Number.isNaN(s) && s <= now) return "Live";
   return "Upcoming";
 }
 function spanText(ms, prefix) {
@@ -208,7 +208,7 @@ function renderDrop(d, now) {
     `<p class="drop-caveat">Not confirmed by the maker yet. Dates and prices can change.</p>`;
 
   const upcoming = state === "Upcoming";
-  return `<article class="drop-card${state === "Ongoing" ? " is-open" : ""}${upcoming ? " is-upcoming" : ""}" data-starts="${esc(d.starts_at || "")}" data-ends="${esc(d.ends_at || "")}" data-lifecycle="${esc(d.lifecycle || "")}">
+  return `<article class="drop-card${state === "Live" ? " is-open" : ""}${upcoming ? " is-upcoming" : ""}" data-starts="${esc(d.starts_at || "")}" data-ends="${esc(d.ends_at || "")}" data-lifecycle="${esc(d.lifecycle || "")}">
         <h3 class="drop-title">${esc(d.product_name || TYPE_DISPLAY[d.drop_type] || "Drop")}</h3>
         <p class="drop-line">${head.join(' <span class="drop-sep" aria-hidden="true">\u00b7</span> ')}</p>
         <dl class="drop-facts">
@@ -236,10 +236,10 @@ const STATE_SCRIPT = `<script>
       var l = c.getAttribute("data-lifecycle");
       if (l === "cancelled" || l === "postponed") return;
       var s = Date.parse(c.getAttribute("data-starts")), e = Date.parse(c.getAttribute("data-ends"));
-      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Ongoing" : "Upcoming");
+      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Live" : "Upcoming");
       var el = c.querySelector(".drop-state");
       if (el) el.textContent = t;
-      c.classList.toggle("is-open", t === "Ongoing");
+      c.classList.toggle("is-open", t === "Live");
       c.classList.toggle("is-upcoming", t === "Upcoming");
     });
     function spanText(ms, prefix) {
