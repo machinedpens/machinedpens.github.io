@@ -91,9 +91,9 @@
     results.states.push({ state: label, checked: checked, failures: fails.length, worst: fails.slice(0, 8) });
   }
   function auditBadge(win) {
-    // The upcoming-drop badge is a filled --accent circle with a --paper stroke,
-    // drawn over the map (land --land, water/panel --paper). It is a graphical
-    // control, so WCAG asks 3:1 against its background, not 4.5:1 text contrast.
+    // The upcoming-drop dot is a filled --accent circle with a --paper stroke, drawn
+    // over the map (land --land, water/panel --paper). It is a graphical object, so
+    // WCAG asks 3:1 against its background, not 4.5:1 text contrast.
     var cs = win.getComputedStyle(win.document.documentElement);
     var accent = parseColor(cs.getPropertyValue("--accent"));
     var paper = parseColor(cs.getPropertyValue("--paper"));
@@ -150,6 +150,34 @@
       if (chip) chip.click();
       await sleep(400);
       audit(win, "drawer");
+
+      // Upcoming drops, when data/drops.json has any: the open list, then a card with a drop line.
+      var slug = "";
+      var fc = doc.getElementById("filters-close");
+      if (fc) fc.click();
+      var dt = doc.getElementById("drops-toggle");
+      var dp = doc.getElementById("drops-panel");
+      if (dt && dp && !dp.hidden) {
+        dt.click();
+        await sleep(300);
+        audit(win, "drops");
+        var row = doc.querySelector("#drops-upcoming-list .drop-maker");
+        slug = row ? decodeURIComponent((row.getAttribute("href") || "").split("/")[2] || "") : "";
+        dt.click();
+        if (slug) {
+          await load("../index.html?mode=" + MODE + "&maker=" + encodeURIComponent(slug));
+          win = frame.contentWindow; doc = frame.contentDocument;
+          await ready(win);
+          await sleep(800);
+          audit(win, "drop-card");
+        }
+      }
+
+      // A generated maker page (with a drop when there is one).
+      var page = (typeof slug === "string" && slug) || "matthew-martin-makes";
+      await load("../makers/" + encodeURIComponent(page) + "/?mode=" + MODE);
+      await sleep(400);
+      audit(frame.contentWindow, "maker-page");
       results.done = true;
     } catch (e) {
       results.error = e.message;

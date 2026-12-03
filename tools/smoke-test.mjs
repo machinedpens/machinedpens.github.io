@@ -120,6 +120,11 @@ function checks(byName) {
   add("drops-soon", "?drop=soon with no drops empties the list", count("drops-soon") === "0 of 53 makers", count("drops-soon"));
   add("drops-bad", "?drop=zzz is ignored", drops("drops-bad").dropChipOn === false, JSON.stringify(drops("drops-bad")));
   add("drops-bad", "?drop=zzz keeps all makers", count("drops-bad") === "53 of 53 makers", count("drops-bad"));
+  add("baseline", "pins carry no links (the drop dot is decorative)", drops("baseline").badgeLinks === 0, drops("baseline").badgeLinks);
+  add("card-default", "card always links to its maker page", drops("card-default").makerPageLink === true, JSON.stringify(drops("card-default")));
+  add("card-default", "maker page link says Maker page with no drop", drops("card-default").makerPageLinkText === "Maker page", drops("card-default").makerPageLinkText);
+  add("card-coffee", "Coffee card links to its maker page", drops("card-coffee").makerPageLink === true);
+  add("card-default", "no Drop line on a card with no drops", drops("card-default").cardDropLine === false);
 
   add("deep-mech", "one chip ticked", is(badge("deep-mech"), "1"), badge("deep-mech"));
   add("deep-mech", "side-click chip is on", chips("deep-mech").includes("side-click"), chips("deep-mech").join(","));

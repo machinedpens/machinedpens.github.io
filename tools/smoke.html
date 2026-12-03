@@ -114,7 +114,11 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
         dropChipOn: pressedChips(doc).indexOf("soon") >= 0,
         dropChipPresent: !!(doc.querySelector("#drop-chips .filter-chip")),
         cardDropLine: (text(doc, "#card-meta") || "").indexOf("Drop ") >= 0,
-        makerPageLink: !!(doc.querySelector('#card-links a[href^="/makers/"]'))
+        makerPageLink: !!(doc.querySelector('#card-links a[href^="/makers/"]')),
+        makerPageLinkText: text(doc, "#card-links a.maker-page-link"),
+        badgeLinks: doc.querySelectorAll("#map g.pin a").length,
+        dropChipLabel: (function () { var c = doc.querySelector('[data-filter-group="drop"]'); return c ? c.textContent.replace(/\s+\d+\s*$/, "").trim() : null; })(),
+        toggleHeight: (function () { var t = doc.getElementById("drops-toggle"); return t ? Math.round(t.getBoundingClientRect().height) : null; })()
       },
       favBanner: !hidden(doc, "#fav-banner"),
       favCount: (text(doc, "#fav-count") || ""),
