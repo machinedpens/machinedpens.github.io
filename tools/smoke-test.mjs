@@ -112,9 +112,9 @@ function checks(byName) {
 
   // ---- upcoming drops (one committed drop: Modern Fuel zirconium side-click) ----
   const drops = (n) => (byName[n] && byName[n].obs ? byName[n].obs.drops : {}) || {};
-  add("baseline", "drops panel shows the committed drop", drops("baseline").panelHidden === false && drops("baseline").upcomingRows === 1, JSON.stringify(drops("baseline")));
+  add("baseline", "drops panel shows the committed drop", drops("baseline").panelHidden === false && drops("baseline").ongoingRows === 1 && drops("baseline").upcomingRows === 0, JSON.stringify(drops("baseline")));
   add("baseline", "one pin badge for the committed drop", drops("baseline").badges === 1);
-  add("baseline", "one upcoming drop row", drops("baseline").upcomingRows === 1);
+  add("baseline", "Modern Fuel is the one ongoing row", drops("baseline").ongoingRows === 1 && drops("baseline").ongoingTag === "Ongoing");
   add("baseline", "Drops filter chip is present", drops("baseline").dropChipPresent === true);
   add("drops-soon", "?drop=soon registers the drop filter", drops("drops-soon").dropChipOn === true, JSON.stringify(drops("drops-soon")));
   add("drops-soon", "?drop=soon keeps the one maker with a drop", count("drops-soon") === "1 of 53 makers", count("drops-soon"));

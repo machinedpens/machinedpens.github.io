@@ -90,15 +90,15 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261203e").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20261203f").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261203e"),
-    d3.json("data/us-canada.topo.json?v=20261203e"),
-    d3.json("data/world-110m.topo.json?v=20261203e"),
+    d3.json("makers.json?v=20261203f"),
+    d3.json("data/us-canada.topo.json?v=20261203f"),
+    d3.json("data/world-110m.topo.json?v=20261203f"),
     dropsPromise
   ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
@@ -651,7 +651,9 @@
     // only (the pin's aria-label already says "upcoming drop"); the pin opens the
     // card, and the card links to the maker page.
     pins.filter(function (d) { return hasDropSoon(d.m); }).append("circle")
-      .attr("class", "drop-badge")
+      .attr("class", function (d) {
+        return "drop-badge " + (dropsForMaker(d.m).some(isDropOpen) ? "is-ongoing" : "is-upcoming");
+      })
       .attr("aria-hidden", "true")
       .attr("cx", S.ring * 0.74).attr("cy", -S.ring * 0.74).attr("r", 3.25);
     pins.on("click", function (ev, d) { ev.stopPropagation(); openCard(d.m, this); })
@@ -942,7 +944,9 @@
     // only (the pin's aria-label already says "upcoming drop"); the pin opens the
     // card, and the card links to the maker page.
     pins.filter(function (d) { return hasDropSoon(d.m); }).append("circle")
-      .attr("class", "drop-badge")
+      .attr("class", function (d) {
+        return "drop-badge " + (dropsForMaker(d.m).some(isDropOpen) ? "is-ongoing" : "is-upcoming");
+      })
       .attr("aria-hidden", "true")
       .attr("cx", S.ring * 0.74).attr("cy", -S.ring * 0.74).attr("r", 3.25);
 
@@ -1791,21 +1795,59 @@
       return short ? out : out + " " + zoneAbbr(tz, date);
     } catch (e) { return ""; }
   }
+  // Time left to buy. More than 48 hours is whole days, 24–48 hours is "1 day left",
+  // under a day is hours, under an hour is minutes. "Closed" once ends_at has passed.
+  function dropSpanText(ms, prefix) {
+    var hour = 3600000, day = 24 * hour;
+    if (!(ms > 0)) return prefix ? "" : "Closed";
+    var body;
+    if (ms < hour) body = Math.max(1, Math.ceil(ms / 60000)) + " min";
+    else if (ms < day) {
+      var hrs = Math.floor(ms / hour);
+      body = hrs + (hrs === 1 ? " hr" : " hrs");
+    } else if (ms <= 2 * day) body = "1 day";
+    else body = Math.floor(ms / day) + " days";
+    return prefix ? prefix + body : body + " left";
+  }
+  function dropTimerText(endsAt) {
+    var ms = Date.parse(endsAt) - Date.now();
+    if (!endsAt || isNaN(Date.parse(endsAt))) return "Closed";
+    return dropSpanText(ms, "");
+  }
+  function dropOpensInText(startsAt) {
+    var ms = Date.parse(startsAt) - Date.now();
+    if (!startsAt || isNaN(Date.parse(startsAt))) return "";
+    return dropSpanText(ms, "Opens in ");
+  }
+  function dropTimerHtml(d) {
+    if (!isDropOpen(d) || !d.ends_at) return "";
+    return '<span class="drop-timer" data-ends="' + escapeHtml(d.ends_at) + '">' + escapeHtml(dropTimerText(d.ends_at)) + "</span>";
+  }
   // The one line of timing a drop gets in the panel and the card.
   function dropWhenText(d) {
-    if (isDropOpen(d)) return d.ends_at ? "Closes " + fmtDropTime(d.ends_at, d.timezone) : "Open now";
-    if (d.starts_at && Date.parse(d.starts_at) > Date.now()) return fmtDropTime(d.starts_at, d.timezone);
+    if (isDropOpen(d)) return d.ends_at ? dropTimerText(d.ends_at) : "Ongoing";
+    if (d.starts_at && Date.parse(d.starts_at) > Date.now()) return dropOpensInText(d.starts_at);
     if (d.lifecycle === "past" || (d.ends_at && Date.parse(d.ends_at) < Date.now())) {
       return d.ends_at ? "Closed " + fmtDropTime(d.ends_at, d.timezone, true) : "Closed";
     }
     return d.date_text || "";
   }
-  // Left column: "Open", a short start date, or "TBA" when the maker gave no date.
+  // Left column: Ongoing, Upcoming, or Past.
   function dropWhenTag(d) {
-    if (isDropOpen(d)) return "Open";
+    if (isDropOpen(d)) return "Ongoing";
     if (d.lifecycle === "past" || (d.ends_at && Date.parse(d.ends_at) < Date.now())) return "Past";
-    if (d.starts_at && !isNaN(Date.parse(d.starts_at))) return fmtDropTime(d.starts_at, d.timezone, true);
-    return "TBA";
+    return "Upcoming";
+  }
+  function tickDropClocks() {
+    var nodes = document.querySelectorAll(".drop-timer[data-ends]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      el.textContent = dropTimerText(el.getAttribute("data-ends"));
+    }
+    var opens = document.querySelectorAll(".drop-opens[data-starts]");
+    for (var j = 0; j < opens.length; j++) {
+      opens[j].textContent = dropOpensInText(opens[j].getAttribute("data-starts"));
+    }
   }
   function fmtMoney(p) {
     if (!p || p.amount == null) return "";
@@ -1821,10 +1863,11 @@
     var maker = state.makers.filter(function (m) { return m.slug === d.maker_slug; })[0];
     var who = maker ? maker.name : d.maker_slug;
     var open = isDropOpen(d);
-    var when = dropWhenText(d);
+    var past = !open && (d.lifecycle === "past" || (d.ends_at && Date.parse(d.ends_at) < Date.now()));
+    var when = open && d.ends_at ? dropTimerHtml(d) : (dropWhenText(d) ? '<span class="drop-opens"' + (d.starts_at && Date.parse(d.starts_at) > Date.now() ? ' data-starts="' + escapeHtml(d.starts_at) + '"' : "") + ">" + escapeHtml(dropWhenText(d)) + "</span>" : "");
     var unsure = d.status !== "confirmed" ? '<span class="drop-unsure">' + escapeHtml(dropStatusLabel(d).toLowerCase()) + "</span>" : "";
-    var meta = [when ? escapeHtml(when) : "", unsure].filter(Boolean).join('<span class="drop-sep" aria-hidden="true"> · </span>');
-    return '<li class="drop-row' + (open ? " is-open" : "") + '">' +
+    var meta = [when, unsure].filter(Boolean).join('<span class="drop-sep" aria-hidden="true"> · </span>');
+    return '<li class="drop-row' + (open ? " is-ongoing" : (past ? "" : " is-upcoming")) + '">' +
       '<span class="drop-tag">' + escapeHtml(dropWhenTag(d)) + "</span>" +
       '<span class="drop-what"><a class="drop-maker" href="' + makerPageHref(d.maker_slug) + '">' + escapeHtml(who) + "</a>" +
       (d.product_name ? '<span class="drop-sep" aria-hidden="true"> · </span><span class="drop-product">' + escapeHtml(d.product_name) + "</span>" : "") +
@@ -1836,22 +1879,41 @@
     var panel = document.getElementById("drops-panel");
     if (!panel) return;
     var upcoming = upcomingDrops();
+    var ongoing = upcoming.filter(isDropOpen);
+    var later = upcoming.filter(function (d) { return !isDropOpen(d); });
     var past = pastDrops();
+    var onList = document.getElementById("drops-ongoing-list");
     var upList = document.getElementById("drops-upcoming-list");
+    var onWrap = document.getElementById("drops-ongoing");
+    var upWrap = document.getElementById("drops-upcoming-group");
     var pastList = document.getElementById("drops-past-list");
     var pastWrap = document.getElementById("drops-past");
     var label = document.getElementById("drops-toggle-label");
+    var sheetTitle = document.getElementById("drops-sheet-title");
     var countEl = document.getElementById("drops-count");
     var subEl = document.getElementById("drops-toggle-sub");
-    var openNow = upcoming.filter(isDropOpen).length;
-    if (upList) upList.innerHTML = upcoming.map(dropsPanelRow).join("");
+    if (onList) onList.innerHTML = ongoing.map(dropsPanelRow).join("");
+    if (upList) upList.innerHTML = later.map(dropsPanelRow).join("");
+    if (onWrap) onWrap.hidden = !ongoing.length;
+    if (upWrap) upWrap.hidden = !later.length;
     if (pastList) pastList.innerHTML = past.map(dropsPanelRow).join("");
     if (pastWrap) pastWrap.hidden = !past.length;
-    if (countEl) { countEl.textContent = String(upcoming.length); countEl.hidden = !upcoming.length; }
-    if (label) label.textContent = upcoming.length ? (upcoming.length === 1 ? "Upcoming drop" : "Upcoming drops") : "Past drops";
-    if (subEl) { subEl.textContent = openNow ? openNow + " open now" : ""; subEl.hidden = !openNow; }
+    if (countEl) {
+      countEl.textContent = String(upcoming.length);
+      countEl.hidden = !upcoming.length;
+      countEl.classList.toggle("is-ongoing", ongoing.length > 0);
+      countEl.classList.toggle("is-upcoming", !ongoing.length && later.length > 0);
+    }
+    var heading = ongoing.length && later.length ? "Drops" : (ongoing.length ? "Ongoing now" : (later.length ? "Upcoming" : "Past drops"));
+    if (label) label.textContent = heading;
+    if (sheetTitle) sheetTitle.textContent = heading;
+    if (subEl) { subEl.textContent = ""; subEl.hidden = true; }
     var legendDrop = document.getElementById("legend-drop");
-    if (legendDrop) legendDrop.hidden = !upcoming.length;
+    if (legendDrop) {
+      legendDrop.hidden = !upcoming.length;
+      legendDrop.classList.toggle("is-ongoing", ongoing.length > 0);
+      legendDrop.classList.toggle("is-upcoming", !ongoing.length && later.length > 0);
+    }
     panel.hidden = !upcoming.length && !past.length;
   }
   // The list opens inline on wide screens and as a sheet over the map on phones.
@@ -1947,14 +2009,35 @@
       name.className = "drop-name";
       name.textContent = d.product_name || dropTypeLabel(d);
       v.appendChild(name);
-      var bits = [isDropOpen(d) ? "Open now" : null, dropWhenText(d) === "Open now" ? null : dropWhenText(d), dropPriceText(d)].filter(Boolean);
+      var open = isDropOpen(d);
       var sub = document.createElement("span");
       sub.className = "drop-sub";
-      sub.textContent = bits.join(" \u00b7 ");
+      var kind = document.createElement("span");
+      kind.className = "drop-kind " + (open ? "is-ongoing" : "is-upcoming");
+      kind.textContent = open ? "Ongoing" : "Upcoming";
+      sub.appendChild(kind);
+      if (open && d.ends_at) {
+        sub.appendChild(document.createTextNode(" \u00b7 "));
+        var timer = document.createElement("span");
+        timer.className = "drop-timer";
+        timer.setAttribute("data-ends", d.ends_at);
+        timer.textContent = dropTimerText(d.ends_at);
+        sub.appendChild(timer);
+      } else if (!open && d.starts_at && Date.parse(d.starts_at) > Date.now()) {
+        sub.appendChild(document.createTextNode(" \u00b7 "));
+        var opens = document.createElement("span");
+        opens.className = "drop-opens";
+        opens.setAttribute("data-starts", d.starts_at);
+        opens.textContent = dropOpensInText(d.starts_at);
+        sub.appendChild(opens);
+      } else if (dropWhenText(d)) {
+        sub.appendChild(document.createTextNode(" \u00b7 " + dropWhenText(d)));
+      }
+      if (dropPriceText(d)) sub.appendChild(document.createTextNode(" \u00b7 " + dropPriceText(d)));
       if (d.status !== "confirmed") {
         var u = document.createElement("span");
         u.className = "drop-unsure";
-        u.textContent = (bits.length ? " \u00b7 " : "") + dropStatusLabel(d).toLowerCase();
+        u.textContent = " \u00b7 " + dropStatusLabel(d).toLowerCase();
         sub.appendChild(u);
       }
       if (sub.textContent) v.appendChild(sub);
@@ -4441,6 +4524,7 @@
       dropsToggle.addEventListener("click", function () { setDropsOpen(dropsBody.hidden); });
       var dropsClose = document.getElementById("drops-close");
       if (dropsClose) dropsClose.addEventListener("click", function () { setDropsOpen(false); });
+      if (!STILL && !PRINT) setInterval(tickDropClocks, 30000);
       var dropsScrim = document.getElementById("drops-scrim");
       if (dropsScrim) dropsScrim.addEventListener("click", function () { setDropsOpen(false); });
       // Crossing the phone breakpoint while open turns the sheet into the inline list (and back).

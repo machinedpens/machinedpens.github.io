@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
-const VERSION = "20261203e";
+const VERSION = "20261203f";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
 
 // --- display helpers (mirror map.js wording) --------------------------------
@@ -145,8 +145,30 @@ function dropState(d, now) {
   if (d.lifecycle === "postponed") return "Postponed";
   const s = Date.parse(d.starts_at || ""), e = Date.parse(d.ends_at || "");
   if (!Number.isNaN(e) && e < now) return "Closed";
-  if (!Number.isNaN(s) && s <= now) return "Open now";
+  if (!Number.isNaN(s) && s <= now) return "Ongoing";
   return "Upcoming";
+}
+function spanText(ms, prefix) {
+  const hour = 3600000, day = 24 * hour;
+  if (!(ms > 0)) return prefix ? "" : "Closed";
+  let body;
+  if (ms < hour) body = `${Math.max(1, Math.ceil(ms / 60000))} min`;
+  else if (ms < day) {
+    const hrs = Math.floor(ms / hour);
+    body = `${hrs} ${hrs === 1 ? "hr" : "hrs"}`;
+  } else if (ms <= 2 * day) body = "1 day";
+  else body = `${Math.floor(ms / day)} days`;
+  return prefix ? prefix + body : body + " left";
+}
+function timerText(endsAt, now) {
+  const ms = Date.parse(endsAt || "") - now;
+  if (!endsAt || Number.isNaN(Date.parse(endsAt || ""))) return "Closed";
+  return spanText(ms, "");
+}
+function opensInText(startsAt, now) {
+  const ms = Date.parse(startsAt || "") - now;
+  if (!startsAt || Number.isNaN(Date.parse(startsAt || ""))) return "";
+  return spanText(ms, "Opens in ");
 }
 
 function renderDrop(d, now) {
@@ -158,8 +180,16 @@ function renderDrop(d, now) {
   const facts = [];
   const opens = fmtDropTime(d.starts_at, d.timezone), closes = fmtDropTime(d.ends_at, d.timezone);
   if (opens) facts.push(["Opens", `<time datetime="${esc(d.starts_at)}">${esc(opens)}</time>`]);
-  if (closes) facts.push(["Closes", `<time datetime="${esc(d.ends_at)}">${esc(closes)}</time>`]);
+  if (closes) {
+    const timer = (!Number.isNaN(Date.parse(d.starts_at || "")) && Date.parse(d.starts_at) <= now && Date.parse(d.ends_at) > now)
+      ? ` <span class="drop-timer" data-ends="${esc(d.ends_at)}">${esc(timerText(d.ends_at, now))}</span>`
+      : "";
+    facts.push(["Closes", `<time datetime="${esc(d.ends_at)}">${esc(closes)}</time>${timer}`]);
+  }
   if (!opens && !closes) facts.push(["When", d.date_text ? esc(d.date_text) : "No date yet"]);
+  const opensIn = d.starts_at && Date.parse(d.starts_at) > now
+    ? `<p class="drop-when drop-opens" data-starts="${esc(d.starts_at)}">${esc(opensInText(d.starts_at, now))}</p>`
+    : "";
   const prices = (d.prices || []).filter((x) => x && x.amount != null);
   if (prices.length || d.price_note) {
     const labeled = (x) => esc(`${x.label ? x.label + " " : ""}${fmtMoney(x)}`);
@@ -176,12 +206,15 @@ function renderDrop(d, now) {
   const caveat = d.status === "confirmed" ? "" :
     `<p class="drop-caveat">Not confirmed by the maker yet. Dates and prices can change.</p>`;
 
-  return `<article class="drop-card" data-starts="${esc(d.starts_at || "")}" data-ends="${esc(d.ends_at || "")}" data-lifecycle="${esc(d.lifecycle || "")}">
+  const upcoming = state === "Upcoming";
+  return `<article class="drop-card${state === "Ongoing" ? " is-open" : ""}${upcoming ? " is-upcoming" : ""}" data-starts="${esc(d.starts_at || "")}" data-ends="${esc(d.ends_at || "")}" data-lifecycle="${esc(d.lifecycle || "")}">
         <h3 class="drop-title">${esc(d.product_name || TYPE_DISPLAY[d.drop_type] || "Drop")}</h3>
         <p class="drop-line">${head.join(' <span class="drop-sep" aria-hidden="true">\u00b7</span> ')}</p>
         <dl class="drop-facts">
 ${facts.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
         </dl>
+        ${opensIn}
+        ${d.date_text ? `<p class="drop-date-note">${esc(d.date_text)}</p>` : ""}
         ${actions.length ? `<p class="drop-actions">${actions.join("")}</p>` : ""}
         ${caveat}
       </article>`;
@@ -202,11 +235,34 @@ const STATE_SCRIPT = `<script>
       var l = c.getAttribute("data-lifecycle");
       if (l === "cancelled" || l === "postponed") return;
       var s = Date.parse(c.getAttribute("data-starts")), e = Date.parse(c.getAttribute("data-ends"));
-      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Open now" : "Upcoming");
+      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Ongoing" : "Upcoming");
       var el = c.querySelector(".drop-state");
       if (el) el.textContent = t;
-      c.classList.toggle("is-open", t === "Open now");
+      c.classList.toggle("is-open", t === "Ongoing");
+      c.classList.toggle("is-upcoming", t === "Upcoming");
     });
+    function spanText(ms, prefix) {
+      var hour = 3600000, day = 24 * hour;
+      if (!(ms > 0)) return prefix ? "" : "Closed";
+      var body;
+      if (ms < hour) body = Math.max(1, Math.ceil(ms / 60000)) + " min";
+      else if (ms < day) { var hrs = Math.floor(ms / hour); body = hrs + (hrs === 1 ? " hr" : " hrs"); }
+      else if (ms <= 2 * day) body = "1 day";
+      else body = Math.floor(ms / day) + " days";
+      return prefix ? prefix + body : body + " left";
+    }
+    function tick() {
+      Array.prototype.forEach.call(document.querySelectorAll(".drop-timer[data-ends]"), function (el) {
+        var ms = Date.parse(el.getAttribute("data-ends")) - Date.now();
+        el.textContent = isNaN(ms) ? "Closed" : spanText(ms, "");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".drop-opens[data-starts]"), function (el) {
+        var ms = Date.parse(el.getAttribute("data-starts")) - Date.now();
+        el.textContent = isNaN(ms) ? "" : spanText(ms, "Opens in ");
+      });
+    }
+    tick();
+    setInterval(tick, 30000);
   })();
   </script>`;
 

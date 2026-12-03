@@ -95,10 +95,14 @@
     // over the map (land --land, water/panel --paper). It is a graphical object, so
     // WCAG asks 3:1 against its background, not 4.5:1 text contrast.
     var cs = win.getComputedStyle(win.document.documentElement);
-    var accent = parseColor(cs.getPropertyValue("--accent"));
+    var live = parseColor(cs.getPropertyValue("--drop-live"));
+    var soon = parseColor(cs.getPropertyValue("--drop-soon"));
     var paper = parseColor(cs.getPropertyValue("--paper"));
     var land = parseColor(cs.getPropertyValue("--land"));
-    var pairs = [["badge accent vs paper", accent, paper], ["badge accent vs land", accent, land]];
+    var pairs = [
+      ["ongoing green vs paper", live, paper], ["ongoing green vs land", live, land],
+      ["upcoming teal vs paper", soon, paper], ["upcoming teal vs land", soon, land]
+    ];
     var fails = [];
     var checked = 0;
     pairs.forEach(function (p) {
@@ -161,7 +165,7 @@
         dt.click();
         await sleep(300);
         audit(win, "drops");
-        var row = doc.querySelector("#drops-upcoming-list .drop-maker");
+        var row = doc.querySelector("#drops-ongoing-list .drop-maker, #drops-upcoming-list .drop-maker");
         slug = row ? decodeURIComponent((row.getAttribute("href") || "").split("/")[2] || "") : "";
         dt.click();
         if (slug) {

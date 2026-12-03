@@ -107,7 +107,10 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
       discoverVisible: !hidden(doc, "#discover-bar"),
       drops: {
         panelHidden: hidden(doc, "#drops-panel"),
+        ongoingRows: doc.querySelectorAll("#drops-ongoing-list .drop-row").length,
         upcomingRows: doc.querySelectorAll("#drops-upcoming-list .drop-row").length,
+        ongoingTimer: (function () { var t = doc.querySelector("#drops-ongoing-list .drop-timer"); return t ? t.textContent.trim() : ""; })(),
+        ongoingTag: (function () { var t = doc.querySelector("#drops-ongoing-list .drop-tag"); return t ? t.textContent.trim() : ""; })(),
         pastRows: doc.querySelectorAll("#drops-past-list .drop-row").length,
         pastHidden: hidden(doc, "#drops-past"),
         badges: doc.querySelectorAll("g.pin .drop-badge").length,
