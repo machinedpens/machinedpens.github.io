@@ -90,15 +90,15 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261203b").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20261203c").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261203b"),
-    d3.json("data/us-canada.topo.json?v=20261203b"),
-    d3.json("data/world-110m.topo.json?v=20261203b"),
+    d3.json("makers.json?v=20261203c"),
+    d3.json("data/us-canada.topo.json?v=20261203c"),
+    d3.json("data/world-110m.topo.json?v=20261203c"),
     dropsPromise
   ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
@@ -1716,6 +1716,13 @@
     if (d.ends_at && Date.parse(d.ends_at) < Date.now()) return false;
     return true;
   }
+  // "Open now": started (starts_at in the past) and not yet closed.
+  function isDropOpen(d) {
+    if (!d || !d.starts_at) return false;
+    var t = Date.parse(d.starts_at);
+    if (isNaN(t) || t > Date.now()) return false;
+    return d.ends_at == null || Date.parse(d.ends_at) > Date.now();
+  }
   function dateRefMs(ref) {
     if (!ref) return NaN;
     var t = Date.parse(ref);
@@ -1768,7 +1775,13 @@
           if (days <= 0) return "Starts today";
           return "Starts in " + days + (days === 1 ? " day" : " days");
         }
-        if (d.ends_at == null || Date.parse(d.ends_at) > Date.now()) return "Open now";
+        // Open now: the state pill says "Open now"; keep only the close date.
+        if (d.ends_at && Date.parse(d.ends_at) > Date.now()) {
+          try {
+            return "Closes " + new Date(d.ends_at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+          } catch (e) { return ""; }
+        }
+        return "";
       }
     }
     return d.date_text || "";
@@ -1787,7 +1800,12 @@
     var who = maker ? maker.name : d.maker_slug;
     var zone = dropZoneText(d);
     var timing = dropTimingText(d);
-    return '<li class="drop-row">' +
+    var open = isDropOpen(d);
+    var statePill = open
+      ? '<span class="drop-state is-open">Open now</span>'
+      : '<span class="drop-state is-upcoming">Upcoming</span>';
+    return '<li class="drop-row' + (open ? " is-open" : "") + '">' +
+      statePill +
       '<a class="drop-maker" href="/makers/' + encodeURIComponent(d.maker_slug) + '/">' + escapeHtml(who) + "</a>" +
       '<span class="drop-product">' + escapeHtml(d.product_name || "") + "</span>" +
       '<span class="drop-type">' + escapeHtml(dropTypeLabel(d)) + "</span>" +
