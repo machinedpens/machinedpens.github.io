@@ -1,0 +1,49 @@
+name: Build maker pages
+
+# Regenerates makers/<slug>/index.html and sitemap.xml whenever the inputs
+# change on main, so merging a drops-approval PR in the GitHub UI does not
+# leave the static maker pages stale.
+#
+# See specs/upcoming-drops.md (Phase 2).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "makers.json"
+      - "data/drops.json"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-maker-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate maker pages
+        run: node tools/build-maker-pages.mjs
+
+      - name: Commit generated pages
+        run: |
+          if [ -n "$(git status --porcelain makers/ sitemap.xml)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add makers/ sitemap.xml
+            git commit -m "build-maker-pages: regenerate maker pages and sitemap"
+            git push
+          else
+            echo "No changes to generated pages."
+          fi

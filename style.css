@@ -1779,13 +1779,13 @@ body.print .thanks-leaves { display: none !important; }
    Terminal "flavor" and is optional for a simple recolor theme.
    ========================================================================== */
 @font-face { font-family: "IBM Plex Mono"; font-weight: 300; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-300-normal.woff2?v=20261128m") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-300-normal.woff2?v=20261203d") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-400-normal.woff2?v=20261128m") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-400-normal.woff2?v=20261203d") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: italic; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-400-italic.woff2?v=20261128m") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-400-italic.woff2?v=20261203d") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-600-normal.woff2?v=20261128m") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-600-normal.woff2?v=20261203d") format("woff2"); }
 
 :root[data-theme="terminal"] {
   color-scheme: dark;
@@ -2224,7 +2224,7 @@ body.print .thanks-leaves { display: none !important; }
 /* ==== Theme: Notebook (dot-grid paper, Architect handwriting). Light = blue pen on cream; Dark = fluorescent markers on black ==== */
 /* Architects Daughter, Latin subset, SIL OFL. Loads only when Notebook is on. size-adjust keeps its wide caps in step with the layout. */
 @font-face { font-family: "Architects Daughter"; font-weight: 400 700; font-style: normal; font-display: swap; size-adjust: 80%;
-  src: url("vendor/architects-daughter-latin-400-normal.woff2?v=20261128m") format("woff2"); }
+  src: url("vendor/architects-daughter-latin-400-normal.woff2?v=20261203d") format("woff2"); }
 :root[data-theme="notebook"] {
   color-scheme: light;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -2430,9 +2430,9 @@ body.print .thanks-leaves { display: none !important; }
    Decoration is limited to: a stamped roaster seal by the title (wide screens), the cup with a slow steam wisp
    (static under prefers-reduced-motion), and one faint coffee-ring on the map's ocean corner. */
 @font-face { font-family: "Fraunces"; font-weight: 600; font-style: normal; font-display: swap;
-  src: url("vendor/fraunces-latin-600-normal.woff2?v=20261128m") format("woff2"); }
+  src: url("vendor/fraunces-latin-600-normal.woff2?v=20261203d") format("woff2"); }
 @font-face { font-family: "Fraunces"; font-weight: 400; font-style: italic; font-display: swap;
-  src: url("vendor/fraunces-latin-400-italic.woff2?v=20261128m") format("woff2"); }
+  src: url("vendor/fraunces-latin-400-italic.woff2?v=20261203d") format("woff2"); }
 :root[data-theme="coffee"] {
   color-scheme: light;
   --cf-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -2717,7 +2717,7 @@ body.print .thanks-leaves { display: none !important; }
 :root[data-mode="dark"] .theme-opt[data-theme-choice="coffee"] .theme-sw { border-color: rgba(233, 168, 87, .45); --cf-sw-crease: #1a0f08; box-shadow: inset 0 0 10px rgba(233, 168, 87, .18); }
 /* ==== End Coffee ==== */
 
-/* ---- v20261128m: Coffee signature. Three surfaces, all Coffee-only.
+/* ---- v20261203d: Coffee signature. Three surfaces, all Coffee-only.
    (1) the year slider is a roast profile, (2) the card reads as an order ticket,
    (3) beans settle when you point at them. Nothing here touches other themes, adds a
    font, or changes the map-panel size. Motion is off under prefers-reduced-motion. ---- */
@@ -2796,7 +2796,7 @@ body.print .thanks-leaves { display: none !important; }
   :root[data-theme="coffee"] .maker-btn .m-lead { transition: none; }
 }
 
-/* ---- v20261128m: (3) the brew-in reveal, (5) chalkboard Filters drawer in dark,
+/* ---- v20261203d: (3) the brew-in reveal, (5) chalkboard Filters drawer in dark,
    and the rest of (4): the list's bean markers lean when you point at a row. ---- */
 
 /* (3) One pour-over pass over the map on first paint. map.js sets body[data-brew] once
@@ -2854,7 +2854,7 @@ body.still.cf-brew #map, body.print.cf-brew #map { animation: none; }
 :root[data-theme="coffee"][data-mode="dark"] .filter-panel .drawer-title { color: var(--ink); }
 :root[data-theme="coffee"][data-mode="dark"] .filter-panel .sheet-handle { background: rgba(241, 237, 228, .35); }
 
-/* ---- v20261128m: subtle motion, all 17 items. Only transform/opacity animate; every
+/* ---- v20261203d: subtle motion, all 17 items. Only transform/opacity animate; every
    rule is off under prefers-reduced-motion at the bottom of this block.
    (1) pins fading on filter changes and (5) on timeline play already existed:
    `.pin .body` transitions opacity + scale and `.pin.hidden` drives it. ---- */
@@ -2965,7 +2965,7 @@ body.still.cf-brew #map, body.print.cf-brew #map { animation: none; }
   :root[data-theme="coffee"] .card-name::after { animation: none !important; opacity: 0; }
 }
 
-/* ---- v20261128m: coffee-craft motion. All Coffee-only; nothing here changes .map-panel
+/* ---- v20261203d: coffee-craft motion. All Coffee-only; nothing here changes .map-panel
    geometry, and every continuous/decorative animation is off under reduced motion.
    (1) crema ripple + steam on pins, (2) bean-hopper drop, (3) set-down mug + roast bloom,
    (4) card stamp + tasting notes, (5) timeline ticks/shimmer, (6) café-menu wipe. ---- */
@@ -3118,3 +3118,235 @@ body.cf-warming #cf-roast stop { animation: roast-bloom 700ms ease-out both; }
   :root[data-theme="coffee"] .pin.fav .pin-steam-wisp { opacity: .3; transform: none; }
 }
 
+
+/* ---------- Upcoming drops (specs/upcoming-drops.md, Phase 3) ----------
+   One quiet band under the discover bar: a count, a label, a chevron. Open, it is a
+   typographic list (tag · maker · product · timing); on phones it opens as a sheet
+   over the map. Pins with a drop carry a 6.5px accent dot. Text on accent uses
+   --drop-on-accent (the theme's on-accent ink), never --paper. */
+:root { --drop-on-accent: var(--on-ink); }
+:root[data-theme="coffee"] { --drop-on-accent: var(--cf-on-accent); }
+
+.drops-panel { flex: none; margin: 0; padding: 0 14px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.drops-panel[hidden] { display: none; }
+.drops-toggle { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; text-align: left; border-radius: 8px; }
+.drops-toggle:hover .drops-toggle-label { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.drops-count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--drop-on-accent); font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; flex: none; }
+.drops-count[hidden], .drops-toggle-sub[hidden] { display: none; }
+.drops-toggle-label { font-size: 13.5px; font-weight: 600; letter-spacing: .01em; }
+.drops-toggle-sub { font-size: 13px; color: var(--ink-2); }
+.drops-toggle-sub::before { content: "\00b7\00a0"; color: var(--ink-3); }
+.drops-chevron { width: 16px; height: 16px; margin-left: auto; color: var(--ink-3); flex: none; transition: transform .15s ease; }
+.drops-toggle[aria-expanded="true"] .drops-chevron { transform: rotate(180deg); }
+.drops-scrim, .drops-sheet-head { display: none; }
+.drops-body { padding: 0 4px 6px; }
+.drops-body[hidden] { display: none; }
+.drops-list { list-style: none; margin: 0; padding: 0; }
+.drop-row { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline; min-height: 40px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.35; }
+.drop-tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.drop-row.is-open .drop-tag { color: var(--accent); }
+.drop-what { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop-maker { font-weight: 600; color: var(--ink); text-decoration: none; }
+/* the whole row is the link's hit area */
+.drop-maker::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
+.drop-row:hover .drop-maker { text-decoration: underline; text-underline-offset: 3px; }
+.drop-maker:focus-visible { outline: none; }
+.drop-maker:focus-visible::after { outline: 2px solid var(--ink); outline-offset: -2px; }
+.drop-product { color: var(--ink-2); }
+.drop-sep { color: var(--ink-3); }
+.drop-meta { font-size: 13px; color: var(--ink-2); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.drop-unsure { font-style: italic; color: var(--ink-3); }
+.drops-past { border-top: 1px solid var(--line); }
+.drops-past-summary { display: flex; align-items: center; min-height: 40px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); list-style: none; }
+.drops-past-summary::-webkit-details-marker { display: none; }
+.drops-past-summary::after { content: ""; width: 6px; height: 6px; margin-left: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
+.drops-past[open] .drops-past-summary::after { transform: translateY(1px) rotate(-135deg); }
+.drops-past .drop-maker { color: var(--ink-2); }
+body.still .drops-panel, body.print .drops-panel { display: none !important; }
+
+/* Card: "Drop" in the key column, product, then one quiet line */
+.card-meta .drop { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; align-items: baseline; margin: 8px 0 0; color: var(--ink-2); }
+.card-meta .drop .k { font-weight: 600; color: var(--ink-3); }
+.card-meta .drop .drop-name { color: var(--ink); font-weight: 600; }
+.card-meta .drop .drop-sub { display: block; font-size: 13px; color: var(--ink-2); margin-top: 1px; }
+
+/* Pin dot: decorative, not a link; the pin opens the card */
+g.pin .drop-badge { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; pointer-events: none; }
+body.still g.pin .drop-badge, body.print g.pin .drop-badge, body.still #legend-drop, body.print #legend-drop { display: none; }
+#legend-drop[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  .drops-panel { padding: 0 10px; }
+  .drops-toggle { min-height: 44px; }
+  .drop-row { grid-template-columns: 52px minmax(0, 1fr); row-gap: 2px; min-height: 44px; padding: 11px 0; font-size: 15px; }
+  .drop-meta { grid-column: 2; text-align: left; white-space: normal; }
+  .drop-what { white-space: normal; }
+  .drops-past-summary { min-height: 44px; font-size: 14px; }
+  body.drops-sheet-open { overflow: hidden; }
+  .drops-scrim:not([hidden]) { display: block; position: fixed; inset: 0; background: rgba(27, 22, 18, .28); z-index: 40; }
+  .drops-body:not([hidden]) {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    max-height: 72vh; overflow: auto; overscroll-behavior: contain;
+    padding: 0 18px calc(18px + env(safe-area-inset-bottom));
+    background: var(--paper); border-radius: 20px 20px 0 0; box-shadow: var(--shadow-lg);
+    animation: sheet .24s cubic-bezier(.2, .8, .2, 1);
+  }
+  .drops-sheet-head { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 1; padding: 14px 0 6px; background: inherit; }
+  .drops-sheet-head .sheet-handle { position: absolute; top: 8px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--line); }
+  .drops-sheet-title { flex: 1; margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+  .drops-close { width: 44px; height: 44px; margin-right: -10px; }
+}
+
+/* Terminal (light + dark): dashed rules, bracketed count, lowercase labels */
+:root[data-theme="terminal"] .drops-panel { border-bottom: 1px dashed var(--line); }
+:root[data-theme="terminal"] .drops-count { min-width: 0; height: auto; padding: 0; border-radius: 0; background: transparent; color: var(--accent); font-size: 13px; line-height: 1.4; }
+:root[data-theme="terminal"] .drops-count::before { content: "["; color: var(--ink-3); }
+:root[data-theme="terminal"] .drops-count::after { content: "]"; color: var(--ink-3); }
+:root[data-theme="terminal"] .drops-toggle-label { font-weight: 400; text-transform: lowercase; letter-spacing: 0; }
+:root[data-theme="terminal"] .drops-toggle-sub::before { content: "//\00a0"; }
+:root[data-theme="terminal"] .drops-chevron { color: var(--accent); }
+:root[data-theme="terminal"] .drop-row, :root[data-theme="terminal"] .drops-past { border-top: 1px dashed var(--line); }
+:root[data-theme="terminal"] .drop-row { font-size: 13px; }
+:root[data-theme="terminal"] .drop-tag { font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: lowercase; }
+:root[data-theme="terminal"] .drop-maker { font-weight: 700; }
+:root[data-theme="terminal"] .drop-unsure { font-style: normal; }
+:root[data-theme="terminal"] .drop-unsure::before { content: "~"; }
+:root[data-theme="terminal"] .drops-past-summary { font-weight: 400; text-transform: lowercase; }
+:root[data-theme="terminal"] .card-meta .drop .k { font-weight: 400; color: var(--ink-3); text-transform: lowercase; }
+:root[data-theme="terminal"] .card-meta .drop .k::after { content: ":"; }
+:root[data-theme="terminal"] .card-meta .drop .drop-name { font-weight: 700; }
+:root[data-theme="terminal"] .card-meta .drop .drop-unsure { font-style: normal; }
+@media (max-width: 640px) {
+  :root[data-theme="terminal"] .drops-body:not([hidden]) { border-radius: 0; border-top: 1px dashed var(--accent); box-shadow: none; }
+  :root[data-theme="terminal"] .drops-scrim:not([hidden]) { background: var(--t-scrim); }
+  :root[data-theme="terminal"] .drops-sheet-head .sheet-handle { background: var(--accent); height: 2px; width: 32px; margin-left: -16px; }
+  :root[data-theme="terminal"] .drops-sheet-title { font-weight: 400; text-transform: lowercase; letter-spacing: 0; }
+}
+
+/* Notebook (light + dark): hand lettering, pen rules, a blob for the count */
+:root[data-theme="notebook"] .drops-panel { border-bottom: 1.5px solid var(--nb-pen); }
+:root[data-theme="notebook"] .drops-toggle-label, :root[data-theme="notebook"] .drops-sheet-title, :root[data-theme="notebook"] .drop-tag, :root[data-theme="notebook"] .drops-past-summary, :root[data-theme="notebook"] .card-meta .drop .k { font-family: var(--hand); text-transform: uppercase; letter-spacing: .03em; }
+:root[data-theme="notebook"] .drops-toggle-label { font-size: 17px; font-weight: 700; }
+:root[data-theme="notebook"] .drops-count { border-radius: var(--blob); font-family: var(--hand); font-size: 14px; }
+:root[data-theme="notebook"] .drop-row, :root[data-theme="notebook"] .drops-past { border-top: 1.5px dashed rgba(var(--nb-pen-rgb), .3); }
+:root[data-theme="notebook"] .drop-tag { font-size: 15px; font-weight: 700; color: var(--ink-2); }
+:root[data-theme="notebook"] .drops-past-summary { font-size: 16px; }
+:root[data-theme="notebook"] .card-meta .drop .k { font-size: 16px; font-weight: 700; }
+@media (max-width: 640px) {
+  :root[data-theme="notebook"] .drops-body:not([hidden]) { border-top: 1.5px solid var(--nb-pen); }
+  :root[data-theme="notebook"] .drops-scrim:not([hidden]) { background: rgba(var(--nb-pen-rgb), .28); }
+  :root[data-theme="notebook"] .drops-sheet-title { font-size: 22px; }
+}
+:root[data-theme="notebook"][data-mode="dark"] .drops-scrim:not([hidden]) { background: rgba(0, 0, 0, .6); }
+
+/* Coffee (light + dark): order-ticket labels, dotted rules, a square stamp for the count */
+:root[data-theme="coffee"] .drops-toggle-label, :root[data-theme="coffee"] .drops-sheet-title { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cf-label); }
+:root[data-theme="coffee"] .drops-count { border-radius: 2px; }
+:root[data-theme="coffee"] .drop-row, :root[data-theme="coffee"] .drops-past { border-top: 1px dotted var(--cf-dots); }
+:root[data-theme="coffee"] .drop-tag { font-size: 10px; letter-spacing: .16em; color: var(--cf-label); }
+:root[data-theme="coffee"] .drop-row.is-open .drop-tag { color: var(--accent); }
+:root[data-theme="coffee"] .drops-past-summary { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cf-label); }
+:root[data-theme="coffee"] .card-meta .drop { grid-template-columns: 106px minmax(0, 1fr); column-gap: 0; margin: 0; padding: 5px 0; border-bottom: 1px dotted var(--cf-dots); color: var(--ink); font-weight: 600; }
+:root[data-theme="coffee"] .card-meta .drop .k { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cf-label); }
+:root[data-theme="coffee"] .card-meta .drop .drop-sub { font-weight: 400; }
+:root[data-theme="coffee"] #legend-drop .legend-icon { background-image: var(--cf-leg-bean); }
+:root[data-theme="coffee"] #legend-drop .legend-icon circle:last-child { display: inline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drops-chevron, .drops-past-summary::after { transition: none; }
+  .drops-body:not([hidden]) { animation: none !important; }
+}
+
+/* ---------- Maker pages (makers/<slug>/, generated by tools/build-maker-pages.mjs) ----------
+   The map's header (compact), then one narrow column: back link, name, the drop as a
+   small dossier, About as a label/value list. Themes reuse the same tokens as the map. */
+.maker-page .site-header, .maker-page .maker-wrap, .maker-page .site-footer { max-width: 808px; padding-left: 24px; padding-right: 24px; }
+.maker-page .site-header { padding-top: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+:root body.maker-page .site-header .title { font-size: 17px; line-height: 1.3; letter-spacing: -.01em; }
+.maker-page .site-header .subtitle { font-size: 13px; }
+.title-link { color: inherit; text-decoration: none; }
+.title-link:hover { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.maker-wrap { padding-top: 14px; padding-bottom: 56px; }
+.maker-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -2px; color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; }
+.maker-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.maker-name { margin: 10px 0 4px; font-size: 40px; line-height: 1.1; letter-spacing: -.02em; font-weight: 700; color: var(--ink); }
+.maker-loc { margin: 0 0 32px; color: var(--ink-2); }
+.maker-section { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+.maker-section.maker-drops { margin-top: 0; padding-top: 0; border-top: 0; }
+.maker-kicker { margin: 0 0 12px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.drop-card { margin: 0 0 12px; padding: 20px 22px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.drop-title { margin: 0 0 4px; font-size: 22px; line-height: 1.25; letter-spacing: -.01em; color: var(--ink); }
+.drop-line { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-2); }
+.drop-card .drop-state { font-weight: 700; color: var(--ink); }
+.drop-card.is-open .drop-state { color: var(--accent); }
+.drop-facts { display: grid; gap: 6px; margin: 0 0 16px; }
+.drop-facts > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 12px; align-items: baseline; }
+.drop-facts dt, .maker-about dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.drop-facts dd, .maker-about dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.maker-page .mute { color: var(--ink-2); font-size: 14px; }
+.drop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0; }
+.drop-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: var(--drop-on-accent); font-size: 14px; font-weight: 600; text-decoration: none; }
+.drop-btn:hover { background: var(--ink); color: var(--on-ink); }
+.drop-src { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); font-size: 14px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.drop-src:hover { color: var(--ink); text-decoration-color: currentColor; }
+.drop-caveat { margin: 12px 0 0; font-size: 13px; font-style: italic; color: var(--ink-2); }
+.maker-empty { margin: 0; padding: 18px 22px; border: 1px dashed var(--line); border-radius: 14px; color: var(--ink-2); font-size: 15px; }
+.maker-past { margin: 4px 0 0; }
+.maker-past summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.maker-past ul { list-style: none; margin: 0; padding: 0; }
+.maker-past li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.maker-past li b { font-weight: 600; color: var(--ink); }
+.maker-about { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 16px; margin: 0; }
+.maker-about dt { padding-top: 3px; }
+.maker-links { margin: 0; }
+.maker-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.maker-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.maker-foot { padding-top: 8px; padding-bottom: 48px; font-size: 13px; color: var(--ink-2); }
+.maker-foot a { color: var(--ink); }
+@media (max-width: 640px) {
+  .maker-page .site-header, .maker-page .maker-wrap, .maker-page .site-footer { padding-left: 20px; padding-right: 20px; }
+  .maker-page .site-header { padding-top: 18px; }
+  .maker-name { font-size: 32px; }
+  .drop-card { padding: 18px 18px 16px; }
+  .drop-facts > div { grid-template-columns: 64px minmax(0, 1fr); }
+  .maker-about { grid-template-columns: 104px minmax(0, 1fr); column-gap: 12px; }
+}
+/* Terminal */
+:root[data-theme="terminal"] .maker-page .site-header, :root[data-theme="terminal"] .maker-section { border-color: var(--line); border-style: dashed; }
+:root[data-theme="terminal"] .maker-page .site-header { border-width: 0 0 1px; }
+:root[data-theme="terminal"] .maker-name { font-weight: 300; font-size: 36px; letter-spacing: -.01em; }
+:root[data-theme="terminal"] .maker-kicker { font-weight: 400; letter-spacing: 0; text-transform: lowercase; font-size: 13px; }
+:root[data-theme="terminal"] .maker-kicker::before { content: "//\00a0"; }
+:root[data-theme="terminal"] .drop-card, :root[data-theme="terminal"] .maker-empty { border-radius: 0; border-style: dashed; }
+:root[data-theme="terminal"] .drop-title { font-weight: 400; }
+:root[data-theme="terminal"] .drop-facts dt, :root[data-theme="terminal"] .maker-about dt { font-weight: 400; letter-spacing: 0; text-transform: lowercase; font-size: 12px; }
+:root[data-theme="terminal"] .drop-facts dt::after, :root[data-theme="terminal"] .maker-about dt::after { content: ":"; }
+:root[data-theme="terminal"] .drop-btn { border-radius: 0; }
+:root[data-theme="terminal"] .drop-unsure, :root[data-theme="terminal"] .drop-caveat { font-style: normal; }
+:root[data-theme="terminal"] .maker-past li { border-top-style: dashed; }
+/* Notebook */
+:root[data-theme="notebook"] .maker-page .site-header { border-bottom: 1.5px solid var(--nb-pen); }
+:root[data-theme="notebook"] .maker-section { border-top: 1.5px dashed rgba(var(--nb-pen-rgb), .3); }
+:root[data-theme="notebook"] .maker-name, :root[data-theme="notebook"] .drop-title, :root[data-theme="notebook"] .maker-kicker, :root[data-theme="notebook"] .drop-facts dt, :root[data-theme="notebook"] .maker-about dt, :root[data-theme="notebook"] .drop-btn, :root[data-theme="notebook"] .maker-back, :root[data-theme="notebook"] .maker-past summary { font-family: var(--hand); text-transform: uppercase; letter-spacing: .03em; }
+:root[data-theme="notebook"] .maker-name { font-size: 44px; line-height: 1; }
+:root[data-theme="notebook"] .maker-kicker, :root[data-theme="notebook"] .drop-facts dt, :root[data-theme="notebook"] .maker-about dt { font-size: 15px; color: var(--ink-2); }
+:root[data-theme="notebook"] .drop-title { font-size: 24px; }
+:root[data-theme="notebook"] .drop-card, :root[data-theme="notebook"] .maker-empty { background: transparent; border: 1.5px solid var(--nb-pen); border-radius: var(--blob); }
+:root[data-theme="notebook"] .maker-empty { border-style: dashed; }
+:root[data-theme="notebook"] .drop-btn { border-radius: var(--blob); font-size: 18px; font-weight: 700; }
+:root[data-theme="notebook"] .maker-back { font-size: 17px; }
+:root[data-theme="notebook"] .maker-past li { border-top: 1.5px dashed rgba(var(--nb-pen-rgb), .3); }
+/* Coffee */
+:root[data-theme="coffee"] .maker-page .site-header { border-bottom: 1px solid var(--cf-rule); }
+:root[data-theme="coffee"] .maker-name, :root[data-theme="coffee"] .drop-title { font-family: var(--cf-display); font-weight: 600; letter-spacing: -.014em; }
+:root[data-theme="coffee"] .maker-name { font-size: 44px; line-height: 1.04; }
+:root[data-theme="coffee"] .maker-section { border-top: 1px solid var(--cf-rule); }
+:root[data-theme="coffee"] .maker-kicker, :root[data-theme="coffee"] .drop-facts dt, :root[data-theme="coffee"] .maker-about dt { font-size: 10px; letter-spacing: .16em; color: var(--cf-label); }
+:root[data-theme="coffee"] .drop-card { border-radius: 4px; border-color: var(--cf-rule); box-shadow: 0 1px 0 rgba(34, 21, 13, .06); }
+:root[data-theme="coffee"] .drop-facts { gap: 0; }
+:root[data-theme="coffee"] .drop-facts > div { padding: 6px 0; border-bottom: 1px dotted var(--cf-dots); grid-template-columns: 96px minmax(0, 1fr); }
+:root[data-theme="coffee"] .maker-about { row-gap: 0; }
+:root[data-theme="coffee"] .maker-about dt, :root[data-theme="coffee"] .maker-about dd { padding: 6px 0; border-bottom: 1px dotted var(--cf-dots); }
+:root[data-theme="coffee"] .drop-btn { border-radius: 3px; }
+:root[data-theme="coffee"] .maker-empty { border-radius: 4px; border-color: var(--cf-dots); }
+:root[data-theme="coffee"] .maker-past li { border-top: 1px dotted var(--cf-dots); }

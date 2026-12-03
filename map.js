@@ -86,13 +86,21 @@
   var playBtn = document.getElementById("play");
   var mqMobile = window.matchMedia("(max-width: 640px)");
 
-  var state = { makers: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], countryFilters: [], listFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", view: "home", focusCountry: null };
+  var state = { makers: [], drops: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], countryFilters: [], listFilters: [], dropFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", view: "home", focusCountry: null };
+
+  // drops.json is optional: a missing or invalid file logs an error and the map
+  // simply shows no drops. It must never take the map down with it.
+  var dropsPromise = d3.json("data/drops.json?v=20261203d").catch(function (err) {
+    console.error("drops.json unavailable; showing no drops", err);
+    return { drops: [] };
+  });
 
   Promise.all([
-    d3.json("makers.json?v=20261128m"),
-    d3.json("data/us-canada.topo.json?v=20261128m"),
-    d3.json("data/world-110m.topo.json?v=20261128m")
-  ]).then(function (res) { init(res[0], res[1], res[2]); })
+    d3.json("makers.json?v=20261203d"),
+    d3.json("data/us-canada.topo.json?v=20261203d"),
+    d3.json("data/world-110m.topo.json?v=20261203d"),
+    dropsPromise
+  ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
       console.error(err);
       wrap.insertAdjacentHTML("beforeend", '<p class="noscript">The map could not load. Please refresh.</p>');
@@ -151,8 +159,9 @@
     }
   }
 
-  function init(data, topo, worldTopo) {
+  function init(data, topo, worldTopo, dropsData) {
     var makers = (data && data.makers) || [];
+    state.drops = (dropsData && dropsData.drops) || [];
     loadLists(data && data.lists);
     makers.forEach(function (m, i) {
       m.id = "m" + i;
@@ -228,6 +237,7 @@
     } else {
       window.addEventListener("resize", debounce(render, 150));
     }
+    renderDropsPanel();
     document.body.setAttribute("data-ready", "1");
   }
 
@@ -620,7 +630,7 @@
       .attr("role", "button")
       .attr("tabindex", 0)
       .attr("aria-haspopup", "dialog")
-      .attr("aria-label", function (d) { return ariaLabel(d.m); })
+      .attr("aria-label", function (d) { return ariaLabel(d.m) + (hasDropSoon(d.m) ? ", upcoming drop" : ""); })
       .classed("inactive", function (d) { return !!d.m.status; })
       .classed("fav", function (d) { return !STILL && isFav(d.m); });
     pins.append("circle").attr("class", "hit").attr("r", S.hit);
@@ -637,6 +647,13 @@
         .attr("d", function (d) { return starPath(favBorderRadius(d, S)); });
       mark.append("path").attr("class", "star").attr("d", starPath(S.star));
     }
+    // Upcoming drop: a quiet 6.5px accent dot at the pin's upper right. Decorative
+    // only (the pin's aria-label already says "upcoming drop"); the pin opens the
+    // card, and the card links to the maker page.
+    pins.filter(function (d) { return hasDropSoon(d.m); }).append("circle")
+      .attr("class", "drop-badge")
+      .attr("aria-hidden", "true")
+      .attr("cx", S.ring * 0.74).attr("cy", -S.ring * 0.74).attr("r", 3.25);
     pins.on("click", function (ev, d) { ev.stopPropagation(); openCard(d.m, this); })
       .on("keydown", function (ev, d) {
         if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openCard(d.m, this); }
@@ -904,7 +921,7 @@
       .attr("role", "button")
       .attr("tabindex", 0)
       .attr("aria-haspopup", "dialog")
-      .attr("aria-label", function (d) { return ariaLabel(d.m); })
+      .attr("aria-label", function (d) { return ariaLabel(d.m) + (hasDropSoon(d.m) ? ", upcoming drop" : ""); })
       .classed("inactive", function (d) { return !!d.m.status; })
       .classed("fav", function (d) { return !STILL && isFav(d.m); });
     pins.append("circle").attr("class", "hit").attr("r", S.hit);
@@ -921,6 +938,13 @@
         .attr("d", function (d) { return starPath(favBorderRadius(d, S)); });
       mark.append("path").attr("class", "star").attr("d", starPath(S.star));
     }
+    // Upcoming drop: a quiet 6.5px accent dot at the pin's upper right. Decorative
+    // only (the pin's aria-label already says "upcoming drop"); the pin opens the
+    // card, and the card links to the maker page.
+    pins.filter(function (d) { return hasDropSoon(d.m); }).append("circle")
+      .attr("class", "drop-badge")
+      .attr("aria-hidden", "true")
+      .attr("cx", S.ring * 0.74).attr("cy", -S.ring * 0.74).attr("r", 3.25);
 
     pins.on("click", function (ev, d) { ev.stopPropagation(); openCard(d.m, this); })
       .on("keydown", function (ev, d) {
@@ -1164,6 +1188,11 @@
     { value: "multi-pen", label: "Multi pen" },
     { value: "marker", label: "Marker" }
   ];
+  // A single drop filter chip. "Drops" matches any maker with at least one
+  // active upcoming drop, the same makers whose pins carry the accent dot.
+  var DROP_CHIPS = [
+    { value: "soon", label: "Drops" }
+  ];
   // Mechanism and material tags come from makers.json (`mechanisms`, `materials`),
   // derived from the product catalog. Values are lowercase-hyphen ids.
   var MECH_CHIPS = [
@@ -1267,6 +1296,7 @@
     if (group === "mech") return state.mechFilters;
     if (group === "material") return state.materialFilters;
     if (group === "country") return state.countryFilters;
+    if (group === "drop") return state.dropFilters;
     return state.typeFilters;
   }
   // One country on -> that country's view; several -> World; none -> the landing view.
@@ -1294,7 +1324,7 @@
     return activeFilterCount() > 0;
   }
   function activeFilterCount() {
-    return state.priceFilters.length + state.typeFilters.length + state.mechFilters.length + state.materialFilters.length + state.countryFilters.length + state.listFilters.length;
+    return state.priceFilters.length + state.typeFilters.length + state.mechFilters.length + state.materialFilters.length + state.countryFilters.length + state.listFilters.length + state.dropFilters.length;
   }
   function matchesGroup(m, group, value) {
     if (group === "price") return matchesPriceTier(m, value);
@@ -1302,6 +1332,7 @@
     if (group === "mech") return matchesMech(m, value);
     if (group === "material") return matchesMaterial(m, value);
     if (group === "country") return matchesCountry(m, value);
+    if (group === "drop") return value === "soon" && hasDropSoon(m);
     return matchesType(m, value);
   }
   function matchesFacets(m, except) {
@@ -1313,6 +1344,7 @@
     if (!skip("material") && state.materialFilters.length && !state.materialFilters.some(function (id) { return matchesMaterial(m, id); })) return false;
     if (!skip("country") && state.countryFilters.length && !state.countryFilters.some(function (code) { return matchesCountry(m, code); })) return false;
     if (!skip("list") && state.listFilters.length && !state.listFilters.some(function (id) { return matchesList(m, id); })) return false;
+    if (!skip("drop") && state.dropFilters.length && !state.dropFilters.some(function (v) { return matchesGroup(m, "drop", v); })) return false;
     return true;
   }
   function isFacetHidden(m) {
@@ -1368,6 +1400,7 @@
     if (group === "mech") return MECH_CHIPS;
     if (group === "material") return MATERIAL_CHIPS.concat(MATERIAL_MORE_CHIPS);
     if (group === "country") return COUNTRY_CHIPS;
+    if (group === "drop") return DROP_CHIPS;
     return TYPE_CHIPS;
   }
   function chipLabel(group, value) {
@@ -1667,6 +1700,194 @@
     row("mat", "Material", mats.slice(0, CARD_MATERIALS_MAX));
     meta.appendChild(box);
   }
+  /* ---------- Upcoming drops ---------- */
+
+  // A drop is "upcoming" only while its lifecycle says so and it is not expired.
+  // Vague date_text with a null ends_at stays upcoming until a human changes it.
+  function isDropUpcoming(d) {
+    if (!d || d.lifecycle !== "upcoming") return false;
+    if (d.ends_at && Date.parse(d.ends_at) < Date.now()) return false;
+    return true;
+  }
+  // "Open now": started (starts_at in the past) and not yet closed.
+  function isDropOpen(d) {
+    if (!d || !d.starts_at) return false;
+    var t = Date.parse(d.starts_at);
+    if (isNaN(t) || t > Date.now()) return false;
+    return d.ends_at == null || Date.parse(d.ends_at) > Date.now();
+  }
+  function dateRefMs(ref) {
+    if (!ref) return NaN;
+    var t = Date.parse(ref);
+    if (!isNaN(t)) return t;
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ref));
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3], 23, 59, 59).getTime();
+    return NaN;
+  }
+  function isDropPast(d) {
+    if (!d) return false;
+    if (d.lifecycle === "past") {
+      var ref = dateRefMs(d.ends_at || d.last_checked);
+      if (isNaN(ref)) return true;
+      return Date.now() - ref <= 14 * 86400000;
+    }
+    if (d.lifecycle === "upcoming" && d.ends_at && Date.parse(d.ends_at) < Date.now()) return true;
+    return false;
+  }
+  function upcomingDrops() {
+    return state.drops.filter(isDropUpcoming).slice().sort(dropCompare);
+  }
+  function pastDrops() {
+    return state.drops.filter(isDropPast).slice().sort(dropCompare);
+  }
+  function dropCompare(a, b) {
+    if (a.starts_at && b.starts_at) return a.starts_at.localeCompare(b.starts_at);
+    if (a.starts_at) return -1;
+    if (b.starts_at) return 1;
+    return (a.product_name || "").localeCompare(b.product_name || "");
+  }
+  function dropsForMaker(m) {
+    return upcomingDrops().filter(function (d) { return d.maker_slug === m.slug; });
+  }
+  function hasDropSoon(m) {
+    return dropsForMaker(m).length > 0;
+  }
+  function dropStatusLabel(d) {
+    return d.status === "confirmed" ? "Confirmed" : d.status === "tentative" ? "Tentative" : "Unconfirmed";
+  }
+  function dropTypeLabel(d) {
+    return d.drop_type === "restock" ? "Restock" : d.drop_type === "preorder" ? "Pre-order" :
+      d.drop_type === "kickstarter" ? "Kickstarter" : "Release";
+  }
+  // Short US-style zone names for the drop's own IANA zone ("America/Chicago" -> "CT").
+  // Anything not listed falls back to Intl's short name (e.g. "GMT+1").
+  var ZONE_ABBR = {
+    "America/New_York": "ET", "America/Detroit": "ET", "America/Toronto": "ET", "America/Montreal": "ET", "America/Indiana/Indianapolis": "ET",
+    "America/Chicago": "CT", "America/Winnipeg": "CT", "America/Mexico_City": "CT",
+    "America/Denver": "MT", "America/Edmonton": "MT", "America/Boise": "MT", "America/Phoenix": "MT",
+    "America/Los_Angeles": "PT", "America/Vancouver": "PT",
+    "America/Anchorage": "AKT", "Pacific/Honolulu": "HT", "America/Halifax": "AT"
+  };
+  function zoneAbbr(tz, date) {
+    if (tz && ZONE_ABBR[tz]) return ZONE_ABBR[tz];
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: tz || undefined, timeZoneName: "short" }).formatToParts(date);
+      var z = parts.filter(function (x) { return x.type === "timeZoneName"; })[0];
+      return z ? z.value : "";
+    } catch (e) { return ""; }
+  }
+  // "Sun, Dec 6, 11:59 PM CT", always in the drop's own zone so a visitor in
+  // another zone never sees Sunday night turn into Monday.
+  function fmtDropTime(iso, tz, short) {
+    var t = Date.parse(iso);
+    if (!iso || isNaN(t)) return "";
+    var date = new Date(t);
+    try {
+      var opts = short
+        ? { month: "short", day: "numeric" }
+        : { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
+      if (tz) opts.timeZone = tz;
+      var out = new Intl.DateTimeFormat("en-US", opts).format(date);
+      return short ? out : out + " " + zoneAbbr(tz, date);
+    } catch (e) { return ""; }
+  }
+  // The one line of timing a drop gets in the panel and the card.
+  function dropWhenText(d) {
+    if (isDropOpen(d)) return d.ends_at ? "Closes " + fmtDropTime(d.ends_at, d.timezone) : "Open now";
+    if (d.starts_at && Date.parse(d.starts_at) > Date.now()) return fmtDropTime(d.starts_at, d.timezone);
+    if (d.lifecycle === "past" || (d.ends_at && Date.parse(d.ends_at) < Date.now())) {
+      return d.ends_at ? "Closed " + fmtDropTime(d.ends_at, d.timezone, true) : "Closed";
+    }
+    return d.date_text || "";
+  }
+  // Left column: "Open", a short start date, or "TBA" when the maker gave no date.
+  function dropWhenTag(d) {
+    if (isDropOpen(d)) return "Open";
+    if (d.lifecycle === "past" || (d.ends_at && Date.parse(d.ends_at) < Date.now())) return "Past";
+    if (d.starts_at && !isNaN(Date.parse(d.starts_at))) return fmtDropTime(d.starts_at, d.timezone, true);
+    return "TBA";
+  }
+  function fmtMoney(p) {
+    if (!p || p.amount == null) return "";
+    try {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD", maximumFractionDigits: p.amount % 1 ? 2 : 0 }).format(p.amount);
+    } catch (e) { return String(p.amount); }
+  }
+  function dropPriceText(d) {
+    return d.prices && d.prices.length ? fmtMoney(d.prices[0]) : "";
+  }
+  function makerPageHref(slug) { return "/makers/" + encodeURIComponent(slug) + "/"; }
+  function dropsPanelRow(d) {
+    var maker = state.makers.filter(function (m) { return m.slug === d.maker_slug; })[0];
+    var who = maker ? maker.name : d.maker_slug;
+    var open = isDropOpen(d);
+    var when = dropWhenText(d);
+    var unsure = d.status !== "confirmed" ? '<span class="drop-unsure">' + escapeHtml(dropStatusLabel(d).toLowerCase()) + "</span>" : "";
+    var meta = [when ? escapeHtml(when) : "", unsure].filter(Boolean).join('<span class="drop-sep" aria-hidden="true"> · </span>');
+    return '<li class="drop-row' + (open ? " is-open" : "") + '">' +
+      '<span class="drop-tag">' + escapeHtml(dropWhenTag(d)) + "</span>" +
+      '<span class="drop-what"><a class="drop-maker" href="' + makerPageHref(d.maker_slug) + '">' + escapeHtml(who) + "</a>" +
+      (d.product_name ? '<span class="drop-sep" aria-hidden="true"> · </span><span class="drop-product">' + escapeHtml(d.product_name) + "</span>" : "") +
+      "</span>" +
+      (meta ? '<span class="drop-meta">' + meta + "</span>" : "") +
+      "</li>";
+  }
+  function renderDropsPanel() {
+    var panel = document.getElementById("drops-panel");
+    if (!panel) return;
+    var upcoming = upcomingDrops();
+    var past = pastDrops();
+    var upList = document.getElementById("drops-upcoming-list");
+    var pastList = document.getElementById("drops-past-list");
+    var pastWrap = document.getElementById("drops-past");
+    var label = document.getElementById("drops-toggle-label");
+    var countEl = document.getElementById("drops-count");
+    var subEl = document.getElementById("drops-toggle-sub");
+    var openNow = upcoming.filter(isDropOpen).length;
+    if (upList) upList.innerHTML = upcoming.map(dropsPanelRow).join("");
+    if (pastList) pastList.innerHTML = past.map(dropsPanelRow).join("");
+    if (pastWrap) pastWrap.hidden = !past.length;
+    if (countEl) { countEl.textContent = String(upcoming.length); countEl.hidden = !upcoming.length; }
+    if (label) label.textContent = upcoming.length ? (upcoming.length === 1 ? "Upcoming drop" : "Upcoming drops") : "Past drops";
+    if (subEl) { subEl.textContent = openNow ? openNow + " open now" : ""; subEl.hidden = !openNow; }
+    var legendDrop = document.getElementById("legend-drop");
+    if (legendDrop) legendDrop.hidden = !upcoming.length;
+    panel.hidden = !upcoming.length && !past.length;
+  }
+  // The list opens inline on wide screens and as a sheet over the map on phones.
+  var dropsReturnFocus = null;
+  function dropsIsSheet() { return !!(window.matchMedia && matchMedia("(max-width: 640px)").matches); }
+  function setDropsOpen(open) {
+    var toggle = document.getElementById("drops-toggle");
+    var body = document.getElementById("drops-body");
+    var scrim = document.getElementById("drops-scrim");
+    var panel = document.getElementById("drops-panel");
+    if (!toggle || !body) return;
+    body.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (panel) panel.classList.toggle("is-open", open);
+    var sheet = open && dropsIsSheet();
+    if (scrim) scrim.hidden = !sheet;
+    document.body.classList.toggle("drops-sheet-open", sheet);
+    if (sheet) {
+      body.setAttribute("role", "dialog");
+      body.setAttribute("aria-modal", "true");
+      body.setAttribute("aria-label", "Upcoming drops");
+      dropsReturnFocus = toggle;
+      var c = document.getElementById("drops-close");
+      if (c) c.focus();
+    } else {
+      body.removeAttribute("role");
+      body.removeAttribute("aria-modal");
+      body.removeAttribute("aria-label");
+      if (!open && dropsReturnFocus) { dropsReturnFocus.focus(); dropsReturnFocus = null; }
+    }
+  }
+  function dropsOpen() {
+    var body = document.getElementById("drops-body");
+    return !!(body && !body.hidden);
+  }
+
   function openCard(m, fromEl) {
     if (state.playing) stopPlay();
     state.active = m;
@@ -1710,6 +1931,36 @@
     addLine("founded", foundedLine(m), "Shop founded");
     addLine("price", priceLine(m), "Price");
     addLine("pen", m.first_pen ? "First pen " + m.first_pen : null, "First pen");
+    // Drops use the card's label/value pattern: "Drop" in the key column, the
+    // product, then one quiet line of timing, price and (if not confirmed) status.
+    dropsForMaker(m).forEach(function (d) {
+      var el = document.createElement("p");
+      el.className = "drop";
+      var k = document.createElement("span");
+      k.className = "k";
+      k.textContent = "Drop";
+      el.appendChild(k);
+      el.appendChild(document.createTextNode(" "));
+      var v = document.createElement("span");
+      v.className = "v";
+      var name = document.createElement("span");
+      name.className = "drop-name";
+      name.textContent = d.product_name || dropTypeLabel(d);
+      v.appendChild(name);
+      var bits = [isDropOpen(d) ? "Open now" : null, dropWhenText(d) === "Open now" ? null : dropWhenText(d), dropPriceText(d)].filter(Boolean);
+      var sub = document.createElement("span");
+      sub.className = "drop-sub";
+      sub.textContent = bits.join(" \u00b7 ");
+      if (d.status !== "confirmed") {
+        var u = document.createElement("span");
+        u.className = "drop-unsure";
+        u.textContent = (bits.length ? " \u00b7 " : "") + dropStatusLabel(d).toLowerCase();
+        sub.appendChild(u);
+      }
+      if (sub.textContent) v.appendChild(sub);
+      el.appendChild(v);
+      meta.appendChild(el);
+    });
     addAttrTags(meta, m);
     if (m.previously) {
       var prev = document.createElement("p");
@@ -1729,6 +1980,12 @@
     links.innerHTML = "";
     if (m.website) links.appendChild(link(m.website, "Website", false));
     if (m.maker_index_url) links.appendChild(link(m.maker_index_url, "Read my Maker Index post", true));
+    // Every maker has a page; the link says "Drop details" while a drop is live.
+    var makerPage = document.createElement("a");
+    makerPage.href = makerPageHref(m.slug);
+    makerPage.className = "maker-page-link";
+    makerPage.textContent = hasDropSoon(m) ? "Drop details" : "Maker page";
+    links.appendChild(makerPage);
     fillUpdateLink(m);
     syncCardStar(m);
 
@@ -3116,6 +3373,9 @@
     PRICE_CHIPS.forEach(function (c) {
       items.push({ group: "price", value: c.value, label: c.label, shortLabel: c.shortLabel || c.label });
     });
+    DROP_CHIPS.forEach(function (c) {
+      items.push({ group: "drop", value: c.value, label: c.label, shortLabel: c.shortLabel || c.label });
+    });
     return items.filter(function (c) {
       var on = filtersFor(c.group).indexOf(c.value) >= 0;
       return on || chipCount(c.group, c.value) > 0;
@@ -3141,7 +3401,7 @@
     // groups) are hidden, unless the chip is on so it can still be turned off.
     // Country chips stay put even at 0: the list is fixed geography, not data-driven tags,
     // and hiding them while another filter excludes a country would be a dead end.
-    var HIDE_ZERO = { type: 1, mech: 1, material: 1 };
+    var HIDE_ZERO = { type: 1, mech: 1, material: 1, drop: 1 };
     function fill(el, chips, group) {
       if (!el) return 0;
       var shown = 0;
@@ -3165,6 +3425,7 @@
     }
     function section(id, shown) { var el = document.getElementById(id); if (el) el.hidden = !shown; }
     fill(document.getElementById("price-chips"), PRICE_CHIPS, "price");
+    section("drop-filter", fill(document.getElementById("drop-chips"), DROP_CHIPS, "drop"));
     section("type-filter", fill(document.getElementById("type-chips"), TYPE_CHIPS, "type"));
     section("mech-filter", fill(document.getElementById("mech-chips"), MECH_CHIPS, "mech"));
     section("country-filter", fill(document.getElementById("country-chips"), COUNTRY_CHIPS, "country"));
@@ -3191,6 +3452,7 @@
     state.materialFilters.forEach(function (v) { items.push({ group: "material", value: v, label: chipLabel("material", v), shortLabel: chipShortLabel("material", v) }); });
     state.countryFilters.forEach(function (v) { items.push({ group: "country", value: v, label: chipLabel("country", v), shortLabel: chipShortLabel("country", v) }); });
     state.listFilters.forEach(function (v) { items.push({ group: "list", value: v, label: chipLabel("list", v), shortLabel: chipShortLabel("list", v) }); });
+    state.dropFilters.forEach(function (v) { items.push({ group: "drop", value: v, label: chipLabel("drop", v), shortLabel: chipShortLabel("drop", v) }); });
     wrap.innerHTML = items.map(function (it) {
       return '<span class="af-chip">' + chipLabelHtml(it.label, it.shortLabel) +
         ' <button type="button" class="af-x" data-filter-group="' + it.group + '" data-filter="' + it.value + '" aria-label="Remove ' + escapeHtml(it.label) + '">' + xIcon + "</button></span>";
@@ -3256,7 +3518,7 @@
   }
   var lastFilterSig = "";
   function filterSig() {
-    return state.priceFilters.join(",") + "|" + state.typeFilters.join(",") + "|" + state.mechFilters.join(",") + "|" + state.materialFilters.join(",") + "|" + state.countryFilters.join(",") + "|" + state.listFilters.join(",") + "|" + (state.favOnly ? "1" : "0");
+    return state.priceFilters.join(",") + "|" + state.typeFilters.join(",") + "|" + state.mechFilters.join(",") + "|" + state.materialFilters.join(",") + "|" + state.countryFilters.join(",") + "|" + state.listFilters.join(",") + "|" + state.dropFilters.join(",") + "|" + (state.favOnly ? "1" : "0");
   }
   function syncFilterUI() {
     var countText = filterCountText();
@@ -3327,6 +3589,7 @@
       else if (group === "mech") track("filter-mechanism/" + value, "Filter mechanism");
       else if (group === "material") track("filter-material/" + value, "Filter material");
       else if (group === "country") track("filter-country/" + value, "Filter country");
+      else if (group === "drop") track("filter-drop/" + value, "Filter drop");
       else track("filter-type/" + value, "Filter type");
     }
     applyFilters();
@@ -3341,7 +3604,8 @@
     state.materialFilters = [];
     state.countryFilters = [];
     state.listFilters = [];
-    searchOwned = { price: [], type: [], mech: [], material: [], list: [], country: [] };
+    state.dropFilters = [];
+    searchOwned = { price: [], type: [], mech: [], material: [], list: [], country: [], drop: [] };
     if (searchEl) searchEl.value = "";
     renderSearchFeedback({ showing: [], listSuggestions: [], suggestions: [] });
     applyFilters();
@@ -3360,7 +3624,8 @@
     { group: "mech", key: "mech", alt: "mechanism" },
     { group: "material", key: "mat", alt: "material" },
     { group: "country", key: "country", alt: "in" },
-    { group: "list", key: "list" }
+    { group: "list", key: "list" },
+    { group: "drop", key: "drop" }
   ];
   // Values that stand for several chips, so a link can say "under $250" instead of
   // listing both price tiers.
@@ -3382,6 +3647,7 @@
     if (group === "mech") return MECH_CHIPS;
     if (group === "country") return COUNTRY_CHIPS;
     if (group === "list") return LIST_CHIPS;
+    if (group === "drop") return DROP_CHIPS;
     return MATERIAL_CHIPS.concat(MATERIAL_MORE_CHIPS);
   }
   // Chip ids plus any id the catalog actually uses, so a rare material that has no chip
@@ -3464,7 +3730,8 @@
     state.materialFilters = [];
     state.countryFilters = [];
     state.listFilters = [];
-    searchOwned = { price: [], type: [], mech: [], material: [], list: [], country: [] };
+    state.dropFilters = [];
+    searchOwned = { price: [], type: [], mech: [], material: [], list: [], country: [], drop: [] };
     var searchEl = document.getElementById("filter-search");
     if (searchEl) searchEl.value = "";
     renderSearchFeedback({ showing: [], listSuggestions: [], suggestions: [] });
@@ -4168,6 +4435,22 @@
     if (worldBtn) worldBtn.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); showWorld(); });
     var uscaBtn = document.getElementById("usca-btn");
     if (uscaBtn) uscaBtn.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); showHome(); });
+    var dropsToggle = document.getElementById("drops-toggle");
+    var dropsBody = document.getElementById("drops-body");
+    if (dropsToggle && dropsBody) {
+      dropsToggle.addEventListener("click", function () { setDropsOpen(dropsBody.hidden); });
+      var dropsClose = document.getElementById("drops-close");
+      if (dropsClose) dropsClose.addEventListener("click", function () { setDropsOpen(false); });
+      var dropsScrim = document.getElementById("drops-scrim");
+      if (dropsScrim) dropsScrim.addEventListener("click", function () { setDropsOpen(false); });
+      // Crossing the phone breakpoint while open turns the sheet into the inline list (and back).
+      if (window.matchMedia) {
+        var dropsMq = matchMedia("(max-width: 640px)");
+        var onDropsMq = function () { if (dropsOpen()) setDropsOpen(true); };
+        if (dropsMq.addEventListener) dropsMq.addEventListener("change", onDropsMq);
+        else if (dropsMq.addListener) dropsMq.addListener(onDropsMq);
+      }
+    }
     bindListControls();
     slider.addEventListener("input", function () { if (state.playing) stopPlay(); setYear(+slider.value); });
     playBtn.addEventListener("click", togglePlay);
@@ -4175,6 +4458,7 @@
     document.addEventListener("keydown", function (ev) {
       if (ev.key !== "Escape") return;
       if (state.filtersOpen) { setFiltersOpen(false); return; }
+      if (dropsOpen() && document.body.classList.contains("drops-sheet-open")) { setDropsOpen(false); return; }
       closeCard();
     });
     document.addEventListener("click", function (ev) {

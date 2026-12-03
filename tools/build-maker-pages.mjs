@@ -1,0 +1,384 @@
+#!/usr/bin/env node
+/* Generate static per-maker pages and the sitemap for the Maker Map.
+ *
+ *   node tools/build-maker-pages.mjs
+ *
+ * Reads makers.json and data/drops.json (a missing drops file means zero drops
+ * and the pages are still written), then writes makers/<slug>/index.html for
+ * every maker and sitemap.xml at the repo root. Generated pages for slugs that
+ * are no longer in makers.json are deleted. No dependencies: Node 18+.
+ *
+ * See specs/upcoming-drops.md (Phase 2).
+ */
+import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DOMAIN = "https://machinedpens.github.io";
+const VERSION = "20261203d";
+const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
+
+// --- display helpers (mirror map.js wording) --------------------------------
+const COUNTRY_NAMES = {
+  US: "United States", CA: "Canada", EU: "Europe", UK: "United Kingdom",
+  GB: "United Kingdom", JP: "Japan", ZA: "South Africa", AU: "Australia",
+  NZ: "New Zealand", PH: "Philippines", AL: "Albania", AD: "Andorra",
+  AT: "Austria", BY: "Belarus", BE: "Belgium", BA: "Bosnia and Herzegovina",
+  BG: "Bulgaria", HR: "Croatia", CY: "Cyprus", CZ: "Czechia", DK: "Denmark",
+  EE: "Estonia", FI: "Finland", FR: "France", DE: "Germany", GR: "Greece",
+  HU: "Hungary", IS: "Iceland", IE: "Ireland", IT: "Italy", XK: "Kosovo",
+  LV: "Latvia", LI: "Liechtenstein", LT: "Lithuania", LU: "Luxembourg",
+  MT: "Malta", MD: "Moldova", MC: "Monaco", ME: "Montenegro", NL: "Netherlands",
+  MK: "North Macedonia", NO: "Norway", PL: "Poland", PT: "Portugal",
+  RO: "Romania", SM: "San Marino", RS: "Serbia", SK: "Slovakia", SI: "Slovenia",
+  ES: "Spain", SE: "Sweden", CH: "Switzerland", UA: "Ukraine", VA: "Vatican City",
+  unknown: "Location unknown",
+};
+const EUROPE_COUNTRIES = {
+  AL:1, AD:1, AT:1, BY:1, BE:1, BA:1, BG:1, HR:1, CY:1, CZ:1, DK:1, EE:1, FI:1, FR:1,
+  DE:1, GR:1, IS:1, IE:1, IT:1, XK:1, LV:1, LI:1, LT:1, LU:1, MT:1, MD:1, MC:1,
+  ME:1, NL:1, MK:1, NO:1, PL:1, PT:1, RO:1, SM:1, RS:1, SK:1, SI:1, ES:1, SE:1, CH:1,
+  UA:1, GB:1, UK:1, VA:1, FO:1, GI:1, GG:1, IM:1, JE:1, AX:1,
+};
+const REGION_ABBR = {
+  AL:"AL",AK:"AK",AZ:"AZ",AR:"AR",CA:"CA",CO:"CO",CT:"CT",DE:"DE",FL:"FL",GA:"GA",
+  HI:"HI",ID:"ID",IL:"IL",IN:"IN",IA:"IA",KS:"KS",KY:"KY",LA:"LA",ME:"ME",MD:"MD",
+  MA:"MA",MI:"MI",MN:"MN",MS:"MS",MO:"MO",MT:"MT",NE:"NE",NV:"NV",NH:"NH",NJ:"NJ",
+  NM:"NM",NY:"NY",NC:"NC",ND:"ND",OH:"OH",OK:"OK",OR:"OR",PA:"PA",RI:"RI",SC:"SC",
+  SD:"SD",TN:"TN",TX:"TX",UT:"UT",VT:"VT",VA:"VA",WA:"WA",WV:"WV",WI:"WI",WY:"WY",
+  DC:"DC",AB:"AB",BC:"BC",MB:"MB",NB:"NB",NL:"NL",NS:"NS",NT:"NT",NU:"NU",ON:"ON",
+  PE:"PE",QC:"QC",SK:"SK",YT:"YT",
+};
+const MECH_LABELS = {
+  "bolt-action": "Bolt action", "side-click": "Side click", "top-click": "Top click",
+  "twist": "Twist", "capped": "Capped", "magnetic": "Magnetic", "unique": "Unique",
+};
+const MATERIAL_LABELS = {
+  "heavy-metals": "Heavy metals", "peek": "PEEK", "stainless-steel": "Stainless Steel",
+  "carbon-fiber": "Carbon Fiber",
+};
+const TYPE_LABELS = { "regular": "Regular", "fountain": "Fountain", "multi-pen": "Multi pen", "marker": "Marker" };
+
+const isEuropeMaker = (m) => !!m && !!EUROPE_COUNTRIES[m.country];
+const attrLabel = (id) =>
+  MATERIAL_LABELS[id] || MECH_LABELS[id] ||
+  String(id).split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+function locationLine(m) {
+  if (m.city) {
+    const place = isEuropeMaker(m) && COUNTRY_NAMES[m.country]
+      ? COUNTRY_NAMES[m.country]
+      : (REGION_ABBR[m.region] || m.region);
+    let line = `${m.city}, ${place}`;
+    if (m.city_unconfirmed) line += " (city unconfirmed)";
+    return line;
+  }
+  if (isEuropeMaker(m) && COUNTRY_NAMES[m.country]) return COUNTRY_NAMES[m.country];
+  return m.region_name || COUNTRY_NAMES[m.country] || "";
+}
+
+const foundedDisplay = (m) => m.shop_founded || (m.est_year ? String(m.est_year) : null);
+const priceText = (m) => {
+  if (m.priceLow == null || m.priceHigh == null) return null;
+  const f = (n) => "$" + Number(n).toLocaleString("en-US");
+  return m.priceLow === m.priceHigh ? f(m.priceLow) : f(m.priceLow) + "\u2013" + f(m.priceHigh).replace("$", "");
+};
+
+// --- HTML ---------------------------------------------------------------
+const esc = (s) => String(s ?? "")
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+const STATUS_LABELS = { confirmed: "Confirmed", unconfirmed: "Unconfirmed", tentative: "Tentative" };
+const TYPE_DISPLAY = { release: "Release", restock: "Restock", preorder: "Pre-order", kickstarter: "Kickstarter" };
+
+// Same zone names and formats as map.js, so the map and the page never disagree.
+const ZONE_ABBR = {
+  "America/New_York": "ET", "America/Detroit": "ET", "America/Toronto": "ET", "America/Montreal": "ET", "America/Indiana/Indianapolis": "ET",
+  "America/Chicago": "CT", "America/Winnipeg": "CT", "America/Mexico_City": "CT",
+  "America/Denver": "MT", "America/Edmonton": "MT", "America/Boise": "MT", "America/Phoenix": "MT",
+  "America/Los_Angeles": "PT", "America/Vancouver": "PT",
+  "America/Anchorage": "AKT", "Pacific/Honolulu": "HT", "America/Halifax": "AT",
+};
+function zoneAbbr(tz, date) {
+  if (tz && ZONE_ABBR[tz]) return ZONE_ABBR[tz];
+  try {
+    const z = new Intl.DateTimeFormat("en-US", { timeZone: tz || "UTC", timeZoneName: "short" })
+      .formatToParts(date).find((x) => x.type === "timeZoneName");
+    return z ? z.value : "";
+  } catch { return ""; }
+}
+// "Sun, Dec 6, 11:59 PM CT" in the drop's own zone (UTC when the drop has none).
+function fmtDropTime(iso, tz, short = false) {
+  const t = Date.parse(iso || "");
+  if (Number.isNaN(t)) return "";
+  const date = new Date(t);
+  try {
+    const opts = short
+      ? { month: "short", day: "numeric", timeZone: tz || "UTC" }
+      : { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: tz || "UTC" };
+    const out = new Intl.DateTimeFormat("en-US", opts).format(date);
+    return short ? out : `${out} ${zoneAbbr(tz, date)}`;
+  } catch { return ""; }
+}
+function fmtMoney(p) {
+  if (!p || p.amount == null) return "";
+  try {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD", maximumFractionDigits: p.amount % 1 ? 2 : 0 }).format(p.amount);
+  } catch { return String(p.amount); }
+}
+const sourceLabel = (url) => /(^|\.)reddit\.com/i.test(new URL(url, DOMAIN).hostname) ? "Source on Reddit" : "Source";
+
+function dropBucket(d, now) {
+  if (d.lifecycle === "cancelled") return "past";
+  if (d.lifecycle === "postponed") return "upcoming";
+  if (d.lifecycle === "past") return "past";
+  // upcoming, but expired by ends_at -> past (time passing)
+  if (d.ends_at && Date.parse(d.ends_at) < now) return "past";
+  return "upcoming";
+}
+// The build-time state; a tiny script on the page re-checks it against the clock.
+function dropState(d, now) {
+  if (d.lifecycle === "cancelled") return "Cancelled";
+  if (d.lifecycle === "postponed") return "Postponed";
+  const s = Date.parse(d.starts_at || ""), e = Date.parse(d.ends_at || "");
+  if (!Number.isNaN(e) && e < now) return "Closed";
+  if (!Number.isNaN(s) && s <= now) return "Open now";
+  return "Upcoming";
+}
+
+function renderDrop(d, now) {
+  const state = dropState(d, now);
+  const head = [`<span class="drop-state">${esc(state)}</span>`, esc(TYPE_DISPLAY[d.drop_type] || d.drop_type || "Release")];
+  if (d.status === "confirmed") head.push("Confirmed");
+  else head.push(`<span class="drop-unsure">${esc((STATUS_LABELS[d.status] || d.status || "Unconfirmed").toLowerCase())}</span>`);
+
+  const facts = [];
+  const opens = fmtDropTime(d.starts_at, d.timezone), closes = fmtDropTime(d.ends_at, d.timezone);
+  if (opens) facts.push(["Opens", `<time datetime="${esc(d.starts_at)}">${esc(opens)}</time>`]);
+  if (closes) facts.push(["Closes", `<time datetime="${esc(d.ends_at)}">${esc(closes)}</time>`]);
+  if (!opens && !closes) facts.push(["When", d.date_text ? esc(d.date_text) : "No date yet"]);
+  const prices = (d.prices || []).filter((x) => x && x.amount != null);
+  if (prices.length || d.price_note) {
+    const main = prices.length ? esc(fmtMoney(prices[0])) : "";
+    const more = prices.slice(1).map((x) => esc(`${x.label ? x.label + " " : ""}${fmtMoney(x)}`));
+    if (d.price_note) more.push(esc(d.price_note));
+    const tail = more.length ? ` <span class="mute">\u00b7 ${more.join(" \u00b7 ")}</span>` : "";
+    facts.push(["Price", (main || "") + (main ? tail : `<span class="mute">${more.join(" \u00b7 ")}</span>`)]);
+  }
+
+  const actions = [];
+  if (d.official_url) actions.push(`<a class="drop-btn" href="${esc(d.official_url)}" rel="noopener">Official page</a>`);
+  if (d.source_url) actions.push(`<a class="${d.official_url ? "drop-src" : "drop-btn"}" href="${esc(d.source_url)}" rel="noopener">${esc(sourceLabel(d.source_url))}</a>`);
+  const caveat = d.status === "confirmed" ? "" :
+    `<p class="drop-caveat">Not confirmed by the maker yet. Dates and prices can change.</p>`;
+
+  return `<article class="drop-card" data-starts="${esc(d.starts_at || "")}" data-ends="${esc(d.ends_at || "")}" data-lifecycle="${esc(d.lifecycle || "")}">
+        <h3 class="drop-title">${esc(d.product_name || TYPE_DISPLAY[d.drop_type] || "Drop")}</h3>
+        <p class="drop-line">${head.join(' <span class="drop-sep" aria-hidden="true">\u00b7</span> ')}</p>
+        <dl class="drop-facts">
+${facts.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
+        </dl>
+        ${actions.length ? `<p class="drop-actions">${actions.join("")}</p>` : ""}
+        ${caveat}
+      </article>`;
+}
+
+function renderPast(d) {
+  const when = d.lifecycle === "cancelled" ? "Cancelled" :
+    (d.ends_at ? `Closed ${fmtDropTime(d.ends_at, d.timezone, true)}` : "Closed");
+  const price = (d.prices || []).length ? ` \u00b7 ${fmtMoney(d.prices[0])}` : "";
+  return `<li><b>${esc(d.product_name || "Drop")}</b> <span class="mute">\u00b7 ${esc(when + price)}</span></li>`;
+}
+
+// Re-checks Open now / Upcoming / Closed in the visitor's browser, since the page is static.
+const STATE_SCRIPT = `<script>
+  (function () {
+    var now = Date.now();
+    Array.prototype.forEach.call(document.querySelectorAll(".drop-card[data-starts]"), function (c) {
+      var l = c.getAttribute("data-lifecycle");
+      if (l === "cancelled" || l === "postponed") return;
+      var s = Date.parse(c.getAttribute("data-starts")), e = Date.parse(c.getAttribute("data-ends"));
+      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Open now" : "Upcoming");
+      var el = c.querySelector(".drop-state");
+      if (el) el.textContent = t;
+      c.classList.toggle("is-open", t === "Open now");
+    });
+  })();
+  </script>`;
+
+function renderPage(m, drops, themeScript, favicon, header) {
+  const now = Date.now();
+  const upcoming = [], past = [];
+  for (const d of drops) (dropBucket(d, now) === "past" ? past : upcoming).push(d);
+  const byStart = (a, b) => (a.starts_at || "9").localeCompare(b.starts_at || "9") || (a.product_name || "").localeCompare(b.product_name || "");
+  upcoming.sort(byStart);
+  past.sort((a, b) => byStart(b, a));
+
+  const loc = locationLine(m);
+  const description = `${m.name} in ${loc || "an unknown location"} — a machined pen maker on the Maker Map.` +
+    (upcoming.length ? ` Upcoming drop: ${upcoming[0].product_name}.` : "");
+
+  const about = [
+    ["Mechanisms", (m.mechanisms || []).map(attrLabel).join(", ")],
+    ["Materials", (m.materials || []).map(attrLabel).join(", ")],
+    ["Pen types", (m.pen_types || []).map((t) => TYPE_LABELS[t] || t).join(", ")],
+    ["Price", priceText(m)],
+    ["Founded", foundedDisplay(m)],
+  ].filter(([, v]) => v && v.length).map(([k, v]) => `        <dt>${k}</dt><dd>${esc(v)}</dd>`).join("\n");
+
+  const links = [];
+  if (m.website) links.push(`<a class="maker-link" href="${esc(m.website)}" rel="noopener">Website</a>`);
+  if (m.in_maker_index && m.maker_index_url) links.push(`<a class="maker-link" href="${esc(m.maker_index_url)}" rel="noopener">Read my Maker Index post</a>`);
+  const linksHtml = links.length ? `<section class="maker-section" aria-labelledby="links-h">
+      <h2 class="maker-kicker" id="links-h">Links</h2>
+      <p class="maker-links">${links.join('<span class="drop-sep" aria-hidden="true"> \u00b7 </span>')}</p>
+    </section>` : "";
+
+  const dropsHtml = upcoming.length
+    ? `<section class="maker-section maker-drops" aria-labelledby="drops-h">
+      <h2 class="maker-kicker" id="drops-h">${upcoming.length === 1 ? "Upcoming drop" : "Upcoming drops"}</h2>
+      ${upcoming.map((d) => renderDrop(d, now)).join("\n      ")}
+    </section>`
+    : `<section class="maker-section maker-drops" aria-labelledby="drops-h">
+      <h2 class="maker-kicker" id="drops-h">Drops</h2>
+      <p class="maker-empty">No drops announced right now. When ${esc(m.name)} announces one, it shows up here and on the map.</p>
+    </section>`;
+  const pastHtml = past.length ? `<details class="maker-past">
+      <summary>Past drops</summary>
+      <ul>
+        ${past.map(renderPast).join("\n        ")}
+      </ul>
+    </details>` : "";
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${esc(m.name)} · Machined Pens Maker Map</title>
+  <meta name="description" content="${esc(description)}">
+  <meta name="theme-color" content="#f5ecdd">
+  <meta property="og:title" content="${esc(m.name)} · Machined Pens Maker Map">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${DOMAIN}/makers/${esc(m.slug)}/">
+  <meta property="og:image" content="${STILL_IMAGE}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Machined Pens Maker Map">
+  <link rel="canonical" href="${DOMAIN}/makers/${esc(m.slug)}/">
+  ${favicon}
+  ${themeScript}
+  <link rel="stylesheet" href="../../style.css?v=${VERSION}">
+</head>
+<body class="maker-page">
+  <a class="skip" href="#main">Skip to content</a>
+  ${header}
+
+  <main class="maker-wrap" id="main">
+    <a class="maker-back" href="/?maker=${esc(m.slug)}"><span aria-hidden="true">\u2190</span> Maker Map</a>
+    <h1 class="maker-name">${esc(m.name)}</h1>
+    ${loc ? `<p class="maker-loc">${esc(loc)}</p>` : ""}
+
+    ${dropsHtml}
+    ${pastHtml}
+
+    <section class="maker-section" aria-labelledby="about-h">
+      <h2 class="maker-kicker" id="about-h">About</h2>
+      <dl class="maker-about">
+${about}
+      </dl>
+    </section>
+
+    ${linksHtml}
+  </main>
+
+  <footer class="site-footer maker-foot">
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+  </footer>
+  ${upcoming.length ? STATE_SCRIPT : ""}
+</body>
+</html>
+`;
+}
+
+function sitemapXml(slugs, lastmod) {
+  const urls = [`<url><loc>${DOMAIN}/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`];
+  for (const slug of slugs) {
+    urls.push(`<url><loc>${DOMAIN}/makers/${esc(slug)}/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  ${urls.join("\n  ")}
+</urlset>
+`;
+}
+
+// --- main -----------------------------------------------------------------
+async function main() {
+  const makersData = JSON.parse(await readFile(join(ROOT, "makers.json"), "utf8"));
+  const makers = makersData.makers;
+  const slugs = new Set(makers.map((m) => m.slug));
+  if (slugs.size !== makers.length) {
+    console.error("build-maker-pages: duplicate slug in makers.json");
+    process.exit(1);
+  }
+
+  let drops = [];
+  const dropsPath = join(ROOT, "data", "drops.json");
+  if (existsSync(dropsPath)) {
+    drops = JSON.parse(await readFile(dropsPath, "utf8")).drops || [];
+  }
+  for (const d of drops) {
+    if (!slugs.has(d.maker_slug)) {
+      console.error(`build-maker-pages: drop ${d.id} points at unknown slug "${d.maker_slug}"`);
+      process.exit(1);
+    }
+  }
+
+  // Reuse the theme head script and favicon from index.html (single source of truth).
+  const idxHtml = await readFile(join(ROOT, "index.html"), "utf8");
+  const themeScript = (idxHtml.match(/<script>\s*\/\* Themes\.[\s\S]*?<\/script>/) || [])[0];
+  // Pages live two levels down, so the theme script's font preloads need root paths.
+  const themeScriptAbs = themeScript && themeScript.replace(/(["'])vendor\//g, "$1/vendor/");
+  const favicon = (idxHtml.match(/<link rel="icon"[^>]*>/) || [])[0];
+  if (!themeScript) { console.error("build-maker-pages: could not extract theme script from index.html"); process.exit(1); }
+  // The map's own header (title, Substack link, theme picker), with the site title as a
+  // link home instead of the page's h1 (the maker name is the h1 here).
+  const headerSrc = (idxHtml.match(/<header class="site-header">[\s\S]*?<\/header>/) || [])[0];
+  if (!headerSrc) { console.error("build-maker-pages: could not extract the site header from index.html"); process.exit(1); }
+  const header = headerSrc
+    .replace('<header class="site-header">', '<header class="site-header maker-header">')
+    .replace(/<h1 class="title">([\s\S]*?)<\/h1>/, '<p class="title"><a class="title-link" href="/">$1</a></p>');
+
+  const dropsBySlug = new Map();
+  for (const d of drops) {
+    if (!dropsBySlug.has(d.maker_slug)) dropsBySlug.set(d.maker_slug, []);
+    dropsBySlug.get(d.maker_slug).push(d);
+  }
+
+  const makersDir = join(ROOT, "makers");
+  await mkdir(makersDir, { recursive: true });
+  for (const m of makers) {
+    const dir = join(makersDir, m.slug);
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, "index.html"), renderPage(m, dropsBySlug.get(m.slug) || [], themeScriptAbs, favicon, header), "utf8");
+  }
+
+  // Delete generated pages for slugs that no longer exist.
+  const onDisk = await readdir(makersDir).catch(() => []);
+  for (const name of onDisk) {
+    if (!slugs.has(name)) {
+      await rm(join(makersDir, name), { recursive: true, force: true });
+      console.log(`build-maker-pages: removed makers/${name}/`);
+    }
+  }
+
+  const lastmod = makersData.updated || "2026-11-26";
+  await writeFile(join(ROOT, "sitemap.xml"), sitemapXml([...slugs].sort(), lastmod), "utf8");
+
+  console.log(`build-maker-pages: wrote ${makers.length} maker page(s) and sitemap.xml`);
+}
+
+main().catch((e) => { console.error("build-maker-pages:", e); process.exit(1); });

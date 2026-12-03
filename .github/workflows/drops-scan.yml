@@ -1,0 +1,99 @@
+name: Drops scan
+
+# Read-only pipeline that queues upcoming r/machinedpens drops for review.
+# It never writes to Reddit (no credentials, no posting/voting/commenting) and
+# never pushes to `main`; it maintains a single rolling PR on `drops-scan`.
+#
+# See specs/upcoming-drops.md.
+
+on:
+  schedule:
+    - cron: "0 13,1 * * *"   # 13:00 and 01:00 UTC, twice a day
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: drops-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync drops-scan branch
+        run: |
+          git fetch origin main drops-scan --quiet || true
+          if git rev-parse --verify origin/drops-scan >/dev/null 2>&1; then
+            git checkout -B drops-scan origin/drops-scan
+          else
+            git checkout -B drops-scan origin/main
+          fi
+          # Merge main in so the scan runs against current makers.json.
+          git merge origin/main --no-edit -X theirs || true
+
+      - name: Detect human review edits
+        id: human
+        run: |
+          BASE="$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD)"
+          # If data/drops-pending.json has been edited by anyone other than the
+          # bot since the branch diverged, leave it alone (Teja is reviewing).
+          if git log --format='%an' "${BASE}..HEAD" -- data/drops-pending.json \
+             | grep -v 'github-actions\[bot\]' | grep -q .; then
+            echo "Human edits present on data/drops-pending.json; skipping scan."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run drops scan
+        if: steps.human.outputs.skip != 'true'
+        run: |
+          python3 tools/drops-scan.py --pr-body /tmp/drops-pr-body.md
+
+      - name: Commit and push
+        if: steps.human.outputs.skip != 'true'
+        id: push
+        run: |
+          if [ -n "$(git status --porcelain data/drops-pending.json)" ]; then
+            git add data/drops-pending.json
+            git commit -m "drops-scan: refresh pending candidates"
+            git push origin drops-scan
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No new candidates; nothing to commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or update pull request
+        if: steps.human.outputs.skip != 'true' && steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BODY="$(cat /tmp/drops-pr-body.md)"
+          PR_URL="$(gh pr list --head drops-scan --state open --json url -q '.[0].url' || true)"
+          if [ -n "$PR_URL" ]; then
+            gh pr edit "$PR_URL" --body "$BODY"
+          else
+            gh pr create --base main --head drops-scan \
+              --title "drops-scan: pending drop candidates" \
+              --body "$BODY"
+          fi
