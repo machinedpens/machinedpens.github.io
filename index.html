@@ -52,7 +52,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["vendor/fraunces-latin-600-normal.woff2?v=20261203a"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["vendor/fraunces-latin-600-normal.woff2?v=20261203b"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -316,7 +316,7 @@
     })();
   </script>
   <!-- === End seasonal block === -->
-  <link rel="stylesheet" href="style.css?v=20261203a">
+  <link rel="stylesheet" href="style.css?v=20261203b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -460,12 +460,18 @@
       </div>
 
       <section class="drops-panel" id="drops-panel" aria-label="Upcoming drops" hidden>
-        <h2 class="drops-heading">Upcoming drops</h2>
-        <ul class="drops-list" id="drops-upcoming-list"></ul>
-        <details class="drops-past" id="drops-past" hidden>
-          <summary class="drops-past-summary">Past</summary>
-          <ul class="drops-list" id="drops-past-list"></ul>
-        </details>
+        <button type="button" class="drops-toggle" id="drops-toggle" aria-expanded="false" aria-controls="drops-body">
+          <span class="drops-bolt" aria-hidden="true">⚡</span>
+          <span class="drops-toggle-label" id="drops-toggle-label">Upcoming drops</span>
+          <span class="drops-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="drops-body" id="drops-body" hidden>
+          <ul class="drops-list" id="drops-upcoming-list"></ul>
+          <details class="drops-past" id="drops-past" hidden>
+            <summary class="drops-past-summary">Past</summary>
+            <ul class="drops-list" id="drops-past-list"></ul>
+          </details>
+        </div>
       </section>
 
       <div class="map-wrap" id="map-wrap">
@@ -657,11 +663,11 @@
 
   <noscript><p class="noscript">The map needs JavaScript. You can read <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> on <a href="https://machinedpens.substack.com">Machined Pens</a>.</p></noscript>
 
-  <script src="vendor/d3.min.js?v=20261203a"></script>
-  <script src="vendor/topojson-client.min.js?v=20261203a"></script>
-  <script src="vendor/qrcode-generator.js?v=20261203a"></script>
-  <script src="vendor/fuse.min.js?v=20261203a"></script>
-  <script src="map.js?v=20261203a"></script>
+  <script src="vendor/d3.min.js?v=20261203b"></script>
+  <script src="vendor/topojson-client.min.js?v=20261203b"></script>
+  <script src="vendor/qrcode-generator.js?v=20261203b"></script>
+  <script src="vendor/fuse.min.js?v=20261203b"></script>
+  <script src="map.js?v=20261203b"></script>
   <script>
     (function () {
       if (/[?&]still=1\b/.test(location.search)) return;

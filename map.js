@@ -90,15 +90,15 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261203a").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20261203b").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261203a"),
-    d3.json("data/us-canada.topo.json?v=20261203a"),
-    d3.json("data/world-110m.topo.json?v=20261203a"),
+    d3.json("makers.json?v=20261203b"),
+    d3.json("data/us-canada.topo.json?v=20261203b"),
+    d3.json("data/world-110m.topo.json?v=20261203b"),
     dropsPromise
   ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
@@ -655,11 +655,9 @@
       .attr("aria-label", function (d) { return d.m.name + " upcoming drop"; })
       .on("click", function (ev) { ev.stopPropagation(); })
       .on("keydown", function (ev) { ev.stopPropagation(); });
-    dropLink.append("circle").attr("class", "drop-badge")
-      .attr("cx", S.ring + 4).attr("cy", -(S.ring + 4)).attr("r", 5.5);
-    dropLink.append("text").attr("class", "drop-badge-glyph")
-      .attr("x", S.ring + 4).attr("y", -(S.ring + 4))
-      .attr("dy", "0.36em").attr("text-anchor", "middle").text("!");
+    dropLink.append("path").attr("class", "drop-badge")
+      .attr("transform", "translate(" + (S.ring + 4) + "," + (-(S.ring + 4)) + ") scale(0.85)")
+      .attr("d", "M0,-7 L-3,2 L-0.5,2 L-1.5,7 L4,0 L1.5,0 Z");
     pins.on("click", function (ev, d) { ev.stopPropagation(); openCard(d.m, this); })
       .on("keydown", function (ev, d) {
         if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openCard(d.m, this); }
@@ -951,11 +949,9 @@
       .attr("aria-label", function (d) { return d.m.name + " upcoming drop"; })
       .on("click", function (ev) { ev.stopPropagation(); })
       .on("keydown", function (ev) { ev.stopPropagation(); });
-    dropLink.append("circle").attr("class", "drop-badge")
-      .attr("cx", S.ring + 4).attr("cy", -(S.ring + 4)).attr("r", 5.5);
-    dropLink.append("text").attr("class", "drop-badge-glyph")
-      .attr("x", S.ring + 4).attr("y", -(S.ring + 4))
-      .attr("dy", "0.36em").attr("text-anchor", "middle").text("!");
+    dropLink.append("path").attr("class", "drop-badge")
+      .attr("transform", "translate(" + (S.ring + 4) + "," + (-(S.ring + 4)) + ") scale(0.85)")
+      .attr("d", "M0,-7 L-3,2 L-0.5,2 L-1.5,7 L4,0 L1.5,0 Z");
 
     pins.on("click", function (ev, d) { ev.stopPropagation(); openCard(d.m, this); })
       .on("keydown", function (ev, d) {
@@ -1809,9 +1805,15 @@
     var upList = document.getElementById("drops-upcoming-list");
     var pastList = document.getElementById("drops-past-list");
     var pastWrap = document.getElementById("drops-past");
+    var label = document.getElementById("drops-toggle-label");
     if (upList) upList.innerHTML = upcoming.map(dropsPanelRow).join("");
     if (pastList) pastList.innerHTML = past.map(dropsPanelRow).join("");
     if (pastWrap) pastWrap.hidden = !past.length;
+    if (label) {
+      label.textContent = upcoming.length
+        ? upcoming.length + (upcoming.length === 1 ? " upcoming drop" : " upcoming drops")
+        : (past.length ? "Past drops" : "Upcoming drops");
+    }
     panel.hidden = !upcoming.length && !past.length;
   }
 
@@ -4335,6 +4337,15 @@
     if (worldBtn) worldBtn.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); showWorld(); });
     var uscaBtn = document.getElementById("usca-btn");
     if (uscaBtn) uscaBtn.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); showHome(); });
+    var dropsToggle = document.getElementById("drops-toggle");
+    var dropsBody = document.getElementById("drops-body");
+    if (dropsToggle && dropsBody) {
+      dropsToggle.addEventListener("click", function () {
+        var open = dropsBody.hidden;
+        dropsBody.hidden = !open;
+        dropsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
     bindListControls();
     slider.addEventListener("input", function () { if (state.playing) stopPlay(); setYear(+slider.value); });
     playBtn.addEventListener("click", togglePlay);
