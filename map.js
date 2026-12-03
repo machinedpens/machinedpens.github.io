@@ -90,15 +90,15 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261203g").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20261203h").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261203g"),
-    d3.json("data/us-canada.topo.json?v=20261203g"),
-    d3.json("data/world-110m.topo.json?v=20261203g"),
+    d3.json("makers.json?v=20261203h"),
+    d3.json("data/us-canada.topo.json?v=20261203h"),
+    d3.json("data/world-110m.topo.json?v=20261203h"),
     dropsPromise
   ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
@@ -1851,8 +1851,9 @@
   }
   function fmtMoney(p) {
     if (!p || p.amount == null) return "";
+    if (!p.currency) return String(p.amount);
     try {
-      return new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD", maximumFractionDigits: p.amount % 1 ? 2 : 0 }).format(p.amount);
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency, maximumFractionDigits: p.amount % 1 ? 2 : 0 }).format(p.amount);
     } catch (e) { return String(p.amount); }
   }
   function dropPriceText(d) {

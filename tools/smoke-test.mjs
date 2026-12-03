@@ -110,21 +110,21 @@ function checks(byName) {
   add("baseline", "discover bar visible", base?.obs?.discoverVisible === true);
   add("baseline", "unfiltered URL stays clean", base?.obs?.search === "", base?.obs?.search);
 
-  // ---- upcoming drops (one committed drop: Modern Fuel zirconium side-click) ----
+  // ---- upcoming drops (7 committed: Modern Fuel plus the Dec 3 IG approvals) ----
   const drops = (n) => (byName[n] && byName[n].obs ? byName[n].obs.drops : {}) || {};
-  add("baseline", "drops panel shows the committed drop", drops("baseline").panelHidden === false && drops("baseline").ongoingRows === 1 && drops("baseline").upcomingRows === 0, JSON.stringify(drops("baseline")));
-  add("baseline", "one pin badge for the committed drop", drops("baseline").badges === 1);
-  add("baseline", "Modern Fuel is the one ongoing row", drops("baseline").ongoingRows === 1 && drops("baseline").ongoingTag === "Ongoing");
+  add("baseline", "drops panel shows the committed drops", drops("baseline").panelHidden === false && drops("baseline").ongoingRows === 2 && drops("baseline").upcomingRows === 5, JSON.stringify(drops("baseline")));
+  add("baseline", "pin badges for the US and Canada drops", drops("baseline").badges === 5, drops("baseline").badges);
+  add("baseline", "ongoing rows are tagged Ongoing", drops("baseline").ongoingRows === 2 && drops("baseline").ongoingTag === "Ongoing");
   add("baseline", "Drops filter chip is present", drops("baseline").dropChipPresent === true);
   add("drops-soon", "?drop=soon registers the drop filter", drops("drops-soon").dropChipOn === true, JSON.stringify(drops("drops-soon")));
-  add("drops-soon", "?drop=soon keeps the one maker with a drop", count("drops-soon") === "1 of 53 makers", count("drops-soon"));
+  add("drops-soon", "?drop=soon keeps the makers with a drop", count("drops-soon") === "7 of 53 makers", count("drops-soon"));
   add("drops-bad", "?drop=zzz is ignored", drops("drops-bad").dropChipOn === false, JSON.stringify(drops("drops-bad")));
   add("drops-bad", "?drop=zzz keeps all makers", count("drops-bad") === "53 of 53 makers", count("drops-bad"));
   add("baseline", "pins carry no links (the drop dot is decorative)", drops("baseline").badgeLinks === 0, drops("baseline").badgeLinks);
   add("card-default", "card always links to its maker page", drops("card-default").makerPageLink === true, JSON.stringify(drops("card-default")));
-  add("card-default", "maker page link says Maker page with no drop", drops("card-default").makerPageLinkText === "Maker page", drops("card-default").makerPageLinkText);
+  add("default-ticket-hidden", "maker page link says Maker page with no drop", drops("default-ticket-hidden").makerPageLinkText === "Maker page", drops("default-ticket-hidden").makerPageLinkText);
   add("card-coffee", "Coffee card links to its maker page", drops("card-coffee").makerPageLink === true);
-  add("card-default", "no Drop line on a card with no drops", drops("card-default").cardDropLine === false);
+  add("default-ticket-hidden", "no Drop line on a card with no drops", drops("default-ticket-hidden").cardDropLine === false);
 
   add("deep-mech", "one chip ticked", is(badge("deep-mech"), "1"), badge("deep-mech"));
   add("deep-mech", "side-click chip is on", chips("deep-mech").includes("side-click"), chips("deep-mech").join(","));

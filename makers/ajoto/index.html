@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AJOTO · Machined Pens Maker Map</title>
-  <meta name="description" content="AJOTO in Manchester, United Kingdom — a machined pen maker on the Maker Map.">
+  <meta name="description" content="AJOTO in Manchester, United Kingdom — a machined pen maker on the Maker Map. Upcoming drop: Classic Pen / desk collection / accessories pre-orders.">
   <meta name="theme-color" content="#f5ecdd">
   <meta property="og:title" content="AJOTO · Machined Pens Maker Map">
-  <meta property="og:description" content="AJOTO in Manchester, United Kingdom — a machined pen maker on the Maker Map.">
+  <meta property="og:description" content="AJOTO in Manchester, United Kingdom — a machined pen maker on the Maker Map. Upcoming drop: Classic Pen / desk collection / accessories pre-orders.">
   <meta property="og:url" content="https://machinedpens.github.io/makers/ajoto/">
   <meta property="og:image" content="https://machinedpens.github.io/maker-map-still.png">
   <meta property="og:type" content="article">
@@ -46,7 +46,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261203g"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261203h"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -269,7 +269,7 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="../../style.css?v=20261203g">
+  <link rel="stylesheet" href="../../style.css?v=20261203h">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -311,8 +311,19 @@
     <p class="maker-loc">Manchester, United Kingdom</p>
 
     <section class="maker-section maker-drops" aria-labelledby="drops-h">
-      <h2 class="maker-kicker" id="drops-h">Drops</h2>
-      <p class="maker-empty">No drops announced right now. When AJOTO announces one, it shows up here and on the map.</p>
+      <h2 class="maker-kicker" id="drops-h">Upcoming drop</h2>
+      <article class="drop-card is-upcoming" data-starts="" data-ends="" data-lifecycle="upcoming">
+        <h3 class="drop-title">Classic Pen / desk collection / accessories pre-orders</h3>
+        <p class="drop-line"><span class="drop-state">Upcoming</span> <span class="drop-sep" aria-hidden="true">·</span> Pre-order <span class="drop-sep" aria-hidden="true">·</span> Confirmed</p>
+        <dl class="drop-facts">
+          <div><dt>When</dt><dd>No dates given. IG Nov 4: &quot;PRE ORDER NOW ... SHIPPING SOON&quot;</dd></div>
+          <div><dt>Price</dt><dd>Classic Pen Titanium (low variant) 199.75 <span class="mute">· Classic Pen Brass/Steel (low variant) 165.75 · Crown Pen Rest 56.65 · Shop gives numbers only, currency not shown in the data (UK store; do NOT assume USD) - hence currency null.</span></dd></div>
+        </dl>
+        
+        <p class="drop-date-note">No dates given. IG Nov 4: &quot;PRE ORDER NOW ... SHIPPING SOON&quot;</p>
+        <p class="drop-actions"><a class="drop-btn" href="https://www.ajoto.com/" rel="noopener">Official page</a><a class="drop-src" href="https://www.instagram.com/p/DfUxYTcu3Ml/" rel="noopener">Source</a></p>
+        
+      </article>
     </section>
     
 
@@ -335,6 +346,42 @@
   <footer class="site-footer maker-foot">
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
-  
+  <script>
+  (function () {
+    var now = Date.now();
+    Array.prototype.forEach.call(document.querySelectorAll(".drop-card[data-starts]"), function (c) {
+      var l = c.getAttribute("data-lifecycle");
+      if (l === "cancelled" || l === "postponed") return;
+      var s = Date.parse(c.getAttribute("data-starts")), e = Date.parse(c.getAttribute("data-ends"));
+      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Ongoing" : "Upcoming");
+      var el = c.querySelector(".drop-state");
+      if (el) el.textContent = t;
+      c.classList.toggle("is-open", t === "Ongoing");
+      c.classList.toggle("is-upcoming", t === "Upcoming");
+    });
+    function spanText(ms, prefix) {
+      var hour = 3600000, day = 24 * hour;
+      if (!(ms > 0)) return prefix ? "" : "Closed";
+      var body;
+      if (ms < hour) body = Math.max(1, Math.ceil(ms / 60000)) + " min";
+      else if (ms < day) { var hrs = Math.floor(ms / hour); body = hrs + (hrs === 1 ? " hr" : " hrs"); }
+      else if (ms <= 2 * day) body = "1 day";
+      else body = Math.floor(ms / day) + " days";
+      return prefix ? prefix + body : body + " left";
+    }
+    function tick() {
+      Array.prototype.forEach.call(document.querySelectorAll(".drop-timer[data-ends]"), function (el) {
+        var ms = Date.parse(el.getAttribute("data-ends")) - Date.now();
+        el.textContent = isNaN(ms) ? "Closed" : spanText(ms, "");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".drop-opens[data-starts]"), function (el) {
+        var ms = Date.parse(el.getAttribute("data-starts")) - Date.now();
+        el.textContent = isNaN(ms) ? "" : spanText(ms, "Opens in ");
+      });
+    }
+    tick();
+    setInterval(tick, 30000);
+  })();
+  </script>
 </body>
 </html>

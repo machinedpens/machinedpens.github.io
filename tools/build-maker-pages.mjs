@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
-const VERSION = "20261203g";
+const VERSION = "20261203h";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
 
 // --- display helpers (mirror map.js wording) --------------------------------
@@ -125,8 +125,9 @@ function fmtDropTime(iso, tz, short = false) {
 }
 function fmtMoney(p) {
   if (!p || p.amount == null) return "";
+  if (!p.currency) return String(p.amount);
   try {
-    return new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD", maximumFractionDigits: p.amount % 1 ? 2 : 0 }).format(p.amount);
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency, maximumFractionDigits: p.amount % 1 ? 2 : 0 }).format(p.amount);
   } catch { return String(p.amount); }
 }
 const sourceLabel = (url) => /(^|\.)reddit\.com/i.test(new URL(url, DOMAIN).hostname) ? "Source on Reddit" : "Source";
