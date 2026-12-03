@@ -114,7 +114,7 @@ function checks(byName) {
   const drops = (n) => (byName[n] && byName[n].obs ? byName[n].obs.drops : {}) || {};
   add("baseline", "drops panel shows the committed drops", drops("baseline").panelHidden === false && drops("baseline").ongoingRows === 6 && drops("baseline").upcomingRows === 0, JSON.stringify(drops("baseline")));
   add("baseline", "pin badges for the US and Canada drops", drops("baseline").badges === 4, drops("baseline").badges);
-  add("baseline", "ongoing rows are tagged Ongoing", drops("baseline").ongoingRows === 6 && drops("baseline").ongoingTag === "Ongoing");
+  add("baseline", "ongoing rows use a dot instead of an Ongoing label", drops("baseline").ongoingRows === 6 && drops("baseline").ongoingMarks === 6 && drops("baseline").ongoingTag === "");
   add("baseline", "Drops filter chip is present", drops("baseline").dropChipPresent === true);
   add("drops-soon", "?drop=soon registers the drop filter", drops("drops-soon").dropChipOn === true, JSON.stringify(drops("drops-soon")));
   add("drops-soon", "?drop=soon keeps the makers with a drop", count("drops-soon") === "6 of 53 makers", count("drops-soon"));

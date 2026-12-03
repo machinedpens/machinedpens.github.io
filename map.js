@@ -90,15 +90,15 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261203i").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20261203j").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261203i"),
-    d3.json("data/us-canada.topo.json?v=20261203i"),
-    d3.json("data/world-110m.topo.json?v=20261203i"),
+    d3.json("makers.json?v=20261203j"),
+    d3.json("data/us-canada.topo.json?v=20261203j"),
+    d3.json("data/world-110m.topo.json?v=20261203j"),
     dropsPromise
   ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
@@ -1875,7 +1875,7 @@
     var unsure = d.status !== "confirmed" ? '<span class="drop-unsure">' + escapeHtml(dropStatusLabel(d).toLowerCase()) + "</span>" : "";
     var meta = [when, unsure].filter(Boolean).join('<span class="drop-sep" aria-hidden="true"> · </span>');
     return '<li class="drop-row' + (open ? " is-ongoing" : (past ? "" : " is-upcoming")) + '">' +
-      '<span class="drop-tag">' + escapeHtml(dropWhenTag(d)) + "</span>" +
+      '<span class="drop-mark" aria-hidden="true"></span>' +
       '<span class="drop-what"><a class="drop-maker" href="' + makerPageHref(d.maker_slug) + '">' + escapeHtml(who) + "</a>" +
       (d.product_name ? '<span class="drop-sep" aria-hidden="true"> · </span><span class="drop-product">' + escapeHtml(d.product_name) + "</span>" : "") +
       "</span>" +
