@@ -110,6 +110,17 @@ function checks(byName) {
   add("baseline", "discover bar visible", base?.obs?.discoverVisible === true);
   add("baseline", "unfiltered URL stays clean", base?.obs?.search === "", base?.obs?.search);
 
+  // ---- upcoming drops (empty state: no data/drops.json committed) ----
+  const drops = (n) => (byName[n] && byName[n].obs ? byName[n].obs.drops : {}) || {};
+  add("baseline", "drops panel hidden with no drops file", drops("baseline").panelHidden === true, JSON.stringify(drops("baseline")));
+  add("baseline", "no pin badges with no drops file", drops("baseline").badges === 0);
+  add("baseline", "no upcoming drop rows", drops("baseline").upcomingRows === 0);
+  add("baseline", "no drop filter chip with no drops", drops("baseline").dropChipPresent === false);
+  add("drops-soon", "?drop=soon registers the drop filter", drops("drops-soon").dropChipOn === true, JSON.stringify(drops("drops-soon")));
+  add("drops-soon", "?drop=soon with no drops empties the list", count("drops-soon") === "0 of 53 makers", count("drops-soon"));
+  add("drops-bad", "?drop=zzz is ignored", drops("drops-bad").dropChipOn === false, JSON.stringify(drops("drops-bad")));
+  add("drops-bad", "?drop=zzz keeps all makers", count("drops-bad") === "53 of 53 makers", count("drops-bad"));
+
   add("deep-mech", "one chip ticked", is(badge("deep-mech"), "1"), badge("deep-mech"));
   add("deep-mech", "side-click chip is on", chips("deep-mech").includes("side-click"), chips("deep-mech").join(","));
   add("deep-mech", "count narrows to 6 of 53", count("deep-mech") === "6 of 53 makers", count("deep-mech"));

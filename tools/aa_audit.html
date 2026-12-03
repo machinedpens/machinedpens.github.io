@@ -16,10 +16,19 @@
   var results = { done: false, mode: MODE, states: [] };
 
   function parseColor(str) {
-    var m = String(str || "").match(/rgba?\(([^)]+)\)/);
-    if (!m) return null;
-    var p = m[1].split(",").map(function (n) { return parseFloat(n); });
-    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    var s = String(str || "").trim();
+    var m = s.match(/rgba?\(([^)]+)\)/);
+    if (m) {
+      var p = m[1].split(",").map(function (n) { return parseFloat(n); });
+      return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    }
+    m = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (m) {
+      var h = m[1];
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16), a: 1 };
+    }
+    return null;
   }
   function lum(c) {
     function f(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
@@ -81,6 +90,25 @@
     });
     results.states.push({ state: label, checked: checked, failures: fails.length, worst: fails.slice(0, 8) });
   }
+  function auditBadge(win) {
+    // The upcoming-drop badge is a filled --accent circle with a --paper stroke,
+    // drawn over the map (land --land, water/panel --paper). It is a graphical
+    // control, so WCAG asks 3:1 against its background, not 4.5:1 text contrast.
+    var cs = win.getComputedStyle(win.document.documentElement);
+    var accent = parseColor(cs.getPropertyValue("--accent"));
+    var paper = parseColor(cs.getPropertyValue("--paper"));
+    var land = parseColor(cs.getPropertyValue("--land"));
+    var pairs = [["badge accent vs paper", accent, paper], ["badge accent vs land", accent, land]];
+    var fails = [];
+    var checked = 0;
+    pairs.forEach(function (p) {
+      if (!p[1] || !p[2]) return;
+      checked++;
+      var got = ratio(p[1], p[2]);
+      if (got + 0.005 < 3) fails.push({ state: "badge", el: p[0], text: "", ratio: got, need: 3, size: 0, weight: 0 });
+    });
+    results.states.push({ state: "badge", checked: checked, failures: fails.length, worst: fails.slice(0, 4) });
+  }
 
   function load(url) {
     return new Promise(function (resolve) {
@@ -107,6 +135,7 @@
       await ready(win);
       await sleep(400);
       audit(win, "page");
+      auditBadge(win);
 
       var maker = doc.querySelector(".maker-btn");
       if (maker) { maker.click(); await sleep(700); }

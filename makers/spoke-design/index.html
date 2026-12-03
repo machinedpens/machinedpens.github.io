@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spoke Design · Machined Pens Maker Map</title>
+  <meta name="description" content="Spoke Design in Greenville, SC — a machined pen maker on the Maker Map.">
+  <meta property="og:title" content="Spoke Design · Machined Pens Maker Map">
+  <meta property="og:description" content="Spoke Design in Greenville, SC — a machined pen maker on the Maker Map.">
+  <meta property="og:url" content="https://machinedpens.github.io/makers/spoke-design/">
+  <meta property="og:image" content="https://machinedpens.github.io/maker-map-still.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Machined Pens Maker Map">
+  <link rel="canonical" href="https://machinedpens.github.io/makers/spoke-design/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2410c'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%231b1612' stroke-width='2.5'/%3E%3C/svg%3E">
+  <script>
+    /* Themes. There are four themes (Default, Terminal, Notebook, Coffee) and each has a Light and a Dark mode.
+       The picker in the header has two controls: Theme and Mode (Auto, Light, Dark; Auto follows the
+       device's prefers-color-scheme).
+
+       Saved choices: localStorage "maker-map-theme" = default | terminal | notebook | coffee, and
+       "maker-map-mode" = light | dark (missing = Auto). Older saved values are migrated once:
+       light -> default + light, dark -> default + dark, terminal -> terminal + dark, notebook -> notebook + light
+       (the mode each of those always had, so nobody's look changes). Stale Notebook "pen & paper" keys are removed.
+
+       URL override (for screenshots and links), wins over anything saved and is never saved:
+         ?mode=light | dark                       Default theme in that mode
+         ?mode=terminal | notebook | coffee | default   that theme, mode from saved/device
+         ?mode=terminal-light, ?mode=notebook-dark, ?mode=default-dark ...   both at once
+       Do not use ?theme= here: that query is reserved for the seasonal theme (?theme=off turns it off).
+
+       On the page: data-theme is the palette CSS keys on (light | dark for Default, else terminal | notebook),
+       data-family is the theme id, data-mode is light | dark, and data-fun is set for Terminal and Notebook.
+       To add a theme: add an entry to THEMES, add a :root[data-theme="<id>"] block to style.css and its
+       dark (or light) counterpart as :root[data-theme="<id>"][data-mode="dark"]. See README, "Themes". */
+    (function () {
+      var KEY = "maker-map-theme", MODE_KEY = "maker-map-mode";
+      var THEMES = [
+        { id: "default", label: "Default",
+          light: { color: "#f5ecdc", sw: { bg: "#f5ecdc", fg: "#a8390c", glyph: "Aa" } },
+          dark:  { color: "#0d0d0d", sw: { bg: "#0d0d0d", fg: "#ff7a1a", glyph: "Aa" } } },
+        { id: "terminal", label: "Terminal", fun: true,
+          light: { color: "#f5efdf", sw: { bg: "#f5efdf", fg: "#a84300", glyph: ">_" } },
+          dark:  { color: "#141414", sw: { bg: "#141414", fg: "#ff8a1f", glyph: ">_" } } },
+        { id: "notebook", label: "Notebook", fun: true,
+          light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
+          dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["vendor/fraunces-latin-600-normal.woff2?v=20261203a"],
+          light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
+          dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
+      ];
+      var MODES = [
+        { id: "auto", label: "Auto" },
+        { id: "light", label: "Light" },
+        { id: "dark", label: "Dark" }
+      ];
+      var ICONS = {
+        auto: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
+        light: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+        dark: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.2 3.1a8.6 8.6 0 1 0 5.7 15.3A8.4 8.4 0 0 1 15.2 3.1z" fill="currentColor"/></svg>'
+      };
+      var root = document.documentElement;
+
+      function find(id) {
+        for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+        return null;
+      }
+      function isMode(m) { return m === "light" || m === "dark"; }
+
+      /* one-time migration of the old single-choice values, and cleanup of retired Notebook options */
+      try {
+        var old = localStorage.getItem(KEY);
+        if (isMode(old)) {
+          localStorage.setItem(KEY, "default");
+          if (!isMode(localStorage.getItem(MODE_KEY))) localStorage.setItem(MODE_KEY, old);
+        } else if ((old === "terminal" || old === "notebook") && localStorage.getItem("maker-map-mode-migrated") !== "1") {
+          if (!isMode(localStorage.getItem(MODE_KEY))) localStorage.setItem(MODE_KEY, old === "terminal" ? "dark" : "light");
+        }
+        localStorage.setItem("maker-map-mode-migrated", "1");
+        localStorage.removeItem("maker-map-nb-font");
+        localStorage.removeItem("maker-map-nb-paper");
+        localStorage.removeItem("maker-map-nb-margin");
+      } catch (e) {}
+
+      /* ?mode= parsing: returns { theme, mode } with either part possibly null */
+      function urlChoice() {
+        var out = { theme: null, mode: null };
+        try {
+          var m = (new URLSearchParams(location.search).get("mode") || "").toLowerCase();
+          if (!m) return out;
+          if (isMode(m)) { out.theme = "default"; out.mode = m; return out; }
+          var parts = m.split(/[-_ ]/);
+          if (find(parts[0])) out.theme = parts[0];
+          if (parts.length > 1 && isMode(parts[1])) out.mode = parts[1];
+          if (!out.theme) out.mode = null;
+        } catch (e) {}
+        return out;
+      }
+      function savedTheme() {
+        try { var s = localStorage.getItem(KEY); if (find(s)) return s; } catch (e) {}
+        return null;
+      }
+      function savedMode() {
+        try { var s = localStorage.getItem(MODE_KEY); if (isMode(s)) return s; } catch (e) {}
+        return null;
+      }
+      function systemMode() {
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+        } catch (e) {}
+        return "light";
+      }
+      /* The still image and the print view always use the plain Default light look. */
+      function paperView() { return /[?&](still|print)=1\b/.test(location.search); }
+      function current() {
+        if (paperView()) return { theme: "default", mode: "light" };
+        var u = urlChoice();
+        return { theme: u.theme || savedTheme() || "default", mode: u.mode || savedMode() || systemMode() };
+      }
+      /* what the picker shows as chosen (Auto when no mode is fixed) */
+      function choice() {
+        var u = urlChoice();
+        return { theme: u.theme || savedTheme() || "default", mode: u.mode || savedMode() || "auto" };
+      }
+
+      function apply() {
+        var c = current(), def = find(c.theme) || THEMES[0], look = def[c.mode];
+        root.setAttribute("data-theme", def.id === "default" ? c.mode : def.id);
+        root.setAttribute("data-family", def.id);
+        root.setAttribute("data-mode", c.mode);
+        root.style.colorScheme = c.mode;
+        if (def.fun) root.setAttribute("data-fun", "1"); else root.removeAttribute("data-fun");
+        if (def.fonts) def.fonts.forEach(function (href) {
+          if (document.querySelector('link[rel="preload"][href="' + href + '"]')) return;
+          var l = document.createElement("link");
+          l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "anonymous"; l.href = href;
+          document.head.appendChild(l);
+        });
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", look.color);
+        var b = document.getElementById("theme-toggle");
+        if (b) {
+          var label = def.label + ", " + (c.mode === "dark" ? "Dark" : "Light") + (choice().mode === "auto" ? " (Auto)" : "");
+          b.setAttribute("aria-label", "Theme: " + label + ". Change theme or mode");
+          b.setAttribute("title", "Theme: " + label);
+        }
+        markMenu();
+      }
+
+      /* ---- picker menu ---- */
+      var menu, btn;
+      function markMenu() {
+        if (!menu) return;
+        var ch = choice(), mode = current().mode;
+        var items = menu.querySelectorAll("[data-theme-choice], [data-mode-choice]");
+        for (var i = 0; i < items.length; i++) {
+          var el = items[i], on;
+          if (el.hasAttribute("data-theme-choice")) {
+            on = el.getAttribute("data-theme-choice") === ch.theme;
+            var sw = el.querySelector(".theme-sw"), s = find(el.getAttribute("data-theme-choice"))[mode].sw;
+            if (sw) { sw.style.background = s.bg; sw.style.color = s.fg; }
+          } else on = el.getAttribute("data-mode-choice") === ch.mode;
+          el.setAttribute("aria-checked", on ? "true" : "false");
+        }
+      }
+      function buildMenu() {
+        var html = '<div class="theme-group" role="group" aria-labelledby="theme-lab-theme">' +
+          '<span class="theme-lab" id="theme-lab-theme">Theme</span>';
+        THEMES.forEach(function (t) {
+          html += '<button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-choice="' + t.id + '">' +
+            '<span class="theme-sw" aria-hidden="true">' + t.light.sw.glyph + '</span>' +
+            '<span class="theme-opt-label">' + t.label + '</span>' +
+            '<span class="theme-opt-check" aria-hidden="true"></span></button>';
+        });
+        html += '</div><div class="theme-sep" role="separator"></div>' +
+          '<div class="theme-group" role="group" aria-labelledby="theme-lab-mode">' +
+          '<span class="theme-lab" id="theme-lab-mode">Mode</span><div class="mode-row">';
+        MODES.forEach(function (m) {
+          html += '<button type="button" class="mode-opt" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode-choice="' + m.id + '"' +
+            (m.id === "auto" ? ' title="Follow the device setting"' : "") + '>' +
+            '<span class="mode-ico">' + ICONS[m.id] + '</span><span class="mode-cup" aria-hidden="true"></span><span class="mode-opt-label">' + m.label + '</span></button>';
+        });
+        html += '</div></div>';
+        menu.innerHTML = html;
+      }
+      function items() { return Array.prototype.slice.call(menu.querySelectorAll("[data-theme-choice], [data-mode-choice]")); }
+      function isOpen() { return !menu.hidden; }
+      function openMenu() {
+        menu.hidden = false;
+        btn.setAttribute("aria-expanded", "true");
+        markMenu();
+        var cur = menu.querySelector('.theme-opt[aria-checked="true"]') || menu.querySelector(".theme-opt");
+        if (cur) cur.focus();
+      }
+      function closeMenu(refocus) {
+        if (menu.hidden) return;
+        menu.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+        if (refocus) btn.focus();
+      }
+      /* A choice applies at once and is saved; any ?mode= override is dropped from the address. */
+      function choose(kind, id) {
+        var u = urlChoice();
+        try {
+          if (kind === "theme") {
+            localStorage.setItem(KEY, id);
+            /* keep a mode that only came from the URL, so the look does not jump */
+            if (u.mode) localStorage.setItem(MODE_KEY, u.mode);
+          } else {
+            if (id === "auto") localStorage.removeItem(MODE_KEY); else localStorage.setItem(MODE_KEY, id);
+            if (u.theme) localStorage.setItem(KEY, u.theme);
+          }
+        } catch (e) {}
+        try {
+          var url = new URL(location.href);
+          if (url.searchParams.has("mode")) {
+            url.searchParams.delete("mode");
+            history.replaceState(null, "", url.pathname + url.search + url.hash);
+          }
+        } catch (e) {}
+        apply();
+      }
+
+      apply();
+      document.addEventListener("DOMContentLoaded", function () {
+        btn = document.getElementById("theme-toggle");
+        menu = document.getElementById("theme-menu");
+        if (btn && menu) {
+          buildMenu();
+          apply();
+          btn.addEventListener("click", function () { if (isOpen()) closeMenu(false); else openMenu(); });
+          menu.addEventListener("click", function (e) {
+            var t = e.target.closest ? e.target.closest("[data-theme-choice], [data-mode-choice]") : null;
+            if (!t) return;
+            /* the menu stays open so a theme and a mode can be picked in one go */
+            if (t.hasAttribute("data-theme-choice")) choose("theme", t.getAttribute("data-theme-choice"));
+            else {
+              choose("mode", t.getAttribute("data-mode-choice"));
+              /* Coffee shows a one-shot steam puff over the cup just picked (CSS only; off under reduced motion) */
+              t.classList.remove("is-puff"); void t.offsetWidth; t.classList.add("is-puff");
+              setTimeout(function () { t.classList.remove("is-puff"); }, 1200);
+            }
+            t.focus();
+          });
+          menu.addEventListener("keydown", function (e) {
+            var list = items(), i = list.indexOf(document.activeElement), k = e.key;
+            if (k === "ArrowRight") k = "ArrowDown"; else if (k === "ArrowLeft") k = "ArrowUp";
+            if (k === "ArrowDown") { list[(i + 1) % list.length].focus(); e.preventDefault(); }
+            else if (k === "ArrowUp") { list[(i - 1 + list.length) % list.length].focus(); e.preventDefault(); }
+            else if (k === "Home") { list[0].focus(); e.preventDefault(); }
+            else if (k === "End") { list[list.length - 1].focus(); e.preventDefault(); }
+            else if (k === "Escape") { closeMenu(true); e.preventDefault(); }
+            else if (k === "Tab") { closeMenu(false); }
+          });
+          document.addEventListener("click", function (e) {
+            if (isOpen() && !e.target.closest("#theme-picker")) closeMenu(false);
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && isOpen() && !menu.contains(document.activeElement)) closeMenu(true);
+          });
+        }
+        try {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          var onChange = function () { apply(); };
+          if (mq.addEventListener) mq.addEventListener("change", onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        } catch (e) {}
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="../../style.css?v=20261203a">
+  <style>
+    body.maker-page { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--font); }
+    .maker-wrap { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    .maker-wrap h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .25rem; }
+    .maker-loc { color: var(--ink-2); margin: 0 0 1.5rem; }
+    .maker-section { margin: 1.75rem 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+    .maker-section h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
+    .maker-section ul { margin: .5rem 0; padding-left: 1.1rem; }
+    .drop-list { list-style: none; padding-left: 0 !important; }
+    .drop-list li { padding: .6rem 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+    .drop-list .d-type { font-weight: 600; }
+    .d-status { color: var(--accent); }
+    .d-field { color: var(--ink-2); }
+    .d-link { color: var(--accent); }
+    .maker-link { color: var(--accent); }
+    .maker-back { display: inline-block; margin-top: 2rem; color: var(--accent); }
+  </style>
+</head>
+<body class="maker-page">
+  <main class="maker-wrap">
+    <h1>Spoke Design</h1>
+    <p class="maker-loc">Greenville, SC</p>
+
+    
+    
+    
+    
+
+    <section class="maker-section"><h2>About</h2><ul>
+<li><strong>Mechanisms:</strong> Bolt action, Top click, Capped, Magnetic</li>
+<li><strong>Materials:</strong> Titanium, Aluminum, Heavy metals</li>
+<li><strong>Pen types:</strong> Regular</li>
+<li><strong>Price:</strong> $60–120</li>
+<li><strong>Shop founded:</strong> 2012</li>
+    </ul></section>
+
+    <section class="maker-section"><h2>Links</h2><p><a class="maker-link" href="https://spokedesign.com/">Website</a></p></section>
+
+    <a class="maker-back" href="/?maker=spoke-design">Back to the map</a>
+  </main>
+</body>
+</html>
