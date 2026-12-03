@@ -90,15 +90,15 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261203f").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20261203g").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261203f"),
-    d3.json("data/us-canada.topo.json?v=20261203f"),
-    d3.json("data/world-110m.topo.json?v=20261203f"),
+    d3.json("makers.json?v=20261203g"),
+    d3.json("data/us-canada.topo.json?v=20261203g"),
+    d3.json("data/world-110m.topo.json?v=20261203g"),
     dropsPromise
   ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
@@ -1904,9 +1904,8 @@
       countEl.classList.toggle("is-ongoing", ongoing.length > 0);
       countEl.classList.toggle("is-upcoming", !ongoing.length && later.length > 0);
     }
-    var heading = ongoing.length && later.length ? "Drops" : (ongoing.length ? "Ongoing now" : (later.length ? "Upcoming" : "Past drops"));
-    if (label) label.textContent = heading;
-    if (sheetTitle) sheetTitle.textContent = heading;
+    if (label) label.textContent = "Drops";
+    if (sheetTitle) sheetTitle.textContent = "Drops";
     if (subEl) { subEl.textContent = ""; subEl.hidden = true; }
     var legendDrop = document.getElementById("legend-drop");
     if (legendDrop) {
@@ -1934,7 +1933,7 @@
     if (sheet) {
       body.setAttribute("role", "dialog");
       body.setAttribute("aria-modal", "true");
-      body.setAttribute("aria-label", "Upcoming drops");
+      body.setAttribute("aria-label", "Drops");
       dropsReturnFocus = toggle;
       var c = document.getElementById("drops-close");
       if (c) c.focus();

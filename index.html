@@ -52,7 +52,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["vendor/fraunces-latin-600-normal.woff2?v=20261203f"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["vendor/fraunces-latin-600-normal.woff2?v=20261203g"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -316,7 +316,7 @@
     })();
   </script>
   <!-- === End seasonal block === -->
-  <link rel="stylesheet" href="style.css?v=20261203f">
+  <link rel="stylesheet" href="style.css?v=20261203g">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -459,10 +459,10 @@
         </div>
       </div>
 
-      <section class="drops-panel" id="drops-panel" aria-label="Upcoming drops" hidden>
+      <section class="drops-panel" id="drops-panel" aria-label="Drops" hidden>
         <button type="button" class="drops-toggle" id="drops-toggle" aria-expanded="false" aria-controls="drops-body">
           <span class="drops-count" id="drops-count" aria-hidden="true" hidden></span>
-          <span class="drops-toggle-label" id="drops-toggle-label">Upcoming drops</span>
+          <span class="drops-toggle-label" id="drops-toggle-label">Drops</span>
           <span class="drops-toggle-sub" id="drops-toggle-sub" hidden></span>
           <svg class="drops-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -470,8 +470,8 @@
         <div class="drops-body" id="drops-body" hidden>
           <div class="drops-sheet-head">
             <div class="sheet-handle" aria-hidden="true"></div>
-            <h2 class="drops-sheet-title" id="drops-sheet-title">Upcoming drops</h2>
-            <button type="button" class="icon-btn drops-close" id="drops-close" aria-label="Close upcoming drops">
+            <h2 class="drops-sheet-title" id="drops-sheet-title">Drops</h2>
+            <button type="button" class="icon-btn drops-close" id="drops-close" aria-label="Close drops">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
           </div>
@@ -683,11 +683,11 @@
 
   <noscript><p class="noscript">The map needs JavaScript. You can read <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> on <a href="https://machinedpens.substack.com">Machined Pens</a>.</p></noscript>
 
-  <script src="vendor/d3.min.js?v=20261203f"></script>
-  <script src="vendor/topojson-client.min.js?v=20261203f"></script>
-  <script src="vendor/qrcode-generator.js?v=20261203f"></script>
-  <script src="vendor/fuse.min.js?v=20261203f"></script>
-  <script src="map.js?v=20261203f"></script>
+  <script src="vendor/d3.min.js?v=20261203g"></script>
+  <script src="vendor/topojson-client.min.js?v=20261203g"></script>
+  <script src="vendor/qrcode-generator.js?v=20261203g"></script>
+  <script src="vendor/fuse.min.js?v=20261203g"></script>
+  <script src="map.js?v=20261203g"></script>
   <script>
     (function () {
       if (/[?&]still=1\b/.test(location.search)) return;

@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
-const VERSION = "20261203f";
+const VERSION = "20261203g";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
 
 // --- display helpers (mirror map.js wording) --------------------------------
