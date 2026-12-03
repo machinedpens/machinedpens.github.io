@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Studio Neat · Machined Pens Maker Map</title>
   <meta name="description" content="Studio Neat in Austin, TX — a machined pen maker on the Maker Map.">
+  <meta name="theme-color" content="#f5ecdd">
   <meta property="og:title" content="Studio Neat · Machined Pens Maker Map">
   <meta property="og:description" content="Studio Neat in Austin, TX — a machined pen maker on the Maker Map.">
   <meta property="og:url" content="https://machinedpens.github.io/makers/studio-neat/">
@@ -45,7 +46,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["vendor/fraunces-latin-600-normal.woff2?v=20261203c"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261203d"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -268,46 +269,73 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="../../style.css?v=20261203c">
-  <style>
-    body.maker-page { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--font); }
-    .maker-wrap { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-    .maker-wrap h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .25rem; }
-    .maker-loc { color: var(--ink-2); margin: 0 0 1.5rem; }
-    .maker-section { margin: 1.75rem 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
-    .maker-section h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
-    .maker-section ul { margin: .5rem 0; padding-left: 1.1rem; }
-    .drop-list { list-style: none; padding-left: 0 !important; }
-    .drop-list li { padding: .6rem 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
-    .drop-list .d-type { font-weight: 600; }
-    .d-status { color: var(--accent); }
-    .d-field { color: var(--ink-2); }
-    .d-link { color: var(--accent); }
-    .maker-link { color: var(--accent); }
-    .maker-back { display: inline-block; margin-top: 2rem; color: var(--accent); }
-  </style>
+  <link rel="stylesheet" href="../../style.css?v=20261203d">
 </head>
 <body class="maker-page">
-  <main class="maker-wrap">
-    <h1>Studio Neat</h1>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header maker-header">
+    <div class="header-row">
+      <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <div class="theme-picker" id="theme-picker">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15.2 3.1a8.6 8.6 0 1 0 5.7 15.3A8.4 8.4 0 0 1 15.2 3.1z" fill="currentColor"/>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon theme-icon-palette" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.6-9-7.6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="7.6" cy="11.4" r="1.3" fill="currentColor"/><circle cx="10.4" cy="7.4" r="1.3" fill="currentColor"/><circle cx="15" cy="7.6" r="1.3" fill="currentColor"/>
+          </svg>
+          <svg class="theme-icon theme-icon-cup" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 10h12v3.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z" fill="currentColor"/>
+            <path d="M16 11.5h1.2a2.3 2.3 0 0 1 0 4.6H15.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 7.5c-1-1.2 1-2.2 0-3.6M12 7.5c-1-1.2 1-2.2 0-3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon theme-icon-fun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 7l6 5-6 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 18h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
+      </div>
+    </div>
+    <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
+  </header>
+
+  <main class="maker-wrap" id="main">
+    <a class="maker-back" href="/?maker=studio-neat"><span aria-hidden="true">←</span> Maker Map</a>
+    <h1 class="maker-name">Studio Neat</h1>
     <p class="maker-loc">Austin, TX</p>
 
-    
-    
-    
+    <section class="maker-section maker-drops" aria-labelledby="drops-h">
+      <h2 class="maker-kicker" id="drops-h">Drops</h2>
+      <p class="maker-empty">No drops announced right now. When Studio Neat announces one, it shows up here and on the map.</p>
+    </section>
     
 
-    <section class="maker-section"><h2>About</h2><ul>
-<li><strong>Mechanisms:</strong> Top click, Magnetic</li>
-<li><strong>Materials:</strong> Stainless Steel, Aluminum</li>
-<li><strong>Pen types:</strong> Regular</li>
-<li><strong>Price:</strong> $80–160</li>
-<li><strong>Shop founded:</strong> 2010</li>
-    </ul></section>
+    <section class="maker-section" aria-labelledby="about-h">
+      <h2 class="maker-kicker" id="about-h">About</h2>
+      <dl class="maker-about">
+        <dt>Mechanisms</dt><dd>Top click, Magnetic</dd>
+        <dt>Materials</dt><dd>Stainless Steel, Aluminum</dd>
+        <dt>Pen types</dt><dd>Regular</dd>
+        <dt>Price</dt><dd>$80–160</dd>
+        <dt>Founded</dt><dd>2010</dd>
+      </dl>
+    </section>
 
-    <section class="maker-section"><h2>Links</h2><p><a class="maker-link" href="https://www.studioneat.com">Website</a></p></section>
-
-    <a class="maker-back" href="/?maker=studio-neat">Back to the map</a>
+    <section class="maker-section" aria-labelledby="links-h">
+      <h2 class="maker-kicker" id="links-h">Links</h2>
+      <p class="maker-links"><a class="maker-link" href="https://www.studioneat.com" rel="noopener">Website</a></p>
+    </section>
   </main>
+
+  <footer class="site-footer maker-foot">
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+  </footer>
+  
 </body>
 </html>

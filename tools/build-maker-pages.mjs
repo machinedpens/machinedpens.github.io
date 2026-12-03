@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
-const VERSION = "20261203c";
+const VERSION = "20261203d";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
 
 // --- display helpers (mirror map.js wording) --------------------------------
@@ -92,76 +92,166 @@ const esc = (s) => String(s ?? "")
   .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 const STATUS_LABELS = { confirmed: "Confirmed", unconfirmed: "Unconfirmed", tentative: "Tentative" };
-const LIFECYCLE_LABELS = { upcoming: "Upcoming", past: "Past", cancelled: "Cancelled", postponed: "Postponed" };
 const TYPE_DISPLAY = { release: "Release", restock: "Restock", preorder: "Pre-order", kickstarter: "Kickstarter" };
 
+// Same zone names and formats as map.js, so the map and the page never disagree.
+const ZONE_ABBR = {
+  "America/New_York": "ET", "America/Detroit": "ET", "America/Toronto": "ET", "America/Montreal": "ET", "America/Indiana/Indianapolis": "ET",
+  "America/Chicago": "CT", "America/Winnipeg": "CT", "America/Mexico_City": "CT",
+  "America/Denver": "MT", "America/Edmonton": "MT", "America/Boise": "MT", "America/Phoenix": "MT",
+  "America/Los_Angeles": "PT", "America/Vancouver": "PT",
+  "America/Anchorage": "AKT", "Pacific/Honolulu": "HT", "America/Halifax": "AT",
+};
+function zoneAbbr(tz, date) {
+  if (tz && ZONE_ABBR[tz]) return ZONE_ABBR[tz];
+  try {
+    const z = new Intl.DateTimeFormat("en-US", { timeZone: tz || "UTC", timeZoneName: "short" })
+      .formatToParts(date).find((x) => x.type === "timeZoneName");
+    return z ? z.value : "";
+  } catch { return ""; }
+}
+// "Sun, Dec 6, 11:59 PM CT" in the drop's own zone (UTC when the drop has none).
+function fmtDropTime(iso, tz, short = false) {
+  const t = Date.parse(iso || "");
+  if (Number.isNaN(t)) return "";
+  const date = new Date(t);
+  try {
+    const opts = short
+      ? { month: "short", day: "numeric", timeZone: tz || "UTC" }
+      : { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: tz || "UTC" };
+    const out = new Intl.DateTimeFormat("en-US", opts).format(date);
+    return short ? out : `${out} ${zoneAbbr(tz, date)}`;
+  } catch { return ""; }
+}
+function fmtMoney(p) {
+  if (!p || p.amount == null) return "";
+  try {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: p.currency || "USD", maximumFractionDigits: p.amount % 1 ? 2 : 0 }).format(p.amount);
+  } catch { return String(p.amount); }
+}
+const sourceLabel = (url) => /(^|\.)reddit\.com/i.test(new URL(url, DOMAIN).hostname) ? "Source on Reddit" : "Source";
+
 function dropBucket(d, now) {
-  if (d.lifecycle === "cancelled") return "cancelled";
-  if (d.lifecycle === "postponed") return "postponed";
+  if (d.lifecycle === "cancelled") return "past";
+  if (d.lifecycle === "postponed") return "upcoming";
   if (d.lifecycle === "past") return "past";
   // upcoming, but expired by ends_at -> past (time passing)
   if (d.ends_at && Date.parse(d.ends_at) < now) return "past";
   return "upcoming";
 }
-
-function fmtInstant(s) {
-  if (!s) return null;
-  const t = Date.parse(s);
-  if (Number.isNaN(t)) return s; // keep the stored string if unparseable
-  try { return new Date(s).toISOString(); } catch { return s; }
+// The build-time state; a tiny script on the page re-checks it against the clock.
+function dropState(d, now) {
+  if (d.lifecycle === "cancelled") return "Cancelled";
+  if (d.lifecycle === "postponed") return "Postponed";
+  const s = Date.parse(d.starts_at || ""), e = Date.parse(d.ends_at || "");
+  if (!Number.isNaN(e) && e < now) return "Closed";
+  if (!Number.isNaN(s) && s <= now) return "Open now";
+  return "Upcoming";
 }
 
-function renderDrop(d) {
-  const rows = [];
-  rows.push(`<span class="d-type">${esc(TYPE_DISPLAY[d.drop_type] || d.drop_type)}</span>`);
-  rows.push(`<span class="d-status">${esc(STATUS_LABELS[d.status] || d.status)}</span>`);
-  rows.push(`<span class="d-lifecycle">${esc(LIFECYCLE_LABELS[d.lifecycle] || d.lifecycle)}</span>`);
-  if (d.starts_at) rows.push(`<span class="d-field">Starts <time datetime="${esc(d.starts_at)}">${esc(d.starts_at)}</time></span>`);
-  if (d.ends_at) rows.push(`<span class="d-field">Ends <time datetime="${esc(d.ends_at)}">${esc(d.ends_at)}</time></span>`);
-  if (d.timezone) rows.push(`<span class="d-field">Zone ${esc(d.timezone)}</span>`);
-  if (d.date_text) rows.push(`<span class="d-field">"${esc(d.date_text)}"</span>`);
-  if (d.prices && d.prices.length) {
-    for (const p of d.prices) {
-      rows.push(`<span class="d-field">${esc(p.amount)} ${esc(p.currency)}${p.label ? ` (${esc(p.label)})` : ""}</span>`);
-    }
+function renderDrop(d, now) {
+  const state = dropState(d, now);
+  const head = [`<span class="drop-state">${esc(state)}</span>`, esc(TYPE_DISPLAY[d.drop_type] || d.drop_type || "Release")];
+  if (d.status === "confirmed") head.push("Confirmed");
+  else head.push(`<span class="drop-unsure">${esc((STATUS_LABELS[d.status] || d.status || "Unconfirmed").toLowerCase())}</span>`);
+
+  const facts = [];
+  const opens = fmtDropTime(d.starts_at, d.timezone), closes = fmtDropTime(d.ends_at, d.timezone);
+  if (opens) facts.push(["Opens", `<time datetime="${esc(d.starts_at)}">${esc(opens)}</time>`]);
+  if (closes) facts.push(["Closes", `<time datetime="${esc(d.ends_at)}">${esc(closes)}</time>`]);
+  if (!opens && !closes) facts.push(["When", d.date_text ? esc(d.date_text) : "No date yet"]);
+  const prices = (d.prices || []).filter((x) => x && x.amount != null);
+  if (prices.length || d.price_note) {
+    const main = prices.length ? esc(fmtMoney(prices[0])) : "";
+    const more = prices.slice(1).map((x) => esc(`${x.label ? x.label + " " : ""}${fmtMoney(x)}`));
+    if (d.price_note) more.push(esc(d.price_note));
+    const tail = more.length ? ` <span class="mute">\u00b7 ${more.join(" \u00b7 ")}</span>` : "";
+    facts.push(["Price", (main || "") + (main ? tail : `<span class="mute">${more.join(" \u00b7 ")}</span>`)]);
   }
-  if (d.price_note) rows.push(`<span class="d-field">${esc(d.price_note)}</span>`);
-  if (d.official_url) rows.push(`<a class="d-link" href="${esc(d.official_url)}">Official page</a>`);
-  if (d.source_url) rows.push(`<a class="d-link" href="${esc(d.source_url)}">Source</a>`);
-  return `<li>${rows.join("")}</li>`;
+
+  const actions = [];
+  if (d.official_url) actions.push(`<a class="drop-btn" href="${esc(d.official_url)}" rel="noopener">Official page</a>`);
+  if (d.source_url) actions.push(`<a class="${d.official_url ? "drop-src" : "drop-btn"}" href="${esc(d.source_url)}" rel="noopener">${esc(sourceLabel(d.source_url))}</a>`);
+  const caveat = d.status === "confirmed" ? "" :
+    `<p class="drop-caveat">Not confirmed by the maker yet. Dates and prices can change.</p>`;
+
+  return `<article class="drop-card" data-starts="${esc(d.starts_at || "")}" data-ends="${esc(d.ends_at || "")}" data-lifecycle="${esc(d.lifecycle || "")}">
+        <h3 class="drop-title">${esc(d.product_name || TYPE_DISPLAY[d.drop_type] || "Drop")}</h3>
+        <p class="drop-line">${head.join(' <span class="drop-sep" aria-hidden="true">\u00b7</span> ')}</p>
+        <dl class="drop-facts">
+${facts.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
+        </dl>
+        ${actions.length ? `<p class="drop-actions">${actions.join("")}</p>` : ""}
+        ${caveat}
+      </article>`;
 }
 
-function dropsSection(title, drops, now) {
-  if (!drops.length) return "";
-  const items = drops.map((d) => renderDrop(d)).join("\n");
-  return `<section class="maker-section"><h2>${title}</h2><ul class="drop-list">\n${items}\n</ul></section>`;
+function renderPast(d) {
+  const when = d.lifecycle === "cancelled" ? "Cancelled" :
+    (d.ends_at ? `Closed ${fmtDropTime(d.ends_at, d.timezone, true)}` : "Closed");
+  const price = (d.prices || []).length ? ` \u00b7 ${fmtMoney(d.prices[0])}` : "";
+  return `<li><b>${esc(d.product_name || "Drop")}</b> <span class="mute">\u00b7 ${esc(when + price)}</span></li>`;
 }
 
-function renderPage(m, drops, themeScript, favicon) {
+// Re-checks Open now / Upcoming / Closed in the visitor's browser, since the page is static.
+const STATE_SCRIPT = `<script>
+  (function () {
+    var now = Date.now();
+    Array.prototype.forEach.call(document.querySelectorAll(".drop-card[data-starts]"), function (c) {
+      var l = c.getAttribute("data-lifecycle");
+      if (l === "cancelled" || l === "postponed") return;
+      var s = Date.parse(c.getAttribute("data-starts")), e = Date.parse(c.getAttribute("data-ends"));
+      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Open now" : "Upcoming");
+      var el = c.querySelector(".drop-state");
+      if (el) el.textContent = t;
+      c.classList.toggle("is-open", t === "Open now");
+    });
+  })();
+  </script>`;
+
+function renderPage(m, drops, themeScript, favicon, header) {
   const now = Date.now();
-  const byBucket = { upcoming: [], past: [], cancelled: [], postponed: [] };
-  for (const d of drops) byBucket[dropBucket(d, now)].push(d);
-  for (const k of Object.keys(byBucket)) {
-    byBucket[k].sort((a, b) => (a.starts_at || "").localeCompare(b.starts_at || "") || (a.product_name || "").localeCompare(b.product_name || ""));
-  }
+  const upcoming = [], past = [];
+  for (const d of drops) (dropBucket(d, now) === "past" ? past : upcoming).push(d);
+  const byStart = (a, b) => (a.starts_at || "9").localeCompare(b.starts_at || "9") || (a.product_name || "").localeCompare(b.product_name || "");
+  upcoming.sort(byStart);
+  past.sort((a, b) => byStart(b, a));
 
   const loc = locationLine(m);
-  const hasUpcoming = byBucket.upcoming.length > 0;
   const description = `${m.name} in ${loc || "an unknown location"} — a machined pen maker on the Maker Map.` +
-    (hasUpcoming ? ` Upcoming drop: ${byBucket.upcoming[0].product_name}.` : "");
+    (upcoming.length ? ` Upcoming drop: ${upcoming[0].product_name}.` : "");
 
-  const specs = [
+  const about = [
     ["Mechanisms", (m.mechanisms || []).map(attrLabel).join(", ")],
     ["Materials", (m.materials || []).map(attrLabel).join(", ")],
     ["Pen types", (m.pen_types || []).map((t) => TYPE_LABELS[t] || t).join(", ")],
     ["Price", priceText(m)],
-    ["Shop founded", foundedDisplay(m)],
-  ].filter(([, v]) => v && v.length).map(([k, v]) => `<li><strong>${k}:</strong> ${esc(v)}</li>`).join("\n");
+    ["Founded", foundedDisplay(m)],
+  ].filter(([, v]) => v && v.length).map(([k, v]) => `        <dt>${k}</dt><dd>${esc(v)}</dd>`).join("\n");
 
   const links = [];
-  if (m.website) links.push(`<a class="maker-link" href="${esc(m.website)}">Website</a>`);
-  if (m.in_maker_index && m.maker_index_url) links.push(`<a class="maker-link" href="${esc(m.maker_index_url)}">Read my Maker Index post</a>`);
-  const linksHtml = links.length ? `<section class="maker-section"><h2>Links</h2><p>${links.join(" · ")}</p></section>` : "";
+  if (m.website) links.push(`<a class="maker-link" href="${esc(m.website)}" rel="noopener">Website</a>`);
+  if (m.in_maker_index && m.maker_index_url) links.push(`<a class="maker-link" href="${esc(m.maker_index_url)}" rel="noopener">Read my Maker Index post</a>`);
+  const linksHtml = links.length ? `<section class="maker-section" aria-labelledby="links-h">
+      <h2 class="maker-kicker" id="links-h">Links</h2>
+      <p class="maker-links">${links.join('<span class="drop-sep" aria-hidden="true"> \u00b7 </span>')}</p>
+    </section>` : "";
+
+  const dropsHtml = upcoming.length
+    ? `<section class="maker-section maker-drops" aria-labelledby="drops-h">
+      <h2 class="maker-kicker" id="drops-h">${upcoming.length === 1 ? "Upcoming drop" : "Upcoming drops"}</h2>
+      ${upcoming.map((d) => renderDrop(d, now)).join("\n      ")}
+    </section>`
+    : `<section class="maker-section maker-drops" aria-labelledby="drops-h">
+      <h2 class="maker-kicker" id="drops-h">Drops</h2>
+      <p class="maker-empty">No drops announced right now. When ${esc(m.name)} announces one, it shows up here and on the map.</p>
+    </section>`;
+  const pastHtml = past.length ? `<details class="maker-past">
+      <summary>Past drops</summary>
+      <ul>
+        ${past.map(renderPast).join("\n        ")}
+      </ul>
+    </details>` : "";
 
   return `<!doctype html>
 <html lang="en">
@@ -170,6 +260,7 @@ function renderPage(m, drops, themeScript, favicon) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(m.name)} · Machined Pens Maker Map</title>
   <meta name="description" content="${esc(description)}">
+  <meta name="theme-color" content="#f5ecdd">
   <meta property="og:title" content="${esc(m.name)} · Machined Pens Maker Map">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${DOMAIN}/makers/${esc(m.slug)}/">
@@ -180,42 +271,33 @@ function renderPage(m, drops, themeScript, favicon) {
   ${favicon}
   ${themeScript}
   <link rel="stylesheet" href="../../style.css?v=${VERSION}">
-  <style>
-    body.maker-page { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--font); }
-    .maker-wrap { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-    .maker-wrap h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .25rem; }
-    .maker-loc { color: var(--ink-2); margin: 0 0 1.5rem; }
-    .maker-section { margin: 1.75rem 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
-    .maker-section h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
-    .maker-section ul { margin: .5rem 0; padding-left: 1.1rem; }
-    .drop-list { list-style: none; padding-left: 0 !important; }
-    .drop-list li { padding: .6rem 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
-    .drop-list .d-type { font-weight: 600; }
-    .d-status { color: var(--accent); }
-    .d-field { color: var(--ink-2); }
-    .d-link { color: var(--accent); }
-    .maker-link { color: var(--accent); }
-    .maker-back { display: inline-block; margin-top: 2rem; color: var(--accent); }
-  </style>
 </head>
 <body class="maker-page">
-  <main class="maker-wrap">
-    <h1>${esc(m.name)}</h1>
-    <p class="maker-loc">${esc(loc)}</p>
+  <a class="skip" href="#main">Skip to content</a>
+  ${header}
 
-    ${dropsSection("Upcoming drops", byBucket.upcoming, now)}
-    ${dropsSection("Past drops", byBucket.past, now)}
-    ${dropsSection("Cancelled", byBucket.cancelled, now)}
-    ${dropsSection("Postponed", byBucket.postponed, now)}
+  <main class="maker-wrap" id="main">
+    <a class="maker-back" href="/?maker=${esc(m.slug)}"><span aria-hidden="true">\u2190</span> Maker Map</a>
+    <h1 class="maker-name">${esc(m.name)}</h1>
+    ${loc ? `<p class="maker-loc">${esc(loc)}</p>` : ""}
 
-    <section class="maker-section"><h2>About</h2><ul>
-${specs}
-    </ul></section>
+    ${dropsHtml}
+    ${pastHtml}
+
+    <section class="maker-section" aria-labelledby="about-h">
+      <h2 class="maker-kicker" id="about-h">About</h2>
+      <dl class="maker-about">
+${about}
+      </dl>
+    </section>
 
     ${linksHtml}
-
-    <a class="maker-back" href="/?maker=${esc(m.slug)}">Back to the map</a>
   </main>
+
+  <footer class="site-footer maker-foot">
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+  </footer>
+  ${upcoming.length ? STATE_SCRIPT : ""}
 </body>
 </html>
 `;
@@ -258,8 +340,17 @@ async function main() {
   // Reuse the theme head script and favicon from index.html (single source of truth).
   const idxHtml = await readFile(join(ROOT, "index.html"), "utf8");
   const themeScript = (idxHtml.match(/<script>\s*\/\* Themes\.[\s\S]*?<\/script>/) || [])[0];
+  // Pages live two levels down, so the theme script's font preloads need root paths.
+  const themeScriptAbs = themeScript && themeScript.replace(/(["'])vendor\//g, "$1/vendor/");
   const favicon = (idxHtml.match(/<link rel="icon"[^>]*>/) || [])[0];
   if (!themeScript) { console.error("build-maker-pages: could not extract theme script from index.html"); process.exit(1); }
+  // The map's own header (title, Substack link, theme picker), with the site title as a
+  // link home instead of the page's h1 (the maker name is the h1 here).
+  const headerSrc = (idxHtml.match(/<header class="site-header">[\s\S]*?<\/header>/) || [])[0];
+  if (!headerSrc) { console.error("build-maker-pages: could not extract the site header from index.html"); process.exit(1); }
+  const header = headerSrc
+    .replace('<header class="site-header">', '<header class="site-header maker-header">')
+    .replace(/<h1 class="title">([\s\S]*?)<\/h1>/, '<p class="title"><a class="title-link" href="/">$1</a></p>');
 
   const dropsBySlug = new Map();
   for (const d of drops) {
@@ -272,7 +363,7 @@ async function main() {
   for (const m of makers) {
     const dir = join(makersDir, m.slug);
     await mkdir(dir, { recursive: true });
-    await writeFile(join(dir, "index.html"), renderPage(m, dropsBySlug.get(m.slug) || [], themeScript, favicon), "utf8");
+    await writeFile(join(dir, "index.html"), renderPage(m, dropsBySlug.get(m.slug) || [], themeScriptAbs, favicon, header), "utf8");
   }
 
   // Delete generated pages for slugs that no longer exist.
