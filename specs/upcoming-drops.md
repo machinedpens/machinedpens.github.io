@@ -81,7 +81,7 @@ Use the public Arctic Shift archive as the reader:
 
 Confirm parameter names against the Arctic Shift README before coding (`after` / `before` for the time window, `link_id` when comments of one post are needed). Page until the window is covered or the API returns no more rows. A window of about 14 days is enough for a twice-a-day job; keep a cursor in the workflow log, not in `drops.json`.
 
-Also fetch the maker's own shop or announcement URL when a candidate already has an `official_url` or the post links to `makers.json` → `website`. Use a normal browser `User-Agent`. Record HTTP status. A shop page can upgrade `status` to `confirmed` only when the page itself states the drop (product name and a date or an open/closed cart).
+Also fetch the maker's own shop or announcement URL when a candidate already has an `official_url` or the post links to `makers.json` → `website`. Use a normal browser `User-Agent`. Record HTTP status. A shop page can upgrade `status` to `confirmed` only when the page itself states the drop (product name and a date or an open/closed cart). If an `official_url` fetch returns 403, 404, 429, or times out (for example due to Cloudflare or bot protection), log the status and leave `status` unchanged—do **not** fail the job. Only Arctic Shift failures fail the job.
 
 Later, not in the first build: Instagram and email newsletters. See [Out of scope](#9-out-of-scope--later).
 
@@ -89,23 +89,23 @@ Later, not in the first build: Instagram and email newsletters. See [Out of scop
 
 ## 3. Pipeline
 
-A scheduled job, about twice a day. Prefer `.github/workflows/drops-scan.yml` on a cron (for example `0 13,1 * * *`). An external agent routine is allowed if it obeys the same rules. The job opens a pull request. It does not push to `main`.
+A scheduled job, about twice a day. Prefer `.github/workflows/drops-scan.yml` on a cron (for example `0 13,1 * * *`). An external agent routine is allowed if it obeys the same rules. The job maintains a single rolling pull request (for example on branch `drops-scan`). It does not push to `main`.
 
 Steps:
 
 1. Load `makers.json` and index by `slug` and by normalized `name` (lowercase, punctuation stripped).
-2. Fetch posts, then comments, from Arctic Shift. On any non-200, non-JSON, or rate-limit response, stop. Leave `data/drops-pending.json` and `data/drops.json` unchanged and fail the job with a clear log line. An empty `data` array for a valid 200 is "nothing new", not downtime.
-3. Keep items whose title, selftext, or body matches a drop keyword (case-insensitive), for example: drop, dropping, restock, preorder, pre-order, kickstarter, live now, goes live, on sale, cart open, release. A keyword hit is a candidate, not a fact.
+2. Fetch posts, then comments, from Arctic Shift. On any non-200, non-JSON, or rate-limit response from Arctic Shift, stop. Leave `data/drops-pending.json` and `data/drops.json` unchanged and fail the job with a clear log line. An empty `data` array for a valid 200 is "nothing new", not downtime.
+3. Keep items whose title, selftext, or body matches a drop keyword (case-insensitive), for example: drop, dropping, restock, preorder, pre-order, kickstarter, live now, goes live, on sale, cart open, release. Skip obvious non-drop noise (such as WTB/WTS listings or "just received / NPHD" mail-day posts). A keyword hit is a candidate, not a fact.
 4. Match a maker. Prefer an exact slug or name mention. If several makers match, do not guess: queue the candidate with `maker_slug: null` and `match_notes` listing the candidates. If none match, same treatment with the raw name the post used. Do not edit `makers.json` and do not invent a slug.
 5. Extract only what the text or the official page supports. Fields are listed in the schema below. Never invent a clock time. If the maker says "early 2027" or "Sunday night", store that phrase in `date_text` and leave the matching datetime `null`.
-6. Deduplicate. Identity is `maker_slug` + normalized `product_name` + `drop_type` + `source_url`. The same drop from a post and a later comment updates `last_checked` and may fill null fields. It does not create a second row.
-7. Write the candidate into `data/drops-pending.json` on the PR branch. If that id is already in `data/drops.json`, do not re-queue it; only refresh `last_checked` in the pending file when new text adds a field Teja has not approved yet, and say so in the PR.
+6. Generate a deterministic `id` and deduplicate. Compute `id` as `drop-` plus the first 10 lowercase hex characters of `sha256` over `(maker_slug || normalized_raw_maker) + "|" + normalized_product_name + "|" + drop_type`. Once an `id` is assigned (or approved in `drops.json`), never recompute or change it even if `maker_slug` is later filled in. Match existing candidates or approved drops first by `source_url` or `id`, and secondarily by `maker_slug + drop_type + normalized product_name` within 30 days of `first_seen`. The same drop from a post and a later comment updates `last_checked` and may fill null fields; it does not create a second row.
+7. Write the candidate into `data/drops-pending.json` on the rolling PR branch (`drops-scan`). Before writing, merge `main` into `drops-scan`; if the open PR branch already contains human commits (in-progress review edits by Teja), skip overwriting `data/drops-pending.json` and exit cleanly with a log note so human edits are never clobbered. If a matched `id` is already in `data/drops.json`, do not re-queue it; only refresh `last_checked` in the pending file when new text adds a field Teja has not approved yet, and say so in the PR.
 
 Timezone: store `starts_at` and `ends_at` as ISO 8601 with a numeric offset (`2026-11-28T12:00:00-06:00`), plus `timezone` as an IANA name (`America/Chicago`) when the source names one. Display both the local clock time and the zone abbreviation. Do not convert the stored value to UTC-only; the offset has to survive.
 
 ## 4. Review queue
 
-`data/drops-pending.json` is the queue. `data/drops.json` is the only file the site reads. The scanner never writes `data/drops.json`. Teja approves by editing a PR (move the object from `pending` to `drops`, or delete it). Merging that PR is the publish. Nothing auto-publishes.
+`data/drops-pending.json` is the queue. `data/drops.json` is the only file the site reads. The scanner never writes `data/drops.json`. Teja approves by editing the PR (move the object from `pending` to `drops`, or delete it). Merging that PR is the publish. Nothing auto-publishes.
 
 Both files are JSON objects, UTF-8, two-space indent.
 
@@ -124,7 +124,7 @@ Each drop:
 
 | Field | Type | Required | Rule |
 | --- | --- | --- | --- |
-| `id` | string | yes | Stable id, `drop-` plus 8+ lowercase hex. Do not change it once approved. |
+| `id` | string | yes | Stable deterministic id, `drop-` plus 10 lowercase hex (`sha256` prefix). Do not change it once approved. |
 | `maker_slug` | string | yes | Must equal a `slug` in `makers.json`. |
 | `product_name` | string | yes | As the maker wrote it, lightly trimmed. |
 | `drop_type` | string | yes | `release` \| `restock` \| `preorder` \| `kickstarter` |
@@ -140,9 +140,9 @@ Each drop:
 | `official_url` | string or null | yes | Maker's shop or Kickstarter URL, or null. |
 | `first_seen` | string | yes | `YYYY-MM-DD` when the scanner first queued it. |
 | `last_checked` | string | yes | `YYYY-MM-DD` of the last successful read of the source. |
-| `approved_at` | string | yes | `YYYY-MM-DD` Teja approved it. Absent in the pending file. |
+| `approved_at` | string or null | recommended | `YYYY-MM-DD` Teja approved it. Absent in the pending file; consumers (`map.js`, `build-maker-pages.mjs`) must tolerate it being omitted or null if forgotten during a manual PR edit. |
 
-Price object: `{ "amount": 319, "currency": "USD", "label": "first hour" }`. `amount` is a number of major units. Do not invent a conversion. If the source is not USD, keep the original currency and do not guess USD.
+Price object: `{ "amount": 319, "currency": "USD", "label": "first hour" }`. `amount` is a number of major units. `label` is `string or null` (use `null` when there is a single standard price). Do not invent a conversion. If the source is not USD, keep the original currency and do not guess USD.
 
 ### `data/drops-pending.json`
 
@@ -184,13 +184,13 @@ Visual rules, all eight combinations (Default, Terminal, Notebook, Coffee × Lig
 
 UI pieces:
 
-1. **Pin badge.** A small text or icon badge on `g.pin` when that slug has at least one drop with `lifecycle: "upcoming"`. One badge even if there are many drops. `aria-label` on the pin gains ", upcoming drop". The badge is a link to `/makers/<slug>/` (`<a href>`, not a second click handler that only opens the card). The rest of the pin still opens the card, as it does now.
-2. **Upcoming drops panel.** A region after `#discover-bar` inside `.map-panel` (before `.map-wrap`), id `drops-panel`, heading "Upcoming drops". Rows sorted by `starts_at` ascending, null datetimes after dated ones, then by `product_name`. Each row: maker name, product, drop type, status label (`Confirmed`, `Unconfirmed`, `Tentative`), a countdown to `starts_at` when that instant is in the future (`Starts in 2 days`), or "Open now" when `starts_at` is past and `ends_at` is null or in the future, and a link "Details" to `/makers/<slug>/`. Hide the whole panel when there are zero upcoming drops. Hidden on `?still=1` and `?print=1`.
-3. **Filter.** A chip "Has a drop soon" in the discover chip row and as its own group in `#filter-panel` (same `.fg` / `.fg-chips` pattern). State: `state.dropFilters` containing `"soon"` or empty. Deep link key `drop` (`?drop=soon`), registered in `DEEP_GROUPS`. OR within the group, AND with price, type, mechanism, material, country, and list, matching `matchesFilters`.
+1. **Pin badge.** A small text or icon badge on `g.pin` when that slug has at least one active upcoming drop (`lifecycle: "upcoming"` and not expired by `ends_at < Date.now()`). One badge even if there are many drops. `aria-label` on the pin gains ", upcoming drop". The badge is a link to `/makers/<slug>/` (`<a href>`, not a second click handler that only opens the card). The rest of the pin still opens the card, as it does now.
+2. **Upcoming drops panel.** A region after `#discover-bar` inside `.map-panel` (before `.map-wrap`), id `drops-panel`, heading "Upcoming drops". Rows sorted by `starts_at` ascending, null datetimes after dated ones, then by `product_name`. Each row: maker name, product, drop type, status label (`Confirmed`, `Unconfirmed`, `Tentative`), timing text (a countdown to `starts_at` when that instant is in the future like `"Starts in 2 days"`, `"Open now"` when `starts_at` is past and `ends_at` is null or in the future, or `date_text` when `starts_at` is null), and a link `"Details"` to `/makers/<slug>/`. Include a secondary/collapsible `"Past"` subsection inside `#drops-panel` for expired drops (see Time passing below). Hide the entire `#drops-panel` only when both the upcoming list and the past subsection are empty. Hidden on `?still=1` and `?print=1`.
+3. **Filter.** A chip "Has a drop soon" in the discover chip row and as its own group in `#filter-panel` (same `.fg` / `.fg-chips` pattern). `"Has a drop soon"` matches any maker with at least one active upcoming drop (matching the pin badge, regardless of how far out `starts_at` or `date_text` is). State: `state.dropFilters` containing `"soon"` or empty. Deep link key `drop` (`?drop=soon`), registered in `DEEP_GROUPS`. OR within the group, AND with price, type, mechanism, material, country, and list, matching `matchesFilters`.
 4. **Card note.** In `openCard`, if the maker has an upcoming drop, add a line "Drop" via `addLine("drop", …, "Drop")` with the product name and the status, plus a "Maker page" link in `#card-links` to `/makers/<slug>/`. The existing Website and Maker Index links stay.
-5. **Time passing.** On each page load, a drop with `lifecycle: "upcoming"` and a non-null `ends_at` that is before `Date.now()` is shown in the panel's past section, not as upcoming. Do not rewrite `drops.json` from the browser. Vague `date_text` with null `ends_at` stays upcoming until a human changes `lifecycle`. Cancelled and postponed drops are not upcoming and not in the past section; the maker page explains them.
+5. **Time passing.** On each page load, a drop with `lifecycle: "upcoming"` and a non-null `ends_at` that is before `Date.now()`—as well as any drop with `lifecycle: "past"` whose `ends_at` (or `last_checked`) is within the last 14 days—is shown in `#drops-panel`'s `"Past"` subsection, not as upcoming. Do not rewrite `drops.json` from the browser. Vague `date_text` with null `ends_at` stays upcoming until a human changes `lifecycle`. Cancelled and postponed drops are not upcoming and not in the past subsection; the maker page explains them.
 
-Countdown text is computed in the visitor's locale from the stored offset, and the row also shows the source zone ("12:00 PM CT").
+Countdown text is computed in the visitor's locale from the stored offset, and the row also shows the source zone ("12:00 PM CT") when `starts_at` is present.
 
 ## 6. Per-maker pages
 
@@ -203,8 +203,9 @@ Phase 2. Static HTML, generated, never hand-edited.
 - Writes `sitemap.xml` at the repo root with the map URL and every maker URL.
 - Deletes a generated page whose slug is no longer in `makers.json`.
 - Fails if two makers share a slug or a drop points at an unknown slug.
+- Add a lightweight workflow (for example `.github/workflows/build-maker-pages.yml` triggered on pushes to `main` touching `makers.json` or `data/drops.json`) or run `node tools/build-maker-pages.mjs` in CI so merging an approval PR in the GitHub UI does not leave static maker pages stale.
 
-URL: `https://machinedpens.github.io/makers/<slug>/`. GitHub Pages serves `makers/<slug>/index.html`. Keep `.nojekyll` so the new folders are copied as-is.
+URL: `https://machinedpens.github.io/makers/<slug>/`. GitHub Pages serves `makers/<slug>/index.html`. Keep `.nojekyll` so the new folders are copied as-is. Because links to `/makers/<slug>/` are root-relative to the domain root, local verification (`tools/smoke-test.mjs`) must serve from the repository root over HTTP rather than `file://` or a subpath.
 
 Page contents, in order:
 
@@ -224,7 +225,7 @@ Head:
 - The same theme head script as `index.html`, so `?mode=` and the saved theme work. Shared CSS is `../../style.css?v=…` using the same version as the map. Do not fork a second stylesheet.
 - No GoatCounter on these pages in Phase 2 (the map loader is the one that skips `?still=1`). A later change can add the same loader.
 
-The map pin badge, the drops panel, and the card's maker-page link use this URL. `?maker=<slug>` on `/` keeps opening the card.
+The map pin badge, the drops panel, and the card's maker-page link (all added in Phase 3) use this URL. `?maker=<slug>` on `/` keeps opening the card.
 
 ## 7. Edge cases
 
@@ -237,7 +238,7 @@ The map pin badge, the drops panel, and the card's maker-page link use this URL.
 | Time zones | Store offset plus IANA name. "Sunday night" is `date_text`, `ends_at: null`. Do not pick 23:59. |
 | Maker not on the map | Pending row with `maker_slug: null`. PR section "Not on the map". No new `makers.json` entry. |
 | Arctic Shift down or 429 | Job fails. Files on `main` stay as they were. Next run tries again. Do not delete pending rows because a fetch failed. |
-| Official page 404 | Leave `official_url` if it was previously confirmed; set a pending note. Do not flip `confirmed` to `unconfirmed` automatically. |
+| Official page 403/404/timeout | Leave `official_url` and `status` unchanged; log HTTP status and note in pending if needed. Do not flip `confirmed` to `unconfirmed` automatically and do not fail the job. |
 | Duplicate permalink | Update `last_checked` only. |
 
 ## 8. Acceptance criteria and test plan
@@ -245,10 +246,10 @@ The map pin badge, the drops panel, and the card's maker-page link use this URL.
 Phase 1 is done when:
 
 - The workflow or routine is read-only (no Reddit credentials anywhere in the repo or action secrets).
-- A fixture post produces one pending object with the schema above, and a second run does not duplicate it.
+- A fixture post produces one pending object with the deterministic hex `id` schema above, and a second run (or a follow-up comment on the same drop) does not duplicate it.
 - Vague dates stay in `date_text` with null datetimes.
 - An unknown shop is queued, and `makers.json` is byte-for-byte unchanged.
-- A failed fetch exits non-zero and does not change JSON on `main`.
+- A failed Arctic Shift fetch exits non-zero and does not change JSON on `main`, while an `official_url` 403/404 does not fail the job.
 
 Phase 2 is done when:
 
@@ -259,13 +260,13 @@ Phase 2 is done when:
 
 Phase 3 is done when:
 
-- With a fixture `drops.json` containing one upcoming drop, the badge, panel, filter, and card line appear, and `?drop=soon` restores the filter.
-- After `ends_at`, that drop is in the past section only.
+- With a fixture `drops.json` containing one upcoming drop, the badge, panel, filter, and card line/link appear, and `?drop=soon` restores the filter.
+- After `ends_at`, that drop is in the past subsection only.
 - `?still=1` shows no drops panel and no filter chrome.
 - `prefers-reduced-motion: reduce` shows the badge with no animation.
 - `?maker=autmog` still opens the Autmog card.
 - Favorites still cap at 5 and still use `machinedpens-maker-map-favorites`.
-- `node tools/smoke-test.mjs` passes, including new checks for the badge, the empty state (no drops file), and `?drop=soon`.
+- `node tools/smoke-test.mjs` passes (served from repo root over HTTP), including new checks for the badge, the empty state (no drops file), and `?drop=soon`.
 - Theme regression: screenshot the home map at 1280×900 for all eight theme/mode pairs before the UI change and after it, with no drops fixture on the "before" set and an empty drops file on the "after" set. Diffs must be empty except the new panel's reserved slot if the spec's CSS reserves one. Then a second "after" set with one fixture drop may differ only by the badge, the panel, and the card line.
 - AA audit still passes for the new text and badge.
 
@@ -288,7 +289,7 @@ Confirmed on the maker's site. Slug `modern-fuel`.
 
 ```json
 {
-  "id": "drop-example-modern-fuel-zr-side-click",
+  "id": "drop-a1b2c3d4e5",
   "maker_slug": "modern-fuel",
   "product_name": "Zirconium side-click pen",
   "drop_type": "preorder",
@@ -303,8 +304,8 @@ Confirmed on the maker's site. Slug `modern-fuel`.
     { "amount": 399, "currency": "USD", "label": "after the first hour" }
   ],
   "price_note": "regular $499",
-  "source_url": "https://www.reddit.com/r/machinedpens/",
-  "official_url": "https://modernfuel.com/products/zirconium-side-click-pen-pre-order",
+  "source_url": "[https://www.reddit.com/r/machinedpens/](https://www.reddit.com/r/machinedpens/)",
+  "official_url": "[https://modernfuel.com/products/zirconium-side-click-pen-pre-order](https://modernfuel.com/products/zirconium-side-click-pen-pre-order)",
   "first_seen": "2026-12-03",
   "last_checked": "2026-12-03"
 }
@@ -326,11 +327,11 @@ Unconfirmed. Slug `q3d`. Product "redesigned Swift Click". `status`: `unconfirme
 
 ## Milestones
 
-**Phase 1. Data and review queue.** Schema files with empty arrays may land only when Teja asks for the pipeline. Scanner, workflow, dedupe, unmatched list, PR-only writes. No map changes. No seed examples in the JSON.
+**Phase 1. Data and review queue.** Schema files with empty arrays may land only when Teja asks for the pipeline. Scanner, deterministic `id` and dedupe, unmatched list, rolling PR-only writes. No map changes. No seed examples in the JSON.
 
-**Phase 2. Maker pages.** `tools/build-maker-pages.mjs`, `makers/<slug>/index.html`, `sitemap.xml`, card link. Pages work with zero drops.
+**Phase 2. Maker pages.** `tools/build-maker-pages.mjs`, `makers/<slug>/index.html`, `sitemap.xml`, and auto-rebuild workflow on `main`. Pages work with zero drops. No `map.js` or `?v=` changes.
 
-**Phase 3. Map UI.** Badge, panel, filter, card line, deep link, still-image and reduced-motion behavior, smoke and AA extensions, theme screenshots.
+**Phase 3. Map UI.** Badge, panel (including past subsection), filter, card line and maker-page link, deep link, still-image and reduced-motion behavior, smoke and AA extensions, theme screenshots, and `?v=` bump.
 
 Ship one phase per approved change. Bump `?v=` only on the phase that changes assets the browser loads.
 
@@ -341,6 +342,6 @@ Ship one phase per approved change. Bump `?v=` only on the phase that changes as
 | `.github/workflows/drops-scan.yml` | Phase 1 |
 | `data/drops-pending.json` | Phase 1, first real scan |
 | `data/drops.json` | Phase 1, first approval |
-| `tools/build-maker-pages.mjs` | Phase 2 |
+| `tools/build-maker-pages.mjs`, `.github/workflows/build-maker-pages.yml` | Phase 2 |
 | `makers/<slug>/index.html`, `sitemap.xml` | Phase 2, generated |
 | `map.js`, `index.html`, `style.css` | Phase 3 |
