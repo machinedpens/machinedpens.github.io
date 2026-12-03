@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
-const VERSION = "20261203d";
+const VERSION = "20261203e";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
 
 // --- display helpers (mirror map.js wording) --------------------------------
@@ -162,8 +162,9 @@ function renderDrop(d, now) {
   if (!opens && !closes) facts.push(["When", d.date_text ? esc(d.date_text) : "No date yet"]);
   const prices = (d.prices || []).filter((x) => x && x.amount != null);
   if (prices.length || d.price_note) {
-    const main = prices.length ? esc(fmtMoney(prices[0])) : "";
-    const more = prices.slice(1).map((x) => esc(`${x.label ? x.label + " " : ""}${fmtMoney(x)}`));
+    const labeled = (x) => esc(`${x.label ? x.label + " " : ""}${fmtMoney(x)}`);
+    const main = prices.length ? labeled(prices[0]) : "";
+    const more = prices.slice(1).map(labeled);
     if (d.price_note) more.push(esc(d.price_note));
     const tail = more.length ? ` <span class="mute">\u00b7 ${more.join(" \u00b7 ")}</span>` : "";
     facts.push(["Price", (main || "") + (main ? tail : `<span class="mute">${more.join(" \u00b7 ")}</span>`)]);

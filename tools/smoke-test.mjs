@@ -110,14 +110,14 @@ function checks(byName) {
   add("baseline", "discover bar visible", base?.obs?.discoverVisible === true);
   add("baseline", "unfiltered URL stays clean", base?.obs?.search === "", base?.obs?.search);
 
-  // ---- upcoming drops (empty state: no data/drops.json committed) ----
+  // ---- upcoming drops (one committed drop: Modern Fuel zirconium side-click) ----
   const drops = (n) => (byName[n] && byName[n].obs ? byName[n].obs.drops : {}) || {};
-  add("baseline", "drops panel hidden with no drops file", drops("baseline").panelHidden === true, JSON.stringify(drops("baseline")));
-  add("baseline", "no pin badges with no drops file", drops("baseline").badges === 0);
-  add("baseline", "no upcoming drop rows", drops("baseline").upcomingRows === 0);
-  add("baseline", "no drop filter chip with no drops", drops("baseline").dropChipPresent === false);
+  add("baseline", "drops panel shows the committed drop", drops("baseline").panelHidden === false && drops("baseline").upcomingRows === 1, JSON.stringify(drops("baseline")));
+  add("baseline", "one pin badge for the committed drop", drops("baseline").badges === 1);
+  add("baseline", "one upcoming drop row", drops("baseline").upcomingRows === 1);
+  add("baseline", "Drops filter chip is present", drops("baseline").dropChipPresent === true);
   add("drops-soon", "?drop=soon registers the drop filter", drops("drops-soon").dropChipOn === true, JSON.stringify(drops("drops-soon")));
-  add("drops-soon", "?drop=soon with no drops empties the list", count("drops-soon") === "0 of 53 makers", count("drops-soon"));
+  add("drops-soon", "?drop=soon keeps the one maker with a drop", count("drops-soon") === "1 of 53 makers", count("drops-soon"));
   add("drops-bad", "?drop=zzz is ignored", drops("drops-bad").dropChipOn === false, JSON.stringify(drops("drops-bad")));
   add("drops-bad", "?drop=zzz keeps all makers", count("drops-bad") === "53 of 53 makers", count("drops-bad"));
   add("baseline", "pins carry no links (the drop dot is decorative)", drops("baseline").badgeLinks === 0, drops("baseline").badgeLinks);

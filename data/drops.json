@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-03",
+  "drops": [
+    {
+      "id": "drop-modern-fuel-zr-side-click",
+      "maker_slug": "modern-fuel",
+      "product_name": "Zirconium Side-Click Pen",
+      "drop_type": "preorder",
+      "status": "confirmed",
+      "lifecycle": "upcoming",
+      "starts_at": "2026-11-28T12:00:00-06:00",
+      "ends_at": "2026-12-06T23:59:00-06:00",
+      "timezone": "America/Chicago",
+      "date_text": "closes Sunday night, Dec 6",
+      "prices": [
+        { "amount": 399, "currency": "USD", "label": "with clip" },
+        { "amount": 369, "currency": "USD", "label": "without clip" }
+      ],
+      "price_note": "Regular $499. Step-nose EnerGel cone +$10, hand polish +$100. First 20 pens ship by Dec 4, the rest by Dec 30, in order received.",
+      "source_url": "https://www.reddit.com/r/machinedpens/comments/1y79vza/small_business_saturday_five_small_drops/",
+      "official_url": "https://modernfuel.com/products/zirconium-side-click-pen-pre-order",
+      "first_seen": "2026-11-28",
+      "last_checked": "2026-12-03",
+      "approved_at": "2026-12-03"
+    }
+  ]
+}
