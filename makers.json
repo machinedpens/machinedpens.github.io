@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-12-04",
   "lists": [
     {
       "id": "lyfls-favs",
@@ -1873,6 +1873,35 @@
         "ultem"
       ],
       "attrs_source": "catalog 2026-11-27"
+    },
+    {
+      "name": "The SJV Workshop",
+      "slug": "the-sjv-workshop",
+      "website": "https://www.thesjvworkshop.co.uk",
+      "city": null,
+      "region": "West Yorkshire",
+      "region_name": "West Yorkshire",
+      "country": "UK",
+      "priceLow": 40,
+      "priceHigh": 70,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 53.7414,
+      "lon": -1.7202,
+      "location_precision": "region",
+      "geocode_source": "Nominatim (OSM) West Yorkshire centroid",
+      "pen_types": [
+        "regular"
+      ],
+      "mechanisms": [
+        "bolt-action"
+      ],
+      "materials": [
+        "heavy-metals",
+        "titanium",
+        "stainless-steel"
+      ],
+      "attrs_source": "shop and Instagram 2026-12-04"
     }
   ],
   "attrs_source": "catalog 2026-11-27"
