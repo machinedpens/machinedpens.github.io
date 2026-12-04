@@ -21,7 +21,7 @@
   var COUNTRY_NAMES = {
     US: "United States", CA: "Canada", EU: "Europe",
     UK: "United Kingdom", GB: "United Kingdom", JP: "Japan", ZA: "South Africa",
-    AU: "Australia", NZ: "New Zealand", PH: "Philippines",
+    AU: "Australia", NZ: "New Zealand", PH: "Philippines", TR: "Turkey",
     AL: "Albania", AD: "Andorra", AT: "Austria", BY: "Belarus", BE: "Belgium",
     BA: "Bosnia and Herzegovina", BG: "Bulgaria", HR: "Croatia", CY: "Cyprus",
     CZ: "Czechia", DK: "Denmark", EE: "Estonia", FI: "Finland", FR: "France",
@@ -34,8 +34,8 @@
     VA: "Vatican City",
     unknown: "Location unknown"
   };
-  var COUNTRY_ORDER = ["US", "CA", "EU", "HU", "JP", "PH", "ZA", "AU", "NZ"];
-  var COUNTRY_LABELS = { US: "US", CA: "Canada", EU: "Europe", HU: "Hungary", JP: "Japan", PH: "Philippines", ZA: "South Africa", AU: "Australia", NZ: "New Zealand" };
+  var COUNTRY_ORDER = ["US", "CA", "EU", "HU", "TR", "JP", "PH", "ZA", "AU", "NZ"];
+  var COUNTRY_LABELS = { US: "US", CA: "Canada", EU: "Europe", HU: "Hungary", TR: "Turkey", JP: "Japan", PH: "Philippines", ZA: "South Africa", AU: "Australia", NZ: "New Zealand" };
   // Alpha-2 codes in the Europe unit. Future makers with these country codes
   // automatically join the Europe pin, Europe zoom, and Europe list group.
   // Country is a facet like the others, but also the only one that moves the map:
@@ -62,7 +62,9 @@
   // Hungary has its own World pin and country zoom (same pattern as AU/NZ),
   // so it is not folded into the Europe unit.
   WORLD_ISO["348"] = "HU";
-  var SIMPLE_COUNTRIES = { EU: 1, HU: 1, JP: 1, PH: 1, ZA: 1, AU: 1, NZ: 1 };
+  // Turkey is outside the Europe zoom (see the comment above), so it has its own pin.
+  WORLD_ISO["792"] = "TR";
+  var SIMPLE_COUNTRIES = { EU: 1, HU: 1, TR: 1, JP: 1, PH: 1, ZA: 1, AU: 1, NZ: 1 };
   function isEuropeCountry(code) { return !!EUROPE_COUNTRIES[code]; }
   function isEuropeMaker(m) { return !!(m && isEuropeCountry(m.country)); }
   function unitCode(m) {
@@ -90,15 +92,15 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261204a").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20261204b").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261204a"),
-    d3.json("data/us-canada.topo.json?v=20261204a"),
-    d3.json("data/world-110m.topo.json?v=20261204a"),
+    d3.json("makers.json?v=20261204b"),
+    d3.json("data/us-canada.topo.json?v=20261204b"),
+    d3.json("data/world-110m.topo.json?v=20261204b"),
     dropsPromise
   ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
@@ -458,6 +460,7 @@
       JP: { x: -11, y: 4, anchor: "end" },
       ZA: { x: -11, y: 4, anchor: "end" },
       HU: { x: 11, y: 16, anchor: "start" },
+      TR: { x: 11, y: 16, anchor: "start" },
       PH: { x: 11, y: 16, anchor: "start" },
       AU: { x: 0, y: -12, anchor: "middle" },
       NZ: { x: -11, y: 16, anchor: "end" }
@@ -466,6 +469,7 @@
       CA: { x: 14, y: 4, anchor: "start" },
       EU: { x: 14, y: 4, anchor: "start" },
       HU: { x: 14, y: 16, anchor: "start" },
+      TR: { x: 14, y: 16, anchor: "start" },
       JP: { x: 14, y: 4, anchor: "start" },
       PH: { x: 14, y: 4, anchor: "start" },
       ZA: { x: 14, y: 4, anchor: "start" },

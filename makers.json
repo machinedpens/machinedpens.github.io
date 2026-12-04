@@ -1902,6 +1902,39 @@
         "stainless-steel"
       ],
       "attrs_source": "shop and Instagram 2026-12-04"
+    },
+    {
+      "name": "Thorn Mill",
+      "slug": "thorn-mill",
+      "website": "https://thornmill.com",
+      "city": "İznik",
+      "region": "Bursa",
+      "region_name": "Bursa",
+      "country": "TR",
+      "est_year": 2023,
+      "shop_founded": "2023",
+      "priceLow": 140,
+      "priceHigh": 350,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 40.4303,
+      "lon": 29.7224,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": [
+        "regular",
+        "fountain"
+      ],
+      "mechanisms": [
+        "twist",
+        "capped"
+      ],
+      "materials": [
+        "heavy-metals",
+        "titanium",
+        "aluminum"
+      ],
+      "attrs_source": "shop 2026-12-04"
     }
   ],
   "attrs_source": "catalog 2026-11-27"

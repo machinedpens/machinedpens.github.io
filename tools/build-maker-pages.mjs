@@ -17,14 +17,14 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
-const VERSION = "20261204a";
+const VERSION = "20261204b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
   US: "United States", CA: "Canada", EU: "Europe", UK: "United Kingdom",
   GB: "United Kingdom", JP: "Japan", ZA: "South Africa", AU: "Australia",
-  NZ: "New Zealand", PH: "Philippines", AL: "Albania", AD: "Andorra",
+  NZ: "New Zealand", PH: "Philippines", TR: "Turkey", AL: "Albania", AD: "Andorra",
   AT: "Austria", BY: "Belarus", BE: "Belgium", BA: "Bosnia and Herzegovina",
   BG: "Bulgaria", HR: "Croatia", CY: "Cyprus", CZ: "Czechia", DK: "Denmark",
   EE: "Estonia", FI: "Finland", FR: "France", DE: "Germany", GR: "Greece",
