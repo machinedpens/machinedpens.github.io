@@ -1995,6 +1995,75 @@
         "stainless-steel"
       ],
       "attrs_source": "shop 2026-12-04"
+    },
+    {
+      "name": "Gravitas",
+      "slug": "gravitas",
+      "website": "https://www.gravitaspens.com",
+      "city": "Rădăuți",
+      "region": "Suceava",
+      "region_name": "Suceava",
+      "country": "RO",
+      "est_year": 2015,
+      "shop_founded": "2015",
+      "priceLow": 40,
+      "priceHigh": 450,
+      "previously": "Began as Ben Walsh Design. Deliveries and operations moved to Romania in 2024.",
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 47.8461,
+      "lon": 25.9182,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": [
+        "regular",
+        "fountain"
+      ],
+      "mechanisms": [
+        "twist",
+        "capped"
+      ],
+      "materials": [
+        "titanium",
+        "aluminum",
+        "ultem",
+        "stainless-steel"
+      ],
+      "attrs_source": "shop 2026-12-04"
+    },
+    {
+      "name": "Namisu",
+      "slug": "namisu",
+      "website": "https://www.namisu.com",
+      "city": "Kirkcaldy",
+      "region": "Fife",
+      "region_name": "Fife",
+      "country": "UK",
+      "est_year": 2013,
+      "shop_founded": "2013",
+      "priceLow": 70,
+      "priceHigh": 160,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 56.1110,
+      "lon": -3.1582,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": [
+        "regular",
+        "fountain"
+      ],
+      "mechanisms": [
+        "capped",
+        "magnetic"
+      ],
+      "materials": [
+        "titanium",
+        "aluminum",
+        "stainless-steel",
+        "ultem"
+      ],
+      "attrs_source": "shop 2026-12-04"
     }
   ],
   "attrs_source": "catalog 2026-11-27"
