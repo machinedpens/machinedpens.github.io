@@ -1935,6 +1935,66 @@
         "aluminum"
       ],
       "attrs_source": "shop 2026-12-04"
+    },
+    {
+      "name": "Kyuseido",
+      "slug": "kyuseido",
+      "website": "https://www.kyuseidotokyo.com",
+      "city": "Kuramae",
+      "region": "Tokyo",
+      "region_name": "Tokyo",
+      "country": "JP",
+      "priceLow": 650,
+      "priceHigh": 1500,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 35.7032,
+      "lon": 139.7909,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) Kuramae, Taito, Tokyo",
+      "pen_types": [
+        "fountain"
+      ],
+      "mechanisms": [
+        "capped"
+      ],
+      "materials": [
+        "titanium",
+        "mokume",
+        "ultem"
+      ],
+      "attrs_source": "shop 2026-12-04"
+    },
+    {
+      "name": "Conid",
+      "slug": "conid",
+      "website": "https://www.conidpen.com",
+      "city": "Antwerp",
+      "region": "Flanders",
+      "region_name": "Flanders",
+      "country": "BE",
+      "est_year": 2007,
+      "shop_founded": "2007",
+      "priceLow": 500,
+      "priceHigh": 1500,
+      "first_pen": "2012",
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 51.2211,
+      "lon": 4.3997,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": [
+        "fountain"
+      ],
+      "mechanisms": [
+        "capped"
+      ],
+      "materials": [
+        "titanium",
+        "stainless-steel"
+      ],
+      "attrs_source": "shop 2026-12-04"
     }
   ],
   "attrs_source": "catalog 2026-11-27"

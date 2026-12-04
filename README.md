@@ -29,7 +29,7 @@ The published site is this folder: HTML, CSS, JS, `makers.json`, map data, and t
 | `.nojekyll` | Empty. Required on GitHub Pages |
 | `README.md` | This handoff guide |
 
-The site currently has **55 makers**. Recent additions: Thorn Mill (İznik, Turkey; its own country pin, not part of the Europe map), The SJV Workshop (West Yorkshire, England; region pin, no city confirmed), Blackside Customs (Oceanside, NY), Makar Tools (Olsztyn, Poland), and Kasama (Philippines, country-level pin). Ensso already existed (Los Angeles) and now has `fountain` as well as `regular` in `pen_types`. The owner’s list (`lyfls-favs`) has 10 unranked favs, in this order: Matthew Martin Makes, Autmog, MaxMadCo, Melrose Machine Works, Hungoblin, SPP, MachineWise, Karas Pen Co, Spoke Design, and The Right Choice Painting Company (TRCPC).
+The site currently has **57 makers**. Recent additions: Kyuseido (Kuramae, Tokyo), Conid (Antwerp, Belgium), Thorn Mill (İznik, Turkey; its own country pin, not part of the Europe map), The SJV Workshop (West Yorkshire, England; region pin, no city confirmed), Blackside Customs (Oceanside, NY), Makar Tools (Olsztyn, Poland), and Kasama (Philippines, country-level pin). Ensso already existed (Los Angeles) and now has `fountain` as well as `regular` in `pen_types`. The owner’s list (`lyfls-favs`) has 10 unranked favs, in this order: Matthew Martin Makes, Autmog, MaxMadCo, Melrose Machine Works, Hungoblin, SPP, MachineWise, Karas Pen Co, Spoke Design, and The Right Choice Painting Company (TRCPC).
 
 Themes (light, dark, and the fun themes Terminal and Notebook) are described under Themes and Release process (`?mode=`, not `?theme=`). `?print=1` is a print view for favorites. Do not confuse it with `?still=1`.
 
@@ -353,7 +353,7 @@ Use Google Search Console and Bing Webmaster Tools for the real status. `site:` 
 
 Owner approval is required before any push. Show preview screenshots first and wait. Do not publish, force-push, or go live unasked.
 
-**Cache bust.** Every asset URL is versioned with `?v=YYYYMMDD` plus a letter. Current version in this folder: `20261204c`. Do not publish until the owner asks. Live remains whatever was last published until then. Same calendar day: increment the letter. New day: start at `a` (e.g. `20261127a`). Update **every** `?v=` reference in `index.html` and `map.js` together:
+**Cache bust.** Every asset URL is versioned with `?v=YYYYMMDD` plus a letter. Current version in this folder: `20261204d`. Do not publish until the owner asks. Live remains whatever was last published until then. Same calendar day: increment the letter. New day: start at `a` (e.g. `20261127a`). Update **every** `?v=` reference in `index.html` and `map.js` together:
 
 - `style.css` (this also covers the `url("vendor/…woff2?v=")` font references inside it: four IBM Plex Mono, one Architects Daughter and two Fraunces; the Fraunces preload URL in the `THEMES` list in `index.html` must match), `vendor/d3.min.js`, `vendor/topojson-client.min.js`, `vendor/qrcode-generator.js`, `vendor/fuse.min.js`, `map.js` (in `index.html`)
 - `makers.json`, `data/drops.json`, `data/us-canada.topo.json`, `data/world-110m.topo.json` (in `map.js`)
