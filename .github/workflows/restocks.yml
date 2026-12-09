@@ -34,6 +34,11 @@ jobs:
       - name: Rebuild maker pages
         run: node tools/build-maker-pages.mjs
 
+      - name: Discord alerts
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: node tools/notify-discord.mjs
+
       - name: Commit and push if changed
         run: |
           if [ -n "$(git status --porcelain)" ]; then

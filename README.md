@@ -383,3 +383,9 @@ Unbuilt ideas — do not start these unless the owner asks:
 ## Restocks (20261209b)
 
 A sibling of Drops. `data/restocks.json` has a `watch` list (shops to check) and a `restocks` list (detected events, shown for 14 days). `restocks.js` and `restocks.css` draw the Restocks panel under Drops, a "Restock" line on the maker card, and a section on maker pages. `node tools/check-restocks.mjs` fetches each watched shop, compares stock to `data/restock-state.json`, and appends a restock when a product goes from sold out to in stock (or appears new and in stock). The first run only sets the baseline. No LLM. Billetspin is checked through its Squarespace store JSON (`/fusion-pen?format=json`): a product is in stock when any variant has `qtyInStock > 0`. After a run, rebuild maker pages with `node tools/build-maker-pages.mjs` and commit the two data files.
+
+### Discord alerts (inactive until webhook set)
+
+The scheduled restock check can also post Discord alerts: each new restock ("🔔 Restock: ...") and each upcoming drop starting within the next 75 minutes ("⏰ Drop in ~N min: ..."). It stays inactive (exits quietly, posts nothing, writes nothing) until the repo secret DISCORD_WEBHOOK_URL exists. Announced ids are kept in `data/discord-state.json` so nothing posts twice; on its first run it marks existing restocks as announced without posting. Preview with `node tools/notify-discord.mjs --dry`.
+
+To turn it on: in Discord, open Channel settings > Integrations > Webhooks > New Webhook > Copy URL, then in GitHub open the repo's Settings > Secrets and variables > Actions > New repository secret, name it `DISCORD_WEBHOOK_URL`, and paste the URL.
