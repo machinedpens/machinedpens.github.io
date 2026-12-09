@@ -267,7 +267,7 @@ const STATE_SCRIPT = `<script>
   })();
   </script>`;
 
-function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header) {
+function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, stockNowByMaker = new Map()) {
   const now = Date.now();
   const upcoming = [], past = [];
   for (const d of drops) (dropBucket(d, now) === "past" ? past : upcoming).push(d);
@@ -278,9 +278,12 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header) 
   // Filter recent restocks for this maker (within last 14 days, newest first)
   const FOURTEEN_DAYS = 14 * 24 * 60 * 60 * 1000;
   const recentRestocks = (restocks || [])
-    .filter(r => r.maker_slug === m.slug && r.detected_at && (now - Date.parse(r.detected_at)) <= FOURTEEN_DAYS)
+    .filter(r => r.maker_slug === m.slug && r.detected_at && (now - Date.parse(r.detected_at)) <= FOURTEEN_DAYS && r.type !== 'sold_out')
     .sort((a, b) => Date.parse(b.detected_at) - Date.parse(a.detected_at));
   const isWatched = watchSet.has(m.slug);
+
+  // Get stock_now snapshots for this maker
+  const stockSnapshots = stockNowByMaker.get(m.slug) || [];
 
   const loc = locationLine(m);
   const description = `${m.name} in ${loc || "an unknown location"} — a machined pen maker on the Maker Map.` +
@@ -320,19 +323,42 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header) 
 
   // Build restocks section
   let restocksHtml = "";
-  if (recentRestocks.length) {
-    const items = recentRestocks.map(r => {
-      const date = r.detected_at ? new Date(r.detected_at).toISOString().split("T")[0] : "";
-      const price = r.price && r.price.amount > 0 ? ` · $${Number(r.price.amount).toFixed(2).replace(/\.00$/, "")}` : "";
-      const name = esc(r.product_name || "Restock");
-      const url = r.product_url ? esc(r.product_url) : "#";
-      return `<li><b><a href="${url}" rel="noopener">${name}</a></b> <span class="mute">· back in stock ${esc(date)}${esc(price)}</span></li>`;
-    }).join("\n        ");
+  if (stockSnapshots.length) {
+    const sections = [];
+    for (const snap of stockSnapshots) {
+      const inStock = snap.in_stock ?? 0;
+      const total = snap.total;
+      const labelPrefix = stockSnapshots.length > 1 && snap.label ? `${esc(snap.label)} · ` : "";
+      const stockLabel = total != null
+        ? `${labelPrefix}In stock now (${inStock} of ${total})`
+        : `${labelPrefix}In stock now (${inStock})`;
+      let itemsHtml = "";
+      if (snap.items && snap.items.length) {
+        itemsHtml = `      <ul class="maker-stock-list">\n${snap.items.map(item => {
+          const price = item.price && item.price.amount != null
+            ? ` <span class="mute">· $${Number(item.price.amount).toFixed(2).replace(/\.00$/, "")}</span>`
+            : "";
+          return `        <li><a href="${esc(item.url)}" rel="noopener">${esc(item.name)}</a>${price}</li>`;
+        }).join("\n")}\n      </ul>`;
+      } else {
+        itemsHtml = `      <p class="maker-empty">Nothing in stock right now.</p>`;
+      }
+      sections.push(`      <p class="maker-stock-label">${stockLabel}</p>\n${itemsHtml}`);
+    }
+    // Add recent restock events (excluding sold_out) below the in-stock list
+    if (recentRestocks.length) {
+      const eventItems = recentRestocks.map(r => {
+        const date = r.detected_at ? new Date(r.detected_at).toISOString().split("T")[0] : "";
+        const price = r.price && r.price.amount > 0 ? ` · $${Number(r.price.amount).toFixed(2).replace(/\.00$/, "")}` : "";
+        const name = esc(r.product_name || "Restock");
+        const url = r.product_url ? esc(r.product_url) : "#";
+        return `<li><b><a href="${url}" rel="noopener">${name}</a></b> <span class="mute">· back in stock ${esc(date)}${esc(price)}</span></li>`;
+      }).join("\n        ");
+      sections.push(`      <ul>\n        ${eventItems}\n      </ul>`);
+    }
     restocksHtml = `<section class="maker-section maker-restocks" aria-labelledby="restocks-h">
       <h2 class="maker-kicker" id="restocks-h">Restocks</h2>
-      <ul>
-        ${items}
-      </ul>
+${sections.join("\n")}
     </section>`;
   } else if (isWatched) {
     restocksHtml = `<section class="maker-section maker-restocks" aria-labelledby="restocks-h">
@@ -426,18 +452,27 @@ async function main() {
     }
   }
 
-  // Read restocks.json (watch list + restocks array)
-  let restocksData = { watch: [], restocks: [] };
+  // Read restocks.json (watch list + restocks array + stock_now)
+  let restocksData = { watch: [], restocks: [], stock_now: {} };
   const restocksPath = join(ROOT, "data", "restocks.json");
   if (existsSync(restocksPath)) {
     try {
-      restocksData = JSON.parse(await readFile(restocksPath, "utf8")) || { watch: [], restocks: [] };
+      restocksData = JSON.parse(await readFile(restocksPath, "utf8")) || { watch: [], restocks: [], stock_now: {} };
     } catch {
       // ignore malformed file
     }
   }
   const watchSet = new Set((restocksData.watch || []).map((w) => w.maker_slug));
   const allRestocks = restocksData.restocks || [];
+
+  // Build stockNowByMaker: maker_slug -> array of snapshots from stock_now
+  const stockNowByMaker = new Map();
+  for (const [watchId, snapshot] of Object.entries(restocksData.stock_now || {})) {
+    const makerSlug = snapshot.maker_slug;
+    if (!makerSlug) continue;
+    if (!stockNowByMaker.has(makerSlug)) stockNowByMaker.set(makerSlug, []);
+    stockNowByMaker.get(makerSlug).push(snapshot);
+  }
 
   // Reuse the theme head script and favicon from index.html (single source of truth).
   const idxHtml = await readFile(join(ROOT, "index.html"), "utf8");
@@ -471,7 +506,7 @@ async function main() {
   for (const m of makers) {
     const dir = join(makersDir, m.slug);
     await mkdir(dir, { recursive: true });
-    await writeFile(join(dir, "index.html"), renderPage(m, dropsBySlug.get(m.slug) || [], restocksBySlug.get(m.slug) || [], watchSet, themeScriptAbs, favicon, header), "utf8");
+    await writeFile(join(dir, "index.html"), renderPage(m, dropsBySlug.get(m.slug) || [], restocksBySlug.get(m.slug) || [], watchSet, themeScriptAbs, favicon, header, stockNowByMaker), "utf8");
   }
 
   // Delete generated pages for slugs that no longer exist.

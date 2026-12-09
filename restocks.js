@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  var RESTOCKS_URL = 'data/restocks.json?v=20261209b';
-  var MAKERS_URL = 'makers.json?v=20261209b';
+  var RESTOCKS_URL = 'data/restocks.json?v=20261209c';
+  var MAKERS_URL = 'makers.json?v=20261209c';
   var RECENT_DAYS = 14;
 
   var panel = document.getElementById('restocks-panel');
@@ -71,43 +71,123 @@
   function render() {
     if (!loaded) return;
 
-    var watchCount = data.watch ? Object.keys(data.watch).length : 0;
+    var watchList = data.watch || [];
+    var stockNow = data.stock_now || {};
+    var restocks = data.restocks || [];
 
-    if (recent.length === 0) {
+    // Total in-stock count across all shops
+    var totalInStock = 0;
+    watchList.forEach(function (w) {
+      var snap = stockNow[w.id];
+      if (snap && typeof snap.in_stock === 'number') {
+        totalInStock += snap.in_stock;
+      } else if (snap && Array.isArray(snap.items)) {
+        totalInStock += snap.items.length;
+      }
+    });
+
+    if (totalInStock > 0) {
+      countEl.textContent = totalInStock;
+      countEl.hidden = false;
+    } else {
       countEl.hidden = true;
-      toggleSub.textContent = 'watching ' + watchCount + ' shop' + (watchCount === 1 ? '' : 's');
-      emptyEl.textContent = 'Watching ' + watchCount + ' shop' + (watchCount === 1 ? '' : 's') + ' for restocks. Nothing has come back in stock lately.';
-      emptyEl.hidden = false;
-      list.innerHTML = '';
-      return;
     }
 
-    countEl.textContent = recent.length;
-    countEl.hidden = false;
-
-    var latest = recent[0];
-    var latestMakerName = makersMap[latest.maker_slug] || latest.maker_slug;
-    toggleSub.textContent = 'latest: ' + latestMakerName;
+    toggleSub.textContent = totalInStock + ' in stock now';
     toggleSub.hidden = false;
 
     emptyEl.hidden = true;
 
-    list.innerHTML = recent.map(function (r) {
-      var makerName = makersMap[r.maker_slug] || r.maker_slug;
-      var productUrl = r.product_url || '#';
-      var productName = r.product_name || 'Unknown product';
-      var price = priceText(r.price) ? ' · ' + priceText(r.price) : '';
-      var timeAgo = relativeTime(new Date(Date.parse(r.detected_at)));
+    var cutoff24h = Date.now() - 24 * 3600000;
 
-      return '<li class="drop-row is-ongoing">' +
-        '<span class="drop-mark" aria-hidden="true"></span>' +
-        '<span class="drop-what">' +
-        '<a class="drop-maker" href="/makers/' + escapeHtml(r.maker_slug) + '/">' + escapeHtml(makerName) + '</a>' +
-        '<span class="drop-sep"> · </span>' +
-        '<a class="drop-product" href="' + escapeHtml(productUrl) + '" rel="noopener">' + escapeHtml(productName) + '</a>' +
-        '</span>' +
-        '<span class="drop-meta">' + escapeHtml(timeAgo) + price + '</span>' +
-        '</li>';
+    list.innerHTML = watchList.map(function (w) {
+      var snap = stockNow[w.id] || {};
+      var inStock = (typeof snap.in_stock === 'number') ? snap.in_stock : (Array.isArray(snap.items) ? snap.items.length : 0);
+      var total = (typeof snap.total === 'number') ? snap.total : null;
+      var items = Array.isArray(snap.items) ? snap.items : [];
+
+      // Events for this watch in last 24h
+      var changes = restocks
+        .filter(function (r) {
+          var matchId = r.watch_id ? (r.watch_id === w.id) : (r.maker_slug === w.maker_slug);
+          var d = Date.parse(r.detected_at);
+          return matchId && !isNaN(d) && d >= cutoff24h;
+        })
+        .sort(function (a, b) {
+          return Date.parse(b.detected_at) - Date.parse(a.detected_at);
+        });
+
+      var makerName = makersMap[w.maker_slug] || w.maker_slug;
+      var makerUrl = '/makers/' + escapeHtml(w.maker_slug) + '/';
+
+      var html = '<li class="restock-shop">';
+      html += '<p class="restock-shop-name"><a href="' + makerUrl + '">' + escapeHtml(w.label) + '</a></p>';
+
+      // In stock now section
+      var inStockLabel = 'In stock now (' + inStock;
+      if (total !== null) inStockLabel += ' of ' + total;
+      inStockLabel += ')';
+      html += '<p class="drops-group-label restock-sub">' + escapeHtml(inStockLabel) + '</p>';
+
+      if (inStock > 0 && items.length > 0) {
+        var showItems = items.slice(0, 5);
+        var hiddenItems = items.slice(5);
+
+        html += '<ul class="restock-items">';
+        showItems.forEach(function (item) {
+          var price = priceText(item.price);
+          html += '<li class="restock-item">';
+          html += '<a class="restock-link" href="' + escapeHtml(item.url) + '" rel="noopener">' + escapeHtml(item.name) + '</a>';
+          if (price) html += '<span class="restock-price">' + escapeHtml(price) + '</span>';
+          html += '</li>';
+        });
+        html += '</ul>';
+
+        if (hiddenItems.length > 0) {
+          html += '<details class="restock-more">';
+          html += '<summary>Show all ' + items.length + '</summary>';
+          html += '<ul class="restock-items">';
+          hiddenItems.forEach(function (item) {
+            var price = priceText(item.price);
+            html += '<li class="restock-item">';
+            html += '<a class="restock-link" href="' + escapeHtml(item.url) + '" rel="noopener">' + escapeHtml(item.name) + '</a>';
+            if (price) html += '<span class="restock-price">' + escapeHtml(price) + '</span>';
+            html += '</li>';
+          });
+          html += '</ul>';
+          html += '</details>';
+        }
+      } else {
+        html += '<p class="restocks-empty">Nothing in stock right now.</p>';
+      }
+
+      // Last 24 hours section
+      html += '<p class="drops-group-label restock-sub">Last 24 hours</p>';
+
+      if (changes.length > 0) {
+        html += '<ul class="restock-changes">';
+        changes.forEach(function (c) {
+          var isSoldOut = c.type === 'sold_out';
+          var kindText = isSoldOut ? 'Sold out' : 'Back in stock';
+          var kindClass = isSoldOut ? 'is-sold-out' : 'is-restock';
+          var productUrl = c.product_url || '#';
+          var productName = c.product_name || 'Unknown product';
+          var price = priceText(c.price) ? ' · ' + priceText(c.price) : '';
+          var timeAgo = relativeTime(new Date(Date.parse(c.detected_at)));
+
+          html += '<li class="restock-change ' + kindClass + '">';
+          html += '<span class="restock-change-kind">' + escapeHtml(kindText) + '</span>';
+          html += '<a class="restock-link" href="' + escapeHtml(productUrl) + '" rel="noopener">' + escapeHtml(productName) + '</a>';
+          html += '<span class="drop-meta">' + escapeHtml(timeAgo) + price + '</span>';
+          html += '</li>';
+        });
+        html += '</ul>';
+      } else {
+        html += '<p class="restocks-empty">No changes in the last 24 hours.</p>';
+      }
+
+      html += '</li>';
+      return html;
     }).join('');
   }
 
@@ -143,7 +223,9 @@
 
   function forMaker(slug) {
     if (!loaded) return [];
-    return recent.filter(function (r) { return r.maker_slug === slug; });
+    return recent.filter(function (r) {
+      return r.maker_slug === slug && r.type !== 'sold_out';
+    });
   }
 
   function watching(slug) {

@@ -95,12 +95,14 @@ async function main() {
   // First run: mark all existing restocks as announced without posting
   if (!stateExists) {
     for (const r of restocksData.restocks || []) {
+      if (r.type === 'sold_out') continue;
       announcedRestocks.add(r.id);
     }
   }
 
   // Process restocks
   for (const r of restocksData.restocks || []) {
+    if (r.type === 'sold_out') continue;
     if (announcedRestocks.has(r.id)) continue;
 
     const makerName = getMakerName(makers, r.maker_slug);

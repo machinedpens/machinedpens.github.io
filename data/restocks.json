@@ -26,5 +26,82 @@
       "how": "Shopify product .js: each variant is an item, in stock when available is true. Price is in cents."
     }
   ],
+  "stock_now": {
+    "billetspin-fusion": {
+      "label": "Billetspin Fusion pens",
+      "maker_slug": "billetspin",
+      "url": "https://www.billetspin.com/fusion",
+      "changed_at": "2026-12-09T21:44:37.776Z",
+      "in_stock": 7,
+      "total": 32,
+      "items": [
+        {
+          "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose-xc46a",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
+          "url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "BilletSPIN Fusion - Parker Ringed Satin Titanium",
+          "url": "https://www.billetspin.com/fusion-pen/p/parker-ringed-satin-titanium",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
+          "url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        {
+          "name": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-bullet-nose",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          }
+        }
+      ]
+    },
+    "trc-titanium-bolt-action-pens": {
+      "label": "The Right Choice Painting Company - Titanium Bolt Action Pens",
+      "maker_slug": "the-right-choice-painting-company",
+      "url": "https://therightchoicepaintingcompany.com/collections/click-pens/products/titanium-bolt-action-pens",
+      "changed_at": "2026-12-09T22:01:04.963Z",
+      "in_stock": 0,
+      "total": 23,
+      "items": []
+    }
+  },
   "restocks": []
 }

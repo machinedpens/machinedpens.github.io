@@ -95,6 +95,7 @@ async function main() {
   const errors = [];
   const baselined = [];
   const newRestocks = [];
+  const newSoldOuts = [];
   const inStockNow = {};
   let totalChecked = 0;
 
@@ -180,11 +181,28 @@ async function main() {
     // Mark vanished products as unavailable
     for (const [pid, savedProduct] of Object.entries(savedProducts)) {
       if (!(pid in products)) {
+        const wasAvailable = savedProduct?.available === true;
+        if (wasAvailable) {
+          // Sold-out event for vanished product
+          const eventId = `soldout-${watchId}-${pid}-${detectedAtCompact}`;
+          const event = {
+            id: eventId,
+            type: 'sold_out',
+            maker_slug: watch.maker_slug,
+            watch_id: watchId,
+            product_name: savedProduct.name,
+            product_url: savedProduct.url,
+            detected_at: detectedAt,
+            price: savedProduct.price,
+            source_url: watch.url
+          };
+          newSoldOuts.unshift(event); // newest first
+        }
         updatedProducts[pid] = { ...savedProduct, available: false };
       }
     }
 
-    // Check for restocks and update products
+    // Check for restocks and sold-outs, and update products
     for (const [pid, product] of Object.entries(products)) {
       const savedProduct = savedProducts[pid];
       const wasAvailable = savedProduct?.available === true;
@@ -195,6 +213,7 @@ async function main() {
         const eventId = `restock-${watchId}-${pid}-${detectedAtCompact}`;
         const event = {
           id: eventId,
+          type: 'restock',
           maker_slug: watch.maker_slug,
           watch_id: watchId,
           product_name: product.name,
@@ -205,6 +224,22 @@ async function main() {
         };
 
         newRestocks.unshift(event); // newest first
+      } else if (wasAvailable && !isAvailable) {
+        // Sold-out event
+        const eventId = `soldout-${watchId}-${pid}-${detectedAtCompact}`;
+        const event = {
+          id: eventId,
+          type: 'sold_out',
+          maker_slug: watch.maker_slug,
+          watch_id: watchId,
+          product_name: product.name,
+          product_url: product.url,
+          detected_at: detectedAt,
+          price: product.price,
+          source_url: watch.url
+        };
+
+        newSoldOuts.unshift(event); // newest first
       }
       updatedProducts[pid] = product;
     }
@@ -224,12 +259,63 @@ async function main() {
     await writeJSON(STATE_FILE, { watches: state });
   }
 
-  // Write restocks.json only if new events
-  if (newRestocks.length > 0) {
-    const allRestocks = [...newRestocks, ...existingRestocks];
+  // Build stock_now snapshot for all watches
+  const previousRestocksData = await readJSON(RESTOCKS_FILE, { updated: todayISO(), watch: [], restocks: [], stock_now: {} });
+  const previousStockNow = previousRestocksData.stock_now || {};
+  
+  const stockNow = {};
+  const nowISO = new Date().toISOString();
+  
+  for (const watch of watches) {
+    const watchId = watch.id;
+    const finalProducts = state[watchId]?.products || {};
+    const inStockEntries = Object.entries(finalProducts).filter(([, p]) => p.available === true);
+    const inStockItems = inStockEntries
+      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    
+    const prevSnapshot = previousStockNow[watchId];
+    // Determine changed_at: keep previous if stock unchanged, else use current checked_at
+    // We'll compare the new items (without changed_at) with previous items to detect stock changes
+    const prevItems = prevSnapshot?.items || [];
+    const itemsChanged = JSON.stringify(inStockItems) !== JSON.stringify(prevItems);
+    // Stock changed since the last saved snapshot -> stamp this check's time.
+    const changedAt = !prevSnapshot || itemsChanged
+      ? nowISO
+      : (prevSnapshot.changed_at || nowISO);
+    
+    stockNow[watchId] = {
+      label: watch.label,
+      maker_slug: watch.maker_slug,
+      url: watch.url,
+      changed_at: changedAt,
+      in_stock: inStockItems.length,
+      total: Object.keys(finalProducts).length,
+      items: inStockItems
+    };
+  }
+  
+  // Also keep stock_now for watches that failed to fetch (not in state but in previous)
+  for (const [watchId, prevSnapshot] of Object.entries(previousStockNow)) {
+    if (!(watchId in stockNow)) {
+      stockNow[watchId] = prevSnapshot;
+    }
+  }
+  
+  // Check if stock_now content changed (comparing full objects including changed_at)
+  const stockNowChanged = JSON.stringify(stockNow) !== JSON.stringify(previousStockNow);
+
+  // Determine if we need to write restocks.json
+  const hasNewEvents = newRestocks.length > 0 || newSoldOuts.length > 0;
+  const shouldWriteRestocks = hasNewEvents || stockNowChanged;
+  
+  if (shouldWriteRestocks) {
+    const allRestocks = [...newRestocks, ...newSoldOuts, ...existingRestocks];
+    const updatedDate = hasNewEvents ? todayISO() : restocksData.updated;
     await writeJSON(RESTOCKS_FILE, {
-      updated: todayISO(),
+      updated: updatedDate,
       watch: restocksData.watch,
+      stock_now: stockNow,
       restocks: allRestocks
     });
   }
@@ -239,6 +325,11 @@ async function main() {
     checked: totalChecked,
     baselined,
     new_restocks: newRestocks.map(e => ({
+      maker_slug: e.maker_slug,
+      product_name: e.product_name,
+      product_url: e.product_url
+    })),
+    new_sold_outs: newSoldOuts.map(e => ({
       maker_slug: e.maker_slug,
       product_name: e.product_name,
       product_url: e.product_url
