@@ -12,6 +12,18 @@
         "product_base": "https://www.billetspin.com"
       },
       "how": "Squarespace store collection JSON: a product is in stock when any variant has qtyInStock > 0 or is unlimited."
+    },
+    {
+      "id": "trc-titanium-bolt-action-pens",
+      "maker_slug": "the-right-choice-painting-company",
+      "label": "The Right Choice Painting Company - Titanium Bolt Action Pens",
+      "url": "https://therightchoicepaintingcompany.com/collections/click-pens/products/titanium-bolt-action-pens",
+      "check": {
+        "method": "shopify-product-js",
+        "url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens.js",
+        "product_base": "https://therightchoicepaintingcompany.com"
+      },
+      "how": "Shopify product .js: each variant is an item, in stock when available is true. Price is in cents."
     }
   ],
   "restocks": []

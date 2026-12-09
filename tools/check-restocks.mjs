@@ -100,7 +100,8 @@ async function main() {
 
   for (const watch of watches) {
     const watchId = watch.id;
-    if (!watch.check || watch.check.method !== 'squarespace-collection-json') {
+    const method = watch.check?.method;
+    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js') {
       continue;
     }
     totalChecked++;
@@ -113,7 +114,8 @@ async function main() {
       continue;
     }
 
-    if (!json || !Array.isArray(json.items) || json.items.length === 0) {
+    const items = method === 'shopify-product-js' ? json?.variants : json?.items;
+    if (!Array.isArray(items) || items.length === 0) {
       errors.push({ watch: watchId, message: 'Empty or invalid items array' });
       continue;
     }
@@ -128,19 +130,35 @@ async function main() {
     const products = {};
     let inStockCount = 0;
 
-    for (const item of json.items) {
-      if (item.workflowState !== undefined && item.workflowState !== 1) {
-        continue;
+    if (method === 'shopify-product-js') {
+      // Shopify product .js: each variant is an item; prices are in cents.
+      const base = watch.check.product_base || new URL(watch.check.url).origin;
+      for (const v of items) {
+        const productId = String(v.id);
+        const title = v.public_title || v.title;
+        const name = title && title !== 'Default Title' ? `${json.title} - ${title}` : json.title;
+        const url = `${base}${json.url || ''}?variant=${productId}`;
+        const available = v.available === true;
+        const cents = Number(v.price);
+        const price = cents > 0 ? { amount: cents / 100, currency: 'USD' } : null;
+        products[productId] = { name, url, available, price };
+        if (available) inStockCount++;
       }
-      const productId = String(item.id);
-      const name = item.title;
-      const url = watch.check.product_base + item.fullUrl;
-      const variants = item.structuredContent?.variants || [];
-      const available = variants.some(v => v.unlimited === true || Number(v.qtyInStock) > 0);
-      const price = extractPrice(variants);
+    } else {
+      for (const item of items) {
+        if (item.workflowState !== undefined && item.workflowState !== 1) {
+          continue;
+        }
+        const productId = String(item.id);
+        const name = item.title;
+        const url = watch.check.product_base + item.fullUrl;
+        const variants = item.structuredContent?.variants || [];
+        const available = variants.some(v => v.unlimited === true || Number(v.qtyInStock) > 0);
+        const price = extractPrice(variants);
 
-      products[productId] = { name, url, available, price };
-      if (available) inStockCount++;
+        products[productId] = { name, url, available, price };
+        if (available) inStockCount++;
+      }
     }
 
     inStockNow[watchId] = inStockCount;
@@ -191,15 +209,20 @@ async function main() {
       updatedProducts[pid] = product;
     }
 
+    const changed = JSON.stringify(updatedProducts) !== JSON.stringify(savedProducts);
     state[watchId] = {
       baselined_at: savedWatch.baselined_at,
-      checked_at: checkedAt,
+      checked_at: changed ? checkedAt : savedWatch.checked_at,
       products: updatedProducts
     };
   }
 
-  // Write state file always
-  await writeJSON(STATE_FILE, { watches: state });
+  // Write state file unless nothing changed (keeps scheduled runs from committing every time)
+  const stateOut = JSON.stringify({ watches: state }, null, 2) + '\n';
+  const statePrev = await readFile(STATE_FILE, 'utf8').catch(() => null);
+  if (stateOut !== statePrev) {
+    await writeJSON(STATE_FILE, { watches: state });
+  }
 
   // Write restocks.json only if new events
   if (newRestocks.length > 0) {
