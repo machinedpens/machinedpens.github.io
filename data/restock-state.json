@@ -1,0 +1,298 @@
+{
+  "watches": {
+    "billetspin-fusion": {
+      "baselined_at": "2026-12-09T21:44:22.519Z",
+      "checked_at": "2026-12-09T21:44:37.776Z",
+      "products": {
+        "6b196b4877d80671a302e526": {
+          "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose-xc46a",
+          "available": true,
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          }
+        },
+        "6b19699d1d968147f858d7fc": {
+          "name": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
+          "available": true,
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          }
+        },
+        "6b11ba8965c28b17f00d1f74": {
+          "name": "BilletSPIN Fusion - Uniball - Zirc - Original",
+          "url": "https://www.billetspin.com/fusion-pen/p/billetspin-fusion-uniball-zirc-original",
+          "available": false,
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          }
+        },
+        "6b11b8d9cf7da449e7a62a28": {
+          "name": "BilletSPIN Fusion - Parker Style - Titanium - Original",
+          "url": "https://www.billetspin.com/fusion-pen/p/billetspin-fusion-parker-titanium-original",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        "6b11b5f1a091423b92f5b850": {
+          "name": "Uniball Nose Cap for the Fusion",
+          "url": "https://www.billetspin.com/fusion-pen/p/uniball-nose-cap",
+          "available": false,
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          }
+        },
+        "6b11b3fab1bd471be14f9012": {
+          "name": "Parker Style Nose Cap for the Fusion",
+          "url": "https://www.billetspin.com/fusion-pen/p/parker-style-nose-cap",
+          "available": false,
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          }
+        },
+        "6b11b1bf9684875a8bbc4b15": {
+          "name": "BilletSPIN Fusion - Pilot G2 - Zirc/Brass - Original",
+          "url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-zirc-original",
+          "available": false,
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          }
+        },
+        "6b11af71458400486643e60c": {
+          "name": "BilletSPIN Fusion - Pilot G2 - Titanium - Original",
+          "url": "https://www.billetspin.com/fusion-pen/p/billetspin-fusion-pilot-g2-titanium-original",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        "6b11ac452afc4a242a5b67cf": {
+          "name": "Pilot G2 Nose Cap for the Fusion",
+          "url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-nose-cap",
+          "available": false,
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          }
+        },
+        "6b11a7b28e058d3655de286a": {
+          "name": "Energel Nose Cap for the Fusion",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-nose-cap",
+          "available": false,
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          }
+        },
+        "6afb54f53c6da86fa2202180": {
+          "name": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
+          "url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          }
+        },
+        "6afb54d6def2010167718d23": {
+          "name": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
+          "available": true,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        "6afb54b4f087980b42c4959c": {
+          "name": "BilletSPIN Fusion - Parker Ringed Thunderstorm Titanium",
+          "url": "https://www.billetspin.com/fusion-pen/p/parker-ringed-thunderstorm-titanium",
+          "available": false,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          }
+        },
+        "6afb548d2a592a4bad863b10": {
+          "name": "BilletSPIN Fusion - Parker Ringed Tumbled Titanium",
+          "url": "https://www.billetspin.com/fusion-pen/p/parker-ringed-tumbled-titanium",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        "6afb543cb054f81e1248447a": {
+          "name": "BilletSPIN Fusion - Parker Ringed Satin Titanium",
+          "url": "https://www.billetspin.com/fusion-pen/p/parker-ringed-satin-titanium",
+          "available": true,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        "6afb53b8cd1a7a0c4b69ca9f": {
+          "name": "BilletSPIN Fusion - Energel Ringed Satin Titanium",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-satin-titanium",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        "6af48593c779436fa503698f": {
+          "name": "Limited Edition BilletSPIN Fusion - Zirc Uniball - Two Toned Nose Cap",
+          "url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-two-toned-nose-cap",
+          "available": false,
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          }
+        },
+        "6ae10082b4c1be71f1e95892": {
+          "name": "BilletSPIN Fusion - Parker Style Zirc - Choke Down Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/parker-zirc-choke-down-stepped-nose-cap",
+          "available": false,
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          }
+        },
+        "6ae0ff920a140742c5424afe": {
+          "name": "BilletSPIN Fusion - Energel Zirc - Choke Down Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-zirc-choke-down-stepped-nose-cap",
+          "available": false,
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          }
+        },
+        "6abad0c25678f80125827d0b": {
+          "name": "BilletSPIN Fusion - Energel Titanium - Original",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-titanium-original",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        "6abacf1b33ee5b7ca5666d92": {
+          "name": "BilletSPIN Fusion - Zirc Pilot Precise V5-RT *Limited Edition*",
+          "url": "https://www.billetspin.com/fusion-pen/p/zirc-pilot-precise",
+          "available": false,
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          }
+        },
+        "6aaa9b61b4a49d5d5fbe25b2": {
+          "name": "BilletSPIN Fusion - Parker Style Tumbled Titanium with Titanium Clip - Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/parker-tumbled-titanium-stepped-nose-cap",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        "6aaa9affe0aed428289e1993": {
+          "name": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-bullet-nose",
+          "available": true,
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          }
+        },
+        "6aaa99432bed576fcb06ba20": {
+          "name": "BilletSPIN Fusion - Zirc Uniball - Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-stepped-nose",
+          "available": false,
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          }
+        },
+        "6aa167ee21fa100ac4a6e919": {
+          "name": "BilletSPIN Fusion - Pilot G2 Titanium with Titanium Clip - Bullet Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-titanium-bullet-nose",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        "6aa1662bfbdc3e7c8474f6a1": {
+          "name": "BilletSPIN Fusion - Pilot G2 Titanium with Titanium Clip - Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-titanium-stepped-nose",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        "6a8da74a0a85fb63b4129347": {
+          "name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
+          "available": false,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          }
+        },
+        "6a8da6cc143d936ccbf3c62f": {
+          "name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Bullet Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-bullet-nose",
+          "available": false,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          }
+        },
+        "6a7c78598b9c9537f96a7b15": {
+          "name": "BilletSPIN Fusion - Energel Titanium/Brass",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-titanium-brass-bullet-nose",
+          "available": false,
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          }
+        },
+        "6a7c718286596b540366fb22": {
+          "name": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
+          "url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
+          "available": true,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          }
+        },
+        "6a72067e936363599160a365": {
+          "name": "BilletSPIN Fusion - Pilot G2 Zirc/Brass Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-zirc-brass-stepped-nose",
+          "available": false,
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          }
+        },
+        "6a7202faef7c0835bebeda9b": {
+          "name": "BilletSPIN Fusion - Pilot G2 Zirc/Brass Bullet Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-zirc-brass-bullet-nose",
+          "available": false,
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          }
+        }
+      }
+    }
+  }
+}

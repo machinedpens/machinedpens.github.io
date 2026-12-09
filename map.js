@@ -92,15 +92,15 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261209a").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20261209b").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261209a"),
-    d3.json("data/us-canada.topo.json?v=20261209a"),
-    d3.json("data/world-110m.topo.json?v=20261209a"),
+    d3.json("makers.json?v=20261209b"),
+    d3.json("data/us-canada.topo.json?v=20261209b"),
+    d3.json("data/world-110m.topo.json?v=20261209b"),
     dropsPromise
   ]).then(function (res) { init(res[0], res[1], res[2], res[3]); })
     .catch(function (err) {
@@ -2063,6 +2063,7 @@
       meta.appendChild(el);
     });
     addAttrTags(meta, m);
+    if (window.MPRestocks) window.MPRestocks.addCardLine(meta, m);
     if (m.previously) {
       var prev = document.createElement("p");
       prev.className = "prev";

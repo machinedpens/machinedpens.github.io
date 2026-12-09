@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
-const VERSION = "20261209a";
+const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
 
 // --- display helpers (mirror map.js wording) --------------------------------
@@ -267,13 +267,20 @@ const STATE_SCRIPT = `<script>
   })();
   </script>`;
 
-function renderPage(m, drops, themeScript, favicon, header) {
+function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header) {
   const now = Date.now();
   const upcoming = [], past = [];
   for (const d of drops) (dropBucket(d, now) === "past" ? past : upcoming).push(d);
   const byStart = (a, b) => (a.starts_at || "9").localeCompare(b.starts_at || "9") || (a.product_name || "").localeCompare(b.product_name || "");
   upcoming.sort(byStart);
   past.sort((a, b) => byStart(b, a));
+
+  // Filter recent restocks for this maker (within last 14 days, newest first)
+  const FOURTEEN_DAYS = 14 * 24 * 60 * 60 * 1000;
+  const recentRestocks = (restocks || [])
+    .filter(r => r.maker_slug === m.slug && r.detected_at && (now - Date.parse(r.detected_at)) <= FOURTEEN_DAYS)
+    .sort((a, b) => Date.parse(b.detected_at) - Date.parse(a.detected_at));
+  const isWatched = watchSet.has(m.slug);
 
   const loc = locationLine(m);
   const description = `${m.name} in ${loc || "an unknown location"} — a machined pen maker on the Maker Map.` +
@@ -311,6 +318,29 @@ function renderPage(m, drops, themeScript, favicon, header) {
       </ul>
     </details>` : "";
 
+  // Build restocks section
+  let restocksHtml = "";
+  if (recentRestocks.length) {
+    const items = recentRestocks.map(r => {
+      const date = r.detected_at ? new Date(r.detected_at).toISOString().split("T")[0] : "";
+      const price = r.price && r.price.amount > 0 ? ` · $${Number(r.price.amount).toFixed(2).replace(/\.00$/, "")}` : "";
+      const name = esc(r.product_name || "Restock");
+      const url = r.product_url ? esc(r.product_url) : "#";
+      return `<li><b><a href="${url}" rel="noopener">${name}</a></b> <span class="mute">· back in stock ${esc(date)}${esc(price)}</span></li>`;
+    }).join("\n        ");
+    restocksHtml = `<section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Restocks</h2>
+      <ul>
+        ${items}
+      </ul>
+    </section>`;
+  } else if (isWatched) {
+    restocksHtml = `<section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Restocks</h2>
+      <p class="maker-empty">Watching this shop for restocks. Nothing has come back in stock lately.</p>
+    </section>`;
+  }
+
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -341,6 +371,7 @@ function renderPage(m, drops, themeScript, favicon, header) {
 
     ${dropsHtml}
     ${pastHtml}
+    ${restocksHtml}
 
     <section class="maker-section" aria-labelledby="about-h">
       <h2 class="maker-kicker" id="about-h">About</h2>
@@ -395,6 +426,19 @@ async function main() {
     }
   }
 
+  // Read restocks.json (watch list + restocks array)
+  let restocksData = { watch: [], restocks: [] };
+  const restocksPath = join(ROOT, "data", "restocks.json");
+  if (existsSync(restocksPath)) {
+    try {
+      restocksData = JSON.parse(await readFile(restocksPath, "utf8")) || { watch: [], restocks: [] };
+    } catch {
+      // ignore malformed file
+    }
+  }
+  const watchSet = new Set((restocksData.watch || []).map((w) => w.maker_slug));
+  const allRestocks = restocksData.restocks || [];
+
   // Reuse the theme head script and favicon from index.html (single source of truth).
   const idxHtml = await readFile(join(ROOT, "index.html"), "utf8");
   const themeScript = (idxHtml.match(/<script>\s*\/\* Themes\.[\s\S]*?<\/script>/) || [])[0];
@@ -416,12 +460,18 @@ async function main() {
     dropsBySlug.get(d.maker_slug).push(d);
   }
 
+  const restocksBySlug = new Map();
+  for (const r of allRestocks) {
+    if (!restocksBySlug.has(r.maker_slug)) restocksBySlug.set(r.maker_slug, []);
+    restocksBySlug.get(r.maker_slug).push(r);
+  }
+
   const makersDir = join(ROOT, "makers");
   await mkdir(makersDir, { recursive: true });
   for (const m of makers) {
     const dir = join(makersDir, m.slug);
     await mkdir(dir, { recursive: true });
-    await writeFile(join(dir, "index.html"), renderPage(m, dropsBySlug.get(m.slug) || [], themeScriptAbs, favicon, header), "utf8");
+    await writeFile(join(dir, "index.html"), renderPage(m, dropsBySlug.get(m.slug) || [], restocksBySlug.get(m.slug) || [], watchSet, themeScriptAbs, favicon, header), "utf8");
   }
 
   // Delete generated pages for slugs that no longer exist.

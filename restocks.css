@@ -1,0 +1,11 @@
+.restocks-panel #restocks-body { padding: 0 4px 8px; }
+#restocks-body[hidden] { display: none; }
+.restocks-empty { margin: 6px 0 4px; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+.restocks-empty[hidden] { display: none; }
+.restocks-panel .drops-toggle[aria-expanded="true"] .drops-chevron { transform: rotate(180deg); }
+.restocks-panel .drops-count { background: var(--drop-live); color: var(--drop-on-live); }
+.restocks-panel .drops-count[hidden], .restocks-panel .drops-toggle-sub[hidden] { display: none; }
+body.still .restocks-panel, body.print .restocks-panel { display: none !important; }
+.restocks-panel[hidden] { display: none; }
+.restocks-panel { padding: 0 14px; border-bottom: 1px solid var(--line); background: var(--paper); }
+@media (max-width: 640px) { .restocks-panel { padding: 0 10px; } }

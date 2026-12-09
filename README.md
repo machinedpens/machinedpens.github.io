@@ -379,3 +379,7 @@ Unbuilt ideas — do not start these unless the owner asks:
 - Most starred badge
 - Tags
 - Compare
+
+## Restocks (20261209b)
+
+A sibling of Drops. `data/restocks.json` has a `watch` list (shops to check) and a `restocks` list (detected events, shown for 14 days). `restocks.js` and `restocks.css` draw the Restocks panel under Drops, a "Restock" line on the maker card, and a section on maker pages. `node tools/check-restocks.mjs` fetches each watched shop, compares stock to `data/restock-state.json`, and appends a restock when a product goes from sold out to in stock (or appears new and in stock). The first run only sets the baseline. No LLM. Billetspin is checked through its Squarespace store JSON (`/fusion-pen?format=json`): a product is in stock when any variant has `qtyInStock > 0`. After a run, rebuild maker pages with `node tools/build-maker-pages.mjs` and commit the two data files.

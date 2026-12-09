@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-09",
+  "watch": [
+    {
+      "id": "billetspin-fusion",
+      "maker_slug": "billetspin",
+      "label": "Billetspin Fusion pens",
+      "url": "https://www.billetspin.com/fusion",
+      "check": {
+        "method": "squarespace-collection-json",
+        "url": "https://www.billetspin.com/fusion-pen?format=json",
+        "product_base": "https://www.billetspin.com"
+      },
+      "how": "Squarespace store collection JSON: a product is in stock when any variant has qtyInStock > 0 or is unlimited."
+    }
+  ],
+  "restocks": []
+}
