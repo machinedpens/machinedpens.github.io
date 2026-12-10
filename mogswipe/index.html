@@ -7,7 +7,7 @@
   <meta name="description" content="Swipe through Autmog pens and find out what you like. Fan-made by Machined Pens.">
   <meta name="theme-color" content="#f5ecdc">
   <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
-  <link rel="stylesheet" href="mogswipe.css?v=20261209r4">
+  <link rel="stylesheet" href="mogswipe.css?v=20261210r5">
 </head>
 <body>
   <div class="app">
@@ -21,6 +21,15 @@
       <a href="/" class="back-link" aria-label="Back to Maker Map">← Maker Map</a>
     </div>
   </header>
+
+  <div class="mode-row">
+    <div class="mode-toggle" role="tablist" aria-label="Mode">
+      <button class="mode-btn active" id="modeTaste" role="tab" aria-selected="true">Taste</button>
+      <button class="mode-btn" id="modeTried" role="tab" aria-selected="false">Tried it?</button>
+    </div>
+    <div class="tried-bar" id="triedBar" hidden><div class="tried-bar-fill" id="triedBarFill"></div></div>
+  </div>
+  <p class="tried-hint" id="triedHint" hidden>Swipe right if you've tried it, left if not.</p>
 
   <main class="main-content">
     <div class="card-stack" id="cardStack" role="list" aria-label="Pen cards">
@@ -64,6 +73,25 @@
     </div>
   </section>
 
-  <script src="mogswipe.js?v=20261209r4"></script>
+  <section class="wall-overlay" id="wallOverlay" role="dialog" aria-modal="true" aria-labelledby="wallTitle" hidden>
+    <header class="wall-header">
+      <div class="wall-head-text">
+        <h2 id="wallTitle">You've tried 0 of 0</h2>
+        <p class="wall-sub" id="wallSub" hidden></p>
+        <div class="tried-bar wall-progress"><div class="tried-bar-fill" id="wallBarFill"></div></div>
+      </div>
+      <button class="btn-close" id="closeWall" aria-label="Close wall">✕</button>
+    </header>
+    <div class="wall-scroll" id="wallScroll">
+      <div class="wall-grid" id="wallGrid"></div>
+    </div>
+    <footer class="wall-footer">
+      <button class="btn-primary" id="wallKeepGoing">Keep going</button>
+      <button class="btn-secondary" id="wallShare">Share</button>
+      <button class="btn-danger" id="wallStartOver">Start over</button>
+    </footer>
+  </section>
+
+  <script src="mogswipe.js?v=20261210r5"></script>
 </body>
 </html>

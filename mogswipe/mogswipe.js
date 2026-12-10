@@ -52,6 +52,7 @@
   }
 
   function saveState() {
+    if (isTried()) return; // Tried mode saves to its own key
     const state = { order, swipes, resultsShown };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
@@ -62,8 +63,8 @@
       if (stored) {
         const parsed = JSON.parse(stored);
         if (parsed.order && parsed.swipes !== undefined) {
-          order = parsed.order;
-          swipes = parsed.swipes;
+          order = parsed.order.map(String);
+          swipes = parsed.swipes.map(x => ({ ...x, id: String(x.id) }));
           resultsShown = parsed.resultsShown || false;
           currentIndex = swipes.length;
           return true;
@@ -117,6 +118,7 @@
       if (!res.ok) throw new Error('Failed to load data.json');
       const data = await res.json();
       products = data.products || [];
+      products.forEach(p => { p.id = String(p.id); });
       byId.clear();
       products.forEach(p => byId.set(String(p.id), p));
       return true;
@@ -198,7 +200,7 @@
     likeStamp.innerHTML = `
       <svg viewBox="0 0 100 100" fill="none">
         <rect x="10" y="10" width="80" height="80" rx="8" stroke="#16a34a" stroke-width="6"/>
-        <text x="50" y="62" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#16a34a">LIKE</text>
+        <text x="50" y="62" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#16a34a">${isTried() ? 'TRIED' : 'LIKE'}</text>
       </svg>
     `;
 
@@ -207,7 +209,7 @@
     nopeStamp.innerHTML = `
       <svg viewBox="0 0 100 100" fill="none">
         <rect x="10" y="10" width="80" height="80" rx="8" stroke="#dc2626" stroke-width="6"/>
-        <text x="50" y="62" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#dc2626">NOPE</text>
+        <text x="50" y="62" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#dc2626">${isTried() ? 'NOT YET' : 'NOPE'}</text>
       </svg>
     `;
 
@@ -228,7 +230,14 @@
       traits.appendChild(chip);
     });
 
-    content.append(name, traits);
+    if (isTried() && product.published) {
+      const rel = document.createElement('p');
+      rel.className = 'card-released';
+      rel.textContent = releasedText(product);
+      content.append(name, rel, traits);
+    } else {
+      content.append(name, traits);
+    }
     card.append(imgWrapper, likeStamp, nopeStamp, content);
 
     // Drag events
@@ -257,7 +266,7 @@
     if (visibleCount === 0) {
       const done = document.createElement('p');
       done.className = 'deck-done';
-      done.textContent = "You've seen every Autmog. Tap Results to see your taste.";
+      done.textContent = isTried() ? "You've answered every Autmog. Tap Wall to see your wall." : "You've seen every Autmog. Tap Results to see your taste.";
       cardStack.appendChild(done);
     }
 
@@ -267,6 +276,7 @@
   }
 
   function updateProgress() {
+    if (isTried()) { updateTriedProgress(); return; }
     progressCurrent.textContent = currentIndex;
     progressTotal.textContent = order.length;
   }
@@ -502,6 +512,10 @@
     if (exitTimer) { clearTimeout(exitTimer); exitTimer = null; }
     animating = false;
     renderCards();
+    if (isTried()) {
+      if (order.length === 0) openWall();
+      return;
+    }
     if (currentIndex >= order.length) showResults();
     else checkAutoResults();
   }
@@ -522,15 +536,21 @@
     card.style.transform = `translateX(${exitX}px) rotate(${exitRotation}deg)`;
     card.style.opacity = '0';
 
-    swipes.push({ id: productId, dir });
-    currentIndex++;
-    saveState();
+    if (isTried()) {
+      recordTried(productId, dir);
+      syncTriedDeck();
+    } else {
+      swipes.push({ id: productId, dir });
+      currentIndex++;
+      saveState();
+    }
 
     updateProgress();
     exitTimer = setTimeout(finishExit, 300);
   }
 
   function undoSwipe() {
+    if (isTried()) { undoTried(); return; }
     if (swipes.length === 0) return;
 
     if (animating) finishExit();
@@ -848,7 +868,7 @@
 
   btnUndo.addEventListener('click', undoSwipe);
 
-  resultsBtn.addEventListener('click', showResults);
+  resultsBtn.addEventListener('click', () => { if (isTried()) openWall(); else showResults(); });
   closeResults.addEventListener('click', hideResults);
   btnKeepSwiping.addEventListener('click', hideResults);
   btnShare.addEventListener('click', shareTaste);
@@ -870,8 +890,8 @@
     if (resultsOverlay.hidden) {
       if (e.key === 'ArrowLeft') btnNope.click();
       else if (e.key === 'ArrowRight') btnLike.click();
-      else if (e.key === 'z' || e.key === 'Z') btnUndo.click();
-      else if (e.key === 'r' || e.key === 'R') showResults();
+      else if (e.key === 'z' || e.key === 'Z' || (isTried() && e.key === 'Backspace')) { e.preventDefault(); btnUndo.click(); }
+      else if (e.key === 'r' || e.key === 'R') resultsBtn.click();
     } else {
       if (e.key === 'Escape') hideResults();
     }
@@ -909,6 +929,357 @@
     }
   }
 
+
+  // ============ Tried it? mode ============
+  const MODE_KEY = 'mogswipe.mode';
+  const TRIED_KEY = 'mogswipe.tried.v1';
+  let mode = 'taste';
+  let tasteState = null; // saved Taste-mode deck while in Tried mode
+  let tried = { answers: {}, order: [] };
+  let friend = null; // { answers: {id: bool} } from a compare link
+
+  const modeTasteBtn = document.getElementById('modeTaste');
+  const modeTriedBtn = document.getElementById('modeTried');
+  const triedBar = document.getElementById('triedBar');
+  const triedBarFill = document.getElementById('triedBarFill');
+  const triedHint = document.getElementById('triedHint');
+  const wallOverlay = document.getElementById('wallOverlay');
+  const wallTitle = document.getElementById('wallTitle');
+  const wallSub = document.getElementById('wallSub');
+  const wallBarFill = document.getElementById('wallBarFill');
+  const wallGrid = document.getElementById('wallGrid');
+  const wallKeepGoing = document.getElementById('wallKeepGoing');
+  const wallShare = document.getElementById('wallShare');
+  const wallStartOver = document.getElementById('wallStartOver');
+  const closeWall = document.getElementById('closeWall');
+
+  function isTried() { return mode === 'tried'; }
+
+  function dateSortedIds() {
+    return products.slice()
+      .sort((a, b) => new Date(b.published || 0) - new Date(a.published || 0))
+      .map(p => p.id);
+  }
+
+  function loadTried() {
+    try {
+      const s = JSON.parse(localStorage.getItem(TRIED_KEY) || 'null');
+      if (s && s.answers) tried = { answers: s.answers, order: Array.isArray(s.order) ? s.order : [] };
+    } catch (e) {}
+  }
+  function saveTried() {
+    localStorage.setItem(TRIED_KEY, JSON.stringify(tried));
+  }
+
+  function answered(id) {
+    return Object.prototype.hasOwnProperty.call(tried.answers, String(id));
+  }
+  function triedCount(ans) {
+    return Object.keys(ans).filter(k => ans[k] === true && productById(k)).length;
+  }
+  function answeredCount() {
+    return Object.keys(tried.answers).filter(k => productById(k)).length;
+  }
+
+  // Tried deck: unanswered pens, newest first (data.json is date sorted)
+  function triedDeck() {
+    return dateSortedIds().filter(id => !answered(id));
+  }
+
+  function syncTriedDeck() {
+    order = triedDeck();
+    currentIndex = 0;
+    swipes = tried.order.map(id => ({ id, dir: tried.answers[String(id)] ? 'like' : 'nope' }));
+  }
+
+  function setMode(next, skipRender) {
+    if (next === mode && tasteState) { applyModeUi(); return; }
+    if (animating) finishExit();
+    if (next === 'tried' && mode === 'taste') {
+      tasteState = { order: order.slice(), swipes: swipes.slice(), currentIndex, resultsShown };
+    }
+    mode = next;
+    localStorage.setItem(MODE_KEY, mode);
+    if (mode === 'tried') {
+      syncTriedDeck();
+    } else if (tasteState) {
+      order = tasteState.order;
+      swipes = tasteState.swipes;
+      currentIndex = tasteState.currentIndex;
+      resultsShown = tasteState.resultsShown;
+      tasteState = null;
+    }
+    applyModeUi();
+    if (!skipRender) renderCards();
+  }
+
+  function applyModeUi() {
+    document.body.classList.toggle('mode-tried', isTried());
+    modeTasteBtn.classList.toggle('active', !isTried());
+    modeTriedBtn.classList.toggle('active', isTried());
+    modeTasteBtn.setAttribute('aria-selected', String(!isTried()));
+    modeTriedBtn.setAttribute('aria-selected', String(isTried()));
+    resultsBtn.textContent = isTried() ? 'Wall' : 'Results';
+    triedBar.hidden = !isTried();
+    let showHint = false;
+    if (isTried() && !localStorage.getItem('mogswipe.tried.hint')) {
+      showHint = true;
+      localStorage.setItem('mogswipe.tried.hint', '1');
+    }
+    triedHint.hidden = !showHint;
+    // Button labels + icons
+    const nopeLabel = btnNope.querySelector('.btn-label');
+    const likeLabel = btnLike.querySelector('.btn-label');
+    if (nopeLabel) nopeLabel.textContent = 'Not tried';
+    if (likeLabel) likeLabel.textContent = 'Tried';
+    btnNope.setAttribute('aria-label', isTried() ? 'Not tried' : 'Nope');
+    btnLike.setAttribute('aria-label', isTried() ? 'Tried' : 'Like');
+    const likeSvg = btnLike.querySelector('svg');
+    if (likeSvg) {
+      if (!likeSvg.dataset.heart) likeSvg.dataset.heart = likeSvg.innerHTML;
+      likeSvg.innerHTML = isTried() ? '<polyline points="20 6 9 17 4 12"></polyline>' : likeSvg.dataset.heart;
+    }
+    document.querySelectorAll('.stamp text').forEach(t => {
+      if (!t.dataset.orig) t.dataset.orig = t.textContent;
+      const isLike = t.closest('.stamp').classList.contains('like');
+      t.textContent = isTried() ? (isLike ? 'TRIED' : 'NOT YET') : t.dataset.orig;
+    });
+    updateTriedProgress();
+  }
+
+  function updateTriedProgress() {
+    if (!isTried()) return;
+    const total = products.length;
+    const n = answeredCount();
+    progressCurrent.textContent = n;
+    progressTotal.textContent = total;
+    const pct = total ? (n / total * 100) : 0;
+    triedBarFill.style.width = pct + '%';
+  }
+
+  // Record a Tried answer (called from swipeCard)
+  function recordTried(productId, dir) {
+    const key = String(productId);
+    tried.answers[key] = dir === 'like';
+    tried.order = tried.order.filter(id => String(id) !== key);
+    tried.order.push(productId);
+    saveTried();
+  }
+
+  function undoTried() {
+    if (animating) finishExit();
+    if (tried.order.length === 0) return;
+    const id = tried.order.pop();
+    delete tried.answers[String(id)];
+    saveTried();
+    syncTriedDeck();
+    renderCards();
+    updateTriedProgress();
+  }
+
+  function releasedText(product) {
+    if (!product.published) return '';
+    const d = new Date(product.published);
+    if (isNaN(d)) return '';
+    return 'Released ' + d.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+  }
+
+  // ===== Wall =====
+  function openWall() {
+    renderWall();
+    wallOverlay.hidden = false;
+  }
+  function closeWallFn() { wallOverlay.hidden = true; }
+
+  function renderWall() {
+    const ids = dateSortedIds();
+    const total = ids.length;
+    wallGrid.innerHTML = '';
+    if (friend) {
+      const fCount = triedCount(friend.answers);
+      wallTitle.textContent = 'Friend tried ' + fCount + ' of ' + total;
+      const mine = answeredCount();
+      let both = 0;
+      ids.forEach(id => { if (friend.answers[String(id)] === true && tried.answers[String(id)] === true) both++; });
+      wallSub.hidden = false;
+      wallSub.textContent = mine ? ('You tried ' + triedCount(tried.answers) + ' of ' + total + ' · You both tried ' + both) : 'Tap a tile to mark what you have tried';
+      wallBarFill.style.width = (total ? fCount / total * 100 : 0) + '%';
+    } else {
+      wallTitle.textContent = "You've tried " + triedCount(tried.answers) + ' of ' + total;
+      wallSub.hidden = true;
+      wallBarFill.style.width = (total ? answeredCount() / total * 100 : 0) + '%';
+    }
+    ids.forEach(id => {
+      const p = productById(id);
+      if (!p) return;
+      const key = String(id);
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'wall-tile';
+      const mine = answered(id) ? (tried.answers[key] ? 'tried' : 'not') : 'unanswered';
+      const fState = friend ? (Object.prototype.hasOwnProperty.call(friend.answers, key) ? (friend.answers[key] ? 'tried' : 'not') : 'unanswered') : null;
+      const main = friend ? fState : mine;
+      tile.classList.add(main);
+      tile.setAttribute('aria-label', p.name + ': ' + (friend ? 'friend ' : '') + main);
+
+      const img = document.createElement('img');
+      img.loading = 'lazy';
+      img.src = imgUrl(p.images[0], 240);
+      img.alt = p.name;
+      tile.appendChild(img);
+
+      const badge = document.createElement('span');
+      badge.className = 'wall-badge';
+      badge.textContent = main === 'tried' ? '✓' : main === 'not' ? '✕' : '';
+      tile.appendChild(badge);
+
+      if (friend && mine !== 'unanswered') {
+        const halves = document.createElement('span');
+        halves.className = 'wall-halves';
+        const l = document.createElement('span');
+        const r = document.createElement('span');
+        const col = s => s === 'tried' ? '#2e7d32' : s === 'not' ? '#c62828' : '#9e9e9e';
+        l.style.background = col(fState);
+        r.style.background = col(mine);
+        halves.append(l, r);
+        tile.appendChild(halves);
+      }
+
+      const link = document.createElement('a');
+      link.className = 'wall-link';
+      link.href = p.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = '↗';
+      link.setAttribute('aria-label', 'View ' + p.name + ' on Autmog');
+      link.addEventListener('click', e => e.stopPropagation());
+      tile.appendChild(link);
+
+      tile.addEventListener('click', () => {
+        // toggle between tried and not tried; unanswered -> tried
+        tried.answers[key] = !(tried.answers[key] === true);
+        tried.order = tried.order.filter(x => String(x) !== key);
+        tried.order.push(id);
+        saveTried();
+        if (isTried()) syncTriedDeck();
+        renderWall();
+      });
+      wallGrid.appendChild(tile);
+    });
+    const remaining = total - answeredCount();
+    wallKeepGoing.hidden = remaining === 0;
+    wallKeepGoing.textContent = 'Keep going';
+  }
+
+  // ===== Compare link =====
+  function bytesToB64url(bytes) {
+    let bin = '';
+    bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64urlToBytes(str) {
+    const s = str.replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(s + '==='.slice((s.length + 3) % 4));
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function orderHash(ids) {
+    let h = 5381;
+    const str = ids.join(',');
+    for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+  function buildCompareLink() {
+    const ids = dateSortedIds();
+    const bytes = new Uint8Array(Math.ceil(ids.length / 8));
+    const triedIds = [];
+    ids.forEach((id, i) => {
+      if (tried.answers[String(id)] === true) {
+        bytes[i >> 3] |= 1 << (i & 7);
+        triedIds.push(id);
+      }
+    });
+    const url = new URL(location.origin + location.pathname);
+    url.searchParams.set('mode', 'tried');
+    url.searchParams.set('w', bytesToB64url(bytes));
+    url.searchParams.set('h', orderHash(ids));
+    url.searchParams.set('v', triedIds.join('.'));
+    return url.toString();
+  }
+  function parseCompareLink() {
+    const q = new URLSearchParams(location.search);
+    if (!q.has('w') && !q.has('v')) return null;
+    const ids = dateSortedIds();
+    const answers = {};
+    const w = q.get('w');
+    if (w && q.get('h') === orderHash(ids)) {
+      try {
+        const bytes = b64urlToBytes(w);
+        ids.forEach((id, i) => { answers[String(id)] = !!((bytes[i >> 3] || 0) & (1 << (i & 7))); });
+        return { answers };
+      } catch (e) {}
+    }
+    const v = q.get('v');
+    if (v !== null) {
+      const set = new Set(v.split('.').filter(Boolean));
+      ids.forEach(id => { answers[String(id)] = set.has(String(id)); });
+      return { answers };
+    }
+    return null;
+  }
+  async function shareCompareLink() {
+    const url = buildCompareLink();
+    const text = "I've tried " + triedCount(tried.answers) + ' of ' + products.length + ' mogs';
+    if (navigator.share) {
+      try { await navigator.share({ title: 'My Mog wall', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      alert('Compare link copied');
+    } catch (e) {
+      prompt('Copy this compare link:', url);
+    }
+  }
+
+  function initTriedMode() {
+    // labels under the buttons
+    [[btnNope, 'Not tried'], [btnUndo, 'Undo'], [btnLike, 'Tried']].forEach(([b, t]) => {
+      const s = document.createElement('span');
+      s.className = 'btn-label';
+      s.textContent = t;
+      b.appendChild(s);
+    });
+    loadTried();
+    applyModeUi();
+    const q = new URLSearchParams(location.search);
+    friend = parseCompareLink();
+    let initial = localStorage.getItem(MODE_KEY) === 'tried' ? 'tried' : 'taste';
+    if (q.get('mode') === 'tried' || friend) initial = 'tried';
+    if (initial === 'tried') setMode('tried', true);
+
+    modeTasteBtn.addEventListener('click', () => { if (isTried()) { closeWallFn(); setMode('taste'); } });
+    modeTriedBtn.addEventListener('click', () => { if (!isTried()) setMode('tried'); });
+    closeWall.addEventListener('click', closeWallFn);
+    wallKeepGoing.addEventListener('click', () => { closeWallFn(); if (!isTried()) setMode('tried'); else { syncTriedDeck(); renderCards(); } });
+    wallShare.addEventListener('click', shareCompareLink);
+    wallStartOver.addEventListener('click', () => {
+      if (confirm('Start over? This will clear your Tried answers.')) {
+        tried = { answers: {}, order: [] };
+        saveTried();
+        if (isTried()) syncTriedDeck();
+        renderWall();
+        renderCards();
+      }
+    });
+    if (friend) openWall();
+  }
+
   // Start
-  init();
+  async function start() {
+    await init();
+    initTriedMode();
+    if (isTried()) renderCards();
+  }
+  start();
 })();

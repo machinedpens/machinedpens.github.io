@@ -629,3 +629,202 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== Tried it? mode ===== */
+.mode-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px 6px;
+  background: var(--bg);
+}
+.mode-toggle {
+  display: inline-flex;
+  background: var(--chip, #f3e9d7);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+}
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  min-height: 32px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.mode-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.tried-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.tried-bar-fill {
+  height: 100%;
+  width: 0;
+  background: #2e7d32;
+  transition: width 0.2s;
+}
+.tried-hint {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0 16px 4px;
+  background: var(--bg);
+}
+.tried-hint[hidden], .tried-bar[hidden] { display: none; }
+
+.card-released {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin: -6px 0 8px;
+}
+body.mode-tried .stamp.like svg text,
+body.mode-tried .stamp.nope svg text { font-size: 18px; }
+
+.btn-label {
+  display: none;
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+body.mode-tried .btn-label { display: block; }
+.btn-action { position: relative; }
+
+/* Wall */
+.wall-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.wall-overlay[hidden] { display: none; }
+.wall-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.wall-head-text { flex: 1; }
+.wall-header h2 { font-size: 1.125rem; font-weight: 700; }
+.wall-sub { font-size: 0.8125rem; color: var(--muted); margin-top: 2px; }
+.wall-progress { margin-top: 8px; }
+.wall-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px;
+}
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+@media (min-width: 480px) {
+  .wall-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.wall-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid #9e9e9e;
+  background: var(--paper);
+  padding: 0;
+  cursor: pointer;
+}
+.wall-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.wall-tile.tried { border-color: #2e7d32; }
+.wall-tile.not { border-color: #c62828; }
+.wall-tile.unanswered { border-color: #9e9e9e; }
+.wall-tile.tried::after,
+.wall-tile.not::after,
+.wall-tile.unanswered::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.wall-tile.tried::after { background: rgba(46, 125, 50, 0.18); }
+.wall-tile.not::after { background: rgba(198, 40, 40, 0.18); }
+.wall-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  background: #9e9e9e;
+}
+.wall-tile.tried .wall-badge { background: #2e7d32; }
+.wall-tile.not .wall-badge { background: #c62828; }
+.wall-halves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  display: flex;
+  z-index: 2;
+}
+.wall-halves span { flex: 1; }
+.wall-link {
+  position: absolute;
+  left: 4px;
+  bottom: 10px;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(20, 16, 12, 0.55);
+  color: #fff;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.wall-footer {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.wall-footer button { flex: 1; padding: 12px 8px; min-height: 44px; }
+.wall-footer button[hidden] { display: none; }

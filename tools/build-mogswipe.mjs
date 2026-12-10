@@ -111,13 +111,16 @@ function processProduct(shopifyProduct) {
 
   const { name, traits } = extractTraitsFromTitle(title);
 
+  // published_at from Shopify, fallback to created_at
+  const published = shopifyProduct.published_at || shopifyProduct.created_at;
 
   return {
     id: shopifyProduct.id,
     name,
     url: `https://www.autmog.com/products/${shopifyProduct.handle}`,
     images,
-    traits
+    traits,
+    published
   };
 }
 
@@ -129,6 +132,7 @@ function productsEqual(a, b) {
     if (pa.id !== pb.id) return false;
     if (pa.name !== pb.name) return false;
     if (pa.url !== pb.url) return false;
+    if (pa.published !== pb.published) return false;
     if (pa.images.length !== pb.images.length) return false;
     for (let j = 0; j < pa.images.length; j++) {
       if (pa.images[j] !== pb.images[j]) return false;
@@ -149,7 +153,8 @@ async function main() {
 
   const processed = shopifyProducts
     .map(processProduct)
-    .filter(Boolean);
+    .filter(Boolean)
+    .sort((a, b) => new Date(b.published) - new Date(a.published));
 
   console.log(`Processed ${processed.length} valid products`);
 
