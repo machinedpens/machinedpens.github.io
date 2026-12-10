@@ -19,7 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
 const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
-const STOCK_ASSET_V = "20261210e";
+const STOCK_ASSET_V = "20261210f";
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
@@ -139,6 +139,8 @@ function dropBucket(d, now) {
   if (d.lifecycle === "past") return "past";
   // upcoming, but expired by ends_at -> past (time passing)
   if (d.ends_at && Date.parse(d.ends_at) < now) return "past";
+  // upcoming, but starts_at in the past -> past (only future starts count)
+  if (!d.starts_at || Date.parse(d.starts_at) <= now) return "past";
   return "upcoming";
 }
 // The build-time state; a tiny script on the page re-checks it against the clock.
@@ -338,14 +340,10 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
     </section>`
     : `<section class="maker-section maker-drops" aria-labelledby="drops-h">
       <h2 class="maker-kicker" id="drops-h">Drops</h2>
-      <p class="maker-empty">No drops announced right now. When ${esc(m.name)} announces one, it shows up here and on the map.</p>
+      <p class="maker-empty">No upcoming drops.</p>
     </section>`;
-  const pastHtml = past.length ? `<details class="maker-past">
-      <summary>Past drops</summary>
-      <ul>
-        ${past.map(renderPast).join("\n        ")}
-      </ul>
-    </details>` : "";
+  // Past drops are no longer shown on maker pages
+  const pastHtml = "";
 
   // Build Stock section
   let restocksHtml = "";

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wingback · Machined Pens Maker Map</title>
-  <meta name="description" content="Wingback in London, United Kingdom — a machined pen maker on the Maker Map. Upcoming drop: Jet Fuel finish limited run (fountain pen, mechanical pen, pencil).">
+  <meta name="description" content="Wingback in London, United Kingdom — a machined pen maker on the Maker Map.">
   <meta name="theme-color" content="#f5ecdd">
   <meta property="og:title" content="Wingback · Machined Pens Maker Map">
-  <meta property="og:description" content="Wingback in London, United Kingdom — a machined pen maker on the Maker Map. Upcoming drop: Jet Fuel finish limited run (fountain pen, mechanical pen, pencil).">
+  <meta property="og:description" content="Wingback in London, United Kingdom — a machined pen maker on the Maker Map.">
   <meta property="og:url" content="https://machinedpens.github.io/makers/wingback/">
   <meta property="og:image" content="https://machinedpens.github.io/maker-map-still.png">
   <meta property="og:type" content="article">
@@ -313,18 +313,7 @@
 
     <section class="maker-section maker-drops" aria-labelledby="drops-h">
       <h2 class="maker-kicker" id="drops-h">Drops</h2>
-      <article class="drop-card is-open" data-starts="2026-11-23T12:00:00+00:00" data-ends="" data-lifecycle="upcoming">
-        <h3 class="drop-title">Jet Fuel finish limited run (fountain pen, mechanical pen, pencil)</h3>
-        <p class="drop-line"><span class="drop-state">Live</span> <span class="drop-sep" aria-hidden="true">·</span> Release <span class="drop-sep" aria-hidden="true">·</span> Confirmed</p>
-        <dl class="drop-facts">
-          <div><dt>Opens</dt><dd><time datetime="2026-11-23T12:00:00+00:00">Mon, Nov 23, 12:00 PM GMT</time></dd></div>
-          <div><dt>Price</dt><dd><span class="mute">No prices on IG; not checked on shop.</span></dd></div>
-        </dl>
-        
-        <p class="drop-date-note">Posted Nov 23; Nov 27 &quot;still got in stock&quot;; no end date</p>
-        <p class="drop-actions"><a class="drop-btn" href="https://wingback.co.uk/" rel="noopener">Official page</a><a class="drop-src" href="https://www.instagram.com/p/DgFRsvHB2s2/" rel="noopener">Source</a></p>
-        
-      </article>
+      <p class="maker-empty">No upcoming drops.</p>
     </section>
     
     
@@ -349,43 +338,7 @@
   <footer class="site-footer maker-foot">
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
-  <script>
-  (function () {
-    var now = Date.now();
-    Array.prototype.forEach.call(document.querySelectorAll(".drop-card[data-starts]"), function (c) {
-      var l = c.getAttribute("data-lifecycle");
-      if (l === "cancelled" || l === "postponed") return;
-      var s = Date.parse(c.getAttribute("data-starts")), e = Date.parse(c.getAttribute("data-ends"));
-      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Live" : "Upcoming");
-      var el = c.querySelector(".drop-state");
-      if (el) el.textContent = t;
-      c.classList.toggle("is-open", t === "Live");
-      c.classList.toggle("is-upcoming", t === "Upcoming");
-    });
-    function spanText(ms, prefix) {
-      var hour = 3600000, day = 24 * hour;
-      if (!(ms > 0)) return prefix ? "" : "Closed";
-      var body;
-      if (ms < hour) body = Math.max(1, Math.ceil(ms / 60000)) + " min";
-      else if (ms < day) { var hrs = Math.floor(ms / hour); body = hrs + (hrs === 1 ? " hr" : " hrs"); }
-      else if (ms <= 2 * day) body = "1 day";
-      else body = Math.floor(ms / day) + " days";
-      return prefix ? prefix + body : body + " left";
-    }
-    function tick() {
-      Array.prototype.forEach.call(document.querySelectorAll(".drop-timer[data-ends]"), function (el) {
-        var ms = Date.parse(el.getAttribute("data-ends")) - Date.now();
-        el.textContent = isNaN(ms) ? "Closed" : spanText(ms, "");
-      });
-      Array.prototype.forEach.call(document.querySelectorAll(".drop-opens[data-starts]"), function (el) {
-        var ms = Date.parse(el.getAttribute("data-starts")) - Date.now();
-        el.textContent = isNaN(ms) ? "" : spanText(ms, "Opens in ");
-      });
-    }
-    tick();
-    setInterval(tick, 30000);
-  })();
-  </script>
+  
   
 </body>
 </html>

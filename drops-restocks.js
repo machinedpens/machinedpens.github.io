@@ -11,7 +11,7 @@
   var upList = document.getElementById('drops-upcoming-list');
   var pastList = document.getElementById('drops-past-list');
   var noneEl = document.getElementById('drops-none');
-  if (!onList || !upList || !pastList) return;
+  if (!upList) return;
 
   var makers = [];
 
@@ -24,6 +24,7 @@
   function isDropUpcoming(d) {
     if (!d || d.lifecycle !== 'upcoming') return false;
     if (d.ends_at && Date.parse(d.ends_at) < Date.now()) return false;
+    if (!d.starts_at || Date.parse(d.starts_at) <= Date.now()) return false;
     return true;
   }
   function isDropOpen(d) {
@@ -143,16 +144,12 @@
 
   function render(drops) {
     var upcoming = drops.filter(isDropUpcoming).slice().sort(dropCompare);
-    var ongoing = upcoming.filter(isDropOpen);
-    var later = upcoming.filter(function (d) { return !isDropOpen(d); });
-    var past = drops.filter(isDropPast).slice().sort(dropCompare);
-    onList.innerHTML = ongoing.map(row).join('');
-    upList.innerHTML = later.map(row).join('');
-    pastList.innerHTML = past.map(row).join('');
-    if (onWrap) onWrap.hidden = !ongoing.length;
-    if (upWrap) upWrap.hidden = !later.length;
-    if (pastWrap) pastWrap.hidden = !past.length;
-    if (noneEl) noneEl.hidden = !!(ongoing.length || later.length);
+    // Only show upcoming drops (no "Open now" or "Past drops" groups)
+    upList.innerHTML = upcoming.map(row).join('');
+    if (onWrap) onWrap.hidden = true;
+    if (upWrap) upWrap.hidden = !upcoming.length;
+    if (pastWrap) pastWrap.hidden = true;
+    if (noneEl) noneEl.hidden = upcoming.length > 0;
   }
 
   function getJson(url) {

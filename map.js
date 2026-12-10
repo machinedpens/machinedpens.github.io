@@ -1715,6 +1715,8 @@
   function isDropUpcoming(d) {
     if (!d || d.lifecycle !== "upcoming") return false;
     if (d.ends_at && Date.parse(d.ends_at) < Date.now()) return false;
+    // Only drops that have not started yet.
+    if (!d.starts_at || Date.parse(d.starts_at) <= Date.now()) return false;
     return true;
   }
   // "Open now": started (starts_at in the past) and not yet closed.
@@ -1896,9 +1898,6 @@
     var panel = document.getElementById("drops-panel");
     if (!panel) return;
     var upcoming = upcomingDrops();
-    var ongoing = upcoming.filter(isDropOpen);
-    var later = upcoming.filter(function (d) { return !isDropOpen(d); });
-    var past = pastDrops();
     var onList = document.getElementById("drops-ongoing-list");
     var upList = document.getElementById("drops-upcoming-list");
     var onWrap = document.getElementById("drops-ongoing");
@@ -1909,17 +1908,18 @@
     var sheetTitle = document.getElementById("drops-sheet-title");
     var countEl = document.getElementById("drops-count");
     var subEl = document.getElementById("drops-toggle-sub");
-    if (onList) onList.innerHTML = ongoing.map(dropsPanelRow).join("");
-    if (upList) upList.innerHTML = later.map(dropsPanelRow).join("");
-    if (onWrap) onWrap.hidden = !ongoing.length;
-    if (upWrap) upWrap.hidden = !later.length;
-    if (pastList) pastList.innerHTML = past.map(dropsPanelRow).join("");
-    if (pastWrap) pastWrap.hidden = !past.length;
+    // Only show upcoming drops (no "Open now" or "Past drops" groups)
+    if (onList) onList.innerHTML = "";
+    if (upList) upList.innerHTML = upcoming.map(dropsPanelRow).join("");
+    if (onWrap) onWrap.hidden = true;
+    if (upWrap) upWrap.hidden = !upcoming.length;
+    if (pastList) pastList.innerHTML = "";
+    if (pastWrap) pastWrap.hidden = true;
     if (countEl) {
       countEl.textContent = String(upcoming.length);
       countEl.hidden = !upcoming.length;
-      countEl.classList.toggle("is-ongoing", ongoing.length > 0);
-      countEl.classList.toggle("is-upcoming", !ongoing.length && later.length > 0);
+      countEl.classList.toggle("is-ongoing", false);
+      countEl.classList.toggle("is-upcoming", upcoming.length > 0);
     }
     if (label) label.textContent = "Drops";
     if (sheetTitle) sheetTitle.textContent = "Drops";
@@ -1927,12 +1927,12 @@
     var legendDrop = document.getElementById("legend-drop");
     if (legendDrop) {
       legendDrop.hidden = !upcoming.length;
-      legendDrop.classList.toggle("is-ongoing", ongoing.length > 0);
-      legendDrop.classList.toggle("is-upcoming", !ongoing.length && later.length > 0);
+      legendDrop.classList.toggle("is-ongoing", false);
+      legendDrop.classList.toggle("is-upcoming", upcoming.length > 0);
       var legendLabel = legendDrop.querySelector("span");
-      if (legendLabel) legendLabel.textContent = ongoing.length ? "Live" : "Upcoming";
+      if (legendLabel) legendLabel.textContent = "Upcoming";
     }
-    panel.hidden = !upcoming.length && !past.length;
+    panel.hidden = !upcoming.length;
   }
   // The list opens inline on wide screens and as a sheet over the map on phones.
   var dropsReturnFocus = null;

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Billetspin · Machined Pens Maker Map</title>
-  <meta name="description" content="Billetspin in Oshkosh, WI — a machined pen maker on the Maker Map. Upcoming drop: Distressed Zirc Fusions.">
+  <meta name="description" content="Billetspin in Oshkosh, WI — a machined pen maker on the Maker Map.">
   <meta name="theme-color" content="#f5ecdd">
   <meta property="og:title" content="Billetspin · Machined Pens Maker Map">
-  <meta property="og:description" content="Billetspin in Oshkosh, WI — a machined pen maker on the Maker Map. Upcoming drop: Distressed Zirc Fusions.">
+  <meta property="og:description" content="Billetspin in Oshkosh, WI — a machined pen maker on the Maker Map.">
   <meta property="og:url" content="https://machinedpens.github.io/makers/billetspin/">
   <meta property="og:image" content="https://machinedpens.github.io/maker-map-still.png">
   <meta property="og:type" content="article">
@@ -270,7 +270,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
-<link rel="stylesheet" href="/restocks.css?v=20261210e">
+<link rel="stylesheet" href="/restocks.css?v=20261210f">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -313,17 +313,7 @@
 
     <section class="maker-section maker-drops" aria-labelledby="drops-h">
       <h2 class="maker-kicker" id="drops-h">Drops</h2>
-      <article class="drop-card is-open" data-starts="2026-12-09T12:00:00-06:00" data-ends="" data-lifecycle="upcoming">
-        <h3 class="drop-title">Distressed Zirc Fusions</h3>
-        <p class="drop-line"><span class="drop-state">Live</span> <span class="drop-sep" aria-hidden="true">·</span> Release <span class="drop-sep" aria-hidden="true">·</span> Confirmed</p>
-        <dl class="drop-facts">
-          <div><dt>Opens</dt><dd><time datetime="2026-12-09T12:00:00-06:00">Wed, Dec 9, 12:00 PM CT</time></dd></div>
-        </dl>
-        
-        
-        <p class="drop-actions"><a class="drop-btn" href="https://www.billetspin.com/fusion" rel="noopener">Official page</a><a class="drop-src" href="https://www.reddit.com/r/machinedpens/comments/1yf9m95/distressed_zirc_fusions_dropping_dec_9_noon/" rel="noopener">Source on Reddit</a></p>
-        
-      </article>
+      <p class="maker-empty">No upcoming drops.</p>
     </section>
     
     <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
@@ -363,43 +353,7 @@
   <footer class="site-footer maker-foot">
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
-  <script>
-  (function () {
-    var now = Date.now();
-    Array.prototype.forEach.call(document.querySelectorAll(".drop-card[data-starts]"), function (c) {
-      var l = c.getAttribute("data-lifecycle");
-      if (l === "cancelled" || l === "postponed") return;
-      var s = Date.parse(c.getAttribute("data-starts")), e = Date.parse(c.getAttribute("data-ends"));
-      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Live" : "Upcoming");
-      var el = c.querySelector(".drop-state");
-      if (el) el.textContent = t;
-      c.classList.toggle("is-open", t === "Live");
-      c.classList.toggle("is-upcoming", t === "Upcoming");
-    });
-    function spanText(ms, prefix) {
-      var hour = 3600000, day = 24 * hour;
-      if (!(ms > 0)) return prefix ? "" : "Closed";
-      var body;
-      if (ms < hour) body = Math.max(1, Math.ceil(ms / 60000)) + " min";
-      else if (ms < day) { var hrs = Math.floor(ms / hour); body = hrs + (hrs === 1 ? " hr" : " hrs"); }
-      else if (ms <= 2 * day) body = "1 day";
-      else body = Math.floor(ms / day) + " days";
-      return prefix ? prefix + body : body + " left";
-    }
-    function tick() {
-      Array.prototype.forEach.call(document.querySelectorAll(".drop-timer[data-ends]"), function (el) {
-        var ms = Date.parse(el.getAttribute("data-ends")) - Date.now();
-        el.textContent = isNaN(ms) ? "Closed" : spanText(ms, "");
-      });
-      Array.prototype.forEach.call(document.querySelectorAll(".drop-opens[data-starts]"), function (el) {
-        var ms = Date.parse(el.getAttribute("data-starts")) - Date.now();
-        el.textContent = isNaN(ms) ? "" : spanText(ms, "Opens in ");
-      });
-    }
-    tick();
-    setInterval(tick, 30000);
-  })();
-  </script>
-  <script src="/restocks.js?v=20261210e" defer></script>
+  
+  <script src="/restocks.js?v=20261210f" defer></script>
 </body>
 </html>
