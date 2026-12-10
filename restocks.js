@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  var RESTOCKS_URL = '/data/restocks.json?v=20261209d';
-  var MAKERS_URL = '/makers.json?v=20261209d';
+  var RESTOCKS_URL = '/data/restocks.json?v=20261209e';
+  var MAKERS_URL = '/makers.json?v=20261209e';
   var RECENT_DAYS = 14;
 
   var panel = document.getElementById('restocks-panel');
@@ -12,6 +12,8 @@
   var body = document.getElementById('restocks-body');
   var list = document.getElementById('restocks-list');
   var emptyEl = document.getElementById('restocks-empty');
+  var scrim = document.getElementById('restocks-scrim');
+  var closeBtn = document.getElementById('restocks-close');
   var isCompact = list && list.getAttribute('data-view') === 'compact';
 
   var data = null;
@@ -96,10 +98,6 @@
       }
     }
 
-    if (toggleSub) {
-      toggleSub.textContent = totalInStock + ' in stock now';
-      toggleSub.hidden = false;
-    }
 
     emptyEl.hidden = true;
 
@@ -109,6 +107,7 @@
       list.innerHTML = watchList.map(function (w) {
         var snap = stockNow[w.id] || {};
         var inStock = (typeof snap.in_stock === 'number') ? snap.in_stock : (Array.isArray(snap.items) ? snap.items.length : 0);
+        var items = Array.isArray(snap.items) ? snap.items : [];
 
         var changes = restocks
           .filter(function (r) {
@@ -121,11 +120,30 @@
         var changeWord = changeCount === 1 ? 'change' : 'changes';
 
         var html = '<li class="restock-line">';
-        html += '<a class="restock-line-link" href="/drops-restocks/#' + encodeURIComponent(w.id) + '">';
+        html += '<details class="restock-line-details">';
+        html += '<summary class="restock-line-link">';
         html += '<span class="restock-line-name">' + escapeHtml(w.label) + '</span>';
         html += '<span class="restock-line-meta"> · ' + inStock + ' in stock · ' + changeCount + ' ' + changeWord + ' today</span>';
-        html += '<span class="restock-line-arrow" aria-hidden="true"> →</span>';
-        html += '</a>';
+        html += '<span class="restock-line-chevron" aria-hidden="true"></span>';
+        html += '</summary>';
+
+        if (inStock > 0 && items.length > 0) {
+          var showItems = items.slice(0, 8);
+          html += '<ul class="restock-items">';
+          showItems.forEach(function (item) {
+            var price = priceText(item.price);
+            html += '<li class="restock-item">';
+            html += '<a class="restock-link" href="' + escapeHtml(item.url) + '" rel="noopener">' + escapeHtml(item.name) + '</a>';
+            if (price) html += '<span class="restock-price">' + escapeHtml(price) + '</span>';
+            html += '</li>';
+          });
+          html += '</ul>';
+        } else {
+          html += '<p class="restocks-empty">Nothing in stock right now.</p>';
+        }
+
+        html += '<p class="dr-see-all"><a href="/drops-restocks/#' + encodeURIComponent(w.id) + '">Show all on Drops &amp; Restocks →</a></p>';
+        html += '</details>';
         html += '</li>';
         return html;
       }).join('');
@@ -222,10 +240,36 @@
     }
   }
 
-  function togglePanel() {
-    var expanded = body.hidden;
+  function setRestocksOpen(open) {
+    if (!toggle) return; // only on homepage where toggle exists
+
+    var expanded = open;
     body.hidden = !expanded;
     toggle.setAttribute('aria-expanded', expanded);
+    panel.classList.toggle('is-open', expanded);
+
+    var isPhone = window.matchMedia('(max-width: 640px)').matches;
+
+    if (expanded && isPhone) {
+      if (scrim) scrim.hidden = false;
+      document.body.classList.add('drops-sheet-open');
+      body.setAttribute('role', 'dialog');
+      body.setAttribute('aria-modal', 'true');
+      body.setAttribute('aria-label', 'Restocks');
+    } else {
+      if (scrim) scrim.hidden = true;
+      var dropsBodyEl = document.getElementById('drops-body');
+      var dropsSheetOpen = dropsBodyEl && !dropsBodyEl.hidden && window.matchMedia('(max-width: 640px)').matches;
+      if (!dropsSheetOpen) document.body.classList.remove('drops-sheet-open');
+      body.removeAttribute('role');
+      body.removeAttribute('aria-modal');
+      body.removeAttribute('aria-label');
+    }
+  }
+
+  function togglePanel() {
+    var expanded = body.hidden;
+    setRestocksOpen(expanded);
   }
 
   // Shop blocks are rendered after the data loads, so a #watch-id link in the URL
@@ -243,6 +287,15 @@
   function init() {
     if (!panel || !list || !emptyEl) return;
 
+    // Close Drops panel if opening Restocks
+    function closeDropsPanel() {
+      var dropsBody = document.getElementById('drops-body');
+      var dropsToggle = document.getElementById('drops-toggle');
+      if (dropsBody && !dropsBody.hidden && dropsToggle) {
+        dropsToggle.click();
+      }
+    }
+
     fetch(MAKERS_URL)
       .then(function (res) { return res.json(); })
       .then(function (makersData) {
@@ -257,13 +310,31 @@
         scrollToHashSoon();
         panel.hidden = false;
         render();
+
       })
       .catch(function (err) {
         console.error('Failed to load restocks data:', err);
       });
 
     if (toggle) {
-      toggle.addEventListener('click', togglePanel);
+      toggle.addEventListener('click', function () {
+        if (body.hidden) closeDropsPanel();
+        togglePanel();
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () { setRestocksOpen(false); });
+      }
+      if (scrim) {
+        scrim.addEventListener('click', function () { setRestocksOpen(false); });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !body.hidden) {
+          var isPhone = window.matchMedia('(max-width: 640px)').matches;
+          if (isPhone) setRestocksOpen(false);
+        }
+      });
     } else if (body) {
       body.hidden = false;
     }
