@@ -1,9 +1,51 @@
 (function () {
   'use strict';
 
-  var RESTOCKS_URL = '/data/restocks.json?v=20261209e';
-  var MAKERS_URL = '/makers.json?v=20261209e';
+  var RESTOCKS_URL = '/data/restocks.json?v=20261209f';
+  var MAKERS_URL = '/makers.json?v=20261209f';
   var RECENT_DAYS = 14;
+
+  function groupByProduct(items) {
+    var groups = [];
+    var seen = {};
+    items.forEach(function (item) {
+      var key = item.product || item.name;
+      if (!seen[key]) {
+        seen[key] = {
+          product: key,
+          url: item.product_url || item.url,
+          count: 0,
+          min: null,
+          max: null
+        };
+        groups.push(seen[key]);
+      }
+      var g = seen[key];
+      g.count++;
+      var amt = item.price && item.price.amount;
+      if (typeof amt === 'number' && amt > 0) {
+        if (g.min === null || amt < g.min) g.min = amt;
+        if (g.max === null || amt > g.max) g.max = amt;
+      }
+    });
+    return groups;
+  }
+
+  function groupPriceText(g) {
+    if (g.min === null || g.max === null) return '';
+    if (g.min === g.max) return priceText({ amount: g.min });
+    return priceText({ amount: g.min }) + '–' + priceText({ amount: g.max });
+  }
+
+  function groupLine(g) {
+    var priceHtml = groupPriceText(g);
+    var countHtml = g.count > 1 ? escapeHtml(g.count + ' options') + ' · ' : '';
+    return '<li class="restock-item"><a class="restock-link" href="' + escapeHtml(g.url) + '" rel="noopener">' + escapeHtml(g.product) + '</a><span class="restock-price">' + countHtml + escapeHtml(priceHtml) + '</span></li>';
+  }
+
+  function isPreorder(w, snap) {
+    return (w && w.stock_label === 'preorder') || (snap && snap.stock_label === 'preorder');
+  }
 
   var panel = document.getElementById('restocks-panel');
   var toggle = document.getElementById('restocks-toggle');
@@ -78,14 +120,15 @@
     var stockNow = data.stock_now || {};
     var restocks = data.restocks || [];
 
-    // Total in-stock count across all shops
+    // Total in-stock product groups across non-preorder shops
     var totalInStock = 0;
     watchList.forEach(function (w) {
-      var snap = stockNow[w.id];
-      if (snap && typeof snap.in_stock === 'number') {
-        totalInStock += snap.in_stock;
-      } else if (snap && Array.isArray(snap.items)) {
-        totalInStock += snap.items.length;
+      var snap = stockNow[w.id] || {};
+      var items = Array.isArray(snap.items) ? snap.items : [];
+      var preorder = isPreorder(w, snap);
+      if (!preorder) {
+        var groups = groupByProduct(items);
+        totalInStock += groups.length;
       }
     });
 
@@ -106,8 +149,10 @@
     if (isCompact) {
       list.innerHTML = watchList.map(function (w) {
         var snap = stockNow[w.id] || {};
-        var inStock = (typeof snap.in_stock === 'number') ? snap.in_stock : (Array.isArray(snap.items) ? snap.items.length : 0);
         var items = Array.isArray(snap.items) ? snap.items : [];
+        var groups = groupByProduct(items);
+        var N = groups.length;
+        var preorder = isPreorder(w, snap);
 
         var changes = restocks
           .filter(function (r) {
@@ -119,27 +164,27 @@
         var changeCount = changes.length;
         var changeWord = changeCount === 1 ? 'change' : 'changes';
 
+        var metaText = preorder
+          ? ' · ' + N + ' model' + (N === 1 ? '' : 's') + ' on preorder · ' + changeCount + ' ' + changeWord + ' today'
+          : ' · ' + N + ' in stock · ' + changeCount + ' ' + changeWord + ' today';
+
         var html = '<li class="restock-line">';
         html += '<details class="restock-line-details">';
         html += '<summary class="restock-line-link">';
         html += '<span class="restock-line-name">' + escapeHtml(w.label) + '</span>';
-        html += '<span class="restock-line-meta"> · ' + inStock + ' in stock · ' + changeCount + ' ' + changeWord + ' today</span>';
+        html += '<span class="restock-line-meta">' + metaText + '</span>';
         html += '<span class="restock-line-chevron" aria-hidden="true"></span>';
         html += '</summary>';
 
-        if (inStock > 0 && items.length > 0) {
-          var showItems = items.slice(0, 8);
+        if (N > 0) {
+          var showGroups = groups.slice(0, 8);
           html += '<ul class="restock-items">';
-          showItems.forEach(function (item) {
-            var price = priceText(item.price);
-            html += '<li class="restock-item">';
-            html += '<a class="restock-link" href="' + escapeHtml(item.url) + '" rel="noopener">' + escapeHtml(item.name) + '</a>';
-            if (price) html += '<span class="restock-price">' + escapeHtml(price) + '</span>';
-            html += '</li>';
+          showGroups.forEach(function (g) {
+            html += groupLine(g);
           });
           html += '</ul>';
         } else {
-          html += '<p class="restocks-empty">Nothing in stock right now.</p>';
+          html += '<p class="restocks-empty">' + (preorder ? 'Nothing on preorder right now.' : 'Nothing in stock right now.') + '</p>';
         }
 
         html += '<p class="dr-see-all"><a href="/drops-restocks/#' + encodeURIComponent(w.id) + '">Show all on Drops &amp; Restocks →</a></p>';
@@ -150,9 +195,10 @@
     } else {
       list.innerHTML = watchList.map(function (w) {
         var snap = stockNow[w.id] || {};
-        var inStock = (typeof snap.in_stock === 'number') ? snap.in_stock : (Array.isArray(snap.items) ? snap.items.length : 0);
-        var total = (typeof snap.total === 'number') ? snap.total : null;
         var items = Array.isArray(snap.items) ? snap.items : [];
+        var groups = groupByProduct(items);
+        var N = groups.length;
+        var preorder = isPreorder(w, snap);
 
         // Events for this watch in last 24h
         var changes = restocks
@@ -171,42 +217,34 @@
         var html = '<li class="restock-shop" id="' + escapeHtml(w.id) + '">';
         html += '<p class="restock-shop-name"><a href="' + makerUrl + '">' + escapeHtml(w.label) + '</a></p>';
 
-        // In stock now section
-        var inStockLabel = 'In stock now (' + inStock;
-        if (total !== null) inStockLabel += ' of ' + total;
-        inStockLabel += ')';
-        html += '<p class="drops-group-label restock-sub">' + escapeHtml(inStockLabel) + '</p>';
+        // In stock now / On preorder section
+        var label = preorder
+          ? 'On preorder (' + N + ' model' + (N === 1 ? '' : 's') + ')'
+          : 'In stock now (' + N + ')';
+        html += '<p class="drops-group-label restock-sub">' + escapeHtml(label) + '</p>';
 
-        if (inStock > 0 && items.length > 0) {
-          var showItems = items.slice(0, 5);
-          var hiddenItems = items.slice(5);
+        if (N > 0) {
+          var showGroups = groups.slice(0, 5);
+          var hiddenGroups = groups.slice(5);
 
           html += '<ul class="restock-items">';
-          showItems.forEach(function (item) {
-            var price = priceText(item.price);
-            html += '<li class="restock-item">';
-            html += '<a class="restock-link" href="' + escapeHtml(item.url) + '" rel="noopener">' + escapeHtml(item.name) + '</a>';
-            if (price) html += '<span class="restock-price">' + escapeHtml(price) + '</span>';
-            html += '</li>';
+          showGroups.forEach(function (g) {
+            html += groupLine(g);
           });
           html += '</ul>';
 
-          if (hiddenItems.length > 0) {
+          if (hiddenGroups.length > 0) {
             html += '<details class="restock-more">';
-            html += '<summary>Show all ' + items.length + '</summary>';
+            html += '<summary>Show all ' + N + '</summary>';
             html += '<ul class="restock-items">';
-            hiddenItems.forEach(function (item) {
-              var price = priceText(item.price);
-              html += '<li class="restock-item">';
-              html += '<a class="restock-link" href="' + escapeHtml(item.url) + '" rel="noopener">' + escapeHtml(item.name) + '</a>';
-              if (price) html += '<span class="restock-price">' + escapeHtml(price) + '</span>';
-              html += '</li>';
+            hiddenGroups.forEach(function (g) {
+              html += groupLine(g);
             });
             html += '</ul>';
             html += '</details>';
           }
         } else {
-          html += '<p class="restocks-empty">Nothing in stock right now.</p>';
+          html += '<p class="restocks-empty">' + (preorder ? 'Nothing on preorder right now.' : 'Nothing in stock right now.') + '</p>';
         }
 
         // Last 24 hours section

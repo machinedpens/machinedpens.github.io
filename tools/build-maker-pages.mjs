@@ -267,6 +267,36 @@ const STATE_SCRIPT = `<script>
   })();
   </script>`;
 
+function groupStockByProduct(items) {
+  const seen = new Map();
+  for (const item of items) {
+    const product = item.product || item.name;
+    const url = item.product_url || item.url;
+    const price = item.price && item.price.amount != null ? Number(item.price.amount) : null;
+    if (!seen.has(product)) {
+      seen.set(product, { product, url, count: 0, min: null, max: null });
+    }
+    const g = seen.get(product);
+    g.count++;
+    if (price != null) {
+      if (g.min === null || price < g.min) g.min = price;
+      if (g.max === null || price > g.max) g.max = price;
+    }
+  }
+  return Array.from(seen.values());
+}
+
+function groupPrice(g) {
+  if (g.min === null) return "";
+  if (g.min === g.max) {
+    const s = g.min.toFixed(2).replace(/\.00$/, "");
+    return `$${s}`;
+  }
+  const minS = g.min.toFixed(2).replace(/\.00$/, "");
+  const maxS = g.max.toFixed(2).replace(/\.00$/, "");
+  return `$${minS}–$${maxS}`;
+}
+
 function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, stockNowByMaker = new Map()) {
   const now = Date.now();
   const upcoming = [], past = [];
@@ -329,19 +359,26 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
       const inStock = snap.in_stock ?? 0;
       const total = snap.total;
       const labelPrefix = stockSnapshots.length > 1 && snap.label ? `${esc(snap.label)} · ` : "";
-      const stockLabel = total != null
-        ? `${labelPrefix}In stock now (${inStock} of ${total})`
-        : `${labelPrefix}In stock now (${inStock})`;
+      const isPreorder = snap.stock_label === "preorder";
+      const groups = groupStockByProduct(snap.items || []);
+      const N = groups.length;
+      const modelWord = N === 1 ? "model" : "models";
+      const stockLabel = isPreorder
+        ? `${labelPrefix}On preorder (${N} ${modelWord})`
+        : `${labelPrefix}In stock now (${N})`;
       let itemsHtml = "";
-      if (snap.items && snap.items.length) {
-        itemsHtml = `      <ul class="maker-stock-list">\n${snap.items.map(item => {
-          const price = item.price && item.price.amount != null
-            ? ` <span class="mute">· $${Number(item.price.amount).toFixed(2).replace(/\.00$/, "")}</span>`
-            : "";
-          return `        <li><a href="${esc(item.url)}" rel="noopener">${esc(item.name)}</a>${price}</li>`;
+      if (groups.length) {
+        itemsHtml = `      <ul class="maker-stock-list">\n${groups.map(g => {
+          const priceStr = groupPrice(g);
+          const countPart = g.count > 1 ? `${g.count} options · ` : "";
+          const pricePart = priceStr ? `${countPart}${priceStr}` : "";
+          const mute = pricePart ? ` <span class="mute">· ${esc(pricePart)}</span>` : "";
+          return `        <li><a href="${esc(g.url)}" rel="noopener">${esc(g.product)}</a>${mute}</li>`;
         }).join("\n")}\n      </ul>`;
       } else {
-        itemsHtml = `      <p class="maker-empty">Nothing in stock right now.</p>`;
+        itemsHtml = isPreorder
+          ? `      <p class="maker-empty">Nothing on preorder right now.</p>`
+          : `      <p class="maker-empty">Nothing in stock right now.</p>`;
       }
       sections.push(`      <p class="maker-stock-label">${stockLabel}</p>\n${itemsHtml}`);
     }

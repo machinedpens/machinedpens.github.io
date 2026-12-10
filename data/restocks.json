@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "watch": [
     {
       "id": "billetspin-fusion",
@@ -40,7 +40,8 @@
         "leather",
         "pouch",
         "notebook"
-      ]
+      ],
+      "stock_label": "preorder"
     }
   ],
   "stock_now": {
@@ -48,8 +49,8 @@
       "label": "Billetspin Fusion pens",
       "maker_slug": "billetspin",
       "url": "https://www.billetspin.com/fusion",
-      "changed_at": "2026-12-09T21:44:37.776Z",
-      "in_stock": 7,
+      "changed_at": "2026-12-10T01:14:54.639Z",
+      "in_stock": 6,
       "total": 32,
       "items": [
         {
@@ -58,7 +59,9 @@
           "price": {
             "amount": 300,
             "currency": "USD"
-          }
+          },
+          "product": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose-xc46a"
         },
         {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
@@ -66,7 +69,9 @@
           "price": {
             "amount": 300,
             "currency": "USD"
-          }
+          },
+          "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose"
         },
         {
           "name": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
@@ -74,7 +79,9 @@
           "price": {
             "amount": 180,
             "currency": "USD"
-          }
+          },
+          "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium"
         },
         {
           "name": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
@@ -82,7 +89,9 @@
           "price": {
             "amount": 170,
             "currency": "USD"
-          }
+          },
+          "product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium"
         },
         {
           "name": "BilletSPIN Fusion - Parker Ringed Satin Titanium",
@@ -90,7 +99,9 @@
           "price": {
             "amount": 170,
             "currency": "USD"
-          }
+          },
+          "product": "BilletSPIN Fusion - Parker Ringed Satin Titanium",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/parker-ringed-satin-titanium"
         },
         {
           "name": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
@@ -98,15 +109,9 @@
           "price": {
             "amount": 170,
             "currency": "USD"
-          }
-        },
-        {
-          "name": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
-          "url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-bullet-nose",
-          "price": {
-            "amount": 300,
-            "currency": "USD"
-          }
+          },
+          "product": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium"
         }
       ]
     },
@@ -123,7 +128,8 @@
       "label": "FocusWorks Sideswipe collection",
       "maker_slug": "focusworks",
       "url": "https://focusworksedc.com/collections/sideswipe",
-      "changed_at": "2026-12-10T00:23:45.374Z",
+      "stock_label": "preorder",
+      "changed_at": "2026-12-10T01:14:54.639Z",
       "in_stock": 24,
       "total": 570,
       "items": [
@@ -133,7 +139,9 @@
           "price": {
             "amount": 32,
             "currency": "USD"
-          }
+          },
+          "product": "Gen 2 Bolt for SideSwipe Pen's",
+          "product_url": "https://focusworksedc.com/products/ultem-bolt-for-sideswipe-pen"
         },
         {
           "name": "Gen 2 Bolt for SideSwipe Pen's – Light Yellow Acrylic",
@@ -141,7 +149,9 @@
           "price": {
             "amount": 32,
             "currency": "USD"
-          }
+          },
+          "product": "Gen 2 Bolt for SideSwipe Pen's",
+          "product_url": "https://focusworksedc.com/products/ultem-bolt-for-sideswipe-pen"
         },
         {
           "name": "Gen 2 Bolt for SideSwipe Pen's – Pink Acrylic",
@@ -149,7 +159,9 @@
           "price": {
             "amount": 32,
             "currency": "USD"
-          }
+          },
+          "product": "Gen 2 Bolt for SideSwipe Pen's",
+          "product_url": "https://focusworksedc.com/products/ultem-bolt-for-sideswipe-pen"
         },
         {
           "name": "Gen 2 Bolt for SideSwipe Pen's – White Delrin",
@@ -157,7 +169,9 @@
           "price": {
             "amount": 28,
             "currency": "USD"
-          }
+          },
+          "product": "Gen 2 Bolt for SideSwipe Pen's",
+          "product_url": "https://focusworksedc.com/products/ultem-bolt-for-sideswipe-pen"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium – Blue Frost / Energel / Black Ultem",
@@ -165,7 +179,9 @@
           "price": {
             "amount": 365,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium",
+          "product_url": "https://focusworksedc.com/products/copy-sideswipe-gen-2-edc-pen-dragonskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium – Blue Frost / Energel / Titanium",
@@ -173,7 +189,9 @@
           "price": {
             "amount": 365,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium",
+          "product_url": "https://focusworksedc.com/products/copy-sideswipe-gen-2-edc-pen-dragonskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium – Blue Frost / Energel Cone / Black Ultem",
@@ -181,7 +199,9 @@
           "price": {
             "amount": 365,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium",
+          "product_url": "https://focusworksedc.com/products/copy-sideswipe-gen-2-edc-pen-dragonskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium – Blue Frost / Energel Cone / Titanium",
@@ -189,7 +209,9 @@
           "price": {
             "amount": 365,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium",
+          "product_url": "https://focusworksedc.com/products/copy-sideswipe-gen-2-edc-pen-dragonskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium – Sunset Fade / Energel / Black Ultem",
@@ -197,7 +219,9 @@
           "price": {
             "amount": 365,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium",
+          "product_url": "https://focusworksedc.com/products/copy-sideswipe-gen-2-edc-pen-dragonskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium – Sunset Fade / Energel / Titanium",
@@ -205,7 +229,9 @@
           "price": {
             "amount": 365,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium",
+          "product_url": "https://focusworksedc.com/products/copy-sideswipe-gen-2-edc-pen-dragonskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverb- Titanium – Blasted / Cone Parker / Titanium",
@@ -213,7 +239,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverb- Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverb-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverb- Titanium – Blasted / Cone Parker / Ultem",
@@ -221,7 +249,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverb- Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverb-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverb- Titanium – Blasted / Parker / Black Ultem",
@@ -229,7 +259,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverb- Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverb-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverb- Titanium – Blasted / Parker / Ultem",
@@ -237,7 +269,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverb- Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverb-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverb- Titanium – Stonewashed / Cone Parker / Black Ultem",
@@ -245,7 +279,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverb- Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverb-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Cone Energel / Acrylic-Clear stripes",
@@ -253,7 +289,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Cone Energel / Black Ultem",
@@ -261,7 +299,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Cone Parker / Acrylic-Clear stripes",
@@ -269,7 +309,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Cone Parker / Black Ultem",
@@ -277,7 +319,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Energel / Acrylic-Clear stripes",
@@ -285,7 +329,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Energel / Black Ultem",
@@ -293,7 +339,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Parker / Acrylic-Clear stripes",
@@ -301,7 +349,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Parker / Black Ultem",
@@ -309,7 +359,9 @@
           "price": {
             "amount": 190,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Short Dragonskin- Titanium – Ultem / Stonewashed / Cone Parker",
@@ -317,10 +369,27 @@
           "price": {
             "amount": 205,
             "currency": "USD"
-          }
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Short Dragonskin- Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shortdragon-titanium-drop"
         }
       ]
     }
   },
-  "restocks": []
+  "restocks": [
+    {
+      "id": "soldout-billetspin-fusion-6aaa9affe0aed428289e1993-20261210T011454",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-bullet-nose",
+      "detected_at": "2026-12-10T01:14:54.188Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion"
+    }
+  ]
 }

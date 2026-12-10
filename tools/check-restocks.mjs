@@ -160,7 +160,7 @@ async function main() {
           const available = variant.available === true;
           const priceValue = Number(variant.price);
           const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
-          products[productId] = { name, url, available, price };
+          products[productId] = { name, url, available, price, product: productTitle, product_url: url };
           if (available) inStockCount++;
         }
       }
@@ -175,7 +175,7 @@ async function main() {
         const available = v.available === true;
         const cents = Number(v.price);
         const price = cents > 0 ? { amount: cents / 100, currency: 'USD' } : null;
-        products[productId] = { name, url, available, price };
+        products[productId] = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}` };
         if (available) inStockCount++;
       }
     } else {
@@ -191,7 +191,7 @@ async function main() {
         const available = variants.some(v => v.unlimited === true || Number(v.qtyInStock) > 0);
         const price = extractPrice(variants);
 
-        products[productId] = { name, url, available, price };
+        products[productId] = { name, url, available, price, product: name, product_url: url };
         if (available) inStockCount++;
       }
     }
@@ -309,7 +309,7 @@ async function main() {
     const finalProducts = state[watchId]?.products || {};
     const inStockEntries = Object.entries(finalProducts).filter(([, p]) => p.available === true);
     const inStockItems = inStockEntries
-      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price }))
+      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url }))
       .sort((a, b) => a.name.localeCompare(b.name));
     
     const prevSnapshot = previousStockNow[watchId];
@@ -326,6 +326,7 @@ async function main() {
       label: watch.label,
       maker_slug: watch.maker_slug,
       url: watch.url,
+      ...(watch.stock_label ? { stock_label: watch.stock_label } : {}),
       changed_at: changedAt,
       in_stock: inStockItems.length,
       total: Object.keys(finalProducts).length,
