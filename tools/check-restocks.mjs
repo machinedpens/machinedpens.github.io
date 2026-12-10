@@ -176,9 +176,37 @@ async function main() {
 
     const products = {};
     let inStockCount = 0;
-    // Optional watch.exclude: case-insensitive substrings of the product title to skip.
+    const excludedIds = new Set();
+
+    // Optional watch.exclude: case-insensitive substrings of the title to skip.
+    // Optional watch.exclude_types: list of Shopify product_type values (case-insensitive exact match) to skip.
+    // Special rule for exclude entry "pencil": excludes only when text contains pencil/pencils AND does not contain pen/pens.
     const exclude = (watch.exclude || []).map(s => String(s).toLowerCase());
-    const isExcluded = (title) => exclude.some(x => String(title || '').toLowerCase().includes(x));
+    const excludeTypes = (watch.exclude_types || []).map(s => String(s).toLowerCase());
+    const pencilRegex = /\bpencils?\b/i;
+    const penRegex = /\bpens?\b/i;
+
+    function checkExclude(text, productType = null) {
+      if (!text) return false;
+      const lowerText = String(text).toLowerCase();
+      for (const x of exclude) {
+        if (x === 'pencil') {
+          if (pencilRegex.test(text) && !penRegex.test(text)) return true;
+        } else {
+          if (lowerText.includes(x)) return true;
+        }
+      }
+      if (productType && excludeTypes.length > 0) {
+        const lowerType = String(productType).toLowerCase();
+        if (excludeTypes.includes(lowerType)) return true;
+      }
+      return false;
+    }
+
+    const isExcluded = (title) => exclude.some(x => {
+      if (x === 'pencil') return pencilRegex.test(title) && !penRegex.test(title);
+      return String(title || '').toLowerCase().includes(x);
+    });
 
     if (method === 'shopify-collection') {
       // Shopify collection: json.products array, each with variants
@@ -186,13 +214,18 @@ async function main() {
       for (const product of items) {
         const handle = product.handle;
         const productTitle = product.title;
-        if (isExcluded(productTitle)) continue;
+        const productType = product.product_type || '';
         for (const variant of product.variants || []) {
           const productId = String(variant.id);
           const variantTitle = variant.title;
           const name = variantTitle && variantTitle !== 'Default Title'
             ? `${productTitle} – ${variantTitle}`
             : productTitle;
+          // Exclude if product type matches, or product title matches, or full item name matches
+          if (checkExclude(productTitle, productType) || checkExclude(name, productType)) {
+            excludedIds.add(productId);
+            continue;
+          }
           const url = `${base}/products/${handle}`;
           const available = variant.available === true;
           const priceValue = Number(variant.price);
@@ -204,10 +237,17 @@ async function main() {
     } else if (method === 'shopify-product-js') {
       // Shopify product .js: each variant is an item; prices are in cents.
       const base = watch.check.product_base || new URL(watch.check.url).origin;
-      if (!isExcluded(json.title)) for (const v of items) {
+      const productTitle = json.title;
+      const productType = json.product_type || '';
+      for (const v of items) {
         const productId = String(v.id);
         const title = v.public_title || v.title;
         const name = title && title !== 'Default Title' ? `${json.title} - ${title}` : json.title;
+        // Exclude if product type matches, or product title matches, or full item name matches
+        if (checkExclude(productTitle, productType) || checkExclude(name, productType)) {
+          excludedIds.add(productId);
+          continue;
+        }
         const url = `${base}${json.url || ''}?variant=${productId}`;
         const available = v.available === true;
         const cents = Number(v.price);
@@ -217,12 +257,16 @@ async function main() {
       }
     } else {
       for (const item of items) {
-        if (isExcluded(item.title)) continue;
         if (item.workflowState !== undefined && item.workflowState !== 1) {
           continue;
         }
         const productId = String(item.id);
         const name = item.title;
+        // Exclude if item title matches (no product_type for squarespace)
+        if (checkExclude(name, null)) {
+          excludedIds.add(productId);
+          continue;
+        }
         const url = watch.check.product_base + item.fullUrl;
         const variants = item.structuredContent?.variants || [];
         const available = variants.some(v => v.unlimited === true || Number(v.qtyInStock) > 0);
@@ -248,8 +292,9 @@ async function main() {
     // Compare with saved state
     const savedProducts = { ...(savedWatch.products || {}) };
     // Drop excluded items from saved state quietly (no sold-out event).
+    // Drop if id was excluded in current feed, or if saved name matches exclude substrings (without product type).
     for (const [pid, sp] of Object.entries(savedProducts)) {
-      if (isExcluded(sp.name)) delete savedProducts[pid];
+      if (excludedIds.has(pid) || isExcluded(sp.name)) delete savedProducts[pid];
     }
     const updatedProducts = { ...savedProducts };
 
