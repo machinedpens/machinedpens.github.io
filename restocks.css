@@ -27,3 +27,27 @@ body.still .restocks-panel, body.print .restocks-panel { display: none !importan
 .restock-change.is-sold-out .restock-change-kind { color: var(--ink-3); }
 .restock-change.is-sold-out .restock-link { color: var(--ink-2); }
 .restock-change .drop-meta { margin-left: auto; }
+
+/* Compact homepage Restocks: one line per shop */
+.restocks-compact-title { margin: 10px 0 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.restock-line { list-style: none; border-top: 1px solid var(--line); }
+.restock-line:first-child { border-top: 0; }
+.restock-line-link { display: flex; align-items: baseline; min-height: 40px; padding: 9px 0; font-size: 14px; line-height: 1.35; color: var(--ink); text-decoration: none; }
+.restock-line-link:hover .restock-line-name { text-decoration: underline; text-underline-offset: 3px; }
+.restock-line-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.restock-line-meta { flex: none; color: var(--ink-2); white-space: nowrap; }
+.restock-line-arrow { flex: none; margin-left: auto; padding-left: 8px; color: var(--ink-3); }
+.dr-see-all { margin: 6px 0 8px; font-size: 13px; }
+.dr-see-all a, .maker-dr-link a { color: var(--ink-2); font-weight: 600; text-decoration: none; }
+.dr-see-all a:hover, .maker-dr-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.maker-dr-link { margin: 12px 0 0; font-size: 14px; }
+
+/* /drops-restocks/ page */
+.dr-wrap .maker-name { margin-bottom: 8px; font-size: 32px; }
+.dr-wrap .maker-section.dr-drops { margin-top: 20px; }
+.dr-restocks.restocks-panel { padding: 24px 0 0; border-bottom: 0; background: none; }
+.restock-shop { scroll-margin-top: 16px; }
+.restock-shop:target { outline: 2px solid var(--drop-live); outline-offset: 6px; border-radius: 6px; }
+@media (max-width: 640px) {
+  .dr-wrap .maker-name { font-size: 28px; }
+}

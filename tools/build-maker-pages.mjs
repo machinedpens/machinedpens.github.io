@@ -356,14 +356,20 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
       }).join("\n        ");
       sections.push(`      <ul>\n        ${eventItems}\n      </ul>`);
     }
+    const firstWatchId = stockSnapshots[0]?.watch_id;
+    const drLink = firstWatchId
+      ? `      <p class="maker-dr-link"><a href="/drops-restocks/#${esc(firstWatchId)}">See all drops &amp; restocks →</a></p>`
+      : `      <p class="maker-dr-link"><a href="/drops-restocks/">See all drops &amp; restocks →</a></p>`;
     restocksHtml = `<section class="maker-section maker-restocks" aria-labelledby="restocks-h">
       <h2 class="maker-kicker" id="restocks-h">Restocks</h2>
 ${sections.join("\n")}
+${drLink}
     </section>`;
   } else if (isWatched) {
     restocksHtml = `<section class="maker-section maker-restocks" aria-labelledby="restocks-h">
       <h2 class="maker-kicker" id="restocks-h">Restocks</h2>
       <p class="maker-empty">Watching this shop for restocks. Nothing has come back in stock lately.</p>
+      <p class="maker-dr-link"><a href="/drops-restocks/">See all drops &amp; restocks →</a></p>
     </section>`;
   }
 
@@ -471,7 +477,7 @@ async function main() {
     const makerSlug = snapshot.maker_slug;
     if (!makerSlug) continue;
     if (!stockNowByMaker.has(makerSlug)) stockNowByMaker.set(makerSlug, []);
-    stockNowByMaker.get(makerSlug).push(snapshot);
+    stockNowByMaker.get(makerSlug).push(Object.assign({ watch_id: watchId }, snapshot));
   }
 
   // Reuse the theme head script and favicon from index.html (single source of truth).

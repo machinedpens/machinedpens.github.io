@@ -317,7 +317,7 @@
   </script>
   <!-- === End seasonal block === -->
   <link rel="stylesheet" href="style.css?v=20261209b">
-  <link rel="stylesheet" href="restocks.css?v=20261209c">
+  <link rel="stylesheet" href="restocks.css?v=20261209d">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -488,19 +488,16 @@
             <summary class="drops-past-summary">Past drops</summary>
             <ul class="drops-list" id="drops-past-list"></ul>
           </details>
+          <p class="dr-see-all"><a href="/drops-restocks/">See all drops &amp; restocks →</a></p>
         </div>
       </section>
 
       <section class="drops-panel restocks-panel" id="restocks-panel" aria-label="Restocks" hidden>
-        <button type="button" class="drops-toggle" id="restocks-toggle" aria-expanded="false" aria-controls="restocks-body">
-          <span class="drops-count is-ongoing" id="restocks-count" aria-hidden="true" hidden></span>
-          <span class="drops-toggle-label">Restocks</span>
-          <span class="drops-toggle-sub" id="restocks-toggle-sub" hidden></span>
-          <svg class="drops-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="restocks-body" id="restocks-body" hidden>
-          <ul class="drops-list" id="restocks-list"></ul>
+        <div class="restocks-body" id="restocks-body">
+          <p class="restocks-compact-title">Restocks</p>
+          <ul class="drops-list" id="restocks-list" data-view="compact"></ul>
           <p class="restocks-empty" id="restocks-empty" hidden></p>
+          <p class="dr-see-all"><a href="/drops-restocks/">See all drops &amp; restocks →</a></p>
         </div>
       </section>
 
@@ -702,7 +699,7 @@
   <script src="vendor/qrcode-generator.js?v=20261209b"></script>
   <script src="vendor/fuse.min.js?v=20261209b"></script>
   <script src="map.js?v=20261209b"></script>
-  <script src="restocks.js?v=20261209c" defer></script>
+  <script src="restocks.js?v=20261209d" defer></script>
   <script>
     (function () {
       if (/[?&]still=1\b/.test(location.search)) return;
