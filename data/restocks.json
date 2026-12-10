@@ -57,8 +57,8 @@
       "url": "https://www.billetspin.com/fusion",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-10T01:14:54.639Z",
-      "in_stock": 6,
+      "changed_at": "2026-12-10T10:21:28.278Z",
+      "in_stock": 5,
       "total": 32,
       "items": [
         {
@@ -110,16 +110,6 @@
           },
           "product": "BilletSPIN Fusion - Parker Ringed Satin Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/parker-ringed-satin-titanium"
-        },
-        {
-          "name": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
-          "url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
-          "price": {
-            "amount": 170,
-            "currency": "USD"
-          },
-          "product": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
-          "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium"
         }
       ]
     },
@@ -389,6 +379,20 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-billetspin-fusion-6a7c718286596b540366fb22-20261210T102127",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
+      "detected_at": "2026-12-10T10:21:27.891Z",
+      "price": {
+        "amount": 170,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion"
+    },
     {
       "id": "soldout-billetspin-fusion-6aaa9affe0aed428289e1993-20261210T011454",
       "type": "sold_out",
