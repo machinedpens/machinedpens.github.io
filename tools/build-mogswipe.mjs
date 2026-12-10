@@ -28,7 +28,7 @@ function categorizeTrait(label) {
 
 function addWidthParam(url) {
   const separator = url.includes('?') ? '&' : '?';
-  return `${url}${separator}width=600`;
+  return `${url}${separator}width=1200`;
 }
 
 function extractTraitsFromTitle(title) {

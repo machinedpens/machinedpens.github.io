@@ -49,12 +49,11 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: env(safe-area-inset-top) 16px 12px;
+  padding: env(safe-area-inset-top) 16px 8px;
   background: var(--bg);
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid var(--border);
 }
 
 .logo {
@@ -100,6 +99,7 @@ body {
 }
 
 .main-content {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -113,20 +113,16 @@ body {
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 16px;
+  padding: 8px;
   min-height: 0;
 }
 
 .card {
   position: absolute;
-  inset: 12px 16px;
-  width: auto;
-  max-width: 400px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  background: var(--paper);
-  border-radius: 16px;
+  inset: 8px;
+  display: block;
+  background: #2a2622;
+  border-radius: 20px;
   box-shadow: 0 4px 24px var(--shadow), 0 1px 3px var(--shadow);
   overflow: hidden;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s, box-shadow 0.2s;
@@ -135,8 +131,8 @@ body {
 }
 
 .card[data-index="0"] { z-index: 3; }
-.card[data-index="1"] { z-index: 2; transform: scale(0.96) translateY(10px); }
-.card[data-index="2"] { z-index: 1; transform: scale(0.92) translateY(20px); }
+.card[data-index="1"] { z-index: 2; transform: scale(0.97); }
+.card[data-index="2"] { z-index: 1; transform: scale(0.97); visibility: hidden; }
 
 .card.dragging {
   transition: none;
@@ -149,11 +145,23 @@ body {
 }
 
 .card-image-wrapper {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  background: var(--paper);
+  position: absolute;
+  inset: 0;
+  background: #2a2622;
   overflow: hidden;
+}
+
+
+
+/* Blurred copy of the same photo fills the card behind the sharp image,
+   so landscape/square pen photos are never cropped. */
+.card-bg {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(36px) brightness(0.95) saturate(1.05);
+  transform: scale(1.15);
 }
 
 .card-image {
@@ -162,6 +170,10 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center 40%;
+  /* Feather the top/bottom edges of the sharp photo into the blurred backdrop */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 22%, #000 36%, #000 52%, transparent 67%);
+  mask-image: linear-gradient(to bottom, transparent 22%, #000 36%, #000 52%, transparent 67%);
   -webkit-user-drag: none;
   user-select: none;
   pointer-events: none;
@@ -208,34 +220,33 @@ body {
 
 .image-dots {
   position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
+  inset: 8px 10px auto;
   display: flex;
-  gap: 6px;
+  gap: 4px;
   z-index: 2;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(4px);
 }
 
 .image-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--border);
-  transition: background 0.15s, transform 0.15s;
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  transition: background 0.15s;
 }
 
 .image-dot.active {
-  background: var(--ink);
-  transform: scale(1.2);
+  background: #fff;
 }
 
 .card-content {
-  padding: 12px 16px 14px;
-  flex: 0 0 auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 72px 16px 104px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.5) 50%, transparent);
+  pointer-events: none;
 }
 
 .deck-done {
@@ -245,11 +256,13 @@ body {
 }
 
 .card-name {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
   margin-bottom: 10px;
   letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .card-traits {
@@ -259,19 +272,22 @@ body {
 }
 
 .trait-chip {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .stamp {
   position: absolute;
-  top: 24px;
+  top: 40px;
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.4));
   width: 100px;
   height: 100px;
   pointer-events: none;
@@ -298,39 +314,57 @@ body {
   height: 100%;
 }
 
+.stamp svg rect {
+  fill: rgba(20, 16, 12, 0.45);
+}
+
 .stamp.visible {
   opacity: 1;
 }
 
 .progress {
-  text-align: center;
-  padding: 8px 16px 0;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: var(--muted);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .action-buttons {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  z-index: 5;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 16px;
-  padding: 8px 16px 10px;
+  padding: 0 16px;
+  pointer-events: none;
 }
 
 .btn-action {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  border: none;
+  border: 1.5px solid currentColor;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  pointer-events: auto;
   transition: transform 0.1s, box-shadow 0.15s, background 0.15s;
-  box-shadow: 0 2px 8px var(--shadow), 0 1px 2px var(--shadow);
-  background: var(--paper);
-  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  background: rgba(20, 16, 12, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+}
+
+.btn-undo {
+  width: 48px;
+  height: 48px;
 }
 
 .btn-action:active {
@@ -342,30 +376,24 @@ body {
   cursor: not-allowed;
 }
 
-.btn-nope:hover:not(:disabled) {
-  background: #fef2f2;
-  color: var(--nope);
-  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.15);
-}
+.btn-nope { color: #ff5a5f; }
+.btn-undo { color: rgba(255, 255, 255, 0.85); }
+.btn-like { color: #4ade80; }
 
-.btn-undo:hover:not(:disabled) {
-  background: #f0fdf4;
-  color: var(--like);
-  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.15);
-}
-
-.btn-like:hover:not(:disabled) {
-  background: #fef2f2;
-  color: var(--accent);
-  box-shadow: 0 4px 16px rgba(194, 65, 12, 0.15);
+.btn-action:hover:not(:disabled) {
+  background: rgba(20, 16, 12, 0.75);
 }
 
 .footer {
   text-align: center;
-  padding: 6px 16px calc(8px + env(safe-area-inset-bottom));
-  font-size: 0.7rem;
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+  font-size: 0.65rem;
+  line-height: 1.3;
   color: var(--muted);
   background: var(--bg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .results-overlay {
@@ -449,7 +477,7 @@ body {
 
 .liked-pens {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
 
@@ -472,8 +500,8 @@ body {
 
 .liked-pen-img {
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: contain;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   background: var(--paper);
 }
 
@@ -490,10 +518,14 @@ body {
 }
 
 .results-footer {
+  position: sticky;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 0 24px 24px;
+  padding: 12px 24px 24px;
+  background: var(--paper);
+  border-top: 1px solid var(--border);
 }
 
 .btn-primary, .btn-secondary, .btn-danger {
@@ -543,11 +575,11 @@ body {
 
 @media (min-width: 480px) {
   .card-stack {
-    padding: 24px;
+    padding: 8px;
   }
   
   .card {
-    max-width: 380px;
+    max-width: none;
   }
   
   .action-buttons {
@@ -557,6 +589,11 @@ body {
   .btn-action {
     width: 72px;
     height: 72px;
+  }
+
+  .btn-undo {
+    width: 48px;
+    height: 48px;
   }
   
   .results-panel {

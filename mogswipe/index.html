@@ -6,13 +6,16 @@
   <title>MogSwipe</title>
   <meta name="description" content="Swipe through Autmog pens and find out what you like. Fan-made by Machined Pens.">
   <meta name="theme-color" content="#f5ecdc">
-  <link rel="stylesheet" href="mogswipe.css">
+  <link rel="stylesheet" href="mogswipe.css?v=20261209r2">
 </head>
 <body>
   <div class="app">
   <header class="top-bar">
     <h1 class="logo">MogSwipe</h1>
     <div class="top-bar-actions">
+      <div class="progress" id="progress" aria-live="polite">
+        <span id="progressCurrent">0</span> / <span id="progressTotal">0</span>
+      </div>
       <button class="btn-results" id="resultsBtn" aria-label="View results">Results</button>
       <a href="/" class="back-link" aria-label="Back to Maker Map">← Maker Map</a>
     </div>
@@ -21,10 +24,6 @@
   <main class="main-content">
     <div class="card-stack" id="cardStack" role="list" aria-label="Pen cards">
       <!-- Cards rendered here by JS -->
-    </div>
-
-    <div class="progress" id="progress" aria-live="polite">
-      <span id="progressCurrent">0</span> / <span id="progressTotal">0</span>
     </div>
 
     <div class="action-buttons" role="group" aria-label="Swipe actions">
@@ -64,6 +63,6 @@
     </div>
   </section>
 
-  <script src="mogswipe.js"></script>
+  <script src="mogswipe.js?v=20261209r2"></script>
 </body>
 </html>

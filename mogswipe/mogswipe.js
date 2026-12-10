@@ -134,7 +134,8 @@
     img.draggable = false;
     img.src = product.images[0];
     img.alt = product.name;
-    img.loading = 'lazy';
+    img.loading = index > 0 ? 'lazy' : 'eager';
+    img.decoding = 'async';
     img.dataset.imageIndex = 0;
     img.dataset.productId = product.id;
 
@@ -157,7 +158,10 @@
       imgWrapper.appendChild(dots);
     }
 
-    imgWrapper.appendChild(img);
+    const bg = document.createElement('div');
+    bg.className = 'card-bg';
+    bg.style.backgroundImage = 'url("' + product.images[0] + '")';
+    imgWrapper.append(bg, img);
 
     // Stamps
     const likeStamp = document.createElement('div');
@@ -286,6 +290,8 @@
     img.classList.add('loading');
     img.src = product.images[index];
     img.dataset.imageIndex = index;
+    const bg = card.querySelector('.card-bg');
+    if (bg) bg.style.backgroundImage = 'url("' + product.images[index] + '")';
 
     dots.forEach((dot, i) => {
       dot.classList.toggle('active', i === index);
