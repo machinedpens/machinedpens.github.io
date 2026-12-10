@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var RESTOCKS_URL = '/data/restocks.json?v=20261210a';
+  var RESTOCKS_URL = '/data/restocks.json?v=20261210b';
   var MAKERS_URL = '/makers.json?v=20261209g';
   var RECENT_DAYS = 14;
 

@@ -180,6 +180,52 @@
         "mechanism",
         "gift cards"
       ]
+    },
+    {
+      "id": "inventery",
+      "maker_slug": "inventery",
+      "label": "Inventery",
+      "url": "https://www.inventery.co/",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.inventery.co/products.json?limit=250",
+        "product_base": "https://www.inventery.co"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "INV",
+      "short_label": "INV",
+      "exclude": [
+        "thumbstud",
+        "engraving",
+        "v.03 tip"
+      ],
+      "exclude_types": [
+        "pen refills",
+        "add-on",
+        "upgrade",
+        "accent add-on",
+        "medallion",
+        "pen holders",
+        "notebooks",
+        "pen clips",
+        "pen nibs",
+        "pen accessories",
+        "pen cases"
+      ]
+    },
+    {
+      "id": "matthew-martin-makes",
+      "maker_slug": "matthew-martin-makes",
+      "label": "Matthew Martin Makes",
+      "url": "https://www.matthewmartinmakes.com/shop",
+      "check": {
+        "method": "squarespace-collection-json",
+        "url": "https://www.matthewmartinmakes.com/shop?format=json",
+        "product_base": "https://www.matthewmartinmakes.com"
+      },
+      "how": "Squarespace store collection JSON: a product is in stock when any variant has qtyInStock > 0 or is unlimited.",
+      "short": "MMM",
+      "short_label": "MMM"
     }
   ],
   "stock_now": {
@@ -189,7 +235,7 @@
       "url": "https://www.billetspin.com/fusion",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-10T10:21:28.278Z",
+      "changed_at": "2026-12-10T20:29:27.691Z",
       "in_stock": 5,
       "total": 28,
       "items": [
@@ -234,14 +280,14 @@
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium"
         },
         {
-          "name": "BilletSPIN Fusion - Parker Ringed Satin Titanium",
-          "url": "https://www.billetspin.com/fusion-pen/p/parker-ringed-satin-titanium",
+          "name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
           "price": {
-            "amount": 170,
+            "amount": 180,
             "currency": "USD"
           },
-          "product": "BilletSPIN Fusion - Parker Ringed Satin Titanium",
-          "product_url": "https://www.billetspin.com/fusion-pen/p/parker-ringed-satin-titanium"
+          "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose"
         }
       ]
     },
@@ -465,8 +511,8 @@
       "url": "https://tactileturn.com/collections/all?sort_by=created-descending",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-10T16:34:19.863Z",
-      "in_stock": 46,
+      "changed_at": "2026-12-10T20:29:27.691Z",
+      "in_stock": 45,
       "total": 2652,
       "items": [
         {
@@ -820,16 +866,6 @@
           "product_url": "https://tactileturn.com/products/bolt-action-pen"
         },
         {
-          "name": "Titanium Bolt Action Pen – Machined / Short",
-          "url": "https://tactileturn.com/products/bolt-action-pen",
-          "price": {
-            "amount": 99,
-            "currency": "USD"
-          },
-          "product": "Titanium Bolt Action Pen",
-          "product_url": "https://tactileturn.com/products/bolt-action-pen"
-        },
-        {
           "name": "Titanium Bolt Action Pen – Machined / Standard",
           "url": "https://tactileturn.com/products/bolt-action-pen",
           "price": {
@@ -937,8 +973,8 @@
       "url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-10T16:34:19.863Z",
-      "in_stock": 105,
+      "changed_at": "2026-12-10T20:29:27.691Z",
+      "in_stock": 106,
       "total": 166,
       "items": [
         {
@@ -1892,6 +1928,16 @@
           "product_url": "https://karaskustoms.com/products/wide-rings-brass-bolt-experimental-release"
         },
         {
+          "name": "Wide-Boy Copper Bolt Experimental Release",
+          "url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release",
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "Wide-Boy Copper Bolt Experimental Release",
+          "product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release"
+        },
+        {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
           "url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
           "price": {
@@ -2546,9 +2592,909 @@
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens"
         }
       ]
+    },
+    "inventery": {
+      "label": "Inventery",
+      "maker_slug": "inventery",
+      "url": "https://www.inventery.co/",
+      "short": "INV",
+      "short_label": "INV",
+      "changed_at": "2026-12-10T20:29:27.691Z",
+      "in_stock": 58,
+      "total": 154,
+      "items": [
+        {
+          "name": "Bolt Action Pen v.03 - Damascus Steel – Damascus Steel",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-damascus-steel",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Damascus Steel",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-damascus-steel"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Detonator – Brass",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-detonator",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Detonator",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-detonator"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Detonator – Copper",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-detonator",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Detonator",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-detonator"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Detonator – Stainless",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-detonator",
+          "price": {
+            "amount": 215,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Detonator",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-detonator"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Detonator – Titanium",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-detonator",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Detonator",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-detonator"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Detonator – Zirconium",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-detonator",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Detonator",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-detonator"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Fluted – Titanium / Blurple",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-fluted",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Fluted",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-fluted"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Fluted – Titanium / Gold",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-fluted",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Fluted",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-fluted"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Fluted – Titanium / Green",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-fluted",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Fluted",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-fluted"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Fluted – Titanium / Magenta",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-fluted",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Fluted",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-fluted"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Fluted – Titanium / Purple",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-fluted",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Fluted",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-fluted"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series – Titanium / Isotope I / Full Barrel",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium",
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series – Titanium / Isotope I / Grip",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium",
+          "price": {
+            "amount": 265,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series – Titanium / Isotope II / Full Barrel",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium",
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series – Titanium / Isotope II / Grip",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium",
+          "price": {
+            "amount": 265,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series – Titanium / Isotope III / Full Barrel",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium",
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series – Titanium / Isotope III / Grip",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium",
+          "price": {
+            "amount": 265,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-titanium"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Mokume – Mokume",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-mokume",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Mokume",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-mokume"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series – 14",
+          "url": "https://www.inventery.co/products/shop-series",
+          "price": {
+            "amount": 215,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series",
+          "product_url": "https://www.inventery.co/products/shop-series"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series – 29",
+          "url": "https://www.inventery.co/products/shop-series",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series",
+          "product_url": "https://www.inventery.co/products/shop-series"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series – 32",
+          "url": "https://www.inventery.co/products/shop-series",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series",
+          "product_url": "https://www.inventery.co/products/shop-series"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series – 33",
+          "url": "https://www.inventery.co/products/shop-series",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series",
+          "product_url": "https://www.inventery.co/products/shop-series"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series 5 – 07",
+          "url": "https://www.inventery.co/products/shop-series-5",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series 5",
+          "product_url": "https://www.inventery.co/products/shop-series-5"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series 5 – 08",
+          "url": "https://www.inventery.co/products/shop-series-5",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series 5",
+          "product_url": "https://www.inventery.co/products/shop-series-5"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series 5 – 10",
+          "url": "https://www.inventery.co/products/shop-series-5",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series 5",
+          "product_url": "https://www.inventery.co/products/shop-series-5"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series 5 – 11",
+          "url": "https://www.inventery.co/products/shop-series-5",
+          "price": {
+            "amount": 500,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series 5",
+          "product_url": "https://www.inventery.co/products/shop-series-5"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series 5 – 12",
+          "url": "https://www.inventery.co/products/shop-series-5",
+          "price": {
+            "amount": 290,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series 5",
+          "product_url": "https://www.inventery.co/products/shop-series-5"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series 6 – 02",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series 6",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series 6 – 05",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series 6",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series 6 – 06",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series 6",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series 6 – 07",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series 6",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Shop Series 6 – 08",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Shop Series 6",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Titanium Damascus – Titanium Damascus",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-titanium-damascus",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Titanium Damascus",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-titanium-damascus"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Stainless Steel - Special Edition – Aurora",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-special-edition",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Stainless Steel - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Stainless Steel - Special Edition – Corona",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-special-edition",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Stainless Steel - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Stainless Steel - Special Edition – Ember",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-special-edition",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Stainless Steel - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Stainless Steel - Special Edition – Monterey",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-special-edition",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Stainless Steel - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Stainless Steel - Special Edition – Nebula",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-special-edition",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Stainless Steel - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition – Baja Blast",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition – Blue",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition",
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition – Gold",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition",
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition – Green",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition",
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition – Magenta",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition",
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition – Purple",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition",
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Titanium - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister - Titanium Damascus - Special Edition – Titanium Damascus",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-damascus-special-edition",
+          "price": {
+            "amount": 750,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister - Titanium Damascus - Special Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister-titanium-damascus-special-edition"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister – Brass",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister – Copper",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister – Stainless",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister",
+          "price": {
+            "amount": 215,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister – Titanium",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Twister – Zirconium",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Twister",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-twister"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Ultem – Ultem",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-ultem",
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Ultem",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-ultem"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Ultem – Zirconium",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-ultem",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Ultem",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-ultem"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Winter Edition – Winter Edition",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-winter-edition",
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Winter Edition",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-winter-edition"
+        },
+        {
+          "name": "Bolt Action Pen V.03 – Brass",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03",
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen V.03",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03"
+        },
+        {
+          "name": "Bolt Action Pen V.03 – Copper",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03",
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen V.03",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03"
+        },
+        {
+          "name": "Bolt Action Pen V.03 – Stainless",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03",
+          "price": {
+            "amount": 140,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen V.03",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03"
+        },
+        {
+          "name": "Bolt Action Pen V.03 – Titanium",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen V.03",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03"
+        },
+        {
+          "name": "Bolt Action Pen V.03 – Zirconium",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen V.03",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03"
+        }
+      ]
+    },
+    "matthew-martin-makes": {
+      "label": "Matthew Martin Makes",
+      "maker_slug": "matthew-martin-makes",
+      "url": "https://www.matthewmartinmakes.com/shop",
+      "short": "MMM",
+      "short_label": "MMM",
+      "changed_at": "2026-12-10T20:29:27.691Z",
+      "in_stock": 24,
+      "total": 24,
+      "items": [
+        {
+          "name": "OG1 #297 - Titanium",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-297",
+          "price": {
+            "amount": 675,
+            "currency": "USD"
+          },
+          "product": "OG1 #297 - Titanium",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-297"
+        },
+        {
+          "name": "OG1 #304 - Triple Pink Anodized",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304",
+          "price": {
+            "amount": 525,
+            "currency": "USD"
+          },
+          "product": "OG1 #304 - Triple Pink Anodized",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304"
+        },
+        {
+          "name": "OG1 #308 - Crystal Titanium",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-308",
+          "price": {
+            "amount": 525,
+            "currency": "USD"
+          },
+          "product": "OG1 #308 - Crystal Titanium",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-308"
+        },
+        {
+          "name": "OG1 #347 - Titanium, Anodized",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm",
+          "price": {
+            "amount": 475,
+            "currency": "USD"
+          },
+          "product": "OG1 #347 - Titanium, Anodized",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm"
+        },
+        {
+          "name": "OG1 #354 - PEEK, Titanium",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-ezys9",
+          "price": {
+            "amount": 395,
+            "currency": "USD"
+          },
+          "product": "OG1 #354 - PEEK, Titanium",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-ezys9"
+        },
+        {
+          "name": "OG1 #373 - Moku-me, Titanium",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk",
+          "price": {
+            "amount": 495,
+            "currency": "USD"
+          },
+          "product": "OG1 #373 - Moku-me, Titanium",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk"
+        },
+        {
+          "name": "OG1 #375 - Moku-me, Zirconium, Titanium",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj",
+          "price": {
+            "amount": 595,
+            "currency": "USD"
+          },
+          "product": "OG1 #375 - Moku-me, Zirconium, Titanium",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj"
+        },
+        {
+          "name": "OG1 #376 - Moku-me, Zirconium",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj-y9zge",
+          "price": {
+            "amount": 675,
+            "currency": "USD"
+          },
+          "product": "OG1 #376 - Moku-me, Zirconium",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj-y9zge"
+        },
+        {
+          "name": "OG1 #380 - Zirconium, Moku-me, Titanium",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj-y9zge-xfs3n-xg5aj",
+          "price": {
+            "amount": 695,
+            "currency": "USD"
+          },
+          "product": "OG1 #380 - Zirconium, Moku-me, Titanium",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj-y9zge-xfs3n-xg5aj"
+        },
+        {
+          "name": "OG1 #381 - Crystal Ti, Titanium",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5",
+          "price": {
+            "amount": 525,
+            "currency": "USD"
+          },
+          "product": "OG1 #381 - Crystal Ti, Titanium",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5"
+        },
+        {
+          "name": "OG1 #382 - Crystal Ti, Zirconium",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5-afswl",
+          "price": {
+            "amount": 525,
+            "currency": "USD"
+          },
+          "product": "OG1 #382 - Crystal Ti, Zirconium",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5-afswl"
+        },
+        {
+          "name": "OG1 #383 - Titanium, Crystal Ti",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5-r3a8h",
+          "price": {
+            "amount": 575,
+            "currency": "USD"
+          },
+          "product": "OG1 #383 - Titanium, Crystal Ti",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5-r3a8h"
+        },
+        {
+          "name": "OG1 #384 - Crystal Ti, Zirconium",
+          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5-afswl-mxsxz",
+          "price": {
+            "amount": 575,
+            "currency": "USD"
+          },
+          "product": "OG1 #384 - Crystal Ti, Zirconium",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5-afswl-mxsxz"
+        },
+        {
+          "name": "OG1 #394 - Crystal Ti, Gem Bronze",
+          "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4",
+          "price": {
+            "amount": 625,
+            "currency": "USD"
+          },
+          "product": "OG1 #394 - Crystal Ti, Gem Bronze",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4"
+        },
+        {
+          "name": "OG1 #395 - Crystal Ti, Gem Bronze",
+          "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-dh995",
+          "price": {
+            "amount": 675,
+            "currency": "USD"
+          },
+          "product": "OG1 #395 - Crystal Ti, Gem Bronze",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-dh995"
+        },
+        {
+          "name": "OG1 #396 - Crystal Ti, Gem Bronze",
+          "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5",
+          "price": {
+            "amount": 675,
+            "currency": "USD"
+          },
+          "product": "OG1 #396 - Crystal Ti, Gem Bronze",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5"
+        },
+        {
+          "name": "OG1 #401 - Titanium, Damascus",
+          "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28",
+          "price": {
+            "amount": 475,
+            "currency": "USD"
+          },
+          "product": "OG1 #401 - Titanium, Damascus",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28"
+        },
+        {
+          "name": "OG1 #406 - Zirconium, Titanium, Damascus",
+          "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l",
+          "price": {
+            "amount": 625,
+            "currency": "USD"
+          },
+          "product": "OG1 #406 - Zirconium, Titanium, Damascus",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l"
+        },
+        {
+          "name": "OG1 #407 - Titanium, Zirconium, Damascus",
+          "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk",
+          "price": {
+            "amount": 575,
+            "currency": "USD"
+          },
+          "product": "OG1 #407 - Titanium, Zirconium, Damascus",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk"
+        },
+        {
+          "name": "OG1 #408 - Titanium, Zirconium, Damascus",
+          "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk-kdymn",
+          "price": {
+            "amount": 575,
+            "currency": "USD"
+          },
+          "product": "OG1 #408 - Titanium, Zirconium, Damascus",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk-kdymn"
+        },
+        {
+          "name": "OG1 #411 - Zirconium, Damascus, Titanium",
+          "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk-kdymn-9pyh2-225e6-wr7by",
+          "price": {
+            "amount": 725,
+            "currency": "USD"
+          },
+          "product": "OG1 #411 - Zirconium, Damascus, Titanium",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk-kdymn-9pyh2-225e6-wr7by"
+        },
+        {
+          "name": "OG1 #413 - Full Damascus",
+          "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk-kdymn-9pyh2-225e6-wr7by-73p64-t8ywx",
+          "price": {
+            "amount": 725,
+            "currency": "USD"
+          },
+          "product": "OG1 #413 - Full Damascus",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk-kdymn-9pyh2-225e6-wr7by-73p64-t8ywx"
+        },
+        {
+          "name": "OG2 Titanium Fountain Pen",
+          "url": "https://www.matthewmartinmakes.com/shop/p/9llnre34ksze8hh-ybr37",
+          "price": {
+            "amount": 207,
+            "currency": "USD"
+          },
+          "product": "OG2 Titanium Fountain Pen",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/9llnre34ksze8hh-ybr37"
+        },
+        {
+          "name": "OG3 Titanium Fountain Pen",
+          "url": "https://www.matthewmartinmakes.com/shop/p/9llnre34ksze8hh-ybr37-wn5w4",
+          "price": {
+            "amount": 259,
+            "currency": "USD"
+          },
+          "product": "OG3 Titanium Fountain Pen",
+          "product_url": "https://www.matthewmartinmakes.com/shop/p/9llnre34ksze8hh-ybr37-wn5w4"
+        }
+      ]
     }
   },
   "restocks": [
+    {
+      "id": "restock-karas-pen-co-68476589375588-20261210T202926",
+      "type": "restock",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Wide-Boy Copper Bolt Experimental Release",
+      "product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release",
+      "detected_at": "2026-12-10T20:29:26.581Z",
+      "price": {
+        "amount": 125,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending"
+    },
+    {
+      "id": "restock-billetspin-fusion-6a8da74a0a85fb63b4129347-20261210T202924",
+      "type": "restock",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
+      "detected_at": "2026-12-10T20:29:24.808Z",
+      "price": {
+        "amount": 180,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion"
+    },
+    {
+      "id": "soldout-tactile-turn-53793564295536-20261210T202926",
+      "type": "sold_out",
+      "maker_slug": "tactile-turn",
+      "watch_id": "tactile-turn",
+      "product_name": "Titanium Bolt Action Pen – Machined / Short",
+      "product_url": "https://tactileturn.com/products/bolt-action-pen",
+      "detected_at": "2026-12-10T20:29:26.214Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending"
+    },
+    {
+      "id": "soldout-billetspin-fusion-6afb543cb054f81e1248447a-20261210T202924",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Parker Ringed Satin Titanium",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/parker-ringed-satin-titanium",
+      "detected_at": "2026-12-10T20:29:24.808Z",
+      "price": {
+        "amount": 170,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion"
+    },
     {
       "id": "soldout-focusworks-sideswipe-68566693937284-20261210T155144",
       "type": "sold_out",
