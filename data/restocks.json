@@ -227,6 +227,23 @@
       "how": "Squarespace store collection JSON: a product is in stock when any variant has qtyInStock > 0 or is unlimited.",
       "short": "MMM",
       "short_label": "MMM"
+    },
+    {
+      "id": "magnus-pens",
+      "maker_slug": "magnus-pens",
+      "label": "Magnus Pens",
+      "url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://magnuspens.com/products.json?limit=250",
+        "product_base": "https://magnuspens.com"
+      },
+      "how": "Shopify products.json (all pages): each product is one pen listing, in stock when available is true. Price is in dollars.",
+      "short": "MAG",
+      "short_label": "MAG",
+      "exclude": [
+        "titanium pens"
+      ]
     }
   ],
   "stock_now": {
@@ -3444,6 +3461,239 @@
           },
           "product": "OG3 Titanium Fountain Pen",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/9llnre34ksze8hh-ybr37-wn5w4"
+        }
+      ]
+    },
+    "magnus-pens": {
+      "label": "Magnus Pens",
+      "maker_slug": "magnus-pens",
+      "url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "baselined_at": "2026-12-10T21:32:04.740Z",
+      "short": "MAG",
+      "short_label": "MAG",
+      "changed_at": "2026-12-10T21:32:04.798Z",
+      "in_stock": 22,
+      "total": 539,
+      "items": [
+        {
+          "name": "Clickshift™ \"Skelly 1000\" - Custom Titanium Pen (Matte)",
+          "url": "https://magnuspens.com/products/clickshift™-skelly-1000-custom-titanium-pen-matte",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "Clickshift™ \"Skelly 1000\" - Custom Titanium Pen (Matte)",
+          "product_url": "https://magnuspens.com/products/clickshift™-skelly-1000-custom-titanium-pen-matte"
+        },
+        {
+          "name": "Clickshift™ \"Skelly Dragon\" - Custom Titanium Pen (Matte)",
+          "url": "https://magnuspens.com/products/clickshift™-skelly-dragon-custom-titanium-pen-matte-1",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "Clickshift™ \"Skelly Dragon\" - Custom Titanium Pen (Matte)",
+          "product_url": "https://magnuspens.com/products/clickshift™-skelly-dragon-custom-titanium-pen-matte-1"
+        },
+        {
+          "name": "Clickshift™ \"Skelly Helix\" - Custom Titanium Pen (Matte)",
+          "url": "https://magnuspens.com/products/clickshift™-skelly-helix-custom-titanium-pen-matte",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "Clickshift™ \"Skelly Helix\" - Custom Titanium Pen (Matte)",
+          "product_url": "https://magnuspens.com/products/clickshift™-skelly-helix-custom-titanium-pen-matte"
+        },
+        {
+          "name": "Clickshift™ \"Skelly Hex\" - Custom Titanium Pen (Matte)",
+          "url": "https://magnuspens.com/products/clickshift™-skelly-hex-custom-titanium-pen-matte",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "Clickshift™ \"Skelly Hex\" - Custom Titanium Pen (Matte)",
+          "product_url": "https://magnuspens.com/products/clickshift™-skelly-hex-custom-titanium-pen-matte"
+        },
+        {
+          "name": "PL-709-X: Clickshift™ \"Skelly Dragon\"",
+          "url": "https://magnuspens.com/products/pl-709-x-clickshift™-skelly-dragon",
+          "price": {
+            "amount": 477,
+            "currency": "USD"
+          },
+          "product": "PL-709-X: Clickshift™ \"Skelly Dragon\"",
+          "product_url": "https://magnuspens.com/products/pl-709-x-clickshift™-skelly-dragon"
+        },
+        {
+          "name": "PL-712-W: \"Clickshift™ \"Viking\"",
+          "url": "https://magnuspens.com/products/pl-777-l-clickshift™-viking",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-712-W: \"Clickshift™ \"Viking\"",
+          "product_url": "https://magnuspens.com/products/pl-777-l-clickshift™-viking"
+        },
+        {
+          "name": "PL-720-W: Bolty \"Box\"",
+          "url": "https://magnuspens.com/products/pl-7185-l-bolty-box",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-720-W: Bolty \"Box\"",
+          "product_url": "https://magnuspens.com/products/pl-7185-l-bolty-box"
+        },
+        {
+          "name": "PL-724-W: Clickshift™ \"Silencer\"",
+          "url": "https://magnuspens.com/products/pl-790-l-clickshift™-silencer",
+          "price": {
+            "amount": 347,
+            "currency": "USD"
+          },
+          "product": "PL-724-W: Clickshift™ \"Silencer\"",
+          "product_url": "https://magnuspens.com/products/pl-790-l-clickshift™-silencer"
+        },
+        {
+          "name": "PL-725-W: Clickshift™ \"Suppressor\"",
+          "url": "https://magnuspens.com/products/pl-791-l-clickshift™-suppressor",
+          "price": {
+            "amount": 347,
+            "currency": "USD"
+          },
+          "product": "PL-725-W: Clickshift™ \"Suppressor\"",
+          "product_url": "https://magnuspens.com/products/pl-791-l-clickshift™-suppressor"
+        },
+        {
+          "name": "PL-736-W:  Clickshift™ \"Snake\"",
+          "url": "https://magnuspens.com/products/pl-736-w-clickshift™-snake",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-736-W:  Clickshift™ \"Snake\"",
+          "product_url": "https://magnuspens.com/products/pl-736-w-clickshift™-snake"
+        },
+        {
+          "name": "PL-738-W : Clickshift™ \"Shard\"",
+          "url": "https://magnuspens.com/products/pl-738-w-clickshift™-shard",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-738-W : Clickshift™ \"Shard\"",
+          "product_url": "https://magnuspens.com/products/pl-738-w-clickshift™-shard"
+        },
+        {
+          "name": "PL-742-W : Clickshift™ \"Shard\"",
+          "url": "https://magnuspens.com/products/pl-742-w-clickshift™-shard",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-742-W : Clickshift™ \"Shard\"",
+          "product_url": "https://magnuspens.com/products/pl-742-w-clickshift™-shard"
+        },
+        {
+          "name": "PL-756-W: Clickshift™ \"Skelly Helix\"",
+          "url": "https://magnuspens.com/products/pl-756-w-clickshift™-skelly-helix",
+          "price": {
+            "amount": 477,
+            "currency": "USD"
+          },
+          "product": "PL-756-W: Clickshift™ \"Skelly Helix\"",
+          "product_url": "https://magnuspens.com/products/pl-756-w-clickshift™-skelly-helix"
+        },
+        {
+          "name": "PL-757-W: Clickshift™ \"Skelly Helix\"",
+          "url": "https://magnuspens.com/products/pl-757-w-clickshift™-skelly-helix",
+          "price": {
+            "amount": 477,
+            "currency": "USD"
+          },
+          "product": "PL-757-W: Clickshift™ \"Skelly Helix\"",
+          "product_url": "https://magnuspens.com/products/pl-757-w-clickshift™-skelly-helix"
+        },
+        {
+          "name": "PL-759-W: Clickshift™ \"Skelly Hex\"",
+          "url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex",
+          "price": {
+            "amount": 477,
+            "currency": "USD"
+          },
+          "product": "PL-759-W: Clickshift™ \"Skelly Hex\"",
+          "product_url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex"
+        },
+        {
+          "name": "PL-786-W: Bolty - Grip \"Fine Golf\"",
+          "url": "https://magnuspens.com/products/pl-786-w-bolty-grip-fine-golf",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-786-W: Bolty - Grip \"Fine Golf\"",
+          "product_url": "https://magnuspens.com/products/pl-786-w-bolty-grip-fine-golf"
+        },
+        {
+          "name": "PL-788-W: Bolty - Grip \"Fine Golf\"",
+          "url": "https://magnuspens.com/products/pl-788-w-bolty-grip-fine-golf",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-788-W: Bolty - Grip \"Fine Golf\"",
+          "product_url": "https://magnuspens.com/products/pl-788-w-bolty-grip-fine-golf"
+        },
+        {
+          "name": "PL-789-W: Bolty - Grip \"Fine Golf\"",
+          "url": "https://magnuspens.com/products/pl-789-w-bolty-grip-fine-golf",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-789-W: Bolty - Grip \"Fine Golf\"",
+          "product_url": "https://magnuspens.com/products/pl-789-w-bolty-grip-fine-golf"
+        },
+        {
+          "name": "PL-791-W: Bolty™ - Grip - \"Smooth\"",
+          "url": "https://magnuspens.com/products/pl-791-w-bolty™-smooth",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-791-W: Bolty™ - Grip - \"Smooth\"",
+          "product_url": "https://magnuspens.com/products/pl-791-w-bolty™-smooth"
+        },
+        {
+          "name": "PL-792-W: Bolty™ - Grip - \"Smooth\"",
+          "url": "https://magnuspens.com/products/pl-792-w-bolty™-smooth",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-792-W: Bolty™ - Grip - \"Smooth\"",
+          "product_url": "https://magnuspens.com/products/pl-792-w-bolty™-smooth"
+        },
+        {
+          "name": "PL-793-W: Bolty™ - Grip - \"Smooth\"",
+          "url": "https://magnuspens.com/products/pl-793-w-bolty™-smooth",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-793-W: Bolty™ - Grip - \"Smooth\"",
+          "product_url": "https://magnuspens.com/products/pl-793-w-bolty™-smooth"
+        },
+        {
+          "name": "PL-796-W: Bolty - Grip \"Fine Golf\"",
+          "url": "https://magnuspens.com/products/pl-796-w-bolty-grip-fine-golf",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-796-W: Bolty - Grip \"Fine Golf\"",
+          "product_url": "https://magnuspens.com/products/pl-796-w-bolty-grip-fine-golf"
         }
       ]
     }
