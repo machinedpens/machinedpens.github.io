@@ -156,6 +156,32 @@ async function main() {
     .filter(Boolean)
     .sort((a, b) => new Date(b.published) - new Date(a.published));
 
+  // De-dupe relistings (keep newest). Same slug ignoring "pre-order"/trailing "-N", or same
+  // name+traits where the group includes a pre-order or "-N" relisting.
+  const slugOf = p => (p.url.split('/products/')[1] || p.url).split('?')[0];
+  const norm = s => s.replace(/(^|-)pre-order(?=-|$)/g, '').replace(/^-+/, '').replace(/-\d+$/, '');
+  const relist = s => /pre-order/.test(s) || /-\d+$/.test(s);
+  const groups = new Map();
+  for (const p of processed) {
+    const k = p.name.trim().toLowerCase() + '|' + JSON.stringify(p.traits).toLowerCase();
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(p);
+  }
+  const drop = new Set();
+  for (const g of groups.values()) {
+    if (g.length > 1 && g.some(p => relist(slugOf(p)))) g.slice(1).forEach(p => drop.add(p));
+  }
+  const seen = new Set();
+  const deduped = processed.filter(p => {
+    if (drop.has(p)) return false;
+    const k = norm(slugOf(p));
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  console.log(`Removed ${processed.length - deduped.length} duplicate listings`);
+  processed.length = 0; processed.push(...deduped);
+
   console.log(`Processed ${processed.length} valid products`);
 
   // Load existing data to compare
