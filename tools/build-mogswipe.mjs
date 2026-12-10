@@ -26,11 +26,6 @@ function categorizeTrait(label) {
   return 'other';
 }
 
-function addWidthParam(url) {
-  const separator = url.includes('?') ? '&' : '?';
-  return `${url}${separator}width=1200`;
-}
-
 function extractTraitsFromTitle(title) {
   const segments = title.split(' - ').map(s => s.trim()).filter(Boolean);
   if (segments.length === 0) return { name: '', traits: [] };
@@ -106,8 +101,7 @@ function processProduct(shopifyProduct) {
   const images = (shopifyProduct.images || [])
     .map(img => img.src)
     .filter(Boolean)
-    .slice(0, 6)
-    .map(addWidthParam);
+    .slice(0, 6);
 
   if (images.length === 0) return null;
 
@@ -117,15 +111,11 @@ function processProduct(shopifyProduct) {
 
   const { name, traits } = extractTraitsFromTitle(title);
 
-  const firstVariant = shopifyProduct.variants?.[0];
-  const price = firstVariant?.price || '0.00';
 
   return {
     id: shopifyProduct.id,
-    title: shopifyProduct.title,
     name,
     url: `https://www.autmog.com/products/${shopifyProduct.handle}`,
-    price,
     images,
     traits
   };
@@ -137,10 +127,8 @@ function productsEqual(a, b) {
     const pa = a[i];
     const pb = b[i];
     if (pa.id !== pb.id) return false;
-    if (pa.title !== pb.title) return false;
     if (pa.name !== pb.name) return false;
     if (pa.url !== pb.url) return false;
-    if (pa.price !== pb.price) return false;
     if (pa.images.length !== pb.images.length) return false;
     for (let j = 0; j < pa.images.length; j++) {
       if (pa.images[j] !== pb.images[j]) return false;
@@ -186,7 +174,7 @@ async function main() {
     products: processed
   };
 
-  writeFileSync(DATA_PATH, JSON.stringify(output, null, 2));
+  writeFileSync(DATA_PATH, JSON.stringify(output));
   console.log(`Wrote ${DATA_PATH} with ${processed.length} products`);
 }
 

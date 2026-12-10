@@ -83,6 +83,33 @@
     currentIndex = 0;
   }
 
+
+  // ============ Image URLs ============
+  // data.json stores base Shopify CDN URLs; widths are chosen here.
+  const SRCSET_WIDTHS = [480, 720, 960];
+  const IMG_SIZES = '(max-width: 520px) 60vw, 420px';
+  function imgUrl(url, w) {
+    return url + (url.includes('?') ? '&' : '?') + 'width=' + w;
+  }
+  function srcsetFor(url) {
+    return SRCSET_WIDTHS.map(w => imgUrl(url, w) + ' ' + w + 'w').join(', ');
+  }
+  function setImg(img, url) {
+    img.sizes = IMG_SIZES;
+    img.srcset = srcsetFor(url);
+    img.src = imgUrl(url, 720);
+  }
+  const decodedImages = new Map();
+  function preloadImage(url) {
+    if (decodedImages.has(url)) return;
+    const im = new Image();
+    im.sizes = IMG_SIZES;
+    im.srcset = srcsetFor(url);
+    im.src = imgUrl(url, 720);
+    decodedImages.set(url, im);
+    if (im.decode) im.decode().catch(() => {});
+  }
+
   // ============ Data Loading ============
   async function loadData() {
     try {
@@ -134,9 +161,9 @@
     const img = document.createElement('img');
     img.className = 'card-image';
     img.draggable = false;
-    img.src = product.images[0];
+    setImg(img, product.images[0]);
     img.alt = product.name;
-    img.loading = index > 0 ? 'lazy' : 'eager';
+    img.setAttribute('fetchpriority', index === 0 ? 'high' : 'low');
     img.decoding = 'async';
     img.dataset.imageIndex = 0;
     img.dataset.productId = product.id;
@@ -162,7 +189,7 @@
 
     const bg = document.createElement('div');
     bg.className = 'card-bg';
-    bg.style.backgroundImage = 'url("' + product.images[0] + '")';
+    bg.style.backgroundImage = 'url("' + imgUrl(product.images[0], 60) + '")';
     imgWrapper.append(bg, img);
 
     // Stamps
@@ -253,17 +280,34 @@
     btnUndo.disabled = !canUndo;
   }
 
-  function preloadNextImage() {
-    const nextIndex = currentIndex + 1;
-    if (nextIndex < order.length) {
-      const productId = order[nextIndex];
-      const product = productById(productId);
-      if (product && product.images[0] && !preloadedImages.has(product.images[0])) {
-        const img = new Image();
-        img.src = product.images[0];
-        preloadedImages.set(product.images[0], img);
+  let aheadTimer = null;
+  function scheduleAhead() {
+    if (aheadTimer) clearTimeout(aheadTimer);
+    const run = () => {
+      aheadTimer = null;
+      // First photo of the next 3 cards
+      for (let k = 1; k <= 3; k++) {
+        const i = currentIndex + k;
+        if (i >= order.length) break;
+        const product = productById(order[i]);
+        if (product && product.images[0]) preloadImage(product.images[0]);
       }
+      // Other photos of the current (top) card
+      const top = productById(order[currentIndex]);
+      if (top) top.images.slice(1).forEach(u => preloadImage(u));
+    };
+    // Don't compete with the top card's photo: wait until it is loaded
+    const topImg = cardStack.querySelector('.card[data-index="0"] .card-image');
+    if (topImg && !(topImg.complete && topImg.naturalWidth > 0)) {
+      topImg.addEventListener('load', () => { aheadTimer = setTimeout(run, 150); }, { once: true });
+      topImg.addEventListener('error', () => { aheadTimer = setTimeout(run, 150); }, { once: true });
+      aheadTimer = setTimeout(run, 4000); // safety net
+    } else {
+      aheadTimer = setTimeout(run, 0);
     }
+  }
+  function preloadNextImage() {
+    scheduleAhead();
   }
 
   function changeImage(productId, delta) {
@@ -290,10 +334,10 @@
     if (!product || !img || index >= product.images.length) return;
 
     img.classList.add('loading');
-    img.src = product.images[index];
+    setImg(img, product.images[index]);
     img.dataset.imageIndex = index;
     const bg = card.querySelector('.card-bg');
-    if (bg) bg.style.backgroundImage = 'url("' + product.images[index] + '")';
+    if (bg) bg.style.backgroundImage = 'url("' + imgUrl(product.images[index], 60) + '")';
 
     dots.forEach((dot, i) => {
       dot.classList.toggle('active', i === index);
@@ -630,7 +674,7 @@
 
       const img = document.createElement('img');
       img.className = 'liked-pen-img';
-      img.src = pen.images[0];
+      img.src = imgUrl(pen.images[0], 480);
       img.alt = pen.name;
       img.loading = 'lazy';
 
@@ -715,7 +759,7 @@
     }
 
     if (pens.length > 0) {
-      const images = await Promise.all(pens.map(p => loadCorsImage(p.images[0])));
+      const images = await Promise.all(pens.map(p => loadCorsImage(imgUrl(p.images[0], 480))));
       const thumbW = 280;
       const thumbH = 360;
       const gap = 40;
