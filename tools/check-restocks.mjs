@@ -102,7 +102,7 @@ async function main() {
   for (const watch of watches) {
     const watchId = watch.id;
     const method = watch.check?.method;
-    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js') {
+    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection') {
       continue;
     }
     totalChecked++;
@@ -115,10 +115,19 @@ async function main() {
       continue;
     }
 
-    const items = method === 'shopify-product-js' ? json?.variants : json?.items;
-    if (!Array.isArray(items) || items.length === 0) {
-      errors.push({ watch: watchId, message: 'Empty or invalid items array' });
-      continue;
+    let items;
+    if (method === 'shopify-collection') {
+      items = json?.products;
+      if (!Array.isArray(items) || items.length === 0) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+    } else {
+      items = method === 'shopify-product-js' ? json?.variants : json?.items;
+      if (!Array.isArray(items) || items.length === 0) {
+        errors.push({ watch: watchId, message: 'Empty or invalid items array' });
+        continue;
+      }
     }
 
     const savedWatch = state[watchId];
@@ -131,7 +140,27 @@ async function main() {
     const products = {};
     let inStockCount = 0;
 
-    if (method === 'shopify-product-js') {
+    if (method === 'shopify-collection') {
+      // Shopify collection: json.products array, each with variants
+      const base = watch.check.product_base || new URL(watch.check.url).origin;
+      for (const product of items) {
+        const handle = product.handle;
+        const productTitle = product.title;
+        for (const variant of product.variants || []) {
+          const productId = String(variant.id);
+          const variantTitle = variant.title;
+          const name = variantTitle && variantTitle !== 'Default Title'
+            ? `${productTitle} – ${variantTitle}`
+            : productTitle;
+          const url = `${base}/products/${handle}`;
+          const available = variant.available === true;
+          const priceValue = Number(variant.price);
+          const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
+          products[productId] = { name, url, available, price };
+          if (available) inStockCount++;
+        }
+      }
+    } else if (method === 'shopify-product-js') {
       // Shopify product .js: each variant is an item; prices are in cents.
       const base = watch.check.product_base || new URL(watch.check.url).origin;
       for (const v of items) {
