@@ -71,3 +71,55 @@ Screenshots reviewed: /workspace/mogswipe-shots/before-card.png, before-midswipe
 - Preload the next 2 images' first frame (at width 1000), not just 1.
 - Show a skeleton, a dark neutral with a gentle shimmer, while `.card-image.loading` instead of dropping to `opacity .5`, which exposes the background.
 - Keep reduced-motion handling as it is. It is already correct.
+
+
+## Gesture review
+
+Claude Sonnet 5.5 (low reasoning) review of scripted touch interactions, 2026-12-09. Frames: /workspace/mogswipe-shots/gesture/
+
+**Prioritized review of MogSwipe gestures**
+
+1. **Fast flick fails and a slow drag feels sluggish (mogswipe.js, `onDragMove`/`onDragEnd`).**
+   - Velocity is computed as total dx divided by time since pointerdown. A 60px flick in 173ms reads 0.35 px/ms and snaps back. A short flick at about 54px in 25ms was also not swiped.
+   - `dragState.velocity` is also only updated while `moved` is true, and it uses the dx from the same event, so it goes stale.
+   - Fix: keep a short sample buffer of `{x, t}` using `e.timeStamp`, covering the last ~80ms. In `onDragEnd`, compute velocity from the oldest to the newest sample in that window.
+   - Also require the velocity direction to match the sign of dx, and a minimum dx of about 20px so jitter can't trigger a swipe.
+
+2. **Threshold is too high and the stamp doesn't predict it.**
+   - Releases at dx=80 snap back, and a release at 100 swipes. The stamp reaches opacity 1 at dx=90 (`Math.abs(dx)/SWIPE_THRESHOLD`), but the swipe condition is `> 90`. At 80–90px the stamp is nearly full and the card still returns, which feels like a broken promise.
+   - Fix: lower `SWIPE_THRESHOLD` to roughly 25% of card width (~80px). Use `>=` in the check so it matches the stamp.
+   - Optionally, start the stamp fade at ~20px and finish it at the threshold.
+
+3. **Drag tracking issues: movement jumps, and the stamp lags.**
+   - Rotation and translate start at the 10px dead-zone. The card jumps by 10px or more on the first move, and the 10px `moved` check uses the hypot of dx and dy.
+   - `.stamp` has `transition: opacity 0.1s`, so it trails the finger.
+   - Fix: in `.card.dragging .stamp`, set `transition: none`. Keep the transition for the reset.
+   - Subtract the dead-zone from dx, or apply the transform from the first move.
+
+4. **Rapid button taps are swallowed (`swipeCard`, `animating` lock).**
+   - 5 heart taps produced 1 swipe, and a drag started during the 300ms lock is ignored, so taps feel dead.
+   - Fix: promote the next card to top immediately when swiping. Remove the `animating` lock for new swipes, and render the exiting card as a detached clone. Alternatively, shorten the exit to ~200ms and call `renderCards` on `transitionend`, not a fixed timeout.
+   - `onDragStart` should also work while the previous card is exiting.
+
+5. **Undo has no animation and the stack pops.**
+   - `undoSwipe` does a full `renderCards()`, so the card just appears. The `translateX(0) rotate(0)` assignment on the new card has no visible start state.
+   - Fix: after rendering, set the top card's transform to `translateX(±innerWidth) rotate(±30deg)` and opacity 0, based on `lastSwipe.dir`. Force a reflow, then clear them so the CSS transition flies it back.
+   - Reuse existing DOM nodes instead of re-rendering, so the cards behind don't flash.
+
+6. **Exit animation and the stack behind.**
+   - Exit is `translateX(window.innerWidth)` with a transform transition from the dragged position. The velocity is lost, so a flick and a slow drag exit identically.
+   - Fix: scale the exit duration by velocity (150–300ms).
+   - At release, card[1] jumps from `scale(0.97)` to the top spot only at `renderCards` after 300ms. Instead, set card[1]'s transform to `none` at swipe start, so it scales up during the exit. Optionally, scale it by drag progress during the drag.
+   - The `.card[data-index="2"]` hidden state should also be updated at that time.
+
+7. **Photo taps vs. swipes.**
+   - The tap zones are correct (left third, right third, and the middle does nothing). The dot indicators update, and image changes wrap around, so a tap on the last image goes to the first with no feedback.
+   - Fix: in `changeImage`, don't wrap. Instead, play a brief ~100ms `translateX(±6px)` bounce on the card.
+   - `setImageIndex` adds the `loading` class on every tap. Skip it when the image is preloaded, to avoid flicker.
+   - The 10px tap slop is a bit generous. Use 6–8px.
+
+8. **Vertical drags and touch handling.**
+   - A vertical drag correctly does nothing, and `touch-action: pan-y` is right.
+   - However, a diagonal drag crossing 10px in any direction is treated as a horizontal swipe, and `e.preventDefault()` on `pointermove` is mostly ineffective.
+   - Fix: lock the axis at the first 10px. If `|dy| > |dx|`, abort the drag (`dragState = null`) and let the browser scroll. Otherwise lock horizontal.
+   - Handle `pointercancel` as a snap-back only, never a swipe.

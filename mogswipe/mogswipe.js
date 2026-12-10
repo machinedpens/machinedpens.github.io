@@ -3,7 +3,9 @@
 
   // ============ Constants & Config ============
   const STORAGE_KEY = 'mogswipe-v1';
-  const SWIPE_THRESHOLD = 90; // px
+  const SWIPE_THRESHOLD = 80; // px
+  const FLICK_MIN_DX = 24; // px
+  const FLICK_WINDOW = 100; // ms
   const FLICK_VELOCITY = 0.5; // px/ms
   const MAX_ROTATION = 15; // degrees
   const AUTO_RESULTS_AFTER = 20;
@@ -331,7 +333,8 @@
       currentX: startX,
       currentY: startY,
       moved: false,
-      velocity: 0,
+      axis: null,
+      samples: [{ x: startX, t: e.timeStamp || performance.now() }],
       downTarget
     };
 
@@ -348,23 +351,22 @@
     const dy = e.clientY - dragState.startY;
     const distance = Math.hypot(dx, dy);
 
-    if (distance > 10) {
+    if (!dragState.moved && distance > 10) {
       dragState.moved = true;
+      // Lock axis: mostly-vertical drags never swipe
+      dragState.axis = Math.abs(dy) > Math.abs(dx) ? 'v' : 'h';
     }
-
-    if (!dragState.moved) return;
+    if (!dragState.moved || dragState.axis === 'v') return;
 
     e.preventDefault();
     dragState.currentX = e.clientX;
     dragState.currentY = e.clientY;
-
-    const dt = Date.now() - dragState.startTime;
-    dragState.velocity = dx / Math.max(dt, 1);
+    dragState.samples.push({ x: e.clientX, t: e.timeStamp || performance.now() });
 
     const rotation = Math.max(-MAX_ROTATION, Math.min(MAX_ROTATION, dx / 20));
-    const opacity = Math.min(1, Math.abs(dx) / SWIPE_THRESHOLD);
+    const opacity = Math.min(1, Math.max(0, Math.abs(dx) - 10) / (SWIPE_THRESHOLD - 10));
 
-    dragState.card.style.transform = `translateX(${dx}px) rotate(${rotation}deg)`;
+    dragState.card.style.transform = 'translateX(' + dx + 'px) rotate(' + rotation + 'deg)';
 
     const likeStamp = dragState.card.querySelector('.stamp.like');
     const nopeStamp = dragState.card.querySelector('.stamp.nope');
@@ -382,6 +384,20 @@
     }
   }
 
+  function releaseVelocity(samples, now) {
+    if (samples.length < 2) return 0;
+    const last = samples[samples.length - 1];
+    // If the finger paused before lifting, it's not a flick
+    if (now - last.t > 80) return 0;
+    let first = last;
+    for (let i = samples.length - 1; i >= 0; i--) {
+      if (last.t - samples[i].t <= FLICK_WINDOW) first = samples[i];
+      else break;
+    }
+    const dt = last.t - first.t;
+    return dt > 0 ? (last.x - first.x) / dt : 0;
+  }
+
   function onDragEnd(e) {
     if (!dragState) return;
 
@@ -395,12 +411,16 @@
 
     const likeStamp = card.querySelector('.stamp.like');
     const nopeStamp = card.querySelector('.stamp.nope');
-    likeStamp.style.opacity = 0;
-    nopeStamp.style.opacity = 0;
-    likeStamp.classList.remove('visible');
-    nopeStamp.classList.remove('visible');
+
+    const resetStamps = () => {
+      likeStamp.style.opacity = 0;
+      nopeStamp.style.opacity = 0;
+      likeStamp.classList.remove('visible');
+      nopeStamp.classList.remove('visible');
+    };
 
     if (!dragState.moved) {
+      resetStamps();
       card.style.transform = '';
       const t = dragState.downTarget;
       const wrapper = t && t.closest && t.closest('.card-image-wrapper');
@@ -416,13 +436,15 @@
     }
 
     const dx = dragState.currentX - dragState.startX;
-    const velocity = dragState.velocity;
-    const shouldSwipe = Math.abs(dx) > SWIPE_THRESHOLD || Math.abs(velocity) > FLICK_VELOCITY;
+    const velocity = releaseVelocity(dragState.samples, e.timeStamp || performance.now());
+    const flick = Math.abs(velocity) > FLICK_VELOCITY && Math.abs(dx) > FLICK_MIN_DX && Math.sign(velocity) === Math.sign(dx);
+    const shouldSwipe = e.type !== 'pointercancel' && dragState.axis === 'h' && (Math.abs(dx) >= SWIPE_THRESHOLD || flick);
 
     if (shouldSwipe) {
       const dir = dx > 0 ? 'like' : 'nope';
-      swipeCard(card, dir);
+      swipeCard(card, dir); // keep the stamp visible during the exit
     } else {
+      resetStamps();
       card.style.transform = '';
       card.style.transition = 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)';
       setTimeout(() => card.style.transition = '', 200);
@@ -431,8 +453,22 @@
     dragState = null;
   }
 
+  let exitTimer = null;
+  function finishExit() {
+    if (exitTimer) { clearTimeout(exitTimer); exitTimer = null; }
+    animating = false;
+    renderCards();
+    if (currentIndex >= order.length) showResults();
+    else checkAutoResults();
+  }
+
   function swipeCard(card, dir) {
-    if (animating || !card) return;
+    if (!card) return;
+    if (animating) {
+      finishExit();
+      card = cardStack.querySelector('.card[data-index="0"]');
+      if (!card) return;
+    }
     animating = true;
     const productId = card.dataset.id;
     const exitX = dir === 'like' ? window.innerWidth : -window.innerWidth;
@@ -446,17 +482,14 @@
     currentIndex++;
     saveState();
 
-    setTimeout(() => {
-      animating = false;
-      renderCards();
-      if (currentIndex >= order.length) showResults();
-      else checkAutoResults();
-    }, 300);
+    updateProgress();
+    exitTimer = setTimeout(finishExit, 300);
   }
 
   function undoSwipe() {
     if (swipes.length === 0) return;
 
+    if (animating) finishExit();
     const lastSwipe = swipes.pop();
     currentIndex--;
     saveState();
@@ -467,10 +500,16 @@
     // Animate the top card entering
     const topCard = cardStack.querySelector('.card[data-index="0"]');
     if (topCard) {
+      const fromX = lastSwipe.dir === 'like' ? window.innerWidth : -window.innerWidth;
+      const fromR = lastSwipe.dir === 'like' ? 30 : -30;
+      topCard.style.transition = 'none';
+      topCard.style.transform = 'translateX(' + fromX + 'px) rotate(' + fromR + 'deg)';
+      topCard.style.opacity = '0';
+      void topCard.offsetWidth;
+      topCard.style.transition = 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s';
       topCard.style.transform = 'translateX(0) rotate(0)';
       topCard.style.opacity = '1';
-      topCard.style.transition = 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s';
-      setTimeout(() => topCard.style.transition = '', 300);
+      setTimeout(() => { topCard.style.transition = ''; }, 320);
     }
   }
 

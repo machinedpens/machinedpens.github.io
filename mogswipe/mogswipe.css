@@ -136,6 +136,16 @@ body {
 
 .card.dragging {
   transition: none;
+}
+
+.card.dragging .stamp {
+  transition: none;
+}
+
+/* Hide the next card's name/chips so they don't show beside the dragged card */
+.card[data-index="1"] .card-content,
+.card[data-index="2"] .card-content {
+  opacity: 0;
   box-shadow: 0 12px 40px var(--shadow-strong), 0 4px 12px var(--shadow);
 }
 
