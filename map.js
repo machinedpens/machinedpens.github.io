@@ -1831,7 +1831,7 @@
   function dropStockNote(d) {
     if (d.drop_type === "preorder") return "Pre-order open";
     if (d.status !== "confirmed") return "New release";
-    return "In stock";
+    return "On sale now";
   }
   // The one line of timing a drop gets in the panel and the card.
   function dropWhenText(d) {

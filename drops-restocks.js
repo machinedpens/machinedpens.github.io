@@ -114,7 +114,7 @@
   function dropStockNote(d) {
     if (d.drop_type === 'preorder') return 'Pre-order open';
     if (d.status !== 'confirmed') return 'New release';
-    return 'In stock';
+    return 'On sale now';
   }
   function dropWhenText(d) {
     if (isDropOpen(d)) return d.ends_at ? dropTimerText(d.ends_at) : dropStockNote(d);
