@@ -11,7 +11,9 @@
         "url": "https://www.billetspin.com/fusion-pen?format=json",
         "product_base": "https://www.billetspin.com"
       },
-      "how": "Squarespace store collection JSON: a product is in stock when any variant has qtyInStock > 0 or is unlimited."
+      "how": "Squarespace store collection JSON: a product is in stock when any variant has qtyInStock > 0 or is unlimited.",
+      "short": "BS",
+      "short_label": "BS Fusion"
     },
     {
       "id": "trc-titanium-bolt-action-pens",
@@ -23,7 +25,9 @@
         "url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens.js",
         "product_base": "https://therightchoicepaintingcompany.com"
       },
-      "how": "Shopify product .js: each variant is an item, in stock when available is true. Price is in cents."
+      "how": "Shopify product .js: each variant is an item, in stock when available is true. Price is in cents.",
+      "short": "TRCPC",
+      "short_label": "TRCPC Bolt Action"
     },
     {
       "id": "focusworks-sideswipe",
@@ -41,7 +45,9 @@
         "pouch",
         "notebook"
       ],
-      "stock_label": "preorder"
+      "stock_label": "preorder",
+      "short": "FW",
+      "short_label": "FW Sideswipe"
     }
   ],
   "stock_now": {
@@ -49,6 +55,8 @@
       "label": "Billetspin Fusion pens",
       "maker_slug": "billetspin",
       "url": "https://www.billetspin.com/fusion",
+      "short": "BS",
+      "short_label": "BS Fusion",
       "changed_at": "2026-12-10T01:14:54.639Z",
       "in_stock": 6,
       "total": 32,
@@ -119,6 +127,8 @@
       "label": "The Right Choice Painting Company - Titanium Bolt Action Pens",
       "maker_slug": "the-right-choice-painting-company",
       "url": "https://therightchoicepaintingcompany.com/collections/click-pens/products/titanium-bolt-action-pens",
+      "short": "TRCPC",
+      "short_label": "TRCPC Bolt Action",
       "changed_at": "2026-12-09T22:01:04.963Z",
       "in_stock": 0,
       "total": 23,
@@ -129,6 +139,8 @@
       "maker_slug": "focusworks",
       "url": "https://focusworksedc.com/collections/sideswipe",
       "stock_label": "preorder",
+      "short": "FW",
+      "short_label": "FW Sideswipe",
       "changed_at": "2026-12-10T01:14:54.639Z",
       "in_stock": 24,
       "total": 570,

@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  var RESTOCKS_URL = '/data/restocks.json?v=20261209f';
-  var MAKERS_URL = '/makers.json?v=20261209f';
+  var RESTOCKS_URL = '/data/restocks.json?v=20261209g';
+  var MAKERS_URL = '/makers.json?v=20261209g';
   var RECENT_DAYS = 14;
 
   function groupByProduct(items) {
@@ -170,8 +170,8 @@
 
         var html = '<li class="restock-line">';
         html += '<details class="restock-line-details">';
-        html += '<summary class="restock-line-link">';
-        html += '<span class="restock-line-name">' + escapeHtml(w.label) + '</span>';
+        html += '<summary class="restock-line-link" title="' + escapeHtml(w.label) + '">';
+        html += '<span class="restock-line-name">' + escapeHtml(w.short_label || w.label) + '</span>';
         html += '<span class="restock-line-meta">' + metaText + '</span>';
         html += '<span class="restock-line-chevron" aria-hidden="true"></span>';
         html += '</summary>';

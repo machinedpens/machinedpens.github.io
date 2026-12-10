@@ -327,6 +327,8 @@ async function main() {
       maker_slug: watch.maker_slug,
       url: watch.url,
       ...(watch.stock_label ? { stock_label: watch.stock_label } : {}),
+      ...(watch.short ? { short: watch.short } : {}),
+      ...(watch.short_label ? { short_label: watch.short_label } : {}),
       changed_at: changedAt,
       in_stock: inStockItems.length,
       total: Object.keys(finalProducts).length,
