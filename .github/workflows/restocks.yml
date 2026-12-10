@@ -39,6 +39,10 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: node tools/notify-discord.mjs
 
+      - name: Build MogSwipe data
+        continue-on-error: true
+        run: node tools/build-mogswipe.mjs
+
       - name: Commit and push if changed
         run: |
           if [ -n "$(git status --porcelain)" ]; then

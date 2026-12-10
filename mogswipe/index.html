@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MogSwipe</title>
+  <meta name="description" content="Swipe through Autmog pens and find out what you like. Fan-made by Machined Pens.">
+  <meta name="theme-color" content="#f5ecdc">
+  <link rel="stylesheet" href="mogswipe.css">
+</head>
+<body>
+  <div class="app">
+  <header class="top-bar">
+    <h1 class="logo">MogSwipe</h1>
+    <div class="top-bar-actions">
+      <button class="btn-results" id="resultsBtn" aria-label="View results">Results</button>
+      <a href="/" class="back-link" aria-label="Back to Maker Map">← Maker Map</a>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="card-stack" id="cardStack" role="list" aria-label="Pen cards">
+      <!-- Cards rendered here by JS -->
+    </div>
+
+    <div class="progress" id="progress" aria-live="polite">
+      <span id="progressCurrent">0</span> / <span id="progressTotal">0</span>
+    </div>
+
+    <div class="action-buttons" role="group" aria-label="Swipe actions">
+      <button class="btn-action btn-nope" id="btnNope" aria-label="Nope" disabled>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <button class="btn-action btn-undo" id="btnUndo" aria-label="Undo last swipe" disabled>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+      </button>
+      <button class="btn-action btn-like" id="btnLike" aria-label="Like" disabled>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      </button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Fan-made by Machined Pens · not affiliated with Autmog · photos © Autmog</p>
+  </footer>
+
+  </div>
+
+  <section class="results-overlay" id="resultsOverlay" role="dialog" aria-modal="true" aria-labelledby="resultsTitle" hidden>
+    <div class="results-panel">
+      <header class="results-header">
+        <h2 id="resultsTitle">Your Mog taste</h2>
+        <button class="btn-close" id="closeResults" aria-label="Close results">✕</button>
+      </header>
+      <div class="results-body">
+        <p class="taste-text" id="tasteText"></p>
+        <div class="liked-pens" id="likedPens" role="list" aria-label="Your liked pens"></div>
+      </div>
+      <footer class="results-footer">
+        <button class="btn-primary" id="btnKeepSwiping">Keep swiping</button>
+        <button class="btn-secondary" id="btnShare">Share my Mog taste</button>
+        <button class="btn-danger" id="btnStartOver">Start over</button>
+      </footer>
+    </div>
+  </section>
+
+  <script src="mogswipe.js"></script>
+</body>
+</html>
