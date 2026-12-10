@@ -139,6 +139,9 @@ async function main() {
 
     const products = {};
     let inStockCount = 0;
+    // Optional watch.exclude: case-insensitive substrings of the product title to skip.
+    const exclude = (watch.exclude || []).map(s => String(s).toLowerCase());
+    const isExcluded = (title) => exclude.some(x => String(title || '').toLowerCase().includes(x));
 
     if (method === 'shopify-collection') {
       // Shopify collection: json.products array, each with variants
@@ -146,6 +149,7 @@ async function main() {
       for (const product of items) {
         const handle = product.handle;
         const productTitle = product.title;
+        if (isExcluded(productTitle)) continue;
         for (const variant of product.variants || []) {
           const productId = String(variant.id);
           const variantTitle = variant.title;
@@ -163,7 +167,7 @@ async function main() {
     } else if (method === 'shopify-product-js') {
       // Shopify product .js: each variant is an item; prices are in cents.
       const base = watch.check.product_base || new URL(watch.check.url).origin;
-      for (const v of items) {
+      if (!isExcluded(json.title)) for (const v of items) {
         const productId = String(v.id);
         const title = v.public_title || v.title;
         const name = title && title !== 'Default Title' ? `${json.title} - ${title}` : json.title;
@@ -176,6 +180,7 @@ async function main() {
       }
     } else {
       for (const item of items) {
+        if (isExcluded(item.title)) continue;
         if (item.workflowState !== undefined && item.workflowState !== 1) {
           continue;
         }
@@ -204,7 +209,11 @@ async function main() {
     }
 
     // Compare with saved state
-    const savedProducts = savedWatch.products || {};
+    const savedProducts = { ...(savedWatch.products || {}) };
+    // Drop excluded items from saved state quietly (no sold-out event).
+    for (const [pid, sp] of Object.entries(savedProducts)) {
+      if (isExcluded(sp.name)) delete savedProducts[pid];
+    }
     const updatedProducts = { ...savedProducts };
 
     // Mark vanished products as unavailable
