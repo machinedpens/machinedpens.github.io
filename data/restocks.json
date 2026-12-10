@@ -48,6 +48,62 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe"
+    },
+    {
+      "id": "tactile-turn",
+      "maker_slug": "tactile-turn",
+      "label": "Tactile Turn",
+      "url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://tactileturn.com/products.json?limit=250",
+        "product_base": "https://tactileturn.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "TT",
+      "short_label": "TT"
+    },
+    {
+      "id": "karas-pen-co",
+      "maker_slug": "karas-pen-co",
+      "label": "Karas Pen Co",
+      "url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://karaskustoms.com/products.json?limit=250",
+        "product_base": "https://karaskustoms.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "KPC",
+      "short_label": "KPC"
+    },
+    {
+      "id": "machine-era",
+      "maker_slug": "machine-era",
+      "label": "Machine Era",
+      "url": "https://www.machine-era.com/collections/catalog",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.machine-era.com/products.json?limit=250",
+        "product_base": "https://www.machine-era.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "ME",
+      "short_label": "ME"
+    },
+    {
+      "id": "modern-fuel",
+      "maker_slug": "modern-fuel",
+      "label": "Modern Fuel",
+      "url": "https://modernfuel.com/",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://modernfuel.com/products.json?limit=250",
+        "product_base": "https://modernfuel.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "MF",
+      "short_label": "MF"
     }
   ],
   "stock_now": {
@@ -131,8 +187,8 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-10T01:14:54.639Z",
-      "in_stock": 24,
+      "changed_at": "2026-12-10T15:51:46.320Z",
+      "in_stock": 23,
       "total": 570,
       "items": [
         {
@@ -364,21 +420,4390 @@
           },
           "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
           "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
-        },
+        }
+      ]
+    },
+    "tactile-turn": {
+      "label": "Tactile Turn",
+      "maker_slug": "tactile-turn",
+      "url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "short": "TT",
+      "short_label": "TT",
+      "changed_at": "2026-12-10T15:51:46.320Z",
+      "in_stock": 122,
+      "total": 3008,
+      "items": [
         {
-          "name": "Sideswipe Gen 2 EDC Pen Short Dragonskin- Titanium – Ultem / Stonewashed / Cone Parker",
-          "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shortdragon-titanium-drop",
+          "name": "2 Pack of Pilot G2 0.7mm Ink Refills",
+          "url": "https://tactileturn.com/products/2-pack-of-pilot-g2-0-7mm-refills",
           "price": {
-            "amount": 205,
+            "amount": 3,
             "currency": "USD"
           },
-          "product": "Sideswipe Gen 2 EDC Pen Short Dragonskin- Titanium",
-          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shortdragon-titanium-drop"
+          "product": "2 Pack of Pilot G2 0.7mm Ink Refills",
+          "product_url": "https://tactileturn.com/products/2-pack-of-pilot-g2-0-7mm-refills"
+        },
+        {
+          "name": "3 Pack of Erasers",
+          "url": "https://tactileturn.com/products/3-pack-of-erasers",
+          "price": {
+            "amount": 2,
+            "currency": "USD"
+          },
+          "product": "3 Pack of Erasers",
+          "product_url": "https://tactileturn.com/products/3-pack-of-erasers"
+        },
+        {
+          "name": "Ansø Titanium Damascus Clip",
+          "url": "https://tactileturn.com/products/anso-titanium-damascus-clip",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Ansø Titanium Damascus Clip",
+          "product_url": "https://tactileturn.com/products/anso-titanium-damascus-clip"
+        },
+        {
+          "name": "Blue OHTO PG-105 Ink Refill",
+          "url": "https://tactileturn.com/products/blue-ohto-pg-105-ink-refill",
+          "price": {
+            "amount": 3,
+            "currency": "USD"
+          },
+          "product": "Blue OHTO PG-105 Ink Refill",
+          "product_url": "https://tactileturn.com/products/blue-ohto-pg-105-ink-refill"
+        },
+        {
+          "name": "Bolt – DLC / Bolt Action",
+          "url": "https://tactileturn.com/products/bolts",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Bolt",
+          "product_url": "https://tactileturn.com/products/bolts"
+        },
+        {
+          "name": "Bolt – DLC / Pencil",
+          "url": "https://tactileturn.com/products/bolts",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Bolt",
+          "product_url": "https://tactileturn.com/products/bolts"
+        },
+        {
+          "name": "Bolt – DLC / Slim Bolt Action",
+          "url": "https://tactileturn.com/products/bolts",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Bolt",
+          "product_url": "https://tactileturn.com/products/bolts"
+        },
+        {
+          "name": "Bolt – Titanium / Bolt Action",
+          "url": "https://tactileturn.com/products/bolts",
+          "price": {
+            "amount": 5,
+            "currency": "USD"
+          },
+          "product": "Bolt",
+          "product_url": "https://tactileturn.com/products/bolts"
+        },
+        {
+          "name": "Bolt – Titanium / Pencil",
+          "url": "https://tactileturn.com/products/bolts",
+          "price": {
+            "amount": 5,
+            "currency": "USD"
+          },
+          "product": "Bolt",
+          "product_url": "https://tactileturn.com/products/bolts"
+        },
+        {
+          "name": "Bolt – Titanium / Slim Bolt Action",
+          "url": "https://tactileturn.com/products/bolts",
+          "price": {
+            "amount": 5,
+            "currency": "USD"
+          },
+          "product": "Bolt",
+          "product_url": "https://tactileturn.com/products/bolts"
+        },
+        {
+          "name": "Bolt – Zirconium / Bolt Action",
+          "url": "https://tactileturn.com/products/bolts",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt",
+          "product_url": "https://tactileturn.com/products/bolts"
+        },
+        {
+          "name": "Bolt – Zirconium / Pencil",
+          "url": "https://tactileturn.com/products/bolts",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt",
+          "product_url": "https://tactileturn.com/products/bolts"
+        },
+        {
+          "name": "Bolt – Zirconium / Slim Bolt Action",
+          "url": "https://tactileturn.com/products/bolts",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt",
+          "product_url": "https://tactileturn.com/products/bolts"
+        },
+        {
+          "name": "Bolt Action Back Piece – Bronze / Slim",
+          "url": "https://tactileturn.com/products/bolt-action-back-piece",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Back Piece",
+          "product_url": "https://tactileturn.com/products/bolt-action-back-piece"
+        },
+        {
+          "name": "Bolt Action Back Piece – Bronze / Standard",
+          "url": "https://tactileturn.com/products/bolt-action-back-piece",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Back Piece",
+          "product_url": "https://tactileturn.com/products/bolt-action-back-piece"
+        },
+        {
+          "name": "Bolt Action Back Piece – Copper / Slim",
+          "url": "https://tactileturn.com/products/bolt-action-back-piece",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Back Piece",
+          "product_url": "https://tactileturn.com/products/bolt-action-back-piece"
+        },
+        {
+          "name": "Bolt Action Back Piece – Copper / Standard",
+          "url": "https://tactileturn.com/products/bolt-action-back-piece",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Back Piece",
+          "product_url": "https://tactileturn.com/products/bolt-action-back-piece"
+        },
+        {
+          "name": "Bolt Action Back Piece – Stonewashed Titanium / Slim",
+          "url": "https://tactileturn.com/products/bolt-action-back-piece",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Back Piece",
+          "product_url": "https://tactileturn.com/products/bolt-action-back-piece"
+        },
+        {
+          "name": "Bolt Action Back Piece – Stonewashed Titanium / Standard",
+          "url": "https://tactileturn.com/products/bolt-action-back-piece",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Back Piece",
+          "product_url": "https://tactileturn.com/products/bolt-action-back-piece"
+        },
+        {
+          "name": "Bolt Action Back Piece – Titanium / Slim",
+          "url": "https://tactileturn.com/products/bolt-action-back-piece",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Back Piece",
+          "product_url": "https://tactileturn.com/products/bolt-action-back-piece"
+        },
+        {
+          "name": "Bolt Action Back Piece – Titanium / Standard",
+          "url": "https://tactileturn.com/products/bolt-action-back-piece",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Back Piece",
+          "product_url": "https://tactileturn.com/products/bolt-action-back-piece"
+        },
+        {
+          "name": "Bolt Action Back Piece – Titanium / Thick",
+          "url": "https://tactileturn.com/products/bolt-action-back-piece",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Back Piece",
+          "product_url": "https://tactileturn.com/products/bolt-action-back-piece"
+        },
+        {
+          "name": "Bolt Action Back Piece – Zirconium / Slim",
+          "url": "https://tactileturn.com/products/bolt-action-back-piece",
+          "price": {
+            "amount": 35,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Back Piece",
+          "product_url": "https://tactileturn.com/products/bolt-action-back-piece"
+        },
+        {
+          "name": "Bolt Action Back Piece – Zirconium / Standard",
+          "url": "https://tactileturn.com/products/bolt-action-back-piece",
+          "price": {
+            "amount": 35,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Back Piece",
+          "product_url": "https://tactileturn.com/products/bolt-action-back-piece"
+        },
+        {
+          "name": "Bolt Action Clip – DLC",
+          "url": "https://tactileturn.com/products/bolt-action-clip",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Clip",
+          "product_url": "https://tactileturn.com/products/bolt-action-clip"
+        },
+        {
+          "name": "Bolt Action Clip – Stainless Steel",
+          "url": "https://tactileturn.com/products/bolt-action-clip",
+          "price": {
+            "amount": 5,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Clip",
+          "product_url": "https://tactileturn.com/products/bolt-action-clip"
+        },
+        {
+          "name": "Bronze Bolt Action Pen – Short",
+          "url": "https://tactileturn.com/products/bronze-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Bronze Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/bronze-bolt-action-pen"
+        },
+        {
+          "name": "Bronze Bolt Action Pen – Standard",
+          "url": "https://tactileturn.com/products/bronze-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Bronze Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/bronze-bolt-action-pen"
+        },
+        {
+          "name": "Bronze Side Click Pen – Short",
+          "url": "https://tactileturn.com/products/bronze-side-click-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Bronze Side Click Pen",
+          "product_url": "https://tactileturn.com/products/bronze-side-click-pen"
+        },
+        {
+          "name": "Bronze Slim Bolt Action Pen – Short",
+          "url": "https://tactileturn.com/products/bronze-slim-bolt-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Bronze Slim Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/bronze-slim-bolt-action-pen"
+        },
+        {
+          "name": "Camo Bolt Action Pen – Desert / Short",
+          "url": "https://tactileturn.com/products/camo-bolt-action-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Camo Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/camo-bolt-action-pen"
+        },
+        {
+          "name": "Camo Bolt Action Pen – Desert / Standard",
+          "url": "https://tactileturn.com/products/camo-bolt-action-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Camo Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/camo-bolt-action-pen"
+        },
+        {
+          "name": "Camo Side Click Pen – Desert / Short",
+          "url": "https://tactileturn.com/products/camo-side-click-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Camo Side Click Pen",
+          "product_url": "https://tactileturn.com/products/camo-side-click-pen"
+        },
+        {
+          "name": "Camo Side Click Pen – Desert / Standard",
+          "url": "https://tactileturn.com/products/camo-side-click-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Camo Side Click Pen",
+          "product_url": "https://tactileturn.com/products/camo-side-click-pen"
+        },
+        {
+          "name": "Camo Side Click Pen – Space / Short",
+          "url": "https://tactileturn.com/products/camo-side-click-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Camo Side Click Pen",
+          "product_url": "https://tactileturn.com/products/camo-side-click-pen"
+        },
+        {
+          "name": "Clip Action Grab Bag [Short] – CAS10",
+          "url": "https://tactileturn.com/products/clip-action-grab-bag-short",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Clip Action Grab Bag [Short]",
+          "product_url": "https://tactileturn.com/products/clip-action-grab-bag-short"
+        },
+        {
+          "name": "Clip Action Grab Bag [Short] – CAS36",
+          "url": "https://tactileturn.com/products/clip-action-grab-bag-short",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Clip Action Grab Bag [Short]",
+          "product_url": "https://tactileturn.com/products/clip-action-grab-bag-short"
+        },
+        {
+          "name": "Clip Action Grab Bag [Standard] – CA14",
+          "url": "https://tactileturn.com/products/clip-action-grab-bag",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Clip Action Grab Bag [Standard]",
+          "product_url": "https://tactileturn.com/products/clip-action-grab-bag"
+        },
+        {
+          "name": "Clip Action Grab Bag [Standard] – CA18",
+          "url": "https://tactileturn.com/products/clip-action-grab-bag",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Clip Action Grab Bag [Standard]",
+          "product_url": "https://tactileturn.com/products/clip-action-grab-bag"
+        },
+        {
+          "name": "Clip Action Grab Bag [Standard] – CA34",
+          "url": "https://tactileturn.com/products/clip-action-grab-bag",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Clip Action Grab Bag [Standard]",
+          "product_url": "https://tactileturn.com/products/clip-action-grab-bag"
+        },
+        {
+          "name": "Clip Action Pen – DLC / Short",
+          "url": "https://tactileturn.com/products/clip-action-pen",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Clip Action Pen",
+          "product_url": "https://tactileturn.com/products/clip-action-pen"
+        },
+        {
+          "name": "Clip Action Pen – DLC / Standard",
+          "url": "https://tactileturn.com/products/clip-action-pen",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Clip Action Pen",
+          "product_url": "https://tactileturn.com/products/clip-action-pen"
+        },
+        {
+          "name": "Clip Action Pen – Machined / Short",
+          "url": "https://tactileturn.com/products/clip-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Clip Action Pen",
+          "product_url": "https://tactileturn.com/products/clip-action-pen"
+        },
+        {
+          "name": "Clip Action Pen – Stonewashed / Short",
+          "url": "https://tactileturn.com/products/clip-action-pen",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Clip Action Pen",
+          "product_url": "https://tactileturn.com/products/clip-action-pen"
+        },
+        {
+          "name": "Clip Action Pen – Stonewashed / Standard",
+          "url": "https://tactileturn.com/products/clip-action-pen",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Clip Action Pen",
+          "product_url": "https://tactileturn.com/products/clip-action-pen"
+        },
+        {
+          "name": "Clip Action Titanium Damascus Clip",
+          "url": "https://tactileturn.com/products/clip-action-titanium-damascus-clip",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Clip Action Titanium Damascus Clip",
+          "product_url": "https://tactileturn.com/products/clip-action-titanium-damascus-clip"
+        },
+        {
+          "name": "Clip Engraving",
+          "url": "https://tactileturn.com/products/clip-engraving",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Clip Engraving",
+          "product_url": "https://tactileturn.com/products/clip-engraving"
+        },
+        {
+          "name": "Copper Bolt Action Pen – Short",
+          "url": "https://tactileturn.com/products/copper-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Copper Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/copper-bolt-action-pen"
+        },
+        {
+          "name": "Copper Bolt Action Pen – Standard",
+          "url": "https://tactileturn.com/products/copper-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Copper Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/copper-bolt-action-pen"
+        },
+        {
+          "name": "Copper Side Click Pen – Standard",
+          "url": "https://tactileturn.com/products/copper-side-click-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Copper Side Click Pen",
+          "product_url": "https://tactileturn.com/products/copper-side-click-pen"
+        },
+        {
+          "name": "Copper Slim Bolt Action Pen – Short",
+          "url": "https://tactileturn.com/products/copper-slim-bolt-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Copper Slim Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/copper-slim-bolt-action-pen"
+        },
+        {
+          "name": "Eco Brass Bolt Action Pen – Short",
+          "url": "https://tactileturn.com/products/eco-brass-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Eco Brass Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/eco-brass-bolt-action-pen"
+        },
+        {
+          "name": "Eco Brass Bolt Action Pen – Standard",
+          "url": "https://tactileturn.com/products/eco-brass-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Eco Brass Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/eco-brass-bolt-action-pen"
+        },
+        {
+          "name": "Extra Lead – 0.5mm",
+          "url": "https://tactileturn.com/products/extra-lead",
+          "price": {
+            "amount": 2,
+            "currency": "USD"
+          },
+          "product": "Extra Lead",
+          "product_url": "https://tactileturn.com/products/extra-lead"
+        },
+        {
+          "name": "Extra Lead – 0.7mm",
+          "url": "https://tactileturn.com/products/extra-lead",
+          "price": {
+            "amount": 2,
+            "currency": "USD"
+          },
+          "product": "Extra Lead",
+          "product_url": "https://tactileturn.com/products/extra-lead"
+        },
+        {
+          "name": "Extraterrestrial Smooth Operator Parts – Green / Back",
+          "url": "https://tactileturn.com/products/extraterrestrial-smooth-operator-parts",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Extraterrestrial Smooth Operator Parts",
+          "product_url": "https://tactileturn.com/products/extraterrestrial-smooth-operator-parts"
+        },
+        {
+          "name": "Gift Card – $10.00 USD",
+          "url": "https://tactileturn.com/products/gift-card",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Gift Card",
+          "product_url": "https://tactileturn.com/products/gift-card"
+        },
+        {
+          "name": "Gift Card – $100.00 USD",
+          "url": "https://tactileturn.com/products/gift-card",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Gift Card",
+          "product_url": "https://tactileturn.com/products/gift-card"
+        },
+        {
+          "name": "Gift Card – $150.00 USD",
+          "url": "https://tactileturn.com/products/gift-card",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Gift Card",
+          "product_url": "https://tactileturn.com/products/gift-card"
+        },
+        {
+          "name": "Gift Card – $200.00 USD",
+          "url": "https://tactileturn.com/products/gift-card",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Gift Card",
+          "product_url": "https://tactileturn.com/products/gift-card"
+        },
+        {
+          "name": "Gift Card – $25.00 USD",
+          "url": "https://tactileturn.com/products/gift-card",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Gift Card",
+          "product_url": "https://tactileturn.com/products/gift-card"
+        },
+        {
+          "name": "Gift Card – $250.00 USD",
+          "url": "https://tactileturn.com/products/gift-card",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Gift Card",
+          "product_url": "https://tactileturn.com/products/gift-card"
+        },
+        {
+          "name": "Gift Card – $300.00 USD",
+          "url": "https://tactileturn.com/products/gift-card",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Gift Card",
+          "product_url": "https://tactileturn.com/products/gift-card"
+        },
+        {
+          "name": "Gift Card – $50.00 USD",
+          "url": "https://tactileturn.com/products/gift-card",
+          "price": {
+            "amount": 50,
+            "currency": "USD"
+          },
+          "product": "Gift Card",
+          "product_url": "https://tactileturn.com/products/gift-card"
+        },
+        {
+          "name": "It Just Feels Right Pocket T-Shirt – Blue / Red / S",
+          "url": "https://tactileturn.com/products/it-just-feels-right-pocket-t-shirt",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "It Just Feels Right Pocket T-Shirt",
+          "product_url": "https://tactileturn.com/products/it-just-feels-right-pocket-t-shirt"
+        },
+        {
+          "name": "It Just Feels Right Pocket T-Shirt – Green / Yellow / S",
+          "url": "https://tactileturn.com/products/it-just-feels-right-pocket-t-shirt",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "It Just Feels Right Pocket T-Shirt",
+          "product_url": "https://tactileturn.com/products/it-just-feels-right-pocket-t-shirt"
+        },
+        {
+          "name": "Knurled Smooth Operator Fronts – DLC / Short",
+          "url": "https://tactileturn.com/products/knurled-smooth-operator-fronts",
+          "price": {
+            "amount": 50,
+            "currency": "USD"
+          },
+          "product": "Knurled Smooth Operator Fronts",
+          "product_url": "https://tactileturn.com/products/knurled-smooth-operator-fronts"
+        },
+        {
+          "name": "Knurled Smooth Operator Fronts – DLC / Standard",
+          "url": "https://tactileturn.com/products/knurled-smooth-operator-fronts",
+          "price": {
+            "amount": 50,
+            "currency": "USD"
+          },
+          "product": "Knurled Smooth Operator Fronts",
+          "product_url": "https://tactileturn.com/products/knurled-smooth-operator-fronts"
+        },
+        {
+          "name": "Knurled Smooth Operator Fronts – Stonewashed / Short",
+          "url": "https://tactileturn.com/products/knurled-smooth-operator-fronts",
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "Knurled Smooth Operator Fronts",
+          "product_url": "https://tactileturn.com/products/knurled-smooth-operator-fronts"
+        },
+        {
+          "name": "Knurled Smooth Operator Fronts – Stonewashed / Standard",
+          "url": "https://tactileturn.com/products/knurled-smooth-operator-fronts",
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "Knurled Smooth Operator Fronts",
+          "product_url": "https://tactileturn.com/products/knurled-smooth-operator-fronts"
+        },
+        {
+          "name": "Lanyard Bead – Bronze",
+          "url": "https://tactileturn.com/products/lanyard-bead",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Lanyard Bead",
+          "product_url": "https://tactileturn.com/products/lanyard-bead"
+        },
+        {
+          "name": "Lanyard Bead – Copper",
+          "url": "https://tactileturn.com/products/lanyard-bead",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Lanyard Bead",
+          "product_url": "https://tactileturn.com/products/lanyard-bead"
+        },
+        {
+          "name": "Lanyard Bead – Titanium",
+          "url": "https://tactileturn.com/products/lanyard-bead",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Lanyard Bead",
+          "product_url": "https://tactileturn.com/products/lanyard-bead"
+        },
+        {
+          "name": "Lanyard Bead – Titanium Damascus",
+          "url": "https://tactileturn.com/products/lanyard-bead",
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "Lanyard Bead",
+          "product_url": "https://tactileturn.com/products/lanyard-bead"
+        },
+        {
+          "name": "Lanyard Bead – Ultem",
+          "url": "https://tactileturn.com/products/lanyard-bead",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Lanyard Bead",
+          "product_url": "https://tactileturn.com/products/lanyard-bead"
+        },
+        {
+          "name": "Lanyard Bead – Ultem [ALT]",
+          "url": "https://tactileturn.com/products/lanyard-bead",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Lanyard Bead",
+          "product_url": "https://tactileturn.com/products/lanyard-bead"
+        },
+        {
+          "name": "Lanyard Bead – Zirconium",
+          "url": "https://tactileturn.com/products/lanyard-bead",
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          },
+          "product": "Lanyard Bead",
+          "product_url": "https://tactileturn.com/products/lanyard-bead"
+        },
+        {
+          "name": "Made in Texas T-Shirt – S",
+          "url": "https://tactileturn.com/products/made-in-texas-t-shirt",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Made in Texas T-Shirt",
+          "product_url": "https://tactileturn.com/products/made-in-texas-t-shirt"
+        },
+        {
+          "name": "Mechanism for Pencil – 0.5mm",
+          "url": "https://tactileturn.com/products/mechanism-for-pencil",
+          "price": {
+            "amount": 6,
+            "currency": "USD"
+          },
+          "product": "Mechanism for Pencil",
+          "product_url": "https://tactileturn.com/products/mechanism-for-pencil"
+        },
+        {
+          "name": "Mechanism for Pencil – 0.7mm",
+          "url": "https://tactileturn.com/products/mechanism-for-pencil",
+          "price": {
+            "amount": 6,
+            "currency": "USD"
+          },
+          "product": "Mechanism for Pencil",
+          "product_url": "https://tactileturn.com/products/mechanism-for-pencil"
+        },
+        {
+          "name": "Milled Titanium Clip – DLC",
+          "url": "https://tactileturn.com/products/milled-titanium-clip",
+          "price": {
+            "amount": 49,
+            "currency": "USD"
+          },
+          "product": "Milled Titanium Clip",
+          "product_url": "https://tactileturn.com/products/milled-titanium-clip"
+        },
+        {
+          "name": "Milled Titanium Clip – Titanium",
+          "url": "https://tactileturn.com/products/milled-titanium-clip",
+          "price": {
+            "amount": 39,
+            "currency": "USD"
+          },
+          "product": "Milled Titanium Clip",
+          "product_url": "https://tactileturn.com/products/milled-titanium-clip"
+        },
+        {
+          "name": "O-Ring 5 Pack – Slim",
+          "url": "https://tactileturn.com/products/o-ring-5-pack",
+          "price": {
+            "amount": 0.5,
+            "currency": "USD"
+          },
+          "product": "O-Ring 5 Pack",
+          "product_url": "https://tactileturn.com/products/o-ring-5-pack"
+        },
+        {
+          "name": "O-Ring 5 Pack – Standard",
+          "url": "https://tactileturn.com/products/o-ring-5-pack",
+          "price": {
+            "amount": 0.5,
+            "currency": "USD"
+          },
+          "product": "O-Ring 5 Pack",
+          "product_url": "https://tactileturn.com/products/o-ring-5-pack"
+        },
+        {
+          "name": "Parker-Style Refill Adapter",
+          "url": "https://tactileturn.com/products/adapter-to-be-able-to-use-parker-style-refills",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Parker-Style Refill Adapter",
+          "product_url": "https://tactileturn.com/products/adapter-to-be-able-to-use-parker-style-refills"
+        },
+        {
+          "name": "Pilot G2 Mini Ink Refill 0.7mm",
+          "url": "https://tactileturn.com/products/pilot-g2-mini-refill-0-7mm",
+          "price": {
+            "amount": 3,
+            "currency": "USD"
+          },
+          "product": "Pilot G2 Mini Ink Refill 0.7mm",
+          "product_url": "https://tactileturn.com/products/pilot-g2-mini-refill-0-7mm"
+        },
+        {
+          "name": "Precision Machining T-Shirt – White / Black / S",
+          "url": "https://tactileturn.com/products/precision-machining-t-shirt",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Precision Machining T-Shirt",
+          "product_url": "https://tactileturn.com/products/precision-machining-t-shirt"
+        },
+        {
+          "name": "Repair / Warranty Services",
+          "url": "https://tactileturn.com/products/repair-warranty-services",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Repair / Warranty Services",
+          "product_url": "https://tactileturn.com/products/repair-warranty-services"
+        },
+        {
+          "name": "Schmidt Easy Flow 9000 Ink Refill",
+          "url": "https://tactileturn.com/products/schmidt-easy-flow-9000-refill",
+          "price": {
+            "amount": 3,
+            "currency": "USD"
+          },
+          "product": "Schmidt Easy Flow 9000 Ink Refill",
+          "product_url": "https://tactileturn.com/products/schmidt-easy-flow-9000-refill"
+        },
+        {
+          "name": "Slim Side Click Pen – Copper / Standard [5.8\"]",
+          "url": "https://tactileturn.com/products/slim-side-click-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Slim Side Click Pen",
+          "product_url": "https://tactileturn.com/products/slim-side-click-pen"
+        },
+        {
+          "name": "Slim Switch Pen – Stonewashed / Short",
+          "url": "https://tactileturn.com/products/slim-switch-pen",
+          "price": {
+            "amount": 169,
+            "currency": "USD"
+          },
+          "product": "Slim Switch Pen",
+          "product_url": "https://tactileturn.com/products/slim-switch-pen"
+        },
+        {
+          "name": "Slim Switch Pen – Stonewashed / Standard",
+          "url": "https://tactileturn.com/products/slim-switch-pen",
+          "price": {
+            "amount": 169,
+            "currency": "USD"
+          },
+          "product": "Slim Switch Pen",
+          "product_url": "https://tactileturn.com/products/slim-switch-pen"
+        },
+        {
+          "name": "Spring for Short Sizes",
+          "url": "https://tactileturn.com/products/slider-and-shaker-spring",
+          "price": {
+            "amount": 0.5,
+            "currency": "USD"
+          },
+          "product": "Spring for Short Sizes",
+          "product_url": "https://tactileturn.com/products/slider-and-shaker-spring"
+        },
+        {
+          "name": "Spring for Standard and Mini Sizes",
+          "url": "https://tactileturn.com/products/glider-and-mover-spring",
+          "price": {
+            "amount": 0.5,
+            "currency": "USD"
+          },
+          "product": "Spring for Standard and Mini Sizes",
+          "product_url": "https://tactileturn.com/products/glider-and-mover-spring"
+        },
+        {
+          "name": "Switch Pen – DLC / Short",
+          "url": "https://tactileturn.com/products/switch",
+          "price": {
+            "amount": 209,
+            "currency": "USD"
+          },
+          "product": "Switch Pen",
+          "product_url": "https://tactileturn.com/products/switch"
+        },
+        {
+          "name": "Switch Pen – Machined / Short",
+          "url": "https://tactileturn.com/products/switch",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Switch Pen",
+          "product_url": "https://tactileturn.com/products/switch"
+        },
+        {
+          "name": "Switch Pen – Machined / Standard",
+          "url": "https://tactileturn.com/products/switch",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Switch Pen",
+          "product_url": "https://tactileturn.com/products/switch"
+        },
+        {
+          "name": "Switch Pen – Stonewashed / Short",
+          "url": "https://tactileturn.com/products/switch",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Switch Pen",
+          "product_url": "https://tactileturn.com/products/switch"
+        },
+        {
+          "name": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
+          "url": "https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen",
+          "price": {
+            "amount": 159,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen"
+        },
+        {
+          "name": "Titanium Bolt Action Pen – DLC / Short",
+          "url": "https://tactileturn.com/products/bolt-action-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Titanium Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/bolt-action-pen"
+        },
+        {
+          "name": "Titanium Bolt Action Pen – DLC / Standard",
+          "url": "https://tactileturn.com/products/bolt-action-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Titanium Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/bolt-action-pen"
+        },
+        {
+          "name": "Titanium Bolt Action Pen – Machined / Short",
+          "url": "https://tactileturn.com/products/bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Titanium Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/bolt-action-pen"
+        },
+        {
+          "name": "Titanium Bolt Action Pen – Machined / Standard",
+          "url": "https://tactileturn.com/products/bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Titanium Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/bolt-action-pen"
+        },
+        {
+          "name": "Titanium Damascus Bolt – Bolt Action",
+          "url": "https://tactileturn.com/products/titanium-damascus-bolt",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Titanium Damascus Bolt",
+          "product_url": "https://tactileturn.com/products/titanium-damascus-bolt"
+        },
+        {
+          "name": "Titanium Damascus Bolt – Slim Bolt Action",
+          "url": "https://tactileturn.com/products/titanium-damascus-bolt",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Titanium Damascus Bolt",
+          "product_url": "https://tactileturn.com/products/titanium-damascus-bolt"
+        },
+        {
+          "name": "Titanium Damascus Clip",
+          "url": "https://tactileturn.com/products/titanium-damascus-clip",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Titanium Damascus Clip",
+          "product_url": "https://tactileturn.com/products/titanium-damascus-clip"
+        },
+        {
+          "name": "Titanium Nitride + DLC Switch Pen",
+          "url": "https://tactileturn.com/products/titanium-nitride-dlc-switch-pen",
+          "price": {
+            "amount": 209,
+            "currency": "USD"
+          },
+          "product": "Titanium Nitride + DLC Switch Pen",
+          "product_url": "https://tactileturn.com/products/titanium-nitride-dlc-switch-pen"
+        },
+        {
+          "name": "Titanium Nitride Smooth Operator Parts – Bolt",
+          "url": "https://tactileturn.com/products/titanium-nitride-smooth-operator-parts",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Titanium Nitride Smooth Operator Parts",
+          "product_url": "https://tactileturn.com/products/titanium-nitride-smooth-operator-parts"
+        },
+        {
+          "name": "Titanium Nitride Smooth Operator Parts – Clip",
+          "url": "https://tactileturn.com/products/titanium-nitride-smooth-operator-parts",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Titanium Nitride Smooth Operator Parts",
+          "product_url": "https://tactileturn.com/products/titanium-nitride-smooth-operator-parts"
+        },
+        {
+          "name": "Titanium Side Click Pen – DLC / Short",
+          "url": "https://tactileturn.com/products/side-click-pen",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Titanium Side Click Pen",
+          "product_url": "https://tactileturn.com/products/side-click-pen"
+        },
+        {
+          "name": "Titanium Side Click Pen – Machined / Mini",
+          "url": "https://tactileturn.com/products/side-click-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Titanium Side Click Pen",
+          "product_url": "https://tactileturn.com/products/side-click-pen"
+        },
+        {
+          "name": "Titanium Side Click Pen – Machined / Short",
+          "url": "https://tactileturn.com/products/side-click-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Titanium Side Click Pen",
+          "product_url": "https://tactileturn.com/products/side-click-pen"
+        },
+        {
+          "name": "Titanium Side Click Pen – Machined / Standard",
+          "url": "https://tactileturn.com/products/side-click-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Titanium Side Click Pen",
+          "product_url": "https://tactileturn.com/products/side-click-pen"
+        },
+        {
+          "name": "Titanium Side Click Pen – Stonewashed / Mini",
+          "url": "https://tactileturn.com/products/side-click-pen",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Titanium Side Click Pen",
+          "product_url": "https://tactileturn.com/products/side-click-pen"
+        },
+        {
+          "name": "Titanium Slim Bolt Action Pen – DLC / Short",
+          "url": "https://tactileturn.com/products/slim-bolt-action-pen",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Titanium Slim Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/slim-bolt-action-pen"
+        },
+        {
+          "name": "Titanium Slim Bolt Action Pen – DLC / Standard",
+          "url": "https://tactileturn.com/products/slim-bolt-action-pen",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Titanium Slim Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/slim-bolt-action-pen"
+        },
+        {
+          "name": "Titanium Slim Bolt Action Pen – Machined / Short",
+          "url": "https://tactileturn.com/products/slim-bolt-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Titanium Slim Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/slim-bolt-action-pen"
+        },
+        {
+          "name": "Toggle Switch – Bronze / Slim",
+          "url": "https://tactileturn.com/products/toggle-switch",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Toggle Switch",
+          "product_url": "https://tactileturn.com/products/toggle-switch"
+        },
+        {
+          "name": "Toggle Switch – Bronze / Standard",
+          "url": "https://tactileturn.com/products/toggle-switch",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Toggle Switch",
+          "product_url": "https://tactileturn.com/products/toggle-switch"
+        },
+        {
+          "name": "Toggle Switch – Stainless Steel / Slim",
+          "url": "https://tactileturn.com/products/toggle-switch",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Toggle Switch",
+          "product_url": "https://tactileturn.com/products/toggle-switch"
+        },
+        {
+          "name": "Toggle Switch – Stainless Steel / Standard",
+          "url": "https://tactileturn.com/products/toggle-switch",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Toggle Switch",
+          "product_url": "https://tactileturn.com/products/toggle-switch"
+        },
+        {
+          "name": "USA Manufacturing T-Shirt – Black / S",
+          "url": "https://tactileturn.com/products/usa-manufacturing-t-shirt",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "USA Manufacturing T-Shirt",
+          "product_url": "https://tactileturn.com/products/usa-manufacturing-t-shirt"
+        }
+      ]
+    },
+    "karas-pen-co": {
+      "label": "Karas Pen Co",
+      "maker_slug": "karas-pen-co",
+      "url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "short": "KPC",
+      "short_label": "KPC",
+      "changed_at": "2026-12-10T15:51:46.320Z",
+      "in_stock": 127,
+      "total": 190,
+      "items": [
+        {
+          "name": "250 (#6) Bock Fountain Pen Nibs",
+          "url": "https://karaskustoms.com/products/250-6-bock-fountain-pen-nibs",
+          "price": {
+            "amount": 27.5,
+            "currency": "USD"
+          },
+          "product": "250 (#6) Bock Fountain Pen Nibs",
+          "product_url": "https://karaskustoms.com/products/250-6-bock-fountain-pen-nibs"
+        },
+        {
+          "name": "Bankers \"Illuminated\" Dragonskin Bolt – Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Bankers \"Illuminated\" Dragonskin Bolt",
+          "product_url": "https://karaskustoms.com/products/bankers-illuminated-bolt"
+        },
+        {
+          "name": "Bankers \"Illuminated\" Dragonskin Bolt – Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Bankers \"Illuminated\" Dragonskin Bolt",
+          "product_url": "https://karaskustoms.com/products/bankers-illuminated-bolt"
+        },
+        {
+          "name": "Bankers \"Illuminated\" Dragonskin Pocket Modal – Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Bankers \"Illuminated\" Dragonskin Pocket Modal",
+          "product_url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release"
+        },
+        {
+          "name": "Bankers \"Illuminated\" Dragonskin Pocket Modal – Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Bankers \"Illuminated\" Dragonskin Pocket Modal",
+          "product_url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release"
+        },
+        {
+          "name": "Bankers \"Illuminated\" Dragonskin Pocket Modal – Schmidt P8216 - Black",
+          "url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Bankers \"Illuminated\" Dragonskin Pocket Modal",
+          "product_url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release"
+        },
+        {
+          "name": "Black Bolt Pen – Dragonskin - Black / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Dragonskin - Black / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Dragonskin - Black / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Fluted - Black / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Fluted - Black / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Fluted - Black / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Fluted - Black / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Mk II (Frag) - Black / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Mk II (Frag) - Black / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Mk II (Frag) - Black / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Mk II (Frag) - Black / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Smooth - Black / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Smooth - Black / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Smooth - Black / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Bolt Pen – Smooth - Black / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/black-bolt-rollerball-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Black Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/black-bolt-rollerball-pen"
+        },
+        {
+          "name": "Black Modal Pen – Smooth - Black / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Black Modal Pen",
+          "product_url": "https://karaskustoms.com/products/black-modal-pen"
+        },
+        {
+          "name": "Black Modal Pen – Smooth - Black / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Black Modal Pen",
+          "product_url": "https://karaskustoms.com/products/black-modal-pen"
+        },
+        {
+          "name": "Black Modal Pen – Smooth - Black / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/black-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Black Modal Pen",
+          "product_url": "https://karaskustoms.com/products/black-modal-pen"
+        },
+        {
+          "name": "Black Modal Pen – Smooth - Black / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/black-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Black Modal Pen",
+          "product_url": "https://karaskustoms.com/products/black-modal-pen"
+        },
+        {
+          "name": "Black Widow Pocket Modal Special Release",
+          "url": "https://karaskustoms.com/products/black-widow-pocket-modal-special-release",
+          "price": {
+            "amount": 80,
+            "currency": "USD"
+          },
+          "product": "Black Widow Pocket Modal Special Release",
+          "product_url": "https://karaskustoms.com/products/black-widow-pocket-modal-special-release"
+        },
+        {
+          "name": "Blue Bolt Pen – Dragonskin - Blue / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/blue-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Blue Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/blue-bolt-pen"
+        },
+        {
+          "name": "Blue Bolt Pen – Dragonskin - Blue / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/blue-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Blue Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/blue-bolt-pen"
+        },
+        {
+          "name": "Blue Bolt Pen – Fluted - Blue / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/blue-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Blue Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/blue-bolt-pen"
+        },
+        {
+          "name": "Blue Bolt Pen – Mk II (Frag) - Blue / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/blue-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Blue Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/blue-bolt-pen"
+        },
+        {
+          "name": "Blue Bolt Pen – Smooth - Blue / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/blue-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Blue Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/blue-bolt-pen"
+        },
+        {
+          "name": "Blue Bolt Pen – Smooth - Blue / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/blue-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Blue Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/blue-bolt-pen"
+        },
+        {
+          "name": "Blueberry Vertex Fountain Pen Day Special Release",
+          "url": "https://karaskustoms.com/products/blueberry-vertex-fountain-pen-special-release",
+          "price": {
+            "amount": 105,
+            "currency": "USD"
+          },
+          "product": "Blueberry Vertex Fountain Pen Day Special Release",
+          "product_url": "https://karaskustoms.com/products/blueberry-vertex-fountain-pen-special-release"
+        },
+        {
+          "name": "Bolt Conversion Kit, Parker Style",
+          "url": "https://karaskustoms.com/products/bolt-v2-conversion-kit-parker-style",
+          "price": {
+            "amount": 7.5,
+            "currency": "USD"
+          },
+          "product": "Bolt Conversion Kit, Parker Style",
+          "product_url": "https://karaskustoms.com/products/bolt-v2-conversion-kit-parker-style"
+        },
+        {
+          "name": "Bolt Conversion Kit, Pilot G2 Style",
+          "url": "https://karaskustoms.com/products/bolt-conversion-kit-pilot-g2-style",
+          "price": {
+            "amount": 5,
+            "currency": "USD"
+          },
+          "product": "Bolt Conversion Kit, Pilot G2 Style",
+          "product_url": "https://karaskustoms.com/products/bolt-conversion-kit-pilot-g2-style"
+        },
+        {
+          "name": "Brass Bolt – Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/brass-bolt-qb",
+          "price": {
+            "amount": 90,
+            "currency": "USD"
+          },
+          "product": "Brass Bolt",
+          "product_url": "https://karaskustoms.com/products/brass-bolt-qb"
+        },
+        {
+          "name": "Cerakote & Copper Retrakt Limited Releases – Aztec Teal",
+          "url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+          "price": {
+            "amount": 90,
+            "currency": "USD"
+          },
+          "product": "Cerakote & Copper Retrakt Limited Releases",
+          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy"
+        },
+        {
+          "name": "Cerakote & Copper Retrakt Limited Releases – Liberty Blue",
+          "url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+          "price": {
+            "amount": 90,
+            "currency": "USD"
+          },
+          "product": "Cerakote & Copper Retrakt Limited Releases",
+          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy"
+        },
+        {
+          "name": "Cerakote & Copper Retrakt Limited Releases – Mardi Gras",
+          "url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+          "price": {
+            "amount": 90,
+            "currency": "USD"
+          },
+          "product": "Cerakote & Copper Retrakt Limited Releases",
+          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy"
+        },
+        {
+          "name": "Cerakote & Copper Retrakt Limited Releases – SIG® PINK",
+          "url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+          "price": {
+            "amount": 90,
+            "currency": "USD"
+          },
+          "product": "Cerakote & Copper Retrakt Limited Releases",
+          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy"
+        },
+        {
+          "name": "Creme Caramel Vertex Fountain Pen Day Special Release",
+          "url": "https://karaskustoms.com/products/creme-caramel-vertex-fountain-pen-day-special-release",
+          "price": {
+            "amount": 160,
+            "currency": "USD"
+          },
+          "product": "Creme Caramel Vertex Fountain Pen Day Special Release",
+          "product_url": "https://karaskustoms.com/products/creme-caramel-vertex-fountain-pen-day-special-release"
+        },
+        {
+          "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Aztec Teal",
+          "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+        },
+        {
+          "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Bright Purple",
+          "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+        },
+        {
+          "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Habanero Red",
+          "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+        },
+        {
+          "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Mardi Gras",
+          "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+        },
+        {
+          "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Ridgeway Blue",
+          "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "price": {
+            "amount": 65,
+            "currency": "USD"
+          },
+          "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+        },
+        {
+          "name": "Green Apple Vertex Fountain Pen Day Special Release",
+          "url": "https://karaskustoms.com/products/green-apple-vertex-fountain-pen-day-special-release",
+          "price": {
+            "amount": 105,
+            "currency": "USD"
+          },
+          "product": "Green Apple Vertex Fountain Pen Day Special Release",
+          "product_url": "https://karaskustoms.com/products/green-apple-vertex-fountain-pen-day-special-release"
+        },
+        {
+          "name": "INK fountain pen grips – Black Anodized Aluminum",
+          "url": "https://karaskustoms.com/products/ink-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "INK fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/ink-fountain-pen-grips"
+        },
+        {
+          "name": "INK fountain pen grips – Brass",
+          "url": "https://karaskustoms.com/products/ink-fountain-pen-grips",
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          },
+          "product": "INK fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/ink-fountain-pen-grips"
+        },
+        {
+          "name": "INK fountain pen grips – Copper",
+          "url": "https://karaskustoms.com/products/ink-fountain-pen-grips",
+          "price": {
+            "amount": 35,
+            "currency": "USD"
+          },
+          "product": "INK fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/ink-fountain-pen-grips"
+        },
+        {
+          "name": "INK fountain pen grips – Silver Anodized Aluminum",
+          "url": "https://karaskustoms.com/products/ink-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "INK fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/ink-fountain-pen-grips"
+        },
+        {
+          "name": "INK fountain pen grips – Tumbled Raw Aluminum",
+          "url": "https://karaskustoms.com/products/ink-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "INK fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/ink-fountain-pen-grips"
+        },
+        {
+          "name": "Neon Pumpkin Decograph Cerakote Limited Release",
+          "url": "https://karaskustoms.com/products/neon-pumpkin-decograph-cerakote-release",
+          "price": {
+            "amount": 155,
+            "currency": "USD"
+          },
+          "product": "Neon Pumpkin Decograph Cerakote Limited Release",
+          "product_url": "https://karaskustoms.com/products/neon-pumpkin-decograph-cerakote-release"
+        },
+        {
+          "name": "Neon Pumpkin Dragonskin Cerakote EDK Limited Release",
+          "url": "https://karaskustoms.com/products/neon-pumpkin-dragonskin-cerakote-edk-limited-release",
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "Neon Pumpkin Dragonskin Cerakote EDK Limited Release",
+          "product_url": "https://karaskustoms.com/products/neon-pumpkin-dragonskin-cerakote-edk-limited-release"
+        },
+        {
+          "name": "Neon Pumpkin INK Cerakote Limited Release",
+          "url": "https://karaskustoms.com/products/neon-pumpkin-ink-fountain-pen-cerakote-release",
+          "price": {
+            "amount": 140,
+            "currency": "USD"
+          },
+          "product": "Neon Pumpkin INK Cerakote Limited Release",
+          "product_url": "https://karaskustoms.com/products/neon-pumpkin-ink-fountain-pen-cerakote-release"
+        },
+        {
+          "name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Olive & Black Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release"
+        },
+        {
+          "name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Olive & Black Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release"
+        },
+        {
+          "name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Olive & Black Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release"
+        },
+        {
+          "name": "Olive & Black Modal Pen Special Release – Mk II (Frag) - Olive / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Olive & Black Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release"
+        },
+        {
+          "name": "Parker Style Springs - 5 Pack",
+          "url": "https://karaskustoms.com/products/parker-style-spring-pack-5-pack",
+          "price": {
+            "amount": 5,
+            "currency": "USD"
+          },
+          "product": "Parker Style Springs - 5 Pack",
+          "product_url": "https://karaskustoms.com/products/parker-style-spring-pack-5-pack"
+        },
+        {
+          "name": "Petrified Vertex Special Release",
+          "url": "https://karaskustoms.com/products/petrified-vertex-special-release",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Petrified Vertex Special Release",
+          "product_url": "https://karaskustoms.com/products/petrified-vertex-special-release"
+        },
+        {
+          "name": "Pilot G2 Springs - 5 Pack",
+          "url": "https://karaskustoms.com/products/pilot-g2-springs-5-pack",
+          "price": {
+            "amount": 5,
+            "currency": "USD"
+          },
+          "product": "Pilot G2 Springs - 5 Pack",
+          "product_url": "https://karaskustoms.com/products/pilot-g2-springs-5-pack"
+        },
+        {
+          "name": "Polished Aluminum CUBE Pen Holder",
+          "url": "https://karaskustoms.com/products/polished-aluminum-cube-pen-holder",
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "Polished Aluminum CUBE Pen Holder",
+          "product_url": "https://karaskustoms.com/products/polished-aluminum-cube-pen-holder"
+        },
+        {
+          "name": "Polycarbonate Vertex fountain pen grips – Dark Green",
+          "url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Polycarbonate Vertex fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips"
+        },
+        {
+          "name": "Polycarbonate Vertex fountain pen grips – Light Green (Coke Bottle)",
+          "url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Polycarbonate Vertex fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips"
+        },
+        {
+          "name": "Polycarbonate Vertex fountain pen grips – Mint",
+          "url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Polycarbonate Vertex fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips"
+        },
+        {
+          "name": "Polycarbonate Vertex fountain pen grips – Orange",
+          "url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Polycarbonate Vertex fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips"
+        },
+        {
+          "name": "Polycarbonate Vertex fountain pen grips – Pink",
+          "url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Polycarbonate Vertex fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips"
+        },
+        {
+          "name": "Polycarbonate Vertex fountain pen grips – Purple",
+          "url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Polycarbonate Vertex fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips"
+        },
+        {
+          "name": "Polycarbonate Vertex fountain pen grips – Red",
+          "url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Polycarbonate Vertex fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips"
+        },
+        {
+          "name": "Polycarbonate Vertex fountain pen grips – Smoke",
+          "url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Polycarbonate Vertex fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips"
+        },
+        {
+          "name": "Polycarbonate Vertex fountain pen grips – Teal",
+          "url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Polycarbonate Vertex fountain pen grips",
+          "product_url": "https://karaskustoms.com/products/polycarbonate-vertex-fountain-pen-grips"
+        },
+        {
+          "name": "Prospector Dragonskin Pocket Modal Special Release – Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/prospector-dragonskin-pocket-modal-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Prospector Dragonskin Pocket Modal Special Release",
+          "product_url": "https://karaskustoms.com/products/prospector-dragonskin-pocket-modal-special-release"
+        },
+        {
+          "name": "Prospector Dragonskin Pocket Modal Special Release – Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/prospector-dragonskin-pocket-modal-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Prospector Dragonskin Pocket Modal Special Release",
+          "product_url": "https://karaskustoms.com/products/prospector-dragonskin-pocket-modal-special-release"
+        },
+        {
+          "name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Prospector Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
+        },
+        {
+          "name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Prospector Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
+        },
+        {
+          "name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Prospector Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
+        },
+        {
+          "name": "Prospector Modal Pen Special Release – Smooth - Blue / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Prospector Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
+        },
+        {
+          "name": "Prospector Modal Pen Special Release – Smooth - Blue / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Prospector Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
+        },
+        {
+          "name": "Prospector Modal Pen Special Release – Smooth - Blue / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Prospector Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
+        },
+        {
+          "name": "Prospector Modal Pen Special Release – Smooth - Blue / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Prospector Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
+        },
+        {
+          "name": "Ranger Vertex Cerakote Release",
+          "url": "https://karaskustoms.com/products/ranger-vertex-cerakote-release",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Ranger Vertex Cerakote Release",
+          "product_url": "https://karaskustoms.com/products/ranger-vertex-cerakote-release"
+        },
+        {
+          "name": "Red Bolt Pen – Dragonskin - Red / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/red-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Red Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/red-bolt-pen"
+        },
+        {
+          "name": "Red Bolt Pen – Fluted - Red / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Red Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/red-bolt-pen"
+        },
+        {
+          "name": "Red Bolt Pen – Fluted - Red / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Red Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/red-bolt-pen"
+        },
+        {
+          "name": "Red Bolt Pen – Fluted - Red / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/red-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Red Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/red-bolt-pen"
+        },
+        {
+          "name": "Red Bolt Pen – Mk II (Frag) - Red / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Red Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/red-bolt-pen"
+        },
+        {
+          "name": "Red Bolt Pen – Mk II (Frag) - Red / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Red Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/red-bolt-pen"
+        },
+        {
+          "name": "Red Bolt Pen – Mk II (Frag) - Red / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/red-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Red Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/red-bolt-pen"
+        },
+        {
+          "name": "Red Bolt Pen – Mk II (Frag) - Red / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/red-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Red Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/red-bolt-pen"
+        },
+        {
+          "name": "Red Bolt Pen – Smooth - Red / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Red Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/red-bolt-pen"
+        },
+        {
+          "name": "Red Modal Pen – Dragonskin - Red / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Dragonskin - Red / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Dragonskin - Red / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Fluted - Red / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Fluted - Red / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Fluted - Red / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Fluted - Red / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Mk II (Frag) - Red / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Mk II (Frag) - Red / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Mk II (Frag) - Red / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Mk II (Frag) - Red / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Smooth - Red / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Smooth - Red / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Smooth - Red / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Red Modal Pen – Smooth - Red / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/red-modal-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Red Modal Pen",
+          "product_url": "https://karaskustoms.com/products/red-modal-pen"
+        },
+        {
+          "name": "Satin Olive Bolt Pen – Mk II (Frag) - Olive / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/olive-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Satin Olive Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/olive-bolt-pen"
+        },
+        {
+          "name": "Satin Olive Bolt Pen – Smooth - Olive / Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/olive-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Satin Olive Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/olive-bolt-pen"
+        },
+        {
+          "name": "Satin Olive Bolt Pen – Smooth - Olive / Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/olive-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Satin Olive Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/olive-bolt-pen"
+        },
+        {
+          "name": "Satin Olive Bolt Pen – Smooth - Olive / Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/olive-bolt-pen",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Satin Olive Bolt Pen",
+          "product_url": "https://karaskustoms.com/products/olive-bolt-pen"
+        },
+        {
+          "name": "Schmidt SKM-88 Mechanism – Black",
+          "url": "https://karaskustoms.com/products/schmidt-skm-88-mechanism",
+          "price": {
+            "amount": 17.5,
+            "currency": "USD"
+          },
+          "product": "Schmidt SKM-88 Mechanism",
+          "product_url": "https://karaskustoms.com/products/schmidt-skm-88-mechanism"
+        },
+        {
+          "name": "Schmidt SKM-88 Mechanism – Silver",
+          "url": "https://karaskustoms.com/products/schmidt-skm-88-mechanism",
+          "price": {
+            "amount": 12.5,
+            "currency": "USD"
+          },
+          "product": "Schmidt SKM-88 Mechanism",
+          "product_url": "https://karaskustoms.com/products/schmidt-skm-88-mechanism"
+        },
+        {
+          "name": "Tumbled Aluminum Bolt – Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/tumbled-aluminum-bolt",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Tumbled Aluminum Bolt",
+          "product_url": "https://karaskustoms.com/products/tumbled-aluminum-bolt"
+        },
+        {
+          "name": "Tumbled Brass EDK – Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
+          "price": {
+            "amount": 80,
+            "currency": "USD"
+          },
+          "product": "Tumbled Brass EDK",
+          "product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy"
+        },
+        {
+          "name": "Typhoon Vertex Cerakote Release",
+          "url": "https://karaskustoms.com/products/typhoon-vertex-cerakote-release",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Typhoon Vertex Cerakote Release",
+          "product_url": "https://karaskustoms.com/products/typhoon-vertex-cerakote-release"
+        },
+        {
+          "name": "Ultra Black Wide-Boy Bolt Experimental Limited Release",
+          "url": "https://karaskustoms.com/products/ultra-black-wide-boy-bolt-experimental-limited-release",
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Ultra Black Wide-Boy Bolt Experimental Limited Release",
+          "product_url": "https://karaskustoms.com/products/ultra-black-wide-boy-bolt-experimental-limited-release"
+        },
+        {
+          "name": "Wide-Boy Brass Bolt Experimental Release",
+          "url": "https://karaskustoms.com/products/wide-rings-brass-bolt-experimental-release",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Wide-Boy Brass Bolt Experimental Release",
+          "product_url": "https://karaskustoms.com/products/wide-rings-brass-bolt-experimental-release"
+        },
+        {
+          "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
+          "url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+          "price": {
+            "amount": 210,
+            "currency": "USD"
+          },
+          "product": "XVIII Anniversary Limited Edition Bundle",
+          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
+        },
+        {
+          "name": "XVIII Anniversary Limited Edition Bundle – Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+          "price": {
+            "amount": 210,
+            "currency": "USD"
+          },
+          "product": "XVIII Anniversary Limited Edition Bundle",
+          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
+        },
+        {
+          "name": "XVIII Anniversary Limited Edition Bundle – Monteverde P42BK Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+          "price": {
+            "amount": 210,
+            "currency": "USD"
+          },
+          "product": "XVIII Anniversary Limited Edition Bundle",
+          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
+        },
+        {
+          "name": "XVIII Anniversary Limited Edition Bundle – Schmidt EasyFlow 9000 - Black",
+          "url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+          "price": {
+            "amount": 210,
+            "currency": "USD"
+          },
+          "product": "XVIII Anniversary Limited Edition Bundle",
+          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
+        },
+        {
+          "name": "Zombie Blood Splatter Decograph Cerakote Limited Release",
+          "url": "https://karaskustoms.com/products/zombie-blood-splatter-decograph-cerakote-limited-release",
+          "price": {
+            "amount": 185,
+            "currency": "USD"
+          },
+          "product": "Zombie Blood Splatter Decograph Cerakote Limited Release",
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-decograph-cerakote-limited-release"
+        },
+        {
+          "name": "Zombie Blood Splatter Dragonskin EDK Cerakote Limited Release",
+          "url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-cerakote-edk-limited-release",
+          "price": {
+            "amount": 145,
+            "currency": "USD"
+          },
+          "product": "Zombie Blood Splatter Dragonskin EDK Cerakote Limited Release",
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-cerakote-edk-limited-release"
+        },
+        {
+          "name": "Zombie Blood Splatter Dragonskin Modal Cerakote Limited Release",
+          "url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-modal-cerakote-limited-release",
+          "price": {
+            "amount": 155,
+            "currency": "USD"
+          },
+          "product": "Zombie Blood Splatter Dragonskin Modal Cerakote Limited Release",
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-modal-cerakote-limited-release"
+        },
+        {
+          "name": "Zombie Blood Splatter Fluted Modal Cerakote Limited Release",
+          "url": "https://karaskustoms.com/products/zombie-blood-splatter-fluted-modal-cerakote-limited-release",
+          "price": {
+            "amount": 155,
+            "currency": "USD"
+          },
+          "product": "Zombie Blood Splatter Fluted Modal Cerakote Limited Release",
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-fluted-modal-cerakote-limited-release"
+        },
+        {
+          "name": "Zombie Blood Splatter Mk II Modal Cerakote Limited Release",
+          "url": "https://karaskustoms.com/products/zombie-blood-splatter-mk-ii-modal-cerakote-limited-release",
+          "price": {
+            "amount": 155,
+            "currency": "USD"
+          },
+          "product": "Zombie Blood Splatter Mk II Modal Cerakote Limited Release",
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-mk-ii-modal-cerakote-limited-release"
+        },
+        {
+          "name": "Zombie Blood Splatter Modal Cerakote Limited Release",
+          "url": "https://karaskustoms.com/products/zombie-blood-splatter-modal-cerakote-limited-release",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Zombie Blood Splatter Modal Cerakote Limited Release",
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-modal-cerakote-limited-release"
+        }
+      ]
+    },
+    "machine-era": {
+      "label": "Machine Era",
+      "maker_slug": "machine-era",
+      "url": "https://www.machine-era.com/collections/catalog",
+      "short": "ME",
+      "short_label": "ME",
+      "changed_at": "2026-12-10T15:51:46.320Z",
+      "in_stock": 11,
+      "total": 57,
+      "items": [
+        {
+          "name": "Field Pen | Bolt – Stainless | Al Clip",
+          "url": "https://www.machine-era.com/products/bolt",
+          "price": {
+            "amount": 69,
+            "currency": "USD"
+          },
+          "product": "Field Pen | Bolt",
+          "product_url": "https://www.machine-era.com/products/bolt"
+        },
+        {
+          "name": "Fountain Kit | Stainless Steel",
+          "url": "https://www.machine-era.com/products/fountain-kit-stainless-steel",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Fountain Kit | Stainless Steel",
+          "product_url": "https://www.machine-era.com/products/fountain-kit-stainless-steel"
+        },
+        {
+          "name": "Machine Era Pen | Original Brass – Brass",
+          "url": "https://www.machine-era.com/products/machine-era-pen-solid-brass",
+          "price": {
+            "amount": 38,
+            "currency": "USD"
+          },
+          "product": "Machine Era Pen | Original Brass",
+          "product_url": "https://www.machine-era.com/products/machine-era-pen-solid-brass"
+        },
+        {
+          "name": "Machine Era Pen | Stainless Steel – Stainless Steel | 0.7",
+          "url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Machine Era Pen | Stainless Steel",
+          "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel"
+        },
+        {
+          "name": "Machine Era Slim Wallet – Digi Camo Black",
+          "url": "https://www.machine-era.com/products/machine-era-slim-wallet",
+          "price": {
+            "amount": 42,
+            "currency": "USD"
+          },
+          "product": "Machine Era Slim Wallet",
+          "product_url": "https://www.machine-era.com/products/machine-era-slim-wallet"
+        },
+        {
+          "name": "Original Brass 10 Pack",
+          "url": "https://www.machine-era.com/products/original-brass-10-pack",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Original Brass 10 Pack",
+          "product_url": "https://www.machine-era.com/products/original-brass-10-pack"
+        },
+        {
+          "name": "Pencil Erasers",
+          "url": "https://www.machine-era.com/products/pencil-erasers",
+          "price": {
+            "amount": 5,
+            "currency": "USD"
+          },
+          "product": "Pencil Erasers",
+          "product_url": "https://www.machine-era.com/products/pencil-erasers"
+        },
+        {
+          "name": "Replacement Band | Original Wallet",
+          "url": "https://www.machine-era.com/products/elastic-wallet-band",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Replacement Band | Original Wallet",
+          "product_url": "https://www.machine-era.com/products/elastic-wallet-band"
+        },
+        {
+          "name": "Replacement Band | Ti5",
+          "url": "https://www.machine-era.com/products/replacement-band-ti5",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Replacement Band | Ti5",
+          "product_url": "https://www.machine-era.com/products/replacement-band-ti5"
+        },
+        {
+          "name": "Ti5 Slim Wallet – Blue Anodized Ti",
+          "url": "https://www.machine-era.com/products/ti-wallet",
+          "price": {
+            "amount": 78,
+            "currency": "USD"
+          },
+          "product": "Ti5 Slim Wallet",
+          "product_url": "https://www.machine-era.com/products/ti-wallet"
+        },
+        {
+          "name": "Ti5 Slim Wallet – Matte Ti",
+          "url": "https://www.machine-era.com/products/ti-wallet",
+          "price": {
+            "amount": 68,
+            "currency": "USD"
+          },
+          "product": "Ti5 Slim Wallet",
+          "product_url": "https://www.machine-era.com/products/ti-wallet"
+        }
+      ]
+    },
+    "modern-fuel": {
+      "label": "Modern Fuel",
+      "maker_slug": "modern-fuel",
+      "url": "https://modernfuel.com/",
+      "short": "MF",
+      "short_label": "MF",
+      "changed_at": "2026-12-10T15:51:46.320Z",
+      "in_stock": 172,
+      "total": 557,
+      "items": [
+        {
+          "name": "0.5mm Pencil Mechanism",
+          "url": "https://modernfuel.com/products/0-5mm-pencil-mechanism",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "0.5mm Pencil Mechanism",
+          "product_url": "https://modernfuel.com/products/0-5mm-pencil-mechanism"
+        },
+        {
+          "name": "0.7mm Pencil Mechanism",
+          "url": "https://modernfuel.com/products/0-7mm-pencil-mechanism",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "0.7mm Pencil Mechanism",
+          "product_url": "https://modernfuel.com/products/0-7mm-pencil-mechanism"
+        },
+        {
+          "name": "0.9mm Pencil Mechanism",
+          "url": "https://modernfuel.com/products/0-9mm-pencil-mechanism",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "0.9mm Pencil Mechanism",
+          "product_url": "https://modernfuel.com/products/0-9mm-pencil-mechanism"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN – Bronze / Grooved",
+          "url": "https://modernfuel.com/products/the-bolt-action",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN",
+          "product_url": "https://modernfuel.com/products/the-bolt-action"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Bronze / Grooved / Clip",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Bronze / Grooved / Clipless",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN – Bronze / Smooth",
+          "url": "https://modernfuel.com/products/the-bolt-action",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN",
+          "product_url": "https://modernfuel.com/products/the-bolt-action"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Bronze / Smooth / Clip",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Bronze / Smooth / Clipless",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN – Copper / Grooved",
+          "url": "https://modernfuel.com/products/the-bolt-action",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN",
+          "product_url": "https://modernfuel.com/products/the-bolt-action"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Copper / Grooved / Clip",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Copper / Grooved / Clipless",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Stainless Steel / Grooved / Clip",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Stainless Steel / Smooth / Clip",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN – Titanium / Grooved",
+          "url": "https://modernfuel.com/products/the-bolt-action",
+          "price": {
+            "amount": 109,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN",
+          "product_url": "https://modernfuel.com/products/the-bolt-action"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Titanium / Grooved / Clip",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Titanium / Grooved / Clipless",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 109,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN – Titanium / Smooth",
+          "url": "https://modernfuel.com/products/the-bolt-action",
+          "price": {
+            "amount": 109,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN",
+          "product_url": "https://modernfuel.com/products/the-bolt-action"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Titanium / Smooth / Clip",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Titanium / Smooth / Clipless",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 109,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen Extras Kit",
+          "url": "https://modernfuel.com/products/bolt-action-pen-extras-kit",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen Extras Kit",
+          "product_url": "https://modernfuel.com/products/bolt-action-pen-extras-kit"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Bronze / Grooved",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Bronze / Smooth",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Copper / Grooved",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Stainless Steel / Grooved",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Stainless Steel / Smooth",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Titanium / Grooved",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Titanium / Smooth",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+        },
+        {
+          "name": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition – Black",
+          "url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
+          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition"
+        },
+        {
+          "name": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition – Orange",
+          "url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
+          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition"
+        },
+        {
+          "name": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition – Purple",
+          "url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
+          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition"
+        },
+        {
+          "name": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition – Red",
+          "url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
+          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition"
+        },
+        {
+          "name": "Black Anodized Aluminum Body Cap",
+          "url": "https://modernfuel.com/products/black-anodized-aluminum-body-cap",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Black Anodized Aluminum Body Cap",
+          "product_url": "https://modernfuel.com/products/black-anodized-aluminum-body-cap"
+        },
+        {
+          "name": "Click Pencil – Stainless / 0.5mm (Fine Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Click Pencil",
+          "product_url": "https://modernfuel.com/products/the-pencil"
+        },
+        {
+          "name": "CLICK PENCIL – Stainless / 0.5mm (Fine Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-click-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "CLICK PENCIL",
+          "product_url": "https://modernfuel.com/products/the-click-pencil"
+        },
+        {
+          "name": "Click Pencil – Stainless / 0.5mm (Fine Point) / Smooth",
+          "url": "https://modernfuel.com/products/the-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Click Pencil",
+          "product_url": "https://modernfuel.com/products/the-pencil"
+        },
+        {
+          "name": "CLICK PENCIL – Stainless / 0.5mm (Fine Point) / Smooth",
+          "url": "https://modernfuel.com/products/the-click-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "CLICK PENCIL",
+          "product_url": "https://modernfuel.com/products/the-click-pencil"
+        },
+        {
+          "name": "Click Pencil – Stainless / 0.7mm (Medium Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Click Pencil",
+          "product_url": "https://modernfuel.com/products/the-pencil"
+        },
+        {
+          "name": "CLICK PENCIL – Stainless / 0.7mm (Medium Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-click-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "CLICK PENCIL",
+          "product_url": "https://modernfuel.com/products/the-click-pencil"
+        },
+        {
+          "name": "Click Pencil – Stainless / 0.7mm (Medium Point) / Smooth",
+          "url": "https://modernfuel.com/products/the-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Click Pencil",
+          "product_url": "https://modernfuel.com/products/the-pencil"
+        },
+        {
+          "name": "CLICK PENCIL – Stainless / 0.7mm (Medium Point) / Smooth",
+          "url": "https://modernfuel.com/products/the-click-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "CLICK PENCIL",
+          "product_url": "https://modernfuel.com/products/the-click-pencil"
+        },
+        {
+          "name": "Click Pencil – Stainless / 0.9mm (Bold Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Click Pencil",
+          "product_url": "https://modernfuel.com/products/the-pencil"
+        },
+        {
+          "name": "CLICK PENCIL – Stainless / 0.9mm (Bold Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-click-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "CLICK PENCIL",
+          "product_url": "https://modernfuel.com/products/the-click-pencil"
+        },
+        {
+          "name": "Click Pencil – Stainless / 0.9mm (Bold Point) / Smooth",
+          "url": "https://modernfuel.com/products/the-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Click Pencil",
+          "product_url": "https://modernfuel.com/products/the-pencil"
+        },
+        {
+          "name": "CLICK PENCIL – Stainless / 0.9mm (Bold Point) / Smooth",
+          "url": "https://modernfuel.com/products/the-click-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "CLICK PENCIL",
+          "product_url": "https://modernfuel.com/products/the-click-pencil"
+        },
+        {
+          "name": "Click Pencil – Titanium / 0.5mm (Fine Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-pencil",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Click Pencil",
+          "product_url": "https://modernfuel.com/products/the-pencil"
+        },
+        {
+          "name": "CLICK PENCIL – Titanium / 0.5mm (Fine Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-click-pencil",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "CLICK PENCIL",
+          "product_url": "https://modernfuel.com/products/the-click-pencil"
+        },
+        {
+          "name": "Click Pencil – Titanium / 0.7mm (Medium Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-pencil",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Click Pencil",
+          "product_url": "https://modernfuel.com/products/the-pencil"
+        },
+        {
+          "name": "CLICK PENCIL – Titanium / 0.7mm (Medium Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-click-pencil",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "CLICK PENCIL",
+          "product_url": "https://modernfuel.com/products/the-click-pencil"
+        },
+        {
+          "name": "Click Pencil – Titanium / 0.9mm (Bold Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-pencil",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Click Pencil",
+          "product_url": "https://modernfuel.com/products/the-pencil"
+        },
+        {
+          "name": "CLICK PENCIL – Titanium / 0.9mm (Bold Point) / Grooved",
+          "url": "https://modernfuel.com/products/the-click-pencil",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "CLICK PENCIL",
+          "product_url": "https://modernfuel.com/products/the-click-pencil"
+        },
+        {
+          "name": "Clip - Replacement",
+          "url": "https://modernfuel.com/products/clip-replacement",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Clip - Replacement",
+          "product_url": "https://modernfuel.com/products/clip-replacement"
+        },
+        {
+          "name": "Engraving",
+          "url": "https://modernfuel.com/products/engraving",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Engraving",
+          "product_url": "https://modernfuel.com/products/engraving"
+        },
+        {
+          "name": "Engraving - 2 Items",
+          "url": "https://modernfuel.com/products/engraving-2-items",
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          },
+          "product": "Engraving - 2 Items",
+          "product_url": "https://modernfuel.com/products/engraving-2-items"
+        },
+        {
+          "name": "Engraving - 3 items",
+          "url": "https://modernfuel.com/products/engraving-3-items-1",
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          },
+          "product": "Engraving - 3 items",
+          "product_url": "https://modernfuel.com/products/engraving-3-items-1"
+        },
+        {
+          "name": "Engraving - 4 Items",
+          "url": "https://modernfuel.com/products/engraving-4-items",
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Engraving - 4 Items",
+          "product_url": "https://modernfuel.com/products/engraving-4-items"
+        },
+        {
+          "name": "Eraser Plugs – Stainless Steel",
+          "url": "https://modernfuel.com/products/bronze-eraser-stopper",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Eraser Plugs",
+          "product_url": "https://modernfuel.com/products/bronze-eraser-stopper"
+        },
+        {
+          "name": "Eraser Plugs – Titanium",
+          "url": "https://modernfuel.com/products/bronze-eraser-stopper",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Eraser Plugs",
+          "product_url": "https://modernfuel.com/products/bronze-eraser-stopper"
+        },
+        {
+          "name": "Erasers 20 pack",
+          "url": "https://modernfuel.com/products/erasers",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Erasers 20 pack",
+          "product_url": "https://modernfuel.com/products/erasers"
+        },
+        {
+          "name": "Fluted Zirconium Bolt Action Pen – Mokume / Regular",
+          "url": "https://modernfuel.com/products/fluted-zirconium-bolt-action-pen",
+          "price": {
+            "amount": 249,
+            "currency": "USD"
+          },
+          "product": "Fluted Zirconium Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/fluted-zirconium-bolt-action-pen"
+        },
+        {
+          "name": "Forest Explorer Limited Edition – Click Pencil",
+          "url": "https://modernfuel.com/products/forest-explorer-limited-edition",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Forest Explorer Limited Edition",
+          "product_url": "https://modernfuel.com/products/forest-explorer-limited-edition"
+        },
+        {
+          "name": "Fountain Pen – Stainless",
+          "url": "https://modernfuel.com/products/fountain-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen",
+          "product_url": "https://modernfuel.com/products/fountain-pen"
+        },
+        {
+          "name": "Fountain Pen – Studio Bronze",
+          "url": "https://modernfuel.com/products/fountain-pen",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen",
+          "product_url": "https://modernfuel.com/products/fountain-pen"
+        },
+        {
+          "name": "Fountain Pen – Titanium",
+          "url": "https://modernfuel.com/products/fountain-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen",
+          "product_url": "https://modernfuel.com/products/fountain-pen"
+        },
+        {
+          "name": "Fountain Pen Body Cap – Black Anodized Aluminum",
+          "url": "https://modernfuel.com/products/fountain-pen-body-cap",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Body Cap",
+          "product_url": "https://modernfuel.com/products/fountain-pen-body-cap"
+        },
+        {
+          "name": "Fountain Pen Body Cap – Bronze",
+          "url": "https://modernfuel.com/products/fountain-pen-body-cap",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Body Cap",
+          "product_url": "https://modernfuel.com/products/fountain-pen-body-cap"
+        },
+        {
+          "name": "Fountain Pen Body Cap – Copper",
+          "url": "https://modernfuel.com/products/fountain-pen-body-cap",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Body Cap",
+          "product_url": "https://modernfuel.com/products/fountain-pen-body-cap"
+        },
+        {
+          "name": "Fountain Pen Body Cap – Orange Anodized Aluminum",
+          "url": "https://modernfuel.com/products/fountain-pen-body-cap",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Body Cap",
+          "product_url": "https://modernfuel.com/products/fountain-pen-body-cap"
+        },
+        {
+          "name": "Fountain Pen Body Cap – Purple Anodized Aluminum",
+          "url": "https://modernfuel.com/products/fountain-pen-body-cap",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Body Cap",
+          "product_url": "https://modernfuel.com/products/fountain-pen-body-cap"
+        },
+        {
+          "name": "Fountain Pen Body Cap – Red Anodized Aluminum",
+          "url": "https://modernfuel.com/products/fountain-pen-body-cap",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Body Cap",
+          "product_url": "https://modernfuel.com/products/fountain-pen-body-cap"
+        },
+        {
+          "name": "Fountain Pen Body Cap – Stainless Steel",
+          "url": "https://modernfuel.com/products/fountain-pen-body-cap",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Body Cap",
+          "product_url": "https://modernfuel.com/products/fountain-pen-body-cap"
+        },
+        {
+          "name": "Fountain Pen Body Cap – Titanium",
+          "url": "https://modernfuel.com/products/fountain-pen-body-cap",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Body Cap",
+          "product_url": "https://modernfuel.com/products/fountain-pen-body-cap"
+        },
+        {
+          "name": "Fountain Pen Cap (Clip Not Included) – Bronze",
+          "url": "https://modernfuel.com/products/fountain-pen-cap",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Cap (Clip Not Included)",
+          "product_url": "https://modernfuel.com/products/fountain-pen-cap"
+        },
+        {
+          "name": "Fountain Pen Cap (Clip Not Included) – Stainless",
+          "url": "https://modernfuel.com/products/fountain-pen-cap",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Cap (Clip Not Included)",
+          "product_url": "https://modernfuel.com/products/fountain-pen-cap"
+        },
+        {
+          "name": "Fountain Pen Cap (Clip Not Included) – Titanium",
+          "url": "https://modernfuel.com/products/fountain-pen-cap",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Cap (Clip Not Included)",
+          "product_url": "https://modernfuel.com/products/fountain-pen-cap"
+        },
+        {
+          "name": "Fountain Pen Cap Plug – Copper",
+          "url": "https://modernfuel.com/products/fountain-pen-cap-plug",
+          "price": {
+            "amount": 12,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Cap Plug",
+          "product_url": "https://modernfuel.com/products/fountain-pen-cap-plug"
+        },
+        {
+          "name": "Fountain Pen Cap Plug – Stainless Steel",
+          "url": "https://modernfuel.com/products/fountain-pen-cap-plug",
+          "price": {
+            "amount": 12,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Cap Plug",
+          "product_url": "https://modernfuel.com/products/fountain-pen-cap-plug"
+        },
+        {
+          "name": "Fountain Pen Cap Plug – Titanium",
+          "url": "https://modernfuel.com/products/fountain-pen-cap-plug",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Cap Plug",
+          "product_url": "https://modernfuel.com/products/fountain-pen-cap-plug"
+        },
+        {
+          "name": "Fountain pen Engraving – Left-Handed",
+          "url": "https://modernfuel.com/products/fountain-pen-engraving",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Fountain pen Engraving",
+          "product_url": "https://modernfuel.com/products/fountain-pen-engraving"
+        },
+        {
+          "name": "Fountain pen Engraving – Right-Handed",
+          "url": "https://modernfuel.com/products/fountain-pen-engraving",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Fountain pen Engraving",
+          "product_url": "https://modernfuel.com/products/fountain-pen-engraving"
+        },
+        {
+          "name": "Fountain Pen Extra Clip",
+          "url": "https://modernfuel.com/products/fountain-pen-extra-clip",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Extra Clip",
+          "product_url": "https://modernfuel.com/products/fountain-pen-extra-clip"
+        },
+        {
+          "name": "Fountain Pen Extras Kit – Bronze",
+          "url": "https://modernfuel.com/products/fountain-pen-extras-kit",
+          "price": {
+            "amount": 35,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Extras Kit",
+          "product_url": "https://modernfuel.com/products/fountain-pen-extras-kit"
+        },
+        {
+          "name": "Fountain Pen Extras Kit – Collector's Set",
+          "url": "https://modernfuel.com/products/fountain-pen-extras-kit",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Extras Kit",
+          "product_url": "https://modernfuel.com/products/fountain-pen-extras-kit"
+        },
+        {
+          "name": "Fountain Pen Extras Kit – Copper",
+          "url": "https://modernfuel.com/products/fountain-pen-extras-kit",
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Extras Kit",
+          "product_url": "https://modernfuel.com/products/fountain-pen-extras-kit"
+        },
+        {
+          "name": "Fountain Pen Extras Kit – Stainless",
+          "url": "https://modernfuel.com/products/fountain-pen-extras-kit",
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Extras Kit",
+          "product_url": "https://modernfuel.com/products/fountain-pen-extras-kit"
+        },
+        {
+          "name": "Fountain Pen Extras Kit – Titanium",
+          "url": "https://modernfuel.com/products/fountain-pen-extras-kit",
+          "price": {
+            "amount": 35,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Extras Kit",
+          "product_url": "https://modernfuel.com/products/fountain-pen-extras-kit"
+        },
+        {
+          "name": "Fountain Pen Ink Refill Cartridge Set (Mini Standard) – Black / 5 Packs of 6 (30 total)",
+          "url": "https://modernfuel.com/products/fountain-pen-ink-refill-cartridge-set-mini-standard",
+          "price": {
+            "amount": 18,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Ink Refill Cartridge Set (Mini Standard)",
+          "product_url": "https://modernfuel.com/products/fountain-pen-ink-refill-cartridge-set-mini-standard"
+        },
+        {
+          "name": "Fountain Pen Ink Refill Cartridge Set (Mini Standard) – Black / Pack of 6",
+          "url": "https://modernfuel.com/products/fountain-pen-ink-refill-cartridge-set-mini-standard",
+          "price": {
+            "amount": 6,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Ink Refill Cartridge Set (Mini Standard)",
+          "product_url": "https://modernfuel.com/products/fountain-pen-ink-refill-cartridge-set-mini-standard"
+        },
+        {
+          "name": "Fountain Pen Ink Refill Cartridge Set (Mini Standard) – Blue / 5 Packs of 6 (30 total)",
+          "url": "https://modernfuel.com/products/fountain-pen-ink-refill-cartridge-set-mini-standard",
+          "price": {
+            "amount": 18,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Ink Refill Cartridge Set (Mini Standard)",
+          "product_url": "https://modernfuel.com/products/fountain-pen-ink-refill-cartridge-set-mini-standard"
+        },
+        {
+          "name": "Fountain Pen Ink Refill Cartridge Set (Mini Standard) – Blue / Pack of 6",
+          "url": "https://modernfuel.com/products/fountain-pen-ink-refill-cartridge-set-mini-standard",
+          "price": {
+            "amount": 6,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Ink Refill Cartridge Set (Mini Standard)",
+          "product_url": "https://modernfuel.com/products/fountain-pen-ink-refill-cartridge-set-mini-standard"
+        },
+        {
+          "name": "Fountain Pen K5 Standard Converter",
+          "url": "https://modernfuel.com/products/fountain-pen-k5-standard-converter",
+          "price": {
+            "amount": 6,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen K5 Standard Converter",
+          "product_url": "https://modernfuel.com/products/fountain-pen-k5-standard-converter"
+        },
+        {
+          "name": "Fountain Pen Long Body – Bronze",
+          "url": "https://modernfuel.com/products/fountain-pen-long-body",
+          "price": {
+            "amount": 35,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Long Body",
+          "product_url": "https://modernfuel.com/products/fountain-pen-long-body"
+        },
+        {
+          "name": "Fountain Pen Long Body – Titanium",
+          "url": "https://modernfuel.com/products/fountain-pen-long-body",
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Long Body",
+          "product_url": "https://modernfuel.com/products/fountain-pen-long-body"
+        },
+        {
+          "name": "Fountain Pen Loop End – Bronze",
+          "url": "https://modernfuel.com/products/fountain-pen-loop-end",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Loop End",
+          "product_url": "https://modernfuel.com/products/fountain-pen-loop-end"
+        },
+        {
+          "name": "Fountain Pen Loop End – Copper",
+          "url": "https://modernfuel.com/products/fountain-pen-loop-end",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Loop End",
+          "product_url": "https://modernfuel.com/products/fountain-pen-loop-end"
+        },
+        {
+          "name": "Fountain Pen Loop End – Stainless",
+          "url": "https://modernfuel.com/products/fountain-pen-loop-end",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Loop End",
+          "product_url": "https://modernfuel.com/products/fountain-pen-loop-end"
+        },
+        {
+          "name": "Fountain Pen Loop End – Titanium",
+          "url": "https://modernfuel.com/products/fountain-pen-loop-end",
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Loop End",
+          "product_url": "https://modernfuel.com/products/fountain-pen-loop-end"
+        },
+        {
+          "name": "Fountain Pen Mini Converter",
+          "url": "https://modernfuel.com/products/fountain-pen-mini-converter",
+          "price": {
+            "amount": 6,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Mini Converter",
+          "product_url": "https://modernfuel.com/products/fountain-pen-mini-converter"
+        },
+        {
+          "name": "Fountain Pen Nibs Add-on – 18k Gold (EF)",
+          "url": "https://modernfuel.com/products/fountain-pen-nibs-add-on",
+          "price": {
+            "amount": 249,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Nibs Add-on",
+          "product_url": "https://modernfuel.com/products/fountain-pen-nibs-add-on"
+        },
+        {
+          "name": "Fountain Pen Nibs Add-on – Stainless Steel (B)",
+          "url": "https://modernfuel.com/products/fountain-pen-nibs-add-on",
+          "price": {
+            "amount": 8,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Nibs Add-on",
+          "product_url": "https://modernfuel.com/products/fountain-pen-nibs-add-on"
+        },
+        {
+          "name": "Fountain Pen Nibs Add-on – Stainless Steel (EF)",
+          "url": "https://modernfuel.com/products/fountain-pen-nibs-add-on",
+          "price": {
+            "amount": 8,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Nibs Add-on",
+          "product_url": "https://modernfuel.com/products/fountain-pen-nibs-add-on"
+        },
+        {
+          "name": "Fountain Pen Nibs Add-on – Stainless Steel (F)",
+          "url": "https://modernfuel.com/products/fountain-pen-nibs-add-on",
+          "price": {
+            "amount": 8,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Nibs Add-on",
+          "product_url": "https://modernfuel.com/products/fountain-pen-nibs-add-on"
+        },
+        {
+          "name": "Fountain Pen Nibs Add-on – Stainless Steel (M)",
+          "url": "https://modernfuel.com/products/fountain-pen-nibs-add-on",
+          "price": {
+            "amount": 8,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Nibs Add-on",
+          "product_url": "https://modernfuel.com/products/fountain-pen-nibs-add-on"
+        },
+        {
+          "name": "Fountain Pen Nibs Add-on – Titanium (EF) - (No Logo)",
+          "url": "https://modernfuel.com/products/fountain-pen-nibs-add-on",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Nibs Add-on",
+          "product_url": "https://modernfuel.com/products/fountain-pen-nibs-add-on"
+        },
+        {
+          "name": "Fountain Pen Smooth Grip – Bronze",
+          "url": "https://modernfuel.com/products/fountain-pen-smooth-grip",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Smooth Grip",
+          "product_url": "https://modernfuel.com/products/fountain-pen-smooth-grip"
+        },
+        {
+          "name": "Fountain Pen Smooth Grip – Copper",
+          "url": "https://modernfuel.com/products/fountain-pen-smooth-grip",
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Smooth Grip",
+          "product_url": "https://modernfuel.com/products/fountain-pen-smooth-grip"
+        },
+        {
+          "name": "Fountain Pen Smooth Grip – Stainless",
+          "url": "https://modernfuel.com/products/fountain-pen-smooth-grip",
+          "price": {
+            "amount": 15,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Smooth Grip",
+          "product_url": "https://modernfuel.com/products/fountain-pen-smooth-grip"
+        },
+        {
+          "name": "Fountain Pen Smooth Grip – Titanium",
+          "url": "https://modernfuel.com/products/fountain-pen-smooth-grip",
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          },
+          "product": "Fountain Pen Smooth Grip",
+          "product_url": "https://modernfuel.com/products/fountain-pen-smooth-grip"
+        },
+        {
+          "name": "Free Engraving - 3 Items",
+          "url": "https://modernfuel.com/products/engraving-3-items",
+          "price": null,
+          "product": "Free Engraving - 3 Items",
+          "product_url": "https://modernfuel.com/products/engraving-3-items"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Stainless / 0.5mm (Fine Point) / No Pen",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Stainless / 0.7mm (Medium Point) / No Pen",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Stainless / 0.9mm (Bold Point) / Bronze",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 168,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Stainless / 0.9mm (Bold Point) / No Pen",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.5mm (Fine Point) / Bronze",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 208,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.5mm (Fine Point) / Copper",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 188,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.5mm (Fine Point) / No Pen",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.5mm (Fine Point) / Titanium",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 218,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.7mm (Medium Point) / Bronze",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 208,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.7mm (Medium Point) / Copper",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 188,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.7mm (Medium Point) / No Pen",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.7mm (Medium Point) / Titanium",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 218,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.9mm (Bold Point) / Bronze",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 208,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.9mm (Bold Point) / Copper",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 188,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.9mm (Bold Point) / No Pen",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Grooved Modern Fuel Pencil Kit – Titanium / 0.9mm (Bold Point) / Titanium",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved",
+          "price": {
+            "amount": 218,
+            "currency": "USD"
+          },
+          "product": "Grooved Modern Fuel Pencil Kit",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil-kit-grooved"
+        },
+        {
+          "name": "Mini Converter Cartridge Add-on",
+          "url": "https://modernfuel.com/products/mini-converter-cartridge-add-on",
+          "price": {
+            "amount": 6,
+            "currency": "USD"
+          },
+          "product": "Mini Converter Cartridge Add-on",
+          "product_url": "https://modernfuel.com/products/mini-converter-cartridge-add-on"
+        },
+        {
+          "name": "Modern Fuel Fountain Pen – Stainless",
+          "url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Fountain Pen",
+          "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen"
+        },
+        {
+          "name": "Modern Fuel Fountain Pen – Studio Bronze",
+          "url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Fountain Pen",
+          "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen"
+        },
+        {
+          "name": "Modern Fuel Fountain Pen – Titanium",
+          "url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Fountain Pen",
+          "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen"
+        },
+        {
+          "name": "Modern Fuel Gift Card – $100.00",
+          "url": "https://modernfuel.com/products/modern-fuel-gift-card",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Gift Card",
+          "product_url": "https://modernfuel.com/products/modern-fuel-gift-card"
+        },
+        {
+          "name": "Modern Fuel Gift Card – $200.00",
+          "url": "https://modernfuel.com/products/modern-fuel-gift-card",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Gift Card",
+          "product_url": "https://modernfuel.com/products/modern-fuel-gift-card"
+        },
+        {
+          "name": "Modern Fuel Gift Card – $300.00",
+          "url": "https://modernfuel.com/products/modern-fuel-gift-card",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Gift Card",
+          "product_url": "https://modernfuel.com/products/modern-fuel-gift-card"
+        },
+        {
+          "name": "Modern Fuel Gift Card – $400.00",
+          "url": "https://modernfuel.com/products/modern-fuel-gift-card",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Gift Card",
+          "product_url": "https://modernfuel.com/products/modern-fuel-gift-card"
+        },
+        {
+          "name": "Modern Fuel Gift Card – $50.00",
+          "url": "https://modernfuel.com/products/modern-fuel-gift-card",
+          "price": {
+            "amount": 50,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Gift Card",
+          "product_url": "https://modernfuel.com/products/modern-fuel-gift-card"
+        },
+        {
+          "name": "Modern Fuel Gift Card – $500.00",
+          "url": "https://modernfuel.com/products/modern-fuel-gift-card",
+          "price": {
+            "amount": 500,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Gift Card",
+          "product_url": "https://modernfuel.com/products/modern-fuel-gift-card"
+        },
+        {
+          "name": "Modern Fuel Pencil – Stainless / 0.5mm (Fine Point) / No Pen",
+          "url": "https://modernfuel.com/products/pencil-pen",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Pencil",
+          "product_url": "https://modernfuel.com/products/pencil-pen"
+        },
+        {
+          "name": "Modern Fuel Pencil – Stainless / 0.7mm (Medium Point) / No Pen",
+          "url": "https://modernfuel.com/products/pencil-pen",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Pencil",
+          "product_url": "https://modernfuel.com/products/pencil-pen"
+        },
+        {
+          "name": "Modern Fuel Pencil – Stainless / 0.9mm (Bold Point) / No Pen",
+          "url": "https://modernfuel.com/products/pencil-pen",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Pencil",
+          "product_url": "https://modernfuel.com/products/pencil-pen"
+        },
+        {
+          "name": "Modern Fuel Pencil – Stainless Steel / 0.5mm (Fine Point) / No Pen",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Pencil",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil"
+        },
+        {
+          "name": "Modern Fuel Pencil – Stainless Steel / 0.7mm (Medium Point) / No Pen",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Pencil",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil"
+        },
+        {
+          "name": "Modern Fuel Pencil – Stainless Steel / 0.9mm (Bold Point) / No Pen",
+          "url": "https://modernfuel.com/products/modern-fuel-pencil",
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "Modern Fuel Pencil",
+          "product_url": "https://modernfuel.com/products/modern-fuel-pencil"
+        },
+        {
+          "name": "Orange Anodized Aluminum Body Cap",
+          "url": "https://modernfuel.com/products/orange-anodized-aluminum-body-cap",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Orange Anodized Aluminum Body Cap",
+          "product_url": "https://modernfuel.com/products/orange-anodized-aluminum-body-cap"
+        },
+        {
+          "name": "Pen Mechanism V2.0",
+          "url": "https://modernfuel.com/products/pen-mechanism-v2-1",
+          "price": {
+            "amount": 19.99,
+            "currency": "USD"
+          },
+          "product": "Pen Mechanism V2.0",
+          "product_url": "https://modernfuel.com/products/pen-mechanism-v2-1"
+        },
+        {
+          "name": "Pen Refills – Adjustable Bolt Action Pen / Pilot G-2 Gel - Black",
+          "url": "https://modernfuel.com/products/pen-refills",
+          "price": {
+            "amount": 3,
+            "currency": "USD"
+          },
+          "product": "Pen Refills",
+          "product_url": "https://modernfuel.com/products/pen-refills"
+        },
+        {
+          "name": "Pen Refills – Click Pen / Monteverde Ceramic Fine Point Gel - Black",
+          "url": "https://modernfuel.com/products/pen-refills",
+          "price": {
+            "amount": 3,
+            "currency": "USD"
+          },
+          "product": "Pen Refills",
+          "product_url": "https://modernfuel.com/products/pen-refills"
+        },
+        {
+          "name": "Pen Refills – Click Pen / Monteverde Ceramic Fine Point Gel - Blue",
+          "url": "https://modernfuel.com/products/pen-refills",
+          "price": {
+            "amount": 3,
+            "currency": "USD"
+          },
+          "product": "Pen Refills",
+          "product_url": "https://modernfuel.com/products/pen-refills"
+        },
+        {
+          "name": "Pencil Lead - 5 pack – 0.5",
+          "url": "https://modernfuel.com/products/pencil-lead-5-pack",
+          "price": {
+            "amount": 4,
+            "currency": "USD"
+          },
+          "product": "Pencil Lead - 5 pack",
+          "product_url": "https://modernfuel.com/products/pencil-lead-5-pack"
+        },
+        {
+          "name": "Pencil Lead - 5 pack – 0.7",
+          "url": "https://modernfuel.com/products/pencil-lead-5-pack",
+          "price": {
+            "amount": 4,
+            "currency": "USD"
+          },
+          "product": "Pencil Lead - 5 pack",
+          "product_url": "https://modernfuel.com/products/pencil-lead-5-pack"
+        },
+        {
+          "name": "Pencil Lead - 5 pack – 0.9",
+          "url": "https://modernfuel.com/products/pencil-lead-5-pack",
+          "price": {
+            "amount": 4,
+            "currency": "USD"
+          },
+          "product": "Pencil Lead - 5 pack",
+          "product_url": "https://modernfuel.com/products/pencil-lead-5-pack"
+        },
+        {
+          "name": "Purple Anodized Aluminum Body Cap",
+          "url": "https://modernfuel.com/products/purple-anodized-aluminum-body-cap",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Purple Anodized Aluminum Body Cap",
+          "product_url": "https://modernfuel.com/products/purple-anodized-aluminum-body-cap"
+        },
+        {
+          "name": "Red Anodized Aluminum Body Cap",
+          "url": "https://modernfuel.com/products/red-anodized-aluminum-body-cap",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Red Anodized Aluminum Body Cap",
+          "product_url": "https://modernfuel.com/products/red-anodized-aluminum-body-cap"
+        },
+        {
+          "name": "round trip shipping label",
+          "url": "https://modernfuel.com/products/round-trip-shipping-label",
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "round trip shipping label",
+          "product_url": "https://modernfuel.com/products/round-trip-shipping-label"
+        },
+        {
+          "name": "Stainless Steel Eraser Plug Add-on",
+          "url": "https://modernfuel.com/products/stainless-steel-eraser-plug-add-on",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Stainless Steel Eraser Plug Add-on",
+          "product_url": "https://modernfuel.com/products/stainless-steel-eraser-plug-add-on"
+        },
+        {
+          "name": "Stylus Nib 6 pack",
+          "url": "https://modernfuel.com/products/stylus-nib",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Stylus Nib 6 pack",
+          "product_url": "https://modernfuel.com/products/stylus-nib"
+        },
+        {
+          "name": "THE BOLT ACTION WITH LEGENDS – Bronze",
+          "url": "https://modernfuel.com/products/the-bolt-action-with-legends",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "THE BOLT ACTION WITH LEGENDS",
+          "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends"
+        },
+        {
+          "name": "THE BOLT ACTION WITH LEGENDS – Titanium",
+          "url": "https://modernfuel.com/products/the-bolt-action-with-legends",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "THE BOLT ACTION WITH LEGENDS",
+          "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends"
+        },
+        {
+          "name": "The Fountain Pen – Aluminum Black",
+          "url": "https://modernfuel.com/products/the-fountain-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "The Fountain Pen",
+          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+        },
+        {
+          "name": "The Fountain Pen – Aluminum Orange",
+          "url": "https://modernfuel.com/products/the-fountain-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "The Fountain Pen",
+          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+        },
+        {
+          "name": "The Fountain Pen – Aluminum Purple",
+          "url": "https://modernfuel.com/products/the-fountain-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "The Fountain Pen",
+          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+        },
+        {
+          "name": "The Fountain Pen – Aluminum Red",
+          "url": "https://modernfuel.com/products/the-fountain-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "The Fountain Pen",
+          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+        },
+        {
+          "name": "The Fountain Pen – Stainless Steel",
+          "url": "https://modernfuel.com/products/the-fountain-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "The Fountain Pen",
+          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+        },
+        {
+          "name": "The Fountain Pen – Studio Bronze",
+          "url": "https://modernfuel.com/products/the-fountain-pen",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "The Fountain Pen",
+          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+        },
+        {
+          "name": "The Fountain Pen – Titanium",
+          "url": "https://modernfuel.com/products/the-fountain-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "The Fountain Pen",
+          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+        },
+        {
+          "name": "Titanium Eraser Plug Add-on",
+          "url": "https://modernfuel.com/products/titanium-eraser-plug-add-on",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "product": "Titanium Eraser Plug Add-on",
+          "product_url": "https://modernfuel.com/products/titanium-eraser-plug-add-on"
+        },
+        {
+          "name": "Two Bolt Action Pens – Bronze / Bronze",
+          "url": "https://modernfuel.com/products/two-bolt-action-pens",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Two Bolt Action Pens",
+          "product_url": "https://modernfuel.com/products/two-bolt-action-pens"
+        },
+        {
+          "name": "Two Bolt Action Pens – Bronze / Titanium",
+          "url": "https://modernfuel.com/products/two-bolt-action-pens",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Two Bolt Action Pens",
+          "product_url": "https://modernfuel.com/products/two-bolt-action-pens"
+        },
+        {
+          "name": "Two Bolt Action Pens – Titanium / Bronze",
+          "url": "https://modernfuel.com/products/two-bolt-action-pens",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Two Bolt Action Pens",
+          "product_url": "https://modernfuel.com/products/two-bolt-action-pens"
+        },
+        {
+          "name": "Two Bolt Action Pens – Titanium / Titanium",
+          "url": "https://modernfuel.com/products/two-bolt-action-pens",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Two Bolt Action Pens",
+          "product_url": "https://modernfuel.com/products/two-bolt-action-pens"
+        },
+        {
+          "name": "Zirconium Body Cap",
+          "url": "https://modernfuel.com/products/zirconium-body-cap",
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          },
+          "product": "Zirconium Body Cap",
+          "product_url": "https://modernfuel.com/products/zirconium-body-cap"
+        },
+        {
+          "name": "Zirconium Engraving",
+          "url": "https://modernfuel.com/products/zirconium-engraving",
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          },
+          "product": "Zirconium Engraving",
+          "product_url": "https://modernfuel.com/products/zirconium-engraving"
+        },
+        {
+          "name": "Zirconium Long Body – Add-on",
+          "url": "https://modernfuel.com/products/zirconium-long-body",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Zirconium Long Body",
+          "product_url": "https://modernfuel.com/products/zirconium-long-body"
+        },
+        {
+          "name": "Zirconium Long Body – Swap for Regular Body",
+          "url": "https://modernfuel.com/products/zirconium-long-body",
+          "price": {
+            "amount": 59,
+            "currency": "USD"
+          },
+          "product": "Zirconium Long Body",
+          "product_url": "https://modernfuel.com/products/zirconium-long-body"
         }
       ]
     }
   },
   "restocks": [
+    {
+      "id": "soldout-focusworks-sideswipe-68566693937284-20261210T155144",
+      "type": "sold_out",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Gen 2 EDC Pen Short Dragonskin- Titanium – Ultem / Stonewashed / Cone Parker",
+      "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shortdragon-titanium-drop",
+      "detected_at": "2026-12-10T15:51:44.737Z",
+      "price": {
+        "amount": 205,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe"
+    },
     {
       "id": "soldout-billetspin-fusion-6a7c718286596b540366fb22-20261210T102127",
       "type": "sold_out",

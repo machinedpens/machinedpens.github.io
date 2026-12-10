@@ -107,22 +107,59 @@ async function main() {
     }
     totalChecked++;
 
-    let json;
-    try {
-      json = await fetchWithTimeout(watch.check.url);
-    } catch (e) {
-      errors.push({ watch: watchId, message: e.message });
-      continue;
-    }
-
     let items;
+    let json;
     if (method === 'shopify-collection') {
-      items = json?.products;
-      if (!Array.isArray(items) || items.length === 0) {
+      // Pagination: fetch all pages (up to 10) when first page returns exactly `limit` products
+      const baseUrl = new URL(watch.check.url);
+      const limit = Number(baseUrl.searchParams.get('limit') || '250');
+      const allProducts = [];
+      const seenProductIds = new Set();
+      let page = 1;
+      let fetchError = null;
+
+      for (page = 1; page <= 10; page++) {
+        const pageUrl = new URL(baseUrl);
+        pageUrl.searchParams.set('page', String(page));
+        let pageJson;
+        try {
+          pageJson = await fetchWithTimeout(pageUrl.toString());
+        } catch (e) {
+          fetchError = e;
+          break;
+        }
+        const pageProducts = pageJson?.products || [];
+        if (!Array.isArray(pageProducts) || pageProducts.length === 0) {
+          break;
+        }
+        for (const p of pageProducts) {
+          const pid = String(p.id);
+          if (!seenProductIds.has(pid)) {
+            seenProductIds.add(pid);
+            allProducts.push(p);
+          }
+        }
+        if (pageProducts.length < limit) {
+          break;
+        }
+      }
+
+      if (fetchError) {
+        errors.push({ watch: watchId, message: fetchError.message });
+        continue;
+      }
+      if (allProducts.length === 0) {
         errors.push({ watch: watchId, message: 'Empty or invalid products array' });
         continue;
       }
+      items = allProducts;
     } else {
+      try {
+        json = await fetchWithTimeout(watch.check.url);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
       items = method === 'shopify-product-js' ? json?.variants : json?.items;
       if (!Array.isArray(items) || items.length === 0) {
         errors.push({ watch: watchId, message: 'Empty or invalid items array' });
