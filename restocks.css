@@ -59,3 +59,23 @@ body.still .restocks-panel, body.print .restocks-panel { display: none !importan
 .restock-line-details[open] > summary .restock-line-chevron { transform: translateY(1px) rotate(-135deg); }
 .restock-line-details .restock-items { padding: 0 0 2px 12px; }
 .restock-line-details .dr-see-all { margin: 4px 0 10px 12px; }
+
+/* Stock Watch rows (page, homepage sheet, maker pages) */
+.sw-list { list-style: none; margin: 0; padding: 0; }
+.sw-row { padding: 9px 0; border-top: 1px solid var(--line); }
+.sw-row:first-child { border-top: 0; }
+.sw-name { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.sw-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sw-meta { margin: 4px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+.sw-tag { display: inline-block; margin-right: 4px; padding: 0 8px; border: 1px solid transparent; border-radius: 999px; font-size: 11.5px; font-weight: 700; line-height: 1.6; white-space: nowrap; }
+.sw-tag-new { background: var(--drop-live); border-color: var(--drop-live); color: var(--drop-on-live); }
+.sw-tag-back { background: transparent; border-color: var(--drop-live); color: var(--drop-live); }
+.sw-tag-sold { background: var(--line); color: var(--ink-2); }
+.sw-more > summary { cursor: pointer; padding: 8px 0; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.sw-sheet .drops-group-label { margin: 10px 0 2px; }
+.sw-sheet > .restocks-empty { margin: 8px 0 4px; }
+.sw-section .restocks-empty { margin: 0 0 8px; }
+#sw-stock .restock-shops, .restock-shops { list-style: none; margin: 0; padding: 0; }
+.maker-stock-details { border-top: 1px solid var(--line); }
+.maker-stock-details > summary { cursor: pointer; padding: 10px 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.maker-restocks .sw-row:first-child { padding-top: 2px; }

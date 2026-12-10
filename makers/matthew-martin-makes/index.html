@@ -270,6 +270,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
+<link rel="stylesheet" href="/restocks.css?v=20261210c">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -316,8 +317,11 @@
     </section>
     
     <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
-      <h2 class="maker-kicker" id="restocks-h">Restocks</h2>
-      <p class="maker-stock-label">In stock now (24)</p>
+      <h2 class="maker-kicker" id="restocks-h">Stock</h2>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="matthew-martin-makes"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now (24)</summary>
       <ul class="maker-stock-list">
         <li><a href="https://www.matthewmartinmakes.com/shop/p/og1-297" rel="noopener">OG1 #297 - Titanium</a> <span class="mute">· $675</span></li>
         <li><a href="https://www.matthewmartinmakes.com/shop/p/og1-304" rel="noopener">OG1 #304 - Triple Pink Anodized</a> <span class="mute">· $525</span></li>
@@ -344,7 +348,8 @@
         <li><a href="https://www.matthewmartinmakes.com/shop/p/9llnre34ksze8hh-ybr37" rel="noopener">OG2 Titanium Fountain Pen</a> <span class="mute">· $207</span></li>
         <li><a href="https://www.matthewmartinmakes.com/shop/p/9llnre34ksze8hh-ybr37-wn5w4" rel="noopener">OG3 Titanium Fountain Pen</a> <span class="mute">· $259</span></li>
       </ul>
-      <p class="maker-dr-link"><a href="/drops-restocks/#matthew-martin-makes">See all drops &amp; restocks →</a></p>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#matthew-martin-makes">See all stock activity →</a></p>
     </section>
 
     <section class="maker-section" aria-labelledby="about-h">
@@ -368,5 +373,6 @@
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
   
+  <script src="/restocks.js?v=20261210c" defer></script>
 </body>
 </html>

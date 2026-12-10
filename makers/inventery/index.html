@@ -270,6 +270,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
+<link rel="stylesheet" href="/restocks.css?v=20261210c">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -316,8 +317,11 @@
     </section>
     
     <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
-      <h2 class="maker-kicker" id="restocks-h">Restocks</h2>
-      <p class="maker-stock-label">In stock now (16)</p>
+      <h2 class="maker-kicker" id="restocks-h">Stock</h2>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="inventery"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now (16)</summary>
       <ul class="maker-stock-list">
         <li><a href="https://www.inventery.co/products/bolt-action-pen-v-03-damascus-steel" rel="noopener">Bolt Action Pen v.03 - Damascus Steel</a> <span class="mute">· $600</span></li>
         <li><a href="https://www.inventery.co/products/bolt-action-pen-v-03-detonator" rel="noopener">Bolt Action Pen v.03 - Detonator</a> <span class="mute">· 5 options · $215–$400</span></li>
@@ -336,7 +340,8 @@
         <li><a href="https://www.inventery.co/products/bolt-action-pen-v-03-winter-edition" rel="noopener">Bolt Action Pen v.03 - Winter Edition</a> <span class="mute">· $315</span></li>
         <li><a href="https://www.inventery.co/products/bolt-action-pen-v-03" rel="noopener">Bolt Action Pen V.03</a> <span class="mute">· 5 options · $140–$325</span></li>
       </ul>
-      <p class="maker-dr-link"><a href="/drops-restocks/#inventery">See all drops &amp; restocks →</a></p>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#inventery">See all stock activity →</a></p>
     </section>
 
     <section class="maker-section" aria-labelledby="about-h">
@@ -360,5 +365,6 @@
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
   
+  <script src="/restocks.js?v=20261210c" defer></script>
 </body>
 </html>

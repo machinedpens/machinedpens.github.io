@@ -13,6 +13,7 @@ const STATE_FILE = resolve(DATA_DIR, 'restock-state.json');
 const DRY_RUN = process.argv.includes('--dry');
 const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const FETCH_TIMEOUT = 20000;
+const RETENTION_DAYS = 14;
 
 function todayISO() {
   return new Date().toISOString().split('T')[0];
@@ -279,6 +280,23 @@ async function main() {
 
     inStockNow[watchId] = inStockCount;
 
+    // A) first_seen / baseline flags on every product record
+    for (const [pid, p] of Object.entries(products)) {
+      if (isBaseline) {
+        p.first_seen = checkedAt;
+        p.baseline = true;
+      } else {
+        const saved = savedWatch?.products?.[pid];
+        if (saved) {
+          p.first_seen = saved.first_seen || savedWatch.baselined_at;
+          const isBaselineFlag = saved.baseline === true || !saved.first_seen;
+          if (isBaselineFlag) p.baseline = true;
+        } else {
+          p.first_seen = checkedAt;
+        }
+      }
+    }
+
     if (isBaseline) {
       state[watchId] = {
         baselined_at: checkedAt,
@@ -295,6 +313,13 @@ async function main() {
     // Drop if id was excluded in current feed, or if saved name matches exclude substrings (without product type).
     for (const [pid, sp] of Object.entries(savedProducts)) {
       if (excludedIds.has(pid) || isExcluded(sp.name)) delete savedProducts[pid];
+    }
+    // Normalise old saved entries: ensure first_seen and baseline
+    for (const sp of Object.values(savedProducts)) {
+      if (!sp.first_seen) {
+        sp.first_seen = savedWatch.baselined_at;
+        sp.baseline = true;
+      }
     }
     const updatedProducts = { ...savedProducts };
 
@@ -314,7 +339,8 @@ async function main() {
             product_url: savedProduct.url,
             detected_at: detectedAt,
             price: savedProduct.price,
-            source_url: watch.url
+            source_url: watch.url,
+            product: savedProduct.product
           };
           newSoldOuts.unshift(event); // newest first
         }
@@ -322,44 +348,74 @@ async function main() {
       }
     }
 
-    // Check for restocks and sold-outs, and update products
+    // B) Build knownProductUrls set for 'new' vs 'restock' distinction
+    const knownProductUrls = new Set();
+    for (const sp of Object.values(savedProducts)) {
+      if (sp.product_url) knownProductUrls.add(sp.product_url);
+    }
+
+    // Check for restocks, sold-outs, and new products, and update products
     for (const [pid, product] of Object.entries(products)) {
       const savedProduct = savedProducts[pid];
       const wasAvailable = savedProduct?.available === true;
       const isAvailable = product.available === true;
 
-      if (!wasAvailable && isAvailable) {
-        // Restock event
-        const eventId = `restock-${watchId}-${pid}-${detectedAtCompact}`;
-        const event = {
-          id: eventId,
-          type: 'restock',
-          maker_slug: watch.maker_slug,
-          watch_id: watchId,
-          product_name: product.name,
-          product_url: product.url,
-          detected_at: detectedAt,
-          price: product.price,
-          source_url: watch.url
-        };
-
-        newRestocks.unshift(event); // newest first
-      } else if (wasAvailable && !isAvailable) {
-        // Sold-out event
-        const eventId = `soldout-${watchId}-${pid}-${detectedAtCompact}`;
-        const event = {
-          id: eventId,
-          type: 'sold_out',
-          maker_slug: watch.maker_slug,
-          watch_id: watchId,
-          product_name: product.name,
-          product_url: product.url,
-          detected_at: detectedAt,
-          price: product.price,
-          source_url: watch.url
-        };
-
-        newSoldOuts.unshift(event); // newest first
+      if (!savedProduct) {
+        // Variant never seen before
+        if (isAvailable) {
+          const isNewProduct = !knownProductUrls.has(product.product_url);
+          const eventType = isNewProduct ? 'new' : 'restock';
+          const eventId = `${eventType}-${watchId}-${pid}-${detectedAtCompact}`;
+          const event = {
+            id: eventId,
+            type: eventType,
+            maker_slug: watch.maker_slug,
+            watch_id: watchId,
+            product_name: product.name,
+            product_url: product.url,
+            detected_at: detectedAt,
+            price: product.price,
+            source_url: watch.url,
+            product: product.product
+          };
+          newRestocks.unshift(event); // newest first
+        }
+        // If not available, emit nothing
+      } else {
+        // Existing variant: existing restock / sold_out logic
+        if (!wasAvailable && isAvailable) {
+          // Restock event
+          const eventId = `restock-${watchId}-${pid}-${detectedAtCompact}`;
+          const event = {
+            id: eventId,
+            type: 'restock',
+            maker_slug: watch.maker_slug,
+            watch_id: watchId,
+            product_name: product.name,
+            product_url: product.url,
+            detected_at: detectedAt,
+            price: product.price,
+            source_url: watch.url,
+            product: product.product
+          };
+          newRestocks.unshift(event); // newest first
+        } else if (wasAvailable && !isAvailable) {
+          // Sold-out event
+          const eventId = `soldout-${watchId}-${pid}-${detectedAtCompact}`;
+          const event = {
+            id: eventId,
+            type: 'sold_out',
+            maker_slug: watch.maker_slug,
+            watch_id: watchId,
+            product_name: product.name,
+            product_url: product.url,
+            detected_at: detectedAt,
+            price: product.price,
+            source_url: watch.url,
+            product: product.product
+          };
+          newSoldOuts.unshift(event); // newest first
+        }
       }
       updatedProducts[pid] = product;
     }
@@ -408,6 +464,7 @@ async function main() {
       label: watch.label,
       maker_slug: watch.maker_slug,
       url: watch.url,
+      baselined_at: state[watchId]?.baselined_at,
       ...(watch.stock_label ? { stock_label: watch.stock_label } : {}),
       ...(watch.short ? { short: watch.short } : {}),
       ...(watch.short_label ? { short_label: watch.short_label } : {}),
@@ -428,15 +485,32 @@ async function main() {
   // Check if stock_now content changed (comparing full objects including changed_at)
   const stockNowChanged = JSON.stringify(stockNow) !== JSON.stringify(previousStockNow);
 
+  // C) Compute tracking_since (minimum baselined_at across all watches)
+  let trackingSince = null;
+  for (const w of Object.values(state)) {
+    if (w.baselined_at) {
+      if (!trackingSince || w.baselined_at < trackingSince) {
+        trackingSince = w.baselined_at;
+      }
+    }
+  }
+  const trackingSinceChanged = trackingSince !== previousRestocksData.tracking_since;
+
   // Determine if we need to write restocks.json
   const hasNewEvents = newRestocks.length > 0 || newSoldOuts.length > 0;
-  const shouldWriteRestocks = hasNewEvents || stockNowChanged;
+  const shouldWriteRestocks = hasNewEvents || stockNowChanged || trackingSinceChanged;
   
   if (shouldWriteRestocks) {
-    const allRestocks = [...newRestocks, ...newSoldOuts, ...existingRestocks];
+    // Prune events older than RETENTION_DAYS
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - RETENTION_DAYS);
+    const cutoffISO = cutoff.toISOString();
+    const allRestocks = [...newRestocks, ...newSoldOuts, ...existingRestocks]
+      .filter(e => e.detected_at >= cutoffISO);
     const updatedDate = hasNewEvents ? todayISO() : restocksData.updated;
     await writeJSON(RESTOCKS_FILE, {
       updated: updatedDate,
+      tracking_since: trackingSince,
       watch: restocksData.watch,
       stock_now: stockNow,
       restocks: allRestocks
@@ -448,6 +522,7 @@ async function main() {
     checked: totalChecked,
     baselined,
     new_restocks: newRestocks.map(e => ({
+      type: e.type,
       maker_slug: e.maker_slug,
       product_name: e.product_name,
       product_url: e.product_url

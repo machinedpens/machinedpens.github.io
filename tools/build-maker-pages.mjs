@@ -19,6 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
 const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
+const STOCK_ASSET_V = "20261210c";
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
@@ -305,11 +306,6 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
   upcoming.sort(byStart);
   past.sort((a, b) => byStart(b, a));
 
-  // Filter recent restocks for this maker (within last 14 days, newest first)
-  const FOURTEEN_DAYS = 14 * 24 * 60 * 60 * 1000;
-  const recentRestocks = (restocks || [])
-    .filter(r => r.maker_slug === m.slug && r.detected_at && (now - Date.parse(r.detected_at)) <= FOURTEEN_DAYS && r.type !== 'sold_out')
-    .sort((a, b) => Date.parse(b.detected_at) - Date.parse(a.detected_at));
   const isWatched = watchSet.has(m.slug);
 
   // Get stock_now snapshots for this maker
@@ -351,62 +347,59 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
       </ul>
     </details>` : "";
 
-  // Build restocks section
+  // Build Stock section
   let restocksHtml = "";
-  if (stockSnapshots.length) {
+  if (stockSnapshots.length || isWatched) {
     const sections = [];
-    for (const snap of stockSnapshots) {
-      const inStock = snap.in_stock ?? 0;
-      const total = snap.total;
-      const labelPrefix = stockSnapshots.length > 1 && snap.label ? `${esc(snap.label)} · ` : "";
-      const isPreorder = snap.stock_label === "preorder";
-      const groups = groupStockByProduct(snap.items || []);
-      const N = groups.length;
-      const modelWord = N === 1 ? "model" : "models";
-      const stockLabel = isPreorder
-        ? `${labelPrefix}On preorder (${N} ${modelWord})`
-        : `${labelPrefix}In stock now (${N})`;
-      let itemsHtml = "";
-      if (groups.length) {
-        itemsHtml = `      <ul class="maker-stock-list">\n${groups.map(g => {
-          const priceStr = groupPrice(g);
-          const countPart = g.count > 1 ? `${g.count} options · ` : "";
-          const pricePart = priceStr ? `${countPart}${priceStr}` : "";
-          const mute = pricePart ? ` <span class="mute">· ${esc(pricePart)}</span>` : "";
-          return `        <li><a href="${esc(g.url)}" rel="noopener">${esc(g.product)}</a>${mute}</li>`;
-        }).join("\n")}\n      </ul>`;
-      } else {
-        itemsHtml = isPreorder
-          ? `      <p class="maker-empty">Nothing on preorder right now.</p>`
-          : `      <p class="maker-empty">Nothing in stock right now.</p>`;
+
+    // Recent changes placeholder (filled by client-side restocks.js)
+    sections.push(`      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="${esc(m.slug)}"><p class="restocks-empty">Checking recent changes\u2026</p></div>`);
+
+    if (stockSnapshots.length) {
+      for (const snap of stockSnapshots) {
+        const inStock = snap.in_stock ?? 0;
+        const total = snap.total;
+        const labelPrefix = stockSnapshots.length > 1 && snap.label ? `${esc(snap.label)} · ` : "";
+        const isPreorder = snap.stock_label === "preorder";
+        const groups = groupStockByProduct(snap.items || []);
+        const N = groups.length;
+        const modelWord = N === 1 ? "model" : "models";
+        const stockLabel = isPreorder
+          ? `${labelPrefix}On preorder (${N} ${modelWord})`
+          : `${labelPrefix}In stock now (${N})`;
+        let itemsHtml = "";
+        if (groups.length) {
+          itemsHtml = `      <ul class="maker-stock-list">\n${groups.map(g => {
+            const priceStr = groupPrice(g);
+            const countPart = g.count > 1 ? `${g.count} options · ` : "";
+            const pricePart = priceStr ? `${countPart}${priceStr}` : "";
+            const mute = pricePart ? ` <span class="mute">· ${esc(pricePart)}</span>` : "";
+            return `        <li><a href="${esc(g.url)}" rel="noopener">${esc(g.product)}</a>${mute}</li>`;
+          }).join("\n")}\n      </ul>`;
+        } else {
+          itemsHtml = isPreorder
+            ? `      <p class="maker-empty">Nothing on preorder right now.</p>`
+            : `      <p class="maker-empty">Nothing in stock right now.</p>`;
+        }
+        sections.push(`      <details class="maker-stock-details">
+        <summary>${stockLabel}</summary>
+${itemsHtml}
+      </details>`);
       }
-      sections.push(`      <p class="maker-stock-label">${stockLabel}</p>\n${itemsHtml}`);
+    } else {
+      sections.push(`      <p class="maker-empty">Watching this shop's stock. No stock data yet.</p>`);
     }
-    // Add recent restock events (excluding sold_out) below the in-stock list
-    if (recentRestocks.length) {
-      const eventItems = recentRestocks.map(r => {
-        const date = r.detected_at ? new Date(r.detected_at).toISOString().split("T")[0] : "";
-        const price = r.price && r.price.amount > 0 ? ` · $${Number(r.price.amount).toFixed(2).replace(/\.00$/, "")}` : "";
-        const name = esc(r.product_name || "Restock");
-        const url = r.product_url ? esc(r.product_url) : "#";
-        return `<li><b><a href="${url}" rel="noopener">${name}</a></b> <span class="mute">· back in stock ${esc(date)}${esc(price)}</span></li>`;
-      }).join("\n        ");
-      sections.push(`      <ul>\n        ${eventItems}\n      </ul>`);
-    }
+
     const firstWatchId = stockSnapshots[0]?.watch_id;
     const drLink = firstWatchId
-      ? `      <p class="maker-dr-link"><a href="/drops-restocks/#${esc(firstWatchId)}">See all drops &amp; restocks →</a></p>`
-      : `      <p class="maker-dr-link"><a href="/drops-restocks/">See all drops &amp; restocks →</a></p>`;
+      ? `      <p class="maker-dr-link"><a href="/stock-watch/#${esc(firstWatchId)}">See all stock activity →</a></p>`
+      : `      <p class="maker-dr-link"><a href="/stock-watch/">See all stock activity →</a></p>`;
+    sections.push(drLink);
+
     restocksHtml = `<section class="maker-section maker-restocks" aria-labelledby="restocks-h">
-      <h2 class="maker-kicker" id="restocks-h">Restocks</h2>
+      <h2 class="maker-kicker" id="restocks-h">Stock</h2>
 ${sections.join("\n")}
-${drLink}
-    </section>`;
-  } else if (isWatched) {
-    restocksHtml = `<section class="maker-section maker-restocks" aria-labelledby="restocks-h">
-      <h2 class="maker-kicker" id="restocks-h">Restocks</h2>
-      <p class="maker-empty">Watching this shop for restocks. Nothing has come back in stock lately.</p>
-      <p class="maker-dr-link"><a href="/drops-restocks/">See all drops &amp; restocks →</a></p>
     </section>`;
   }
 
@@ -428,6 +421,7 @@ ${drLink}
   ${favicon}
   ${themeScript}
   <link rel="stylesheet" href="../../style.css?v=${VERSION}">
+${restocksHtml ? `<link rel="stylesheet" href="/restocks.css?v=${STOCK_ASSET_V}">` : ""}
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -456,6 +450,7 @@ ${about}
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
   ${upcoming.length ? STATE_SCRIPT : ""}
+  ${restocksHtml ? `<script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>` : ""}
 </body>
 </html>
 `;

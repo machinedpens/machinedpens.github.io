@@ -270,6 +270,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
+<link rel="stylesheet" href="/restocks.css?v=20261210c">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -321,8 +322,11 @@
       </ul>
     </details>
     <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
-      <h2 class="maker-kicker" id="restocks-h">Restocks</h2>
-      <p class="maker-stock-label">In stock now (10)</p>
+      <h2 class="maker-kicker" id="restocks-h">Stock</h2>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="modern-fuel"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now (10)</summary>
       <ul class="maker-stock-list">
         <li><a href="https://modernfuel.com/products/the-bolt-action" rel="noopener">ADJUSTABLE BOLT ACTION PEN</a> <span class="mute">· 5 options · $79–$109</span></li>
         <li><a href="https://modernfuel.com/products/adjustable-bolt-action-pen" rel="noopener">Adjustable Bolt Action Pen</a> <span class="mute">· 12 options · $79–$149</span></li>
@@ -335,7 +339,8 @@
         <li><a href="https://modernfuel.com/products/the-fountain-pen" rel="noopener">The Fountain Pen</a> <span class="mute">· 7 options · $79–$149</span></li>
         <li><a href="https://modernfuel.com/products/two-bolt-action-pens" rel="noopener">Two Bolt Action Pens</a> <span class="mute">· 4 options · $275–$375</span></li>
       </ul>
-      <p class="maker-dr-link"><a href="/drops-restocks/#modern-fuel">See all drops &amp; restocks →</a></p>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#modern-fuel">See all stock activity →</a></p>
     </section>
 
     <section class="maker-section" aria-labelledby="about-h">
@@ -359,5 +364,6 @@
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
   
+  <script src="/restocks.js?v=20261210c" defer></script>
 </body>
 </html>

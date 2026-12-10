@@ -110,7 +110,8 @@ async function main() {
     const pricePart = priceStr ? ` (${priceStr})` : '';
     const url = r.product_url || r.source_url || '';
     const makerLink = makerPageLink(r.maker_slug);
-    const msg = `🔔 Restock: ${makerName} – ${r.product_name}${pricePart} ${url}${makerLink}`;
+    const label = r.type === 'new' ? '🆕 New' : '🔔 Back in stock';
+    const msg = `${label}: ${makerName} – ${r.product_name}${pricePart} ${url}${makerLink}`;
     messages.push({ type: 'restock', id: r.id, content: msg });
   }
 

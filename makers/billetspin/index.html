@@ -270,6 +270,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
+<link rel="stylesheet" href="/restocks.css?v=20261210c">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -326,8 +327,11 @@
     </section>
     
     <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
-      <h2 class="maker-kicker" id="restocks-h">Restocks</h2>
-      <p class="maker-stock-label">In stock now (5)</p>
+      <h2 class="maker-kicker" id="restocks-h">Stock</h2>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="billetspin"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now (5)</summary>
       <ul class="maker-stock-list">
         <li><a href="https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose-xc46a" rel="noopener">BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose</a> <span class="mute">· $300</span></li>
         <li><a href="https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose" rel="noopener">BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose</a> <span class="mute">· $300</span></li>
@@ -335,10 +339,8 @@
         <li><a href="https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium" rel="noopener">BilletSPIN Fusion - Energel Ringed Tumbled Titanium</a> <span class="mute">· $170</span></li>
         <li><a href="https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose" rel="noopener">BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose</a> <span class="mute">· $180</span></li>
       </ul>
-      <ul>
-        <li><b><a href="https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose" rel="noopener">BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose</a></b> <span class="mute">· back in stock 2026-12-10 · $180</span></li>
-      </ul>
-      <p class="maker-dr-link"><a href="/drops-restocks/#billetspin-fusion">See all drops &amp; restocks →</a></p>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#billetspin-fusion">See all stock activity →</a></p>
     </section>
 
     <section class="maker-section" aria-labelledby="about-h">
@@ -398,5 +400,6 @@
     setInterval(tick, 30000);
   })();
   </script>
+  <script src="/restocks.js?v=20261210c" defer></script>
 </body>
 </html>
