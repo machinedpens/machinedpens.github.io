@@ -7,6 +7,9 @@
   var SHOW_CAP = 10;
   var SHEET_LANDED = 5;
   var SHEET_SOLD = 3;
+  var LAST_CHECKED_KEY = 'mm_restocks_last_checked';
+  var LAST_CHECKED_TTL = 180000; // 3 minutes
+  var GITHUB_RUNS_URL = 'https://api.github.com/repos/machinedpens/machinedpens.github.io/actions/workflows/restocks.yml/runs?per_page=1&status=completed';
 
   // Retained helpers
   function groupByProduct(items) {
@@ -90,6 +93,82 @@
     if (days === 1) return 'yesterday';
     if (days < 30) return days + 'd ago';
     return date.toLocaleDateString();
+  }
+
+  function formatLastChecked(iso) {
+    var date = new Date(iso);
+    if (isNaN(date.getTime())) return 'Checked every 15 minutes';
+    var diff = Date.now() - date.getTime();
+    var days = Math.floor(diff / 86400000);
+    if (days >= 1) {
+      return 'Checked ' + days + 'd ago';
+    }
+    var rel = timeAgo(date);
+    return 'Checked ' + rel;
+  }
+
+  function getCachedLastChecked() {
+    try {
+      var raw = sessionStorage.getItem(LAST_CHECKED_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.t || !parsed.at) return null;
+      if (Date.now() - parsed.at > LAST_CHECKED_TTL) return null;
+      return parsed.t;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setCachedLastChecked(iso) {
+    try {
+      sessionStorage.setItem(LAST_CHECKED_KEY, JSON.stringify({ t: iso, at: Date.now() }));
+    } catch (e) {}
+  }
+
+  function fetchLastChecked() {
+    var cached = getCachedLastChecked();
+    if (cached) return Promise.resolve(cached);
+    return fetch(GITHUB_RUNS_URL, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (res) {
+        if (!res.ok) throw new Error('not ok');
+        return res.json();
+      })
+      .then(function (data) {
+        var runs = data && data.workflow_runs;
+        if (!runs || !runs.length) throw new Error('no runs');
+        var iso = runs[0].updated_at || runs[0].created_at;
+        if (!iso) throw new Error('no date');
+        var date = new Date(iso);
+        if (isNaN(date.getTime())) throw new Error('invalid date');
+        setCachedLastChecked(iso);
+        return iso;
+      })
+      .catch(function () {
+        return null;
+      });
+  }
+
+  function updateLastCheckedElements() {
+    fetchLastChecked().then(function (iso) {
+      lastCheckedIso = iso;
+      lastCheckedDone = true;
+      applyLastChecked();
+    });
+  }
+
+  function applyLastChecked() {
+    if (!lastCheckedDone) return;
+    var els = document.querySelectorAll('[data-sw-checked]');
+    if (!els.length) return;
+    var text = lastCheckedIso ? formatLastChecked(lastCheckedIso) : 'Checked every 15 minutes';
+    var title = lastCheckedIso ? new Date(lastCheckedIso).toLocaleString() : '';
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      el.textContent = text;
+      if (title) el.setAttribute('title', title);
+      if (el.tagName === 'TIME') el.setAttribute('datetime', lastCheckedIso || '');
+    }
   }
 
   function productTitle(e) {
@@ -292,6 +371,8 @@
   var data = null;
   var makersMap = {};
   var loaded = false;
+  var lastCheckedIso = null;
+  var lastCheckedDone = false;
 
   function setRestocksOpen(open) {
     if (!toggle) return; // only on homepage where toggle exists
@@ -458,9 +539,11 @@
     }
 
     html += '<p class="restocks-empty">' + escapeHtml(stockSummary()) + '</p>';
+    html += '<p class="restocks-empty sw-checked" data-sw-checked>Checked every 15 minutes</p>';
 
     list.innerHTML = html;
     panel.hidden = false;
+    applyLastChecked();
   }
 
   function renderMakerMode(groups) {
@@ -528,6 +611,12 @@
     .catch(function (err) {
       console.error('Failed to load restocks data:', err);
     });
+
+    // Last-checked indicator for homepage and page mode
+    if (isHomepageMode || isPageMode) {
+      updateLastCheckedElements();
+      setInterval(updateLastCheckedElements, 60000);
+    }
 
     // Homepage mode event listeners
     if (isHomepageMode) {

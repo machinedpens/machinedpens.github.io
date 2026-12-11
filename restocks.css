@@ -79,3 +79,6 @@ body.still .restocks-panel, body.print .restocks-panel { display: none !importan
 .maker-stock-details { border-top: 1px solid var(--line); }
 .maker-stock-details > summary { cursor: pointer; padding: 10px 0; font-size: 14px; font-weight: 600; color: var(--ink); }
 .maker-restocks .sw-row:first-child { padding-top: 2px; }
+
+.sw-checked { font-variant-numeric: tabular-nums; }
+.dr-wrap > .sw-checked { margin: -4px 0 0; }
