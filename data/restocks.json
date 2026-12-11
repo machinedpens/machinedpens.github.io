@@ -533,8 +533,8 @@
       "baselined_at": "2026-12-10T15:51:45.258Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-11T20:00:38.914Z",
-      "in_stock": 44,
+      "changed_at": "2026-12-11T23:30:28.015Z",
+      "in_stock": 45,
       "total": 2652,
       "items": [
         {
@@ -882,6 +882,16 @@
           "url": "https://tactileturn.com/products/bolt-action-pen",
           "price": {
             "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Titanium Bolt Action Pen",
+          "product_url": "https://tactileturn.com/products/bolt-action-pen"
+        },
+        {
+          "name": "Titanium Bolt Action Pen – Stonewashed / Standard",
+          "url": "https://tactileturn.com/products/bolt-action-pen",
+          "price": {
+            "amount": 119,
             "currency": "USD"
           },
           "product": "Titanium Bolt Action Pen",
@@ -3659,6 +3669,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-tactile-turn-53793563148656-20261211T233026",
+      "type": "restock",
+      "maker_slug": "tactile-turn",
+      "watch_id": "tactile-turn",
+      "product_name": "Titanium Bolt Action Pen – Stonewashed / Standard",
+      "product_url": "https://tactileturn.com/products/bolt-action-pen",
+      "detected_at": "2026-12-11T23:30:26.082Z",
+      "price": {
+        "amount": 119,
+        "currency": "USD"
+      },
+      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "product": "Titanium Bolt Action Pen"
+    },
     {
       "id": "soldout-tactile-turn-53793427587440-20261211T200036",
       "type": "sold_out",
