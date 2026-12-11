@@ -533,8 +533,8 @@
       "baselined_at": "2026-12-10T15:51:45.258Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-11T19:30:31.088Z",
-      "in_stock": 45,
+      "changed_at": "2026-12-11T20:00:38.914Z",
+      "in_stock": 44,
       "total": 2652,
       "items": [
         {
@@ -969,16 +969,6 @@
         },
         {
           "name": "Titanium Slim Bolt Action Pen – Machined / Short",
-          "url": "https://tactileturn.com/products/slim-bolt-action-pen",
-          "price": {
-            "amount": 119,
-            "currency": "USD"
-          },
-          "product": "Titanium Slim Bolt Action Pen",
-          "product_url": "https://tactileturn.com/products/slim-bolt-action-pen"
-        },
-        {
-          "name": "Titanium Slim Bolt Action Pen – Machined / Standard",
           "url": "https://tactileturn.com/products/slim-bolt-action-pen",
           "price": {
             "amount": 119,
@@ -3669,6 +3659,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-tactile-turn-53793427587440-20261211T200036",
+      "type": "sold_out",
+      "maker_slug": "tactile-turn",
+      "watch_id": "tactile-turn",
+      "product_name": "Titanium Slim Bolt Action Pen – Machined / Standard",
+      "product_url": "https://tactileturn.com/products/slim-bolt-action-pen",
+      "detected_at": "2026-12-11T20:00:36.617Z",
+      "price": {
+        "amount": 119,
+        "currency": "USD"
+      },
+      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "product": "Titanium Slim Bolt Action Pen"
+    },
     {
       "id": "new-modern-fuel-56363412914467-20261211T194526",
       "type": "new",

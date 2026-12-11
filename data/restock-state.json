@@ -7573,7 +7573,7 @@
     },
     "tactile-turn": {
       "baselined_at": "2026-12-10T15:51:45.258Z",
-      "checked_at": "2026-12-11T19:30:29.242Z",
+      "checked_at": "2026-12-11T20:00:36.617Z",
       "products": {
         "68975023358320": {
           "name": "Titanium Nitride + DLC Switch Pen",
@@ -9749,7 +9749,7 @@
         "53793427587440": {
           "name": "Titanium Slim Bolt Action Pen – Machined / Standard",
           "url": "https://tactileturn.com/products/slim-bolt-action-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 119,
             "currency": "USD"
