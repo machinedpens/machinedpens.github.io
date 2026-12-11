@@ -996,9 +996,9 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-11T17:45:28.055Z",
-      "in_stock": 94,
-      "total": 167,
+      "changed_at": "2026-12-11T19:00:33.739Z",
+      "in_stock": 100,
+      "total": 173,
       "items": [
         {
           "name": "Bankers \"Illuminated\" Dragonskin Bolt – Monteverde P41BK Extra Fine Gel - Black",
@@ -1419,6 +1419,66 @@
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
           "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+        },
+        {
+          "name": "Grand Prix Bolt BLOWOUT – Dragonskin - Gold",
+          "url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Grand Prix Bolt BLOWOUT",
+          "product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout"
+        },
+        {
+          "name": "Grand Prix Bolt BLOWOUT – Smooth - Gold",
+          "url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Grand Prix Bolt BLOWOUT",
+          "product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout"
+        },
+        {
+          "name": "Grand Prix Modal BLOWOUT – Dragonskin - Gold",
+          "url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Grand Prix Modal BLOWOUT",
+          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout"
+        },
+        {
+          "name": "Grand Prix Modal BLOWOUT – Fluted - Gold",
+          "url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Grand Prix Modal BLOWOUT",
+          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout"
+        },
+        {
+          "name": "Grand Prix Modal BLOWOUT – MkII (Frag) - Gold",
+          "url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Grand Prix Modal BLOWOUT",
+          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout"
+        },
+        {
+          "name": "Grand Prix Modal BLOWOUT – Smooth - Gold",
+          "url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Grand Prix Modal BLOWOUT",
+          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout"
         },
         {
           "name": "Green Apple Vertex Fountain Pen Day Special Release",
@@ -3579,6 +3639,96 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-karas-pen-co-69473286520932-20261211T190031",
+      "type": "new",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Grand Prix Bolt BLOWOUT – Smooth - Gold",
+      "product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
+      "detected_at": "2026-12-11T19:00:31.544Z",
+      "price": {
+        "amount": 60,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Grand Prix Bolt BLOWOUT"
+    },
+    {
+      "id": "new-karas-pen-co-69473286488164-20261211T190031",
+      "type": "new",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Grand Prix Bolt BLOWOUT – Dragonskin - Gold",
+      "product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
+      "detected_at": "2026-12-11T19:00:31.544Z",
+      "price": {
+        "amount": 60,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Grand Prix Bolt BLOWOUT"
+    },
+    {
+      "id": "new-karas-pen-co-69473130381412-20261211T190031",
+      "type": "new",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Grand Prix Modal BLOWOUT – Smooth - Gold",
+      "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+      "detected_at": "2026-12-11T19:00:31.544Z",
+      "price": {
+        "amount": 60,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Grand Prix Modal BLOWOUT"
+    },
+    {
+      "id": "new-karas-pen-co-69473130348644-20261211T190031",
+      "type": "new",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Grand Prix Modal BLOWOUT – MkII (Frag) - Gold",
+      "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+      "detected_at": "2026-12-11T19:00:31.544Z",
+      "price": {
+        "amount": 60,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Grand Prix Modal BLOWOUT"
+    },
+    {
+      "id": "new-karas-pen-co-69473130315876-20261211T190031",
+      "type": "new",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Grand Prix Modal BLOWOUT – Fluted - Gold",
+      "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+      "detected_at": "2026-12-11T19:00:31.544Z",
+      "price": {
+        "amount": 60,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Grand Prix Modal BLOWOUT"
+    },
+    {
+      "id": "new-karas-pen-co-69473130283108-20261211T190031",
+      "type": "new",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Grand Prix Modal BLOWOUT – Dragonskin - Gold",
+      "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+      "detected_at": "2026-12-11T19:00:31.544Z",
+      "price": {
+        "amount": 60,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Grand Prix Modal BLOWOUT"
+    },
     {
       "id": "new-karas-pen-co-49267059064932-20261211T174525",
       "type": "new",
