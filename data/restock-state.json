@@ -42052,7 +42052,7 @@
     },
     "karas-pen-co": {
       "baselined_at": "2026-12-10T15:51:45.561Z",
-      "checked_at": "2026-12-11T03:40:37.395Z",
+      "checked_at": "2026-12-11T17:45:25.342Z",
       "products": {
         "69274951319652": {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -44211,6 +44211,18 @@
           "product_url": "https://karaskustoms.com/products/copper-bolt-qb",
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
+        },
+        "49267059064932": {
+          "name": "Ranger Galaxie XL Cerakote Release",
+          "url": "https://karaskustoms.com/products/ranger-galaxie-xl-cerakote-release",
+          "available": true,
+          "price": {
+            "amount": 45,
+            "currency": "USD"
+          },
+          "product": "Ranger Galaxie XL Cerakote Release",
+          "product_url": "https://karaskustoms.com/products/ranger-galaxie-xl-cerakote-release",
+          "first_seen": "2026-12-11T17:45:25.342Z"
         }
       }
     },
