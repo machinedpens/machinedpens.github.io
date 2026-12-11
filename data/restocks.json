@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -996,8 +996,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-10T20:29:27.691Z",
-      "in_stock": 106,
+      "changed_at": "2026-12-11T03:40:40.104Z",
+      "in_stock": 93,
       "total": 166,
       "items": [
         {
@@ -1321,20 +1321,10 @@
           "product_url": "https://karaskustoms.com/products/blueberry-vertex-fountain-pen-special-release"
         },
         {
-          "name": "Brass Bolt – Schmidt EasyFlow 9000 - Black",
-          "url": "https://karaskustoms.com/products/brass-bolt-qb",
-          "price": {
-            "amount": 90,
-            "currency": "USD"
-          },
-          "product": "Brass Bolt",
-          "product_url": "https://karaskustoms.com/products/brass-bolt-qb"
-        },
-        {
           "name": "Cerakote & Copper Retrakt Limited Releases – Aztec Teal",
           "url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
           "price": {
-            "amount": 90,
+            "amount": 85,
             "currency": "USD"
           },
           "product": "Cerakote & Copper Retrakt Limited Releases",
@@ -1344,7 +1334,7 @@
           "name": "Cerakote & Copper Retrakt Limited Releases – Liberty Blue",
           "url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
           "price": {
-            "amount": 90,
+            "amount": 85,
             "currency": "USD"
           },
           "product": "Cerakote & Copper Retrakt Limited Releases",
@@ -1354,7 +1344,7 @@
           "name": "Cerakote & Copper Retrakt Limited Releases – Mardi Gras",
           "url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
           "price": {
-            "amount": 90,
+            "amount": 85,
             "currency": "USD"
           },
           "product": "Cerakote & Copper Retrakt Limited Releases",
@@ -1364,7 +1354,7 @@
           "name": "Cerakote & Copper Retrakt Limited Releases – SIG® PINK",
           "url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
           "price": {
-            "amount": 90,
+            "amount": 85,
             "currency": "USD"
           },
           "product": "Cerakote & Copper Retrakt Limited Releases",
@@ -1384,7 +1374,7 @@
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Aztec Teal",
           "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
           "price": {
-            "amount": 55,
+            "amount": 50,
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
@@ -1394,7 +1384,7 @@
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Bright Purple",
           "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
           "price": {
-            "amount": 55,
+            "amount": 50,
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
@@ -1404,7 +1394,7 @@
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Habanero Red",
           "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
           "price": {
-            "amount": 60,
+            "amount": 55,
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
@@ -1414,7 +1404,7 @@
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Mardi Gras",
           "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
           "price": {
-            "amount": 60,
+            "amount": 55,
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
@@ -1424,7 +1414,7 @@
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Ridgeway Blue",
           "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
           "price": {
-            "amount": 65,
+            "amount": 55,
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
@@ -1471,46 +1461,6 @@
           "product_url": "https://karaskustoms.com/products/neon-pumpkin-ink-fountain-pen-cerakote-release"
         },
         {
-          "name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-          "price": {
-            "amount": 85,
-            "currency": "USD"
-          },
-          "product": "Olive & Black Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release"
-        },
-        {
-          "name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-          "price": {
-            "amount": 85,
-            "currency": "USD"
-          },
-          "product": "Olive & Black Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release"
-        },
-        {
-          "name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Pilot G2 Refill",
-          "url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-          "price": {
-            "amount": 85,
-            "currency": "USD"
-          },
-          "product": "Olive & Black Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release"
-        },
-        {
-          "name": "Olive & Black Modal Pen Special Release – Mk II (Frag) - Olive / Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-          "price": {
-            "amount": 85,
-            "currency": "USD"
-          },
-          "product": "Olive & Black Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release"
-        },
-        {
           "name": "Petrified Vertex Special Release",
           "url": "https://karaskustoms.com/products/petrified-vertex-special-release",
           "price": {
@@ -1539,76 +1489,6 @@
           },
           "product": "Prospector Dragonskin Pocket Modal Special Release",
           "product_url": "https://karaskustoms.com/products/prospector-dragonskin-pocket-modal-special-release"
-        },
-        {
-          "name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-          "price": {
-            "amount": 89,
-            "currency": "USD"
-          },
-          "product": "Prospector Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
-        },
-        {
-          "name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-          "price": {
-            "amount": 89,
-            "currency": "USD"
-          },
-          "product": "Prospector Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
-        },
-        {
-          "name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Schmidt EasyFlow 9000 - Black",
-          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-          "price": {
-            "amount": 89,
-            "currency": "USD"
-          },
-          "product": "Prospector Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
-        },
-        {
-          "name": "Prospector Modal Pen Special Release – Smooth - Blue / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-          "price": {
-            "amount": 89,
-            "currency": "USD"
-          },
-          "product": "Prospector Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
-        },
-        {
-          "name": "Prospector Modal Pen Special Release – Smooth - Blue / Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-          "price": {
-            "amount": 89,
-            "currency": "USD"
-          },
-          "product": "Prospector Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
-        },
-        {
-          "name": "Prospector Modal Pen Special Release – Smooth - Blue / Pilot G2 Refill",
-          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-          "price": {
-            "amount": 89,
-            "currency": "USD"
-          },
-          "product": "Prospector Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
-        },
-        {
-          "name": "Prospector Modal Pen Special Release – Smooth - Blue / Schmidt EasyFlow 9000 - Black",
-          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-          "price": {
-            "amount": 89,
-            "currency": "USD"
-          },
-          "product": "Prospector Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
         },
         {
           "name": "Ranger Vertex Cerakote Release",
@@ -1911,16 +1791,6 @@
           "product_url": "https://karaskustoms.com/products/tumbled-aluminum-bolt"
         },
         {
-          "name": "Tumbled Brass EDK – Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
-          "price": {
-            "amount": 80,
-            "currency": "USD"
-          },
-          "product": "Tumbled Brass EDK",
-          "product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy"
-        },
-        {
           "name": "Typhoon Vertex Cerakote Release",
           "url": "https://karaskustoms.com/products/typhoon-vertex-cerakote-release",
           "price": {
@@ -1964,7 +1834,7 @@
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
           "url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
           "price": {
-            "amount": 210,
+            "amount": 165,
             "currency": "USD"
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
@@ -1974,7 +1844,7 @@
           "name": "XVIII Anniversary Limited Edition Bundle – Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
           "price": {
-            "amount": 210,
+            "amount": 165,
             "currency": "USD"
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
@@ -1984,7 +1854,7 @@
           "name": "XVIII Anniversary Limited Edition Bundle – Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
           "price": {
-            "amount": 210,
+            "amount": 165,
             "currency": "USD"
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
@@ -1994,7 +1864,7 @@
           "name": "XVIII Anniversary Limited Edition Bundle – Schmidt EasyFlow 9000 - Black",
           "url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
           "price": {
-            "amount": 210,
+            "amount": 165,
             "currency": "USD"
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
@@ -3699,6 +3569,201 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-49293555662948-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Brass Bolt – Schmidt EasyFlow 9000 - Black",
+      "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 90,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Brass Bolt"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694627782756-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Tumbled Brass EDK – Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 80,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Tumbled Brass EDK"
+    },
+    {
+      "id": "soldout-karas-pen-co-67695496233060-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Prospector Modal Pen Special Release – Smooth - Blue / Schmidt EasyFlow 9000 - Black",
+      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 89,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Prospector Modal Pen Special Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-67695558885476-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Prospector Modal Pen Special Release – Smooth - Blue / Pilot G2 Refill",
+      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 89,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Prospector Modal Pen Special Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-67695496167524-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Prospector Modal Pen Special Release – Smooth - Blue / Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 89,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Prospector Modal Pen Special Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-67695496134756-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Prospector Modal Pen Special Release – Smooth - Blue / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 89,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Prospector Modal Pen Special Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-67695495970916-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Schmidt EasyFlow 9000 - Black",
+      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 89,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Prospector Modal Pen Special Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-67695495905380-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 89,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Prospector Modal Pen Special Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-67695495872612-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 89,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Prospector Modal Pen Special Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-67695651127396-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Olive & Black Modal Pen Special Release – Mk II (Frag) - Olive / Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 85,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Olive & Black Modal Pen Special Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-67695651094628-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Pilot G2 Refill",
+      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 85,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Olive & Black Modal Pen Special Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-67695651029092-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 85,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Olive & Black Modal Pen Special Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-67695610822756-20261211T034037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+      "detected_at": "2026-12-11T03:40:37.395Z",
+      "price": {
+        "amount": 85,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Olive & Black Modal Pen Special Release"
+    },
     {
       "id": "restock-karas-pen-co-68476589375588-20261210T202926",
       "type": "restock",
