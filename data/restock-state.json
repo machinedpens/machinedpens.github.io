@@ -44761,7 +44761,7 @@
     },
     "modern-fuel": {
       "baselined_at": "2026-12-10T15:51:46.283Z",
-      "checked_at": "2026-12-10T15:51:46.283Z",
+      "checked_at": "2026-12-11T19:45:26.048Z",
       "products": {
         "56178552471843": {
           "name": "Titanium Damascus Fountain Pen, Stainless Clip",
@@ -46920,6 +46920,42 @@
           "product_url": "https://modernfuel.com/products/the-pen",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
+        },
+        "56363412848931": {
+          "name": "Titanium Wallet – 5-card",
+          "url": "https://modernfuel.com/products/titanium-wallet",
+          "available": true,
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Titanium Wallet",
+          "product_url": "https://modernfuel.com/products/titanium-wallet",
+          "first_seen": "2026-12-11T19:45:26.048Z"
+        },
+        "56363412881699": {
+          "name": "Titanium Wallet – 8-card",
+          "url": "https://modernfuel.com/products/titanium-wallet",
+          "available": true,
+          "price": {
+            "amount": 189,
+            "currency": "USD"
+          },
+          "product": "Titanium Wallet",
+          "product_url": "https://modernfuel.com/products/titanium-wallet",
+          "first_seen": "2026-12-11T19:45:26.048Z"
+        },
+        "56363412914467": {
+          "name": "Titanium Wallet – 12-card",
+          "url": "https://modernfuel.com/products/titanium-wallet",
+          "available": true,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Titanium Wallet",
+          "product_url": "https://modernfuel.com/products/titanium-wallet",
+          "first_seen": "2026-12-11T19:45:26.048Z"
         }
       }
     },

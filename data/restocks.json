@@ -2072,9 +2072,9 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-10T16:34:19.863Z",
-      "in_stock": 48,
-      "total": 166,
+      "changed_at": "2026-12-11T19:45:27.833Z",
+      "in_stock": 51,
+      "total": 169,
       "items": [
         {
           "name": "ADJUSTABLE BOLT ACTION PEN – Bronze / Grooved",
@@ -2515,6 +2515,36 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen"
+        },
+        {
+          "name": "Titanium Wallet – 12-card",
+          "url": "https://modernfuel.com/products/titanium-wallet",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Titanium Wallet",
+          "product_url": "https://modernfuel.com/products/titanium-wallet"
+        },
+        {
+          "name": "Titanium Wallet – 5-card",
+          "url": "https://modernfuel.com/products/titanium-wallet",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Titanium Wallet",
+          "product_url": "https://modernfuel.com/products/titanium-wallet"
+        },
+        {
+          "name": "Titanium Wallet – 8-card",
+          "url": "https://modernfuel.com/products/titanium-wallet",
+          "price": {
+            "amount": 189,
+            "currency": "USD"
+          },
+          "product": "Titanium Wallet",
+          "product_url": "https://modernfuel.com/products/titanium-wallet"
         },
         {
           "name": "Two Bolt Action Pens – Bronze / Bronze",
@@ -3639,6 +3669,51 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-modern-fuel-56363412914467-20261211T194526",
+      "type": "new",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Titanium Wallet – 12-card",
+      "product_url": "https://modernfuel.com/products/titanium-wallet",
+      "detected_at": "2026-12-11T19:45:26.048Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Titanium Wallet"
+    },
+    {
+      "id": "new-modern-fuel-56363412881699-20261211T194526",
+      "type": "new",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Titanium Wallet – 8-card",
+      "product_url": "https://modernfuel.com/products/titanium-wallet",
+      "detected_at": "2026-12-11T19:45:26.048Z",
+      "price": {
+        "amount": 189,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Titanium Wallet"
+    },
+    {
+      "id": "new-modern-fuel-56363412848931-20261211T194526",
+      "type": "new",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Titanium Wallet – 5-card",
+      "product_url": "https://modernfuel.com/products/titanium-wallet",
+      "detected_at": "2026-12-11T19:45:26.048Z",
+      "price": {
+        "amount": 179,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Titanium Wallet"
+    },
     {
       "id": "restock-tactile-turn-53793427587440-20261211T193029",
       "type": "restock",
