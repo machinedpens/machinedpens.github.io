@@ -533,8 +533,8 @@
       "baselined_at": "2026-12-10T15:51:45.258Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-11T23:30:28.015Z",
-      "in_stock": 45,
+      "changed_at": "2026-12-11T23:45:25.487Z",
+      "in_stock": 47,
       "total": 2652,
       "items": [
         {
@@ -619,6 +619,16 @@
         },
         {
           "name": "Clip Action Grab Bag [Short] – CAS10",
+          "url": "https://tactileturn.com/products/clip-action-grab-bag-short",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Clip Action Grab Bag [Short]",
+          "product_url": "https://tactileturn.com/products/clip-action-grab-bag-short"
+        },
+        {
+          "name": "Clip Action Grab Bag [Short] – CAS29",
           "url": "https://tactileturn.com/products/clip-action-grab-bag-short",
           "price": {
             "amount": 179,
@@ -776,6 +786,16 @@
           },
           "product": "Eco Brass Bolt Action Pen",
           "product_url": "https://tactileturn.com/products/eco-brass-bolt-action-pen"
+        },
+        {
+          "name": "Roswell – Standard",
+          "url": "https://tactileturn.com/products/roswell",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Roswell",
+          "product_url": "https://tactileturn.com/products/roswell"
         },
         {
           "name": "Slim Side Click Pen – Copper / Standard [5.8\"]",
@@ -3669,6 +3689,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-tactile-turn-54155208524144-20261211T234522",
+      "type": "restock",
+      "maker_slug": "tactile-turn",
+      "watch_id": "tactile-turn",
+      "product_name": "Roswell – Standard",
+      "product_url": "https://tactileturn.com/products/roswell",
+      "detected_at": "2026-12-11T23:45:22.599Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "product": "Roswell"
+    },
+    {
+      "id": "restock-tactile-turn-67657615704432-20261211T234522",
+      "type": "restock",
+      "maker_slug": "tactile-turn",
+      "watch_id": "tactile-turn",
+      "product_name": "Clip Action Grab Bag [Short] – CAS29",
+      "product_url": "https://tactileturn.com/products/clip-action-grab-bag-short",
+      "detected_at": "2026-12-11T23:45:22.599Z",
+      "price": {
+        "amount": 179,
+        "currency": "USD"
+      },
+      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "product": "Clip Action Grab Bag [Short]"
+    },
     {
       "id": "restock-tactile-turn-53793563148656-20261211T233026",
       "type": "restock",

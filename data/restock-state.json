@@ -7573,7 +7573,7 @@
     },
     "tactile-turn": {
       "baselined_at": "2026-12-10T15:51:45.258Z",
-      "checked_at": "2026-12-11T23:30:26.082Z",
+      "checked_at": "2026-12-11T23:45:22.599Z",
       "products": {
         "68975023358320": {
           "name": "Titanium Nitride + DLC Switch Pen",
@@ -7981,7 +7981,7 @@
         "67657615704432": {
           "name": "Clip Action Grab Bag [Short] – CAS29",
           "url": "https://tactileturn.com/products/clip-action-grab-bag-short",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 179,
             "currency": "USD"
@@ -9372,7 +9372,7 @@
         "54155208524144": {
           "name": "Roswell – Standard",
           "url": "https://tactileturn.com/products/roswell",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 149,
             "currency": "USD"
