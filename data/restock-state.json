@@ -83775,7 +83775,7 @@
     },
     "big-idea-design": {
       "baselined_at": "2026-12-12T06:49:00.424Z",
-      "checked_at": "2026-12-12T16:45:25.612Z",
+      "checked_at": "2026-12-12T22:45:28.743Z",
       "products": {
         "53568475791674": {
           "name": "USA Bolt Action Pen",
@@ -83892,7 +83892,7 @@
         "49548968329530": {
           "name": "Base Line Bolt Action Pen – Brass",
           "url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 65,
             "currency": "USD"

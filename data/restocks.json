@@ -10487,20 +10487,10 @@
       "baselined_at": "2026-12-12T06:49:00.424Z",
       "short": "BID",
       "short_label": "BID",
-      "changed_at": "2026-12-12T16:45:54.371Z",
-      "in_stock": 77,
+      "changed_at": "2026-12-12T22:45:52.339Z",
+      "in_stock": 76,
       "total": 107,
       "items": [
-        {
-          "name": "Base Line Bolt Action Pen – Brass",
-          "url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "price": {
-            "amount": 65,
-            "currency": "USD"
-          },
-          "product": "Base Line Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen"
-        },
         {
           "name": "Base Line Bolt Action Pen – Titanium - DLC Black",
           "url": "https://bigidesign.com/products/base-line-bolt-action-pen",
@@ -23818,6 +23808,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-big-idea-design-49548968329530-20261212T224528",
+      "type": "sold_out",
+      "maker_slug": "big-idea-design",
+      "watch_id": "big-idea-design",
+      "product_name": "Base Line Bolt Action Pen – Brass",
+      "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
+      "detected_at": "2026-12-12T22:45:28.743Z",
+      "price": {
+        "amount": 65,
+        "currency": "USD"
+      },
+      "source_url": "https://bigidesign.com/collections/pens",
+      "product": "Base Line Bolt Action Pen"
+    },
     {
       "id": "soldout-dlttrading-80840-20261212T220055",
       "type": "sold_out",
