@@ -273,6 +273,21 @@
       "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars. All products are tracked, not just pens.",
       "short": "OGB",
       "short_label": "OGB"
+    },
+    {
+      "id": "autmog",
+      "maker_slug": "autmog",
+      "label": "Autmog",
+      "url": "https://www.autmog.com/collections/currently-available",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.autmog.com/collections/currently-available/products.json?limit=250",
+        "product_base": "https://www.autmog.com"
+      },
+      "how": "Shopify collection products.json for the Currently Available (Design Catalog) collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "AUT",
+      "short_label": "AUT",
+      "exclude": ["pen tray", "pen clips"]
     }
   ],
   "stock_now": {

@@ -270,7 +270,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
-
+<link rel="stylesheet" href="/restocks.css?v=20261211d">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -313,7 +313,13 @@
 
     
     
-    
+    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="autmog"><p class="restocks-empty">Checking recent changes…</p></div>
+      <p class="maker-empty">Watching this shop's stock. No stock data yet.</p>
+      <p class="maker-dr-link"><a href="/stock-watch/">See all stock activity →</a></p>
+    </section>
 
     <section class="maker-section" aria-labelledby="about-h">
       <h2 class="maker-kicker" id="about-h">About</h2>
@@ -336,6 +342,6 @@
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
   
-  
+  <script src="/restocks.js?v=20261211d" defer></script>
 </body>
 </html>
