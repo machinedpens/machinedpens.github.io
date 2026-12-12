@@ -472,6 +472,53 @@
     return html;
   }
 
+  function groupedListHtml(groups, cap) {
+    cap = cap || Infinity;
+    // Bucket by maker_slug || watch_id || ''
+    var buckets = [];
+    var bucketMap = {};
+    groups.forEach(function (g) {
+      var key = g.maker_slug || g.watch_id || '';
+      if (!bucketMap[key]) {
+        bucketMap[key] = [];
+        buckets.push(bucketMap[key]);
+      }
+      bucketMap[key].push(g);
+    });
+
+    var shown = buckets.slice(0, cap);
+    var hidden = buckets.slice(cap);
+
+    function renderBucket(bucket) {
+      var first = bucket[0];
+      var html = rowHtml(first);
+      if (bucket.length > 1) {
+        var name = escapeHtml(makersMap[first.maker_slug] || first.maker_slug || 'this shop');
+        var n = bucket.length - 1;
+        html += '<li class="sw-more-li"><details class="sw-maker-more"><summary>+ ' + n + ' more from ' + name + '</summary><ul class="sw-list">';
+        for (var i = 1; i < bucket.length; i++) {
+          html += rowHtml(bucket[i], { hideMaker: true });
+        }
+        html += '</ul></details></li>';
+      }
+      return html;
+    }
+
+    var html = '<ul class="sw-list">';
+    shown.forEach(function (bucket) {
+      html += renderBucket(bucket);
+    });
+    html += '</ul>';
+    if (hidden.length > 0) {
+      html += '<details class="sw-more"><summary>Show ' + hidden.length + ' more</summary><ul class="sw-list">';
+      hidden.forEach(function (bucket) {
+        html += renderBucket(bucket);
+      });
+      html += '</ul></details>';
+    }
+    return html;
+  }
+
   function earlyNote() {
     if (!data || !data.tracking_since) return '';
     var since = Date.parse(data.tracking_since);
@@ -619,7 +666,7 @@
     // Landed
     if (swLanded) {
       if (landed.length > 0) {
-        swLanded.innerHTML = listHtml(landed, SHOW_CAP);
+        swLanded.innerHTML = groupedListHtml(landed, SHOW_CAP);
       } else {
         var msg = favOnly && hasFavs
           ? 'No activity from your favorite makers in the last 3 days.'
@@ -631,7 +678,7 @@
     // Sold
     if (swSold) {
       if (sold.length > 0) {
-        swSold.innerHTML = listHtml(sold, SHOW_CAP);
+        swSold.innerHTML = groupedListHtml(sold, SHOW_CAP);
       } else {
         var msg = favOnly && hasFavs
           ? 'No activity from your favorite makers in the last 3 days.'
@@ -739,7 +786,7 @@
 
     html += '<h3 class="drops-group-label">Just landed</h3>';
     if (landed.length > 0) {
-      html += listHtml(landed, SHEET_LANDED);
+      html += groupedListHtml(landed, SHEET_LANDED);
     } else {
       var msg = favOnly && hasFavs
         ? 'No activity from your favorite makers in the last 3 days.'
@@ -749,7 +796,7 @@
 
     html += '<h3 class="drops-group-label">Just sold out</h3>';
     if (sold.length > 0) {
-      html += listHtml(sold, SHEET_SOLD);
+      html += groupedListHtml(sold, SHEET_SOLD);
     } else {
       var msg = favOnly && hasFavs
         ? 'No activity from your favorite makers in the last 3 days.'

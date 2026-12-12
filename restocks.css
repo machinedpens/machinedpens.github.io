@@ -126,3 +126,14 @@ body.still .restocks-panel, body.print .restocks-panel { display: none !importan
   .maker-page .dr-wrap { max-width: 1080px; }
   .sw-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; align-items: start; }
 }
+
+/* Per-maker collapsible "N more from Maker" */
+.sw-more-li { list-style: none; margin: -4px 0 0; padding: 0 0 6px; border-top: 0; }
+.sw-maker-more > summary { cursor: pointer; display: inline-block; padding: 4px 10px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; list-style: none; }
+.sw-maker-more > summary::-webkit-details-marker { display: none; }
+.sw-maker-more > summary:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.sw-maker-more[open] > summary { margin-bottom: 2px; }
+.sw-maker-more > .sw-list { margin-left: 10px; padding-left: 10px; border-left: 2px solid var(--line); }
+.sw-maker-more > .sw-list .sw-row:first-child { border-top: 0; }
+:root[data-mode="dark"] .sw-maker-more > summary { border-color: color-mix(in srgb, var(--ink) 25%, transparent); }
+:root[data-mode="dark"] .sw-maker-more > .sw-list { border-left-color: color-mix(in srgb, var(--ink) 25%, transparent); }
