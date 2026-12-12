@@ -26,12 +26,18 @@
     }
   }
 
+  function makersOf(x) { return (x && (x.maker_slug || x.maker)) || null; }
+  function isRetailerRow(x) { return !!(x && (x.retailer || !x.maker_slug)); }
+
   function byFav(arr) {
     var favs = readFavorites();
     if (!favOnly || !favs.length) return arr;
     var set = {};
     favs.forEach(function (s) { set[s] = true; });
-    return arr.filter(function (g) { return g.maker_slug && set[g.maker_slug.toLowerCase()]; });
+    return arr.filter(function (g) {
+      var mk = makersOf(g);
+      return mk && set[mk.toLowerCase()];
+    });
   }
 
   // Retained helpers
@@ -313,6 +319,7 @@
         title: title,
         url: url,
         maker_slug: maker_slug,
+        maker: latest.maker || null,
         watch_id: watch_id,
         price: price,
         detected_at: detected_at,
@@ -358,8 +365,9 @@
           batch: true,
           batchCount: batch.length,
           title: batch.length + ' pens listed & sold out',
-          url: first.source_url || ('/makers/' + first.maker_slug + '/'),
+          url: first.source_url || ('/makers/' + (first.maker_slug || first.maker) + '/'),
           maker_slug: first.maker_slug,
+          maker: first.maker || null,
           watch_id: first.watch_id,
           detected_at: first.detected_at,
           options: 1,
@@ -404,13 +412,18 @@
       preorder = isPreorder(watch, null);
     }
     var tag = tagHtml(g, preorder);
+    var mk = makersOf(g);
     var rw = !g.maker_slug ? retailerWatch(g.watch_id) : null;
-    var makerName = makersMap[g.maker_slug] || g.maker_slug;
+    var makerName = makersMap[mk] || mk;
     var parts = [];
-    if (!opts.hideMaker && rw) {
+    if (!opts.hideMaker && rw && mk) {
+      var slug = escapeHtml(mk.toLowerCase());
+      var name = escapeHtml(makerName);
+      parts.push('<a class="sw-maker" href="/makers/' + slug + '/">' + name + '</a>');
+    } else if (!opts.hideMaker && rw) {
       parts.push('<a class="sw-maker" href="/retailers/' + escapeHtml(rw.id) + '/">' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">Retailer</span>');
-    } else if (!opts.hideMaker && g.maker_slug) {
-      var slug = escapeHtml(g.maker_slug.toLowerCase());
+    } else if (!opts.hideMaker && mk) {
+      var slug = escapeHtml(mk.toLowerCase());
       var name = escapeHtml(makerName);
       parts.push('<a class="sw-maker" href="/makers/' + slug + '/">' + name + '</a>');
     } else if (!opts.hideMaker) {
@@ -428,6 +441,10 @@
       }
     } else if (priceStr) {
       parts.push('<span class="sw-price">' + priceStr + '</span>');
+    }
+
+    if (rw && mk) {
+      parts.push('<a class="sw-at" href="/retailers/' + escapeHtml(rw.id) + '/">@ ' + escapeHtml(rw.label) + '</a>');
     }
 
     if (g.kind === 'sold' && g.partial) parts.push('some options left');
@@ -481,11 +498,11 @@
 
   function groupedListHtml(groups, cap) {
     cap = cap || Infinity;
-    // Bucket by maker_slug || watch_id || ''
+    // Bucket by maker_slug || maker || watch_id || ''
     var buckets = [];
     var bucketMap = {};
     groups.forEach(function (g) {
-      var key = g.maker_slug || g.watch_id || '';
+      var key = makersOf(g) || g.watch_id || '';
       if (!bucketMap[key]) {
         bucketMap[key] = [];
         buckets.push(bucketMap[key]);
@@ -500,8 +517,8 @@
       var first = bucket[0];
       var html = rowHtml(first);
       if (bucket.length > 1) {
-        var rw = !first.maker_slug ? retailerWatch(first.watch_id) : null;
-        var name = rw ? escapeHtml(rw.label) : escapeHtml(makersMap[first.maker_slug] || first.maker_slug || 'this shop');
+        var rw = !makersOf(first) ? retailerWatch(first.watch_id) : null;
+        var name = rw ? escapeHtml(rw.label) : escapeHtml(makersMap[makersOf(first)] || makersOf(first) || 'this shop');
         var n = bucket.length - 1;
         html += '<li class="sw-more-li"><details class="sw-maker-more"><summary>+ ' + n + ' more from ' + name + '</summary><ul class="sw-list">';
         for (var i = 1; i < bucket.length; i++) {
@@ -706,17 +723,46 @@
     if (swStock && data) {
       var watchList = data.watch || [];
       var stockNow = data.stock_now || {};
-      var filteredWatchList = byFav(watchList);
+      var filteredWatchList;
+      if (favOnly && hasFavs) {
+        var favs = readFavorites();
+        var favSet = {};
+        favs.forEach(function (s) { favSet[s] = true; });
+        filteredWatchList = watchList.filter(function (w) {
+          if (w.maker_slug && favSet[w.maker_slug.toLowerCase()]) return true;
+          if (isRetailerRow(w)) {
+            var snap = stockNow[w.id] || {};
+            var items = Array.isArray(snap.items) ? snap.items : [];
+            return items.some(function (item) {
+              return item.maker && favSet[item.maker.toLowerCase()];
+            });
+          }
+          return false;
+        });
+      } else {
+        filteredWatchList = byFav(watchList);
+      }
       var totalStockGroups = 0;
       var html = '<ul class="restock-shops">';
       filteredWatchList.forEach(function (w) {
         var snap = stockNow[w.id] || {};
         var items = Array.isArray(snap.items) ? snap.items : [];
+        var isRetailer = w.retailer || !w.maker_slug;
+        var totalItems = items.length;
+        var shownItems = totalItems;
+        if (favOnly && hasFavs && isRetailer) {
+          var favs = readFavorites();
+          var favSet = {};
+          favs.forEach(function (s) { favSet[s] = true; });
+          items = items.filter(function (item) {
+            return item.maker && favSet[item.maker.toLowerCase()];
+          });
+          shownItems = items.length;
+        }
         var groups = groupByProduct(items);
         var N = groups.length;
         totalStockGroups += N;
         var preorder = isPreorder(w, snap);
-        var isRetailer = w.retailer || !w.maker_slug;
         var makerName = isRetailer ? w.label : (makersMap[w.maker_slug] || w.maker_slug);
         var makerUrl = isRetailer ? w.url : ('/makers/' + escapeHtml(w.maker_slug) + '/');
 
@@ -724,9 +770,14 @@
         html += '<details class="restock-line-details">';
         html += '<summary class="restock-line-link">';
         html += '<span class="restock-line-name">' + escapeHtml(w.label) + (isRetailer ? ' <span class="sw-retailer">Retailer</span>' : '') + '</span>';
-        var metaText = preorder
-          ? ' \u00b7 ' + N + ' on preorder'
-          : ' \u00b7 ' + N + ' in stock';
+        var metaText;
+        if (preorder) {
+          metaText = ' \u00b7 ' + N + ' on preorder';
+        } else if (favOnly && hasFavs && isRetailer) {
+          metaText = ' \u00b7 ' + shownItems + ' of ' + totalItems + ' in stock';
+        } else {
+          metaText = ' \u00b7 ' + N + ' in stock';
+        }
         html += '<span class="restock-line-meta">' + metaText + '</span>';
         html += '<span class="restock-line-chevron" aria-hidden="true"></span>';
         html += '</summary>';
@@ -833,7 +884,7 @@
 
     // Combine landed and sold for this maker, sort by detected_at desc
     var all = groups.landed.concat(groups.sold).filter(function (g) {
-      return watchId ? g.watch_id === watchId : g.maker_slug === makerSlug;
+      return watchId ? g.watch_id === watchId : makersOf(g) === makerSlug;
     }).sort(function (a, b) {
       return Date.parse(b.detected_at) - Date.parse(a.detected_at);
     });

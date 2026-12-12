@@ -141,3 +141,10 @@ body.still .restocks-panel, body.print .restocks-panel { display: none !importan
 /* Retailer badge */
 .sw-retailer { display:inline-block; margin-left:6px; padding:0 6px; border:1px solid currentColor; border-radius:999px; font-size:0.7em; line-height:1.6; opacity:0.6; letter-spacing:0.02em; text-transform:uppercase; vertical-align:middle; font-weight:500; }
 
+/* Retailer @ pill for maker links */
+.sw-at { display:inline-block; padding:0 6px; border:1px solid currentColor; border-radius:999px; font-size:0.75em; line-height:1.6; opacity:0.75; text-decoration:none; white-space:nowrap; font-weight:500; }
+a.sw-at:hover { opacity:1; text-decoration:underline; }
+.maker-stock-summary { margin:0 0 10px; opacity:0.8; font-size:0.95em; }
+.maker-retailer-name { font-size:0.95em; font-weight:600; margin:12px 0 4px; }
+.maker-retailer-name a { color:inherit; }
+

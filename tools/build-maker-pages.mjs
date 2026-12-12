@@ -14,12 +14,13 @@ import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadAliases, validateAliasSlugs } from "./brand-match.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
 const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
-const STOCK_ASSET_V = "20261212c";
+const STOCK_ASSET_V = "20261212d";
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
@@ -37,6 +38,10 @@ const COUNTRY_NAMES = {
   ES: "Spain", SE: "Sweden", CH: "Switzerland", UA: "Ukraine", VA: "Vatican City",
   unknown: "Location unknown",
 };
+function possessive(name) {
+  return /s$/i.test(name) ? name + "'" : name + "'s";
+}
+
 const EUROPE_COUNTRIES = {
   AL:1, AD:1, AT:1, BY:1, BE:1, BA:1, BG:1, HR:1, CY:1, CZ:1, DK:1, EE:1, FI:1, FR:1,
   DE:1, GR:1, IS:1, IE:1, IT:1, XK:1, LV:1, LI:1, LT:1, LU:1, MT:1, MD:1, MC:1,
@@ -289,6 +294,24 @@ function groupStockByProduct(items) {
   return Array.from(seen.values());
 }
 
+function stripBrandPrefix(title, aliasList) {
+  for (const alias of aliasList) {
+    const words = alias.trim().split(/\s+/);
+    if (words.length === 0) continue;
+    const pattern = words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s\\-]+') + '\\b';
+    const re = new RegExp('^' + pattern, 'i');
+    if (re.test(title)) {
+      let result = title.replace(re, '');
+      result = result.replace(/^[\s:\u2013\u2014-]+/, '');
+      result = result.replace(/^pen[:\s-]+/i, '');
+      result = result.replace(/\s+/g, ' ').trim();
+      if (result === '') return title;
+      return result;
+    }
+  }
+  return title;
+}
+
 function groupPrice(g) {
   if (g.min === null) return "";
   if (g.min === g.max) {
@@ -300,7 +323,7 @@ function groupPrice(g) {
   return `$${minS}–$${maxS}`;
 }
 
-function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, stockNowByMaker = new Map()) {
+function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, stockNowByMaker = new Map(), retailerGroups = [], aliasList = []) {
   const now = Date.now();
   const upcoming = [], past = [];
   for (const d of drops) (dropBucket(d, now) === "past" ? past : upcoming).push(d);
@@ -309,6 +332,7 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
   past.sort((a, b) => byStart(b, a));
 
   const isWatched = watchSet.has(m.slug);
+  const hasRetailer = retailerGroups.length > 0;
 
   // Get stock_now snapshots for this maker
   const stockSnapshots = stockNowByMaker.get(m.slug) || [];
@@ -344,8 +368,29 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
 
   // Build Stock section
   let restocksHtml = "";
-  if (stockSnapshots.length || isWatched) {
+  if (stockSnapshots.length || isWatched || hasRetailer) {
     const sections = [];
+
+    // Retailer stock summary line (only when hasRetailer)
+    if (hasRetailer) {
+      const parts = [];
+      // Direct shop count (non-preorder)
+      let directCount = 0;
+      for (const snap of stockSnapshots) {
+        if (snap.stock_label !== "preorder") {
+          const groups = groupStockByProduct(snap.items || []);
+          directCount += groups.length;
+        }
+      }
+      if (isWatched || stockSnapshots.length) {
+        parts.push(`${esc(m.name)} shop ${directCount}`);
+      }
+      // Retailer parts
+      for (const g of retailerGroups) {
+        parts.push(`<a href="/retailers/${esc(g.watch_id)}/">${esc(g.label)}</a> ${g.items.length}`);
+      }
+      sections.push(`      <p class="maker-stock-summary">In stock: ${parts.join(' \u00b7 ')}</p>`);
+    }
 
     // Recent changes placeholder (filled by client-side restocks.js)
     sections.push(`      <p class="maker-stock-label">Recent (3 days)</p>
@@ -360,9 +405,16 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
         const groups = groupStockByProduct(snap.items || []);
         const N = groups.length;
         const modelWord = N === 1 ? "model" : "models";
-        const stockLabel = isPreorder
-          ? `${labelPrefix}On preorder (${N} ${modelWord})`
-          : `${labelPrefix}In stock now (${N})`;
+        let stockLabel;
+        if (isPreorder) {
+          stockLabel = `${labelPrefix}On preorder (${N} ${modelWord})`;
+        } else {
+          if (hasRetailer && stockSnapshots.length === 1) {
+            stockLabel = `${labelPrefix}In stock now at ${esc(m.name)} (${N})`;
+          } else {
+            stockLabel = `${labelPrefix}In stock now (${N})`;
+          }
+        }
         let itemsHtml = "";
         if (groups.length) {
           itemsHtml = `      <ul class="maker-stock-list">\n${groups.map(g => {
@@ -373,20 +425,63 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
             return `        <li><a href="${esc(g.url)}" rel="noopener">${esc(g.product)}</a>${mute}</li>`;
           }).join("\n")}\n      </ul>`;
         } else {
-          itemsHtml = isPreorder
-            ? `      <p class="maker-empty">Nothing on preorder right now.</p>`
-            : `      <p class="maker-empty">Nothing in stock right now.</p>`;
+          if (isPreorder) {
+            itemsHtml = `      <p class="maker-empty">Nothing on preorder right now.</p>`;
+          } else if (hasRetailer) {
+            // When there are retailers and this maker's shop has no stock, show a simple
+            // paragraph instead of a collapsed details element.
+            sections.push(`      <p class="maker-empty">Sold out at ${esc(possessive(m.name))} shop.</p>`);
+            continue;
+          } else {
+            itemsHtml = `      <p class="maker-empty">Nothing in stock right now.</p>`;
+          }
         }
         sections.push(`      <details class="maker-stock-details">
         <summary>${stockLabel}</summary>
 ${itemsHtml}
       </details>`);
       }
-    } else {
+    } else if (isWatched) {
       sections.push(`      <p class="maker-empty">Watching this shop's stock. No stock data yet.</p>`);
+    } else if (hasRetailer) {
+      sections.push(`      <p class="maker-empty">${esc(possessive(m.name))} own shop isn't watched; showing retailer stock only.</p>`);
     }
 
-    const firstWatchId = stockSnapshots[0]?.watch_id;
+    // Retailer stock details (collapsed)
+    if (hasRetailer) {
+      const totalRetailerItems = retailerGroups.reduce((sum, g) => sum + g.items.length, 0);
+      let retailerHtml = `<details class="maker-stock-details maker-retailer-stock">
+        <summary>In stock now at retailers (${totalRetailerItems})</summary>`;
+      for (const g of retailerGroups) {
+        // Compute price range for this retailer group
+        let minPrice = null, maxPrice = null;
+        for (const item of g.items) {
+          const amt = item.price && item.price.amount != null ? Number(item.price.amount) : null;
+          if (amt != null) {
+            if (minPrice === null || amt < minPrice) minPrice = amt;
+            if (maxPrice === null || amt > maxPrice) maxPrice = amt;
+          }
+        }
+        const priceRange = groupPrice({ min: minPrice, max: maxPrice });
+        const pricePart = priceRange ? ` \u00b7 ${priceRange}` : '';
+        retailerHtml += `\n        <h3 class="maker-retailer-name"><a href="/retailers/${esc(g.watch_id)}/">${esc(g.label)}</a> \u00b7 ${g.items.length}${pricePart}</h3>`;
+        // Sort items by name
+        const sortedItems = [...g.items].sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+        retailerHtml += `\n        <ul class="maker-stock-list">`;
+        for (const item of sortedItems) {
+          const displayTitle = stripBrandPrefix(item.name || '', aliasList);
+          const url = item.product_url || item.url || '#';
+          const priceStr = item.price && item.price.amount != null ? Number(item.price.amount) : null;
+          const priceHtml = priceStr != null ? ` <span class="mute">\u00b7 $${priceStr.toFixed(2).replace(/\.00$/, '')}</span>` : '';
+          retailerHtml += `\n          <li><a href="${esc(url)}" rel="noopener">${esc(displayTitle)}</a>${priceHtml}</li>`;
+        }
+        retailerHtml += `\n        </ul>`;
+      }
+      retailerHtml += `\n      </details>`;
+      sections.push(retailerHtml);
+    }
+
+    const firstWatchId = stockSnapshots[0]?.watch_id || (hasRetailer ? retailerGroups[0].watch_id : undefined);
     const drLink = firstWatchId
       ? `      <p class="maker-dr-link"><a href="/stock-watch/#${esc(firstWatchId)}">See all stock activity →</a></p>`
       : `      <p class="maker-dr-link"><a href="/stock-watch/">See all stock activity →</a></p>`;
@@ -569,6 +664,19 @@ async function main() {
     process.exit(1);
   }
 
+  // Load retailer brand aliases
+  let aliases = new Map();
+  try {
+    aliases = await loadAliases(join(ROOT, "data", "retailer-brand-aliases.json"));
+  } catch (e) {
+    // file missing or unreadable -> empty map
+  }
+  const unknown = validateAliasSlugs(aliases, slugs);
+  if (unknown.length > 0) {
+    console.error('build-maker-pages: retailer alias points at unknown slug(s): ' + unknown.join(', '));
+    process.exit(1);
+  }
+
   let drops = [];
   const dropsPath = join(ROOT, "data", "drops.json");
   if (existsSync(dropsPath)) {
@@ -603,6 +711,35 @@ async function main() {
     stockNowByMaker.get(makerSlug).push(Object.assign({ watch_id: watchId }, snapshot));
   }
 
+  // Build retailerStockByMaker: maker_slug -> array of { watch_id, label, items }
+  const retailerStockByMaker = new Map();
+  for (const [watchId, snapshot] of Object.entries(restocksData.stock_now || {})) {
+    if (!snapshot.retailer) continue;
+    const items = Array.isArray(snapshot.items) ? snapshot.items : [];
+    const byMaker = new Map();
+    for (const item of items) {
+      const maker = item.maker;
+      if (!maker || !slugs.has(maker)) continue;
+      if (!byMaker.has(maker)) byMaker.set(maker, []);
+      byMaker.get(maker).push(item);
+    }
+    for (const [makerSlug, makerItems] of byMaker.entries()) {
+      if (!retailerStockByMaker.has(makerSlug)) retailerStockByMaker.set(makerSlug, []);
+      retailerStockByMaker.get(makerSlug).push({ watch_id: watchId, label: snapshot.label, items: makerItems });
+    }
+  }
+
+  // Build aliasesBySlug: slug -> array of raw alias strings (longest first)
+  const aliasesBySlug = new Map();
+  for (const [alias, slug] of aliases.entries()) {
+    if (!slug) continue;
+    if (!aliasesBySlug.has(slug)) aliasesBySlug.set(slug, []);
+    aliasesBySlug.get(slug).push(alias);
+  }
+  for (const [slug, list] of aliasesBySlug.entries()) {
+    list.sort((a, b) => b.length - a.length);
+  }
+
   // Reuse the theme head script and favicon from index.html (single source of truth).
   const idxHtml = await readFile(join(ROOT, "index.html"), "utf8");
   const themeScript = (idxHtml.match(/<script>\s*\/\* Themes\.[\s\S]*?<\/script>/) || [])[0];
@@ -635,7 +772,7 @@ async function main() {
   for (const m of makers) {
     const dir = join(makersDir, m.slug);
     await mkdir(dir, { recursive: true });
-    await writeFile(join(dir, "index.html"), renderPage(m, dropsBySlug.get(m.slug) || [], restocksBySlug.get(m.slug) || [], watchSet, themeScriptAbs, favicon, header, stockNowByMaker), "utf8");
+    await writeFile(join(dir, "index.html"), renderPage(m, dropsBySlug.get(m.slug) || [], restocksBySlug.get(m.slug) || [], watchSet, themeScriptAbs, favicon, header, stockNowByMaker, retailerStockByMaker.get(m.slug) || [], aliasesBySlug.get(m.slug) || []), "utf8");
   }
 
   // Delete generated pages for slugs that no longer exist.

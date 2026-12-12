@@ -2,6 +2,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { loadAliases, resolveMaker } from './brand-match.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -9,12 +10,34 @@ const REPO_ROOT = resolve(__dirname, '..');
 const DATA_DIR = resolve(REPO_ROOT, 'data');
 const RESTOCKS_FILE = resolve(DATA_DIR, 'restocks.json');
 const STATE_FILE = resolve(DATA_DIR, 'restock-state.json');
+const ALIASES_FILE = resolve(DATA_DIR, 'retailer-brand-aliases.json');
 
 const DRY_RUN = process.argv.includes('--dry');
 const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const FETCH_TIMEOUT = 20000;
 const RETENTION_DAYS = 14;
 const BC_USER_AGENT = 'Mozilla/5.0 (compatible; MachinedPensStockWatch/1.0)';
+
+function makerFields(aliases, product, stats) {
+  const result = resolveMaker(aliases, product.brand, product.name);
+  if (result.maker) {
+    if (stats) {
+      stats.total++;
+      stats.matched++;
+      if (!result.reviewed && result.brand) {
+        stats.unreviewed.set(result.brand, (stats.unreviewed.get(result.brand) || 0) + 1);
+      }
+    }
+    return { maker: result.maker };
+  }
+  if (stats) {
+    stats.total++;
+    if (!result.reviewed && result.brand) {
+      stats.unreviewed.set(result.brand, (stats.unreviewed.get(result.brand) || 0) + 1);
+    }
+  }
+  return { maker: null, ...(result.brand ? { brand: result.brand } : {}) };
+}
 
 function todayISO() {
   return new Date().toISOString().split('T')[0];
@@ -128,6 +151,9 @@ async function main() {
     readJSON(RESTOCKS_FILE, { updated: todayISO(), watch: [], restocks: [] }),
     readJSON(STATE_FILE, { watches: {} })
   ]);
+
+  const aliases = await loadAliases(ALIASES_FILE);
+  const matchStats = { total: 0, matched: 0, unreviewed: new Map() };
 
   const watches = restocksData.watch || [];
   const state = stateData.watches || {};
@@ -291,6 +317,10 @@ async function main() {
           const priceValue = priceMatch ? parseFloat(priceMatch[1].trim()) : NaN;
           const price = (priceValue > 0) ? { amount: priceValue, currency: 'USD' } : null;
 
+          // Extract brand from data-product-brand on <article>
+          const brandMatch = card.match(/<article[^>]*data-product-brand="([^"]*)"/i);
+          const brand = brandMatch ? decodeEntities(brandMatch[1]).trim() : '';
+
           // Extract button text from element with class containing 'card-figcaption-button'
           const buttonMatch = card.match(/class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/i);
           const buttonText = buttonMatch ? decodeEntities(buttonMatch[1].replace(/<[^>]+>/g, '').trim()) : '';
@@ -304,7 +334,7 @@ async function main() {
             break;
           }
 
-          allProducts.push({ id, name, url, category, price, available });
+          allProducts.push({ id, name, url, category, price, available, brand });
         }
         if (fetchError) break;
         if (newIdsOnPage === 0) break;
@@ -390,6 +420,7 @@ async function main() {
         const productTitle = product.title;
         const productType = product.product_type || '';
         const listedAt = product.published_at || product.created_at || null;
+        const brand = watch.retailer ? String(product.vendor || '').trim() : '';
         for (const variant of product.variants || []) {
           const productId = String(variant.id);
           const variantTitle = variant.title;
@@ -405,7 +436,9 @@ async function main() {
           const available = variant.available === true;
           const priceValue = Number(variant.price);
           const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
-          products[productId] = { name, url, available, price, product: productTitle, product_url: url, listed_at: listedAt };
+          const productRecord = { name, url, available, price, product: productTitle, product_url: url, listed_at: listedAt };
+          if (watch.retailer && brand) productRecord.brand = brand;
+          products[productId] = productRecord;
           if (available) inStockCount++;
         }
       }
@@ -415,6 +448,7 @@ async function main() {
       const productTitle = json.title;
       const productType = json.product_type || '';
       const listedAt = json.published_at || json.created_at || null;
+      const brand = watch.retailer ? String(json.vendor || '').trim() : '';
       for (const v of items) {
         const productId = String(v.id);
         const title = v.public_title || v.title;
@@ -428,11 +462,13 @@ async function main() {
         const available = v.available === true;
         const cents = Number(v.price);
         const price = cents > 0 ? { amount: cents / 100, currency: 'USD' } : null;
-        products[productId] = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}`, listed_at: listedAt };
+        const productRecord = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}`, listed_at: listedAt };
+        if (watch.retailer && brand) productRecord.brand = brand;
+        products[productId] = productRecord;
         if (available) inStockCount++;
       }
     } else if (method === 'bigcommerce-category') {
-      // BigCommerce category: items are {id,name,url,category,price,available}
+      // BigCommerce category: items are {id,name,url,category,price,available,brand}
       for (const item of items) {
         const productId = String(item.id);
         const name = item.name;
@@ -445,7 +481,9 @@ async function main() {
         const url = item.url;
         const available = item.available === true;
         const price = item.price;
-        products[productId] = { name, url, available, price, product: name, product_url: url, listed_at: null };
+        const productRecord = { name, url, available, price, product: name, product_url: url, listed_at: null };
+        if (watch.retailer && item.brand) productRecord.brand = item.brand;
+        products[productId] = productRecord;
         if (available) inStockCount++;
       }
     } else {
@@ -526,6 +564,7 @@ async function main() {
             id: eventId,
             type: 'sold_out',
             maker_slug: watch.maker_slug || null,
+            ...(watch.retailer ? makerFields(aliases, savedProduct, null) : {}),
             watch_id: watchId,
             product_name: savedProduct.name,
             product_url: savedProduct.url,
@@ -571,6 +610,7 @@ async function main() {
             id: eventId,
             type: eventType,
             maker_slug: watch.maker_slug || null,
+            ...(watch.retailer ? makerFields(aliases, product, null) : {}),
             watch_id: watchId,
             product_name: product.name,
             product_url: product.url,
@@ -617,6 +657,7 @@ async function main() {
                       id: eventId,
                       type: 'sold_out',
                       maker_slug: watch.maker_slug || null,
+                      ...(watch.retailer ? makerFields(aliases, product, null) : {}),
                       watch_id: watchId,
                       product_name: product.name,
                       product_url: product.url,
@@ -645,6 +686,7 @@ async function main() {
             id: eventId,
             type: 'restock',
             maker_slug: watch.maker_slug || null,
+            ...(watch.retailer ? makerFields(aliases, product, null) : {}),
             watch_id: watchId,
             product_name: product.name,
             product_url: product.url,
@@ -662,6 +704,7 @@ async function main() {
             id: eventId,
             type: 'sold_out',
             maker_slug: watch.maker_slug || null,
+            ...(watch.retailer ? makerFields(aliases, product, null) : {}),
             watch_id: watchId,
             product_name: product.name,
             product_url: product.url,
@@ -712,7 +755,7 @@ async function main() {
     const finalProducts = state[watchId]?.products || {};
     const inStockEntries = Object.entries(finalProducts).filter(([, p]) => p.available === true);
     const inStockItems = inStockEntries
-      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url }))
+      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats) : {}) }))
       .sort((a, b) => a.name.localeCompare(b.name));
       
     const prevSnapshot = previousStockNow[watchId];
@@ -781,6 +824,13 @@ async function main() {
       stock_now: stockNow,
       restocks: allRestocks
     });
+  }
+
+  if (matchStats.total > 0) {
+    console.log('Retailer brand match: ' + matchStats.matched + '/' + matchStats.total + ' items matched to Maker Map makers');
+    if (matchStats.unreviewed.size > 0) {
+      console.log('Unreviewed retailer brands (add to the alias JSON): ' + [...matchStats.unreviewed].map(([b,n]) => b + ' (' + n + ')').join(', '));
+    }
   }
 
   // Prepare output
