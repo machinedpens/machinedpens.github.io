@@ -179,9 +179,36 @@
   function recentGroups() {
     if (!data || !data.restocks) return { landed: [], sold: [] };
     var cutoff = Date.now() - RECENT_DAYS * 86400000;
+
+    // Preview-reversal suppression: drop fast sold_out events that have a later new/restock within 48h
+    var allRestocks = data.restocks;
+    var suppressedKeys = new Set();
+    allRestocks.forEach(function (e) {
+      if (e.type === 'sold_out' && e.fast === true) {
+        var key = e.product_url || e.product_name;
+        if (!key) return;
+        var eTime = Date.parse(e.detected_at);
+        if (isNaN(eTime)) return;
+        var hasReversal = allRestocks.some(function (o) {
+          if (o.type !== 'new' && o.type !== 'restock') return false;
+          var oKey = o.product_url || o.product_name;
+          if (oKey !== key) return false;
+          var oTime = Date.parse(o.detected_at);
+          if (isNaN(oTime)) return false;
+          return oTime > eTime && (oTime - eTime) <= 48 * 3600000;
+        });
+        if (hasReversal) suppressedKeys.add(key + '|' + eTime);
+      }
+    });
+
     var events = data.restocks.filter(function (e) {
       var d = Date.parse(e.detected_at);
-      return !isNaN(d) && d >= cutoff;
+      if (isNaN(d) || d < cutoff) return false;
+      if (e.type === 'sold_out' && e.fast === true) {
+        var key = e.product_url || e.product_name;
+        if (key && suppressedKeys.has(key + '|' + d)) return false;
+      }
+      return true;
     });
 
     // Group by product_url || product_name
@@ -238,7 +265,10 @@
         detected_at: detected_at,
         options: options,
         wasNew: wasNew,
-        partial: partial
+        partial: partial,
+        fast: latest.fast === true,
+        listed_at: latest.listed_at || null,
+        source_url: latest.source_url || null
       };
 
       if (latestIsSold) {
@@ -249,6 +279,44 @@
         landed.push(g);
       }
     });
+
+    // Batch collapse: group fast sold entries by (watch_id || maker_slug) + '|' + detected_at
+    var batchMap = {};
+    sold.forEach(function (g) {
+      if (g.fast) {
+        var batchKey = (g.watch_id || g.maker_slug) + '|' + g.detected_at;
+        if (!batchMap[batchKey]) batchMap[batchKey] = [];
+        batchMap[batchKey].push(g);
+      }
+    });
+
+    var toRemove = new Set();
+    var toAdd = [];
+    Object.keys(batchMap).forEach(function (batchKey) {
+      var batch = batchMap[batchKey];
+      if (batch.length > 10) {
+        var first = batch[0];
+        batch.forEach(function (g) { toRemove.add(g); });
+        toAdd.push({
+          kind: 'sold',
+          fast: true,
+          batch: true,
+          batchCount: batch.length,
+          title: batch.length + ' pens listed & sold out',
+          url: first.source_url || ('/makers/' + first.maker_slug + '/'),
+          maker_slug: first.maker_slug,
+          watch_id: first.watch_id,
+          detected_at: first.detected_at,
+          options: 1,
+          partial: false
+        });
+      }
+    });
+
+    if (toRemove.size > 0) {
+      sold = sold.filter(function (g) { return !toRemove.has(g); });
+      sold = sold.concat(toAdd);
+    }
 
     // Sort each list newest first
     landed.sort(function (a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); });
@@ -263,7 +331,8 @@
     } else if (g.kind === 'back') {
       return '<span class="sw-tag sw-tag-back">' + escapeHtml('\u21ba Back in stock') + '</span>';
     } else { // sold
-      return '<span class="sw-tag sw-tag-sold">' + escapeHtml('\u2715 Sold out') + '</span>';
+      var text = g.fast ? '\u2715 Sold out fast' : '\u2715 Sold out';
+      return '<span class="sw-tag sw-tag-sold">' + escapeHtml(text) + '</span>';
     }
   }
 
@@ -280,6 +349,20 @@
     if (!opts.hideMaker) parts.push(makerName);
     if (g.options > 1) parts.push(g.options + ' options');
     if (g.kind === 'sold' && g.partial) parts.push('some options left');
+
+    // Fast sold out: add "Listed ... · gone by next check" before time
+    if (g.kind === 'sold' && g.fast && g.listed_at && !g.batch) {
+      var listedDate = new Date(Date.parse(g.listed_at));
+      var detectedDate = new Date(Date.parse(g.detected_at));
+      if (!isNaN(listedDate.getTime()) && !isNaN(detectedDate.getTime())) {
+        var sameDay = listedDate.toDateString() === detectedDate.toDateString();
+        var shortTime = listedDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        var display = sameDay ? shortTime : listedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + shortTime;
+        var fullTitle = listedDate.toLocaleString();
+        parts.push('<span title="Listed ' + escapeHtml(fullTitle) + '">Listed ' + escapeHtml(display) + ' \u00b7 gone by next check</span>');
+      }
+    }
+
     var priceStr = priceText(g.price);
     if (priceStr) parts.push(priceStr);
     var timeStr = timeAgo(new Date(Date.parse(g.detected_at)));

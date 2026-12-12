@@ -216,6 +216,7 @@ async function main() {
         const handle = product.handle;
         const productTitle = product.title;
         const productType = product.product_type || '';
+        const listedAt = product.published_at || product.created_at || null;
         for (const variant of product.variants || []) {
           const productId = String(variant.id);
           const variantTitle = variant.title;
@@ -231,7 +232,7 @@ async function main() {
           const available = variant.available === true;
           const priceValue = Number(variant.price);
           const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
-          products[productId] = { name, url, available, price, product: productTitle, product_url: url };
+          products[productId] = { name, url, available, price, product: productTitle, product_url: url, listed_at: listedAt };
           if (available) inStockCount++;
         }
       }
@@ -240,6 +241,7 @@ async function main() {
       const base = watch.check.product_base || new URL(watch.check.url).origin;
       const productTitle = json.title;
       const productType = json.product_type || '';
+      const listedAt = json.published_at || json.created_at || null;
       for (const v of items) {
         const productId = String(v.id);
         const title = v.public_title || v.title;
@@ -253,7 +255,7 @@ async function main() {
         const available = v.available === true;
         const cents = Number(v.price);
         const price = cents > 0 ? { amount: cents / 100, currency: 'USD' } : null;
-        products[productId] = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}` };
+        products[productId] = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}`, listed_at: listedAt };
         if (available) inStockCount++;
       }
     } else {
@@ -354,6 +356,12 @@ async function main() {
       if (sp.product_url) knownProductUrls.add(sp.product_url);
     }
 
+    // Build fastEmittedUrls set from saved products that already emitted fast sold-out
+    const fastEmittedUrls = new Set();
+    for (const sp of Object.values(savedProducts)) {
+      if (sp.fast_emitted && sp.product_url) fastEmittedUrls.add(sp.product_url);
+    }
+
     // Check for restocks, sold-outs, and new products, and update products
     for (const [pid, product] of Object.entries(products)) {
       const savedProduct = savedProducts[pid];
@@ -379,8 +387,55 @@ async function main() {
             product: product.product
           };
           newRestocks.unshift(event); // newest first
+        } else {
+          // Fast sold-out detection for newly seen unavailable variants
+          const listedAt = product.listed_at;
+          if (listedAt && savedWatch?.baselined_at) {
+            const t = Date.parse(listedAt);
+            const baselineTime = Date.parse(savedWatch.baselined_at);
+            const nowTime = now.getTime();
+            const windowStart = Math.max(baselineTime, nowTime - 48 * 3600 * 1000);
+            if (!isNaN(t) && t <= nowTime && t > windowStart) {
+              // Check if any variant of this product is available in current poll
+              const productUrl = product.product_url;
+              let anyAvailable = false;
+              for (const p of Object.values(products)) {
+                if (p.product_url === productUrl && p.available === true) {
+                  anyAvailable = true;
+                  break;
+                }
+              }
+              if (!anyAvailable) {
+                const price = product.price;
+                const name = product.name || '';
+                const productName = product.product || '';
+                const excludeFast = /coming soon|preview|placeholder|draft/i;
+                if (price && price.amount > 0 && !excludeFast.test(name) && !excludeFast.test(productName)) {
+                  if (!fastEmittedUrls.has(productUrl)) {
+                    const eventId = `soldout-${watchId}-${pid}-${detectedAtCompact}`;
+                    const event = {
+                      id: eventId,
+                      type: 'sold_out',
+                      maker_slug: watch.maker_slug,
+                      watch_id: watchId,
+                      product_name: product.name,
+                      product_url: product.url,
+                      detected_at: detectedAt,
+                      price: product.price,
+                      source_url: watch.url,
+                      product: product.product,
+                      fast: true,
+                      listed_at: new Date(t).toISOString()
+                    };
+                    newSoldOuts.unshift(event); // newest first
+                    product.fast_emitted = true;
+                    fastEmittedUrls.add(productUrl);
+                  }
+                }
+              }
+            }
+          }
         }
-        // If not available, emit nothing
       } else {
         // Existing variant: existing restock / sold_out logic
         if (!wasAvailable && isAvailable) {
@@ -416,6 +471,10 @@ async function main() {
           };
           newSoldOuts.unshift(event); // newest first
         }
+      }
+      // Preserve fast_emitted flag across polls
+      if (savedProduct && savedProduct.fast_emitted) {
+        product.fast_emitted = true;
       }
       updatedProducts[pid] = product;
     }
