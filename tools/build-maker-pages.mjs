@@ -20,7 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
 const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
-const STOCK_ASSET_V = "20261212d";
+const STOCK_ASSET_V = "20261213a";
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
@@ -323,6 +323,82 @@ function groupPrice(g) {
   return `$${minS}–$${maxS}`;
 }
 
+function titleCaseSlug(slug) {
+  return String(slug || "").split("-").filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+
+// Display name for an item.maker slug: makers.json name, else title-cased slug.
+function makerDisplayName(slug, makerNames) {
+  return (makerNames && makerNames.get(slug)) || titleCaseSlug(slug);
+}
+
+// Strip the repeated maker name, an optional "Pen", and a following ":", "-" or en dash from a title (display only).
+// Falls back to the full title if the result is shorter than 3 characters. The client (restocks.js) uses the identical rules.
+function stripPrefix(title, name) {
+  const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return title;
+  const pattern = words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s\\-]+");
+  const re = new RegExp("^" + pattern + "(?:\\s+Pen\\b)?\\s*[:\\-\\u2013]?\\s*", "i");
+  if (!re.test(title)) return title;
+  const out = title.replace(re, "").trim();
+  return out.length < 3 ? title : out;
+}
+
+// Bucket snapshot items by item.maker, then group each bucket by product.
+// Returns [{slug, name, groups, count}] sorted by count desc (ties: name A-Z); unmatched items go last as {slug:null, name:"Other brands"}.
+// Each group also carries brand (the first item's free-text brand, or "").
+function groupStockByMaker(items, makerNames) {
+  const buckets = new Map();
+  for (const item of items) {
+    const key = item.maker || "";
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(item);
+  }
+  const out = [];
+  for (const [key, list] of buckets) {
+    const groups = groupStockByProduct(list);
+    for (const g of groups) {
+      const first = list.find((it) => (it.product || it.name) === g.product);
+      g.brand = (first && first.brand) || "";
+    }
+    out.push({ slug: key || null, name: key ? makerDisplayName(key, makerNames) : "Other brands", groups, count: groups.length });
+  }
+  out.sort((a, b) => {
+    if (!a.slug !== !b.slug) return a.slug ? -1 : 1;
+    return b.count - a.count || a.name.localeCompare(b.name);
+  });
+  return out;
+}
+
+function renderStockRow(g, stripName) {
+  const shortTitle = stripName ? stripPrefix(g.product, stripName) : g.product;
+  const priceStr = groupPrice(g);
+  const priceHtml = priceStr ? '<span class="restock-price">' + esc(priceStr) + "</span>" : "";
+  const optsHtml = g.count > 1 ? '<span class="sw-opts">' + g.count + " options</span>" : "";
+  return '<li class="restock-item"><a class="restock-link" href="' + esc(g.url) + '" rel="noopener" title="' + esc(g.product) + '"><span class="sw-t">' + esc(shortTitle) + "</span></a>" + priceHtml + optsHtml + "</li>";
+}
+
+// Rows for one bucket. In the "Other brands" bucket rows are ordered by brand and each brand run gets a sw-brand-label line.
+function renderStockRows(bucket) {
+  const isOther = !bucket.slug;
+  const stripName = isOther ? "" : bucket.name;
+  let groups = bucket.groups;
+  const anyBrand = isOther && groups.some((g) => g.brand);
+  if (anyBrand) {
+    groups = groups.slice().sort((a, b) => (a.brand ? 0 : 1) - (b.brand ? 0 : 1) || a.brand.localeCompare(b.brand));
+  }
+  let html = "";
+  let lastBrand = null;
+  for (const g of groups) {
+    if (anyBrand && g.brand !== lastBrand) {
+      lastBrand = g.brand;
+      html += '<li class="sw-brand-label">' + esc(g.brand || "Other") + "</li>";
+    }
+    html += renderStockRow(g, stripName);
+  }
+  return html;
+}
+
 function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, stockNowByMaker = new Map(), retailerGroups = [], aliasList = []) {
   const now = Date.now();
   const upcoming = [], past = [];
@@ -550,7 +626,7 @@ ${about}
 `;
 }
 
-function renderRetailerPage(w, snapshot, themeScript, favicon, header) {
+function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerNames = new Map()) {
   const now = Date.now();
   const label = w.label || w.id;
   const description = `${label} is a pen retailer tracked on Machined Pens Stock Watch.`;
@@ -565,13 +641,16 @@ function renderRetailerPage(w, snapshot, themeScript, favicon, header) {
     const stockLabel = `In stock now (${N} ${modelWord})`;
     let itemsHtml = "";
     if (groups.length) {
-      itemsHtml = `      <ul class="maker-stock-list">\n${groups.map(g => {
-        const priceStr = groupPrice(g);
-        const countPart = g.count > 1 ? `${g.count} options · ` : "";
-        const pricePart = priceStr ? `${countPart}${priceStr}` : "";
-        const mute = pricePart ? ` <span class="mute">· ${esc(pricePart)}</span>` : "";
-        return `        <li><a href="${esc(g.url)}" rel="noopener">${esc(g.product)}</a>${mute}</li>`;
-      }).join("\n")}\n      </ul>`;
+      const buckets = groupStockByMaker(snapshot.items || [], makerNames);
+      if (buckets.length > 1) {
+        itemsHtml = buckets.map(b => {
+          const openAttr = (N <= 40 || b.count <= 8) ? " open" : "";
+          const dataMaker = b.slug ? esc(b.slug) : "other";
+          return `      <details class="sw-maker-group" data-maker="${dataMaker}"${openAttr}>\n        <summary><span class="sw-mg-name">${esc(b.name)}</span><span class="sw-mg-n">${b.count}</span></summary>\n        <ul class="restock-items">\n${renderStockRows(b)}\n        </ul>\n      </details>`;
+        }).join("\n");
+      } else {
+        itemsHtml = '      <ul class="restock-items">\n' + renderStockRows(buckets[0]) + '\n      </ul>';
+      }
     } else {
       itemsHtml = `      <p class="maker-empty">Nothing in stock right now.</p>`;
     }
@@ -663,6 +742,7 @@ async function main() {
   const makersData = JSON.parse(await readFile(join(ROOT, "makers.json"), "utf8"));
   const makers = makersData.makers;
   const slugs = new Set(makers.map((m) => m.slug));
+  const makerNames = new Map(makers.map((m) => [m.slug, m.name]));
   if (slugs.size !== makers.length) {
     console.error("build-maker-pages: duplicate slug in makers.json");
     process.exit(1);
@@ -802,7 +882,7 @@ async function main() {
     const dir = join(retailersDir, w.id);
     await mkdir(dir, { recursive: true });
     const snapshot = (restocksData.stock_now || {})[w.id] || { items: [] };
-    await writeFile(join(dir, "index.html"), renderRetailerPage(w, snapshot, themeScriptAbs, favicon, header), "utf8");
+    await writeFile(join(dir, "index.html"), renderRetailerPage(w, snapshot, themeScriptAbs, favicon, header, makerNames), "utf8");
   }
   // Clean up old retailer directories
   const onDiskRetailers = await readdir(retailersDir).catch(() => []);

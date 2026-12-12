@@ -270,7 +270,7 @@
     })();
   </script>
   <link rel="stylesheet" href="/style.css?v=20261209b">
-  <link rel="stylesheet" href="/restocks.css?v=20261212d">
+  <link rel="stylesheet" href="/restocks.css?v=20261213a">
 </head>
 <body class="maker-page">
 <header class="site-header maker-header">
@@ -310,12 +310,25 @@
     <h1 class="maker-name">Stock Watch</h1>
     <p class="restocks-empty sw-checked" data-sw-checked>Checked every 15 minutes</p>
     <p class="restocks-empty sw-drops-none" id="sw-drops-none" hidden>Drops: none scheduled</p>
-    <nav class="sw-chips" id="sw-chips" aria-label="Stock Watch sections">
-      <a class="sw-chip" href="#landed">Landed <span class="sw-chip-n" data-sw-count="landed"></span></a>
-      <a class="sw-chip" href="#sold">Sold out <span class="sw-chip-n" data-sw-count="sold"></span></a>
-      <a class="sw-chip" href="#in-stock">In stock <span class="sw-chip-n" data-sw-count="stock"></span></a>
-      <button type="button" class="sw-chip sw-chip-fav" id="sw-fav-toggle" aria-pressed="false" hidden>&#9733; Favorites</button>
-    </nav>
+    <div class="sw-toolbar" id="sw-toolbar">
+      <input type="search" id="sw-q" class="sw-search" placeholder="Search pens, makers, shops, finishes…" autocomplete="off" enterkeyhint="search" aria-label="Search stock">
+      <div class="sw-toolbar-row">
+        <label class="sw-sort-l">Sort <select id="sw-sort">
+          <option value="default">Default</option>
+          <option value="price-asc">Price: low → high</option>
+          <option value="price-desc">Price: high → low</option>
+          <option value="az">A–Z</option>
+          <option value="count">Most models</option></select></label>
+        <button type="button" class="sw-linkbtn" id="sw-toggle-all">Expand all</button>
+      </div>
+      <nav class="sw-chips" id="sw-chips" aria-label="Stock Watch sections">
+        <a class="sw-chip" href="#landed">Landed <span class="sw-chip-n" data-sw-count="landed"></span></a>
+        <a class="sw-chip" href="#sold">Sold out <span class="sw-chip-n" data-sw-count="sold"></span></a>
+        <a class="sw-chip" href="#in-stock">In stock <span class="sw-chip-n" data-sw-count="stock"></span></a>
+        <button type="button" class="sw-chip sw-chip-fav" id="sw-fav-toggle" aria-pressed="false" hidden>&#9733; Favorites</button>
+      </nav>
+      <p class="restocks-empty sw-result" id="sw-result" aria-live="polite"></p>
+    </div>
     <p class="restocks-empty sw-fav-hint" id="sw-fav-hint" hidden></p>
 
     <section class="maker-section dr-drops" id="drops" aria-labelledby="drops-h">
@@ -346,7 +359,7 @@
 <footer class="site-footer maker-foot">
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
-  <script src="/drops-restocks.js?v=20261212d" defer></script>
-  <script src="/restocks.js?v=20261212d" defer></script>
+  <script src="/drops-restocks.js?v=20261213a" defer></script>
+  <script src="/restocks.js?v=20261213a" defer></script>
 </body>
 </html>
