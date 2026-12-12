@@ -12278,6 +12278,2040 @@
       "in_stock": 0,
       "total": 3,
       "items": []
+    },
+    "monkey-edge": {
+      "label": "Monkey Edge",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "baselined_at": "2026-12-12T13:42:17.351Z",
+      "short": "ME",
+      "short_label": "ME",
+      "changed_at": "2026-12-12T13:42:17.415Z",
+      "in_stock": 202,
+      "total": 202,
+      "items": [
+        {
+          "name": "Blackside Customs Pen - Titanium Blasted/Tumbled",
+          "url": "https://monkeyedge.com/blackside-customs-pen-titanium-blasted-tumbled/",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Titanium Blasted/Tumbled",
+          "product_url": "https://monkeyedge.com/blackside-customs-pen-titanium-blasted-tumbled/"
+        },
+        {
+          "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
+          "url": "https://monkeyedge.com/blackside-customs-pen-titanium-matte-blue-blasted-tumbled/",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
+          "product_url": "https://monkeyedge.com/blackside-customs-pen-titanium-matte-blue-blasted-tumbled/"
+        },
+        {
+          "name": "Blackside Customs Pen - Titanium Polished",
+          "url": "https://monkeyedge.com/blackside-customs-pen-titanium-polished/",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Titanium Polished",
+          "product_url": "https://monkeyedge.com/blackside-customs-pen-titanium-polished/"
+        },
+        {
+          "name": "Blackside Customs Pen - Titanium Polished/Flamed",
+          "url": "https://monkeyedge.com/blackside-customs-pen-titanium-polished-flamed/",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Titanium Polished/Flamed",
+          "product_url": "https://monkeyedge.com/blackside-customs-pen-titanium-polished-flamed/"
+        },
+        {
+          "name": "Blackside Customs Pen - Titanium Tumbled/Anodized",
+          "url": "https://monkeyedge.com/blackside-customs-pen-titanium-tumbled-anodized/",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Titanium Tumbled/Anodized",
+          "product_url": "https://monkeyedge.com/blackside-customs-pen-titanium-tumbled-anodized/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Ace - Titanium Matte/Bronze (DSP0633)",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-matte-bronze-dsp0633/",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Ace - Titanium Matte/Bronze (DSP0633)",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-matte-bronze-dsp0633/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Ace - Titanium Satin/Blue",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-satin-blue/",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Ace - Titanium Satin/Blue",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-satin-blue/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Ace - Titanium/Mokume Engraved",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-mokume-engraved-wkc2/",
+          "price": {
+            "amount": 1499,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Ace - Titanium/Mokume Engraved",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-mokume-engraved-wkc2/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Ace Flottiglia Mas - Titanium Damask Engraved",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-flottiglia-mas-titanium-damask-engraved/",
+          "price": {
+            "amount": 799,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Ace Flottiglia Mas - Titanium Damask Engraved",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-flottiglia-mas-titanium-damask-engraved/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Amelia - Bubbles Blue/Bronze",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-bubbles-blue-bronze/",
+          "price": {
+            "amount": 499,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Amelia - Bubbles Blue/Bronze",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-bubbles-blue-bronze/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Amelia - Titanium Damask Ink Splatter Bronze/Blue Engraved",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-titanium-damask-ink-splatter-bronze-blue-engraved/",
+          "price": {
+            "amount": 599,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Amelia - Titanium Damask Ink Splatter Bronze/Blue Engraved",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-titanium-damask-ink-splatter-bronze-blue-engraved/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Amelia - Titanium Damask Quill Engraved Bronze/Blue",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-titanium-damask-quill-engraved-bronze-blue/",
+          "price": {
+            "amount": 599,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Amelia - Titanium Damask Quill Engraved Bronze/Blue",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-titanium-damask-quill-engraved-bronze-blue/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0618)",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0618/",
+          "price": {
+            "amount": 899,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0618)",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0618/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0635)",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0635/",
+          "price": {
+            "amount": 899,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0635)",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0635/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Hitori - Damask Horse Engraved",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-damask-horse-engraved/",
+          "price": {
+            "amount": 599,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Hitori - Damask Horse Engraved",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-damask-horse-engraved/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Hitori - Dragon Engraved",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-dragon-engraved-jvro/",
+          "price": {
+            "amount": 799,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Hitori - Dragon Engraved",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-dragon-engraved-jvro/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Hitori Fountain - Damask Dog Engraved",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-fountain-damask-dog-engraved/",
+          "price": {
+            "amount": 750,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Hitori Fountain - Damask Dog Engraved",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-fountain-damask-dog-engraved/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Icebreaker - Damask Engraved",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-icebreaker-damask-engraved/",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Icebreaker - Damask Engraved",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-icebreaker-damask-engraved/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Kamikaze - Shark Engraved",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-kamikaze-shark-engraved/",
+          "price": {
+            "amount": 699,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Kamikaze - Shark Engraved",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-kamikaze-shark-engraved/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Kamikaze Mon - Bronze",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-kamikaze-mon-bronze/",
+          "price": {
+            "amount": 500,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Kamikaze Mon - Bronze",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-kamikaze-mon-bronze/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0707)",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-alien-hand-engraved-dsp0707/",
+          "price": {
+            "amount": 1999,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0707)",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-alien-hand-engraved-dsp0707/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0708)",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-alien-hand-engraved-dsp0708/",
+          "price": {
+            "amount": 1999,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0708)",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-alien-hand-engraved-dsp0708/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear/",
+          "price": {
+            "amount": 650,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear-z5kr/",
+          "price": {
+            "amount": 650,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear-z5kr/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear-jg0o/",
+          "price": {
+            "amount": 650,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear-jg0o/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear-0pn0/",
+          "price": {
+            "amount": 650,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear-0pn0/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium African Buffalo Engraved",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-african-buffalo-engraved/",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium African Buffalo Engraved",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-african-buffalo-engraved/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Leopard Engraved",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-leopard-engraved/",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Leopard Engraved",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-leopard-engraved/"
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Lion Engraved",
+          "url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-lion-engraved/",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Lion Engraved",
+          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-lion-engraved/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Brass Tumbled Wilson",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-brass-tumbled-wilson/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Brass Tumbled Wilson",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-brass-tumbled-wilson/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Damasteel Spiral Fluted w/FAP Cap - Cptn Axel Collab",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-damasteel-spiral-fluted-w-fap-cap-cptn-axel-collab/",
+          "price": {
+            "amount": 2699,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Damasteel Spiral Fluted w/FAP Cap - Cptn Axel Collab",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-damasteel-spiral-fluted-w-fap-cap-cptn-axel-collab/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Superconductor Dragon w/Damasteel Bolt - Cptn Axel Collab",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-superconductor-dragon-w-damasteel-bolt-cptn-axel-collab/",
+          "price": {
+            "amount": 3199,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Superconductor Dragon w/Damasteel Bolt - Cptn Axel Collab",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-superconductor-dragon-w-damasteel-bolt-cptn-axel-collab/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Spiral Engraved",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-spiral-engraved/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Spiral Engraved",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-spiral-engraved/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Anarchy",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-anarchy/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Anarchy",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-anarchy/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Baby Dragon",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-baby-dragon/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Baby Dragon",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-baby-dragon/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Celtic",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-celtic/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Celtic",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-celtic/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Circles",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-circles/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Circles",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-circles/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Dots",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-dots/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Dots",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-dots/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Dragon",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-dragon/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Dragon",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-dragon/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled ISO",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-iso/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled ISO",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-iso/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Spiral Fluted",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-spiral-fluted/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Spiral Fluted",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-spiral-fluted/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Straight Fluted",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-straight-fluted/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Straight Fluted",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-straight-fluted/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Warthog",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-warthog/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Warthog",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-warthog/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Wilson",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-wilson/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Wilson",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-wilson/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Black G10 w/Drip Tip",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-black-g10-w-drip-tip/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Black G10 w/Drip Tip",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-black-g10-w-drip-tip/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-carbon-fiber-w-drip-tip/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-carbon-fiber-w-drip-tip/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-od-green-g10-w-drip-tip/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-od-green-g10-w-drip-tip/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tuxedo Baby Dragon - Cptn Axel Collab",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tuxedo-baby-dragon-cptn-axel-collab/",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tuxedo Baby Dragon - Cptn Axel Collab",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tuxedo-baby-dragon-cptn-axel-collab/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Tumbled Dots",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-tumbled-dots/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Tumbled Dots",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-tumbled-dots/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Wilson",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-wilson/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Wilson",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-wilson/"
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Zirconium Kryptek w/Damasteel Bolt - Cptn Axel Collab",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-zirconium-kryptek-w-damasteel-bolt-cptn-axel-collab/",
+          "price": {
+            "amount": 1399,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Zirconium Kryptek w/Damasteel Bolt - Cptn Axel Collab",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-zirconium-kryptek-w-damasteel-bolt-cptn-axel-collab/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Anarchy (KW0257)",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-anarchy-kw0257/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Anarchy (KW0257)",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-anarchy-kw0257/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-baby-dragon/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-baby-dragon/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-bamboo/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-bamboo/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled BrewBolt",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-brewbolt/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled BrewBolt",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-brewbolt/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Broken Heart",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-broken-heart/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Broken Heart",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-broken-heart/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Celtic",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-celtic/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Celtic",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-celtic/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled ISO",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-iso/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled ISO",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-iso/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Marine",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-marine/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Marine",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-marine/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Sine Wave",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-sine-wave/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Sine Wave",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-sine-wave/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Engraved",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-spiral-engraved/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Engraved",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-spiral-engraved/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Fluted",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-spiral-fluted/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Fluted",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-spiral-fluted/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Stars",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-stars/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Stars",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-stars/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Straight Fluted",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-straight-fluted/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Straight Fluted",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-straight-fluted/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Straight Fluted - Left Handed",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-straight-fluted-left-handed/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Straight Fluted - Left Handed",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-straight-fluted-left-handed/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Wilson",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-wilson/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Wilson",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-wilson/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled/Black G10 w/Drip Tip",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-black-g10-w-drip-tip/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled/Black G10 w/Drip Tip",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-black-g10-w-drip-tip/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-carbon-fiber-w-drip-tip/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-carbon-fiber-w-drip-tip/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-od-green-g10-w-drip-tip/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-od-green-g10-w-drip-tip/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tuxedo BrewBolt Cptn Axel Collab",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tuxedo-brewbolt-cptn-axel-collab/",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tuxedo BrewBolt Cptn Axel Collab",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tuxedo-brewbolt-cptn-axel-collab/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Two Tone BrewBolt",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-brewbolt/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Two Tone BrewBolt",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-brewbolt/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Two Tone ISO",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-iso/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Two Tone ISO",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-iso/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Two Tone Stars (KW0985)",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-stars-kw0985/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Two Tone Stars (KW0985)",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-stars-kw0985/"
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Two Tone Tumbled Diamonds",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-tumbled-diamonds/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Two Tone Tumbled Diamonds",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-tumbled-diamonds/"
+        },
+        {
+          "name": "Fellhoelter TiCkler G2 Pen - Damasteel Straight Fluted w/Zirc Fap Cap",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-damasteel-straight-fluted-w-zirc-fap-cap/",
+          "price": {
+            "amount": 1999,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler G2 Pen - Damasteel Straight Fluted w/Zirc Fap Cap",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-damasteel-straight-fluted-w-zirc-fap-cap/"
+        },
+        {
+          "name": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Marsh Logo Engraved",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-marsh-logo-engraved/",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Marsh Logo Engraved",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-marsh-logo-engraved/"
+        },
+        {
+          "name": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Straight Fluted",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-straight-fluted/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Straight Fluted",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-straight-fluted/"
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen - Damasteel Straight Fluted w/Zirc Tip + Mech Cptn Axel Collab",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-pen-damasteel-straight-fluted-w-zirc-tip-mech-cptn-axel-collab/",
+          "price": {
+            "amount": 1999,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen - Damasteel Straight Fluted w/Zirc Tip + Mech Cptn Axel Collab",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-damasteel-straight-fluted-w-zirc-tip-mech-cptn-axel-collab/"
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen - Titanium Deluxe Flag - Cptn Axel Collab",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-deluxe-flag-cptn-axel-collab/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen - Titanium Deluxe Flag - Cptn Axel Collab",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-deluxe-flag-cptn-axel-collab/"
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen - Titanium Standard Flag - Cptn Axel Collab",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-standard-flag-cptn-axel-collab/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen - Titanium Standard Flag - Cptn Axel Collab",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-standard-flag-cptn-axel-collab/"
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Baby Dragon",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-baby-dragon/",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Baby Dragon",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-baby-dragon/"
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Celtic",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-celtic/",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Celtic",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-celtic/"
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Deluxe",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-deluxe/",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Deluxe",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-deluxe/"
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Spiral Fluted",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-spiral-fluted-mya6/",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Spiral Fluted",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-spiral-fluted-mya6/"
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Straight Fluted",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-straight-fluted-e5wp/",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Straight Fluted",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-straight-fluted-e5wp/"
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled w/Rings",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-pen-v1-titanium-tumbled-w-rings/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled w/Rings",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-v1-titanium-tumbled-w-rings/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt - Brass Baby Dragon",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-baby-dragon/",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt - Brass Baby Dragon",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-baby-dragon/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt - Brass Topo w/18K Tip + Cap - Cptn Axel Collab",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-topo-w-18k-tip-cap-cptn-axel-collab/",
+          "price": {
+            "amount": 1085,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt - Brass Topo w/18K Tip + Cap - Cptn Axel Collab",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-topo-w-18k-tip-cap-cptn-axel-collab/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt - Brass Tumbled Celtic",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-tumbled-celtic/",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt - Brass Tumbled Celtic",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-tumbled-celtic/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt - Brass Tumbled Celtic w/Rings",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-tumbled-celtic-w-rings/",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt - Brass Tumbled Celtic w/Rings",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-tumbled-celtic-w-rings/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt - Brass WWIII",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-wwiii/",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt - Brass WWIII",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-wwiii/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Brass Deluxe",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-brass-deluxe/",
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Brass Deluxe",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-brass-deluxe/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Brass Standard",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-brass-standard/",
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Brass Standard",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-brass-standard/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Copper Tumbled Baby Dragon",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-baby-dragon/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Copper Tumbled Baby Dragon",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-baby-dragon/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Copper Tumbled Deluxe (KW0719-MB1018)",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-deluxe-kw0719-mb1018/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Copper Tumbled Deluxe (KW0719-MB1018)",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-deluxe-kw0719-mb1018/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Copper Tuxedo WWIII Cptn Axel Collab",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tuxedo-wwiii-cptn-axel-collab/",
+          "price": {
+            "amount": 360,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Copper Tuxedo WWIII Cptn Axel Collab",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tuxedo-wwiii-cptn-axel-collab/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Copper WWIII",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-wwiii/",
+          "price": {
+            "amount": 260,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Copper WWIII",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-wwiii/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Anarchy",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-anarchy/",
+          "price": {
+            "amount": 210,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Anarchy",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-anarchy/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled ISO",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-iso/",
+          "price": {
+            "amount": 210,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled ISO",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-iso/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Pentagram",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-pentagram/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Pentagram",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-pentagram/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Spiral Fluted",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-spiral-fluted/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Spiral Fluted",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-spiral-fluted/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Wilson",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-wilson/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Wilson",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-wilson/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tuxedo ISO Cptn Axel Collab",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tuxedo-iso-cptn-axel-collab/",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tuxedo ISO Cptn Axel Collab",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tuxedo-iso-cptn-axel-collab/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Two Tone Tumbled ISO",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-two-tone-tumbled-iso/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Two Tone Tumbled ISO",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-two-tone-tumbled-iso/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Zirconium Anarchy w/Rings",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-anarchy-w-rings/",
+          "price": {
+            "amount": 520,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Zirconium Anarchy w/Rings",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-anarchy-w-rings/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-celtic-w-rings/",
+          "price": {
+            "amount": 520,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-celtic-w-rings/"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Zirconium Pentagram w/Rings",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-pentagram-w-rings/",
+          "price": {
+            "amount": 520,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Zirconium Pentagram w/Rings",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-pentagram-w-rings/"
+        },
+        {
+          "name": "Hidetoshi Nakayama Clicker Pen - Satin w/Clip",
+          "url": "https://monkeyedge.com/hidetoshi-nakayama-clicker-pen-satin-w-clip/",
+          "price": {
+            "amount": 660,
+            "currency": "USD"
+          },
+          "product": "Hidetoshi Nakayama Clicker Pen - Satin w/Clip",
+          "product_url": "https://monkeyedge.com/hidetoshi-nakayama-clicker-pen-satin-w-clip/"
+        },
+        {
+          "name": "Hidetoshi Nakayama Sleeve Lock System Pen - Satin w/Clip",
+          "url": "https://monkeyedge.com/hidetoshi-nakayama-sleeve-lock-system-pen-satin-w-clip/",
+          "price": {
+            "amount": 540,
+            "currency": "USD"
+          },
+          "product": "Hidetoshi Nakayama Sleeve Lock System Pen - Satin w/Clip",
+          "product_url": "https://monkeyedge.com/hidetoshi-nakayama-sleeve-lock-system-pen-satin-w-clip/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium - Marksman",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-marksman/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium - Marksman",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-marksman/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium - RIP",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-rip/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium - RIP",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-rip/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium - Trifecta",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-trifecta/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium - Trifecta",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-trifecta/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-afterburn-monkey-edge-frag-pattern/",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-afterburn-monkey-edge-frag-pattern/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Anodized - Honey Badger - Double Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-anodized-honey-badger-double-lock/",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Anodized - Honey Badger - Double Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-anodized-honey-badger-double-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Blackened - Killer Beez",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-blackened-killer-beez/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Blackened - Killer Beez",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-blackened-killer-beez/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Blackened - YKNOTT",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-blackened-yknott/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Blackened - YKNOTT",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-blackened-yknott/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium FDE Straight Fluted - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-fde-straight-fluted-single-lock/",
+          "price": {
+            "amount": 320,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium FDE Straight Fluted - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-fde-straight-fluted-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium FDE w/Carved Grip - Double Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-fde-w-carved-grip-double-lock/",
+          "price": {
+            "amount": 320,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium FDE w/Carved Grip - Double Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-fde-w-carved-grip-double-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Midnight Bronze - Straight Fluted - Double Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-midnight-bronze-straight-fluted-double-lock/",
+          "price": {
+            "amount": 320,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Midnight Bronze - Straight Fluted - Double Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-midnight-bronze-straight-fluted-double-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Spiral Fluted w/Dots",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-spiral-fluted-w-dots/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Spiral Fluted w/Dots",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-spiral-fluted-w-dots/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Straight Fluted",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-straight-fluted/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Straight Fluted",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-straight-fluted/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Straight Fluted w/Dots",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-straight-fluted-w-dots/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Straight Fluted w/Dots",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-straight-fluted-w-dots/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Marksman - Single Lock (NHT0424)",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-marksman-single-lock-nht0424/",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Marksman - Single Lock (NHT0424)",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-marksman-single-lock-nht0424/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-single-lock/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-single-lock/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled Smoothie",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-tb-360-titanium-tumbled-smoothie/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled Smoothie",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-tb-360-titanium-tumbled-smoothie/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled w/Digital Grip",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-tb-360-titanium-tumbled-w-digital-grip/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled w/Digital Grip",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-tb-360-titanium-tumbled-w-digital-grip/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Digital - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-digital-single-lock/",
+          "price": {
+            "amount": 270,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Digital - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-digital-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Standard - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-standard-single-lock/",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Standard - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-standard-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium - Carved",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-carved/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium - Carved",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-carved/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-afterburn-monkey-edge-frag-pattern/",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-afterburn-monkey-edge-frag-pattern/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Anodized - Honey Badger",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-anodized-honey-badger/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Anodized - Honey Badger",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-anodized-honey-badger/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Anodized Killer Beez",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-anodized-killer-beez/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Anodized Killer Beez",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-anodized-killer-beez/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Blackened Killer Beez",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-blackened-killer-beez/",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Blackened Killer Beez",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-blackened-killer-beez/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Straight Fluted",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-straight-fluted/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Straight Fluted",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-straight-fluted/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Tumbled/OD Green Monkey Edge FRAG Pattern - TiClicker",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-tumbled-od-green-monkey-edge-frag-pattern-ticlicker/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Tumbled/OD Green Monkey Edge FRAG Pattern - TiClicker",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-tumbled-od-green-monkey-edge-frag-pattern-ticlicker/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Two Tone Teal - Spiral Fluted - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-two-tone-teal-spiral-fluted-single-lock/",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Two Tone Teal - Spiral Fluted - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-two-tone-teal-spiral-fluted-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Smoothie",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-smoothie/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Smoothie",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-smoothie/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Standard",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-standard/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Standard",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-standard/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Straight Fluted w/Dots ",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-straight-fluted-w-dots/",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Straight Fluted w/Dots ",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-straight-fluted-w-dots/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Brass Two Tone - Trifecta - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-trifecta-single-lock/",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Brass Two Tone - Trifecta - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-trifecta-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0497)",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-honey-badger-single-lock-nht0497/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0497)",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-honey-badger-single-lock-nht0497/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0499)",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-honey-badger-single-lock-nht0499/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0499)",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-honey-badger-single-lock-nht0499/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Trifecta - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-trifecta-single-lock/",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Trifecta - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-trifecta-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - CrystalTi Teal - Spiral Fluted - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-crystalti-teal-spiral-fluted-single-lock/",
+          "price": {
+            "amount": 810,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - CrystalTi Teal - Spiral Fluted - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-crystalti-teal-spiral-fluted-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Carved Grip - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-carved-grip-single-lock/",
+          "price": {
+            "amount": 2425,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Carved Grip - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-carved-grip-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Digital Grip - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-digital-grip-single-lock/",
+          "price": {
+            "amount": 2425,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Digital Grip - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-digital-grip-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Honey badger - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-honey-badger-single-lock/",
+          "price": {
+            "amount": 2475,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Honey badger - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-honey-badger-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip + Stalker Tip - Trifecta - Single Lock (NHT0431)",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-stalker-tip-trifecta-single-lock-nht0431/",
+          "price": {
+            "amount": 2475,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip + Stalker Tip - Trifecta - Single Lock (NHT0431)",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-stalker-tip-trifecta-single-lock-nht0431/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Carved",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-carved/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Carved",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-carved/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Honey Badger",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-honey-badger/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Honey Badger",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-honey-badger/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Marksman",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-marksman/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Marksman",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-marksman/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - RIP",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-rip/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - RIP",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-rip/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Smoothie",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-smoothie/",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Smoothie",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-smoothie/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Spiral Fluted",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-spiral-fluted/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Spiral Fluted",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-spiral-fluted/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Straight Fluted",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-straight-fluted/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Straight Fluted",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-straight-fluted/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Straight Fluted w/Dots",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-straight-fluted-w-dots/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Straight Fluted w/Dots",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-straight-fluted-w-dots/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Trifecta ",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-trifecta/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Trifecta ",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-trifecta/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - YKNOTT",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-yknott/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - YKNOTT",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-yknott/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-afterburn-monkey-edge-frag-pattern/",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-afterburn-monkey-edge-frag-pattern/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Anodized - YKNOTT",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-yknott/",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Anodized - YKNOTT",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-yknott/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Anodized Honey Badger",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-honey-badger/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Anodized Honey Badger",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-honey-badger/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Anodized Killer Beez",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-killer-beez/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Anodized Killer Beez",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-killer-beez/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Blackened - Dottingham",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blackened-dottingham/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Blackened - Dottingham",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blackened-dottingham/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Blackened Killer Beez",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blackened-killer-beez/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Blackened Killer Beez",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blackened-killer-beez/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Blasted - Carved",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blasted-carved/",
+          "price": {
+            "amount": 260,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Blasted - Carved",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blasted-carved/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0457)",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-distressed-od-green-trifecta-single-lock-nht0457/",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0457)",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-distressed-od-green-trifecta-single-lock-nht0457/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0459)",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-distressed-od-green-trifecta-single-lock-nht0459/",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0459)",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-distressed-od-green-trifecta-single-lock-nht0459/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium OD Green - Monkey Edge FRAG Pattern - TiClicker",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-od-green-monkey-edge-frag-pattern-ticlicker/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium OD Green - Monkey Edge FRAG Pattern - TiClicker",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-od-green-monkey-edge-frag-pattern-ticlicker/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Tumbled OD Green/Black - Spiral Fluted w/Stars - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-tumbled-od-green-black-spiral-fluted-w-stars-single-lock/",
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Tumbled OD Green/Black - Spiral Fluted w/Stars - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-tumbled-od-green-black-spiral-fluted-w-stars-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone Black - Honey Badger - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-black-honey-badger-single-lock/",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone Black - Honey Badger - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-black-honey-badger-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-single-lock/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Double Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-double-lock/",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Double Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-double-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0410)",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0410/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0410)",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0410/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0412)",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0412/",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0412)",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0412/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0420)",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0420/",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0420)",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0420/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone Purplexed - Trifecta - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-purplexed-trifecta-single-lock/",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone Purplexed - Trifecta - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-purplexed-trifecta-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone Satin - Monkey Edge FRAG Pattern",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-satin-monkey-edge-frag-pattern/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone Satin - Monkey Edge FRAG Pattern",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-satin-monkey-edge-frag-pattern/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium w/Carved Grip",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-w-carved-grip/",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium w/Carved Grip",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-w-carved-grip/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled Smoothie",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-tb-360-titanium-tumbled-smoothie/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled Smoothie",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-tb-360-titanium-tumbled-smoothie/"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled w/Digital Grip",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-tb-360-titanium-tumbled-w-digital-grip/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled w/Digital Grip",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-tb-360-titanium-tumbled-w-digital-grip/"
+        },
+        {
+          "name": "Nottingham Tactical: G2 Mini Pen - ZircuTi w/Machined Clip - Carved Grip - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-g2-mini-pen-zircuti-w-machined-clip-carved-grip-single-lock/",
+          "price": {
+            "amount": 1410,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical: G2 Mini Pen - ZircuTi w/Machined Clip - Carved Grip - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-g2-mini-pen-zircuti-w-machined-clip-carved-grip-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical: Standard Pen - Copper Tumbled - Standard - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-standard-pen-copper-tumbled-standard-single-lock/",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical: Standard Pen - Copper Tumbled - Standard - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-standard-pen-copper-tumbled-standard-single-lock/"
+        },
+        {
+          "name": "Nottingham Tactical: Standard Pen - Zirconium Oilslick - Carved  - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-standard-pen-zirconium-oilslick-carved-single-lock/",
+          "price": {
+            "amount": 910,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical: Standard Pen - Zirconium Oilslick - Carved  - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-standard-pen-zirconium-oilslick-carved-single-lock/"
+        },
+        {
+          "name": "Tuff Writer Analog Press Pen -  Titanium Brushed",
+          "url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed/",
+          "price": {
+            "amount": 215,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Analog Press Pen -  Titanium Brushed",
+          "product_url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed/"
+        },
+        {
+          "name": "Tuff Writer Analog Press Pen -  Titanium Brushed/Flamed",
+          "url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed-flamed/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Analog Press Pen -  Titanium Brushed/Flamed",
+          "product_url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed-flamed/"
+        },
+        {
+          "name": "Tuff Writer Analog Press Pen -  Titanium Tumbled",
+          "url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-tumbled/",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Analog Press Pen -  Titanium Tumbled",
+          "product_url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-tumbled/"
+        },
+        {
+          "name": "Tuff Writer Analog Press Pen - Aluminum",
+          "url": "https://monkeyedge.com/tuff-writer-analog-press-pen-aluminum/",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Analog Press Pen - Aluminum",
+          "product_url": "https://monkeyedge.com/tuff-writer-analog-press-pen-aluminum/"
+        },
+        {
+          "name": "Tuff Writer Mini Click - Aluminum",
+          "url": "https://monkeyedge.com/tuff-writer-mini-click-aluminum/",
+          "price": {
+            "amount": 82.49,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Click - Aluminum",
+          "product_url": "https://monkeyedge.com/tuff-writer-mini-click-aluminum/"
+        },
+        {
+          "name": "Tuff Writer Mini Click - Aluminum Color Matched Tip",
+          "url": "https://monkeyedge.com/tuff-writer-mini-click-aluminum-color-matched-tip/",
+          "price": {
+            "amount": 84.99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Click - Aluminum Color Matched Tip",
+          "product_url": "https://monkeyedge.com/tuff-writer-mini-click-aluminum-color-matched-tip/"
+        },
+        {
+          "name": "Tuff Writer Mini Click - Inverse Limited Edition - Purple",
+          "url": "https://monkeyedge.com/tuff-writer-mini-click-inverse-limited-edition-purple/",
+          "price": {
+            "amount": 89.99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Click - Inverse Limited Edition - Purple",
+          "product_url": "https://monkeyedge.com/tuff-writer-mini-click-inverse-limited-edition-purple/"
+        },
+        {
+          "name": "Tuff Writer Mini Press Pen - Brushed Brass",
+          "url": "https://monkeyedge.com/tuff-writer-mini-press-pen-brushed-brass/",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Press Pen - Brushed Brass",
+          "product_url": "https://monkeyedge.com/tuff-writer-mini-press-pen-brushed-brass/"
+        },
+        {
+          "name": "Tuff Writer Mini Press Pen - Burnished Brass",
+          "url": "https://monkeyedge.com/tuff-writer-mini-press-pen-burnished-brass/",
+          "price": {
+            "amount": 174,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Press Pen - Burnished Brass",
+          "product_url": "https://monkeyedge.com/tuff-writer-mini-press-pen-burnished-brass/"
+        },
+        {
+          "name": "Tuff Writer Mini Press Pen - Stainless Steel Deluxe",
+          "url": "https://monkeyedge.com/tuff-writer-mini-press-pen-stainless-steel-deluxe/",
+          "price": {
+            "amount": 229,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Press Pen - Stainless Steel Deluxe",
+          "product_url": "https://monkeyedge.com/tuff-writer-mini-press-pen-stainless-steel-deluxe/"
+        },
+        {
+          "name": "Tuff Writer MK 2 Special Mission Pen - Titanium Bronze/Copper",
+          "url": "https://monkeyedge.com/tuff-writer-mk-2-special-mission-pen-titanium-bronze-copper/",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer MK 2 Special Mission Pen - Titanium Bronze/Copper",
+          "product_url": "https://monkeyedge.com/tuff-writer-mk-2-special-mission-pen-titanium-bronze-copper/"
+        },
+        {
+          "name": "Tuff Writer Precision Press Series - Aluminum ",
+          "url": "https://monkeyedge.com/tuff-writer-precision-press-series-aluminum/",
+          "price": {
+            "amount": 95,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Series - Aluminum ",
+          "product_url": "https://monkeyedge.com/tuff-writer-precision-press-series-aluminum/"
+        },
+        {
+          "name": "Tuff Writer Precision Press Series - NETRUNNER V-SPEC",
+          "url": "https://monkeyedge.com/tuff-writer-precision-press-series-netrunner-v-spec/",
+          "price": {
+            "amount": 164,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Series - NETRUNNER V-SPEC",
+          "product_url": "https://monkeyedge.com/tuff-writer-precision-press-series-netrunner-v-spec/"
+        }
+      ]
     }
   },
   "restocks": [
