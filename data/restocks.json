@@ -993,8 +993,8 @@
       "baselined_at": "2026-12-10T15:51:45.258Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-12T14:13:39.851Z",
-      "in_stock": 46,
+      "changed_at": "2026-12-12T15:00:45.810Z",
+      "in_stock": 45,
       "total": 2652,
       "items": [
         {
@@ -1109,16 +1109,6 @@
         },
         {
           "name": "Clip Action Grab Bag [Standard] – CA14",
-          "url": "https://tactileturn.com/products/clip-action-grab-bag",
-          "price": {
-            "amount": 179,
-            "currency": "USD"
-          },
-          "product": "Clip Action Grab Bag [Standard]",
-          "product_url": "https://tactileturn.com/products/clip-action-grab-bag"
-        },
-        {
-          "name": "Clip Action Grab Bag [Standard] – CA18",
           "url": "https://tactileturn.com/products/clip-action-grab-bag",
           "price": {
             "amount": 179,
@@ -14507,6 +14497,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-tactile-turn-67657611641200-20261212T150032",
+      "type": "sold_out",
+      "maker_slug": "tactile-turn",
+      "watch_id": "tactile-turn",
+      "product_name": "Clip Action Grab Bag [Standard] – CA18",
+      "product_url": "https://tactileturn.com/products/clip-action-grab-bag",
+      "detected_at": "2026-12-12T15:00:32.353Z",
+      "price": {
+        "amount": 179,
+        "currency": "USD"
+      },
+      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "product": "Clip Action Grab Bag [Standard]"
+    },
     {
       "id": "soldout-tactile-turn-53793563148656-20261212T141329",
       "type": "sold_out",

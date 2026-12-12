@@ -8126,7 +8126,7 @@
     },
     "tactile-turn": {
       "baselined_at": "2026-12-10T15:51:45.258Z",
-      "checked_at": "2026-12-12T14:13:29.864Z",
+      "checked_at": "2026-12-12T15:00:32.353Z",
       "products": {
         "68975023358320": {
           "name": "Titanium Nitride + DLC Switch Pen",
@@ -8971,7 +8971,7 @@
         "67657611641200": {
           "name": "Clip Action Grab Bag [Standard] – CA18",
           "url": "https://tactileturn.com/products/clip-action-grab-bag",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 179,
             "currency": "USD"
