@@ -52998,7 +52998,7 @@
     },
     "magnus-pens": {
       "baselined_at": "2026-12-10T21:32:04.740Z",
-      "checked_at": "2026-12-12T20:00:31.553Z",
+      "checked_at": "2026-12-12T20:15:25.602Z",
       "products": {
         "72280706056445": {
           "name": "PL-753-X: Clickshift™ \"Mort\"",
@@ -60736,7 +60736,7 @@
         "72295740899581": {
           "name": "PL-747-X: Clickshift™ \"Mort\" *BLEM*",
           "url": "https://magnuspens.com/products/pl-747-x-clickshift™-mort-blem",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 357,
             "currency": "USD"
@@ -60744,8 +60744,7 @@
           "product": "PL-747-X: Clickshift™ \"Mort\" *BLEM*",
           "product_url": "https://magnuspens.com/products/pl-747-x-clickshift™-mort-blem",
           "listed_at": "2026-12-13T07:01:23+13:00",
-          "first_seen": "2026-12-12T18:15:26.583Z",
-          "in_stock_since": "2026-12-12T18:01:23.000Z"
+          "first_seen": "2026-12-12T18:15:26.583Z"
         },
         "72295758659837": {
           "name": "PL-748-X: Clickshift™ \"Mort\"",
@@ -61968,7 +61967,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-12T19:15:26.019Z",
+      "checked_at": "2026-12-12T20:15:26.630Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -63851,7 +63850,7 @@
           "url": "https://www.autmog.com/products/38-464-brass-pilot-g2-rollerball",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 464 Brass - Pilot G2 (Rollerball)",
@@ -63907,7 +63906,7 @@
           "url": "https://www.autmog.com/products/38-brass-brass-clip-pilot-g2",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 Brass - Brass Clip -  Rollerball (Pilot G2)",
@@ -63963,7 +63962,7 @@
           "url": "https://www.autmog.com/products/38-aluminum-iso-g2-parker-smooth-body-aluminum-clip",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 Aluminum - ISO G2 (Parker) Smooth Body - Aluminum Clip",
