@@ -14597,6 +14597,3189 @@
           "maker": "tuff-writer"
         }
       ]
+    },
+    "bladeandbeam": {
+      "label": "Blade & Beam",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://www.bladeandbeam.com/collections/pens",
+      "baselined_at": "2026-12-12T15:27:25.356Z",
+      "short": "BB",
+      "short_label": "BB",
+      "changed_at": "2026-12-12T15:27:40.209Z",
+      "in_stock": 71,
+      "total": 158,
+      "items": [
+        {
+          "name": "Bolt Action Pen - Aluminum OD Green – Standard [5.6\"]",
+          "url": "https://www.bladeandbeam.com/products/bolt-action-pen-aluminum-od-green",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Aluminum OD Green",
+          "product_url": "https://www.bladeandbeam.com/products/bolt-action-pen-aluminum-od-green",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action Pen - Amethyst Tonal – Short [5.1\"]",
+          "url": "https://www.bladeandbeam.com/products/bolt-action-pen-amethyst-tonal",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Amethyst Tonal",
+          "product_url": "https://www.bladeandbeam.com/products/bolt-action-pen-amethyst-tonal",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action Pen - Amethyst Tonal – Standard [5.6\"]",
+          "url": "https://www.bladeandbeam.com/products/bolt-action-pen-amethyst-tonal",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Amethyst Tonal",
+          "product_url": "https://www.bladeandbeam.com/products/bolt-action-pen-amethyst-tonal",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action Pen - Arcade Pen – Short [5.1\"]",
+          "url": "https://www.bladeandbeam.com/products/bolt-action-pen-arcade-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Arcade Pen",
+          "product_url": "https://www.bladeandbeam.com/products/bolt-action-pen-arcade-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action Pen - Arcade Pen – Standard [5.6\"]",
+          "url": "https://www.bladeandbeam.com/products/bolt-action-pen-arcade-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Arcade Pen",
+          "product_url": "https://www.bladeandbeam.com/products/bolt-action-pen-arcade-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action Pen - Copper – Short [5.1\"]",
+          "url": "https://www.bladeandbeam.com/products/bolt-action-pen-standard",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Copper",
+          "product_url": "https://www.bladeandbeam.com/products/bolt-action-pen-standard",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action Pen - Copper – Standard [5.6\"]",
+          "url": "https://www.bladeandbeam.com/products/bolt-action-pen-standard",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Copper",
+          "product_url": "https://www.bladeandbeam.com/products/bolt-action-pen-standard",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action Pen - Forest Tonal – Short [5.1\"]",
+          "url": "https://www.bladeandbeam.com/products/bolt-action-pen-forest-tonal",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Forest Tonal",
+          "product_url": "https://www.bladeandbeam.com/products/bolt-action-pen-forest-tonal",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action Pen - Forest Tonal – Standard [5.6\"]",
+          "url": "https://www.bladeandbeam.com/products/bolt-action-pen-forest-tonal",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Forest Tonal",
+          "product_url": "https://www.bladeandbeam.com/products/bolt-action-pen-forest-tonal",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action Pen - Titanium – Short [5.1\"]",
+          "url": "https://www.bladeandbeam.com/products/titanium-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Titanium",
+          "product_url": "https://www.bladeandbeam.com/products/titanium-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action Pen - Titanium – Standard [5.6\"]",
+          "url": "https://www.bladeandbeam.com/products/titanium-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Titanium",
+          "product_url": "https://www.bladeandbeam.com/products/titanium-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Clip Action Pen - DLC – Short [5.1\"]",
+          "url": "https://www.bladeandbeam.com/products/clip-action-pen-dlc",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Clip Action Pen - DLC",
+          "product_url": "https://www.bladeandbeam.com/products/clip-action-pen-dlc",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Clip Action Pen - DLC – Standard [5.6\"]",
+          "url": "https://www.bladeandbeam.com/products/clip-action-pen-dlc",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Clip Action Pen - DLC",
+          "product_url": "https://www.bladeandbeam.com/products/clip-action-pen-dlc",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Clip Action Pen - Machined – Short [5.1\"]",
+          "url": "https://www.bladeandbeam.com/products/clip-action-pen-machined",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Clip Action Pen - Machined",
+          "product_url": "https://www.bladeandbeam.com/products/clip-action-pen-machined",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Clip Action Pen - Stonewashed – Short [5.1\"]",
+          "url": "https://www.bladeandbeam.com/products/clip-action-pen-stonewashed",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Clip Action Pen - Stonewashed",
+          "product_url": "https://www.bladeandbeam.com/products/clip-action-pen-stonewashed",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Clip Action Pen - Stonewashed – Standard [5.6\"]",
+          "url": "https://www.bladeandbeam.com/products/clip-action-pen-stonewashed",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Clip Action Pen - Stonewashed",
+          "product_url": "https://www.bladeandbeam.com/products/clip-action-pen-stonewashed",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "CrafTiBolt - Titanium Wilson",
+          "url": "https://www.bladeandbeam.com/products/craftibolt-wilson-ti",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "CrafTiBolt - Titanium Wilson",
+          "product_url": "https://www.bladeandbeam.com/products/craftibolt-wilson-ti",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Exotic #805 DarkTi Parker",
+          "url": "https://www.bladeandbeam.com/products/exotic-805-darkti-parker",
+          "price": {
+            "amount": 1760,
+            "currency": "USD"
+          },
+          "product": "Exotic #805 DarkTi Parker",
+          "product_url": "https://www.bladeandbeam.com/products/exotic-805-darkti-parker",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Exotic #827 Zircuti Parker 250th \"MERICA\"",
+          "url": "https://www.bladeandbeam.com/products/exotic-827-zircuti-parker",
+          "price": {
+            "amount": 1760,
+            "currency": "USD"
+          },
+          "product": "Exotic #827 Zircuti Parker 250th \"MERICA\"",
+          "product_url": "https://www.bladeandbeam.com/products/exotic-827-zircuti-parker",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Exotic #943 Zircuti Parker ",
+          "url": "https://www.bladeandbeam.com/products/exotic-943-zircuti-parker",
+          "price": {
+            "amount": 1435,
+            "currency": "USD"
+          },
+          "product": "Exotic #943 Zircuti Parker ",
+          "product_url": "https://www.bladeandbeam.com/products/exotic-943-zircuti-parker",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Flipper Universal Pen - Aluminum Cerakote Blue",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-aluminum-cerakote-1",
+          "price": {
+            "amount": 115,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Aluminum Cerakote Blue",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-aluminum-cerakote-1",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Flipper Universal Pen - Brass Barked",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-brass-flat-2",
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Brass Barked",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-brass-flat-2",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Flipper Universal Pen - Brass Shipwreck",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-brass-timascus-2",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Brass Shipwreck",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-brass-timascus-2",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Flipper Universal Pen - Damasteel",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-damasteel-1",
+          "price": {
+            "amount": 800,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Damasteel",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-damasteel-1",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Flipper Universal Pen - Deadpool Aluminum Cerakote White",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-cerakote-aluminum-1",
+          "price": {
+            "amount": 115,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Deadpool Aluminum Cerakote White",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-cerakote-aluminum-1",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Flipper Universal Pen - Superconductor",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-superconductor",
+          "price": {
+            "amount": 1000,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Superconductor",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-superconductor",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Flipper Universal Pen - Titanium Flamed",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-titanium-6",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Titanium Flamed",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-titanium-6",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Flipper Universal Pen - Titanium Tumbled",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-titanium-stonewashed-milled-1",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Titanium Tumbled",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-titanium-stonewashed-milled-1",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Flipper Universal Pen - Titanium Tumbled",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-titanium-stonewashed-milled-4",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Titanium Tumbled",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-titanium-stonewashed-milled-4",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Flipper Universal Pen - Titanium Tumbled",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-titanium-tumbled-flat-1",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Titanium Tumbled",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-titanium-tumbled-flat-1",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Flipper Universal Pen - Titanium Tumbled",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-titanium-tumbled-flat-2",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Titanium Tumbled",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-titanium-tumbled-flat-2",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Flipper Universal Pen - Zirconium",
+          "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-cerakote-aluminum-3",
+          "price": {
+            "amount": 750,
+            "currency": "USD"
+          },
+          "product": "Flipper Universal Pen - Zirconium",
+          "product_url": "https://www.bladeandbeam.com/products/flipper-universal-pen-cerakote-aluminum-3",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Side Click Pen - Arcade Pen – Short",
+          "url": "https://www.bladeandbeam.com/products/side-click-pen-arcade-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Side Click Pen - Arcade Pen",
+          "product_url": "https://www.bladeandbeam.com/products/side-click-pen-arcade-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Side Click Pen - Arcade Pen – Standard",
+          "url": "https://www.bladeandbeam.com/products/side-click-pen-arcade-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Side Click Pen - Arcade Pen",
+          "product_url": "https://www.bladeandbeam.com/products/side-click-pen-arcade-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Side Click Pen - Bronze – Standard [5.8\"]",
+          "url": "https://www.bladeandbeam.com/products/side-click-pen-bronze",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Side Click Pen - Bronze",
+          "product_url": "https://www.bladeandbeam.com/products/side-click-pen-bronze",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Side Click Pen - Off Grid – Short",
+          "url": "https://www.bladeandbeam.com/products/side-click-pen-off-grid",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Side Click Pen - Off Grid",
+          "product_url": "https://www.bladeandbeam.com/products/side-click-pen-off-grid",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Side Click Pen - Off Grid – Standard",
+          "url": "https://www.bladeandbeam.com/products/side-click-pen-off-grid",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Side Click Pen - Off Grid",
+          "product_url": "https://www.bladeandbeam.com/products/side-click-pen-off-grid",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Side Click Pen - Titanium – Standard [5.8\"]",
+          "url": "https://www.bladeandbeam.com/products/titanium-side-click-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Side Click Pen - Titanium",
+          "product_url": "https://www.bladeandbeam.com/products/titanium-side-click-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Slim Bolt Action Pen - Bronze",
+          "url": "https://www.bladeandbeam.com/products/slim-bolt-action-pen-bronze",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Slim Bolt Action Pen - Bronze",
+          "product_url": "https://www.bladeandbeam.com/products/slim-bolt-action-pen-bronze",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Slim Bolt Action Pen - Copper – Standard [5.6\"]",
+          "url": "https://www.bladeandbeam.com/products/copper-slim-bolt-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Slim Bolt Action Pen - Copper",
+          "product_url": "https://www.bladeandbeam.com/products/copper-slim-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "TB360 - Partially Digital Full Size",
+          "url": "https://www.bladeandbeam.com/products/tb360-1",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "TB360 - Partially Digital Full Size",
+          "product_url": "https://www.bladeandbeam.com/products/tb360-1",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TB360 - Standard Full Size",
+          "url": "https://www.bladeandbeam.com/products/tb360",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "TB360 - Standard Full Size",
+          "product_url": "https://www.bladeandbeam.com/products/tb360",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TB360 - Straight Flute with Dots Full Size",
+          "url": "https://www.bladeandbeam.com/products/tb360-2",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "TB360 - Straight Flute with Dots Full Size",
+          "product_url": "https://www.bladeandbeam.com/products/tb360-2",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiBolt - Brass Kryptex + DLC",
+          "url": "https://www.bladeandbeam.com/products/tibolt-brass-kryptex-dlc",
+          "price": {
+            "amount": 425,
+            "currency": "USD"
+          },
+          "product": "TiBolt - Brass Kryptex + DLC",
+          "product_url": "https://www.bladeandbeam.com/products/tibolt-brass-kryptex-dlc",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt - Copper Dragon",
+          "url": "https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-7",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "TiBolt - Copper Dragon",
+          "product_url": "https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-7",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt - Titanium Anarchy",
+          "url": "https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-5",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "TiBolt - Titanium Anarchy",
+          "product_url": "https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-5",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt - Titanium Celtic",
+          "url": "https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-4",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "TiBolt - Titanium Celtic",
+          "product_url": "https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-4",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt - Titanium Deluxe",
+          "url": "https://www.bladeandbeam.com/products/ti-bolt-deluxe-full-size",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "TiBolt - Titanium Deluxe",
+          "product_url": "https://www.bladeandbeam.com/products/ti-bolt-deluxe-full-size",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt - Titanium Full Dots",
+          "url": "https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-6",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "TiBolt - Titanium Full Dots",
+          "product_url": "https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-6",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt - Titanium Stars",
+          "url": "https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-3",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "TiBolt - Titanium Stars",
+          "product_url": "https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-3",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt - Titanium Twist Bronze ano + Damasteel + Tritium Bolt + Handle",
+          "url": "https://www.bladeandbeam.com/products/tibolt-ti-twist-bronze-ano-damasteel-tritium-bolt-handle",
+          "price": {
+            "amount": 625,
+            "currency": "USD"
+          },
+          "product": "TiBolt - Titanium Twist Bronze ano + Damasteel + Tritium Bolt + Handle",
+          "product_url": "https://www.bladeandbeam.com/products/tibolt-ti-twist-bronze-ano-damasteel-tritium-bolt-handle",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt - Zirc Diamond Oilslick + FAP Cap",
+          "url": "https://www.bladeandbeam.com/products/zirc-oilslick-diamond-fhp",
+          "price": {
+            "amount": 750,
+            "currency": "USD"
+          },
+          "product": "TiBolt - Zirc Diamond Oilslick + FAP Cap",
+          "product_url": "https://www.bladeandbeam.com/products/zirc-oilslick-diamond-fhp",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiButton Brass Black Cerakote - Killer Beez Parker",
+          "url": "https://www.bladeandbeam.com/products/tibutton-brass-parker-killer-beez-rhsl-black-cerakote-1",
+          "price": {
+            "amount": 320,
+            "currency": "USD"
+          },
+          "product": "TiButton Brass Black Cerakote - Killer Beez Parker",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-brass-parker-killer-beez-rhsl-black-cerakote-1",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Brass Single Lock - RIP Parker",
+          "url": "https://www.bladeandbeam.com/products/tibutton-brass-single-lock",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "TiButton Brass Single Lock - RIP Parker",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-brass-single-lock",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Brass Single Lock - Trifecta Full Size",
+          "url": "https://www.bladeandbeam.com/products/tibutton-brass-single-lock-1",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "TiButton Brass Single Lock - Trifecta Full Size",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-brass-single-lock-1",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Cerakote #110 - Full Spiral Parker",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-parker-full-spiral-cerakote-110",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "TiButton Cerakote #110 - Full Spiral Parker",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-parker-full-spiral-cerakote-110",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Cerakote #126 - Yknott Parker",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-parker-yknott-cerakote-126",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "TiButton Cerakote #126 - Yknott Parker",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-parker-yknott-cerakote-126",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Cerakote #203 - Straight Flute Full Size",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-g2fs-full-straight-flute-cerakote-203",
+          "price": {
+            "amount": 320,
+            "currency": "USD"
+          },
+          "product": "TiButton Cerakote #203 - Straight Flute Full Size",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-g2fs-full-straight-flute-cerakote-203",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Cerakote #219 - Trifecta Full Size",
+          "url": "https://www.bladeandbeam.com/products/tibutton-brass-parker-killer-beez-rhsl-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "TiButton Cerakote #219 - Trifecta Full Size",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-brass-parker-killer-beez-rhsl-black-cerakote",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Titanium Double Lock - Rip Parker",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-double-lock-2",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "TiButton Titanium Double Lock - Rip Parker",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-double-lock-2",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Titanium Double Lock - Trifecta Full Size",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-double-lock-1",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "TiButton Titanium Double Lock - Trifecta Full Size",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-double-lock-1",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Titanium Double Lock - Trifecta Parker",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-double-lock",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "TiButton Titanium Double Lock - Trifecta Parker",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-double-lock",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Titanium Single Lock - Full Carved Blasted Full Size",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-1",
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          },
+          "product": "TiButton Titanium Single Lock - Full Carved Blasted Full Size",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-1",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Titanium Single Lock - Full Carved Full Size",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock",
+          "price": {
+            "amount": 270,
+            "currency": "USD"
+          },
+          "product": "TiButton Titanium Single Lock - Full Carved Full Size",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Titanium Single Lock - Full Digital Parker",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-4",
+          "price": {
+            "amount": 270,
+            "currency": "USD"
+          },
+          "product": "TiButton Titanium Single Lock - Full Digital Parker",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-4",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Titanium Single Lock - Rip Parker",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-5",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "TiButton Titanium Single Lock - Rip Parker",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-5",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Titanium Single Lock - Trifecta Full Size",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-3",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "TiButton Titanium Single Lock - Trifecta Full Size",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-3",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Titanium Single Lock - Trifecta Parker",
+          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-2",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "TiButton Titanium Single Lock - Trifecta Parker",
+          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-2",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiCkler - Crystal Ti + Zirc",
+          "url": "https://www.bladeandbeam.com/products/crystal-ti-zirc-tickler",
+          "price": {
+            "amount": 650,
+            "currency": "USD"
+          },
+          "product": "TiCkler - Crystal Ti + Zirc",
+          "product_url": "https://www.bladeandbeam.com/products/crystal-ti-zirc-tickler",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiCkler - Titanium Dragon",
+          "url": "https://www.bladeandbeam.com/products/tickler-dragon",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "TiCkler - Titanium Dragon",
+          "product_url": "https://www.bladeandbeam.com/products/tickler-dragon",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiCkler - Titanium Spiral Fluted + Fap Cap",
+          "url": "https://www.bladeandbeam.com/products/tickler-spiral-fluted",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "TiCkler - Titanium Spiral Fluted + Fap Cap",
+          "product_url": "https://www.bladeandbeam.com/products/tickler-spiral-fluted",
+          "maker": "fellhoelter"
+        }
+      ]
+    },
+    "recon1": {
+      "label": "Recon 1",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://recon1.com/collections/new-gear-pens",
+      "baselined_at": "2026-12-12T15:27:25.727Z",
+      "short": "R1",
+      "short_label": "R1",
+      "changed_at": "2026-12-12T15:27:40.209Z",
+      "in_stock": 36,
+      "total": 36,
+      "items": [
+        {
+          "name": "Bolt Action – Mini – Bronze",
+          "url": "https://recon1.com/products/tactile-turn-bolt-action-mini-bronze",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Bolt Action – Mini – Bronze",
+          "product_url": "https://recon1.com/products/tactile-turn-bolt-action-mini-bronze",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action – Mini – Copper",
+          "url": "https://recon1.com/products/tactile-turn-bolt-action-mini-copper",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Bolt Action – Mini – Copper",
+          "product_url": "https://recon1.com/products/tactile-turn-bolt-action-mini-copper",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action – Mini – Zirconium",
+          "url": "https://recon1.com/products/tactile-turn-bolt-action-mini-zirconium",
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "Bolt Action – Mini – Zirconium",
+          "product_url": "https://recon1.com/products/tactile-turn-bolt-action-mini-zirconium",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action – Short – Copper",
+          "url": "https://recon1.com/products/tactile-turn-bolt-action-short-copper",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Bolt Action – Short – Copper",
+          "product_url": "https://recon1.com/products/tactile-turn-bolt-action-short-copper",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Bolt Action – Standard – Copper",
+          "url": "https://recon1.com/products/tactile-turn-bolt-action-standard-copper",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Bolt Action – Standard – Copper",
+          "product_url": "https://recon1.com/products/tactile-turn-bolt-action-standard-copper",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Chonk Fountain Pen",
+          "url": "https://recon1.com/products/chonk-fountain-pen-3",
+          "price": {
+            "amount": 425,
+            "currency": "USD"
+          },
+          "product": "Chonk Fountain Pen",
+          "product_url": "https://recon1.com/products/chonk-fountain-pen-3",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "Chonk Fountain Pen",
+          "url": "https://recon1.com/products/chonk-fountain-pen-2",
+          "price": {
+            "amount": 525,
+            "currency": "USD"
+          },
+          "product": "Chonk Fountain Pen",
+          "product_url": "https://recon1.com/products/chonk-fountain-pen-2",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "Chonk Fountain Pen",
+          "url": "https://recon1.com/products/chonk-fountain-pen-1",
+          "price": {
+            "amount": 525,
+            "currency": "USD"
+          },
+          "product": "Chonk Fountain Pen",
+          "product_url": "https://recon1.com/products/chonk-fountain-pen-1",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "Chonk Fountain Pen - Titanium - Fade Flamed",
+          "url": "https://recon1.com/products/chonk-fountain-pen-titanium-fade-flamed",
+          "price": {
+            "amount": 525,
+            "currency": "USD"
+          },
+          "product": "Chonk Fountain Pen - Titanium - Fade Flamed",
+          "product_url": "https://recon1.com/products/chonk-fountain-pen-titanium-fade-flamed",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "Cptn Axel Full Size TiBolt Pen - CrystalTi - Steel Flame Bronze Hard Hannya Pocket Clip - Fap Cap",
+          "url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-crystalti-steel-flame-bronze-hard-hannya-pocket-clip-fap-cap",
+          "price": {
+            "amount": 1100,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel Full Size TiBolt Pen - CrystalTi - Steel Flame Bronze Hard Hannya Pocket Clip - Fap Cap",
+          "product_url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-crystalti-steel-flame-bronze-hard-hannya-pocket-clip-fap-cap",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel Full Size TiBolt Pen - CrystalTi Tuxedo Dragon - Zirconium Accents - Fap Cap",
+          "url": "https://recon1.com/products/full-size-tibolt-pen-crystalti-tuxedo-dragon-zirconium-accents-fap-cap",
+          "price": {
+            "amount": 900,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel Full Size TiBolt Pen - CrystalTi Tuxedo Dragon - Zirconium Accents - Fap Cap",
+          "product_url": "https://recon1.com/products/full-size-tibolt-pen-crystalti-tuxedo-dragon-zirconium-accents-fap-cap",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel Full Size TiBolt Pen - Reverse Tuxedo Zirconium Twisted Flutes - Tritium Bolt",
+          "url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-reverse-tuxedo-zirconium-twisted-flutes-tritium-bolt",
+          "price": {
+            "amount": 975,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel Full Size TiBolt Pen - Reverse Tuxedo Zirconium Twisted Flutes - Tritium Bolt",
+          "product_url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-reverse-tuxedo-zirconium-twisted-flutes-tritium-bolt",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel Full Size TiBolt Pen - Spectrum Dotted Titanium W/ Damasteel Bolt",
+          "url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-spectrum-dotted-w-damasteel-bolt",
+          "price": {
+            "amount": 475,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel Full Size TiBolt Pen - Spectrum Dotted Titanium W/ Damasteel Bolt",
+          "product_url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-spectrum-dotted-w-damasteel-bolt",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel Full Size TiBolt Pen - Titanium - Wilson",
+          "url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-titanium-wilson",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel Full Size TiBolt Pen - Titanium - Wilson",
+          "product_url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-titanium-wilson",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel Full Size TiBolt Pen - Titanium/Micarta",
+          "url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-titanium-micarta",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel Full Size TiBolt Pen - Titanium/Micarta",
+          "product_url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-titanium-micarta",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel Full Size TiBolt Pen - Twisted Flute Tuxedo CrystalTi W CrystalTi Fap Cap Monochrome ZircuTi Clip",
+          "url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-twisted-flute-tuxedo-crystalti-w-crystalti-fap-cap-monochrome-zircuti-clip",
+          "price": {
+            "amount": 900,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel Full Size TiBolt Pen - Twisted Flute Tuxedo CrystalTi W CrystalTi Fap Cap Monochrome ZircuTi Clip",
+          "product_url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-twisted-flute-tuxedo-crystalti-w-crystalti-fap-cap-monochrome-zircuti-clip",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel Full Size TiCkler Pen - \"Hibiskull\" Blue Titanium",
+          "url": "https://recon1.com/products/cptn-axel-full-size-tickler-pen-hibiskull-blue-titanium",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel Full Size TiCkler Pen - \"Hibiskull\" Blue Titanium",
+          "product_url": "https://recon1.com/products/cptn-axel-full-size-tickler-pen-hibiskull-blue-titanium",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel Full Size TiCkler Pen - \"Hibiskull\" Teal W/ Milled Titanium Clip and Damasteel Parts",
+          "url": "https://recon1.com/products/cptn-axel-full-size-tickler-pen-hibiskull-teal-w-milled-titanium-clip-and-damasteel-parts",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel Full Size TiCkler Pen - \"Hibiskull\" Teal W/ Milled Titanium Clip and Damasteel Parts",
+          "product_url": "https://recon1.com/products/cptn-axel-full-size-tickler-pen-hibiskull-teal-w-milled-titanium-clip-and-damasteel-parts",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel Full Size TiCkler Pen - Titanium UMS Distressed",
+          "url": "https://recon1.com/products/cptn-axel-full-size-tickler-pen-titanium-ums-distressed",
+          "price": {
+            "amount": 450,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel Full Size TiCkler Pen - Titanium UMS Distressed",
+          "product_url": "https://recon1.com/products/cptn-axel-full-size-tickler-pen-titanium-ums-distressed",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel G2 TiBolt Pen - Titanium/Micarta",
+          "url": "https://recon1.com/products/cptn-axel-g2-tibolt-pen-titanium-micarta",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel G2 TiBolt Pen - Titanium/Micarta",
+          "product_url": "https://recon1.com/products/cptn-axel-g2-tibolt-pen-titanium-micarta",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel TinyBolt Pen – Damasteel Dragon Black Nickel Mokume Tip & Hardware",
+          "url": "https://recon1.com/products/cptn-axel-tinybolt-pen-damasteel-dragon-black-nickel-mokume-tip-hardware",
+          "price": {
+            "amount": 2200,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel TinyBolt Pen – Damasteel Dragon Black Nickel Mokume Tip & Hardware",
+          "product_url": "https://recon1.com/products/cptn-axel-tinybolt-pen-damasteel-dragon-black-nickel-mokume-tip-hardware",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Cptn Axel TinyBolt Pen – Ice Blue Kryptex W/ Damasteel",
+          "url": "https://recon1.com/products/cptn-axel-tinybolt-pen-ice-blue-kryptex-w-damasteel",
+          "price": {
+            "amount": 675,
+            "currency": "USD"
+          },
+          "product": "Cptn Axel TinyBolt Pen – Ice Blue Kryptex W/ Damasteel",
+          "product_url": "https://recon1.com/products/cptn-axel-tinybolt-pen-ice-blue-kryptex-w-damasteel",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Full Size TiBolt Pen – Titanium – R1P",
+          "url": "https://recon1.com/products/fellhoelter-full-size-tibolt-pen-titanium-r1p",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Full Size TiBolt Pen – Titanium – R1P",
+          "product_url": "https://recon1.com/products/fellhoelter-full-size-tibolt-pen-titanium-r1p",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Full Size TiCkler Pen - Titanium Plain",
+          "url": "https://recon1.com/products/full-size-ticlicker-pen-titanium-plain",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Full Size TiCkler Pen - Titanium Plain",
+          "product_url": "https://recon1.com/products/full-size-ticlicker-pen-titanium-plain",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Full Size TiCkler Pen - Titanium Stonewashed W/ Grip Rings",
+          "url": "https://recon1.com/products/full-size-ticlicker-pen-titanium-stonewashed-plain",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Full Size TiCkler Pen - Titanium Stonewashed W/ Grip Rings",
+          "product_url": "https://recon1.com/products/full-size-ticlicker-pen-titanium-stonewashed-plain",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "G2 TiBolt Pen – Titanium – R1P",
+          "url": "https://recon1.com/products/fellhoelter-g2-tibolt-pen-titanium-r1p",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "G2 TiBolt Pen – Titanium – R1P",
+          "product_url": "https://recon1.com/products/fellhoelter-g2-tibolt-pen-titanium-r1p",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Mini G2 TiCkler Pen - Titanium Stonewashed Plain",
+          "url": "https://recon1.com/products/ticlicker-pen-titanium-stonewashed-plain",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Mini G2 TiCkler Pen - Titanium Stonewashed Plain",
+          "product_url": "https://recon1.com/products/ticlicker-pen-titanium-stonewashed-plain",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "OG1 Ballpoint Pen #237",
+          "url": "https://recon1.com/products/og1-ballpoint-pen-237",
+          "price": {
+            "amount": 525,
+            "currency": "USD"
+          },
+          "product": "OG1 Ballpoint Pen #237",
+          "product_url": "https://recon1.com/products/og1-ballpoint-pen-237",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "OG1 Ballpoint Pen #239",
+          "url": "https://recon1.com/products/og1-ballpoint-pen-239",
+          "price": {
+            "amount": 575,
+            "currency": "USD"
+          },
+          "product": "OG1 Ballpoint Pen #239",
+          "product_url": "https://recon1.com/products/og1-ballpoint-pen-239",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "OG1 Fountain Pen #263",
+          "url": "https://recon1.com/products/og1-fountain-pen-263",
+          "price": {
+            "amount": 475,
+            "currency": "USD"
+          },
+          "product": "OG1 Fountain Pen #263",
+          "product_url": "https://recon1.com/products/og1-fountain-pen-263",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "Shonk Fountain Pen",
+          "url": "https://recon1.com/products/shonk-fountain-pen-1",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Shonk Fountain Pen",
+          "product_url": "https://recon1.com/products/shonk-fountain-pen-1",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "Slim Bolt Action – Mini – Bronze",
+          "url": "https://recon1.com/products/tactile-turn-slim-bolt-action-mini-bronze",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Slim Bolt Action – Mini – Bronze",
+          "product_url": "https://recon1.com/products/tactile-turn-slim-bolt-action-mini-bronze",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Slim Bolt Action – Short – Bronze",
+          "url": "https://recon1.com/products/tactile-turn-slim-bolt-action-short-bronze",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Slim Bolt Action – Short – Bronze",
+          "product_url": "https://recon1.com/products/tactile-turn-slim-bolt-action-short-bronze",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "TiButton - Titanium Parker Full Spiral Flute RH SL Tumbled Pen",
+          "url": "https://recon1.com/products/nottingham-tactical-tibutton-titanium-parker-full-spiral-flute-rh-sl-tumbled",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "TiButton - Titanium Parker Full Spiral Flute RH SL Tumbled Pen",
+          "product_url": "https://recon1.com/products/nottingham-tactical-tibutton-titanium-parker-full-spiral-flute-rh-sl-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton - Titanium Parker Trifecta RH SL Tumbled Pen",
+          "url": "https://recon1.com/products/nottingham-tactical-tibutton-titanium-parker-trifecta-rh-sl-tumbled",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "TiButton - Titanium Parker Trifecta RH SL Tumbled Pen",
+          "product_url": "https://recon1.com/products/nottingham-tactical-tibutton-titanium-parker-trifecta-rh-sl-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TinyBolt Pen – Titanium – R1P",
+          "url": "https://recon1.com/products/fellhoelter-tinybolt-pen-titanium-r1p",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "TinyBolt Pen – Titanium – R1P",
+          "product_url": "https://recon1.com/products/fellhoelter-tinybolt-pen-titanium-r1p",
+          "maker": "fellhoelter"
+        }
+      ]
+    },
+    "ncblade": {
+      "label": "NC Blade",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://ncblade.com/collections/pens",
+      "baselined_at": "2026-12-12T15:27:26.317Z",
+      "short": "NCB",
+      "short_label": "NCB",
+      "changed_at": "2026-12-12T15:27:40.209Z",
+      "in_stock": 93,
+      "total": 304,
+      "items": [
+        {
+          "name": "Blackside Customs Starlingear Click Tank Pen",
+          "url": "https://ncblade.com/products/blackside-customs-starlingear-click-pen",
+          "price": {
+            "amount": 2450,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Starlingear Click Tank Pen",
+          "product_url": "https://ncblade.com/products/blackside-customs-starlingear-click-pen",
+          "maker": "blackside-customs"
+        },
+        {
+          "name": "Borka Ti2Design BoltLiner Grid Skulls Burnished Regular 5.1\" Pen",
+          "url": "https://ncblade.com/products/borka-ti2design-boltliner-grid-skulls-burnished-regular-5-1-pen",
+          "price": {
+            "amount": 310,
+            "currency": "USD"
+          },
+          "product": "Borka Ti2Design BoltLiner Grid Skulls Burnished Regular 5.1\" Pen",
+          "product_url": "https://ncblade.com/products/borka-ti2design-boltliner-grid-skulls-burnished-regular-5-1-pen",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Borka Ti2Design TechLiner Grid Skulls Burnished w/ Red Skulls Regular 5.1\" Pen",
+          "url": "https://ncblade.com/products/borka-ti2design-techliner-grid-skulls-burnished-w-red-skulls-regular-5-1-pen",
+          "price": {
+            "amount": 260,
+            "currency": "USD"
+          },
+          "product": "Borka Ti2Design TechLiner Grid Skulls Burnished w/ Red Skulls Regular 5.1\" Pen",
+          "product_url": "https://ncblade.com/products/borka-ti2design-techliner-grid-skulls-burnished-w-red-skulls-regular-5-1-pen",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Borka Ti2Design TechLiner Grid Skulls Copper 5\" Pen",
+          "url": "https://ncblade.com/products/borka-ti2design-techliner-grid-skulls-copper-5-pen",
+          "price": {
+            "amount": 310,
+            "currency": "USD"
+          },
+          "product": "Borka Ti2Design TechLiner Grid Skulls Copper 5\" Pen",
+          "product_url": "https://ncblade.com/products/borka-ti2design-techliner-grid-skulls-copper-5-pen",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Chaves Big Idea Design Fountain Titanium Pen",
+          "url": "https://ncblade.com/products/chaves-fountain-titanium-pen",
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "Chaves Big Idea Design Fountain Titanium Pen",
+          "product_url": "https://ncblade.com/products/chaves-fountain-titanium-pen",
+          "maker": null
+        },
+        {
+          "name": "Custom Knife Factory Tool Pen BULAVVA-2 Blue Ano Titanium w/ Carbon Fiber & Wiha Bits",
+          "url": "https://ncblade.com/products/custom-knife-factory-tool-pen-bulavva-2-blue-ano-titanium-w-carfbon-fiber",
+          "price": {
+            "amount": 185,
+            "currency": "USD"
+          },
+          "product": "Custom Knife Factory Tool Pen BULAVVA-2 Blue Ano Titanium w/ Carbon Fiber & Wiha Bits",
+          "product_url": "https://ncblade.com/products/custom-knife-factory-tool-pen-bulavva-2-blue-ano-titanium-w-carfbon-fiber",
+          "maker": null,
+          "brand": "Custom Knife Factory"
+        },
+        {
+          "name": "Dmitry Streltsov Ace Short Titanium Pen",
+          "url": "https://ncblade.com/products/dmitry-streltsov-ace-short-titanium-pen",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Ace Short Titanium Pen",
+          "product_url": "https://ncblade.com/products/dmitry-streltsov-ace-short-titanium-pen",
+          "maker": "dmitry-streltsov"
+        },
+        {
+          "name": "Dmitry Streltsov Ace Titanium Pen",
+          "url": "https://ncblade.com/products/dmitry-streltsov-ace-titanium-pen",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Ace Titanium Pen",
+          "product_url": "https://ncblade.com/products/dmitry-streltsov-ace-titanium-pen",
+          "maker": "dmitry-streltsov"
+        },
+        {
+          "name": "Dmitry Streltsov Bamboo Titanium Motif Pen",
+          "url": "https://ncblade.com/products/dmitry-streltsov-bamboo-titanium-motif-pen-3",
+          "price": {
+            "amount": 800,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Bamboo Titanium Motif Pen",
+          "product_url": "https://ncblade.com/products/dmitry-streltsov-bamboo-titanium-motif-pen-3",
+          "maker": "dmitry-streltsov"
+        },
+        {
+          "name": "Dmitry Streltsov Bamboo Titanium Motif Pen",
+          "url": "https://ncblade.com/products/dmitry-streltsov-bamboo-titanium-motif-pen-2",
+          "price": {
+            "amount": 1000,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Bamboo Titanium Motif Pen",
+          "product_url": "https://ncblade.com/products/dmitry-streltsov-bamboo-titanium-motif-pen-2",
+          "maker": "dmitry-streltsov"
+        },
+        {
+          "name": "Dmitry Streltsov Skulls Engraved Titanium Pen",
+          "url": "https://ncblade.com/products/dmitry-streltsov-skulls-engraved-titanium-pen",
+          "price": {
+            "amount": 1199,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Skulls Engraved Titanium Pen",
+          "product_url": "https://ncblade.com/products/dmitry-streltsov-skulls-engraved-titanium-pen",
+          "maker": "dmitry-streltsov"
+        },
+        {
+          "name": "Dmitry Streltsov Spooky Amelia Titanium Pen",
+          "url": "https://ncblade.com/products/dmitry-streltsov-spooky-amelia-titanium-pen",
+          "price": {
+            "amount": 899,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Spooky Amelia Titanium Pen",
+          "product_url": "https://ncblade.com/products/dmitry-streltsov-spooky-amelia-titanium-pen",
+          "maker": "dmitry-streltsov"
+        },
+        {
+          "name": "Fellhoelter Bolt Action Titanium Wilson Pen 5.5\"",
+          "url": "https://ncblade.com/products/fellhoelter-bolt-action-titanium-celtic-pen",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter Bolt Action Titanium Wilson Pen 5.5\"",
+          "product_url": "https://ncblade.com/products/fellhoelter-bolt-action-titanium-celtic-pen",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Titanium WWIII M22 Pen 4\"",
+          "url": "https://ncblade.com/products/fellhoelter-tinybolt-titanium-wwiii-m22-pen-4",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Titanium WWIII M22 Pen 4\"",
+          "product_url": "https://ncblade.com/products/fellhoelter-tinybolt-titanium-wwiii-m22-pen-4",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Heretic Knives Maverick Customs Scribe Flipper Black w/ Green Splatter Pen H083-BLK-GRNSP",
+          "url": "https://ncblade.com/products/heretic-knives-maverick-customs-scribe-flipper-black-w-green-splatter-pen-h083-blk-grnsp",
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Maverick Customs Scribe Flipper Black w/ Green Splatter Pen H083-BLK-GRNSP",
+          "product_url": "https://ncblade.com/products/heretic-knives-maverick-customs-scribe-flipper-black-w-green-splatter-pen-h083-blk-grnsp",
+          "maker": null,
+          "brand": "Heretic Knives"
+        },
+        {
+          "name": "Heretic Knives Maverick Customs Scribe Flipper Green w/ Black Splatter Pen H083-GRN-BLKSP",
+          "url": "https://ncblade.com/products/heretic-knives-maverick-customs-scribe-flipper-green-w-black-splatter-pen-h083-grn-blksp",
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Maverick Customs Scribe Flipper Green w/ Black Splatter Pen H083-GRN-BLKSP",
+          "product_url": "https://ncblade.com/products/heretic-knives-maverick-customs-scribe-flipper-green-w-black-splatter-pen-h083-grn-blksp",
+          "maker": null,
+          "brand": "Heretic Knives"
+        },
+        {
+          "name": "Heretic Knives Thoth Pen",
+          "url": "https://ncblade.com/products/coming-soon-heretic-thoth-pen",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Thoth Pen",
+          "product_url": "https://ncblade.com/products/coming-soon-heretic-thoth-pen",
+          "maker": null,
+          "brand": "Heretic Knives"
+        },
+        {
+          "name": "Heretic Knives Thoth Pen Miami Vice Cel Shade H038-CS-MV",
+          "url": "https://ncblade.com/products/heretic-knives-thoth-pen-miami-vice-cel-shade-h038-cs-mv",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Thoth Pen Miami Vice Cel Shade H038-CS-MV",
+          "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-miami-vice-cel-shade-h038-cs-mv",
+          "maker": null,
+          "brand": "Heretic Knives"
+        },
+        {
+          "name": "Heretic Knives Thoth Pen Red Cel Shade H038-CS-RD",
+          "url": "https://ncblade.com/products/heretic-knives-thoth-pen-red-cel-shade-h038-cs-rd",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Thoth Pen Red Cel Shade H038-CS-RD",
+          "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-red-cel-shade-h038-cs-rd",
+          "maker": null,
+          "brand": "Heretic Knives"
+        },
+        {
+          "name": "Heretic Knives Thoth Pen Turquoise Cel Shade H038-CS-TQ",
+          "url": "https://ncblade.com/products/heretic-knives-thoth-pen-turquoise-cel-shade-h038-cs-tq",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Thoth Pen Turquoise Cel Shade H038-CS-TQ",
+          "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-turquoise-cel-shade-h038-cs-tq",
+          "maker": null,
+          "brand": "Heretic Knives"
+        },
+        {
+          "name": "Heretic Knives Thoth Pen w/ Green Barrel & Titanium H038-GRN",
+          "url": "https://ncblade.com/products/heretic-knives-thoth-pen-w-green-barrel-titanium-h038-grn",
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Thoth Pen w/ Green Barrel & Titanium H038-GRN",
+          "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-w-green-barrel-titanium-h038-grn",
+          "maker": null,
+          "brand": "Heretic Knives"
+        },
+        {
+          "name": "Kunwu Full Timascus Pen 5.1\" (In House Modified)",
+          "url": "https://ncblade.com/products/kunwu-full-timascus-pen-5-1-in-house-modified",
+          "price": {
+            "amount": 189,
+            "currency": "USD"
+          },
+          "product": "Kunwu Full Timascus Pen 5.1\" (In House Modified)",
+          "product_url": "https://ncblade.com/products/kunwu-full-timascus-pen-5-1-in-house-modified",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Pen Copper w/ Naval Brass Lever & Tube",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-copper-w-naval-brass-lever-tube",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Pen Copper w/ Naval Brass Lever & Tube",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-copper-w-naval-brass-lever-tube",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Antique Green Frag Titanium w/ Bronze Ti Lever & Copper Accents",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-frag-titanium-w-bronze-ti-lever-copper-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Antique Green Frag Titanium w/ Bronze Ti Lever & Copper Accents",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-frag-titanium-w-bronze-ti-lever-copper-accents",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Satin Ti Lever & Bronze Polished Ti Hardware",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-titanium-w-bronze-satin-ti-lever-bronze-polished-ti-hardware",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Satin Ti Lever & Bronze Polished Ti Hardware",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-titanium-w-bronze-satin-ti-lever-bronze-polished-ti-hardware",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Ti Lever & Copper Accents",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-titanium-w-bronze-ti-lever-copper-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Ti Lever & Copper Accents",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-titanium-w-bronze-ti-lever-copper-accents",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Naval Brass w/ Stonewash Copper Lever & Tube",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-naval-brass-w-stonewash-copper-lever-tube",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Naval Brass w/ Stonewash Copper Lever & Tube",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-naval-brass-w-stonewash-copper-lever-tube",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Titanium Antique Blue Frag w/ Blue Accents",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-antique-blue-frag-w-blue-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Titanium Antique Blue Frag w/ Blue Accents",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-antique-blue-frag-w-blue-accents",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Titanium Antique Blue Slab Side w/ Blue Accents",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-antique-blue-slab-side-w-blue-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Titanium Antique Blue Slab Side w/ Blue Accents",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-antique-blue-slab-side-w-blue-accents",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Titanium Ice Blue Frag w/ Blue Accents",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-ice-blue-frag-w-blue-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Titanium Ice Blue Frag w/ Blue Accents",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-ice-blue-frag-w-blue-accents",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Titanium Ice Blue Frag w/ Blue Stippled Cartridge Tube & Blue Accents",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-ice-blue-frag-w-blue-stippled-cartridge-tube-blue-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Titanium Ice Blue Frag w/ Blue Stippled Cartridge Tube & Blue Accents",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-ice-blue-frag-w-blue-stippled-cartridge-tube-blue-accents",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Titanium Ice Blue Slab Side w/ Blue Stippled Cartridge Tube & Blue Accents",
+          "url": "https://ncblade.com/products/pre-owned-marfione-custom-siphon-pen-ii-titanium-ice-blue-slab-side-w-blue-stippled-cartridge-tube-blue-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Titanium Ice Blue Slab Side w/ Blue Stippled Cartridge Tube & Blue Accents",
+          "product_url": "https://ncblade.com/products/pre-owned-marfione-custom-siphon-pen-ii-titanium-ice-blue-slab-side-w-blue-stippled-cartridge-tube-blue-accents",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Titanium Purple Haze Frag w/ Purple Accents",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-purple-haze-frag-w-purple-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Titanium Purple Haze Frag w/ Purple Accents",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-purple-haze-frag-w-purple-accents",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Titanium Purple Haze Slab Side w/ Purple Stippled Cartridge Tube & Purple Accents",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-purple-haze-slab-side-w-purple-stippled-cartridge-tube-purple-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Titanium Purple Haze Slab Side w/ Purple Stippled Cartridge Tube & Purple Accents",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-purple-haze-slab-side-w-purple-stippled-cartridge-tube-purple-accents",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Titanium Royal Purple Frag w/ Brass Cartridge Tube & Bronze Accents",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-royal-purple-frag-w-brass-cartridge-tube-bronze-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Titanium Royal Purple Frag w/ Brass Cartridge Tube & Bronze Accents",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-royal-purple-frag-w-brass-cartridge-tube-bronze-accents",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Microtech Siphon Pen II Stainless Steel Apocalyptic Claw Signature Series 401-SS-APCS",
+          "url": "https://ncblade.com/products/microtech-siphon-pen-ii-stainless-steel-apocalyptic-claw-signature-series-401-ss-apcs",
+          "price": {
+            "amount": 194.48,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon Pen II Stainless Steel Apocalyptic Claw Signature Series 401-SS-APCS",
+          "product_url": "https://ncblade.com/products/microtech-siphon-pen-ii-stainless-steel-apocalyptic-claw-signature-series-401-ss-apcs",
+          "maker": null,
+          "brand": "Microtech Knives"
+        },
+        {
+          "name": "Microtech Siphon Pen II Stainless Steel Apocalyptic Skull Frag Signature Series 401-TIFR-APSS",
+          "url": "https://ncblade.com/products/microtech-siphon-pen-ii-stainless-steel-apocalyptic-skull-frag-signature-series-401-ssfr-apss",
+          "price": {
+            "amount": 286,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon Pen II Stainless Steel Apocalyptic Skull Frag Signature Series 401-TIFR-APSS",
+          "product_url": "https://ncblade.com/products/microtech-siphon-pen-ii-stainless-steel-apocalyptic-skull-frag-signature-series-401-ssfr-apss",
+          "maker": null,
+          "brand": "Microtech Knives"
+        },
+        {
+          "name": "Microtech Siphon Pen II Titanium Claw Apocalyptic 401-TI-APCS",
+          "url": "https://ncblade.com/products/microtech-siphon-pen-ii-titanium-claw-apocalyptic-401-ti-apcs",
+          "price": {
+            "amount": 286,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon Pen II Titanium Claw Apocalyptic 401-TI-APCS",
+          "product_url": "https://ncblade.com/products/microtech-siphon-pen-ii-titanium-claw-apocalyptic-401-ti-apcs",
+          "maker": null,
+          "brand": "Microtech Knives"
+        },
+        {
+          "name": "Microtech Siphon Pen II Titanium Frag Claw Apocalyptic 401-TIFR-APCS",
+          "url": "https://ncblade.com/products/microtech-siphon-pen-ii-titanium-frag-claw-apocalyptic-401-tifr-apcs",
+          "price": {
+            "amount": 286,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon Pen II Titanium Frag Claw Apocalyptic 401-TIFR-APCS",
+          "product_url": "https://ncblade.com/products/microtech-siphon-pen-ii-titanium-frag-claw-apocalyptic-401-tifr-apcs",
+          "maker": null,
+          "brand": "Microtech Knives"
+        },
+        {
+          "name": "Nottingham Tactical TB360 Titanium G2 Full Size Straight Flute With Dots Right Hand Double Lock Tumbled",
+          "url": "https://ncblade.com/products/nottingham-tactical-tb360-titanium-g2-full-size-straight-flute-with-dots-rh-dl-tumbled",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TB360 Titanium G2 Full Size Straight Flute With Dots Right Hand Double Lock Tumbled",
+          "product_url": "https://ncblade.com/products/nottingham-tactical-tb360-titanium-g2-full-size-straight-flute-with-dots-rh-dl-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TB360 Titanium G2 Full Size Straight Flute With Dots Right Hand Single Lock Tumbled",
+          "url": "https://ncblade.com/products/nottingham-tactical-tb360-titanium-g2-full-size-straight-flute-with-dots-rh-sl-tumbled",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TB360 Titanium G2 Full Size Straight Flute With Dots Right Hand Single Lock Tumbled",
+          "product_url": "https://ncblade.com/products/nottingham-tactical-tb360-titanium-g2-full-size-straight-flute-with-dots-rh-sl-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TIBUTTON Titanium G2 Full Size RIP Right Hand Single Lock Tumbled",
+          "url": "https://ncblade.com/products/nottingham-tactical-tibutton-titanium-g2-full-size-rip-rh-sl-tumbled",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TIBUTTON Titanium G2 Full Size RIP Right Hand Single Lock Tumbled",
+          "product_url": "https://ncblade.com/products/nottingham-tactical-tibutton-titanium-g2-full-size-rip-rh-sl-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TIBUTTON Titanium Parker Full Digital Right Hand Single Lock Blasted Tumbled",
+          "url": "https://ncblade.com/products/nottingham-tactical-tibutton-titanium-parker-full-digital-rh-sl-blasted-tumbled",
+          "price": {
+            "amount": 260,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TIBUTTON Titanium Parker Full Digital Right Hand Single Lock Blasted Tumbled",
+          "product_url": "https://ncblade.com/products/nottingham-tactical-tibutton-titanium-parker-full-digital-rh-sl-blasted-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TIBUTTON Titanium Parker Trifecta Right Hand Double Lock Tumbled",
+          "url": "https://ncblade.com/products/nottingham-tactical-tibutton-titanium-parker-trifecta-rh-dl-tumbled",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TIBUTTON Titanium Parker Trifecta Right Hand Double Lock Tumbled",
+          "product_url": "https://ncblade.com/products/nottingham-tactical-tibutton-titanium-parker-trifecta-rh-dl-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Tactile Turn Abstract Seasonal Release w/ Black Top Titanium Bolt Action Standard (5.6”)",
+          "url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-black-top-titanium-bolt-action-standard-5-6",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release w/ Black Top Titanium Bolt Action Standard (5.6”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-black-top-titanium-bolt-action-standard-5-6",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Abstract Seasonal Release w/ Blue Top Titanium Bolt Action Standard (5.6”)",
+          "url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-blue-top-titanium-bolt-action-standard-5-6",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release w/ Blue Top Titanium Bolt Action Standard (5.6”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-blue-top-titanium-bolt-action-standard-5-6",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Abstract Seasonal Release w/ Red Top Titanium Bolt Action Standard (5.6”)",
+          "url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-red-top-titanium-bolt-action-standard-5-6",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release w/ Red Top Titanium Bolt Action Standard (5.6”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-red-top-titanium-bolt-action-standard-5-6",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Abstract Seasonal Release w/ Yellow Top Titanium Bolt Action Standard (5.6”)",
+          "url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-yellow-top-titanium-bolt-action-standard-5-6",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release w/ Yellow Top Titanium Bolt Action Standard (5.6”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-yellow-top-titanium-bolt-action-standard-5-6",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn All Star Seasonal Release Titanium Bolt Action Mini (4.6”)",
+          "url": "https://ncblade.com/products/tactile-turn-all-star-seasonal-release-titanium-bolt-action-mini-4-6",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn All Star Seasonal Release Titanium Bolt Action Mini (4.6”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-all-star-seasonal-release-titanium-bolt-action-mini-4-6",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn All star Seasonal Release Titanium Bolt Action Standard (5.6”)",
+          "url": "https://ncblade.com/products/tactile-turn-all-star-seasonal-release-titanium-bolt-action-standard-5-6",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn All star Seasonal Release Titanium Bolt Action Standard (5.6”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-all-star-seasonal-release-titanium-bolt-action-standard-5-6",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn All Star Seasonal Release Titanium Slim Bolt Action Mini (4.6”)",
+          "url": "https://ncblade.com/products/tactile-turn-all-star-seasonal-release-titanium-slim-bolt-action-mini-4-6",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn All Star Seasonal Release Titanium Slim Bolt Action Mini (4.6”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-all-star-seasonal-release-titanium-slim-bolt-action-mini-4-6",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Anso Pen – Brass",
+          "url": "https://ncblade.com/products/tactile-turn-stonewash-titanium-anso-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Anso Pen",
+          "product_url": "https://ncblade.com/products/tactile-turn-stonewash-titanium-anso-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bronze Bolt Action Short(5.1”) w/ Titanium Bolt",
+          "url": "https://ncblade.com/products/tactile-turn-bronze-bolt-action-short5-1-w-titanium-bolt",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bronze Bolt Action Short(5.1”) w/ Titanium Bolt",
+          "product_url": "https://ncblade.com/products/tactile-turn-bronze-bolt-action-short5-1-w-titanium-bolt",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bronze Side Click Pen Short (5.3”)",
+          "url": "https://ncblade.com/products/tactile-turn-bronze-side-click-pen-short-5-3",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bronze Side Click Pen Short (5.3”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-bronze-side-click-pen-short-5-3",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bronze Slim Bolt Action Standard (5.6”) w/ Titanium Bolt",
+          "url": "https://ncblade.com/products/tactile-turn-bronze-slim-bolt-action-standard-5-6-w-titanium-bolt",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bronze Slim Bolt Action Standard (5.6”) w/ Titanium Bolt",
+          "product_url": "https://ncblade.com/products/tactile-turn-bronze-slim-bolt-action-standard-5-6-w-titanium-bolt",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Copper Side Click Pen Standard (5.8”) 10-SC1-TTM-TTM",
+          "url": "https://ncblade.com/products/tactile-turn-copper-side-click-pen-standard-5-8-10-sc1-ttm-ttm",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Copper Side Click Pen Standard (5.8”) 10-SC1-TTM-TTM",
+          "product_url": "https://ncblade.com/products/tactile-turn-copper-side-click-pen-standard-5-8-10-sc1-ttm-ttm",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Abstract Seasonal Release w/ Black Top Bolt Action Short (5.1”) Pen",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-black-top-bolt-action-short-5-1-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Abstract Seasonal Release w/ Black Top Bolt Action Short (5.1”) Pen",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-black-top-bolt-action-short-5-1-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Abstract Seasonal Release w/ Blue Top Bolt Action Short (5.1”) Pen",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-blue-top-bolt-action-short-5-1-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Abstract Seasonal Release w/ Blue Top Bolt Action Short (5.1”) Pen",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-blue-top-bolt-action-short-5-1-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Abstract Seasonal Release w/ Red Top Bolt Action Short (5.1”) Pen",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-red-top-bolt-action-short-5-1-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Abstract Seasonal Release w/ Red Top Bolt Action Short (5.1”) Pen",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-red-top-bolt-action-short-5-1-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Abstract Seasonal Release w/ Yellow Top Bolt Action Short (5.1”) Pen",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-yellow-top-bolt-action-short-5-1-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Abstract Seasonal Release w/ Yellow Top Bolt Action Short (5.1”) Pen",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-yellow-top-bolt-action-short-5-1-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium All Star Seasonal Release Bolt Action Short (5.1”) Pen",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-all-star-seasonal-release-bolt-action-short-5-1-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium All Star Seasonal Release Bolt Action Short (5.1”) Pen",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-all-star-seasonal-release-bolt-action-short-5-1-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium All Star Seasonal Release Slim Bolt Action Short (5.1”) Pen",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-all-star-seasonal-release-slim-bolt-action-short-5-1-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium All Star Seasonal Release Slim Bolt Action Short (5.1”) Pen",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-all-star-seasonal-release-slim-bolt-action-short-5-1-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Bolt Action Roswell Seasonal Release Slim Standard (5.6”) 10-SB1-SEA-ROS",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-bolt-action-roswell-seasonal-release-slim-standard-5-6",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Bolt Action Roswell Seasonal Release Slim Standard (5.6”) 10-SB1-SEA-ROS",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-bolt-action-roswell-seasonal-release-slim-standard-5-6",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium DLC Clip Action Pen Short",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-dlc-clip-action-pen-short",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium DLC Clip Action Pen Short",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-dlc-clip-action-pen-short",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium DLC Clip Action Pen Standard",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-dlc-clip-action-pen-standard",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium DLC Clip Action Pen Standard",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-dlc-clip-action-pen-standard",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Ember Seasonal Release Bolt Action Pen Short (5.3”)",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-ember-seasonal-release-side-click-pen-short-5-3",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Ember Seasonal Release Bolt Action Pen Short (5.3”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-ember-seasonal-release-side-click-pen-short-5-3",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Ember Seasonal Release Mini Bolt Action Pen (4.4\")",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-ember-seasonal-release-mini-bolt-action-pen-4-4",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Ember Seasonal Release Mini Bolt Action Pen (4.4\")",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-ember-seasonal-release-mini-bolt-action-pen-4-4",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Ember Seasonal Release Slim Bolt Action Mini 4.4” Pen",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-ember-seasonal-release-slim-bolt-action-mini-4-4-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Ember Seasonal Release Slim Bolt Action Mini 4.4” Pen",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-ember-seasonal-release-slim-bolt-action-mini-4-4-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Icefall Seasonal Release  Side Click Pen Mini (4.6”)",
+          "url": "https://ncblade.com/products/coming-soon-tactile-turn-titanium-icefall-seasonal-release-side-click-pen-mini-4-6",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Icefall Seasonal Release  Side Click Pen Mini (4.6”)",
+          "product_url": "https://ncblade.com/products/coming-soon-tactile-turn-titanium-icefall-seasonal-release-side-click-pen-mini-4-6",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Machined Clip Action Pen Short",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-machined-clip-action-pen-short",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Machined Clip Action Pen Short",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-machined-clip-action-pen-short",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Machined Switch Pen Short",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-machined-switch-pen-short",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Machined Switch Pen Short",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-machined-switch-pen-short",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Off Grid Seasonal Release Side Click Pen Standard (5.8”)",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-off-grid-seasonal-release-side-click-pen-standard-5-8",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Off Grid Seasonal Release Side Click Pen Standard (5.8”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-off-grid-seasonal-release-side-click-pen-standard-5-8",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Roswell Seasonal Release Bolt Action Short (5.1”) Pen",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-roswell-seasonal-release-bolt-action-short-5-1-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Roswell Seasonal Release Bolt Action Short (5.1”) Pen",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-roswell-seasonal-release-bolt-action-short-5-1-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Sprout Seasonal Release Side Click Pen Short (5.3”)",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-side-click-pen-short-5-3",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Sprout Seasonal Release Side Click Pen Short (5.3”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-side-click-pen-short-5-3",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Sprout Seasonal Release Slim Bolt Action Short (5.1”) Pen",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-bolt-action-short-5-1-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Sprout Seasonal Release Slim Bolt Action Short (5.1”) Pen",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-bolt-action-short-5-1-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Sprout Seasonal Release Slim Bolt Action Standard (5.6”)",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-bolt-action-standard-5-6",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Sprout Seasonal Release Slim Bolt Action Standard (5.6”)",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-bolt-action-standard-5-6",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Sprout Seasonal Release Slim Side Click Pen Mini 4.6\"",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-side-click-pen-mini-4-6",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Sprout Seasonal Release Slim Side Click Pen Mini 4.6\"",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-side-click-pen-mini-4-6",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Sprout Seasonal Release Slim Side Click Pen Standard 5.8\"",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-side-click-pen-standard-5-8",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Sprout Seasonal Release Slim Side Click Pen Standard 5.8\"",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-side-click-pen-standard-5-8",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Stonewashed Clip Action Pen Short",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-stonewashed-clip-action-pen-short",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Stonewashed Clip Action Pen Short",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-stonewashed-clip-action-pen-short",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Stonewashed Clip Action Pen Standard",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-stonewashed-clip-action-pen-standard",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Stonewashed Clip Action Pen Standard",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-stonewashed-clip-action-pen-standard",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Titanium Stonewashed Switch Pen Short",
+          "url": "https://ncblade.com/products/tactile-turn-titanium-stonewashed-switch-pen-short",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Titanium Stonewashed Switch Pen Short",
+          "product_url": "https://ncblade.com/products/tactile-turn-titanium-stonewashed-switch-pen-short",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Tonal Bolt Action Pen Amethyst Short",
+          "url": "https://ncblade.com/products/tactile-turn-tonal-bolt-action-pen-amethyst-short",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Tonal Bolt Action Pen Amethyst Short",
+          "product_url": "https://ncblade.com/products/tactile-turn-tonal-bolt-action-pen-amethyst-short",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Tonal Bolt Action Pen Amethyst Standard",
+          "url": "https://ncblade.com/products/tactile-turn-tonal-bolt-action-pen-amethyst-standard",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Tonal Bolt Action Pen Amethyst Standard",
+          "product_url": "https://ncblade.com/products/tactile-turn-tonal-bolt-action-pen-amethyst-standard",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Tonal Bolt Action Pen Forest Standard",
+          "url": "https://ncblade.com/products/tactile-turn-tonal-bolt-action-pen-forest-standard",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Tonal Bolt Action Pen Forest Standard",
+          "product_url": "https://ncblade.com/products/tactile-turn-tonal-bolt-action-pen-forest-standard",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Zirconium Mini 4.4\" Bolt Action Pen",
+          "url": "https://ncblade.com/products/tactile-turn-zirconium-mini-4-4-bolt-action-pen",
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Zirconium Mini 4.4\" Bolt Action Pen",
+          "product_url": "https://ncblade.com/products/tactile-turn-zirconium-mini-4-4-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tuff Writer MK2 MOD 1 Special Mission Pen Ti/Copper Bronze Ano",
+          "url": "https://ncblade.com/products/tuff-writer-mk2-mod-1-special-mission-pen-ti-copper-bronze-ano",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer MK2 MOD 1 Special Mission Pen Ti/Copper Bronze Ano",
+          "product_url": "https://ncblade.com/products/tuff-writer-mk2-mod-1-special-mission-pen-ti-copper-bronze-ano",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff Writer Precision Press Pen Netrunner V-Spec",
+          "url": "https://ncblade.com/products/tuff-writer-precision-press-pen-netrunner-v-spec",
+          "price": {
+            "amount": 164,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Pen Netrunner V-Spec",
+          "product_url": "https://ncblade.com/products/tuff-writer-precision-press-pen-netrunner-v-spec",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff Writer Precision Press Pen Unit 01 V-Spec",
+          "url": "https://ncblade.com/products/tuff-writer-precision-press-pen-unit-01-v-spec",
+          "price": {
+            "amount": 159,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Pen Unit 01 V-Spec",
+          "product_url": "https://ncblade.com/products/tuff-writer-precision-press-pen-unit-01-v-spec",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff Writer Precision Press Pen w/ Black Aluminum Barrel",
+          "url": "https://ncblade.com/products/tuff-writer-precision-press-pen-w-black-aluminum-barrel",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Pen w/ Black Aluminum Barrel",
+          "product_url": "https://ncblade.com/products/tuff-writer-precision-press-pen-w-black-aluminum-barrel",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff Writer Precision Press Pen w/ OD Green Aluminum Barrel",
+          "url": "https://ncblade.com/products/tuff-writer-precision-press-pen-w-od-green-aluminum-barrel",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Pen w/ OD Green Aluminum Barrel",
+          "product_url": "https://ncblade.com/products/tuff-writer-precision-press-pen-w-od-green-aluminum-barrel",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff Writer Precision Press Pen w/ Slate Gray Aluminum Barrel",
+          "url": "https://ncblade.com/products/tuff-writer-precision-press-pen-w-slate-gray-aluminum-barrel",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Pen w/ Slate Gray Aluminum Barrel",
+          "product_url": "https://ncblade.com/products/tuff-writer-precision-press-pen-w-slate-gray-aluminum-barrel",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff Writer Retro Click Pen w/ Black Aluminum Barrel Initiator Run",
+          "url": "https://ncblade.com/products/tuff-writer-retro-click-pen-w-black-aluminum-barrel-initiator-run",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Retro Click Pen w/ Black Aluminum Barrel Initiator Run",
+          "product_url": "https://ncblade.com/products/tuff-writer-retro-click-pen-w-black-aluminum-barrel-initiator-run",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff Writer Retro Click Pen w/ Sniper Gray Aluminum Barrel Initiator Run",
+          "url": "https://ncblade.com/products/tuff-writer-retro-click-pen-w-sniper-gray-aluminum-barrel-initiator-run",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Retro Click Pen w/ Sniper Gray Aluminum Barrel Initiator Run",
+          "product_url": "https://ncblade.com/products/tuff-writer-retro-click-pen-w-sniper-gray-aluminum-barrel-initiator-run",
+          "maker": "tuff-writer"
+        }
+      ]
+    },
+    "edclifestyle": {
+      "label": "EDC Lifestyle",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://www.edclifestyle.com/edc-gear/",
+      "baselined_at": "2026-12-12T15:27:40.142Z",
+      "short": "EDC",
+      "short_label": "EDC",
+      "changed_at": "2026-12-12T15:27:40.209Z",
+      "in_stock": 82,
+      "total": 180,
+      "items": [
+        {
+          "name": "Chaves Knives Titanium Clicker Pen - Vertical Lines",
+          "url": "https://www.edclifestyle.com/chaves-knives-titanium-clicker-pen-vertical-lines/",
+          "price": {
+            "amount": 101.5,
+            "currency": "USD"
+          },
+          "product": "Chaves Knives Titanium Clicker Pen - Vertical Lines",
+          "product_url": "https://www.edclifestyle.com/chaves-knives-titanium-clicker-pen-vertical-lines/",
+          "maker": null
+        },
+        {
+          "name": "Daily Carry Co TiPen Titanium Bolt Action",
+          "url": "https://www.edclifestyle.com/daily-carry-co-tipen-titanium-bolt-action/",
+          "price": {
+            "amount": 59,
+            "currency": "USD"
+          },
+          "product": "Daily Carry Co TiPen Titanium Bolt Action",
+          "product_url": "https://www.edclifestyle.com/daily-carry-co-tipen-titanium-bolt-action/",
+          "maker": null
+        },
+        {
+          "name": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Anarchy",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-anarchy/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Anarchy",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-anarchy/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - ISO",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-iso/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - ISO",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-iso/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Marine Crayon",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-marine-crayon/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Marine Crayon",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-marine-crayon/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Mud Flap Lady",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-mud-flap-lady/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Mud Flap Lady",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-mud-flap-lady/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Partial Dots",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-partial-dots/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Partial Dots",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-partial-dots/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Standard",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-standard/",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Standard",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-standard/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Marine Crayon",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-marine-crayon/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Marine Crayon",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-marine-crayon/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Mud Flap Lady",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-mud-flap-lady/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Mud Flap Lady",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-mud-flap-lady/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Pentagram",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-pentagram/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Pentagram",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-pentagram/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Standard",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-standard/",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Standard",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-standard/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Anarchy",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-anarchy/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Anarchy",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-anarchy/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Celtic",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-celtic/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Celtic",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-celtic/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Dots",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-dots/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Dots",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-dots/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Stars",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-stars/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Stars",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-stars/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Straight Flute",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-straight-flute/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Straight Flute",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-straight-flute/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Tumbled Circles",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-tumbled-circles/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Tumbled Circles",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-tumbled-circles/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Bamboo",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-bamboo/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Bamboo",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-bamboo/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Big Sine Waves",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-big-sine-waves/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Big Sine Waves",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-big-sine-waves/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Big Sine Waves Two Tone",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-big-sine-waves-two-tone/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Big Sine Waves Two Tone",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-big-sine-waves-two-tone/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamonds/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamonds/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond Two Tone",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamond-two-tone/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond Two Tone",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamond-two-tone/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Dots",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-dots/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Dots",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-dots/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Dragon Scale",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-dragon-scale/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Dragon Scale",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-dragon-scale/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - ISO",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-iso/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - ISO",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-iso/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Stars",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-stars/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Stars",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-stars/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Stars Two Tone",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-stars-two-tone/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Stars Two Tone",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-stars-two-tone/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Straight Flute",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-straight-flute/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Straight Flute",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-straight-flute/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Baby Dragon Scale Grooved Clicker & Cap",
+          "url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-baby-dragon-scale-grooved-clicker-cap/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Baby Dragon Scale Grooved Clicker & Cap",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-baby-dragon-scale-grooved-clicker-cap/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Deluxe",
+          "url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Deluxe",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Deluxe Grooved Cap",
+          "url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe-grooved-cap/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Deluxe Grooved Cap",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe-grooved-cap/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Dragon Scale",
+          "url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-dragon-scale/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Dragon Scale",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-dragon-scale/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Drip Grooved Cap & Clicker",
+          "url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-drip-grooved-cap-clicker/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Drip Grooved Cap & Clicker",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-drip-grooved-cap-clicker/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Straight Flute",
+          "url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-straight-flute/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Straight Flute",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-straight-flute/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Titanium Bolt Action Pen 4.0\" - Celtic",
+          "url": "https://www.edclifestyle.com/fellhoelter-tinybolt-titanium-bolt-action-pen-4-0-celtic/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Titanium Bolt Action Pen 4.0\" - Celtic",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tinybolt-titanium-bolt-action-pen-4-0-celtic/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Titanium Bolt Action Pen 4.0\" - Dots",
+          "url": "https://www.edclifestyle.com/fellhoelter-tinybolt-titanium-bolt-action-pen-4-0-dots/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Titanium Bolt Action Pen 4.0\" - Dots",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tinybolt-titanium-bolt-action-pen-4-0-dots/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Heretic / Maverick Customs Scribe Flipper Pen Black W/ Green Splatter H083-BLK-GRNSP",
+          "url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-black-w-green-splatter-h083-blk-grnsp/",
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Heretic / Maverick Customs Scribe Flipper Pen Black W/ Green Splatter H083-BLK-GRNSP",
+          "product_url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-black-w-green-splatter-h083-blk-grnsp/",
+          "maker": null
+        },
+        {
+          "name": "Heretic / Maverick Customs Scribe Flipper Pen Black/Green Fade W/ Green Splatter H083-BGF-GRNSP",
+          "url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-black-green-fade-w-green-splatter-h083-bgf-grnsp/",
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Heretic / Maverick Customs Scribe Flipper Pen Black/Green Fade W/ Green Splatter H083-BGF-GRNSP",
+          "product_url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-black-green-fade-w-green-splatter-h083-bgf-grnsp/",
+          "maker": null
+        },
+        {
+          "name": "Heretic / Maverick Customs Scribe Flipper Pen Green W/ Black Splatter H083-GRN-BLKSP",
+          "url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-green-w-black-splatter-h083-grn-blksp/",
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Heretic / Maverick Customs Scribe Flipper Pen Green W/ Black Splatter H083-GRN-BLKSP",
+          "product_url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-green-w-black-splatter-h083-grn-blksp/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Antique Blue Frag Titanium w/Blue Ti Lever 401-ABFRBLTI-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-frag-titanium-w-blue-ti-lever-401-abfrblti-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Antique Blue Frag Titanium w/Blue Ti Lever 401-ABFRBLTI-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-frag-titanium-w-blue-ti-lever-401-abfrblti-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever 401-ABSSTIBL-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-slab-titanium-w-blue-ti-lever-401-absstibl-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever 401-ABSSTIBL-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-slab-titanium-w-blue-ti-lever-401-absstibl-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever Dagger Logo 401-ABTIBLAP-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-slab-titanium-w-blue-ti-lever-dagger-logo-401-abtiblap-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever Dagger Logo 401-ABTIBLAP-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-slab-titanium-w-blue-ti-lever-dagger-logo-401-abtiblap-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGFRTIBZCP-MCK",
+          "url": "https://www.edclifestyle.com/copy-of-marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGFRTIBZCP-MCK",
+          "product_url": "https://www.edclifestyle.com/copy-of-marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronzed Accents 401-ATGFRTIBRZ-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-frag-titanium-w-bronzed-accents-401-atgfrtibrz-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronzed Accents 401-ATGFRTIBRZ-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-frag-titanium-w-bronzed-accents-401-atgfrtibrz-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever 401-AGSSTIBZ-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-401-agsstibz-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever 401-AGSSTIBZ-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-401-agsstibz-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGTIBZCP-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGTIBZCP-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Copper w/Stonewash Naval Brass Lever 401-CPBRBZTI-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-copper-w-stonewash-naval-brass-lever-401-cpbrbzti-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Copper w/Stonewash Naval Brass Lever 401-CPBRBZTI-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-copper-w-stonewash-naval-brass-lever-401-cpbrbzti-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Ice Blue Frag Titanium w/Blue Ti Lever 401-ICFRTIBL-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-ice-blue-frag-titanium-w-blue-ti-lever-401-icfrtibl-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Ice Blue Frag Titanium w/Blue Ti Lever 401-ICFRTIBL-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-ice-blue-frag-titanium-w-blue-ti-lever-401-icfrtibl-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Ice Blue Slab Side Titanium w/Blue Ti Lever 401-IBSSTIBL-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-ice-blue-slab-side-titanium-w-blue-ti-lever-401-ibsstibl-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Ice Blue Slab Side Titanium w/Blue Ti Lever 401-IBSSTIBL-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-ice-blue-slab-side-titanium-w-blue-ti-lever-401-ibsstibl-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Naval Brass w/Stonewash Copper Lever 401-BRCPBZTI-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-naval-brass-w-stonewash-copper-lever-401-brcpbzti-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Naval Brass w/Stonewash Copper Lever 401-BRCPBZTI-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-naval-brass-w-stonewash-copper-lever-401-brcpbzti-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Purple Haze Frag Titanium w/Purple Ti Lever 401-PHFRTIPU-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-purple-haze-frag-titanium-w-purple-ti-lever-401-phfrtipu-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Purple Haze Frag Titanium w/Purple Ti Lever 401-PHFRTIPU-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-purple-haze-frag-titanium-w-purple-ti-lever-401-phfrtipu-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Purple Haze Slab Titanium w/Purple Ti Lever 401-PHSSTIPU-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-purple-haze-slab-titanium-w-purple-ti-lever-401-phsstipu-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Purple Haze Slab Titanium w/Purple Ti Lever 401-PHSSTIPU-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-purple-haze-slab-titanium-w-purple-ti-lever-401-phsstipu-mck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Royal Purple Frag Titanium w/Bronze Ti Lever 401-RPFRTIBZSW-WCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-frag-titanium-w-bronze-ti-lever-401-rpfrtibzsw-wck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Royal Purple Frag Titanium w/Bronze Ti Lever 401-RPFRTIBZSW-WCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-frag-titanium-w-bronze-ti-lever-401-rpfrtibzsw-wck/",
+          "maker": null
+        },
+        {
+          "name": "Marfione Custom Siphon II Royal Purple Slab Titanium w/Bronze Ti Lever 401-RPTIBZSW-MCK",
+          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-slab-titanium-w-bronze-ti-lever-401-rptibzsw-mck/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon II Royal Purple Slab Titanium w/Bronze Ti Lever 401-RPTIBZSW-MCK",
+          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-slab-titanium-w-bronze-ti-lever-401-rptibzsw-mck/",
+          "maker": null
+        },
+        {
+          "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Frag Titanium 401-TIFR-APCS",
+          "url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-frag-titanium-401-tifr-apcs/",
+          "price": {
+            "amount": 286,
+            "currency": "USD"
+          },
+          "product": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Frag Titanium 401-TIFR-APCS",
+          "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-frag-titanium-401-tifr-apcs/",
+          "maker": null
+        },
+        {
+          "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Stainless Steel 401-SS-APCS",
+          "url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-stainless-steel-401-ss-apcs/",
+          "price": {
+            "amount": 193,
+            "currency": "USD"
+          },
+          "product": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Stainless Steel 401-SS-APCS",
+          "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-stainless-steel-401-ss-apcs/",
+          "maker": null
+        },
+        {
+          "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Titanium 401-TI-APCS",
+          "url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-titanium-401-ti-apcs/",
+          "price": {
+            "amount": 286,
+            "currency": "USD"
+          },
+          "product": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Titanium 401-TI-APCS",
+          "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-titanium-401-ti-apcs/",
+          "maker": null
+        },
+        {
+          "name": "Microtech Knives Siphon II Dagger Logo Engraved Apocalyptic Stainless Steel 401-SS-APDS",
+          "url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-dagger-logo-engraved-apocalyptic-stainless-steel-401-ss-apds/",
+          "price": {
+            "amount": 193,
+            "currency": "USD"
+          },
+          "product": "Microtech Knives Siphon II Dagger Logo Engraved Apocalyptic Stainless Steel 401-SS-APDS",
+          "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-dagger-logo-engraved-apocalyptic-stainless-steel-401-ss-apds/",
+          "maker": null
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Brass",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass/",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Brass",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V1",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v1/",
+          "price": {
+            "amount": 340,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V1",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v1/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V2",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v2/",
+          "price": {
+            "amount": 340,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V2",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v2/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V3",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v3/",
+          "price": {
+            "amount": 340,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V3",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v3/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V4",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v4/",
+          "price": {
+            "amount": 340,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V4",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v4/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Brass/Copper",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-copper/",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Brass/Copper",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-copper/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Brass/Copper Blue Box",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-copper-blue-box/",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Brass/Copper Blue Box",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-copper-blue-box/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Copper/Brass",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-copper-brass/",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Copper/Brass",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-copper-brass/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Damasteel V1",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v1/",
+          "price": {
+            "amount": 900,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Damasteel V1",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v1/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Damasteel V2",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v2/",
+          "price": {
+            "amount": 900,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Damasteel V2",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v2/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Timascus S7",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-timascus-s7/",
+          "price": {
+            "amount": 875,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Timascus S7",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-timascus-s7/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Timascus S9",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-timascus-s9/",
+          "price": {
+            "amount": 875,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Timascus S9",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-timascus-s9/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Timascus/Zirconium S8",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-timascus-zirconium-s8/",
+          "price": {
+            "amount": 900,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Timascus/Zirconium S8",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-timascus-zirconium-s8/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Bolt Action Pen Zirconium",
+          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-zirconium-g32f/",
+          "price": {
+            "amount": 875,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Bolt Action Pen Zirconium",
+          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-zirconium-g32f/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Ti2 Brass Techliner Checkered Paisley Acid Washed Shorty 5\" Pen",
+          "url": "https://www.edclifestyle.com/ti2-brass-techliner-checkered-paisley-acid-washed-shorty-5-pen/",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Ti2 Brass Techliner Checkered Paisley Acid Washed Shorty 5\" Pen",
+          "product_url": "https://www.edclifestyle.com/ti2-brass-techliner-checkered-paisley-acid-washed-shorty-5-pen/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Brass Techliner Dice Cap Shorty 5\" Pen",
+          "url": "https://www.edclifestyle.com/ti2-brass-techliner-dice-cap-shorty-5-pen/",
+          "price": {
+            "amount": 145,
+            "currency": "USD"
+          },
+          "product": "Ti2 Brass Techliner Dice Cap Shorty 5\" Pen",
+          "product_url": "https://www.edclifestyle.com/ti2-brass-techliner-dice-cap-shorty-5-pen/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Brass Techliner Galaxy LE Acid Washed/Brunished Shorty 5\" Pen",
+          "url": "https://www.edclifestyle.com/ti2-brass-techliner-galaxy-le-acid-washed-brunished-shorty-5-pen/",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Ti2 Brass Techliner Galaxy LE Acid Washed/Brunished Shorty 5\" Pen",
+          "product_url": "https://www.edclifestyle.com/ti2-brass-techliner-galaxy-le-acid-washed-brunished-shorty-5-pen/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Copper Techliner Galaga LE Shorty 5\" Pen",
+          "url": "https://www.edclifestyle.com/ti2-copper-techliner-galaga-le-shorty-5-pen/",
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Ti2 Copper Techliner Galaga LE Shorty 5\" Pen",
+          "product_url": "https://www.edclifestyle.com/ti2-copper-techliner-galaga-le-shorty-5-pen/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Design Boltliner with Borka Blades Skulls - Full Size Pen",
+          "url": "https://www.edclifestyle.com/ti2-design-boltliner-with-borka-blades-skulls-full-size-pen/",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Ti2 Design Boltliner with Borka Blades Skulls - Full Size Pen",
+          "product_url": "https://www.edclifestyle.com/ti2-design-boltliner-with-borka-blades-skulls-full-size-pen/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Design Techliner with Borka Blades Copper Skulls - Full Size Pen",
+          "url": "https://www.edclifestyle.com/ti2-design-techliner-with-borka-blades-copper-skulls-full-size-pen/",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Ti2 Design Techliner with Borka Blades Copper Skulls - Full Size Pen",
+          "product_url": "https://www.edclifestyle.com/ti2-design-techliner-with-borka-blades-copper-skulls-full-size-pen/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Titanium Techliner Blue Galaga LE Shorty 5\" Pen",
+          "url": "https://www.edclifestyle.com/ti2-titanium-techliner-blue-galaga-le-shorty-5-pen/",
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Ti2 Titanium Techliner Blue Galaga LE Shorty 5\" Pen",
+          "product_url": "https://www.edclifestyle.com/ti2-titanium-techliner-blue-galaga-le-shorty-5-pen/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Titanium Techliner Ladetta Light Blue Shorty 5\" Pen",
+          "url": "https://www.edclifestyle.com/ti2-titanium-techliner-ladetta-light-blue-shorty-5-pen/",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Ti2 Titanium Techliner Ladetta Light Blue Shorty 5\" Pen",
+          "product_url": "https://www.edclifestyle.com/ti2-titanium-techliner-ladetta-light-blue-shorty-5-pen/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Titanium Techliner Ladetta Shorty 5\" Pen",
+          "url": "https://www.edclifestyle.com/ti2-titanium-techliner-ladetta-shorty-5-pen/",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Ti2 Titanium Techliner Ladetta Shorty 5\" Pen",
+          "product_url": "https://www.edclifestyle.com/ti2-titanium-techliner-ladetta-shorty-5-pen/",
+          "maker": "ti2-design"
+        }
+      ]
     }
   },
   "restocks": [
