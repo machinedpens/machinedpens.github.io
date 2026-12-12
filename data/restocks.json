@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -330,8 +330,8 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-10T16:34:19.863Z",
-      "in_stock": 19,
+      "changed_at": "2026-12-12T00:00:33.386Z",
+      "in_stock": 21,
       "total": 536,
       "items": [
         {
@@ -523,6 +523,26 @@
           },
           "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
           "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
+        },
+        {
+          "name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Energel / Ultem",
+          "url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Slim EDC Pen - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium"
+        },
+        {
+          "name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Parker / Ultem",
+          "url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Slim EDC Pen - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium"
         }
       ]
     },
@@ -3689,6 +3709,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-focusworks-sideswipe-68367308292228-20261212T000031",
+      "type": "restock",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Energel / Ultem",
+      "product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
+      "detected_at": "2026-12-12T00:00:31.078Z",
+      "price": {
+        "amount": 190,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Slim EDC Pen - Titanium"
+    },
+    {
+      "id": "restock-focusworks-sideswipe-68367308226692-20261212T000031",
+      "type": "restock",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Parker / Ultem",
+      "product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
+      "detected_at": "2026-12-12T00:00:31.078Z",
+      "price": {
+        "amount": 190,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Slim EDC Pen - Titanium"
+    },
     {
       "id": "restock-tactile-turn-54155208524144-20261211T234522",
       "type": "restock",

@@ -599,7 +599,7 @@
     },
     "focusworks-sideswipe": {
       "baselined_at": "2026-12-10T00:22:42.846Z",
-      "checked_at": "2026-12-10T15:51:44.737Z",
+      "checked_at": "2026-12-12T00:00:31.078Z",
       "products": {
         "51518729420932": {
           "name": "Sideswipe Gen 2 EDC Pen Reverb- Titanium – Stonewashed / Parker / Black Ultem",
@@ -2398,7 +2398,7 @@
         "68367308226692": {
           "name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Parker / Ultem",
           "url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 190,
             "currency": "USD"
@@ -2411,7 +2411,7 @@
         "68367308292228": {
           "name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Energel / Ultem",
           "url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 190,
             "currency": "USD"
