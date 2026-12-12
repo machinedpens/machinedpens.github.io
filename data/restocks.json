@@ -404,6 +404,275 @@
       "how": "Shopify collection products.json for the Little John Pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars. allow_empty treats an empty collection as 0 in stock instead of an error.",
       "short": "OZ",
       "short_label": "OZ Little John"
+    },
+    {
+      "id": "grimsmo",
+      "maker_slug": "grimsmo",
+      "label": "Grimsmo",
+      "url": "https://grimsmoknives.com/collections/saga-inventory",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://grimsmoknives.com/collections/saga-inventory/products.json?limit=250",
+        "product_base": "https://grimsmoknives.com",
+        "allow_empty": true
+      },
+      "how": "Shopify collection products.json for the saga-inventory collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars. allow_empty treats an empty store/collection as 0 in stock instead of an error.",
+      "short": "GRI",
+      "short_label": "GRI"
+    },
+    {
+      "id": "confounded-machine",
+      "maker_slug": "confounded-machine",
+      "label": "Confounded Machine",
+      "url": "https://www.confoundedmachine.com/store",
+      "check": {
+        "method": "squarespace-collection-json",
+        "url": "https://www.confoundedmachine.com/store?format=json",
+        "product_base": "https://www.confoundedmachine.com"
+      },
+      "how": "Squarespace store collection JSON: a product is in stock when any variant has qtyInStock > 0 or is unlimited.",
+      "short": "CM",
+      "short_label": "CM",
+      "exclude": [
+        "sticker",
+        "refill",
+        "spring",
+        "spacer",
+        "screw",
+        "torx",
+        "tool"
+      ]
+    },
+    {
+      "id": "fellhoelter",
+      "maker_slug": "fellhoelter",
+      "label": "Fellhoelter",
+      "url": "https://fellhoelter.com",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://fellhoelter.com/products.json?limit=250",
+        "product_base": "https://fellhoelter.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "FELL",
+      "short_label": "FELL",
+      "exclude": [
+        "refill",
+        "clip",
+        "cap",
+        "tee",
+        "shirt",
+        "yo-yo",
+        "yoyo",
+        "screw",
+        "nut",
+        "tip kit",
+        "twisted flute",
+        "dragonnutz",
+        "blank shipping",
+        "parts"
+      ],
+      "exclude_types": [
+        "refill",
+        "pen parts"
+      ]
+    },
+    {
+      "id": "nottingham-tactical",
+      "maker_slug": "nottingham-tactical",
+      "label": "Nottingham Tactical",
+      "url": "https://nottinghamtactical.com/collections/pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://nottinghamtactical.com/collections/pens/products.json?limit=250",
+        "product_base": "https://nottinghamtactical.com"
+      },
+      "how": "Shopify collection products.json for the pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "NT",
+      "short_label": "NT",
+      "exclude": [
+        "laser engraving"
+      ]
+    },
+    {
+      "id": "q3d",
+      "maker_slug": "q3d",
+      "label": "Q3D",
+      "url": "https://www.shopq3d.com",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.shopq3d.com/products.json?limit=250",
+        "product_base": "https://www.shopq3d.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "Q3D",
+      "short_label": "Q3D",
+      "exclude": [
+        "anodiz",
+        "plating",
+        "blasting",
+        "replacement",
+        "tips",
+        "parts",
+        "stand",
+        "hat",
+        "gift card",
+        "pin",
+        "bodies",
+        "mystery box"
+      ],
+      "exclude_types": [
+        "mws_apo_generated"
+      ]
+    },
+    {
+      "id": "schon-dsgn",
+      "maker_slug": "schon-dsgn",
+      "label": "Schon DSGN",
+      "url": "https://www.schondsgn.com",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.schondsgn.com/products.json?limit=250",
+        "product_base": "https://www.schondsgn.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "SCHON",
+      "short_label": "SCHON",
+      "exclude": [
+        "nib",
+        "grip section",
+        "spare part",
+        "replacement",
+        "case",
+        "shirt",
+        "gift card",
+        "cleaning tool"
+      ],
+      "exclude_types": [
+        "gift card",
+        "pen cleaning tool"
+      ]
+    },
+    {
+      "id": "big-idea-design",
+      "maker_slug": "big-idea-design",
+      "label": "Big Idea Design",
+      "url": "https://bigidesign.com/collections/pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://bigidesign.com/collections/pens/products.json?limit=250",
+        "product_base": "https://bigidesign.com"
+      },
+      "how": "Shopify collection products.json for the pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "BID",
+      "short_label": "BID",
+      "exclude": [
+        "clip",
+        "sleeve",
+        "pencil"
+      ]
+    },
+    {
+      "id": "spoke-design",
+      "maker_slug": "spoke-design",
+      "label": "Spoke Design",
+      "url": "https://spokedesign.com",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://spokedesign.com/products.json?limit=250",
+        "product_base": "https://spokedesign.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "SPOKE",
+      "short_label": "SPOKE",
+      "exclude": [
+        "pencil",
+        "parts",
+        "apparel",
+        "shirt",
+        "hoodie",
+        "hat",
+        "accessor",
+        "grip",
+        "case",
+        "refill",
+        "clip",
+        "knife"
+      ]
+    },
+    {
+      "id": "kyuseido",
+      "maker_slug": "kyuseido",
+      "label": "Kyuseido",
+      "url": "https://www.kyuseidotokyo.com/shop-all",
+      "check": {
+        "method": "squarespace-collection-json",
+        "url": "https://www.kyuseidotokyo.com/shop-all?format=json",
+        "product_base": "https://www.kyuseidotokyo.com"
+      },
+      "how": "Squarespace store collection JSON: a product is in stock when any variant has qtyInStock > 0 or is unlimited.",
+      "short": "KYU",
+      "short_label": "KYU"
+    },
+    {
+      "id": "spp",
+      "maker_slug": "spp",
+      "label": "SPP",
+      "url": "https://verrettengineering.com",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://verrettengineering.com/products.json?limit=250",
+        "product_base": "https://verrettengineering.com",
+        "allow_empty": true
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars. allow_empty treats an empty store/collection as 0 in stock instead of an error.",
+      "short": "SPP",
+      "short_label": "SPP"
+    },
+    {
+      "id": "mig-shed",
+      "maker_slug": "mig-shed",
+      "label": "MIG Shed",
+      "url": "https://migshed.com.au/collections/writing-gear",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://migshed.com.au/collections/writing-gear/products.json?limit=250",
+        "product_base": "https://migshed.com.au"
+      },
+      "how": "Shopify collection products.json for the writing-gear collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "MIG",
+      "short_label": "MIG",
+      "exclude_types": [
+        "pen parts"
+      ]
+    },
+    {
+      "id": "sunderland-machine-works",
+      "maker_slug": "sunderland-machine-works",
+      "label": "Sunderland Machine Works",
+      "url": "https://www.sunderlandmw.com",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.sunderlandmw.com/products.json?limit=250",
+        "product_base": "https://www.sunderlandmw.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "SMW",
+      "short_label": "SMW"
+    },
+    {
+      "id": "seguin",
+      "maker_slug": "seguin",
+      "label": "Seguin",
+      "url": "https://seguinink.com",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://seguinink.com/products.json?limit=250",
+        "product_base": "https://seguinink.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "SEG",
+      "short_label": "SEG"
     }
   ],
   "stock_now": {
