@@ -8352,8 +8352,8 @@
       "baselined_at": "2026-12-12T06:49:00.254Z",
       "short": "SCHON",
       "short_label": "SCHON",
-      "changed_at": "2026-12-12T06:49:01.674Z",
-      "in_stock": 198,
+      "changed_at": "2026-12-12T16:00:57.455Z",
+      "in_stock": 197,
       "total": 207,
       "items": [
         {
@@ -8808,16 +8808,6 @@
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Icey Smoke",
-          "url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
-          "price": {
-            "amount": 165,
-            "currency": "USD"
-          },
-          "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
-        },
-        {
-          "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Indigo Inkblot",
           "url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
           "price": {
             "amount": 165,
@@ -23698,6 +23688,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-schon-dsgn-41774049394821-20261212T160034",
+      "type": "sold_out",
+      "maker_slug": "schon-dsgn",
+      "watch_id": "schon-dsgn",
+      "product_name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Indigo Inkblot",
+      "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+      "detected_at": "2026-12-12T16:00:34.454Z",
+      "price": {
+        "amount": 165,
+        "currency": "USD"
+      },
+      "source_url": "https://www.schondsgn.com",
+      "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen"
+    },
     {
       "id": "soldout-everyday-karas-67534894235897-20261212T154525",
       "type": "sold_out",

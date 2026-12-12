@@ -80476,7 +80476,7 @@
     },
     "schon-dsgn": {
       "baselined_at": "2026-12-12T06:49:00.254Z",
-      "checked_at": "2026-12-12T06:49:00.254Z",
+      "checked_at": "2026-12-12T16:00:34.454Z",
       "products": {
         "41840916136069": {
           "name": "The Lil' Dipper",
@@ -83253,7 +83253,7 @@
         "41774049394821": {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Indigo Inkblot",
           "url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 165,
             "currency": "USD"
