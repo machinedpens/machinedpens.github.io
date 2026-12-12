@@ -19,7 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
 const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
-const STOCK_ASSET_V = "20261212a";
+const STOCK_ASSET_V = "20261212b";
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
@@ -495,7 +495,7 @@ async function main() {
       // ignore malformed file
     }
   }
-  const watchSet = new Set((restocksData.watch || []).map((w) => w.maker_slug));
+  const watchSet = new Set((restocksData.watch || []).filter((w) => w.maker_slug).map((w) => w.maker_slug));
   const allRestocks = restocksData.restocks || [];
 
   // Build stockNowByMaker: maker_slug -> array of snapshots from stock_now

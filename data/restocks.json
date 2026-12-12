@@ -673,6 +673,23 @@
       "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
       "short": "SEG",
       "short_label": "SEG"
+    },
+    {
+      "id": "monkey-edge",
+      "label": "Monkey Edge",
+      "retailer": true,
+      "url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "check": {
+        "method": "bigcommerce-category",
+        "url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+        "require_category": "Pens & Pencils"
+      },
+      "exclude": [
+        "pencil"
+      ],
+      "how": "BigCommerce category pages (all pages, scraped): each product is an item, in stock when its card shows Add to Cart or Choose Options. Only the Pens & Pencils category is tracked; parts, tips, clips and holders are skipped. Price is in dollars.",
+      "short": "ME",
+      "short_label": "ME"
     }
   ],
   "stock_now": {
