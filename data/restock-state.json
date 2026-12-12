@@ -106424,7 +106424,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-12T15:48:49.228Z",
+      "checked_at": "2026-12-12T22:00:55.373Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -107734,7 +107734,7 @@
         "80840": {
           "name": "Tactile Turn  - Bolt Action Standard - Copper - Damascus Bolt",
           "url": "https://www.dlttrading.com/tactile-turn--bolt-action-standard-copper-damascus-bolt-527",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 119,
             "currency": "USD"
