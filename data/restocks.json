@@ -4433,6 +4433,18 @@
           "product_url": "https://darksucks.com/products/sigma-clicky-special-edition"
         }
       ]
+    },
+    "machinewise": {
+      "label": "MachineWise",
+      "maker_slug": "machinewise",
+      "url": "https://machinewise.com/collections/pen-inventory",
+      "baselined_at": "2026-12-12T06:36:07.113Z",
+      "short": "MW",
+      "short_label": "MW",
+      "changed_at": "2026-12-12T06:36:07.160Z",
+      "in_stock": 0,
+      "total": 0,
+      "items": []
     }
   },
   "restocks": [
