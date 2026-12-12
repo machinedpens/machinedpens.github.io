@@ -360,6 +360,50 @@
       "how": "Shopify collection products.json for the Pen Inventory collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars. The collection may be empty between drops; allow_empty treats an empty collection as 0 in stock instead of an error.",
       "short": "MW",
       "short_label": "MW"
+    },
+    {
+      "id": "ti2-design",
+      "maker_slug": "ti2-design",
+      "label": "Ti2 Design",
+      "url": "https://ti2design.com/collections/pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://ti2design.com/collections/pens/products.json?limit=250",
+        "product_base": "https://ti2design.com"
+      },
+      "how": "Shopify collection products.json for the Pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "TI2",
+      "short_label": "TI2"
+    },
+    {
+      "id": "oz-long-john",
+      "maker_slug": "oz-machine-company",
+      "label": "OZ Machine Company - Long John",
+      "url": "https://ozmachinecompany.com/collections/long-john-pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://ozmachinecompany.com/collections/long-john-pens/products.json?limit=250",
+        "product_base": "https://ozmachinecompany.com",
+        "allow_empty": true
+      },
+      "how": "Shopify collection products.json for the Long John Pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars. allow_empty treats an empty collection as 0 in stock instead of an error.",
+      "short": "OZ",
+      "short_label": "OZ Long John"
+    },
+    {
+      "id": "oz-little-john",
+      "maker_slug": "oz-machine-company",
+      "label": "OZ Machine Company - Little John",
+      "url": "https://ozmachinecompany.com/collections/little-john-pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://ozmachinecompany.com/collections/little-john-pens/products.json?limit=250",
+        "product_base": "https://ozmachinecompany.com",
+        "allow_empty": true
+      },
+      "how": "Shopify collection products.json for the Little John Pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars. allow_empty treats an empty collection as 0 in stock instead of an error.",
+      "short": "OZ",
+      "short_label": "OZ Little John"
     }
   ],
   "stock_now": {
