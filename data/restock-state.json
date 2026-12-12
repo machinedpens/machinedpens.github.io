@@ -52680,7 +52680,7 @@
     },
     "matthew-martin-makes": {
       "baselined_at": "2026-12-10T20:29:27.644Z",
-      "checked_at": "2026-12-10T20:29:27.644Z",
+      "checked_at": "2026-12-12T05:15:25.423Z",
       "products": {
         "6b062974050342377ac710da": {
           "name": "OG1 #413 - Full Damascus",
@@ -52750,7 +52750,7 @@
         "6b0629096686a278857be951": {
           "name": "OG1 #401 - Titanium, Damascus",
           "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 475,
             "currency": "USD"

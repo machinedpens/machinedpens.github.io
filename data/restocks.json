@@ -3260,8 +3260,8 @@
       "baselined_at": "2026-12-10T20:29:27.644Z",
       "short": "MMM",
       "short_label": "MMM",
-      "changed_at": "2026-12-10T20:29:27.691Z",
-      "in_stock": 24,
+      "changed_at": "2026-12-12T05:15:26.816Z",
+      "in_stock": 23,
       "total": 24,
       "items": [
         {
@@ -3423,16 +3423,6 @@
           },
           "product": "OG1 #396 - Crystal Ti, Gem Bronze",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5"
-        },
-        {
-          "name": "OG1 #401 - Titanium, Damascus",
-          "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28",
-          "price": {
-            "amount": 475,
-            "currency": "USD"
-          },
-          "product": "OG1 #401 - Titanium, Damascus",
-          "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28"
         },
         {
           "name": "OG1 #406 - Zirconium, Titanium, Damascus",
@@ -3983,6 +3973,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-matthew-martin-makes-6b0629096686a278857be951-20261212T051525",
+      "type": "sold_out",
+      "maker_slug": "matthew-martin-makes",
+      "watch_id": "matthew-martin-makes",
+      "product_name": "OG1 #401 - Titanium, Damascus",
+      "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28",
+      "detected_at": "2026-12-12T05:15:25.423Z",
+      "price": {
+        "amount": 475,
+        "currency": "USD"
+      },
+      "source_url": "https://www.matthewmartinmakes.com/shop",
+      "product": "OG1 #401 - Titanium, Damascus"
+    },
     {
       "id": "soldout-modern-fuel-56178551783715-20261212T034524",
       "type": "sold_out",
