@@ -63731,6 +63731,656 @@
           "baseline": true
         }
       }
+    },
+    "tuff-writer": {
+      "baselined_at": "2026-12-12T06:30:28.508Z",
+      "checked_at": "2026-12-12T06:30:28.508Z",
+      "products": {
+        "44116427538483": {
+          "name": "Analog Heavy Press Pen - Brass Deluxe",
+          "url": "https://tuffwriter.com/products/analog-heavy-press-pen-brass-deluxe",
+          "available": false,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Analog Heavy Press Pen - Brass Deluxe",
+          "product_url": "https://tuffwriter.com/products/analog-heavy-press-pen-brass-deluxe",
+          "listed_at": "2026-03-23T11:21:26-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "43156285489203": {
+          "name": "Analog Heavy Press Pen - Copper – Satin Textured Copper",
+          "url": "https://tuffwriter.com/products/analog-heavy-press-pen-copper",
+          "available": false,
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Analog Heavy Press Pen - Copper",
+          "product_url": "https://tuffwriter.com/products/analog-heavy-press-pen-copper",
+          "listed_at": "2025-03-12T13:36:59-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "43173490458675": {
+          "name": "Analog Heavy SPECIAL MISSION Press Pen - KEELHAUL - Copper",
+          "url": "https://tuffwriter.com/products/analog-heavy-special-mission-press-pen-keelhaul-copper",
+          "available": false,
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Analog Heavy SPECIAL MISSION Press Pen - KEELHAUL - Copper",
+          "product_url": "https://tuffwriter.com/products/analog-heavy-special-mission-press-pen-keelhaul-copper",
+          "listed_at": "2025-03-19T09:45:53-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42549291089971": {
+          "name": "Analog Press Pen - Aluminum – Black",
+          "url": "https://tuffwriter.com/products/analog-press-pen-aluminum",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Analog Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/analog-press-pen-aluminum",
+          "listed_at": "2024-07-31T14:33:34-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42549291155507": {
+          "name": "Analog Press Pen - Aluminum – Slate Gray",
+          "url": "https://tuffwriter.com/products/analog-press-pen-aluminum",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Analog Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/analog-press-pen-aluminum",
+          "listed_at": "2024-07-31T14:33:34-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42571484299315": {
+          "name": "Analog Press Pen - Titanium – Polished + Flamed",
+          "url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "available": false,
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Analog Press Pen - Titanium",
+          "product_url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "listed_at": "2024-08-14T11:27:03-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42571484332083": {
+          "name": "Analog Press Pen - Titanium – Brushed",
+          "url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "available": false,
+          "price": {
+            "amount": 215,
+            "currency": "USD"
+          },
+          "product": "Analog Press Pen - Titanium",
+          "product_url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "listed_at": "2024-08-14T11:27:03-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "43173484593203": {
+          "name": "Analog Press Pen - Titanium – Brushed + Anodized",
+          "url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "available": false,
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Analog Press Pen - Titanium",
+          "product_url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "listed_at": "2024-08-14T11:27:03-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "43205725618227": {
+          "name": "Analog Press Pen - Titanium – Brushed + Flamed",
+          "url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "available": false,
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Analog Press Pen - Titanium",
+          "product_url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "listed_at": "2024-08-14T11:27:03-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "44110017298483": {
+          "name": "Analog Press Pen - Titanium – Tumbled",
+          "url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "available": false,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Analog Press Pen - Titanium",
+          "product_url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "listed_at": "2024-08-14T11:27:03-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "44110017331251": {
+          "name": "Analog Press Pen - Titanium – Satin",
+          "url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "available": false,
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Analog Press Pen - Titanium",
+          "product_url": "https://tuffwriter.com/products/analog-press-pen-titanium",
+          "listed_at": "2024-08-14T11:27:03-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42706706825267": {
+          "name": "Mini Press Pen - Aluminum – Alert Red",
+          "url": "https://tuffwriter.com/products/mini-press-pen-aluminum",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Mini Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/mini-press-pen-aluminum",
+          "listed_at": "2024-10-11T11:38:05-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42706706858035": {
+          "name": "Mini Press Pen - Aluminum – Black",
+          "url": "https://tuffwriter.com/products/mini-press-pen-aluminum",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Mini Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/mini-press-pen-aluminum",
+          "listed_at": "2024-10-11T11:38:05-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42708774453299": {
+          "name": "Mini Press Pen - Aluminum – Moss Green",
+          "url": "https://tuffwriter.com/products/mini-press-pen-aluminum",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Mini Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/mini-press-pen-aluminum",
+          "listed_at": "2024-10-11T11:38:05-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42711145283635": {
+          "name": "Mini Press Pen - Aluminum – Overload Blue",
+          "url": "https://tuffwriter.com/products/mini-press-pen-aluminum",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Mini Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/mini-press-pen-aluminum",
+          "listed_at": "2024-10-11T11:38:05-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42708774486067": {
+          "name": "Mini Press Pen - Aluminum – Plasma Purple",
+          "url": "https://tuffwriter.com/products/mini-press-pen-aluminum",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Mini Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/mini-press-pen-aluminum",
+          "listed_at": "2024-10-11T11:38:05-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "44110178156595": {
+          "name": "Mini Press Pen - Titanium – Brushed",
+          "url": "https://tuffwriter.com/products/mini-press-pen-titanium",
+          "available": false,
+          "price": {
+            "amount": 215,
+            "currency": "USD"
+          },
+          "product": "Mini Press Pen - Titanium",
+          "product_url": "https://tuffwriter.com/products/mini-press-pen-titanium",
+          "listed_at": "2026-10-28T10:38:21-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "44110178222131": {
+          "name": "Mini Press Pen - Titanium – Brushed + Flamed",
+          "url": "https://tuffwriter.com/products/mini-press-pen-titanium",
+          "available": false,
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Mini Press Pen - Titanium",
+          "product_url": "https://tuffwriter.com/products/mini-press-pen-titanium",
+          "listed_at": "2026-10-28T10:38:21-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "44110178254899": {
+          "name": "Mini Press Pen - Titanium – Tumbled",
+          "url": "https://tuffwriter.com/products/mini-press-pen-titanium",
+          "available": false,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Mini Press Pen - Titanium",
+          "product_url": "https://tuffwriter.com/products/mini-press-pen-titanium",
+          "listed_at": "2026-10-28T10:38:21-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42727540654131": {
+          "name": "Mk Zero SPECIAL MISSION Pen - Titanium Flamed/Brass Brushed",
+          "url": "https://tuffwriter.com/products/mk-zero-special-mission-pen-titanium-flamed-brass-brushed",
+          "available": false,
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "Mk Zero SPECIAL MISSION Pen - Titanium Flamed/Brass Brushed",
+          "product_url": "https://tuffwriter.com/products/mk-zero-special-mission-pen-titanium-flamed-brass-brushed",
+          "listed_at": "2024-10-21T17:14:26-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42727490125875": {
+          "name": "Mk Zero SPECIAL MISSION Pen - Titanium Flamed/Brass Tumbled",
+          "url": "https://tuffwriter.com/products/mk-zero-special-mission-pen-titanium-flamed-brass-tumbled",
+          "available": false,
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "Mk Zero SPECIAL MISSION Pen - Titanium Flamed/Brass Tumbled",
+          "product_url": "https://tuffwriter.com/products/mk-zero-special-mission-pen-titanium-flamed-brass-tumbled",
+          "listed_at": "2024-10-21T17:14:59-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42817903394867": {
+          "name": "Mk2 Heavy SPECIAL MISSION Pen - Brass Brushed/Copper",
+          "url": "https://tuffwriter.com/products/mk-2-special-mission-pen-brass-brushed-copper",
+          "available": false,
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "Mk2 Heavy SPECIAL MISSION Pen - Brass Brushed/Copper",
+          "product_url": "https://tuffwriter.com/products/mk-2-special-mission-pen-brass-brushed-copper",
+          "listed_at": "2024-11-21T12:18:26-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42817943371827": {
+          "name": "Mk2 Heavy SPECIAL MISSION Pen - Copper Satin/Brass",
+          "url": "https://tuffwriter.com/products/mk2-special-mission-pen-copper-satin-brass",
+          "available": false,
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "Mk2 Heavy SPECIAL MISSION Pen - Copper Satin/Brass",
+          "product_url": "https://tuffwriter.com/products/mk2-special-mission-pen-copper-satin-brass",
+          "listed_at": "2024-11-21T12:24:43-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42864287580211": {
+          "name": "Mk2 SPECIAL MISSION Pen - Titanium Brushed/Brass – Brushed",
+          "url": "https://tuffwriter.com/products/mk2-special-mission-pen-titanium-brushed-brass",
+          "available": false,
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Mk2 SPECIAL MISSION Pen - Titanium Brushed/Brass",
+          "product_url": "https://tuffwriter.com/products/mk2-special-mission-pen-titanium-brushed-brass",
+          "listed_at": "2024-12-13T08:33:44-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42864287612979": {
+          "name": "Mk2 SPECIAL MISSION Pen - Titanium Brushed/Brass – Brushed + Flamed Blue",
+          "url": "https://tuffwriter.com/products/mk2-special-mission-pen-titanium-brushed-brass",
+          "available": false,
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Mk2 SPECIAL MISSION Pen - Titanium Brushed/Brass",
+          "product_url": "https://tuffwriter.com/products/mk2-special-mission-pen-titanium-brushed-brass",
+          "listed_at": "2024-12-13T08:33:44-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42864287645747": {
+          "name": "Mk2 SPECIAL MISSION Pen - Titanium Brushed/Brass – Brushed + Flamed Bronze",
+          "url": "https://tuffwriter.com/products/mk2-special-mission-pen-titanium-brushed-brass",
+          "available": false,
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Mk2 SPECIAL MISSION Pen - Titanium Brushed/Brass",
+          "product_url": "https://tuffwriter.com/products/mk2-special-mission-pen-titanium-brushed-brass",
+          "listed_at": "2024-12-13T08:33:44-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42841809977395": {
+          "name": "Mk2 SPECIAL MISSION Pen - Titanium Polished/Zirconium",
+          "url": "https://tuffwriter.com/products/mk2-special-mission-pen-titanium-polished-zirconium",
+          "available": false,
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Mk2 SPECIAL MISSION Pen - Titanium Polished/Zirconium",
+          "product_url": "https://tuffwriter.com/products/mk2-special-mission-pen-titanium-polished-zirconium",
+          "listed_at": "2024-12-13T08:33:52-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42672254779443": {
+          "name": "Precision Press Pen - Aluminum – Alert Red",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "listed_at": "2024-07-30T17:09:07-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42547710263347": {
+          "name": "Precision Press Pen - Aluminum – Black",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "listed_at": "2024-07-30T17:09:07-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42769954570291": {
+          "name": "Precision Press Pen - Aluminum – Bronco Brown",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "listed_at": "2024-07-30T17:09:07-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42547710296115": {
+          "name": "Precision Press Pen - Aluminum – OD Green",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "listed_at": "2024-07-30T17:09:07-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42666004873267": {
+          "name": "Precision Press Pen - Aluminum – Overload Blue",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "listed_at": "2024-07-30T17:09:07-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "43247050915891": {
+          "name": "Precision Press Pen - Aluminum – Plasma Purple",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "listed_at": "2024-07-30T17:09:07-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "43247050883123": {
+          "name": "Precision Press Pen - Aluminum – Plutonium Orange",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "listed_at": "2024-07-30T17:09:07-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42547710328883": {
+          "name": "Precision Press Pen - Aluminum – Slate Gray",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "listed_at": "2024-07-30T17:09:07-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "44345825525811": {
+          "name": "Precision Press Pen - NETRUNNER V-SPEC",
+          "url": "https://tuffwriter.com/products/precision-press-pen-netrunner-v-spec",
+          "available": false,
+          "price": {
+            "amount": 164,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - NETRUNNER V-SPEC",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen-netrunner-v-spec",
+          "listed_at": "2026-06-01T09:16:21-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42982007013427": {
+          "name": "Precision Press Pen - SUPER PRECISION V-SPEC",
+          "url": "https://tuffwriter.com/products/precision-press-pen-super-precision-v-spec",
+          "available": false,
+          "price": {
+            "amount": 159,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - SUPER PRECISION V-SPEC",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen-super-precision-v-spec",
+          "listed_at": "2025-02-10T09:04:42-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42571476402227": {
+          "name": "Precision Press Pen - Titanium – Brushed",
+          "url": "https://tuffwriter.com/products/precision-press-pen-titanium",
+          "available": false,
+          "price": {
+            "amount": 215,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Titanium",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen-titanium",
+          "listed_at": "2024-08-14T11:12:08-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42571476434995": {
+          "name": "Precision Press Pen - Titanium – Tumbled",
+          "url": "https://tuffwriter.com/products/precision-press-pen-titanium",
+          "available": false,
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Titanium",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen-titanium",
+          "listed_at": "2024-08-14T11:12:08-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "43863112908851": {
+          "name": "Precision Press Pen - TUFF-TEC V-SPEC",
+          "url": "https://tuffwriter.com/products/precision-press-pen-tuff-tec-v-spec",
+          "available": false,
+          "price": {
+            "amount": 164,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - TUFF-TEC V-SPEC",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen-tuff-tec-v-spec",
+          "listed_at": "2026-01-06T20:56:44-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "43318763880499": {
+          "name": "Precision Press Pen - UNIT 01 V-SPEC",
+          "url": "https://tuffwriter.com/products/precision-press-pen-unit-01-v-spec",
+          "available": false,
+          "price": {
+            "amount": 159,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - UNIT 01 V-SPEC",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen-unit-01-v-spec",
+          "listed_at": "2025-05-15T09:59:07-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "43225339822131": {
+          "name": "Precision Press SPECIAL MISSION Pen - ABSOLUTE ZERO - Aluminum/Cerakote",
+          "url": "https://tuffwriter.com/products/precision-press-special-mission-pen-absolute-zero-aluminum-cerakote",
+          "available": false,
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Precision Press SPECIAL MISSION Pen - ABSOLUTE ZERO - Aluminum/Cerakote",
+          "product_url": "https://tuffwriter.com/products/precision-press-special-mission-pen-absolute-zero-aluminum-cerakote",
+          "listed_at": "2025-04-07T16:20:00-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42727432716339": {
+          "name": "Precision Press SPECIAL MISSION Pen - CASE HARDENED - Aluminum/Anodized",
+          "url": "https://tuffwriter.com/products/precision-press-pen-special-mission-aluminum-case-anodized",
+          "available": false,
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Precision Press SPECIAL MISSION Pen - CASE HARDENED - Aluminum/Anodized",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen-special-mission-aluminum-case-anodized",
+          "listed_at": "2024-10-28T16:11:18-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42743106961459": {
+          "name": "Precision Press SPECIAL MISSION Pen - SPIDER - Aluminum/Cerakote",
+          "url": "https://tuffwriter.com/products/precision-press-special-mission-pen-aluminum-blackout-cerakote-spider",
+          "available": false,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Precision Press SPECIAL MISSION Pen - SPIDER - Aluminum/Cerakote",
+          "product_url": "https://tuffwriter.com/products/precision-press-special-mission-pen-aluminum-blackout-cerakote-spider",
+          "listed_at": "2024-10-31T08:38:52-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "42888491794483": {
+          "name": "Precision Press SPECIAL MISSION Pen - TEMPEST - Aluminum/Cerakote",
+          "url": "https://tuffwriter.com/products/precision-press-special-mission-pen-aluminum-white-cerakote",
+          "available": false,
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Precision Press SPECIAL MISSION Pen - TEMPEST - Aluminum/Cerakote",
+          "product_url": "https://tuffwriter.com/products/precision-press-special-mission-pen-aluminum-white-cerakote",
+          "listed_at": "2024-12-25T22:55:44-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        },
+        "43525330894899": {
+          "name": "[anomaly] 001",
+          "url": "https://tuffwriter.com/products/anomaly-001",
+          "available": false,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "[anomaly] 001",
+          "product_url": "https://tuffwriter.com/products/anomaly-001",
+          "listed_at": "2025-07-25T07:00:13-07:00",
+          "first_seen": "2026-12-12T06:30:28.508Z",
+          "baseline": true
+        }
+      }
     }
   }
 }

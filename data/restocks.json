@@ -3974,6 +3974,79 @@
       "in_stock": 0,
       "total": 149,
       "items": []
+    },
+    "tuff-writer": {
+      "label": "Tuff Writer",
+      "maker_slug": "tuff-writer",
+      "url": "https://tuffwriter.com/collections/tuff-pens",
+      "baselined_at": "2026-12-12T06:30:28.508Z",
+      "short": "TW",
+      "short_label": "TW",
+      "changed_at": "2026-12-12T06:30:28.547Z",
+      "in_stock": 6,
+      "total": 46,
+      "items": [
+        {
+          "name": "Precision Press Pen - Aluminum – Alert Red",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+        },
+        {
+          "name": "Precision Press Pen - Aluminum – Black",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+        },
+        {
+          "name": "Precision Press Pen - Aluminum – OD Green",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+        },
+        {
+          "name": "Precision Press Pen - Aluminum – Overload Blue",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+        },
+        {
+          "name": "Precision Press Pen - Aluminum – Plasma Purple",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+        },
+        {
+          "name": "Precision Press Pen - Aluminum – Slate Gray",
+          "url": "https://tuffwriter.com/products/precision-press-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Precision Press Pen - Aluminum",
+          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+        }
+      ]
     }
   },
   "restocks": [
