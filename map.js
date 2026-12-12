@@ -29,7 +29,7 @@
     IT: "Italy", XK: "Kosovo", LV: "Latvia", LI: "Liechtenstein", LT: "Lithuania",
     LU: "Luxembourg", MT: "Malta", MD: "Moldova", MC: "Monaco", ME: "Montenegro",
     NL: "Netherlands", MK: "North Macedonia", NO: "Norway", PL: "Poland",
-    PT: "Portugal", RO: "Romania", SM: "San Marino", RS: "Serbia", SK: "Slovakia",
+    PT: "Portugal", RO: "Romania", RU: "Russia", SM: "San Marino", RS: "Serbia", SK: "Slovakia",
     SI: "Slovenia", ES: "Spain", SE: "Sweden", CH: "Switzerland", UA: "Ukraine",
     VA: "Vatican City",
     unknown: "Location unknown"

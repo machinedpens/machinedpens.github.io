@@ -2064,6 +2064,72 @@
         "ultem"
       ],
       "attrs_source": "shop 2026-12-04"
+    },
+    {
+      "name": "Dmitry Streltsov",
+      "slug": "dmitry-streltsov",
+      "website": "https://streltsov.art/",
+      "city": "Yekaterinburg",
+      "region": "Sverdlovsk Oblast",
+      "region_name": "Sverdlovsk Oblast",
+      "country": "RU",
+      "est_year": 2009,
+      "shop_founded": "2009",
+      "priceLow": 400,
+      "priceHigh": 1999,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 56.8382,
+      "lon": 60.6008,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": [
+        "regular",
+        "fountain"
+      ],
+      "mechanisms": [
+        "bolt-action",
+        "capped"
+      ],
+      "materials": [
+        "titanium",
+        "mokume"
+      ],
+      "attrs_source": "Monkey Edge listings and streltsov.art 2026-12-12"
+    },
+    {
+      "name": "Hidetoshi Nakayama",
+      "slug": "hidetoshi-nakayama",
+      "website": null,
+      "city": "Yokohama",
+      "region": "Kanagawa",
+      "region_name": "Kanagawa",
+      "country": "JP",
+      "est_year": null,
+      "shop_founded": null,
+      "priceLow": 540,
+      "priceHigh": 660,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 35.4503,
+      "lon": 139.6344,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": [
+        "regular"
+      ],
+      "mechanisms": [
+        "bolt-action",
+        "unique"
+      ],
+      "materials": [
+        "stainless-steel"
+      ],
+      "attrs_source": "Monkey Edge listings 2026-12-12",
+      "unique_mechanisms": [
+        "Clicker",
+        "Sleeve lock"
+      ]
     }
   ],
   "attrs_source": "catalog 2026-11-27"
