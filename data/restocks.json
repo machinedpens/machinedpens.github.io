@@ -244,6 +244,21 @@
       "exclude": [
         "titanium pens"
       ]
+    },
+    {
+      "id": "everyday-karas",
+      "maker_slug": "everyday-karas",
+      "label": "Everyday Karas",
+      "url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://everydaykaras.com/products.json?limit=250",
+        "product_base": "https://everydaykaras.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "EK",
+      "short_label": "EK",
+      "exclude": ["holder", "parts kit", "pry", "ti-key"]
     }
   ],
   "stock_now": {
