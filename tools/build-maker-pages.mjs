@@ -621,6 +621,16 @@ ${about}
   </footer>
   ${upcoming.length ? STATE_SCRIPT : ""}
   ${restocksHtml ? `<script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>` : ""}
+  <script>
+    (function () {
+      if (/[?&]still=1\\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
+  <\/script>
 </body>
 </html>
 `;
@@ -717,6 +727,16 @@ ${itemsHtml}
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
   <script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>
+  <script>
+    (function () {
+      if (/[?&]still=1\\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
+  <\/script>
 </body>
 </html>
 `;

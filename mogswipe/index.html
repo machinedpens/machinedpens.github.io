@@ -93,5 +93,15 @@
   </section>
 
   <script src="mogswipe.js?v=20261210r6"></script>
+  <script>
+    (function () {
+      if (/[?&]still=1\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
