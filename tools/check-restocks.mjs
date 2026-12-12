@@ -234,6 +234,118 @@ async function fetchEdcStyleItems(watch) {
   return items;
 }
 
+// DLT Pens JSON feed: returns array of products with id, name, url, price, sale_price, in_stock, brand.
+// Staleness guard: generated_at must be within 36 hours.
+async function fetchDltPensItems(watch) {
+  const json = await fetchWithTimeout(watch.check.url);
+  if (!Array.isArray(json?.products)) throw new Error('Invalid DLT pens feed');
+  if (json.generated_at) {
+    const genTime = Date.parse(json.generated_at);
+    const now = Date.now();
+    if (!isNaN(genTime) && now - genTime > 36 * 3600 * 1000) {
+      throw new Error('DLT pens feed is stale (generated_at ' + json.generated_at + ')');
+    }
+  }
+  const items = [];
+  const seen = new Set();
+  const baseUrl = watch.check.product_base || 'https://www.dlttrading.com';
+  for (const p of json.products) {
+    const id = String(p.id);
+    const name = String(p.name || '').trim();
+    if (!id || !name) continue;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    let url;
+    try {
+      const resolved = new URL(p.url, baseUrl);
+      resolved.search = '';
+      resolved.hash = '';
+      url = resolved.toString();
+    } catch {
+      throw new Error('Bad product URL for product ' + id);
+    }
+    const priceVal = Number(p.price);
+    const saleVal = Number(p.sale_price);
+    const amount = saleVal > 0 && saleVal < priceVal ? saleVal : priceVal;
+    const price = amount > 0 ? { amount, currency: 'USD' } : null;
+    const available = p.in_stock === true;
+    const brand = String(p.brand || '').trim();
+    items.push({ id, name, url, category: '', price, available, brand });
+  }
+  return items;
+}
+
+// EKnives BigCommerce category markup (card style with data-test="card-<id>").
+// Same pagination/dedupe structure as fetchEdcStyleItems.
+async function fetchEknivesStyleItems(watch) {
+  const urls = Array.isArray(watch.check.urls) && watch.check.urls.length ? watch.check.urls : [watch.check.url];
+  const limit = Number(watch.check.limit || 100);
+  const items = [];
+  const seen = new Set();
+  let requests = 0;
+  for (const rawUrl of urls) {
+    const baseUrl = new URL(rawUrl);
+    for (let page = 1; page <= 15; page++) {
+      const pageUrl = new URL(baseUrl);
+      pageUrl.searchParams.set('limit', String(limit));
+      if (page > 1) pageUrl.searchParams.set('page', String(page));
+      if (requests > 0) await sleep(750);
+      requests++;
+      const html = await fetchTextWithTimeout(pageUrl.toString());
+      const cards = html.match(/<li class="product"[\s\S]*?<\/li>/g) || [];
+      const openingTagCount = (html.match(/<li class="product"/g) || []).length;
+      if (cards.length !== openingTagCount) throw new Error('Card count mismatch on ' + pageUrl);
+      if (cards.length === 0) {
+        if (/data-test="card-/.test(html)) throw new Error('Product markup but 0 cards parsed on ' + pageUrl);
+        break;
+      }
+      let newIds = 0;
+      for (const card of cards) {
+        const idMatch = card.match(/data-test="card-(\d+)"/);
+        if (!idMatch) throw new Error('Card without data-test id on ' + pageUrl);
+        const id = idMatch[1];
+        if (seen.has(id)) continue;
+        seen.add(id);
+        newIds++;
+        const titleMatch = card.match(/<h3[^>]*class="[^"]*card-title[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i);
+        if (!titleMatch) throw new Error('Card without title link ' + id);
+        const name = decodeEntities(titleMatch[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+        let url;
+        try {
+          const resolved = new URL(decodeEntities(titleMatch[1]), baseUrl);
+          resolved.search = '';
+          resolved.hash = '';
+          url = resolved.toString();
+        } catch {
+          throw new Error('Bad product URL for card ' + id);
+        }
+        const brandMatch = card.match(/data-test-info-type="brandName"[^>]*>([^<]*)</);
+        const brand = brandMatch ? decodeEntities(brandMatch[1]).trim() : '';
+        const priceMatch = card.match(/data-product-price-without-tax[^>]*>([^<]*)</i);
+        const priceValue = priceMatch ? parseFloat(priceMatch[1].replace(/[^0-9.]/g, '')) : NaN;
+        const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
+        const buttonMatch = card.match(/<a\b[^>]*class="[^"]*ek__cart__btn[^"]*"[^>]*>([\s\S]*?)<\/a>/i);
+        const buttonText = buttonMatch ? decodeEntities(buttonMatch[1].replace(/<[^>]+>/g, '').trim()) : '';
+        let available;
+        if (/add to cart|choose options|pre-?order/i.test(buttonText)) {
+          available = true;
+        } else {
+          const cardText = card.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
+          if (/out of stock|sold out|unavailable|notify me/i.test(cardText)) {
+            available = false;
+          } else {
+            throw new Error('Unrecognized card button "' + buttonText + '" for card ' + id);
+          }
+        }
+        items.push({ id, name, url, category: '', price, available, brand });
+      }
+      if (newIds === 0 || cards.length < limit) break;
+      if (page === 15) throw new Error('Pagination exceeded 15 pages on ' + rawUrl);
+    }
+  }
+  return items;
+}
+
 async function main() {
   const [restocksData, stateData] = await Promise.all([
     readJSON(RESTOCKS_FILE, { updated: todayISO(), watch: [], restocks: [] }),
@@ -257,7 +369,7 @@ async function main() {
   for (const watch of watches) {
     const watchId = watch.id;
     const method = watch.check?.method;
-    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category') {
+    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json') {
       continue;
     }
     totalChecked++;
@@ -318,6 +430,28 @@ async function main() {
     } else if (method === 'bigcommerce-category' && watch.check?.card_style === 'edc') {
       try {
         items = await fetchEdcStyleItems(watch);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+    } else if (method === 'bigcommerce-category' && watch.check?.card_style === 'eknives') {
+      try {
+        items = await fetchEknivesStyleItems(watch);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+    } else if (method === 'dlt-pens-json') {
+      try {
+        items = await fetchDltPensItems(watch);
       } catch (e) {
         errors.push({ watch: watchId, message: e.message });
         continue;
@@ -570,7 +704,7 @@ async function main() {
         products[productId] = productRecord;
         if (available) inStockCount++;
       }
-    } else if (method === 'bigcommerce-category') {
+    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json') {
       // BigCommerce category: items are {id,name,url,category,price,available,brand}
       for (const item of items) {
         const productId = String(item.id);

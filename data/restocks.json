@@ -793,6 +793,82 @@
       "how": "BigCommerce category pages (9 pen categories plus EDC Gear, all pages, scraped with a short pause between pages): each product is an item, in stock when its card shows Add to Cart. Only pen titles are kept; clips, pencils and other gear are skipped. Maker comes from the start of the title. Price is in dollars.",
       "short": "EDC",
       "short_label": "EDC"
+    },
+    {
+      "id": "knifejoy",
+      "label": "KnifeJoy",
+      "retailer": true,
+      "url": "https://www.knifejoy.com/collections/pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.knifejoy.com/collections/pens/products.json?limit=250",
+        "product_base": "https://www.knifejoy.com"
+      },
+      "exclude_types": [
+        "pocket tool",
+        "knife"
+      ],
+      "exclude": [
+        "pocket clip",
+        "pencil",
+        "releaded",
+        "screw-it",
+        "pen protector"
+      ],
+      "how": "Shopify collection products.json (all pages): each product variant is an item, in stock when available is true. Pocket clips, pencils, pocket tools and pen protectors are skipped. Maker comes from the Shopify vendor. Price is in dollars.",
+      "short": "KJ",
+      "short_label": "KJ"
+    },
+    {
+      "id": "dlttrading",
+      "label": "DLT Trading",
+      "retailer": true,
+      "url": "https://www.dlttrading.com/pens",
+      "check": {
+        "method": "dlt-pens-json",
+        "url": "https://www.dlttrading.com/content/config/pens-category.json",
+        "product_base": "https://www.dlttrading.com"
+      },
+      "exclude": [
+        "prybar",
+        "refill",
+        "pencil",
+        "releaded",
+        "pocket clip",
+        "pen protector",
+        "sleeve",
+        "fisher space pen",
+        "rite in the rain",
+        "olight",
+        "boker",
+        "crkt",
+        "coeburn",
+        "william henry"
+      ],
+      "how": "DLT Trading publishes its Pens page as a public JSON feed (the same one the page itself loads): each product is an item, in stock when in_stock is true. Pry bars, refills, pencils, sleeves and mass-market pen brands (Fisher, Rite in the Rain, Olight, Boker, CRKT, Coeburn, William Henry) are skipped. Maker comes from the feed's brand. Price is the sale price when there is one, in dollars.",
+      "short": "DLT",
+      "short_label": "DLT"
+    },
+    {
+      "id": "eknives",
+      "label": "EKnives",
+      "retailer": true,
+      "url": "https://eknives.com/gear/pens/",
+      "check": {
+        "method": "bigcommerce-category",
+        "card_style": "eknives",
+        "url": "https://eknives.com/gear/pens/",
+        "limit": 100
+      },
+      "exclude": [
+        "yo-yo",
+        "pocket clip",
+        "pencil",
+        "pry"
+      ],
+      "how": "BigCommerce Pens category (all pages, scraped with a short pause between pages): each product is an item, in stock when its card shows Add to Cart. EKnives only lists in-stock pens there, so a pen leaving the category counts as sold out. Yo-yos, clips and pencils are skipped. Maker comes from the card's brand. Price is in dollars.",
+      "short": "EK",
+      "short_label": "EK"
     }
   ],
   "stock_now": {
