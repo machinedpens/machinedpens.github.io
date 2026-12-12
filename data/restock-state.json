@@ -65014,6 +65014,1186 @@
       "baselined_at": "2026-12-12T06:36:07.113Z",
       "checked_at": "2026-12-12T06:36:07.113Z",
       "products": {}
+    },
+    "ti2-design": {
+      "baselined_at": "2026-12-12T06:37:42.184Z",
+      "checked_at": "2026-12-12T06:37:42.184Z",
+      "products": {
+        "53385094758616": {
+          "name": "Copper TechLiner Grid Pen -- Hanzō LE (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/copper-techliner-grid-pen-hanzo-le-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Copper TechLiner Grid Pen -- Hanzō LE (Hand Sanded)",
+          "product_url": "https://ti2design.com/products/copper-techliner-grid-pen-hanzo-le-hand-sanded",
+          "listed_at": "2026-12-08T19:04:56-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "53385092006104": {
+          "name": "Copper TechLiner Grid Pen -- Celtic Clover (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/copper-techliner-grid-pen-celtic-clover-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Copper TechLiner Grid Pen -- Celtic Clover (Hand Sanded)",
+          "product_url": "https://ti2design.com/products/copper-techliner-grid-pen-celtic-clover-hand-sanded",
+          "listed_at": "2026-12-08T18:59:36-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "53385086140632": {
+          "name": "Brass TechLiner Grid Pen -- Robot Heart (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/brass-techliner-grid-pen-robot-heart-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Brass TechLiner Grid Pen -- Robot Heart (Hand Sanded)",
+          "product_url": "https://ti2design.com/products/brass-techliner-grid-pen-robot-heart-hand-sanded",
+          "listed_at": "2026-12-08T18:54:19-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "53385063792856": {
+          "name": "Brass TechLiner Grid Pen -- Galaxy LE (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/brass-techliner-grid-pen-galaxy-le-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Brass TechLiner Grid Pen -- Galaxy LE (Hand Sanded)",
+          "product_url": "https://ti2design.com/products/brass-techliner-grid-pen-galaxy-le-hand-sanded",
+          "listed_at": "2026-12-08T18:51:07-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "53385037447384": {
+          "name": "Copper TechLiner Grid Pen -- Checkered Paisley (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/copper-techliner-grid-pen-checkered-paisley-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Copper TechLiner Grid Pen -- Checkered Paisley (Hand Sanded)",
+          "product_url": "https://ti2design.com/products/copper-techliner-grid-pen-checkered-paisley-hand-sanded",
+          "listed_at": "2026-12-08T18:41:33-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "53384942616792": {
+          "name": "Copper TechLiner Grid Pen --  Tech Pirate LE (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/copper-techliner-grid-pen-tech-pirate-le-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Copper TechLiner Grid Pen --  Tech Pirate LE (Hand Sanded)",
+          "product_url": "https://ti2design.com/products/copper-techliner-grid-pen-tech-pirate-le-hand-sanded",
+          "listed_at": "2026-12-08T18:32:14-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "53384831697112": {
+          "name": "Brass TechLiner Grid Pen --  Tech Pirate LE (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/brass-techliner-grid-pen-tech-pirate-le-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Brass TechLiner Grid Pen --  Tech Pirate LE (Hand Sanded)",
+          "product_url": "https://ti2design.com/products/brass-techliner-grid-pen-tech-pirate-le-hand-sanded",
+          "listed_at": "2026-12-08T18:29:36-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "53316727636184": {
+          "name": "Copper TechLiner Grid Pen --  Tech Pirate LE (Acid Washed) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/copper-techliner-grid-pen-tech-pirate-le-acid-washed",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Copper TechLiner Grid Pen --  Tech Pirate LE (Acid Washed)",
+          "product_url": "https://ti2design.com/products/copper-techliner-grid-pen-tech-pirate-le-acid-washed",
+          "listed_at": "2026-12-04T06:57:19-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "53122830729432": {
+          "name": "Titanium TechLiner Grid Pen --  Hawaiian Skulls (iwi po'o) (Blue/Bronze Ano) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-hawaiian-skulls-iwi-poo-blue-bronze-ano",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Hawaiian Skulls (iwi po'o) (Blue/Bronze Ano)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-hawaiian-skulls-iwi-poo-blue-bronze-ano",
+          "listed_at": "2026-11-19T14:04:24-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "53093915230424": {
+          "name": "Titanium TechLiner Grid Pen --  Mech Operator LE (Tumbled) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-mech-operator-le-tumbled",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Mech Operator LE (Tumbled)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-mech-operator-le-tumbled",
+          "listed_at": "2026-11-17T15:05:03-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "53093895962840": {
+          "name": "Titanium TechLiner Grid Pen --  Hawaiian Skulls (iwi po'o) (Rainbow Ano) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-hawaiian-skulls-iwi-poo-rainbow-ano",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Hawaiian Skulls (iwi po'o) (Rainbow Ano)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-hawaiian-skulls-iwi-poo-rainbow-ano",
+          "listed_at": "2026-11-17T15:02:12-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "52963684253912": {
+          "name": "Titanium TechLiner Grid Pen --  Hawaiian Skulls (iwi po'o) (Tumbled) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-hawaiian-skulls-iwi-poo-tumbled",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Hawaiian Skulls (iwi po'o) (Tumbled)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-hawaiian-skulls-iwi-poo-tumbled",
+          "listed_at": "2026-11-11T17:34:09-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "52963616719064": {
+          "name": "Titanium TechLiner Grid Pen --  Mech Operator LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-mech-operator-le-blue-ano-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Mech Operator LE (Blue Ano / Hand Sanded)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-mech-operator-le-blue-ano-hand-sanded",
+          "listed_at": "2026-11-11T17:29:17-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "52963557572824": {
+          "name": "Titanium TechLiner Grid Pen --  Mech Operator LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-mech-operator-le-matte-trd-bronze-ano",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Mech Operator LE (Matte TRD / Bronze Ano)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-mech-operator-le-matte-trd-bronze-ano",
+          "listed_at": "2026-11-11T17:25:46-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "52963523166424": {
+          "name": "Brass TechLiner Grid Pen --  Tech Pirate LE (Acid Washed) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/brass-techliner-grid-pen-tech-pirate-le-acid-washed",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Brass TechLiner Grid Pen --  Tech Pirate LE (Acid Washed)",
+          "product_url": "https://ti2design.com/products/brass-techliner-grid-pen-tech-pirate-le-acid-washed",
+          "listed_at": "2026-11-11T17:19:39-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "52725895037144": {
+          "name": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Tumbled) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-tech-pirate-le-tumbled",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Tumbled)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-tech-pirate-le-tumbled",
+          "listed_at": "2026-10-20T14:41:13-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "52717437681880": {
+          "name": "Brass TechLiner Die Cap Pen -- (Acid Washed) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/brass-techliner-die-cap-pen-acid-washed-copy",
+          "available": true,
+          "price": {
+            "amount": 159,
+            "currency": "USD"
+          },
+          "product": "Brass TechLiner Die Cap Pen -- (Acid Washed)",
+          "product_url": "https://ti2design.com/products/brass-techliner-die-cap-pen-acid-washed-copy",
+          "listed_at": "2026-10-19T14:35:50-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "52717437714648": {
+          "name": "Brass TechLiner Die Cap Pen -- (Acid Washed) – Regular 5.75\" (Pilot G2)",
+          "url": "https://ti2design.com/products/brass-techliner-die-cap-pen-acid-washed-copy",
+          "available": true,
+          "price": {
+            "amount": 169,
+            "currency": "USD"
+          },
+          "product": "Brass TechLiner Die Cap Pen -- (Acid Washed)",
+          "product_url": "https://ti2design.com/products/brass-techliner-die-cap-pen-acid-washed-copy",
+          "listed_at": "2026-10-19T14:35:50-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "52308664287448": {
+          "name": "Titanium TechLiner Grid Pen -- Hanzō LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-hanzo-le-blue-ano-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Hanzō LE (Blue Ano / Hand Sanded)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-hanzo-le-blue-ano-hand-sanded",
+          "listed_at": "2026-08-26T16:22:53-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "51744950419672": {
+          "name": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-tech-pirate-le-matte-trd-bronze-ano",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Matte TRD / Bronze Ano)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-tech-pirate-le-matte-trd-bronze-ano",
+          "listed_at": "2026-05-29T16:10:43-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "51652243816664": {
+          "name": "Titanium TechLiner Grid Pen --  Galaga LE (Ethereal) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaga-le-ethereal-lighter-blue",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Galaga LE (Ethereal)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaga-le-ethereal-lighter-blue",
+          "listed_at": "2026-07-09T17:53:06-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "51652182835416": {
+          "name": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-tech-pirate-le-blue-ano-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Blue Ano / Hand Sanded)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-tech-pirate-le-blue-ano-hand-sanded",
+          "listed_at": "2026-05-06T15:08:05-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "51592592589016": {
+          "name": "Copper TechLiner Grid Pen --  Galaga LE (Acid Washed / Burnished) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/copper-techliner-grid-pen-galaga-le-acid-washed-burnished",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Copper TechLiner Grid Pen --  Galaga LE (Acid Washed / Burnished)",
+          "product_url": "https://ti2design.com/products/copper-techliner-grid-pen-galaga-le-acid-washed-burnished",
+          "listed_at": "2026-04-22T16:18:06-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "51481984008408": {
+          "name": "Titanium TechLiner Grid Pen -- Ladetta (Blue / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-ladetta-blue-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Ladetta (Blue / Hand Sanded)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-ladetta-blue-hand-sanded",
+          "listed_at": "2026-03-17T15:38:39-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "51481968672984": {
+          "name": "Titanium TechLiner Grid Pen -- Ladetta (Blue / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-ladetta-blue-bronze-ano",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Ladetta (Blue / Bronze Ano)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-ladetta-blue-bronze-ano",
+          "listed_at": "2026-03-17T15:34:01-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "51100417196248": {
+          "name": "Titanium TechLiner Grid Pen --  Galaga LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaga-le-blue-ano-hand-sanded",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Galaga LE (Blue Ano / Hand Sanded)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaga-le-blue-ano-hand-sanded",
+          "listed_at": "2025-11-21T12:50:53-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "51038478794968": {
+          "name": "Titanium TechLiner Grid Pen --  Galaga LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaga-le-matte-trd-bronze-ano",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Galaga LE (Matte TRD / Bronze Ano)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaga-le-matte-trd-bronze-ano",
+          "listed_at": "2025-11-07T17:13:59-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50991690449112": {
+          "name": "Titanium TechLiner Grid Pen --  Galaga LE (Tumbled) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaga-le-tumbled",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen --  Galaga LE (Tumbled)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaga-le-tumbled",
+          "listed_at": "2025-10-27T12:14:08-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50797515112664": {
+          "name": "Titanium TechLiner Grid Pen -- Galaxy LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaxy-le-blue-ano-tumbled",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Galaxy LE (Blue Ano / Hand Sanded)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaxy-le-blue-ano-tumbled",
+          "listed_at": "2025-09-04T16:27:17-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50797509509336": {
+          "name": "Titanium TechLiner Grid Pen -- Galaxy LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaxy-le-matte-trd-bronze-ano",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Galaxy LE (Matte TRD / Bronze Ano)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaxy-le-matte-trd-bronze-ano",
+          "listed_at": "2025-09-04T16:27:13-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50797503938776": {
+          "name": "Copper TechLiner Grid Pen -- Galaxy LE (Acid Washed / Burnished) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/copper-techliner-grid-pen-galaxy-le-acid-washed-burnished",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Copper TechLiner Grid Pen -- Galaxy LE (Acid Washed / Burnished)",
+          "product_url": "https://ti2design.com/products/copper-techliner-grid-pen-galaxy-le-acid-washed-burnished",
+          "listed_at": "2025-09-04T16:27:20-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50712623284440": {
+          "name": "Titanium TechLiner Grid Pen -- Hanzō LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-hanzo-le-matte-trd-bronze-ano",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Hanzō LE (Matte TRD / Bronze Ano)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-hanzo-le-matte-trd-bronze-ano",
+          "listed_at": "2025-08-06T15:39:50-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50622107123928": {
+          "name": "Titanium TechLiner Grid Pen -- Sakura LE (Gold / Violet Ano) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-sakura-le-gold-violet-ano",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Sakura LE (Gold / Violet Ano)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-sakura-le-gold-violet-ano",
+          "listed_at": "2025-07-15T11:10:36-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50610643828952": {
+          "name": "Brass TechLiner Grid Pen -- Sakura (Acid Washed) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/brass-techliner-grid-pen-sakura-acid-washed-v2",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Brass TechLiner Grid Pen -- Sakura (Acid Washed)",
+          "product_url": "https://ti2design.com/products/brass-techliner-grid-pen-sakura-acid-washed-v2",
+          "listed_at": "2025-07-15T11:10:29-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50610605261016": {
+          "name": "Copper TechLiner Grid Pen -- Sakura (Acid Washed) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/copper-techliner-grid-pen-sakura-acid-washed-v2",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Copper TechLiner Grid Pen -- Sakura (Acid Washed)",
+          "product_url": "https://ti2design.com/products/copper-techliner-grid-pen-sakura-acid-washed-v2",
+          "listed_at": "2025-07-15T11:10:33-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50607600435416": {
+          "name": "Titanium TechLiner Grid Pen -- Sakura LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-sakura-le-matte-trd-bronze-ano-v2",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Sakura LE (Matte TRD / Bronze Ano)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-sakura-le-matte-trd-bronze-ano-v2",
+          "listed_at": "2025-07-15T11:10:40-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50423323885784": {
+          "name": "Brass TechLiner Grid Pen -- Checkered Paisley (Acid Washed) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/brass-techliner-grid-pen-checkered-paisley-acid-washed",
+          "available": true,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Brass TechLiner Grid Pen -- Checkered Paisley (Acid Washed)",
+          "product_url": "https://ti2design.com/products/brass-techliner-grid-pen-checkered-paisley-acid-washed",
+          "listed_at": "2025-05-22T08:52:25-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50379859198168": {
+          "name": "Titanium TechLiner Grid Pen -- Robot Heart (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-robot-heart-blue-ano-tumbled",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Robot Heart (Blue Ano / Hand Sanded)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-robot-heart-blue-ano-tumbled",
+          "listed_at": "2025-04-24T16:48:21-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50377431744728": {
+          "name": "Brass TechLiner Grid Pen -- Robot Heart (Acid Washed) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/brass-techliner-grid-pen-robot-heart-acid-washed",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Brass TechLiner Grid Pen -- Robot Heart (Acid Washed)",
+          "product_url": "https://ti2design.com/products/brass-techliner-grid-pen-robot-heart-acid-washed",
+          "listed_at": "2025-04-24T16:48:21-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50377423716568": {
+          "name": "Brass TechLiner Grid Pen -- Inverse Robot Heart (Acid Washed) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/brass-techliner-grid-pen-inverse-robot-heart-acid-washed",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Brass TechLiner Grid Pen -- Inverse Robot Heart (Acid Washed)",
+          "product_url": "https://ti2design.com/products/brass-techliner-grid-pen-inverse-robot-heart-acid-washed",
+          "listed_at": "2025-04-24T16:48:21-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "44801371013336": {
+          "name": "Titanium TechLiner Grid Pen -- (Space Gray) – Regular 5.75\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-space-gray",
+          "available": true,
+          "price": {
+            "amount": 124,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- (Space Gray)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-space-gray",
+          "listed_at": "2024-04-22T13:33:28-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "44801371046104": {
+          "name": "Titanium TechLiner Grid Pen -- (Space Gray) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-space-gray",
+          "available": true,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- (Space Gray)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-space-gray",
+          "listed_at": "2024-04-22T13:33:28-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50521424101592": {
+          "name": "Titanium TechLiner Grid Pen -- (Space Gray) – Super Shorty 4.0\" (Pilot G2 Mini)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-space-gray",
+          "available": false,
+          "price": {
+            "amount": 114,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- (Space Gray)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-space-gray",
+          "listed_at": "2024-04-22T13:33:28-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "43536064872664": {
+          "name": "Titanium TechLiner Grid Pen -- (Burnished) – Regular 5.75\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-burnished",
+          "available": true,
+          "price": {
+            "amount": 124,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- (Burnished)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-burnished",
+          "listed_at": "2022-05-06T12:22:56-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "42827202298072": {
+          "name": "Titanium TechLiner Grid Pen -- (Burnished) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-burnished",
+          "available": false,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- (Burnished)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-burnished",
+          "listed_at": "2022-05-06T12:22:56-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "42827202363608": {
+          "name": "Titanium TechLiner Grid Pen -- (Burnished) – Super Shorty 4.0\" (Pilot G2 Mini)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-burnished",
+          "available": true,
+          "price": {
+            "amount": 114,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- (Burnished)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-burnished",
+          "listed_at": "2022-05-06T12:22:56-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "42537422192856": {
+          "name": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze) – Regular 5.75\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-anodized-blue-bronze",
+          "available": true,
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-anodized-blue-bronze",
+          "listed_at": "2022-03-31T20:34:00-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "42537422258392": {
+          "name": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-anodized-blue-bronze",
+          "available": true,
+          "price": {
+            "amount": 134,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-anodized-blue-bronze",
+          "listed_at": "2022-03-31T20:34:00-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "43807714902232": {
+          "name": "TechLiner Grid -- Brass (Acid Washed) – Regular 5.75\" (Pilot G2)",
+          "url": "https://ti2design.com/products/techliner-grid-brass-acid-washed",
+          "available": false,
+          "price": {
+            "amount": 124,
+            "currency": "USD"
+          },
+          "product": "TechLiner Grid -- Brass (Acid Washed)",
+          "product_url": "https://ti2design.com/products/techliner-grid-brass-acid-washed",
+          "listed_at": "2022-03-31T20:34:09-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "42362570539224": {
+          "name": "TechLiner Grid -- Brass (Acid Washed) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/techliner-grid-brass-acid-washed",
+          "available": true,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "TechLiner Grid -- Brass (Acid Washed)",
+          "product_url": "https://ti2design.com/products/techliner-grid-brass-acid-washed",
+          "listed_at": "2022-03-31T20:34:09-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "43675908374744": {
+          "name": "TechLiner Grid -- Brass (Acid Washed) – Super Shorty 4.0\" (Pilot G2 Mini)",
+          "url": "https://ti2design.com/products/techliner-grid-brass-acid-washed",
+          "available": false,
+          "price": {
+            "amount": 114,
+            "currency": "USD"
+          },
+          "product": "TechLiner Grid -- Brass (Acid Washed)",
+          "product_url": "https://ti2design.com/products/techliner-grid-brass-acid-washed",
+          "listed_at": "2022-03-31T20:34:09-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "43807713722584": {
+          "name": "TechLiner Grid -- Copper (Acid Washed) – Regular 5.75\" (Pilot G2)",
+          "url": "https://ti2design.com/products/techliner-grid-copper-acid-washed",
+          "available": false,
+          "price": {
+            "amount": 124,
+            "currency": "USD"
+          },
+          "product": "TechLiner Grid -- Copper (Acid Washed)",
+          "product_url": "https://ti2design.com/products/techliner-grid-copper-acid-washed",
+          "listed_at": "2022-03-31T20:34:14-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "42362265043160": {
+          "name": "TechLiner Grid -- Copper (Acid Washed) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/techliner-grid-copper-acid-washed",
+          "available": true,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "TechLiner Grid -- Copper (Acid Washed)",
+          "product_url": "https://ti2design.com/products/techliner-grid-copper-acid-washed",
+          "listed_at": "2022-03-31T20:34:14-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "50409991635160": {
+          "name": "TechLiner Grid -- Copper (Acid Washed) – Super Shorty 4.0\" (Pilot G2 Mini)",
+          "url": "https://ti2design.com/products/techliner-grid-copper-acid-washed",
+          "available": false,
+          "price": {
+            "amount": 114,
+            "currency": "USD"
+          },
+          "product": "TechLiner Grid -- Copper (Acid Washed)",
+          "product_url": "https://ti2design.com/products/techliner-grid-copper-acid-washed",
+          "listed_at": "2022-03-31T20:34:14-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "42361703432408": {
+          "name": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled) – Regular 5.75\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
+          "available": true,
+          "price": {
+            "amount": 124,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
+          "listed_at": "2022-03-31T20:34:15-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "42361675251928": {
+          "name": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
+          "available": true,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
+          "listed_at": "2022-03-31T20:34:15-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        },
+        "42361675317464": {
+          "name": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled) – Super Shorty 4.0\" (Pilot G2 Mini)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
+          "available": false,
+          "price": {
+            "amount": 114,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
+          "listed_at": "2022-03-31T20:34:15-10:00",
+          "first_seen": "2026-12-12T06:37:42.184Z",
+          "baseline": true
+        }
+      }
+    },
+    "oz-long-john": {
+      "baselined_at": "2026-12-12T06:37:42.472Z",
+      "checked_at": "2026-12-12T06:37:42.472Z",
+      "products": {
+        "43287109599345": {
+          "name": "\"Long John\" Titanium Pen, Diamond Pattern Laser Grip, Stonewashed Finish",
+          "url": "https://ozmachinecompany.com/products/oz-machine-company-long-john-titanium-pen-stonewashed-finish-copy",
+          "available": false,
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "\"Long John\" Titanium Pen, Diamond Pattern Laser Grip, Stonewashed Finish",
+          "product_url": "https://ozmachinecompany.com/products/oz-machine-company-long-john-titanium-pen-stonewashed-finish-copy",
+          "listed_at": "2026-12-06T20:00:01-05:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "48959952683121": {
+          "name": "\"Long John\" Titanium Pen, Diamond Pattern Laser Grip, Fade Ano",
+          "url": "https://ozmachinecompany.com/products/long-john-titanium-pen-diamond-pattern-laser-grip-stonewashed-finish-copy",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "\"Long John\" Titanium Pen, Diamond Pattern Laser Grip, Fade Ano",
+          "product_url": "https://ozmachinecompany.com/products/long-john-titanium-pen-diamond-pattern-laser-grip-stonewashed-finish-copy",
+          "listed_at": "2026-12-06T20:00:01-05:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "48959958417521": {
+          "name": "\"Long John\" Titanium Pen, Diamond Pattern Laser Grip, Fade Ano",
+          "url": "https://ozmachinecompany.com/products/long-john-titanium-pen-diamond-pattern-laser-grip-fade-ano-copy",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "\"Long John\" Titanium Pen, Diamond Pattern Laser Grip, Fade Ano",
+          "product_url": "https://ozmachinecompany.com/products/long-john-titanium-pen-diamond-pattern-laser-grip-fade-ano-copy",
+          "listed_at": "2026-09-25T15:00:07-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "40497334878321": {
+          "name": "OZ Machine Company \"Long John\" Titanium Pen, Stonewashed Finish",
+          "url": "https://ozmachinecompany.com/products/no-grip-stonewashed-long-john",
+          "available": false,
+          "price": {
+            "amount": 120,
+            "currency": "USD"
+          },
+          "product": "OZ Machine Company \"Long John\" Titanium Pen, Stonewashed Finish",
+          "product_url": "https://ozmachinecompany.com/products/no-grip-stonewashed-long-john",
+          "listed_at": "2026-09-25T15:00:06-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "42692411097201": {
+          "name": "OZ \"Long John\" Titanium Pen, Green/Bronze with Stonewashed Accents",
+          "url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-green-bronze-with-stonewashed-accents",
+          "available": false,
+          "price": {
+            "amount": 130,
+            "currency": "USD"
+          },
+          "product": "OZ \"Long John\" Titanium Pen, Green/Bronze with Stonewashed Accents",
+          "product_url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-green-bronze-with-stonewashed-accents",
+          "listed_at": "2025-10-29T14:54:49-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "42692432789617": {
+          "name": "OZ \"Long John\" Titanium Pen, Fade Anodized with Stonewashed Accents",
+          "url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-fade-anodized-with-stonewashed-accents-copy",
+          "available": false,
+          "price": {
+            "amount": 130,
+            "currency": "USD"
+          },
+          "product": "OZ \"Long John\" Titanium Pen, Fade Anodized with Stonewashed Accents",
+          "product_url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-fade-anodized-with-stonewashed-accents-copy",
+          "listed_at": "2025-10-29T15:11:09-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "42692420763761": {
+          "name": "OZ \"Long John\" Titanium Pen, Gold/Bronze with Stonewashed Accents",
+          "url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-gold-bronze-with-stonewashed-accents",
+          "available": false,
+          "price": {
+            "amount": 130,
+            "currency": "USD"
+          },
+          "product": "OZ \"Long John\" Titanium Pen, Gold/Bronze with Stonewashed Accents",
+          "product_url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-gold-bronze-with-stonewashed-accents",
+          "listed_at": "2025-10-29T14:58:51-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "42692423549041": {
+          "name": "OZ \"Long John\" Titanium Pen, Ice Blue/Blue with Stonewashed Accents",
+          "url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-ice-blue-blue-with-stonewashed-accents-copy",
+          "available": false,
+          "price": {
+            "amount": 130,
+            "currency": "USD"
+          },
+          "product": "OZ \"Long John\" Titanium Pen, Ice Blue/Blue with Stonewashed Accents",
+          "product_url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-ice-blue-blue-with-stonewashed-accents-copy",
+          "listed_at": "2025-10-29T15:01:49-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "42692528734321": {
+          "name": "OZ \"Long John\" Titanium Pen, Dark Stonewashed with Stonewashed Accents",
+          "url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-dark-stonewashed-with-stonewashed-accents",
+          "available": false,
+          "price": {
+            "amount": 120,
+            "currency": "USD"
+          },
+          "product": "OZ \"Long John\" Titanium Pen, Dark Stonewashed with Stonewashed Accents",
+          "product_url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-dark-stonewashed-with-stonewashed-accents",
+          "listed_at": "2025-10-29T15:23:37-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "42121973530737": {
+          "name": "OZ \"Long John\" Titanium Pen, \"Mermaid\" Fade Anodized Body with Raw Stonewashed and Satin Accents",
+          "url": "https://ozmachinecompany.com/products/copy",
+          "available": false,
+          "price": {
+            "amount": 130,
+            "currency": "USD"
+          },
+          "product": "OZ \"Long John\" Titanium Pen, \"Mermaid\" Fade Anodized Body with Raw Stonewashed and Satin Accents",
+          "product_url": "https://ozmachinecompany.com/products/copy",
+          "listed_at": "2025-06-12T13:10:35-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "42122025959537": {
+          "name": "OZ \"Long John\" Titanium Pen, Distressed \"Graphite\" Body with Raw Stonewashed and Satin Accents",
+          "url": "https://ozmachinecompany.com/products/copy-1",
+          "available": false,
+          "price": {
+            "amount": 120,
+            "currency": "USD"
+          },
+          "product": "OZ \"Long John\" Titanium Pen, Distressed \"Graphite\" Body with Raw Stonewashed and Satin Accents",
+          "product_url": "https://ozmachinecompany.com/products/copy-1",
+          "listed_at": "2025-06-12T13:24:49-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "43287110516849": {
+          "name": "\"Long John\" Titanium Pen, Fade Anodized Smooth Body",
+          "url": "https://ozmachinecompany.com/products/long-john-titanium-pen-diamond-laser-grip-stonewashed-finish-copy",
+          "available": false,
+          "price": {
+            "amount": 140,
+            "currency": "USD"
+          },
+          "product": "\"Long John\" Titanium Pen, Fade Anodized Smooth Body",
+          "product_url": "https://ozmachinecompany.com/products/long-john-titanium-pen-diamond-laser-grip-stonewashed-finish-copy",
+          "listed_at": "2026-05-31T20:00:05-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "42121854550129": {
+          "name": "OZ \"Long John\" Titanium Pen with Satin Body",
+          "url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-with-satin-body",
+          "available": false,
+          "price": {
+            "amount": 120,
+            "currency": "USD"
+          },
+          "product": "OZ \"Long John\" Titanium Pen with Satin Body",
+          "product_url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-with-satin-body",
+          "listed_at": "2025-06-12T12:08:50-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "42216178614385": {
+          "name": "OZ \"Long John\" Titanium Pen, Green and Bronze Anodizing",
+          "url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-green-and-bronze-anodizing",
+          "available": false,
+          "price": {
+            "amount": 130,
+            "currency": "USD"
+          },
+          "product": "OZ \"Long John\" Titanium Pen, Green and Bronze Anodizing",
+          "product_url": "https://ozmachinecompany.com/products/oz-long-john-titanium-pen-green-and-bronze-anodizing",
+          "listed_at": "2025-07-25T12:01:13-04:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "71467262410865": {
+          "name": "\"Long John\" Titanium Pen, Diamond Pattern Laser Grip, Blue Fade Ano",
+          "url": "https://ozmachinecompany.com/products/long-john-titanium-pen-diamond-pattern-laser-grip-blue-fade-ano",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "\"Long John\" Titanium Pen, Diamond Pattern Laser Grip, Blue Fade Ano",
+          "product_url": "https://ozmachinecompany.com/products/long-john-titanium-pen-diamond-pattern-laser-grip-blue-fade-ano",
+          "listed_at": "2026-12-06T20:00:02-05:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        },
+        "71467264606321": {
+          "name": "\"Long John\" Titanium Pen, Diamond Pattern Laser Grip, Yellow Gold Ano",
+          "url": "https://ozmachinecompany.com/products/long-john-titanium-pen-diamond-pattern-laser-grip-gold-ano",
+          "available": false,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "\"Long John\" Titanium Pen, Diamond Pattern Laser Grip, Yellow Gold Ano",
+          "product_url": "https://ozmachinecompany.com/products/long-john-titanium-pen-diamond-pattern-laser-grip-gold-ano",
+          "listed_at": "2026-12-06T20:00:03-05:00",
+          "first_seen": "2026-12-12T06:37:42.472Z",
+          "baseline": true
+        }
+      }
+    },
+    "oz-little-john": {
+      "baselined_at": "2026-12-12T06:37:42.587Z",
+      "checked_at": "2026-12-12T06:37:42.587Z",
+      "products": {
+        "43133044293745": {
+          "name": "OZ \"Little John\" Titanium Pen, Stonewashed Smooth Body",
+          "url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-stonewashed-smooth-body",
+          "available": false,
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "OZ \"Little John\" Titanium Pen, Stonewashed Smooth Body",
+          "product_url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-stonewashed-smooth-body",
+          "listed_at": "2026-04-10T14:13:18-04:00",
+          "first_seen": "2026-12-12T06:37:42.587Z",
+          "baseline": true
+        },
+        "43133086826609": {
+          "name": "OZ \"Little John\" Titanium Pen, Gray Washed Smooth Body",
+          "url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-gray-washed-smooth-body",
+          "available": false,
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "OZ \"Little John\" Titanium Pen, Gray Washed Smooth Body",
+          "product_url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-gray-washed-smooth-body",
+          "listed_at": "2026-04-10T14:18:20-04:00",
+          "first_seen": "2026-12-12T06:37:42.587Z",
+          "baseline": true
+        },
+        "42798845001841": {
+          "name": "OZ \"Little John\" Titanium Pen, Grey Washed Body with Gold Anodized Grips",
+          "url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-grey-wash-body-with-gold-anodized-grips",
+          "available": false,
+          "price": {
+            "amount": 120,
+            "currency": "USD"
+          },
+          "product": "OZ \"Little John\" Titanium Pen, Grey Washed Body with Gold Anodized Grips",
+          "product_url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-grey-wash-body-with-gold-anodized-grips",
+          "listed_at": "2025-11-26T16:55:36-05:00",
+          "first_seen": "2026-12-12T06:37:42.587Z",
+          "baseline": true
+        },
+        "42798852407409": {
+          "name": "OZ \"Little John\" Titanium Pen, Grey Washed Body with Dark Blasted Grips",
+          "url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-grey-washed-body-with-blasted-grips",
+          "available": false,
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "OZ \"Little John\" Titanium Pen, Grey Washed Body with Dark Blasted Grips",
+          "product_url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-grey-washed-body-with-blasted-grips",
+          "listed_at": "2025-11-26T17:03:56-05:00",
+          "first_seen": "2026-12-12T06:37:42.587Z",
+          "baseline": true
+        },
+        "42798896250993": {
+          "name": "OZ \"Little John\" Titanium Pen, Dark Stonewashed Smooth Body",
+          "url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-dark-stonewashed-body-with-oz-logo-grips",
+          "available": false,
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "OZ \"Little John\" Titanium Pen, Dark Stonewashed Smooth Body",
+          "product_url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-dark-stonewashed-body-with-oz-logo-grips",
+          "listed_at": "2025-11-26T17:35:25-05:00",
+          "first_seen": "2026-12-12T06:37:42.587Z",
+          "baseline": true
+        },
+        "41390973878385": {
+          "name": "OZ \"Little John\" Titanium Pen, Satin Body with OZ Logo Grip",
+          "url": "https://ozmachinecompany.com/products/satin-little-john-1",
+          "available": false,
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "OZ \"Little John\" Titanium Pen, Satin Body with OZ Logo Grip",
+          "product_url": "https://ozmachinecompany.com/products/satin-little-john-1",
+          "listed_at": "2024-09-25T11:09:42-04:00",
+          "first_seen": "2026-12-12T06:37:42.587Z",
+          "baseline": true
+        },
+        "42148717756529": {
+          "name": "OZ \"Little John\" Titanium Pen, \"Sunrise\" Fade Anodized Body with Raw Stonewashed and Satin Accents",
+          "url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-sunrise-fade-anodized-body-with-raw-stonewashed-and-satin-accents",
+          "available": false,
+          "price": {
+            "amount": 120,
+            "currency": "USD"
+          },
+          "product": "OZ \"Little John\" Titanium Pen, \"Sunrise\" Fade Anodized Body with Raw Stonewashed and Satin Accents",
+          "product_url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-sunrise-fade-anodized-body-with-raw-stonewashed-and-satin-accents",
+          "listed_at": "2025-06-26T13:32:03-04:00",
+          "first_seen": "2026-12-12T06:37:42.587Z",
+          "baseline": true
+        },
+        "42121910386801": {
+          "name": "OZ \"Little John\" Titanium Pen, \"Graphite\" Body with Raw Stonewashed and Satin Accents",
+          "url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-graphite-body-with-raw-stonewashed-accents",
+          "available": false,
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "OZ \"Little John\" Titanium Pen, \"Graphite\" Body with Raw Stonewashed and Satin Accents",
+          "product_url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-graphite-body-with-raw-stonewashed-accents",
+          "listed_at": "2025-06-12T12:28:05-04:00",
+          "first_seen": "2026-12-12T06:37:42.587Z",
+          "baseline": true
+        },
+        "42121670590577": {
+          "name": "OZ \"Little John\" Titanium Pen, \"Mermaid\" Fade Anodized Body with Raw Stonewashed and Satin Accents",
+          "url": "https://ozmachinecompany.com/products/mermaid-fade-anodized-little-john-titanium-pen-raw-stonewashed-accents-copy",
+          "available": false,
+          "price": {
+            "amount": 120,
+            "currency": "USD"
+          },
+          "product": "OZ \"Little John\" Titanium Pen, \"Mermaid\" Fade Anodized Body with Raw Stonewashed and Satin Accents",
+          "product_url": "https://ozmachinecompany.com/products/mermaid-fade-anodized-little-john-titanium-pen-raw-stonewashed-accents-copy",
+          "listed_at": "2025-06-12T11:01:45-04:00",
+          "first_seen": "2026-12-12T06:37:42.587Z",
+          "baseline": true
+        },
+        "42798863057009": {
+          "name": "OZ \"Little John\" Titanium Pen, Dark Stonewashed Body",
+          "url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-dark-stonewashed-body",
+          "available": false,
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "OZ \"Little John\" Titanium Pen, Dark Stonewashed Body",
+          "product_url": "https://ozmachinecompany.com/products/oz-little-john-titanium-pen-dark-stonewashed-body",
+          "listed_at": "2025-11-26T17:11:19-05:00",
+          "first_seen": "2026-12-12T06:37:42.587Z",
+          "baseline": true
+        }
+      }
     }
   }
 }
