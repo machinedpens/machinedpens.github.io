@@ -126,6 +126,7 @@ async function main() {
       const seenProductIds = new Set();
       let page = 1;
       let fetchError = null;
+      let invalidShape = false;
 
       for (page = 1; page <= 10; page++) {
         const pageUrl = new URL(baseUrl);
@@ -137,8 +138,13 @@ async function main() {
           fetchError = e;
           break;
         }
-        const pageProducts = pageJson?.products || [];
-        if (!Array.isArray(pageProducts) || pageProducts.length === 0) {
+        // allow_empty: treat missing/non-array products as invalid shape (error), not empty
+        if (!Array.isArray(pageJson?.products)) {
+          if (page === 1) invalidShape = true;
+          break;
+        }
+        const pageProducts = pageJson.products;
+        if (pageProducts.length === 0) {
           break;
         }
         for (const p of pageProducts) {
@@ -157,7 +163,8 @@ async function main() {
         errors.push({ watch: watchId, message: fetchError.message });
         continue;
       }
-      if (allProducts.length === 0) {
+      // allow_empty: only error on invalid shape, or truly empty when allow_empty !== true
+      if (invalidShape || (allProducts.length === 0 && watch.check?.allow_empty !== true)) {
         errors.push({ watch: watchId, message: 'Empty or invalid products array' });
         continue;
       }

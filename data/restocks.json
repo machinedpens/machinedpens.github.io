@@ -345,6 +345,21 @@
       "how": "Shopify collection products.json for the Alpha Executive Pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
       "short": "PL",
       "short_label": "PL"
+    },
+    {
+      "id": "machinewise",
+      "maker_slug": "machinewise",
+      "label": "MachineWise",
+      "url": "https://machinewise.com/collections/pen-inventory",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://machinewise.com/collections/pen-inventory/products.json?limit=250",
+        "product_base": "https://machinewise.com",
+        "allow_empty": true
+      },
+      "how": "Shopify collection products.json for the Pen Inventory collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars. The collection may be empty between drops; allow_empty treats an empty collection as 0 in stock instead of an error.",
+      "short": "MW",
+      "short_label": "MW"
     }
   ],
   "stock_now": {
