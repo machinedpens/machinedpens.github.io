@@ -1162,8 +1162,8 @@
       "baselined_at": "2026-12-10T15:51:45.258Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-12T15:00:45.810Z",
-      "in_stock": 45,
+      "changed_at": "2026-12-12T19:30:59.637Z",
+      "in_stock": 44,
       "total": 2652,
       "items": [
         {
@@ -1405,16 +1405,6 @@
           },
           "product": "Eco Brass Bolt Action Pen",
           "product_url": "https://tactileturn.com/products/eco-brass-bolt-action-pen"
-        },
-        {
-          "name": "Roswell – Standard",
-          "url": "https://tactileturn.com/products/roswell",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Roswell",
-          "product_url": "https://tactileturn.com/products/roswell"
         },
         {
           "name": "Slim Side Click Pen – Copper / Standard [5.8\"]",
@@ -4056,8 +4046,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-12T18:45:54.101Z",
-      "in_stock": 45,
+      "changed_at": "2026-12-12T19:30:59.637Z",
+      "in_stock": 43,
       "total": 563,
       "items": [
         {
@@ -4249,26 +4239,6 @@
           },
           "product": "PL-744-X: Clickshift™ \"Mort\"",
           "product_url": "https://magnuspens.com/products/pl-744-x-clickshift™-mort"
-        },
-        {
-          "name": "PL-745-X: Clickshift™ \"Mort\"",
-          "url": "https://magnuspens.com/products/pl-745-x-clickshift™-mort",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-745-X: Clickshift™ \"Mort\"",
-          "product_url": "https://magnuspens.com/products/pl-745-x-clickshift™-mort"
-        },
-        {
-          "name": "PL-746-X: Clickshift™ \"Mort\"",
-          "url": "https://magnuspens.com/products/pl-746-x-clickshift™-mort",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-746-X: Clickshift™ \"Mort\"",
-          "product_url": "https://magnuspens.com/products/pl-746-x-clickshift™-mort"
         },
         {
           "name": "PL-747-X: Clickshift™ \"Mort\" *BLEM*",
@@ -5167,8 +5137,8 @@
       "baselined_at": "2026-12-12T06:36:07.113Z",
       "short": "MW",
       "short_label": "MW",
-      "changed_at": "2026-12-12T19:01:02.705Z",
-      "in_stock": 5,
+      "changed_at": "2026-12-12T19:30:59.637Z",
+      "in_stock": 4,
       "total": 5,
       "items": [
         {
@@ -5200,16 +5170,6 @@
           },
           "product": "ROTA 0505 - Pencil",
           "product_url": "https://machinewise.com/products/rota-0505-pencil"
-        },
-        {
-          "name": "ROTA 0525 - Twist",
-          "url": "https://machinewise.com/products/rota-0525-twist",
-          "price": {
-            "amount": 300,
-            "currency": "USD"
-          },
-          "product": "ROTA 0525 - Twist",
-          "product_url": "https://machinewise.com/products/rota-0525-twist"
         },
         {
           "name": "ROTA 0532 - Twist",
@@ -23959,6 +23919,72 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-machinewise-45669305319483-20261212T193030",
+      "type": "sold_out",
+      "maker_slug": "machinewise",
+      "watch_id": "machinewise",
+      "product_name": "ROTA 0525 - Twist",
+      "product_url": "https://machinewise.com/products/rota-0525-twist",
+      "detected_at": "2026-12-12T19:30:30.642Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://machinewise.com/collections/pen-inventory",
+      "product": "ROTA 0525 - Twist",
+      "in_stock_since": "2026-12-12T19:00:03.000Z",
+      "sold_out_in_ms": 1827642
+    },
+    {
+      "id": "soldout-magnus-pens-72295663960317-20261212T193028",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-746-X: Clickshift™ \"Mort\"",
+      "product_url": "https://magnuspens.com/products/pl-746-x-clickshift™-mort",
+      "detected_at": "2026-12-12T19:30:28.803Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-746-X: Clickshift™ \"Mort\"",
+      "in_stock_since": "2026-12-12T18:01:25.000Z",
+      "sold_out_in_ms": 5343803
+    },
+    {
+      "id": "soldout-magnus-pens-72295654097149-20261212T193028",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-745-X: Clickshift™ \"Mort\"",
+      "product_url": "https://magnuspens.com/products/pl-745-x-clickshift™-mort",
+      "detected_at": "2026-12-12T19:30:28.803Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-745-X: Clickshift™ \"Mort\"",
+      "in_stock_since": "2026-12-12T18:01:26.000Z",
+      "sold_out_in_ms": 5342803
+    },
+    {
+      "id": "soldout-tactile-turn-54155208524144-20261212T193026",
+      "type": "sold_out",
+      "maker_slug": "tactile-turn",
+      "watch_id": "tactile-turn",
+      "product_name": "Roswell – Standard",
+      "product_url": "https://tactileturn.com/products/roswell",
+      "detected_at": "2026-12-12T19:30:26.103Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "product": "Roswell"
+    },
     {
       "id": "new-machinewise-45669207834683-20261212T190034",
       "type": "new",

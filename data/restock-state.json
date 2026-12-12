@@ -8126,7 +8126,7 @@
     },
     "tactile-turn": {
       "baselined_at": "2026-12-10T15:51:45.258Z",
-      "checked_at": "2026-12-12T15:00:32.353Z",
+      "checked_at": "2026-12-12T19:30:26.103Z",
       "products": {
         "68975023358320": {
           "name": "Titanium Nitride + DLC Switch Pen",
@@ -10063,7 +10063,7 @@
         "54155208524144": {
           "name": "Roswell – Standard",
           "url": "https://tactileturn.com/products/roswell",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 149,
             "currency": "USD"
@@ -52998,7 +52998,7 @@
     },
     "magnus-pens": {
       "baselined_at": "2026-12-10T21:32:04.740Z",
-      "checked_at": "2026-12-12T18:45:24.407Z",
+      "checked_at": "2026-12-12T19:30:28.803Z",
       "products": {
         "72280706056445": {
           "name": "PL-753-X: Clickshift™ \"Mort\"",
@@ -60700,7 +60700,7 @@
         "72295654097149": {
           "name": "PL-745-X: Clickshift™ \"Mort\"",
           "url": "https://magnuspens.com/products/pl-745-x-clickshift™-mort",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 377,
             "currency": "USD"
@@ -60708,13 +60708,12 @@
           "product": "PL-745-X: Clickshift™ \"Mort\"",
           "product_url": "https://magnuspens.com/products/pl-745-x-clickshift™-mort",
           "listed_at": "2026-12-13T07:01:26+13:00",
-          "first_seen": "2026-12-12T18:15:26.583Z",
-          "in_stock_since": "2026-12-12T18:01:26.000Z"
+          "first_seen": "2026-12-12T18:15:26.583Z"
         },
         "72295663960317": {
           "name": "PL-746-X: Clickshift™ \"Mort\"",
           "url": "https://magnuspens.com/products/pl-746-x-clickshift™-mort",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 377,
             "currency": "USD"
@@ -60722,8 +60721,7 @@
           "product": "PL-746-X: Clickshift™ \"Mort\"",
           "product_url": "https://magnuspens.com/products/pl-746-x-clickshift™-mort",
           "listed_at": "2026-12-13T07:01:25+13:00",
-          "first_seen": "2026-12-12T18:15:26.583Z",
-          "in_stock_since": "2026-12-12T18:01:25.000Z"
+          "first_seen": "2026-12-12T18:15:26.583Z"
         },
         "72295708197117": {
           "name": "PL-756-X: Clickshift™ \"Mort\" *BLEM*",
@@ -65348,7 +65346,7 @@
     },
     "machinewise": {
       "baselined_at": "2026-12-12T06:36:07.113Z",
-      "checked_at": "2026-12-12T19:00:34.493Z",
+      "checked_at": "2026-12-12T19:30:30.642Z",
       "products": {
         "45669340839995": {
           "name": "ROTA 0532 - Twist",
@@ -65367,7 +65365,7 @@
         "45669305319483": {
           "name": "ROTA 0525 - Twist",
           "url": "https://machinewise.com/products/rota-0525-twist",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 300,
             "currency": "USD"
@@ -65375,8 +65373,7 @@
           "product": "ROTA 0525 - Twist",
           "product_url": "https://machinewise.com/products/rota-0525-twist",
           "listed_at": "2026-12-12T12:00:03-07:00",
-          "first_seen": "2026-12-12T19:00:34.493Z",
-          "in_stock_since": "2026-12-12T19:00:03.000Z"
+          "first_seen": "2026-12-12T19:00:34.493Z"
         },
         "45669249548347": {
           "name": "ROTA 0505 - Pencil",
