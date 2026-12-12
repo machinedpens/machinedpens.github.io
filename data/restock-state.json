@@ -48149,7 +48149,7 @@
     },
     "modern-fuel": {
       "baselined_at": "2026-12-10T15:51:46.283Z",
-      "checked_at": "2026-12-12T03:15:22.142Z",
+      "checked_at": "2026-12-12T03:45:24.182Z",
       "products": {
         "56178552471843": {
           "name": "Titanium Damascus Fountain Pen, Stainless Clip",
@@ -48224,7 +48224,7 @@
         "56178551783715": {
           "name": "Fluted Zirconium Bolt Action Pen – Mokume / Regular",
           "url": "https://modernfuel.com/products/fluted-zirconium-bolt-action-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 249,
             "currency": "USD"

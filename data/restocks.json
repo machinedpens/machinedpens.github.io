@@ -2102,8 +2102,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-12T03:00:34.635Z",
-      "in_stock": 51,
+      "changed_at": "2026-12-12T03:45:25.785Z",
+      "in_stock": 50,
       "total": 169,
       "items": [
         {
@@ -2385,16 +2385,6 @@
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition"
-        },
-        {
-          "name": "Fluted Zirconium Bolt Action Pen – Mokume / Regular",
-          "url": "https://modernfuel.com/products/fluted-zirconium-bolt-action-pen",
-          "price": {
-            "amount": 249,
-            "currency": "USD"
-          },
-          "product": "Fluted Zirconium Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/fluted-zirconium-bolt-action-pen"
         },
         {
           "name": "Fountain Pen – Stainless",
@@ -3699,6 +3689,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-modern-fuel-56178551783715-20261212T034524",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Fluted Zirconium Bolt Action Pen – Mokume / Regular",
+      "product_url": "https://modernfuel.com/products/fluted-zirconium-bolt-action-pen",
+      "detected_at": "2026-12-12T03:45:24.182Z",
+      "price": {
+        "amount": 249,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Fluted Zirconium Bolt Action Pen"
+    },
     {
       "id": "soldout-billetspin-fusion-6a8da74a0a85fb63b4129347-20261212T010035",
       "type": "sold_out",
