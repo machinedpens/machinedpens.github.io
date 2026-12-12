@@ -310,6 +310,41 @@
       "how": "Shopify collection products.json for the Tuff Pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
       "short": "TW",
       "short_label": "TW"
+    },
+    {
+      "id": "ensso",
+      "maker_slug": "ensso",
+      "label": "Ensso",
+      "url": "https://www.ensso.com/collections/frontpage",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.ensso.com/collections/frontpage/products.json?limit=250",
+        "product_base": "https://www.ensso.com"
+      },
+      "how": "Shopify collection products.json for the Frontpage collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "ENS",
+      "short_label": "ENS",
+      "exclude": [
+        "nibs for",
+        "optional clip",
+        "silicone seals",
+        "replacement pin",
+        "replacement parts"
+      ]
+    },
+    {
+      "id": "prometheus-writes",
+      "maker_slug": "prometheus-writes",
+      "label": "Prometheus Lights",
+      "url": "https://darksucks.com/collections/alpha-executive-pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://darksucks.com/collections/alpha-executive-pens/products.json?limit=250",
+        "product_base": "https://darksucks.com"
+      },
+      "how": "Shopify collection products.json for the Alpha Executive Pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "PL",
+      "short_label": "PL"
     }
   ],
   "stock_now": {
