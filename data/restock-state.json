@@ -60547,7 +60547,7 @@
     },
     "everyday-karas": {
       "baselined_at": "2026-12-12T03:56:41.454Z",
-      "checked_at": "2026-12-12T03:56:41.454Z",
+      "checked_at": "2026-12-12T15:45:25.133Z",
       "products": {
         "68128746569977": {
           "name": "Difference Engine basik.000 Cerakote Limited Release",
@@ -60616,7 +60616,7 @@
         "67534894235897": {
           "name": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release",
           "url": "https://everydaykaras.com/products/ominious-orange-hallows-eve-basik-000-cerakote-limited-release",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 85,
             "currency": "USD"

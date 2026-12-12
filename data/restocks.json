@@ -4214,8 +4214,8 @@
       "baselined_at": "2026-12-12T03:56:41.454Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-12T03:56:41.897Z",
-      "in_stock": 19,
+      "changed_at": "2026-12-12T15:45:50.780Z",
+      "in_stock": 18,
       "total": 24,
       "items": [
         {
@@ -4341,16 +4341,6 @@
           },
           "product": "Difference Engine basik.000 Cerakote Limited Release",
           "product_url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release"
-        },
-        {
-          "name": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release",
-          "url": "https://everydaykaras.com/products/ominious-orange-hallows-eve-basik-000-cerakote-limited-release",
-          "price": {
-            "amount": 85,
-            "currency": "USD"
-          },
-          "product": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release",
-          "product_url": "https://everydaykaras.com/products/ominious-orange-hallows-eve-basik-000-cerakote-limited-release"
         },
         {
           "name": "Prospector COMPAKT.002 ballpoint pen",
@@ -17783,6 +17773,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-everyday-karas-67534894235897-20261212T154525",
+      "type": "sold_out",
+      "maker_slug": "everyday-karas",
+      "watch_id": "everyday-karas",
+      "product_name": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release",
+      "product_url": "https://everydaykaras.com/products/ominious-orange-hallows-eve-basik-000-cerakote-limited-release",
+      "detected_at": "2026-12-12T15:45:25.133Z",
+      "price": {
+        "amount": 85,
+        "currency": "USD"
+      },
+      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+      "product": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release"
+    },
     {
       "id": "soldout-tactile-turn-67657611641200-20261212T150032",
       "type": "sold_out",
