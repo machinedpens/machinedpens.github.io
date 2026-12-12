@@ -258,7 +258,12 @@
       "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
       "short": "EK",
       "short_label": "EK",
-      "exclude": ["holder", "parts kit", "pry", "ti-key"]
+      "exclude": [
+        "holder",
+        "parts kit",
+        "pry",
+        "ti-key"
+      ]
     },
     {
       "id": "og-brad",
@@ -287,7 +292,10 @@
       "how": "Shopify collection products.json for the Currently Available (Design Catalog) collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
       "short": "AUT",
       "short_label": "AUT",
-      "exclude": ["pen tray", "pen clips"]
+      "exclude": [
+        "pen tray",
+        "pen clips"
+      ]
     }
   ],
   "stock_now": {
@@ -3730,6 +3738,248 @@
           "product_url": "https://magnuspens.com/products/pl-796-w-bolty-grip-fine-golf"
         }
       ]
+    },
+    "everyday-karas": {
+      "label": "Everyday Karas",
+      "maker_slug": "everyday-karas",
+      "url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+      "baselined_at": "2026-12-12T03:56:41.454Z",
+      "short": "EK",
+      "short_label": "EK",
+      "changed_at": "2026-12-12T03:56:41.897Z",
+      "in_stock": 19,
+      "total": 24,
+      "items": [
+        {
+          "name": "Autumn Breeze basik.000 Cerakote Limited Release",
+          "url": "https://everydaykaras.com/products/autumn-breeze-basik-000-cerakote-limited-release",
+          "price": {
+            "amount": 80,
+            "currency": "USD"
+          },
+          "product": "Autumn Breeze basik.000 Cerakote Limited Release",
+          "product_url": "https://everydaykaras.com/products/autumn-breeze-basik-000-cerakote-limited-release"
+        },
+        {
+          "name": "basik.001 rollerball pen",
+          "url": "https://everydaykaras.com/products/basik-001-rollerball-pen",
+          "price": {
+            "amount": 26.1,
+            "currency": "USD"
+          },
+          "product": "basik.001 rollerball pen",
+          "product_url": "https://everydaykaras.com/products/basik-001-rollerball-pen"
+        },
+        {
+          "name": "basik.001+COMPAKT.bxx1 Bundle",
+          "url": "https://everydaykaras.com/products/xx1-bundle",
+          "price": null,
+          "product": "basik.001+COMPAKT.bxx1 Bundle",
+          "product_url": "https://everydaykaras.com/products/xx1-bundle"
+        },
+        {
+          "name": "basik.003 rollerball pen",
+          "url": "https://everydaykaras.com/products/basik-003-rollerball-pen",
+          "price": {
+            "amount": 29,
+            "currency": "USD"
+          },
+          "product": "basik.003 rollerball pen",
+          "product_url": "https://everydaykaras.com/products/basik-003-rollerball-pen"
+        },
+        {
+          "name": "basik.009 rollerball pen",
+          "url": "https://everydaykaras.com/products/basik-009-rollerball-pen",
+          "price": {
+            "amount": 26.1,
+            "currency": "USD"
+          },
+          "product": "basik.009 rollerball pen",
+          "product_url": "https://everydaykaras.com/products/basik-009-rollerball-pen"
+        },
+        {
+          "name": "basik.009+COMPAKT.bxx9 Bundle",
+          "url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle",
+          "price": null,
+          "product": "basik.009+COMPAKT.bxx9 Bundle",
+          "product_url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle"
+        },
+        {
+          "name": "Boy Wonder COMPAKT.002 ballpoint pen",
+          "url": "https://everydaykaras.com/products/boy-wonder-compakt-002-ballpoint-pen",
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Boy Wonder COMPAKT.002 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/boy-wonder-compakt-002-ballpoint-pen"
+        },
+        {
+          "name": "Caped Crusader basik.003 Cerakote Limited Edition",
+          "url": "https://everydaykaras.com/products/caped-crusader-basik-003-cerakote-release",
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Caped Crusader basik.003 Cerakote Limited Edition",
+          "product_url": "https://everydaykaras.com/products/caped-crusader-basik-003-cerakote-release"
+        },
+        {
+          "name": "COMPAKT.001 ballpoint pen",
+          "url": "https://everydaykaras.com/products/cmpkt_001_alum",
+          "price": {
+            "amount": 29,
+            "currency": "USD"
+          },
+          "product": "COMPAKT.001 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/cmpkt_001_alum"
+        },
+        {
+          "name": "COMPAKT.002 ballpoint pen",
+          "url": "https://everydaykaras.com/products/dafsde2-938dn",
+          "price": {
+            "amount": 29,
+            "currency": "USD"
+          },
+          "product": "COMPAKT.002 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/dafsde2-938dn"
+        },
+        {
+          "name": "COMPAKT.bxx1 limited release",
+          "url": "https://everydaykaras.com/products/compakt-bxx1-limited-release",
+          "price": {
+            "amount": 26.1,
+            "currency": "USD"
+          },
+          "product": "COMPAKT.bxx1 limited release",
+          "product_url": "https://everydaykaras.com/products/compakt-bxx1-limited-release"
+        },
+        {
+          "name": "COMPAKT.bxx9 limited release",
+          "url": "https://everydaykaras.com/products/compakt-bxx9-limited-release",
+          "price": {
+            "amount": 26.1,
+            "currency": "USD"
+          },
+          "product": "COMPAKT.bxx9 limited release",
+          "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release"
+        },
+        {
+          "name": "Difference Engine basik.000 Cerakote Limited Release",
+          "url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release",
+          "price": {
+            "amount": 80,
+            "currency": "USD"
+          },
+          "product": "Difference Engine basik.000 Cerakote Limited Release",
+          "product_url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release"
+        },
+        {
+          "name": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release",
+          "url": "https://everydaykaras.com/products/ominious-orange-hallows-eve-basik-000-cerakote-limited-release",
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release",
+          "product_url": "https://everydaykaras.com/products/ominious-orange-hallows-eve-basik-000-cerakote-limited-release"
+        },
+        {
+          "name": "Prospector COMPAKT.002 ballpoint pen",
+          "url": "https://everydaykaras.com/products/prospector-compakt-002-ballpoint-pen",
+          "price": {
+            "amount": 42,
+            "currency": "USD"
+          },
+          "product": "Prospector COMPAKT.002 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/prospector-compakt-002-ballpoint-pen"
+        },
+        {
+          "name": "Prospector COMPAKT.003 ballpoint pen",
+          "url": "https://everydaykaras.com/products/prospector-compakt-003-ballpoint-pen",
+          "price": {
+            "amount": 42,
+            "currency": "USD"
+          },
+          "product": "Prospector COMPAKT.003 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/prospector-compakt-003-ballpoint-pen"
+        },
+        {
+          "name": "tactical turkey basik.cstm rollerball pen limited edition",
+          "url": "https://everydaykaras.com/products/tactical-turkey-basik-cstm-rollerball-pen-limited-edition",
+          "price": {
+            "amount": 41,
+            "currency": "USD"
+          },
+          "product": "tactical turkey basik.cstm rollerball pen limited edition",
+          "product_url": "https://everydaykaras.com/products/tactical-turkey-basik-cstm-rollerball-pen-limited-edition"
+        },
+        {
+          "name": "tactical turkey COMPAKT.003a rollerball pen limited edition",
+          "url": "https://everydaykaras.com/products/tactical-turkey-compakt-003-rollerball-pen-limited-edition",
+          "price": {
+            "amount": 41,
+            "currency": "USD"
+          },
+          "product": "tactical turkey COMPAKT.003a rollerball pen limited edition",
+          "product_url": "https://everydaykaras.com/products/tactical-turkey-compakt-003-rollerball-pen-limited-edition"
+        },
+        {
+          "name": "Zombie Green Hallow's Eve basik.000 Cerakote Limited Release",
+          "url": "https://everydaykaras.com/products/green-hallows-eve-basik-000-cerakote-limited-release",
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Zombie Green Hallow's Eve basik.000 Cerakote Limited Release",
+          "product_url": "https://everydaykaras.com/products/green-hallows-eve-basik-000-cerakote-limited-release"
+        }
+      ]
+    },
+    "og-brad": {
+      "label": "OG Brad",
+      "maker_slug": "og-brad",
+      "url": "https://ogbrad.com/collections/all?sort_by=created-descending",
+      "baselined_at": "2026-12-12T03:56:41.657Z",
+      "short": "OGB",
+      "short_label": "OGB",
+      "changed_at": "2026-12-12T03:56:41.897Z",
+      "in_stock": 2,
+      "total": 54,
+      "items": [
+        {
+          "name": "BG 2.1 – Machined Finish",
+          "url": "https://ogbrad.com/products/bg-2-1",
+          "price": {
+            "amount": 65,
+            "currency": "USD"
+          },
+          "product": "BG 2.1",
+          "product_url": "https://ogbrad.com/products/bg-2-1"
+        },
+        {
+          "name": "My Personal TK FLIP",
+          "url": "https://ogbrad.com/products/my-personal-tk-flip-1",
+          "price": {
+            "amount": 2990,
+            "currency": "USD"
+          },
+          "product": "My Personal TK FLIP",
+          "product_url": "https://ogbrad.com/products/my-personal-tk-flip-1"
+        }
+      ]
+    },
+    "autmog": {
+      "label": "Autmog",
+      "maker_slug": "autmog",
+      "url": "https://www.autmog.com/collections/currently-available",
+      "baselined_at": "2026-12-12T03:56:41.867Z",
+      "short": "AUT",
+      "short_label": "AUT",
+      "changed_at": "2026-12-12T03:56:41.897Z",
+      "in_stock": 0,
+      "total": 149,
+      "items": []
     }
   },
   "restocks": [

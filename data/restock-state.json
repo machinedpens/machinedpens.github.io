@@ -60544,6 +60544,3193 @@
           "baseline": true
         }
       }
+    },
+    "everyday-karas": {
+      "baselined_at": "2026-12-12T03:56:41.454Z",
+      "checked_at": "2026-12-12T03:56:41.454Z",
+      "products": {
+        "68128746569977": {
+          "name": "Difference Engine basik.000 Cerakote Limited Release",
+          "url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release",
+          "available": true,
+          "price": {
+            "amount": 80,
+            "currency": "USD"
+          },
+          "product": "Difference Engine basik.000 Cerakote Limited Release",
+          "product_url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release",
+          "listed_at": "2026-12-11T12:26:58-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "68105947218169": {
+          "name": "basik.009+COMPAKT.bxx9 Bundle",
+          "url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle",
+          "available": true,
+          "price": null,
+          "product": "basik.009+COMPAKT.bxx9 Bundle",
+          "product_url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle",
+          "listed_at": "2026-12-10T13:51:13-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "49066886365433": {
+          "name": "basik.001+COMPAKT.bxx1 Bundle",
+          "url": "https://everydaykaras.com/products/xx1-bundle",
+          "available": true,
+          "price": null,
+          "product": "basik.001+COMPAKT.bxx1 Bundle",
+          "product_url": "https://everydaykaras.com/products/xx1-bundle",
+          "listed_at": "2026-12-10T13:45:53-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "68105711223033": {
+          "name": "COMPAKT.bxx1 limited release",
+          "url": "https://everydaykaras.com/products/compakt-bxx1-limited-release",
+          "available": true,
+          "price": {
+            "amount": 26.1,
+            "currency": "USD"
+          },
+          "product": "COMPAKT.bxx1 limited release",
+          "product_url": "https://everydaykaras.com/products/compakt-bxx1-limited-release",
+          "listed_at": "2026-12-10T13:34:14-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "68105796026617": {
+          "name": "COMPAKT.bxx9 limited release",
+          "url": "https://everydaykaras.com/products/compakt-bxx9-limited-release",
+          "available": true,
+          "price": {
+            "amount": 26.1,
+            "currency": "USD"
+          },
+          "product": "COMPAKT.bxx9 limited release",
+          "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release",
+          "listed_at": "2026-12-10T13:34:03-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67534894235897": {
+          "name": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release",
+          "url": "https://everydaykaras.com/products/ominious-orange-hallows-eve-basik-000-cerakote-limited-release",
+          "available": true,
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release",
+          "product_url": "https://everydaykaras.com/products/ominious-orange-hallows-eve-basik-000-cerakote-limited-release",
+          "listed_at": "2026-12-09T12:15:09-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67261755490553": {
+          "name": "Blackout COMPAKT.003 ballpoint pen",
+          "url": "https://everydaykaras.com/products/blackout-compakt-003-ballpoint-pen",
+          "available": false,
+          "price": {
+            "amount": 35,
+            "currency": "USD"
+          },
+          "product": "Blackout COMPAKT.003 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/blackout-compakt-003-ballpoint-pen",
+          "listed_at": "2026-12-09T12:13:26-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67261752639737": {
+          "name": "Blackout COMPAKT.002 ballpoint pen",
+          "url": "https://everydaykaras.com/products/blackout-compakt-002-ballpoint-pen",
+          "available": false,
+          "price": {
+            "amount": 35,
+            "currency": "USD"
+          },
+          "product": "Blackout COMPAKT.002 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/blackout-compakt-002-ballpoint-pen",
+          "listed_at": "2026-12-09T12:13:25-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67261796417785": {
+          "name": "Blackout basik.009 rollerball pen",
+          "url": "https://everydaykaras.com/products/blackout-basik-009-rollerball-pen",
+          "available": false,
+          "price": {
+            "amount": 35,
+            "currency": "USD"
+          },
+          "product": "Blackout basik.009 rollerball pen",
+          "product_url": "https://everydaykaras.com/products/blackout-basik-009-rollerball-pen",
+          "listed_at": "2026-12-09T12:12:57-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67673801752825": {
+          "name": "Prospector basik.009 rollerball pen",
+          "url": "https://everydaykaras.com/products/prospector-basik-009-rollerball-pen",
+          "available": false,
+          "price": {
+            "amount": 42,
+            "currency": "USD"
+          },
+          "product": "Prospector basik.009 rollerball pen",
+          "product_url": "https://everydaykaras.com/products/prospector-basik-009-rollerball-pen",
+          "listed_at": "2026-12-09T12:12:29-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67900854370553": {
+          "name": "Autumn Breeze basik.000 Cerakote Limited Release",
+          "url": "https://everydaykaras.com/products/autumn-breeze-basik-000-cerakote-limited-release",
+          "available": true,
+          "price": {
+            "amount": 80,
+            "currency": "USD"
+          },
+          "product": "Autumn Breeze basik.000 Cerakote Limited Release",
+          "product_url": "https://everydaykaras.com/products/autumn-breeze-basik-000-cerakote-limited-release",
+          "listed_at": "2026-11-30T13:28:30-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67831579508985": {
+          "name": "tactical turkey COMPAKT.003a rollerball pen limited edition",
+          "url": "https://everydaykaras.com/products/tactical-turkey-compakt-003-rollerball-pen-limited-edition",
+          "available": true,
+          "price": {
+            "amount": 41,
+            "currency": "USD"
+          },
+          "product": "tactical turkey COMPAKT.003a rollerball pen limited edition",
+          "product_url": "https://everydaykaras.com/products/tactical-turkey-compakt-003-rollerball-pen-limited-edition",
+          "listed_at": "2026-11-27T00:00:04-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67831571775737": {
+          "name": "tactical turkey basik.cstm rollerball pen limited edition",
+          "url": "https://everydaykaras.com/products/tactical-turkey-basik-cstm-rollerball-pen-limited-edition",
+          "available": true,
+          "price": {
+            "amount": 41,
+            "currency": "USD"
+          },
+          "product": "tactical turkey basik.cstm rollerball pen limited edition",
+          "product_url": "https://everydaykaras.com/products/tactical-turkey-basik-cstm-rollerball-pen-limited-edition",
+          "listed_at": "2026-11-27T00:00:03-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "48457980051705": {
+          "name": "COMPAKT.002 ballpoint pen",
+          "url": "https://everydaykaras.com/products/dafsde2-938dn",
+          "available": true,
+          "price": {
+            "amount": 29,
+            "currency": "USD"
+          },
+          "product": "COMPAKT.002 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/dafsde2-938dn",
+          "listed_at": "2026-11-25T13:25:04-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67673935511801": {
+          "name": "Prospector COMPAKT.003 ballpoint pen",
+          "url": "https://everydaykaras.com/products/prospector-compakt-003-ballpoint-pen",
+          "available": true,
+          "price": {
+            "amount": 42,
+            "currency": "USD"
+          },
+          "product": "Prospector COMPAKT.003 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/prospector-compakt-003-ballpoint-pen",
+          "listed_at": "2026-11-14T08:25:20-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67673924010233": {
+          "name": "Prospector COMPAKT.002 ballpoint pen",
+          "url": "https://everydaykaras.com/products/prospector-compakt-002-ballpoint-pen",
+          "available": true,
+          "price": {
+            "amount": 42,
+            "currency": "USD"
+          },
+          "product": "Prospector COMPAKT.002 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/prospector-compakt-002-ballpoint-pen",
+          "listed_at": "2026-11-14T08:25:20-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67549029662969": {
+          "name": "Boy Wonder COMPAKT.002 ballpoint pen",
+          "url": "https://everydaykaras.com/products/boy-wonder-compakt-002-ballpoint-pen",
+          "available": true,
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Boy Wonder COMPAKT.002 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/boy-wonder-compakt-002-ballpoint-pen",
+          "listed_at": "2026-10-31T12:03:53-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67549012590841": {
+          "name": "Caped Crusader basik.003 Cerakote Limited Edition",
+          "url": "https://everydaykaras.com/products/caped-crusader-basik-003-cerakote-release",
+          "available": true,
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Caped Crusader basik.003 Cerakote Limited Edition",
+          "product_url": "https://everydaykaras.com/products/caped-crusader-basik-003-cerakote-release",
+          "listed_at": "2026-10-31T11:48:09-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "67534857404665": {
+          "name": "Zombie Green Hallow's Eve basik.000 Cerakote Limited Release",
+          "url": "https://everydaykaras.com/products/green-hallows-eve-basik-000-cerakote-limited-release",
+          "available": true,
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Zombie Green Hallow's Eve basik.000 Cerakote Limited Release",
+          "product_url": "https://everydaykaras.com/products/green-hallows-eve-basik-000-cerakote-limited-release",
+          "listed_at": "2026-10-29T13:36:05-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "48457980084473": {
+          "name": "COMPAKT.003 ballpoint pen",
+          "url": "https://everydaykaras.com/products/compakt_003_ballpoint_pen",
+          "available": false,
+          "price": {
+            "amount": 29,
+            "currency": "USD"
+          },
+          "product": "COMPAKT.003 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/compakt_003_ballpoint_pen",
+          "listed_at": "2026-08-07T10:10:37-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "48457980018937": {
+          "name": "COMPAKT.001 ballpoint pen",
+          "url": "https://everydaykaras.com/products/cmpkt_001_alum",
+          "available": true,
+          "price": {
+            "amount": 29,
+            "currency": "USD"
+          },
+          "product": "COMPAKT.001 ballpoint pen",
+          "product_url": "https://everydaykaras.com/products/cmpkt_001_alum",
+          "listed_at": "2026-06-15T13:28:02-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "47230481924345": {
+          "name": "basik.009 rollerball pen",
+          "url": "https://everydaykaras.com/products/basik-009-rollerball-pen",
+          "available": true,
+          "price": {
+            "amount": 26.1,
+            "currency": "USD"
+          },
+          "product": "basik.009 rollerball pen",
+          "product_url": "https://everydaykaras.com/products/basik-009-rollerball-pen",
+          "listed_at": "2026-03-13T10:18:20-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "46915847094521": {
+          "name": "basik.003 rollerball pen",
+          "url": "https://everydaykaras.com/products/basik-003-rollerball-pen",
+          "available": true,
+          "price": {
+            "amount": 29,
+            "currency": "USD"
+          },
+          "product": "basik.003 rollerball pen",
+          "product_url": "https://everydaykaras.com/products/basik-003-rollerball-pen",
+          "listed_at": "2025-10-14T13:50:44-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        },
+        "46915847192825": {
+          "name": "basik.001 rollerball pen",
+          "url": "https://everydaykaras.com/products/basik-001-rollerball-pen",
+          "available": true,
+          "price": {
+            "amount": 26.1,
+            "currency": "USD"
+          },
+          "product": "basik.001 rollerball pen",
+          "product_url": "https://everydaykaras.com/products/basik-001-rollerball-pen",
+          "listed_at": "2025-10-14T11:44:11-07:00",
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
+        }
+      }
+    },
+    "og-brad": {
+      "baselined_at": "2026-12-12T03:56:41.657Z",
+      "checked_at": "2026-12-12T03:56:41.657Z",
+      "products": {
+        "54922762125605": {
+          "name": "BG 2.1 – Machined Finish",
+          "url": "https://ogbrad.com/products/bg-2-1",
+          "available": true,
+          "price": {
+            "amount": 65,
+            "currency": "USD"
+          },
+          "product": "BG 2.1",
+          "product_url": "https://ogbrad.com/products/bg-2-1",
+          "listed_at": "2026-12-11T15:00:02-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54922762158373": {
+          "name": "BG 2.1 – Stonewash Finish",
+          "url": "https://ogbrad.com/products/bg-2-1",
+          "available": false,
+          "price": {
+            "amount": 65,
+            "currency": "USD"
+          },
+          "product": "BG 2.1",
+          "product_url": "https://ogbrad.com/products/bg-2-1",
+          "listed_at": "2026-12-11T15:00:02-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54287244558629": {
+          "name": "OG FLIP",
+          "url": "https://ogbrad.com/products/og-flip",
+          "available": false,
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "OG FLIP",
+          "product_url": "https://ogbrad.com/products/og-flip",
+          "listed_at": "2026-12-11T13:23:20-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54606087422245": {
+          "name": "Tweak Drivers and Trays – Brass Tweak Jr - 4mm",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54899103990053": {
+          "name": "Tweak Drivers and Trays – RAW Aluminum Tweak Jr",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 45,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52962192720165": {
+          "name": "Tweak Drivers and Trays – Tweak XL Tray (Black and Green)",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52962192752933": {
+          "name": "Tweak Drivers and Trays – Tweak XL Tray (Black and Silver)",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52962192785701": {
+          "name": "Tweak Drivers and Trays – Tweak XL Tray (Sandblasted Black and Silver)",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52962192818469": {
+          "name": "Tweak Drivers and Trays – Single Pocket Tray (Black and Green)",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52962192851237": {
+          "name": "Tweak Drivers and Trays – Single Pocket Tray (Black)",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52962192884005": {
+          "name": "Tweak Drivers and Trays – Single Pocket Tray (Sandblasted Black and Silver)",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "51574926541093": {
+          "name": "Tweak Drivers and Trays – Single Pocket Tray (Sandblasted Black)",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52513020772645": {
+          "name": "Tweak Drivers and Trays – Aluminum Tweak XL",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 50,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52513020805413": {
+          "name": "Tweak Drivers and Trays – Brass Tweak XL",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52513020838181": {
+          "name": "Tweak Drivers and Trays – Copper Tweak XL (Brass Cap)",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 65,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "51574926573861": {
+          "name": "Tweak Drivers and Trays – Triple Pocket Tray",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 50,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "51574926606629": {
+          "name": "Tweak Drivers and Trays – Dual Pocket with 4mm bit holes",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "49878783361317": {
+          "name": "Tweak Drivers and Trays – Knife Maintenance Tray",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "49878783328549": {
+          "name": "Tweak Drivers and Trays – Tweak Screwdriver",
+          "url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "available": false,
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "Tweak Drivers and Trays",
+          "product_url": "https://ogbrad.com/products/tweak-screwdriver-tray",
+          "listed_at": "2026-12-10T15:00:08-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54800885973285": {
+          "name": "OG TUKK – Copper",
+          "url": "https://ogbrad.com/products/og-tukk",
+          "available": false,
+          "price": {
+            "amount": 65,
+            "currency": "USD"
+          },
+          "product": "OG TUKK",
+          "product_url": "https://ogbrad.com/products/og-tukk",
+          "listed_at": "2026-12-06T15:00:03-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54800886006053": {
+          "name": "OG TUKK – Brass",
+          "url": "https://ogbrad.com/products/og-tukk",
+          "available": false,
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "OG TUKK",
+          "product_url": "https://ogbrad.com/products/og-tukk",
+          "listed_at": "2026-12-06T15:00:03-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54800886169893": {
+          "name": "OG TUKK – Blemish Brass",
+          "url": "https://ogbrad.com/products/og-tukk",
+          "available": false,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "OG TUKK",
+          "product_url": "https://ogbrad.com/products/og-tukk",
+          "listed_at": "2026-12-06T15:00:03-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54800886038821": {
+          "name": "OG TUKK – Mystery Aluminum",
+          "url": "https://ogbrad.com/products/og-tukk",
+          "available": false,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "OG TUKK",
+          "product_url": "https://ogbrad.com/products/og-tukk",
+          "listed_at": "2026-12-06T15:00:03-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53845241364773": {
+          "name": "OG POCKET FRAMER – Combo Pack - OG Pocket Framer - 2X4 and 2X6",
+          "url": "https://ogbrad.com/products/og-pocket-framer",
+          "available": false,
+          "price": {
+            "amount": 90,
+            "currency": "USD"
+          },
+          "product": "OG POCKET FRAMER",
+          "product_url": "https://ogbrad.com/products/og-pocket-framer",
+          "listed_at": "2026-11-16T13:59:40-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54422961258789": {
+          "name": "Magnets – Gray and Brass Grip Magnet - 1 Pack",
+          "url": "https://ogbrad.com/products/magnets",
+          "available": false,
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Magnets",
+          "product_url": "https://ogbrad.com/products/magnets",
+          "listed_at": "2026-10-17T14:56:55-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54422961291557": {
+          "name": "Magnets – Bronze Grip Magnet - 1 Pack",
+          "url": "https://ogbrad.com/products/magnets",
+          "available": false,
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Magnets",
+          "product_url": "https://ogbrad.com/products/magnets",
+          "listed_at": "2026-10-17T14:56:55-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54111812518181": {
+          "name": "Magnets – Aluminum Bamboo Magnet - 1 Pack",
+          "url": "https://ogbrad.com/products/magnets",
+          "available": false,
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Magnets",
+          "product_url": "https://ogbrad.com/products/magnets",
+          "listed_at": "2026-10-17T14:56:55-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54111812550949": {
+          "name": "Magnets – Brass Bamboo Magnet - 1 Pack",
+          "url": "https://ogbrad.com/products/magnets",
+          "available": false,
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Magnets",
+          "product_url": "https://ogbrad.com/products/magnets",
+          "listed_at": "2026-10-17T14:56:55-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54111812583717": {
+          "name": "Magnets – Delrin Bamboo Magnet - 1 Pack",
+          "url": "https://ogbrad.com/products/magnets",
+          "available": false,
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Magnets",
+          "product_url": "https://ogbrad.com/products/magnets",
+          "listed_at": "2026-10-17T14:56:55-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54111812616485": {
+          "name": "Magnets – Bronze Bamboo Magnet - 1 Pack",
+          "url": "https://ogbrad.com/products/magnets",
+          "available": false,
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Magnets",
+          "product_url": "https://ogbrad.com/products/magnets",
+          "listed_at": "2026-10-17T14:56:55-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "54203383152933": {
+          "name": "Magnets – Blackened Copper Grip Magnet - 1 Pack",
+          "url": "https://ogbrad.com/products/magnets",
+          "available": false,
+          "price": {
+            "amount": 12,
+            "currency": "USD"
+          },
+          "product": "Magnets",
+          "product_url": "https://ogbrad.com/products/magnets",
+          "listed_at": "2026-10-17T14:56:55-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53904403726629": {
+          "name": "My Personal TK FLIP",
+          "url": "https://ogbrad.com/products/my-personal-tk-flip-1",
+          "available": true,
+          "price": {
+            "amount": 2990,
+            "currency": "USD"
+          },
+          "product": "My Personal TK FLIP",
+          "product_url": "https://ogbrad.com/products/my-personal-tk-flip-1",
+          "listed_at": "2026-09-26T11:26:15-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53745548296485": {
+          "name": "Notepads and Stickers – Get SH!T DONE To-Do List & Stickers",
+          "url": "https://ogbrad.com/products/notepads-and-stickers",
+          "available": false,
+          "price": {
+            "amount": 12,
+            "currency": "USD"
+          },
+          "product": "Notepads and Stickers",
+          "product_url": "https://ogbrad.com/products/notepads-and-stickers",
+          "listed_at": "2026-09-04T11:54:11-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53670090506533": {
+          "name": "Copper TUKK XL & PEN – OG Copper TKCC and TUKK XL",
+          "url": "https://ogbrad.com/products/auctions",
+          "available": false,
+          "price": {
+            "amount": 920,
+            "currency": "USD"
+          },
+          "product": "Copper TUKK XL & PEN",
+          "product_url": "https://ogbrad.com/products/auctions",
+          "listed_at": "2026-08-25T13:07:16-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53601533657381": {
+          "name": "RIP TACTICAL KEYCHAINS",
+          "url": "https://ogbrad.com/products/it-was-a-good-run",
+          "available": false,
+          "price": null,
+          "product": "RIP TACTICAL KEYCHAINS",
+          "product_url": "https://ogbrad.com/products/it-was-a-good-run",
+          "listed_at": "2026-08-16T16:11:08-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53896282669349": {
+          "name": "Everytainer - Blemish Anodizing Tests – NEW - Light Blue Container - Blemish",
+          "url": "https://ogbrad.com/products/everytainer",
+          "available": false,
+          "price": {
+            "amount": 45,
+            "currency": "USD"
+          },
+          "product": "Everytainer - Blemish Anodizing Tests",
+          "product_url": "https://ogbrad.com/products/everytainer",
+          "listed_at": "2026-07-24T12:42:48-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53896282702117": {
+          "name": "Everytainer - Blemish Anodizing Tests – NEW - Dark Blue Container - Blemish",
+          "url": "https://ogbrad.com/products/everytainer",
+          "available": false,
+          "price": {
+            "amount": 45,
+            "currency": "USD"
+          },
+          "product": "Everytainer - Blemish Anodizing Tests",
+          "product_url": "https://ogbrad.com/products/everytainer",
+          "listed_at": "2026-07-24T12:42:48-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53896282734885": {
+          "name": "Everytainer - Blemish Anodizing Tests – NEW - Black Container - Blemish",
+          "url": "https://ogbrad.com/products/everytainer",
+          "available": false,
+          "price": {
+            "amount": 45,
+            "currency": "USD"
+          },
+          "product": "Everytainer - Blemish Anodizing Tests",
+          "product_url": "https://ogbrad.com/products/everytainer",
+          "listed_at": "2026-07-24T12:42:48-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53896282767653": {
+          "name": "Everytainer - Blemish Anodizing Tests – OLD - RAW Container - Blemish",
+          "url": "https://ogbrad.com/products/everytainer",
+          "available": false,
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "Everytainer - Blemish Anodizing Tests",
+          "product_url": "https://ogbrad.com/products/everytainer",
+          "listed_at": "2026-07-24T12:42:48-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53896282800421": {
+          "name": "Everytainer - Blemish Anodizing Tests – OLD - Black Container - Blemish",
+          "url": "https://ogbrad.com/products/everytainer",
+          "available": false,
+          "price": {
+            "amount": 45,
+            "currency": "USD"
+          },
+          "product": "Everytainer - Blemish Anodizing Tests",
+          "product_url": "https://ogbrad.com/products/everytainer",
+          "listed_at": "2026-07-24T12:42:48-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53896282833189": {
+          "name": "Everytainer - Blemish Anodizing Tests – MQR 2.0 - Dark Blue - Blemish",
+          "url": "https://ogbrad.com/products/everytainer",
+          "available": false,
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Everytainer - Blemish Anodizing Tests",
+          "product_url": "https://ogbrad.com/products/everytainer",
+          "listed_at": "2026-07-24T12:42:48-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53896282865957": {
+          "name": "Everytainer - Blemish Anodizing Tests – MQR 2.0 - Light Blue - Blemish",
+          "url": "https://ogbrad.com/products/everytainer",
+          "available": false,
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Everytainer - Blemish Anodizing Tests",
+          "product_url": "https://ogbrad.com/products/everytainer",
+          "listed_at": "2026-07-24T12:42:48-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "53670081069349": {
+          "name": "Ink Pens – 2015 OG TKCC .5mm",
+          "url": "https://ogbrad.com/products/titanium-ink-pens",
+          "available": false,
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Ink Pens",
+          "product_url": "https://ogbrad.com/products/titanium-ink-pens",
+          "listed_at": "2026-04-16T09:35:18-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "51907018883365": {
+          "name": "Ink Pens – CLIP (For Bolt and Click Pen)",
+          "url": "https://ogbrad.com/products/titanium-ink-pens",
+          "available": false,
+          "price": {
+            "amount": 10,
+            "currency": "USD"
+          },
+          "product": "Ink Pens",
+          "product_url": "https://ogbrad.com/products/titanium-ink-pens",
+          "listed_at": "2026-04-16T09:35:18-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52556506890533": {
+          "name": "Ink Pens – SOLID COPPER - PEN",
+          "url": "https://ogbrad.com/products/titanium-ink-pens",
+          "available": false,
+          "price": {
+            "amount": 90,
+            "currency": "USD"
+          },
+          "product": "Ink Pens",
+          "product_url": "https://ogbrad.com/products/titanium-ink-pens",
+          "listed_at": "2026-04-16T09:35:18-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52615404945701": {
+          "name": "Ink Pens – COPPER GRIP - BRASS BODY - PEN",
+          "url": "https://ogbrad.com/products/titanium-ink-pens",
+          "available": false,
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Ink Pens",
+          "product_url": "https://ogbrad.com/products/titanium-ink-pens",
+          "listed_at": "2026-04-16T09:35:18-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52623604318501": {
+          "name": "Ink Pens – SOLID BRASS - PEN",
+          "url": "https://ogbrad.com/products/titanium-ink-pens",
+          "available": false,
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Ink Pens",
+          "product_url": "https://ogbrad.com/products/titanium-ink-pens",
+          "listed_at": "2026-04-16T09:35:18-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52556528124197": {
+          "name": "Ink Pens – BRASS GRIP - COPPER BODY - PEN",
+          "url": "https://ogbrad.com/products/titanium-ink-pens",
+          "available": false,
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Ink Pens",
+          "product_url": "https://ogbrad.com/products/titanium-ink-pens",
+          "listed_at": "2026-04-16T09:35:18-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52761739034917": {
+          "name": "Ink Pens – MYSTERY BLEMISH - PEN",
+          "url": "https://ogbrad.com/products/titanium-ink-pens",
+          "available": false,
+          "price": {
+            "amount": 80,
+            "currency": "USD"
+          },
+          "product": "Ink Pens",
+          "product_url": "https://ogbrad.com/products/titanium-ink-pens",
+          "listed_at": "2026-04-16T09:35:18-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52212348649765": {
+          "name": "Ink Pens – COPPER BASE - BRASS PLUNGER - BUTTON",
+          "url": "https://ogbrad.com/products/titanium-ink-pens",
+          "available": false,
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Ink Pens",
+          "product_url": "https://ogbrad.com/products/titanium-ink-pens",
+          "listed_at": "2026-04-16T09:35:18-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52212348682533": {
+          "name": "Ink Pens – BRASS BASE - COPPER PLUNGER - BUTTON",
+          "url": "https://ogbrad.com/products/titanium-ink-pens",
+          "available": false,
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Ink Pens",
+          "product_url": "https://ogbrad.com/products/titanium-ink-pens",
+          "listed_at": "2026-04-16T09:35:18-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52556515148069": {
+          "name": "Ink Pens – ALL BRASS - BUTTON",
+          "url": "https://ogbrad.com/products/titanium-ink-pens",
+          "available": false,
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "Ink Pens",
+          "product_url": "https://ogbrad.com/products/titanium-ink-pens",
+          "listed_at": "2026-04-16T09:35:18-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "51628888424741": {
+          "name": "Ink Pens – BUTTON MAINTENANCE KIT",
+          "url": "https://ogbrad.com/products/titanium-ink-pens",
+          "available": false,
+          "price": {
+            "amount": 5,
+            "currency": "USD"
+          },
+          "product": "Ink Pens",
+          "product_url": "https://ogbrad.com/products/titanium-ink-pens",
+          "listed_at": "2026-04-16T09:35:18-05:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        },
+        "52337525784869": {
+          "name": "Beta Test NoName Wallet",
+          "url": "https://ogbrad.com/products/beta-test-noname-wallet",
+          "available": false,
+          "price": {
+            "amount": 50,
+            "currency": "USD"
+          },
+          "product": "Beta Test NoName Wallet",
+          "product_url": "https://ogbrad.com/products/beta-test-noname-wallet",
+          "listed_at": "2025-01-15T09:39:28-06:00",
+          "first_seen": "2026-12-12T03:56:41.657Z",
+          "baseline": true
+        }
+      }
+    },
+    "autmog": {
+      "baselined_at": "2026-12-12T03:56:41.867Z",
+      "checked_at": "2026-12-12T03:56:41.867Z",
+      "products": {
+        "68584882831547": {
+          "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-ohto-pg-m05np-needlepoint-refill",
+          "available": false,
+          "price": {
+            "amount": 218,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-ohto-pg-m05np-needlepoint-refill",
+          "listed_at": "2026-12-07T11:08:13-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "68482669478075": {
+          "name": "48 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Button - EnerGel 0.4mm Needlepoint",
+          "url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-button-energel-0-4mm-needlepoint",
+          "available": false,
+          "price": {
+            "amount": 217,
+            "currency": "USD"
+          },
+          "product": "48 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Button - EnerGel 0.4mm Needlepoint",
+          "product_url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-button-energel-0-4mm-needlepoint",
+          "listed_at": "2026-11-29T16:15:02-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "68236217581755": {
+          "name": "48 Clipless Click Pen - 6Al-4V Titanium - Round Nose - C360 Brass Button - Uni-Ball Zento",
+          "url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-round-nose-c360-brass-button-uni-ball-zento",
+          "available": false,
+          "price": {
+            "amount": 211,
+            "currency": "USD"
+          },
+          "product": "48 Clipless Click Pen - 6Al-4V Titanium - Round Nose - C360 Brass Button - Uni-Ball Zento",
+          "product_url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-round-nose-c360-brass-button-uni-ball-zento",
+          "listed_at": "2026-11-12T16:55:32-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "68119154393275": {
+          "name": "48 Clipless Click Pen - Anodized - 6Al-4V Titanium - Triple Bevel - OHTO PG-M05NP Refill",
+          "url": "https://www.autmog.com/products/48-clipless-click-pen-anodized-6al-4v-titanium-triple-bevel-ohto-pg-m05np-refill",
+          "available": false,
+          "price": {
+            "amount": 237,
+            "currency": "USD"
+          },
+          "product": "48 Clipless Click Pen - Anodized - 6Al-4V Titanium - Triple Bevel - OHTO PG-M05NP Refill",
+          "product_url": "https://www.autmog.com/products/48-clipless-click-pen-anodized-6al-4v-titanium-triple-bevel-ohto-pg-m05np-refill",
+          "listed_at": "2026-11-06T21:28:17-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "67956346716347": {
+          "name": "48 Clipless Click Pen - 6Al-4V Titanium - Round Nose - Uni-Ball Zento",
+          "url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-round-nose-uni-ball-zento",
+          "available": false,
+          "price": {
+            "amount": 208,
+            "currency": "USD"
+          },
+          "product": "48 Clipless Click Pen - 6Al-4V Titanium - Round Nose - Uni-Ball Zento",
+          "product_url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-round-nose-uni-ball-zento",
+          "listed_at": "2026-10-27T19:14:05-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "67789803323579": {
+          "name": "47 Clipless Twist Pen - Anodized - 6Al-4V Titanium - Triple Bevel Nose - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/47-clipless-twist-pen-6al-4v-titanium-triple-bevel-nose-pentel-energel-anodized",
+          "available": false,
+          "price": {
+            "amount": 188,
+            "currency": "USD"
+          },
+          "product": "47 Clipless Twist Pen - Anodized - 6Al-4V Titanium - Triple Bevel Nose - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/47-clipless-twist-pen-6al-4v-titanium-triple-bevel-nose-pentel-energel-anodized",
+          "listed_at": "2026-10-21T11:31:31-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "67688440168635": {
+          "name": "48 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel - SXR-600",
+          "url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-triple-bevel-sxr-600",
+          "available": false,
+          "price": {
+            "amount": 205,
+            "currency": "USD"
+          },
+          "product": "48 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel - SXR-600",
+          "product_url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-triple-bevel-sxr-600",
+          "listed_at": "2026-10-14T19:10:17-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "67610417823931": {
+          "name": "48 Clipless Click Pen - 6Al-4V Titanium - Conical Nose - Zebra Sarasa",
+          "url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-conical-nose-zebra-sarasa",
+          "available": false,
+          "price": {
+            "amount": 198,
+            "currency": "USD"
+          },
+          "product": "48 Clipless Click Pen - 6Al-4V Titanium - Conical Nose - Zebra Sarasa",
+          "product_url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-conical-nose-zebra-sarasa",
+          "listed_at": "2026-10-01T21:57:44-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "48386221146299": {
+          "name": "47 Clipless Twist Pen - 6Al-4V Titanium - Triple Bevel Nose - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/45-clipless-twist-pen-6al-4v-titanium-triple-bevel-nose-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 164,
+            "currency": "USD"
+          },
+          "product": "47 Clipless Twist Pen - 6Al-4V Titanium - Triple Bevel Nose - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/45-clipless-twist-pen-6al-4v-titanium-triple-bevel-nose-pentel-energel",
+          "listed_at": "2026-09-18T10:42:59-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "48321856798907": {
+          "name": "45 Clipless Twist Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/45-clipless-twist-pen-6al-4v-titanium-round-nose-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 160,
+            "currency": "USD"
+          },
+          "product": "45 Clipless Twist Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/45-clipless-twist-pen-6al-4v-titanium-round-nose-pentel-energel",
+          "listed_at": "2026-09-03T23:18:05-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "48298259218619": {
+          "name": "38 Clipless Click Pen - 6Al-4V Titanium Round Nose - Grip Lines - Pilot Acro 0.5mm",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-round-nose-grip-lines-pilot-acro-0-5mm",
+          "available": false,
+          "price": {
+            "amount": 191,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - 6Al-4V Titanium Round Nose - Grip Lines - Pilot Acro 0.5mm",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-round-nose-grip-lines-pilot-acro-0-5mm",
+          "listed_at": "2026-08-26T12:00:26-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "48233634922683": {
+          "name": "38 Clipless Click Pen - 6Al-4V Titanium Recessed Body Step Nose - Grip Lines - Pilot Juice Up 0.4mm",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-step-nose-grip-lines-pilot-juice-up-0-4mm",
+          "available": false,
+          "price": {
+            "amount": 188,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - 6Al-4V Titanium Recessed Body Step Nose - Grip Lines - Pilot Juice Up 0.4mm",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-step-nose-grip-lines-pilot-juice-up-0-4mm",
+          "listed_at": "2026-08-12T17:42:31-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "48146355912891": {
+          "name": "55 Clipless Twist Pen x KVR - 6Al-4V Titanium Body - C63000 Bronze Top - Triple Bevel Nose - OHTO Ceramic ISO G2",
+          "url": "https://www.autmog.com/products/55-clipless-twist-pen-x-kvr-finishing-6al-4v-titanium-body-c63000-bronze-top-triple-bevel-nose-ohto-ceramic-iso-g2",
+          "available": false,
+          "price": {
+            "amount": 232,
+            "currency": "USD"
+          },
+          "product": "55 Clipless Twist Pen x KVR - 6Al-4V Titanium Body - C63000 Bronze Top - Triple Bevel Nose - OHTO Ceramic ISO G2",
+          "product_url": "https://www.autmog.com/products/55-clipless-twist-pen-x-kvr-finishing-6al-4v-titanium-body-c63000-bronze-top-triple-bevel-nose-ohto-ceramic-iso-g2",
+          "listed_at": "2026-07-29T14:16:30-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47910137430203": {
+          "name": "38 Clipless Click Pen - 6Al-4V Titanium Conical Nose - C63000 Bronze Mechanism - OHTO C-305 Rollerball Refill",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-bronze-conical-nose-6061-aluminum-button-pentel-energel-0-7mm-metal-nose-refill-copy",
+          "available": false,
+          "price": {
+            "amount": 184,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - 6Al-4V Titanium Conical Nose - C63000 Bronze Mechanism - OHTO C-305 Rollerball Refill",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-bronze-conical-nose-6061-aluminum-button-pentel-energel-0-7mm-metal-nose-refill-copy",
+          "listed_at": "2026-06-02T14:06:02-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47699212894395": {
+          "name": "55 Clipless Twist Pen - 6Al-4V Titanium Body - C63000 Bronze Top - Triple Bevel Nose - OHTO Ceramic ISO G2",
+          "url": "https://www.autmog.com/products/55-clipless-twist-pen-6al-4v-titanium-body-triple-bevel-nose-ohto-ceramic-iso-g2",
+          "available": false,
+          "price": {
+            "amount": 155,
+            "currency": "USD"
+          },
+          "product": "55 Clipless Twist Pen - 6Al-4V Titanium Body - C63000 Bronze Top - Triple Bevel Nose - OHTO Ceramic ISO G2",
+          "product_url": "https://www.autmog.com/products/55-clipless-twist-pen-6al-4v-titanium-body-triple-bevel-nose-ohto-ceramic-iso-g2",
+          "listed_at": "2026-04-11T21:40:50-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47596957532347": {
+          "name": "38 Clipless Click Pen - C63000 Bronze Conical Nose - 6061 Aluminum Button - Pentel EnerGel 0.7mm Metal Nose Refill",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-bronze-conical-nose-6061-aluminum-button-pentel-energel-0-7mm-metal-nose-refill",
+          "available": false,
+          "price": {
+            "amount": 183,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - C63000 Bronze Conical Nose - 6061 Aluminum Button - Pentel EnerGel 0.7mm Metal Nose Refill",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-bronze-conical-nose-6061-aluminum-button-pentel-energel-0-7mm-metal-nose-refill",
+          "listed_at": "2026-03-24T18:44:31-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47559985561787": {
+          "name": "38 Clipless Click Pen - 6061 Aluminum - Conical Nose - Pentel EnerGel 0.7mm Metal Nose Refill",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-6061-aluminum-conical-nose-pentel-energel-0-7mm-metal-nose-refill",
+          "available": false,
+          "price": {
+            "amount": 144,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - 6061 Aluminum - Conical Nose - Pentel EnerGel 0.7mm Metal Nose Refill",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6061-aluminum-conical-nose-pentel-energel-0-7mm-metal-nose-refill",
+          "listed_at": "2026-03-17T16:48:02-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47490117861563": {
+          "name": "38 Clipless Click Pen - C63000 Bronze Round Nose Body And Button - 6061 Aluminum Mechanism - OHTO C-307 Rollerball Refill",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-bronze-round-nose-body-and-button-6061-aluminum-mechanism-ohto-c-305-rollerball-refill",
+          "available": false,
+          "price": {
+            "amount": 181,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - C63000 Bronze Round Nose Body And Button - 6061 Aluminum Mechanism - OHTO C-307 Rollerball Refill",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-bronze-round-nose-body-and-button-6061-aluminum-mechanism-ohto-c-305-rollerball-refill",
+          "listed_at": "2026-02-27T15:03:44-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47420570501307": {
+          "name": "38 Clipless Click Pen x KVR - 6Al-4V Titanium Recessed Body - Step Nose Grip Lines - C63000 Bronze Mechanism - Pilot G2",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-x-kvr-6al-4v-titanium-recessed-body-step-nose-grip-lines-c63000-bronze-mechanism-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 262,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen x KVR - 6Al-4V Titanium Recessed Body - Step Nose Grip Lines - C63000 Bronze Mechanism - Pilot G2",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-x-kvr-6al-4v-titanium-recessed-body-step-nose-grip-lines-c63000-bronze-mechanism-pilot-g2",
+          "listed_at": "2026-02-05T10:50:22-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47352293621947": {
+          "name": "40 Grip - 38 Mechanism Clipless Click Pen - 6061 Aluminum - Triple Bevel Nose - OHTO Ceramic ISO G2",
+          "url": "https://www.autmog.com/products/40-grip-38-mechanism-clipless-click-pen-6061-aluminum-triple-bevel-nose-ohto-ceramic-iso-g2",
+          "available": false,
+          "price": {
+            "amount": 142,
+            "currency": "USD"
+          },
+          "product": "40 Grip - 38 Mechanism Clipless Click Pen - 6061 Aluminum - Triple Bevel Nose - OHTO Ceramic ISO G2",
+          "product_url": "https://www.autmog.com/products/40-grip-38-mechanism-clipless-click-pen-6061-aluminum-triple-bevel-nose-ohto-ceramic-iso-g2",
+          "listed_at": "2026-01-12T06:57:23-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47295190696123": {
+          "name": "40 Grip - 38 Mechanism Clipless Click Pen - C63000 Nickel Aluminum Bronze - Triple Bevel Nose - Pentel EnerGel Needle Tip",
+          "url": "https://www.autmog.com/products/40-grip-38-mechanism-clipless-click-pen-c63000-nickel-aluminum-bronze-triple-bevel-nose-pentel-energel-needle-tip",
+          "available": false,
+          "price": {
+            "amount": 176,
+            "currency": "USD"
+          },
+          "product": "40 Grip - 38 Mechanism Clipless Click Pen - C63000 Nickel Aluminum Bronze - Triple Bevel Nose - Pentel EnerGel Needle Tip",
+          "product_url": "https://www.autmog.com/products/40-grip-38-mechanism-clipless-click-pen-c63000-nickel-aluminum-bronze-triple-bevel-nose-pentel-energel-needle-tip",
+          "listed_at": "2025-12-16T16:02:02-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47236802511035": {
+          "name": "38 Clipless Click Pen - C63000 Nickel Aluminum Bronze Body And Mechanism - 6Al-4V Titanium Button - Round Nose - Schmidt Short Rollerball P8126 Refill",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-nickel-aluminum-bronze-round-nose-schmidt-short-rollerball-p8126-refill-copy",
+          "available": false,
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - C63000 Nickel Aluminum Bronze Body And Mechanism - 6Al-4V Titanium Button - Round Nose - Schmidt Short Rollerball P8126 Refill",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-nickel-aluminum-bronze-round-nose-schmidt-short-rollerball-p8126-refill-copy",
+          "listed_at": "2025-12-02T17:49:15-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47214559101115": {
+          "name": "38 Clipless Click Pen - C63000 Nickel Aluminum Bronze - Round Nose - Schmidt Short Rollerball P8126 Refill",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-nickel-aluminum-bronze-round-nose-schmidt-p8126",
+          "available": false,
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - C63000 Nickel Aluminum Bronze - Round Nose - Schmidt Short Rollerball P8126 Refill",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-nickel-aluminum-bronze-round-nose-schmidt-p8126",
+          "listed_at": "2025-11-26T13:02:15-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47104914653371": {
+          "name": "38 Clipless Click Pen - 6Al-4V Titanium Recessed Body - Step Nose Grip Lines - C63000 Bronze Mechanism - Pilot G2",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-recessed-body-step-nose-grip-lines-c63000-bronze-mechanism-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 159,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - 6Al-4V Titanium Recessed Body - Step Nose Grip Lines - C63000 Bronze Mechanism - Pilot G2",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-recessed-body-step-nose-grip-lines-c63000-bronze-mechanism-pilot-g2",
+          "listed_at": "2025-10-17T18:59:31-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47090761662651": {
+          "name": "38 Clipless Click Pen - 6Al-4V Titanium - Recessed Body - Step Nose Grip Lines - Uni-Ball SXR-5",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-recessed-body-step-nose-grip-lines-uni-ball-sxr-5",
+          "available": false,
+          "price": {
+            "amount": 158,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - 6Al-4V Titanium - Recessed Body - Step Nose Grip Lines - Uni-Ball SXR-5",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-recessed-body-step-nose-grip-lines-uni-ball-sxr-5",
+          "listed_at": "2025-10-10T13:15:03-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "47085982810299": {
+          "name": "38 Clipless Click Pen - 6Al-4V Titanium Recessed Body - Step Nose Grip Lines - C63000 Bronze Mechanism - Uni SXR-5",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-recessed-body-step-nose-grip-lines-c63000-bronze-mechanism-uni-ball-sxr-5",
+          "available": false,
+          "price": {
+            "amount": 158,
+            "currency": "USD"
+          },
+          "product": "38 Clipless Click Pen - 6Al-4V Titanium Recessed Body - Step Nose Grip Lines - C63000 Bronze Mechanism - Uni SXR-5",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-recessed-body-step-nose-grip-lines-c63000-bronze-mechanism-uni-ball-sxr-5",
+          "listed_at": "2025-10-10T13:15:38-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46963325403323": {
+          "name": "45 Clipless Click Pen - 6Al-4V Titanium  - Round Nose Grip Lines - C63000 Bronze Mechanism - Uni-Ball Signo UMR-83",
+          "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-c63000-bronze-mechanism-pentel-energel-copy",
+          "available": false,
+          "price": {
+            "amount": 153,
+            "currency": "USD"
+          },
+          "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Round Nose Grip Lines - C63000 Bronze Mechanism - Uni-Ball Signo UMR-83",
+          "product_url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-c63000-bronze-mechanism-pentel-energel-copy",
+          "listed_at": "2025-09-14T16:41:24-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46953104572603": {
+          "name": "45 Clipless Click Pen - C63000 Bronze  - Round Nose Grip Lines - ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-round-nose-grip-lines-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 153,
+            "currency": "USD"
+          },
+          "product": "45 Clipless Click Pen - C63000 Bronze  - Round Nose Grip Lines - ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-round-nose-grip-lines-iso-g2-parker",
+          "listed_at": "2025-09-14T15:36:35-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46870718480571": {
+          "name": "45 Clipless Click Pen - C63000 Bronze  - Step Nose - 6Al-4V Titanium Button - Pilot G2",
+          "url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-step-nose-6al-4v-titanium-button-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 147,
+            "currency": "USD"
+          },
+          "product": "45 Clipless Click Pen - C63000 Bronze  - Step Nose - 6Al-4V Titanium Button - Pilot G2",
+          "product_url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-step-nose-6al-4v-titanium-button-pilot-g2",
+          "listed_at": "2025-08-14T13:52:49-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46870682140859": {
+          "name": "45 Clipless Click Pen - C63000 Bronze  - Step Nose - 6Al-4V Titanium Mechanism - Pilot G2",
+          "url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-step-nose-6al-4v-titanium-mechanism-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "45 Clipless Click Pen - C63000 Bronze  - Step Nose - 6Al-4V Titanium Mechanism - Pilot G2",
+          "product_url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-step-nose-6al-4v-titanium-mechanism-pilot-g2",
+          "listed_at": "2025-08-14T13:52:35-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46870557360315": {
+          "name": "45 Clipless Click Pen - C63000 Bronze  - Step Nose  - Pilot G2",
+          "url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-step-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "45 Clipless Click Pen - C63000 Bronze  - Step Nose  - Pilot G2",
+          "product_url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-step-nose-pilot-g2",
+          "listed_at": "2025-08-14T13:52:20-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46870462988475": {
+          "name": "45 Clipless Click Pen - 6Al-4V Titanium  - Conical Nose - C63000 Bronze Mechanism - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-c63000-bronze-mechanism-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 141,
+            "currency": "USD"
+          },
+          "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Conical Nose - C63000 Bronze Mechanism - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-c63000-bronze-mechanism-pentel-energel",
+          "listed_at": "2025-08-14T13:52:02-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46843873001659": {
+          "name": "45 Clipless Click Pen - C63000 Bronze  - Step Nose  - ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-step-nose-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 147,
+            "currency": "USD"
+          },
+          "product": "45 Clipless Click Pen - C63000 Bronze  - Step Nose  - ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-step-nose-iso-g2-parker",
+          "listed_at": "2025-08-14T13:51:43-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46798062223547": {
+          "name": "45 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium  - Conical Nose  - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/45-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-conical-nose-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 196,
+            "currency": "USD"
+          },
+          "product": "45 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium  - Conical Nose  - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/45-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-conical-nose-pentel-energel",
+          "listed_at": "2025-07-27T06:21:20-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46746292650171": {
+          "name": "45 Clipless Click Pen - 6Al-4V Titanium  - Step Nose  - ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-step-nose-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 140,
+            "currency": "USD"
+          },
+          "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Step Nose  - ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-step-nose-iso-g2-parker",
+          "listed_at": "2025-07-06T12:56:12-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46653947969723": {
+          "name": "45 Clipless Click Pen - 6Al-4V Titanium  - Conical Nose  - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 135,
+            "currency": "USD"
+          },
+          "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Conical Nose  - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-pentel-energel",
+          "listed_at": "2025-05-27T20:58:34-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46500817567931": {
+          "name": "40 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-round-nose-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 172,
+            "currency": "USD"
+          },
+          "product": "40 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-round-nose-iso-g2-parker",
+          "listed_at": "2025-03-08T02:10:54-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46457170559163": {
+          "name": "40 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pilot G2",
+          "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-round-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 169,
+            "currency": "USD"
+          },
+          "product": "40 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pilot G2",
+          "product_url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-round-nose-pilot-g2",
+          "listed_at": "2025-02-14T17:49:42-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46399507955899": {
+          "name": "40 Click Clipped Pen - 6Al-4V Titanium - Step Nose -  Pentel EnerGel",
+          "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-step-nose-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "40 Click Clipped Pen - 6Al-4V Titanium - Step Nose -  Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-step-nose-pentel-energel",
+          "listed_at": "2024-12-26T15:50:09-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46378903273659": {
+          "name": "40 Click Clipped Pen - 6Al-4V Titanium - 6061 Aluminum Button - Conical Nose - ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-6061-aluminum-button-conical-nose-iso-g2-parker-copy",
+          "available": false,
+          "price": {
+            "amount": 158,
+            "currency": "USD"
+          },
+          "product": "40 Click Clipped Pen - 6Al-4V Titanium - 6061 Aluminum Button - Conical Nose - ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-6061-aluminum-button-conical-nose-iso-g2-parker-copy",
+          "listed_at": "2024-11-30T13:34:52-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46376727707835": {
+          "name": "40 Click Clipped Pen - 6Al-4V Titanium - Conical Nose - ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-conical-nose-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 161,
+            "currency": "USD"
+          },
+          "product": "40 Click Clipped Pen - 6Al-4V Titanium - Conical Nose - ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-conical-nose-iso-g2-parker",
+          "listed_at": "2024-11-30T13:34:40-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46326180151483": {
+          "name": "40 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pentel EnerGel",
+          "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-round-nose-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 159,
+            "currency": "USD"
+          },
+          "product": "40 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-round-nose-pentel-energel",
+          "listed_at": "2024-10-10T17:44:41-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46270269554875": {
+          "name": "36 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pilot G2",
+          "url": "https://www.autmog.com/products/36-click-clipped-pen-6al-4v-titanium-round-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 141,
+            "currency": "USD"
+          },
+          "product": "36 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pilot G2",
+          "product_url": "https://www.autmog.com/products/36-click-clipped-pen-6al-4v-titanium-round-nose-pilot-g2",
+          "listed_at": "2024-08-05T17:56:01-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46250809262267": {
+          "name": "36 Click Clipped Pen - 6Al-4V Titanium - Step Nose - Grip Lines - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/36-click-clipped-pen-6al-4v-titanium-step-nose-grip-lines-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 138,
+            "currency": "USD"
+          },
+          "product": "36 Click Clipped Pen - 6Al-4V Titanium - Step Nose - Grip Lines - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/36-click-clipped-pen-6al-4v-titanium-step-nose-grip-lines-pentel-energel",
+          "listed_at": "2024-07-11T23:21:10-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46239025463483": {
+          "name": "36 Click Clipped Pen - 6Al-4V Titanium Mechanism - 464 Brass Button and Body - Step Nose - Grip Lines - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-mechanism-464-brass-button-and-body-step-nose-grip-lines-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 137,
+            "currency": "USD"
+          },
+          "product": "36 Click Clipped Pen - 6Al-4V Titanium Mechanism - 464 Brass Button and Body - Step Nose - Grip Lines - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-mechanism-464-brass-button-and-body-step-nose-grip-lines-pentel-energel",
+          "listed_at": "2024-07-04T11:37:35-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46239019008187": {
+          "name": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-pentel-energel-1",
+          "available": false,
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-pentel-energel-1",
+          "listed_at": "2024-07-04T11:30:46-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46208552829115": {
+          "name": "40 Clipless Click Pen - 6061 Aluminum - Conical Nose - Pilot G2",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-6061-aluminum-conical-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 78,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen - 6061 Aluminum - Conical Nose - Pilot G2",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-6061-aluminum-conical-nose-pilot-g2",
+          "listed_at": "2024-06-14T09:33:11-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46207877021883": {
+          "name": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Pilot G2",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-pilot-g2-copy",
+          "available": false,
+          "price": {
+            "amount": 176,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Pilot G2",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-pilot-g2-copy",
+          "listed_at": "2024-06-14T09:33:58-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46195068928187": {
+          "name": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 113,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-pentel-energel",
+          "listed_at": "2024-06-14T09:35:06-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46195065847995": {
+          "name": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Cone Nose - Grip Lines - ISO G2 Schmidt EF9000 Refill",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-6061-aluminum-mechanism-cone-nose-grip-lines-iso-g2-schmidt-ef9000-refill",
+          "available": false,
+          "price": {
+            "amount": 172,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Cone Nose - Grip Lines - ISO G2 Schmidt EF9000 Refill",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-6061-aluminum-mechanism-cone-nose-grip-lines-iso-g2-schmidt-ef9000-refill",
+          "listed_at": "2024-05-29T12:46:26-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46195064832187": {
+          "name": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Itoya Aqua Roller ISO G2",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-itoya-aqua-roller-iso-g2",
+          "available": false,
+          "price": {
+            "amount": 172,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Itoya Aqua Roller ISO G2",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-itoya-aqua-roller-iso-g2",
+          "listed_at": "2024-05-29T12:46:14-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46148368990395": {
+          "name": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Pilot G2",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 112,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Pilot G2",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-pilot-g2",
+          "listed_at": "2024-05-14T14:31:18-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46037047247035": {
+          "name": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - ISO G2 Schmidt EF9000 Refill",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-conical-nose-iso-g2-schmidt-ef9000-refill-copy",
+          "available": false,
+          "price": {
+            "amount": 108,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - ISO G2 Schmidt EF9000 Refill",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-conical-nose-iso-g2-schmidt-ef9000-refill-copy",
+          "listed_at": "2024-04-30T14:28:23-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46037003305147": {
+          "name": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Conical Nose - Schmidt P8126 Refill",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-6061-aluminum-mechanism-conical-nose-schmidt-p8126-refill-copy",
+          "available": false,
+          "price": {
+            "amount": 151,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Conical Nose - Schmidt P8126 Refill",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-6061-aluminum-mechanism-conical-nose-schmidt-p8126-refill-copy",
+          "listed_at": "2024-04-30T14:28:31-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "46036949237947": {
+          "name": "40 Clipless Click Pen x KVR Finishing Polished - 6Al-4V Titanium - 6061 Aluminum Mechanism - Step Nose - Pentel EnerGel Needle Nose",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-x-kvr-finishing-polished-6al-4v-titanium-6061-aluminum-mechanism-step-nose-pentel-energel-needle-nose",
+          "available": false,
+          "price": {
+            "amount": 159,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen x KVR Finishing Polished - 6Al-4V Titanium - 6061 Aluminum Mechanism - Step Nose - Pentel EnerGel Needle Nose",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-x-kvr-finishing-polished-6al-4v-titanium-6061-aluminum-mechanism-step-nose-pentel-energel-needle-nose",
+          "listed_at": "2024-04-30T14:28:39-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "45947855831227": {
+          "name": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Step Nose - Pentel EnerGel Needle Nose",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-6061-aluminum-mechanism-step-nose-pentel-energel-needle-nose",
+          "available": false,
+          "price": {
+            "amount": 138,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Step Nose - Pentel EnerGel Needle Nose",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-6061-aluminum-mechanism-step-nose-pentel-energel-needle-nose",
+          "listed_at": "2024-04-18T13:38:36-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "45880608489659": {
+          "name": "40 Clipless Click Pen - 6061 Aluminum - Conical Nose - Schmidt P8126 Refill",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-6061-aluminum-conical-nose-schmidt-p8126-refill",
+          "available": false,
+          "price": {
+            "amount": 77,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen - 6061 Aluminum - Conical Nose - Schmidt P8126 Refill",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-6061-aluminum-conical-nose-schmidt-p8126-refill",
+          "listed_at": "2024-04-12T17:59:08-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "45880600723643": {
+          "name": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Conical Nose - Schmidt P8126 Refill",
+          "url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-conical-nose-schmidt-p8126-refill",
+          "available": false,
+          "price": {
+            "amount": 104,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Conical Nose - Schmidt P8126 Refill",
+          "product_url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-conical-nose-schmidt-p8126-refill",
+          "listed_at": "2024-04-12T17:59:00-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "45880597676219": {
+          "name": "36 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - Pilot G2",
+          "url": "https://www.autmog.com/products/36-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-464-brass-mechanism-cone-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 163,
+            "currency": "USD"
+          },
+          "product": "36 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - Pilot G2",
+          "product_url": "https://www.autmog.com/products/36-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-464-brass-mechanism-cone-nose-pilot-g2",
+          "listed_at": "2024-04-12T17:59:20-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "45724121727163": {
+          "name": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Step Nose - Pentel EnerGel Needle Nose",
+          "url": "https://www.autmog.com/products/copy-of-36-clipless-click-pen-6al-4v-titanium-464-brass-mechanism-cone-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 91,
+            "currency": "USD"
+          },
+          "product": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Step Nose - Pentel EnerGel Needle Nose",
+          "product_url": "https://www.autmog.com/products/copy-of-36-clipless-click-pen-6al-4v-titanium-464-brass-mechanism-cone-nose-pilot-g2",
+          "listed_at": "2024-03-19T15:12:30-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "45660125626555": {
+          "name": "36 Clipless Click Pen x KVR Finishing Anodizing - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - ISO G2 Schmidt 9000 (Parker)",
+          "url": "https://www.autmog.com/products/36-clipless-click-pen-x-kvr-finishing-anodizing-6al-4v-titanium-464-brass-mechanism-cone-nose-iso-g2-schmidt-9000-parker",
+          "available": false,
+          "price": {
+            "amount": 140,
+            "currency": "USD"
+          },
+          "product": "36 Clipless Click Pen x KVR Finishing Anodizing - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - ISO G2 Schmidt 9000 (Parker)",
+          "product_url": "https://www.autmog.com/products/36-clipless-click-pen-x-kvr-finishing-anodizing-6al-4v-titanium-464-brass-mechanism-cone-nose-iso-g2-schmidt-9000-parker",
+          "listed_at": "2024-03-11T17:48:45-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "45609955885243": {
+          "name": "36 Clipless Click Pen - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - Pilot G2",
+          "url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-464-brass-mechanism-cone-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "36 Clipless Click Pen - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - Pilot G2",
+          "product_url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-464-brass-mechanism-cone-nose-pilot-g2",
+          "listed_at": "2024-03-04T14:21:12-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "45546400088251": {
+          "name": "36 Clipless Click Pen - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - ISO G2 Schmidt 9000 (Parker)",
+          "url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-464-brass-mechanism-cone-nose-iso-g2-schmidt-9000-parker",
+          "available": false,
+          "price": {
+            "amount": 97,
+            "currency": "USD"
+          },
+          "product": "36 Clipless Click Pen - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - ISO G2 Schmidt 9000 (Parker)",
+          "product_url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-464-brass-mechanism-cone-nose-iso-g2-schmidt-9000-parker",
+          "listed_at": "2024-02-27T12:29:21-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "45456341041339": {
+          "name": "36 Clipless Click Pen - 6Al-4V Titanium - 464 Brass Mechanism - Round Nose - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-464-brass-mechanism-round-nose-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 94,
+            "currency": "USD"
+          },
+          "product": "36 Clipless Click Pen - 6Al-4V Titanium - 464 Brass Mechanism - Round Nose - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-464-brass-mechanism-round-nose-pentel-energel",
+          "listed_at": "2024-02-18T14:25:20-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "45337825837243": {
+          "name": "36 Clipless Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-round-nose-pentel-energel-1",
+          "available": false,
+          "price": {
+            "amount": 87,
+            "currency": "USD"
+          },
+          "product": "36 Clipless Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-round-nose-pentel-energel-1",
+          "listed_at": "2024-02-06T15:42:34-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "45083616411835": {
+          "name": "*PRE-ORDER* 36 Clipless Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-round-nose-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 80,
+            "currency": "USD"
+          },
+          "product": "*PRE-ORDER* 36 Clipless Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-round-nose-pentel-energel",
+          "listed_at": "2024-01-11T22:01:49-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44852964851899": {
+          "name": "40 Click Pen - 6Al-4V Titanium - Cone Nose - Grip Lines - Pilot G2",
+          "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-cone-nose-grip-lines-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 127,
+            "currency": "USD"
+          },
+          "product": "40 Click Pen - 6Al-4V Titanium - Cone Nose - Grip Lines - Pilot G2",
+          "product_url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-cone-nose-grip-lines-pilot-g2",
+          "listed_at": "2023-12-16T17:10:09-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44842039705787": {
+          "name": "36 Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-round-nose-pentel-energel-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-round-nose-pentel-energel-6al-4v-titanium-clip",
+          "listed_at": "2023-12-07T10:59:34-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44837617467579": {
+          "name": "36 Click Pen - 6Al-4V Titanium - ISO G2 (Parker) Refill - Step Nose - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-iso-g2-parker-refill-step-nose-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 118,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6Al-4V Titanium - ISO G2 (Parker) Refill - Step Nose - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-iso-g2-parker-refill-step-nose-6al-4v-titanium-clip",
+          "listed_at": "2023-11-29T12:43:50-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44829086744763": {
+          "name": "37 Click Pen - 6Al-4V Titanium - Round Nose - Silicone Nitride Ball - Pilot G2",
+          "url": "https://www.autmog.com/products/37-click-pen-6al-4v-titanium-round-nose-silicone-nitride-ball-pilot-g2-1",
+          "available": false,
+          "price": {
+            "amount": 126,
+            "currency": "USD"
+          },
+          "product": "37 Click Pen - 6Al-4V Titanium - Round Nose - Silicone Nitride Ball - Pilot G2",
+          "product_url": "https://www.autmog.com/products/37-click-pen-6al-4v-titanium-round-nose-silicone-nitride-ball-pilot-g2-1",
+          "listed_at": "2023-11-18T11:59:44-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44810751082683": {
+          "name": "47 Click Pen - C110 Copper - Clipless - ISO G2 (Parker) - Conical Nose",
+          "url": "https://www.autmog.com/products/47-click-pen-c110-copper-clipless-iso-g2-parker-conical-nose",
+          "available": false,
+          "price": {
+            "amount": 94,
+            "currency": "USD"
+          },
+          "product": "47 Click Pen - C110 Copper - Clipless - ISO G2 (Parker) - Conical Nose",
+          "product_url": "https://www.autmog.com/products/47-click-pen-c110-copper-clipless-iso-g2-parker-conical-nose",
+          "listed_at": "2023-10-25T12:53:42-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44797595746491": {
+          "name": "47 Click Pen - 6061 Aluminum - Clipless - Pentel Energel - Conical Nose",
+          "url": "https://www.autmog.com/products/47-click-pen-6061-aluminum-clipless-pentel-energel-conical-nose",
+          "available": false,
+          "price": {
+            "amount": 63,
+            "currency": "USD"
+          },
+          "product": "47 Click Pen - 6061 Aluminum - Clipless - Pentel Energel - Conical Nose",
+          "product_url": "https://www.autmog.com/products/47-click-pen-6061-aluminum-clipless-pentel-energel-conical-nose",
+          "listed_at": "2023-10-07T14:07:57-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44797575790779": {
+          "name": "*PRE-ORDER* 36 Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/pre-order-36-click-pen-6al-4v-titanium-round-nose-pentel-energel-0-7mm-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 120,
+            "currency": "USD"
+          },
+          "product": "*PRE-ORDER* 36 Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/pre-order-36-click-pen-6al-4v-titanium-round-nose-pentel-energel-0-7mm-6al-4v-titanium-clip",
+          "listed_at": "2023-10-07T12:56:08-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44776287011003": {
+          "name": "36 Click Pen - 6061 Aluminum - Conical Nose - Borosilicate Ball - Grip Lines - Pilot G2",
+          "url": "https://www.autmog.com/products/36-click-pen-6061-aluminum-conical-nose-borosilicate-ball-grip-lines-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 74,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6061 Aluminum - Conical Nose - Borosilicate Ball - Grip Lines - Pilot G2",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6061-aluminum-conical-nose-borosilicate-ball-grip-lines-pilot-g2",
+          "listed_at": "2023-09-21T14:23:38-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44775980138683": {
+          "name": "*PRE-ORDER* 36 Click Pen - 6Al-4V Titanium - ISO G2 (Parker) Refill - Step Nose - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/pre-order-36-click-pen-6al-4v-titanium-iso-g2-parker-refill-step-nose-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 113,
+            "currency": "USD"
+          },
+          "product": "*PRE-ORDER* 36 Click Pen - 6Al-4V Titanium - ISO G2 (Parker) Refill - Step Nose - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/pre-order-36-click-pen-6al-4v-titanium-iso-g2-parker-refill-step-nose-6al-4v-titanium-clip",
+          "listed_at": "2023-09-21T14:23:51-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44766282023099": {
+          "name": "*PRE-ORDER* 37 Click Pen - 6Al-4V Titanium - Round Nose - Silicone Nitride Ball - Pilot G2",
+          "url": "https://www.autmog.com/products/pre-order-37-click-pen-6al-4v-titanium-round-nose-silicone-nitride-ball-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 118,
+            "currency": "USD"
+          },
+          "product": "*PRE-ORDER* 37 Click Pen - 6Al-4V Titanium - Round Nose - Silicone Nitride Ball - Pilot G2",
+          "product_url": "https://www.autmog.com/products/pre-order-37-click-pen-6al-4v-titanium-round-nose-silicone-nitride-ball-pilot-g2",
+          "listed_at": "2023-09-11T12:34:51-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44746529931451": {
+          "name": "47 Click Pen -  6Al-4V Titanium - Stepped Nose - Schmidt 9000 M ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/47-click-pen-6al4v-titanium-stepped-nose-schmidt-9000-m-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 101,
+            "currency": "USD"
+          },
+          "product": "47 Click Pen -  6Al-4V Titanium - Stepped Nose - Schmidt 9000 M ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/47-click-pen-6al4v-titanium-stepped-nose-schmidt-9000-m-iso-g2-parker",
+          "listed_at": "2023-08-27T16:29:36-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44734918459579": {
+          "name": "36 Click Pen -  6061 Aluminum - Round Nose - Schmidt 9000 M ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/36-click-pen-6061-aluminum-round-nose-schmidt-9000-m-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 70,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen -  6061 Aluminum - Round Nose - Schmidt 9000 M ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6061-aluminum-round-nose-schmidt-9000-m-iso-g2-parker",
+          "listed_at": "2023-08-18T07:45:59-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44709894521019": {
+          "name": "37 Click Pen - 6Al-4V Titanium - Round Nose - Silicone Nitride Ball - Pilot G2",
+          "url": "https://www.autmog.com/products/37-click-pen-6al-4v-titanium-round-nose-silicone-nitride-ball-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 118,
+            "currency": "USD"
+          },
+          "product": "37 Click Pen - 6Al-4V Titanium - Round Nose - Silicone Nitride Ball - Pilot G2",
+          "product_url": "https://www.autmog.com/products/37-click-pen-6al-4v-titanium-round-nose-silicone-nitride-ball-pilot-g2",
+          "listed_at": "2023-08-01T11:11:30-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44709848219835": {
+          "name": "47 Click Pen - 6Al-4V Titanium - Conical Nose - Pilot G2",
+          "url": "https://www.autmog.com/products/47-click-pen-6al-4v-titanium-conical-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 130,
+            "currency": "USD"
+          },
+          "product": "47 Click Pen - 6Al-4V Titanium - Conical Nose - Pilot G2",
+          "product_url": "https://www.autmog.com/products/47-click-pen-6al-4v-titanium-conical-nose-pilot-g2",
+          "listed_at": "2023-08-01T11:00:39-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44693012676795": {
+          "name": "47 Click Pen - 6061 Aluminum - Clipless - Pentel Energel",
+          "url": "https://www.autmog.com/products/47-click-pen-6061-aluminum-clipless-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 63,
+            "currency": "USD"
+          },
+          "product": "47 Click Pen - 6061 Aluminum - Clipless - Pentel Energel",
+          "product_url": "https://www.autmog.com/products/47-click-pen-6061-aluminum-clipless-pentel-energel",
+          "listed_at": "2023-07-17T17:09:01-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44677478351035": {
+          "name": "36 Click Pen - C110 Pure Copper Body - 6061 Aluminum Clip - Round Nose - Schmidt 9000 M ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/36-click-pen-c110-pure-copper-body-6061-aluminum-clip-round-nose-schmidt-9000-m-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 103,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - C110 Pure Copper Body - 6061 Aluminum Clip - Round Nose - Schmidt 9000 M ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/36-click-pen-c110-pure-copper-body-6061-aluminum-clip-round-nose-schmidt-9000-m-iso-g2-parker",
+          "listed_at": "2023-07-06T15:18:26-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44663110303931": {
+          "name": "47 Click Pen - 6061 Aluminum - Clipless - Schmidt P8127",
+          "url": "https://www.autmog.com/products/47-click-pen-6061-aluminum-schmidt-p8127",
+          "available": false,
+          "price": {
+            "amount": 63,
+            "currency": "USD"
+          },
+          "product": "47 Click Pen - 6061 Aluminum - Clipless - Schmidt P8127",
+          "product_url": "https://www.autmog.com/products/47-click-pen-6061-aluminum-schmidt-p8127",
+          "listed_at": "2023-06-27T15:02:09-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44645784420539": {
+          "name": "42 Click Pen - 6061 Aluminum - Round Nose - Pilot G2",
+          "url": "https://www.autmog.com/products/42-click-pen-6061-aluminum-round-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 83,
+            "currency": "USD"
+          },
+          "product": "42 Click Pen - 6061 Aluminum - Round Nose - Pilot G2",
+          "product_url": "https://www.autmog.com/products/42-click-pen-6061-aluminum-round-nose-pilot-g2",
+          "listed_at": "2023-06-15T15:00:34-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44632969937083": {
+          "name": "36 Click Pen - C110 Pure Copper Body - 6Al-4V Titanium Clip - Round Nose - Silicone Nitride Ball - OHTO Flash Dry Needle Point ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/36-click-pen-c110-pure-copper-body-6al-4v-titanium-clip-round-nose-silicone-nitride-ball-ohto-flash-dry-needle-point-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 117,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - C110 Pure Copper Body - 6Al-4V Titanium Clip - Round Nose - Silicone Nitride Ball - OHTO Flash Dry Needle Point ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/36-click-pen-c110-pure-copper-body-6al-4v-titanium-clip-round-nose-silicone-nitride-ball-ohto-flash-dry-needle-point-iso-g2-parker",
+          "listed_at": "2023-06-06T18:48:17-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44611207528635": {
+          "name": "36 Click Pen - C110 Pure Copper Body - 6Al-4V Titanium Clip - Step Nose - Borosilicate Ball - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/36-click-pen-c110-pure-copper-body-6al-4v-titanium-clip-step-nose-borosilicate-ball-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 113,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - C110 Pure Copper Body - 6Al-4V Titanium Clip - Step Nose - Borosilicate Ball - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/36-click-pen-c110-pure-copper-body-6al-4v-titanium-clip-step-nose-borosilicate-ball-pentel-energel",
+          "listed_at": "2023-05-17T12:24:16-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44601709494459": {
+          "name": "44 Click Pen - 6Al-4V Titanium - Round Nose - Pilot G2",
+          "url": "https://www.autmog.com/products/44-click-pen-6al-4v-titanium-round-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 115,
+            "currency": "USD"
+          },
+          "product": "44 Click Pen - 6Al-4V Titanium - Round Nose - Pilot G2",
+          "product_url": "https://www.autmog.com/products/44-click-pen-6al-4v-titanium-round-nose-pilot-g2",
+          "listed_at": "2023-05-09T12:58:49-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44591231336635": {
+          "name": "39 Click Pen - 6061 Aluminum Body - 6Al-4V Titanium Clip - Round Nose - Pilot G2",
+          "url": "https://www.autmog.com/products/39-click-pen-6061-aluminum-body-6al-4v-titanium-clip-round-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 81,
+            "currency": "USD"
+          },
+          "product": "39 Click Pen - 6061 Aluminum Body - 6Al-4V Titanium Clip - Round Nose - Pilot G2",
+          "product_url": "https://www.autmog.com/products/39-click-pen-6061-aluminum-body-6al-4v-titanium-clip-round-nose-pilot-g2",
+          "listed_at": "2023-04-29T15:00:43-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44572231237819": {
+          "name": "39 Click Pen - 6Al-4V Titanium - Round Nose - Pilot G2",
+          "url": "https://www.autmog.com/products/39-click-pen-6al-4v-titanium-round-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 113,
+            "currency": "USD"
+          },
+          "product": "39 Click Pen - 6Al-4V Titanium - Round Nose - Pilot G2",
+          "product_url": "https://www.autmog.com/products/39-click-pen-6al-4v-titanium-round-nose-pilot-g2",
+          "listed_at": "2023-04-12T15:58:30-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44568196939963": {
+          "name": "39 Click Pen - 6Al-4V Titanium - Cone Nose - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/39-click-pen-6al-4v-titanium-cone-nose-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 113,
+            "currency": "USD"
+          },
+          "product": "39 Click Pen - 6Al-4V Titanium - Cone Nose - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/39-click-pen-6al-4v-titanium-cone-nose-pentel-energel",
+          "listed_at": "2023-04-10T21:09:14-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44556813238459": {
+          "name": "39 Click Pen - 6Al-4V Titanium - Pilot G2",
+          "url": "https://www.autmog.com/products/39-click-pen-6al-4v-titanium-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 115,
+            "currency": "USD"
+          },
+          "product": "39 Click Pen - 6Al-4V Titanium - Pilot G2",
+          "product_url": "https://www.autmog.com/products/39-click-pen-6al-4v-titanium-pilot-g2",
+          "listed_at": "2023-04-01T21:17:59-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44535388242107": {
+          "name": "38 Click Pen - 6Al-4V Titanium - Round Nose - ISO G2 Schmidt 9000 (Parker)",
+          "url": "https://www.autmog.com/products/38-click-pen-6al-4v-titanium-round-nose-iso-g2-schmidt-9000-parker",
+          "available": false,
+          "price": {
+            "amount": 115,
+            "currency": "USD"
+          },
+          "product": "38 Click Pen - 6Al-4V Titanium - Round Nose - ISO G2 Schmidt 9000 (Parker)",
+          "product_url": "https://www.autmog.com/products/38-click-pen-6al-4v-titanium-round-nose-iso-g2-schmidt-9000-parker",
+          "listed_at": "2023-03-18T14:01:33-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44523179933883": {
+          "name": "38 Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel",
+          "url": "https://www.autmog.com/products/38-click-pen-6al-4v-titanium-round-nose-pentel-energel",
+          "available": false,
+          "price": {
+            "amount": 113,
+            "currency": "USD"
+          },
+          "product": "38 Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel",
+          "product_url": "https://www.autmog.com/products/38-click-pen-6al-4v-titanium-round-nose-pentel-energel",
+          "listed_at": "2023-03-09T15:50:33-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44508324397243": {
+          "name": "38 Click Pen - 6Al-4V Titanium - Stepped Nose - Pilot G2",
+          "url": "https://www.autmog.com/products/38-click-pen-6al-4v-titanium-stepped-nose-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "38 Click Pen - 6Al-4V Titanium - Stepped Nose - Pilot G2",
+          "product_url": "https://www.autmog.com/products/38-click-pen-6al-4v-titanium-stepped-nose-pilot-g2",
+          "listed_at": "2023-02-27T17:04:36-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44462969913531": {
+          "name": "40 Click Pen - 6Al-4V Titanium - Stepped Nose - Pentel EnerGel Needle Nose 0.7mm",
+          "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-pentel-energel-needle-nose-0-7mm",
+          "available": false,
+          "price": {
+            "amount": 112,
+            "currency": "USD"
+          },
+          "product": "40 Click Pen - 6Al-4V Titanium - Stepped Nose - Pentel EnerGel Needle Nose 0.7mm",
+          "product_url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-pentel-energel-needle-nose-0-7mm",
+          "listed_at": "2023-02-20T17:25:41-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44407862132923": {
+          "name": "40 Click Pen - 6Al-4V Titanium - ISO G2 Schmidt 9000 M - Round Nose - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-iso-g2-schmidt-9000-m-round-nose-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "40 Click Pen - 6Al-4V Titanium - ISO G2 Schmidt 9000 M - Round Nose - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-iso-g2-schmidt-9000-m-round-nose-6al-4v-titanium-clip",
+          "listed_at": "2023-02-12T16:46:28-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44384771866811": {
+          "name": "36 Click Pen - 6Al-4V Titanium - Conical Nose - Pilot G2 - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-conical-nose-pilot-g2-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 103,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6Al-4V Titanium - Conical Nose - Pilot G2 - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-conical-nose-pilot-g2-6al-4v-titanium-clip",
+          "listed_at": "2023-02-09T13:45:58-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44300888965307": {
+          "name": "39 Click Pen - 6Al-4V Titanium - Pentel EnerGel 0.7mm",
+          "url": "https://www.autmog.com/products/39-click-pen-6al-4v-titanium-pentel-energel-0-7mm",
+          "available": false,
+          "price": {
+            "amount": 108,
+            "currency": "USD"
+          },
+          "product": "39 Click Pen - 6Al-4V Titanium - Pentel EnerGel 0.7mm",
+          "product_url": "https://www.autmog.com/products/39-click-pen-6al-4v-titanium-pentel-energel-0-7mm",
+          "listed_at": "2023-01-26T16:10:42-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44194699116731": {
+          "name": "40 Click Pen - 6Al-4V Titanium - ISO G2 Schmidt 9000 M",
+          "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-iso-g2-schmidt-9000-m",
+          "available": false,
+          "price": {
+            "amount": 97,
+            "currency": "USD"
+          },
+          "product": "40 Click Pen - 6Al-4V Titanium - ISO G2 Schmidt 9000 M",
+          "product_url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-iso-g2-schmidt-9000-m",
+          "listed_at": "2022-12-31T18:55:28-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44188152037563": {
+          "name": "42 Click Pen - 6Al-4V Titanium - Pentel EnerGel 0.7mm",
+          "url": "https://www.autmog.com/products/42-click-pen-6al-4v-titanium-pentel-energel-0-7mm",
+          "available": false,
+          "price": {
+            "amount": 105,
+            "currency": "USD"
+          },
+          "product": "42 Click Pen - 6Al-4V Titanium - Pentel EnerGel 0.7mm",
+          "product_url": "https://www.autmog.com/products/42-click-pen-6al-4v-titanium-pentel-energel-0-7mm",
+          "listed_at": "2022-12-29T07:09:37-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "44165874581691": {
+          "name": "36 Click Pen - 6Al-4V Titanium - Round Nose - Pilot G2 - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-round-nose-pilot-g2-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6Al-4V Titanium - Round Nose - Pilot G2 - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-round-nose-pilot-g2-6al-4v-titanium-clip",
+          "listed_at": "2022-12-22T15:58:11-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43788000166075": {
+          "name": "36 Click Pen - Pre Order - 6Al-4V Titanium - Round Nose - Pentel EnerGel 0.7mm - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/copy-of-36-click-pen-pre-order-6al-4v-titanium-round-nose-pentel-energel-0-7mm-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 91,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - Pre Order - 6Al-4V Titanium - Round Nose - Pentel EnerGel 0.7mm - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/copy-of-36-click-pen-pre-order-6al-4v-titanium-round-nose-pentel-energel-0-7mm-6al-4v-titanium-clip",
+          "listed_at": "2022-11-01T18:35:20-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43787901042875": {
+          "name": "36 Click Pen - Pre Order - 6Al-4V Titanium - Pentel EnerGel 0.7mm - Clipless - Round Nose",
+          "url": "https://www.autmog.com/products/36-click-pen-pre-order-6al-4v-titanium-pentel-energel-0-7mm-clipless-round-nose",
+          "available": false,
+          "price": {
+            "amount": 73,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - Pre Order - 6Al-4V Titanium - Pentel EnerGel 0.7mm - Clipless - Round Nose",
+          "product_url": "https://www.autmog.com/products/36-click-pen-pre-order-6al-4v-titanium-pentel-energel-0-7mm-clipless-round-nose",
+          "listed_at": "2022-11-01T17:58:57-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43786967056571": {
+          "name": "42 Click Pen - Pre-Order - 6Al-4V Titanium - Pentel EnerGel 0.7mm",
+          "url": "https://www.autmog.com/products/42-click-pen-pre-order-6al-4v-titanium-pentel-energel-0-7mm",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "42 Click Pen - Pre-Order - 6Al-4V Titanium - Pentel EnerGel 0.7mm",
+          "product_url": "https://www.autmog.com/products/42-click-pen-pre-order-6al-4v-titanium-pentel-energel-0-7mm",
+          "listed_at": "2022-11-01T18:13:26-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43659766563003": {
+          "name": "38 Twist Action - 110 Copper - Pentel Energel 0.5mm Needle Nose",
+          "url": "https://www.autmog.com/products/38-twist-action-110-copper-pentel-energel-0-5mm-needle-nose",
+          "available": false,
+          "price": {
+            "amount": 56,
+            "currency": "USD"
+          },
+          "product": "38 Twist Action - 110 Copper - Pentel Energel 0.5mm Needle Nose",
+          "product_url": "https://www.autmog.com/products/38-twist-action-110-copper-pentel-energel-0-5mm-needle-nose",
+          "listed_at": "2022-10-18T17:43:54-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43559776911547": {
+          "name": "36 Click Pen - Pre Order - C110 Copper - ISO G2 (Parker) Refill - Round Nose - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-c110-copper-iso-g2-parker-refill-step-nose-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 84,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - Pre Order - C110 Copper - ISO G2 (Parker) Refill - Round Nose - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-c110-copper-iso-g2-parker-refill-step-nose-6al-4v-titanium-clip",
+          "listed_at": "2022-10-06T16:41:58-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43519484756155": {
+          "name": "36 Click Pen - Pre Order - 6Al-4V Titanium - Round Nose - Pilot G2 - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/6-click-pen-pre-order-6al-4v-titanium-round-nose-pilot-g2-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 92,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - Pre Order - 6Al-4V Titanium - Round Nose - Pilot G2 - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/6-click-pen-pre-order-6al-4v-titanium-round-nose-pilot-g2-6al-4v-titanium-clip",
+          "listed_at": "2022-10-01T15:32:26-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43519321964731": {
+          "name": "36 Click Pen - Pre Order - 6Al-4V Titanium - Step Nose - Pentel EnerGel 0.5mm Needle Tip - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-pre-order-6al-4v-titanium-pentel-energel-0-5mm-needle-nose-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 88,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - Pre Order - 6Al-4V Titanium - Step Nose - Pentel EnerGel 0.5mm Needle Tip - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-pre-order-6al-4v-titanium-pentel-energel-0-5mm-needle-nose-6al-4v-titanium-clip",
+          "listed_at": "2022-10-01T15:21:32-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43485093167291": {
+          "name": "36 Click Pen - 6Al-4V Titanium - ISO G2 (Parker) Refill - Step Nose - 6Al-4V Titanium Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-iso-g2-parker-step-nose-6al-4v-titanium-clip",
+          "available": false,
+          "price": {
+            "amount": 83,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6Al-4V Titanium - ISO G2 (Parker) Refill - Step Nose - 6Al-4V Titanium Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-iso-g2-parker-step-nose-6al-4v-titanium-clip",
+          "listed_at": "2022-09-27T18:54:00-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43338645405883": {
+          "name": "36 Click Pen - Pre Order - 6Al-4V Titanium - Pentel Energel 0.5mm Needle Nose - Clipless - Round Nose",
+          "url": "https://www.autmog.com/products/copy-of-36-click-pen-6al-4v-titanium-rollerball-pilot-g2-round-nose",
+          "available": false,
+          "price": {
+            "amount": 66,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - Pre Order - 6Al-4V Titanium - Pentel Energel 0.5mm Needle Nose - Clipless - Round Nose",
+          "product_url": "https://www.autmog.com/products/copy-of-36-click-pen-6al-4v-titanium-rollerball-pilot-g2-round-nose",
+          "listed_at": "2022-09-14T13:01:38-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43305743843515": {
+          "name": "36 Click Pen - 464 Brass - Schmidt EasyFlow 9000 - Step Nose - Deep Groove - 6061 Aluminum Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-464-brass-schmidt-easyflow-9000-step-nose-deep-groove-6061-aluminum-clip",
+          "available": false,
+          "price": {
+            "amount": 63,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 464 Brass - Schmidt EasyFlow 9000 - Step Nose - Deep Groove - 6061 Aluminum Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-464-brass-schmidt-easyflow-9000-step-nose-deep-groove-6061-aluminum-clip",
+          "listed_at": "2022-09-01T12:21:21-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43276524159163": {
+          "name": "36 Click Pen - 464 Brass - Pentel Energel 0.5mm Needle Nose - Clipless - Round Nose",
+          "url": "https://www.autmog.com/products/36-click-pen-464-brass-pentel-energel-0-5mm-needle-nose-clipless-round-nose",
+          "available": false,
+          "price": {
+            "amount": 57,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 464 Brass - Pentel Energel 0.5mm Needle Nose - Clipless - Round Nose",
+          "product_url": "https://www.autmog.com/products/36-click-pen-464-brass-pentel-energel-0-5mm-needle-nose-clipless-round-nose",
+          "listed_at": "2022-08-25T14:45:40-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43238486507707": {
+          "name": "40 Click Pen - 6061 Aluminum - Schmidt EasyFlow 9000 - Clip and Grooves",
+          "url": "https://www.autmog.com/products/40-click-pen-6061-aluminum-schmidt-easyflow-9000-clip-and-grooves",
+          "available": false,
+          "price": {
+            "amount": 48,
+            "currency": "USD"
+          },
+          "product": "40 Click Pen - 6061 Aluminum - Schmidt EasyFlow 9000 - Clip and Grooves",
+          "product_url": "https://www.autmog.com/products/40-click-pen-6061-aluminum-schmidt-easyflow-9000-clip-and-grooves",
+          "listed_at": "2022-08-15T14:37:44-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43199386321083": {
+          "name": "36 Click Pen - 6Al-4V Titanium - Pentel Energel 0.3mm Needle Nose - Step Nose - C110 Copper Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-pentel-energel-0-3mm-needle-nose-step-nose-c110-copper-clip",
+          "available": false,
+          "price": {
+            "amount": 94,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6Al-4V Titanium - Pentel Energel 0.3mm Needle Nose - Step Nose - C110 Copper Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-pentel-energel-0-3mm-needle-nose-step-nose-c110-copper-clip",
+          "listed_at": "2022-08-03T20:12:17-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43199255150779": {
+          "name": "36 Click Pen - 464 Brass - Pentel Energel 0.3mm Needle Nose - Step Nose - 6061 Aluminum Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-464-brass-pentel-energel-0-3mm-needle-nose-step-nose-6061-aluminum-clip",
+          "available": false,
+          "price": {
+            "amount": 67,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 464 Brass - Pentel Energel 0.3mm Needle Nose - Step Nose - 6061 Aluminum Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-464-brass-pentel-energel-0-3mm-needle-nose-step-nose-6061-aluminum-clip",
+          "listed_at": "2022-08-03T19:56:38-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43198970265787": {
+          "name": "42 Click Pen - *Pre-Order* - 6Al-4V Titanium - Pilot G2",
+          "url": "https://www.autmog.com/products/42-click-pen-pre-order-6al-4v-titanium-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 87,
+            "currency": "USD"
+          },
+          "product": "42 Click Pen - *Pre-Order* - 6Al-4V Titanium - Pilot G2",
+          "product_url": "https://www.autmog.com/products/42-click-pen-pre-order-6al-4v-titanium-pilot-g2",
+          "listed_at": "2022-08-03T18:03:16-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43178230743227": {
+          "name": "36 Click Pen - 464 Brass - Pilot G2 - Round Nose - C110 Copper Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-464-brass-pilot-g2-round-nose-c110-copper-clip",
+          "available": false,
+          "price": {
+            "amount": 80,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 464 Brass - Pilot G2 - Round Nose - C110 Copper Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-464-brass-pilot-g2-round-nose-c110-copper-clip",
+          "listed_at": "2022-07-28T15:01:38-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43156243939515": {
+          "name": "36 Click Pen - 464 Brass - Pilot G2 - Round Nose - 6061 Aluminum Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-464-brass-pilot-g2-round-nose-6061-aluminum-clip",
+          "available": false,
+          "price": {
+            "amount": 69,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 464 Brass - Pilot G2 - Round Nose - 6061 Aluminum Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-464-brass-pilot-g2-round-nose-6061-aluminum-clip",
+          "listed_at": "2022-07-22T12:33:35-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43156224475323": {
+          "name": "36 Click Pen - 6Al-4V - Pilot G2 - Round Nose - C110 Copper Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-6al-4v-pilot-g2-round-nose-c110-copper-clip",
+          "available": false,
+          "price": {
+            "amount": 91,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6Al-4V - Pilot G2 - Round Nose - C110 Copper Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6al-4v-pilot-g2-round-nose-c110-copper-clip",
+          "listed_at": "2022-07-22T12:23:57-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43156114505915": {
+          "name": "36 Click Pen - 6Al-4V - Pilot G2 - Round Nose - 6061 Aluminum Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-6al-4v-pilot-g2-round-nose-6061-aluminum-clip",
+          "available": false,
+          "price": {
+            "amount": 76,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6Al-4V - Pilot G2 - Round Nose - 6061 Aluminum Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6al-4v-pilot-g2-round-nose-6061-aluminum-clip",
+          "listed_at": "2022-07-22T12:06:42-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43129852362939": {
+          "name": "36 Click Pen - 6Al-4V - ISO G2 (Parker) - Step Nose - 6061 Aluminum Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-6al-4v-iso-g2-parker-step-nose-6061-aluminum-clip",
+          "available": false,
+          "price": {
+            "amount": 76,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6Al-4V - ISO G2 (Parker) - Step Nose - 6061 Aluminum Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6al-4v-iso-g2-parker-step-nose-6061-aluminum-clip",
+          "listed_at": "2022-07-14T17:48:31-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43122121408699": {
+          "name": "36 Click Pen - 6Al-4V - ISO G2 (Parker) - Step Nose - 464 Brass Clip",
+          "url": "https://www.autmog.com/products/36-click-pen-6al-4v-iso-g2-parker-step-nose",
+          "available": false,
+          "price": {
+            "amount": 83,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6Al-4V - ISO G2 (Parker) - Step Nose - 464 Brass Clip",
+          "product_url": "https://www.autmog.com/products/36-click-pen-6al-4v-iso-g2-parker-step-nose",
+          "listed_at": "2022-07-10T15:53:33-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43096693801147": {
+          "name": "47 - 464 Brass - Twist Action -  ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/47-464-brass-twist-action-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 45,
+            "currency": "USD"
+          },
+          "product": "47 - 464 Brass - Twist Action -  ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/47-464-brass-twist-action-iso-g2-parker",
+          "listed_at": "2022-07-02T13:52:32-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43085304594619": {
+          "name": "47 - 6061 Aluminum - Twist Action -  ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/47-aluminum-twist-action-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 30,
+            "currency": "USD"
+          },
+          "product": "47 - 6061 Aluminum - Twist Action -  ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/47-aluminum-twist-action-iso-g2-parker",
+          "listed_at": "2022-06-28T20:26:39-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "43042092974267": {
+          "name": "36 Click Pen With Clip - Step Nose - 464 Brass - Rollerball (Pilot G2)",
+          "url": "https://www.autmog.com/products/36-click-pen-with-clip-464-brass-rollerball-pilot-g2-step-nose",
+          "available": false,
+          "price": {
+            "amount": 66,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen With Clip - Step Nose - 464 Brass - Rollerball (Pilot G2)",
+          "product_url": "https://www.autmog.com/products/36-click-pen-with-clip-464-brass-rollerball-pilot-g2-step-nose",
+          "listed_at": "2022-06-14T13:07:17-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42937128353979": {
+          "name": "36 Click Pen - 6Al-4V Titanium - Rollerball (Pilot G2) - Round Nose",
+          "url": "https://www.autmog.com/products/36-click-pen-464-brass-rollerball-pilot-g2-round-nose",
+          "available": false,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 6Al-4V Titanium - Rollerball (Pilot G2) - Round Nose",
+          "product_url": "https://www.autmog.com/products/36-click-pen-464-brass-rollerball-pilot-g2-round-nose",
+          "listed_at": "2022-05-16T15:04:30-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42767882191035": {
+          "name": "42 Click Pen - 6Al-4V Titanium - 464 Brass Clip",
+          "url": "https://www.autmog.com/products/42-click-pen-6al-4v-titanium-464-brass-clip",
+          "available": false,
+          "price": {
+            "amount": 69,
+            "currency": "USD"
+          },
+          "product": "42 Click Pen - 6Al-4V Titanium - 464 Brass Clip",
+          "product_url": "https://www.autmog.com/products/42-click-pen-6al-4v-titanium-464-brass-clip",
+          "listed_at": "2022-04-06T13:09:19-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42749080371387": {
+          "name": "42 Click Pen - 6Al-4V Titanium",
+          "url": "https://www.autmog.com/products/42-click-pen-6al-4v-titanium",
+          "available": false,
+          "price": {
+            "amount": 73,
+            "currency": "USD"
+          },
+          "product": "42 Click Pen - 6Al-4V Titanium",
+          "product_url": "https://www.autmog.com/products/42-click-pen-6al-4v-titanium",
+          "listed_at": "2022-04-01T16:20:20-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42703066497211": {
+          "name": "42 Click Pen - 464 Brass",
+          "url": "https://www.autmog.com/products/42-click-pen-464-brass",
+          "available": false,
+          "price": {
+            "amount": 63,
+            "currency": "USD"
+          },
+          "product": "42 Click Pen - 464 Brass",
+          "product_url": "https://www.autmog.com/products/42-click-pen-464-brass",
+          "listed_at": "2022-03-22T14:25:20-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42595492888763": {
+          "name": "36 Click Pen - 464 Brass - Schmidt EasyFlow 9000 - Clipless - Round Nose",
+          "url": "https://www.autmog.com/products/36-click-pen-464-brass-iso-g2-parker-round-nose",
+          "available": false,
+          "price": {
+            "amount": 53,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 464 Brass - Schmidt EasyFlow 9000 - Clipless - Round Nose",
+          "product_url": "https://www.autmog.com/products/36-click-pen-464-brass-iso-g2-parker-round-nose",
+          "listed_at": "2022-02-25T13:29:09-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42530235285691": {
+          "name": "36 Click Pen - 464 Brass",
+          "url": "https://www.autmog.com/products/36-click-pen-464-brass",
+          "available": false,
+          "price": {
+            "amount": 47,
+            "currency": "USD"
+          },
+          "product": "36 Click Pen - 464 Brass",
+          "product_url": "https://www.autmog.com/products/36-click-pen-464-brass",
+          "listed_at": "2022-02-11T16:28:32-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42496447447227": {
+          "name": "38 464 Brass - No Rings - Pilot G2 (Rollerball) - Brass Clip",
+          "url": "https://www.autmog.com/products/38-464-brass-no-rings-pilot-g2-rollerball-brass-clip",
+          "available": false,
+          "price": {
+            "amount": 49,
+            "currency": "USD"
+          },
+          "product": "38 464 Brass - No Rings - Pilot G2 (Rollerball) - Brass Clip",
+          "product_url": "https://www.autmog.com/products/38-464-brass-no-rings-pilot-g2-rollerball-brass-clip",
+          "listed_at": "2022-02-03T19:22:45-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42441623568571": {
+          "name": "38 Aluminum Smooth Body - Rollerball (Pilot G2)",
+          "url": "https://www.autmog.com/products/38-aluminum-smooth-body-rollerball-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "38 Aluminum Smooth Body - Rollerball (Pilot G2)",
+          "product_url": "https://www.autmog.com/products/38-aluminum-smooth-body-rollerball-pilot-g2",
+          "listed_at": "2022-01-23T15:15:17-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42378893689019": {
+          "name": "38 464 Brass Smooth Body- Pilot G2 (Rollerball)",
+          "url": "https://www.autmog.com/products/38-464-brass-smooth-body-pilot-g2-rollerball",
+          "available": false,
+          "price": {
+            "amount": 35,
+            "currency": "USD"
+          },
+          "product": "38 464 Brass Smooth Body- Pilot G2 (Rollerball)",
+          "product_url": "https://www.autmog.com/products/38-464-brass-smooth-body-pilot-g2-rollerball",
+          "listed_at": "2022-01-11T12:15:14-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42378519118011": {
+          "name": "38 464 Brass - Pilot G2 (Rollerball)",
+          "url": "https://www.autmog.com/products/38-464-brass-pilot-g2-rollerball",
+          "available": false,
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "38 464 Brass - Pilot G2 (Rollerball)",
+          "product_url": "https://www.autmog.com/products/38-464-brass-pilot-g2-rollerball",
+          "listed_at": "2022-01-11T10:46:50-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42308027449531": {
+          "name": "38 Copper Top - Brass Body - Brass Clip - Rollerball Pilot G2",
+          "url": "https://www.autmog.com/products/38-copper-top-brass-body-brass-clip-rollerball-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 44,
+            "currency": "USD"
+          },
+          "product": "38 Copper Top - Brass Body - Brass Clip - Rollerball Pilot G2",
+          "product_url": "https://www.autmog.com/products/38-copper-top-brass-body-brass-clip-rollerball-pilot-g2",
+          "listed_at": "2021-12-26T16:40:41-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42308015784123": {
+          "name": "38 Copper Top - Brass Body - Copper Clip - Rollerball Pilot G2",
+          "url": "https://www.autmog.com/products/copy-of-38-copper-top-brass-body-copper-clip-rollerball-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 52,
+            "currency": "USD"
+          },
+          "product": "38 Copper Top - Brass Body - Copper Clip - Rollerball Pilot G2",
+          "product_url": "https://www.autmog.com/products/copy-of-38-copper-top-brass-body-copper-clip-rollerball-pilot-g2",
+          "listed_at": "2021-12-26T16:19:58-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42308013097147": {
+          "name": "38 Copper Top - Brass Body - Rollerball Pilot G2",
+          "url": "https://www.autmog.com/products/38-copper-top-brass-body-rollerball-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 37,
+            "currency": "USD"
+          },
+          "product": "38 Copper Top - Brass Body - Rollerball Pilot G2",
+          "product_url": "https://www.autmog.com/products/38-copper-top-brass-body-rollerball-pilot-g2",
+          "listed_at": "2021-12-26T16:13:13-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42220537282747": {
+          "name": "38 Brass - Brass Clip -  Rollerball (Pilot G2)",
+          "url": "https://www.autmog.com/products/38-brass-brass-clip-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "38 Brass - Brass Clip -  Rollerball (Pilot G2)",
+          "product_url": "https://www.autmog.com/products/38-brass-brass-clip-pilot-g2",
+          "listed_at": "2021-12-11T21:30:42-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42171502690491": {
+          "name": "38 Copper - Ballpoint ISO G2 (Parker) - Round Nose",
+          "url": "https://www.autmog.com/products/38-copper-ballpoint-iso-g2-parker-round-nose",
+          "available": false,
+          "price": {
+            "amount": 37,
+            "currency": "USD"
+          },
+          "product": "38 Copper - Ballpoint ISO G2 (Parker) - Round Nose",
+          "product_url": "https://www.autmog.com/products/38-copper-ballpoint-iso-g2-parker-round-nose",
+          "listed_at": "2021-12-03T11:11:17-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42130922471611": {
+          "name": "38 Aluminum Round Nose - Ballpoint ISO G2 (Parker) - Brass Clip",
+          "url": "https://www.autmog.com/products/38-aluminum-round-nose-ballpoint-iso-g2-parker-brass-clip",
+          "available": false,
+          "price": {
+            "amount": 37,
+            "currency": "USD"
+          },
+          "product": "38 Aluminum Round Nose - Ballpoint ISO G2 (Parker) - Brass Clip",
+          "product_url": "https://www.autmog.com/products/38-aluminum-round-nose-ballpoint-iso-g2-parker-brass-clip",
+          "listed_at": "2021-11-26T14:06:30-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42130890195131": {
+          "name": "38 Copper - Ballpoint ISO G2 (Parker) Smooth Body - Brass Clip",
+          "url": "https://www.autmog.com/products/38-copper-ballpoint-iso-g2-parker-smooth-body-brass-clip",
+          "available": false,
+          "price": {
+            "amount": 42,
+            "currency": "USD"
+          },
+          "product": "38 Copper - Ballpoint ISO G2 (Parker) Smooth Body - Brass Clip",
+          "product_url": "https://www.autmog.com/products/38-copper-ballpoint-iso-g2-parker-smooth-body-brass-clip",
+          "listed_at": "2021-11-26T13:58:29-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42115477340347": {
+          "name": "38 Aluminum - ISO G2 (Parker) Smooth Body - Aluminum Clip",
+          "url": "https://www.autmog.com/products/38-aluminum-iso-g2-parker-smooth-body-aluminum-clip",
+          "available": false,
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "38 Aluminum - ISO G2 (Parker) Smooth Body - Aluminum Clip",
+          "product_url": "https://www.autmog.com/products/38-aluminum-iso-g2-parker-smooth-body-aluminum-clip",
+          "listed_at": "2021-11-23T14:04:14-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42079618531515": {
+          "name": "38 Twist Action - Pre Order - 110 Copper - Pentel Energel 0.5mm Needle Nose",
+          "url": "https://www.autmog.com/products/38-copper-rollerball-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 52,
+            "currency": "USD"
+          },
+          "product": "38 Twist Action - Pre Order - 110 Copper - Pentel Energel 0.5mm Needle Nose",
+          "product_url": "https://www.autmog.com/products/38-copper-rollerball-pilot-g2",
+          "listed_at": "2021-11-17T19:20:49-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "42009317310651": {
+          "name": "38 Brass Round Tip - Rollerball (Pilot G2)",
+          "url": "https://www.autmog.com/products/38-brass-round-tip-rollerball-pilot-g2",
+          "available": false,
+          "price": {
+            "amount": 34,
+            "currency": "USD"
+          },
+          "product": "38 Brass Round Tip - Rollerball (Pilot G2)",
+          "product_url": "https://www.autmog.com/products/38-brass-round-tip-rollerball-pilot-g2",
+          "listed_at": "2021-11-04T14:46:41-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "41951616762043": {
+          "name": "38 Copper - ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/38-copper-iso-g2-parker",
+          "available": false,
+          "price": {
+            "amount": 47,
+            "currency": "USD"
+          },
+          "product": "38 Copper - ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/38-copper-iso-g2-parker",
+          "listed_at": "2021-10-25T17:48:31-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "41926971359419": {
+          "name": "38 464 Brass - ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/38-brass-iso-g2",
+          "available": false,
+          "price": {
+            "amount": 38,
+            "currency": "USD"
+          },
+          "product": "38 464 Brass - ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/38-brass-iso-g2",
+          "listed_at": "2021-10-21T17:33:19-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "41926687260859": {
+          "name": "38 Aluminum - ISO G2 (Parker)",
+          "url": "https://www.autmog.com/products/aluminum-38-parker",
+          "available": false,
+          "price": {
+            "amount": 25,
+            "currency": "USD"
+          },
+          "product": "38 Aluminum - ISO G2 (Parker)",
+          "product_url": "https://www.autmog.com/products/aluminum-38-parker",
+          "listed_at": "2021-11-08T17:33:07-08:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        },
+        "41926583025851": {
+          "name": "38 Aluminum - Rollerball (Pilot G2)",
+          "url": "https://www.autmog.com/products/aluminum-38-rollerball",
+          "available": false,
+          "price": {
+            "amount": 26,
+            "currency": "USD"
+          },
+          "product": "38 Aluminum - Rollerball (Pilot G2)",
+          "product_url": "https://www.autmog.com/products/aluminum-38-rollerball",
+          "listed_at": "2021-10-21T16:34:11-07:00",
+          "first_seen": "2026-12-12T03:56:41.867Z",
+          "baseline": true
+        }
+      }
     }
   }
 }
