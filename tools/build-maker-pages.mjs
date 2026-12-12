@@ -19,7 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
 const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
-const STOCK_ASSET_V = "20261212b";
+const STOCK_ASSET_V = "20261212c";
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
@@ -451,10 +451,106 @@ ${about}
 `;
 }
 
-function sitemapXml(slugs, lastmod) {
+function renderRetailerPage(w, snapshot, themeScript, favicon, header) {
+  const now = Date.now();
+  const label = w.label || w.id;
+  const description = `${label} is a pen retailer tracked on Machined Pens Stock Watch.`;
+  const canonicalUrl = `${DOMAIN}/retailers/${esc(w.id)}/`;
+
+  // Build stock section from snapshot
+  let stockHtml = "";
+  if (snapshot) {
+    const groups = groupStockByProduct(snapshot.items || []);
+    const N = groups.length;
+    const modelWord = N === 1 ? "model" : "models";
+    const stockLabel = `In stock now (${N} ${modelWord})`;
+    let itemsHtml = "";
+    if (groups.length) {
+      itemsHtml = `      <ul class="maker-stock-list">\n${groups.map(g => {
+        const priceStr = groupPrice(g);
+        const countPart = g.count > 1 ? `${g.count} options · ` : "";
+        const pricePart = priceStr ? `${countPart}${priceStr}` : "";
+        const mute = pricePart ? ` <span class="mute">· ${esc(pricePart)}</span>` : "";
+        return `        <li><a href="${esc(g.url)}" rel="noopener">${esc(g.product)}</a>${mute}</li>`;
+      }).join("\n")}\n      </ul>`;
+    } else {
+      itemsHtml = `      <p class="maker-empty">Nothing in stock right now.</p>`;
+    }
+    stockHtml = `<section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-watch="${esc(w.id)}"><p class="restocks-empty">Checking recent changes\u2026</p></div>
+      <details class="maker-stock-details">
+        <summary>${stockLabel}</summary>
+${itemsHtml}
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#${esc(w.id)}">See all stock activity →</a></p>
+    </section>`;
+  } else {
+    stockHtml = `<section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-watch="${esc(w.id)}"><p class="restocks-empty">Checking recent changes\u2026</p></div>
+      <p class="maker-empty">Watching this shop's stock. No stock data yet.</p>
+      <p class="maker-dr-link"><a href="/stock-watch/#${esc(w.id)}">See all stock activity →</a></p>
+    </section>`;
+  }
+
+  // Links section
+  const linksHtml = `<section class="maker-section" aria-labelledby="links-h">
+      <h2 class="maker-kicker" id="links-h">Links</h2>
+      <p class="maker-links"><a class="maker-link" href="${esc(w.url)}" rel="noopener">Pen collection at ${esc(label)}</a></p>
+    </section>`;
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${esc(label)} · Machined Pens Stock Watch</title>
+  <meta name="description" content="${esc(description)}">
+  <meta name="theme-color" content="#f5ecdd">
+  <meta property="og:title" content="${esc(label)} · Machined Pens Stock Watch">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:image" content="${STILL_IMAGE}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Machined Pens Maker Map">
+  <link rel="canonical" href="${canonicalUrl}">
+  ${favicon}
+  ${themeScript}
+  <link rel="stylesheet" href="../../style.css?v=${VERSION}">
+  <link rel="stylesheet" href="/restocks.css?v=${STOCK_ASSET_V}">
+</head>
+<body class="maker-page">
+  <a class="skip" href="#main">Skip to content</a>
+  ${header}
+
+  <main class="maker-wrap" id="main">
+    <a class="maker-back" href="/stock-watch/"><span aria-hidden="true">\u2190</span> Stock Watch</a>
+    <h1 class="maker-name">${esc(label)}</h1>
+    <p class="maker-loc">Retailer · Machined Pens Stock Watch</p>
+
+    ${stockHtml}
+    ${linksHtml}
+  </main>
+
+  <footer class="site-footer maker-foot">
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+  </footer>
+  <script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>
+</body>
+</html>
+`;
+}
+
+function sitemapXml(slugs, lastmod, retailerIds = []) {
   const urls = [`<url><loc>${DOMAIN}/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`];
   for (const slug of slugs) {
     urls.push(`<url><loc>${DOMAIN}/makers/${esc(slug)}/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
+  }
+  for (const id of retailerIds) {
+    urls.push(`<url><loc>${DOMAIN}/retailers/${esc(id)}/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`);
   }
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -551,10 +647,30 @@ async function main() {
     }
   }
 
-  const lastmod = makersData.updated || "2026-11-26";
-  await writeFile(join(ROOT, "sitemap.xml"), sitemapXml([...slugs].sort(), lastmod), "utf8");
+  // Retailer pages
+  const retailers = (restocksData.watch || []).filter((w) => w.retailer);
+  const retailerIds = retailers.map((w) => w.id);
+  const retailersDir = join(ROOT, "retailers");
+  await mkdir(retailersDir, { recursive: true });
+  for (const w of retailers) {
+    const dir = join(retailersDir, w.id);
+    await mkdir(dir, { recursive: true });
+    const snapshot = (restocksData.stock_now || {})[w.id] || { items: [] };
+    await writeFile(join(dir, "index.html"), renderRetailerPage(w, snapshot, themeScriptAbs, favicon, header), "utf8");
+  }
+  // Clean up old retailer directories
+  const onDiskRetailers = await readdir(retailersDir).catch(() => []);
+  for (const name of onDiskRetailers) {
+    if (!retailerIds.includes(name)) {
+      await rm(join(retailersDir, name), { recursive: true, force: true });
+      console.log(`build-maker-pages: removed retailers/${name}/`);
+    }
+  }
 
-  console.log(`build-maker-pages: wrote ${makers.length} maker page(s) and sitemap.xml`);
+  const lastmod = makersData.updated || "2026-11-26";
+  await writeFile(join(ROOT, "sitemap.xml"), sitemapXml([...slugs].sort(), lastmod, retailerIds), "utf8");
+
+  console.log(`build-maker-pages: wrote ${makers.length} maker page(s), ${retailers.length} retailer page(s), and sitemap.xml`);
 }
 
 main().catch((e) => { console.error("build-maker-pages:", e); process.exit(1); });

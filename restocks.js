@@ -408,7 +408,7 @@
     var makerName = makersMap[g.maker_slug] || g.maker_slug;
     var parts = [];
     if (!opts.hideMaker && rw) {
-      parts.push('<a class="sw-maker" href="' + escapeHtml(rw.url) + '" target="_blank" rel="noopener">' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">Retailer</span>');
+      parts.push('<a class="sw-maker" href="/retailers/' + escapeHtml(rw.id) + '/">' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">Retailer</span>');
     } else if (!opts.hideMaker && g.maker_slug) {
       var slug = escapeHtml(g.maker_slug.toLowerCase());
       var name = escapeHtml(makerName);
@@ -742,7 +742,7 @@
         }
 
         if (isRetailer) {
-          html += '<p class="dr-see-all"><a href="' + escapeHtml(w.url) + '" target="_blank" rel="noopener">Visit ' + escapeHtml(w.label) + ' \u2192</a></p>';
+          html += '<p class="dr-see-all"><a href="/retailers/' + escapeHtml(w.id) + '/">All about ' + escapeHtml(w.label) + ' \u2192</a></p>';
         } else {
           html += '<p class="dr-see-all"><a href="' + makerUrl + '">All about ' + escapeHtml(makerName) + ' \u2192</a></p>';
         }
@@ -828,11 +828,12 @@
   function renderMakerMode(groups) {
     if (!makerRecent) return;
     var makerSlug = makerRecent.getAttribute('data-maker');
-    if (!makerSlug) return;
+    var watchId = makerRecent.getAttribute('data-watch');
+    if (!makerSlug && !watchId) return;
 
     // Combine landed and sold for this maker, sort by detected_at desc
     var all = groups.landed.concat(groups.sold).filter(function (g) {
-      return g.maker_slug === makerSlug;
+      return watchId ? g.watch_id === watchId : g.maker_slug === makerSlug;
     }).sort(function (a, b) {
       return Date.parse(b.detected_at) - Date.parse(a.detected_at);
     });

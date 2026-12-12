@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Monkey Edge · Machined Pens Stock Watch</title>
+  <meta name="description" content="Monkey Edge is a pen retailer tracked on Machined Pens Stock Watch.">
+  <meta name="theme-color" content="#f5ecdd">
+  <meta property="og:title" content="Monkey Edge · Machined Pens Stock Watch">
+  <meta property="og:description" content="Monkey Edge is a pen retailer tracked on Machined Pens Stock Watch.">
+  <meta property="og:url" content="https://machinedpens.github.io/retailers/monkey-edge/">
+  <meta property="og:image" content="https://machinedpens.github.io/maker-map-still.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Machined Pens Maker Map">
+  <link rel="canonical" href="https://machinedpens.github.io/retailers/monkey-edge/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2410c'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%231b1612' stroke-width='2.5'/%3E%3C/svg%3E">
+  <script>
+    /* Themes. There are four themes (Default, Terminal, Notebook, Coffee) and each has a Light and a Dark mode.
+       The picker in the header has two controls: Theme and Mode (Auto, Light, Dark; Auto follows the
+       device's prefers-color-scheme).
+
+       Saved choices: localStorage "maker-map-theme" = default | terminal | notebook | coffee, and
+       "maker-map-mode" = light | dark (missing = Auto). Older saved values are migrated once:
+       light -> default + light, dark -> default + dark, terminal -> terminal + dark, notebook -> notebook + light
+       (the mode each of those always had, so nobody's look changes). Stale Notebook "pen & paper" keys are removed.
+
+       URL override (for screenshots and links), wins over anything saved and is never saved:
+         ?mode=light | dark                       Default theme in that mode
+         ?mode=terminal | notebook | coffee | default   that theme, mode from saved/device
+         ?mode=terminal-light, ?mode=notebook-dark, ?mode=default-dark ...   both at once
+       Do not use ?theme= here: that query is reserved for the seasonal theme (?theme=off turns it off).
+
+       On the page: data-theme is the palette CSS keys on (light | dark for Default, else terminal | notebook),
+       data-family is the theme id, data-mode is light | dark, and data-fun is set for Terminal and Notebook.
+       To add a theme: add an entry to THEMES, add a :root[data-theme="<id>"] block to style.css and its
+       dark (or light) counterpart as :root[data-theme="<id>"][data-mode="dark"]. See README, "Themes". */
+    (function () {
+      var KEY = "maker-map-theme", MODE_KEY = "maker-map-mode";
+      var THEMES = [
+        { id: "default", label: "Default",
+          light: { color: "#f5ecdc", sw: { bg: "#f5ecdc", fg: "#a8390c", glyph: "Aa" } },
+          dark:  { color: "#0d0d0d", sw: { bg: "#0d0d0d", fg: "#ff7a1a", glyph: "Aa" } } },
+        { id: "terminal", label: "Terminal", fun: true,
+          light: { color: "#f5efdf", sw: { bg: "#f5efdf", fg: "#a84300", glyph: ">_" } },
+          dark:  { color: "#141414", sw: { bg: "#141414", fg: "#ff8a1f", glyph: ">_" } } },
+        { id: "notebook", label: "Notebook", fun: true,
+          light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
+          dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261209b"],
+          light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
+          dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
+      ];
+      var MODES = [
+        { id: "auto", label: "Auto" },
+        { id: "light", label: "Light" },
+        { id: "dark", label: "Dark" }
+      ];
+      var ICONS = {
+        auto: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
+        light: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+        dark: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.2 3.1a8.6 8.6 0 1 0 5.7 15.3A8.4 8.4 0 0 1 15.2 3.1z" fill="currentColor"/></svg>'
+      };
+      var root = document.documentElement;
+
+      function find(id) {
+        for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+        return null;
+      }
+      function isMode(m) { return m === "light" || m === "dark"; }
+
+      /* one-time migration of the old single-choice values, and cleanup of retired Notebook options */
+      try {
+        var old = localStorage.getItem(KEY);
+        if (isMode(old)) {
+          localStorage.setItem(KEY, "default");
+          if (!isMode(localStorage.getItem(MODE_KEY))) localStorage.setItem(MODE_KEY, old);
+        } else if ((old === "terminal" || old === "notebook") && localStorage.getItem("maker-map-mode-migrated") !== "1") {
+          if (!isMode(localStorage.getItem(MODE_KEY))) localStorage.setItem(MODE_KEY, old === "terminal" ? "dark" : "light");
+        }
+        localStorage.setItem("maker-map-mode-migrated", "1");
+        localStorage.removeItem("maker-map-nb-font");
+        localStorage.removeItem("maker-map-nb-paper");
+        localStorage.removeItem("maker-map-nb-margin");
+      } catch (e) {}
+
+      /* ?mode= parsing: returns { theme, mode } with either part possibly null */
+      function urlChoice() {
+        var out = { theme: null, mode: null };
+        try {
+          var m = (new URLSearchParams(location.search).get("mode") || "").toLowerCase();
+          if (!m) return out;
+          if (isMode(m)) { out.theme = "default"; out.mode = m; return out; }
+          var parts = m.split(/[-_ ]/);
+          if (find(parts[0])) out.theme = parts[0];
+          if (parts.length > 1 && isMode(parts[1])) out.mode = parts[1];
+          if (!out.theme) out.mode = null;
+        } catch (e) {}
+        return out;
+      }
+      function savedTheme() {
+        try { var s = localStorage.getItem(KEY); if (find(s)) return s; } catch (e) {}
+        return null;
+      }
+      function savedMode() {
+        try { var s = localStorage.getItem(MODE_KEY); if (isMode(s)) return s; } catch (e) {}
+        return null;
+      }
+      function systemMode() {
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+        } catch (e) {}
+        return "light";
+      }
+      /* The still image and the print view always use the plain Default light look. */
+      function paperView() { return /[?&](still|print)=1\b/.test(location.search); }
+      function current() {
+        if (paperView()) return { theme: "default", mode: "light" };
+        var u = urlChoice();
+        return { theme: u.theme || savedTheme() || "default", mode: u.mode || savedMode() || systemMode() };
+      }
+      /* what the picker shows as chosen (Auto when no mode is fixed) */
+      function choice() {
+        var u = urlChoice();
+        return { theme: u.theme || savedTheme() || "default", mode: u.mode || savedMode() || "auto" };
+      }
+
+      function apply() {
+        var c = current(), def = find(c.theme) || THEMES[0], look = def[c.mode];
+        root.setAttribute("data-theme", def.id === "default" ? c.mode : def.id);
+        root.setAttribute("data-family", def.id);
+        root.setAttribute("data-mode", c.mode);
+        root.style.colorScheme = c.mode;
+        if (def.fun) root.setAttribute("data-fun", "1"); else root.removeAttribute("data-fun");
+        if (def.fonts) def.fonts.forEach(function (href) {
+          if (document.querySelector('link[rel="preload"][href="' + href + '"]')) return;
+          var l = document.createElement("link");
+          l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "anonymous"; l.href = href;
+          document.head.appendChild(l);
+        });
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", look.color);
+        var b = document.getElementById("theme-toggle");
+        if (b) {
+          var label = def.label + ", " + (c.mode === "dark" ? "Dark" : "Light") + (choice().mode === "auto" ? " (Auto)" : "");
+          b.setAttribute("aria-label", "Theme: " + label + ". Change theme or mode");
+          b.setAttribute("title", "Theme: " + label);
+        }
+        markMenu();
+      }
+
+      /* ---- picker menu ---- */
+      var menu, btn;
+      function markMenu() {
+        if (!menu) return;
+        var ch = choice(), mode = current().mode;
+        var items = menu.querySelectorAll("[data-theme-choice], [data-mode-choice]");
+        for (var i = 0; i < items.length; i++) {
+          var el = items[i], on;
+          if (el.hasAttribute("data-theme-choice")) {
+            on = el.getAttribute("data-theme-choice") === ch.theme;
+            var sw = el.querySelector(".theme-sw"), s = find(el.getAttribute("data-theme-choice"))[mode].sw;
+            if (sw) { sw.style.background = s.bg; sw.style.color = s.fg; }
+          } else on = el.getAttribute("data-mode-choice") === ch.mode;
+          el.setAttribute("aria-checked", on ? "true" : "false");
+        }
+      }
+      function buildMenu() {
+        var html = '<div class="theme-group" role="group" aria-labelledby="theme-lab-theme">' +
+          '<span class="theme-lab" id="theme-lab-theme">Theme</span>';
+        THEMES.forEach(function (t) {
+          html += '<button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-choice="' + t.id + '">' +
+            '<span class="theme-sw" aria-hidden="true">' + t.light.sw.glyph + '</span>' +
+            '<span class="theme-opt-label">' + t.label + '</span>' +
+            '<span class="theme-opt-check" aria-hidden="true"></span></button>';
+        });
+        html += '</div><div class="theme-sep" role="separator"></div>' +
+          '<div class="theme-group" role="group" aria-labelledby="theme-lab-mode">' +
+          '<span class="theme-lab" id="theme-lab-mode">Mode</span><div class="mode-row">';
+        MODES.forEach(function (m) {
+          html += '<button type="button" class="mode-opt" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode-choice="' + m.id + '"' +
+            (m.id === "auto" ? ' title="Follow the device setting"' : "") + '>' +
+            '<span class="mode-ico">' + ICONS[m.id] + '</span><span class="mode-cup" aria-hidden="true"></span><span class="mode-opt-label">' + m.label + '</span></button>';
+        });
+        html += '</div></div>';
+        menu.innerHTML = html;
+      }
+      function items() { return Array.prototype.slice.call(menu.querySelectorAll("[data-theme-choice], [data-mode-choice]")); }
+      function isOpen() { return !menu.hidden; }
+      function openMenu() {
+        menu.hidden = false;
+        btn.setAttribute("aria-expanded", "true");
+        markMenu();
+        var cur = menu.querySelector('.theme-opt[aria-checked="true"]') || menu.querySelector(".theme-opt");
+        if (cur) cur.focus();
+      }
+      function closeMenu(refocus) {
+        if (menu.hidden) return;
+        menu.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+        if (refocus) btn.focus();
+      }
+      /* A choice applies at once and is saved; any ?mode= override is dropped from the address. */
+      function choose(kind, id) {
+        var u = urlChoice();
+        try {
+          if (kind === "theme") {
+            localStorage.setItem(KEY, id);
+            /* keep a mode that only came from the URL, so the look does not jump */
+            if (u.mode) localStorage.setItem(MODE_KEY, u.mode);
+          } else {
+            if (id === "auto") localStorage.removeItem(MODE_KEY); else localStorage.setItem(MODE_KEY, id);
+            if (u.theme) localStorage.setItem(KEY, u.theme);
+          }
+        } catch (e) {}
+        try {
+          var url = new URL(location.href);
+          if (url.searchParams.has("mode")) {
+            url.searchParams.delete("mode");
+            history.replaceState(null, "", url.pathname + url.search + url.hash);
+          }
+        } catch (e) {}
+        apply();
+      }
+
+      apply();
+      document.addEventListener("DOMContentLoaded", function () {
+        btn = document.getElementById("theme-toggle");
+        menu = document.getElementById("theme-menu");
+        if (btn && menu) {
+          buildMenu();
+          apply();
+          btn.addEventListener("click", function () { if (isOpen()) closeMenu(false); else openMenu(); });
+          menu.addEventListener("click", function (e) {
+            var t = e.target.closest ? e.target.closest("[data-theme-choice], [data-mode-choice]") : null;
+            if (!t) return;
+            /* the menu stays open so a theme and a mode can be picked in one go */
+            if (t.hasAttribute("data-theme-choice")) choose("theme", t.getAttribute("data-theme-choice"));
+            else {
+              choose("mode", t.getAttribute("data-mode-choice"));
+              /* Coffee shows a one-shot steam puff over the cup just picked (CSS only; off under reduced motion) */
+              t.classList.remove("is-puff"); void t.offsetWidth; t.classList.add("is-puff");
+              setTimeout(function () { t.classList.remove("is-puff"); }, 1200);
+            }
+            t.focus();
+          });
+          menu.addEventListener("keydown", function (e) {
+            var list = items(), i = list.indexOf(document.activeElement), k = e.key;
+            if (k === "ArrowRight") k = "ArrowDown"; else if (k === "ArrowLeft") k = "ArrowUp";
+            if (k === "ArrowDown") { list[(i + 1) % list.length].focus(); e.preventDefault(); }
+            else if (k === "ArrowUp") { list[(i - 1 + list.length) % list.length].focus(); e.preventDefault(); }
+            else if (k === "Home") { list[0].focus(); e.preventDefault(); }
+            else if (k === "End") { list[list.length - 1].focus(); e.preventDefault(); }
+            else if (k === "Escape") { closeMenu(true); e.preventDefault(); }
+            else if (k === "Tab") { closeMenu(false); }
+          });
+          document.addEventListener("click", function (e) {
+            if (isOpen() && !e.target.closest("#theme-picker")) closeMenu(false);
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && isOpen() && !menu.contains(document.activeElement)) closeMenu(true);
+          });
+        }
+        try {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          var onChange = function () { apply(); };
+          if (mq.addEventListener) mq.addEventListener("change", onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        } catch (e) {}
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="../../style.css?v=20261209b">
+  <link rel="stylesheet" href="/restocks.css?v=20261212c">
+</head>
+<body class="maker-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header maker-header">
+    <div class="header-row">
+      <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <div class="theme-picker" id="theme-picker">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15.2 3.1a8.6 8.6 0 1 0 5.7 15.3A8.4 8.4 0 0 1 15.2 3.1z" fill="currentColor"/>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon theme-icon-palette" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.6-9-7.6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="7.6" cy="11.4" r="1.3" fill="currentColor"/><circle cx="10.4" cy="7.4" r="1.3" fill="currentColor"/><circle cx="15" cy="7.6" r="1.3" fill="currentColor"/>
+          </svg>
+          <svg class="theme-icon theme-icon-cup" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 10h12v3.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z" fill="currentColor"/>
+            <path d="M16 11.5h1.2a2.3 2.3 0 0 1 0 4.6H15.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 7.5c-1-1.2 1-2.2 0-3.6M12 7.5c-1-1.2 1-2.2 0-3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon theme-icon-fun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 7l6 5-6 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 18h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
+      </div>
+    </div>
+    <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
+  </header>
+
+  <main class="maker-wrap" id="main">
+    <a class="maker-back" href="/stock-watch/"><span aria-hidden="true">←</span> Stock Watch</a>
+    <h1 class="maker-name">Monkey Edge</h1>
+    <p class="maker-loc">Retailer · Machined Pens Stock Watch</p>
+
+    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-watch="monkey-edge"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now (199 models)</summary>
+      <ul class="maker-stock-list">
+        <li><a href="https://monkeyedge.com/blackside-customs-pen-titanium-blasted-tumbled/" rel="noopener">Blackside Customs Pen - Titanium Blasted/Tumbled</a> <span class="mute">· $350</span></li>
+        <li><a href="https://monkeyedge.com/blackside-customs-pen-titanium-matte-blue-blasted-tumbled/" rel="noopener">Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled</a> <span class="mute">· $350</span></li>
+        <li><a href="https://monkeyedge.com/blackside-customs-pen-titanium-polished/" rel="noopener">Blackside Customs Pen - Titanium Polished</a> <span class="mute">· $350</span></li>
+        <li><a href="https://monkeyedge.com/blackside-customs-pen-titanium-polished-flamed/" rel="noopener">Blackside Customs Pen - Titanium Polished/Flamed</a> <span class="mute">· $350</span></li>
+        <li><a href="https://monkeyedge.com/blackside-customs-pen-titanium-tumbled-anodized/" rel="noopener">Blackside Customs Pen - Titanium Tumbled/Anodized</a> <span class="mute">· $350</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-matte-bronze-dsp0633/" rel="noopener">Dmitry Streltsov Pen: Ace - Titanium Matte/Bronze (DSP0633)</a> <span class="mute">· $400</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-satin-blue/" rel="noopener">Dmitry Streltsov Pen: Ace - Titanium Satin/Blue</a> <span class="mute">· $400</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-mokume-engraved-wkc2/" rel="noopener">Dmitry Streltsov Pen: Ace - Titanium/Mokume Engraved</a> <span class="mute">· $1499</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-ace-flottiglia-mas-titanium-damask-engraved/" rel="noopener">Dmitry Streltsov Pen: Ace Flottiglia Mas - Titanium Damask Engraved</a> <span class="mute">· $799</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-amelia-bubbles-blue-bronze/" rel="noopener">Dmitry Streltsov Pen: Amelia - Bubbles Blue/Bronze</a> <span class="mute">· $499</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-amelia-titanium-damask-ink-splatter-bronze-blue-engraved/" rel="noopener">Dmitry Streltsov Pen: Amelia - Titanium Damask Ink Splatter Bronze/Blue Engraved</a> <span class="mute">· $599</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-amelia-titanium-damask-quill-engraved-bronze-blue/" rel="noopener">Dmitry Streltsov Pen: Amelia - Titanium Damask Quill Engraved Bronze/Blue</a> <span class="mute">· $599</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0618/" rel="noopener">Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0618)</a> <span class="mute">· $899</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0635/" rel="noopener">Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0635)</a> <span class="mute">· $899</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-hitori-damask-horse-engraved/" rel="noopener">Dmitry Streltsov Pen: Hitori - Damask Horse Engraved</a> <span class="mute">· $599</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-hitori-dragon-engraved-jvro/" rel="noopener">Dmitry Streltsov Pen: Hitori - Dragon Engraved</a> <span class="mute">· $799</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-hitori-fountain-damask-dog-engraved/" rel="noopener">Dmitry Streltsov Pen: Hitori Fountain - Damask Dog Engraved</a> <span class="mute">· $750</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-icebreaker-damask-engraved/" rel="noopener">Dmitry Streltsov Pen: Icebreaker - Damask Engraved</a> <span class="mute">· $600</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-kamikaze-shark-engraved/" rel="noopener">Dmitry Streltsov Pen: Kamikaze - Shark Engraved</a> <span class="mute">· $699</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-kamikaze-mon-bronze/" rel="noopener">Dmitry Streltsov Pen: Kamikaze Mon - Bronze</a> <span class="mute">· $500</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-alien-hand-engraved-dsp0707/" rel="noopener">Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0707)</a> <span class="mute">· $1999</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-alien-hand-engraved-dsp0708/" rel="noopener">Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0708)</a> <span class="mute">· $1999</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear/" rel="noopener">Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear</a> <span class="mute">· 4 options · $650</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-african-buffalo-engraved/" rel="noopener">Dmitry Streltsov Pen: Zeppelin Safari - Titanium African Buffalo Engraved</a> <span class="mute">· $600</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-leopard-engraved/" rel="noopener">Dmitry Streltsov Pen: Zeppelin Safari - Titanium Leopard Engraved</a> <span class="mute">· $600</span></li>
+        <li><a href="https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-lion-engraved/" rel="noopener">Dmitry Streltsov Pen: Zeppelin Safari - Titanium Lion Engraved</a> <span class="mute">· $600</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-brass-tumbled-wilson/" rel="noopener">Fellhoelter TiBolt G2 Pen - Brass Tumbled Wilson</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-damasteel-spiral-fluted-w-fap-cap-cptn-axel-collab/" rel="noopener">Fellhoelter TiBolt G2 Pen - Damasteel Spiral Fluted w/FAP Cap - Cptn Axel Collab</a> <span class="mute">· $2699</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-superconductor-dragon-w-damasteel-bolt-cptn-axel-collab/" rel="noopener">Fellhoelter TiBolt G2 Pen - Superconductor Dragon w/Damasteel Bolt - Cptn Axel Collab</a> <span class="mute">· $3199</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-spiral-engraved/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Spiral Engraved</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-anarchy/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled Anarchy</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-baby-dragon/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled Baby Dragon</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-celtic/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled Celtic</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-circles/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled Circles</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-dots/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled Dots</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-dragon/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled Dragon</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-iso/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled ISO</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-spiral-fluted/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled Spiral Fluted</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-straight-fluted/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled Straight Fluted</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-warthog/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled Warthog</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-wilson/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled Wilson</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-black-g10-w-drip-tip/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Black G10 w/Drip Tip</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-carbon-fiber-w-drip-tip/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-od-green-g10-w-drip-tip/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tumbled/OD Green G10 w/Drip Tip</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tuxedo-baby-dragon-cptn-axel-collab/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Tuxedo Baby Dragon - Cptn Axel Collab</a> <span class="mute">· $325</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-tumbled-dots/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Two Tone Tumbled Dots</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-wilson/" rel="noopener">Fellhoelter TiBolt G2 Pen - Titanium Two Tone Wilson</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-zirconium-kryptek-w-damasteel-bolt-cptn-axel-collab/" rel="noopener">Fellhoelter TiBolt G2 Pen - Zirconium Kryptek w/Damasteel Bolt - Cptn Axel Collab</a> <span class="mute">· $1399</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/" rel="noopener">Fellhoelter TiBolt Pen - Brass Tumbled ISO</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-anarchy-kw0257/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Anarchy (KW0257)</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-baby-dragon/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-bamboo/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo</a> <span class="mute">· $230</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-brewbolt/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled BrewBolt</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-broken-heart/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Broken Heart</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-celtic/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Celtic</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-iso/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled ISO</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-marine/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Marine</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-sine-wave/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Sine Wave</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-spiral-engraved/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Engraved</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-spiral-fluted/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Fluted</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-stars/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Stars</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-straight-fluted/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Straight Fluted</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-straight-fluted-left-handed/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Straight Fluted - Left Handed</a> <span class="mute">· $230</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-wilson/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled Wilson</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-black-g10-w-drip-tip/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled/Black G10 w/Drip Tip</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-carbon-fiber-w-drip-tip/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-od-green-g10-w-drip-tip/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tumbled/OD Green G10 w/Drip Tip</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tuxedo-brewbolt-cptn-axel-collab/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Tuxedo BrewBolt Cptn Axel Collab</a> <span class="mute">· $325</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-brewbolt/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Two Tone BrewBolt</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-iso/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Two Tone ISO</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-stars-kw0985/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Two Tone Stars (KW0985)</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-tumbled-diamonds/" rel="noopener">Fellhoelter TiBolt Pen - Titanium Two Tone Tumbled Diamonds</a> <span class="mute">· $230</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-g2-pen-damasteel-straight-fluted-w-zirc-fap-cap/" rel="noopener">Fellhoelter TiCkler G2 Pen - Damasteel Straight Fluted w/Zirc Fap Cap</a> <span class="mute">· $1999</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-marsh-logo-engraved/" rel="noopener">Fellhoelter TiCkler G2 Pen - Titanium Tumbled Marsh Logo Engraved</a> <span class="mute">· $400</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-straight-fluted/" rel="noopener">Fellhoelter TiCkler G2 Pen - Titanium Tumbled Straight Fluted</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-damasteel-straight-fluted-w-zirc-tip-mech-cptn-axel-collab/" rel="noopener">Fellhoelter TiCkler Pen - Damasteel Straight Fluted w/Zirc Tip + Mech Cptn Axel Collab</a> <span class="mute">· $1999</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-deluxe-flag-cptn-axel-collab/" rel="noopener">Fellhoelter TiCkler Pen - Titanium Deluxe Flag - Cptn Axel Collab</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-standard-flag-cptn-axel-collab/" rel="noopener">Fellhoelter TiCkler Pen - Titanium Standard Flag - Cptn Axel Collab</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-baby-dragon/" rel="noopener">Fellhoelter TiCkler Pen V1 - Titanium Tumbled Baby Dragon</a> <span class="mute">· $350</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-celtic/" rel="noopener">Fellhoelter TiCkler Pen V1 - Titanium Tumbled Celtic</a> <span class="mute">· $350</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-deluxe/" rel="noopener">Fellhoelter TiCkler Pen V1 - Titanium Tumbled Deluxe</a> <span class="mute">· $275</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-spiral-fluted-mya6/" rel="noopener">Fellhoelter TiCkler Pen V1 - Titanium Tumbled Spiral Fluted</a> <span class="mute">· $350</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-straight-fluted-e5wp/" rel="noopener">Fellhoelter TiCkler Pen V1 - Titanium Tumbled Straight Fluted</a> <span class="mute">· $350</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-v1-titanium-tumbled-w-rings/" rel="noopener">Fellhoelter TiCkler Pen V1 - Titanium Tumbled w/Rings</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-brass-baby-dragon/" rel="noopener">Fellhoelter TiNyBolt - Brass Baby Dragon</a> <span class="mute">· $240</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-brass-topo-w-18k-tip-cap-cptn-axel-collab/" rel="noopener">Fellhoelter TiNyBolt - Brass Topo w/18K Tip + Cap - Cptn Axel Collab</a> <span class="mute">· $1085</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-brass-tumbled-celtic/" rel="noopener">Fellhoelter TiNyBolt - Brass Tumbled Celtic</a> <span class="mute">· $240</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-brass-tumbled-celtic-w-rings/" rel="noopener">Fellhoelter TiNyBolt - Brass Tumbled Celtic w/Rings</a> <span class="mute">· $240</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-brass-wwiii/" rel="noopener">Fellhoelter TiNyBolt - Brass WWIII</a> <span class="mute">· $240</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-brass-deluxe/" rel="noopener">Fellhoelter TiNyBolt Pen - Brass Deluxe</a> <span class="mute">· $180</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-brass-standard/" rel="noopener">Fellhoelter TiNyBolt Pen - Brass Standard</a> <span class="mute">· $180</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-baby-dragon/" rel="noopener">Fellhoelter TiNyBolt Pen - Copper Tumbled Baby Dragon</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-deluxe-kw0719-mb1018/" rel="noopener">Fellhoelter TiNyBolt Pen - Copper Tumbled Deluxe (KW0719-MB1018)</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tuxedo-wwiii-cptn-axel-collab/" rel="noopener">Fellhoelter TiNyBolt Pen - Copper Tuxedo WWIII Cptn Axel Collab</a> <span class="mute">· $360</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-wwiii/" rel="noopener">Fellhoelter TiNyBolt Pen - Copper WWIII</a> <span class="mute">· $260</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-anarchy/" rel="noopener">Fellhoelter TiNyBolt Pen - Titanium Tumbled Anarchy</a> <span class="mute">· $210</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-iso/" rel="noopener">Fellhoelter TiNyBolt Pen - Titanium Tumbled ISO</a> <span class="mute">· $210</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-pentagram/" rel="noopener">Fellhoelter TiNyBolt Pen - Titanium Tumbled Pentagram</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-spiral-fluted/" rel="noopener">Fellhoelter TiNyBolt Pen - Titanium Tumbled Spiral Fluted</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-wilson/" rel="noopener">Fellhoelter TiNyBolt Pen - Titanium Tumbled Wilson</a> <span class="mute">· $220</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tuxedo-iso-cptn-axel-collab/" rel="noopener">Fellhoelter TiNyBolt Pen - Titanium Tuxedo ISO Cptn Axel Collab</a> <span class="mute">· $325</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-two-tone-tumbled-iso/" rel="noopener">Fellhoelter TiNyBolt Pen - Titanium Two Tone Tumbled ISO</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-anarchy-w-rings/" rel="noopener">Fellhoelter TiNyBolt Pen - Zirconium Anarchy w/Rings</a> <span class="mute">· $520</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-celtic-w-rings/" rel="noopener">Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings</a> <span class="mute">· $520</span></li>
+        <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-pentagram-w-rings/" rel="noopener">Fellhoelter TiNyBolt Pen - Zirconium Pentagram w/Rings</a> <span class="mute">· $520</span></li>
+        <li><a href="https://monkeyedge.com/hidetoshi-nakayama-clicker-pen-satin-w-clip/" rel="noopener">Hidetoshi Nakayama Clicker Pen - Satin w/Clip</a> <span class="mute">· $660</span></li>
+        <li><a href="https://monkeyedge.com/hidetoshi-nakayama-sleeve-lock-system-pen-satin-w-clip/" rel="noopener">Hidetoshi Nakayama Sleeve Lock System Pen - Satin w/Clip</a> <span class="mute">· $540</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-marksman/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium - Marksman</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-rip/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium - RIP</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-trifecta/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium - Trifecta</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-afterburn-monkey-edge-frag-pattern/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Afterburn - Monkey Edge FRAG Pattern</a> <span class="mute">· $400</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-anodized-honey-badger-double-lock/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Anodized - Honey Badger - Double Lock</a> <span class="mute">· $275</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-blackened-killer-beez/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Blackened - Killer Beez</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-blackened-yknott/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Blackened - YKNOTT</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-fde-straight-fluted-single-lock/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium FDE Straight Fluted - Single Lock</a> <span class="mute">· $320</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-fde-w-carved-grip-double-lock/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium FDE w/Carved Grip - Double Lock</a> <span class="mute">· $320</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-midnight-bronze-straight-fluted-double-lock/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Midnight Bronze - Straight Fluted - Double Lock</a> <span class="mute">· $320</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-spiral-fluted-w-dots/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Spiral Fluted w/Dots</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-straight-fluted/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Straight Fluted</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-straight-fluted-w-dots/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Straight Fluted w/Dots</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-marksman-single-lock-nht0424/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Marksman - Single Lock (NHT0424)</a> <span class="mute">· $349</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-single-lock/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted - Single Lock</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-single-lock/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted - Single Lock</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/" rel="noopener">Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-tb-360-titanium-tumbled-smoothie/" rel="noopener">Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled Smoothie</a> <span class="mute">· $175</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-tb-360-titanium-tumbled-w-digital-grip/" rel="noopener">Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled w/Digital Grip</a> <span class="mute">· $175</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-digital-single-lock/" rel="noopener">Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Digital - Single Lock</a> <span class="mute">· $270</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-standard-single-lock/" rel="noopener">Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Standard - Single Lock</a> <span class="mute">· $170</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-carved/" rel="noopener">Nottingham Tactical Pen: G2 Mini - Titanium - Carved</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-afterburn-monkey-edge-frag-pattern/" rel="noopener">Nottingham Tactical Pen: G2 Mini - Titanium Afterburn - Monkey Edge FRAG Pattern</a> <span class="mute">· $400</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-anodized-honey-badger/" rel="noopener">Nottingham Tactical Pen: G2 Mini - Titanium Anodized - Honey Badger</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-anodized-killer-beez/" rel="noopener">Nottingham Tactical Pen: G2 Mini - Titanium Anodized Killer Beez</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-blackened-killer-beez/" rel="noopener">Nottingham Tactical Pen: G2 Mini - Titanium Blackened Killer Beez</a> <span class="mute">· $225</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-straight-fluted/" rel="noopener">Nottingham Tactical Pen: G2 Mini - Titanium Straight Fluted</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-tumbled-od-green-monkey-edge-frag-pattern-ticlicker/" rel="noopener">Nottingham Tactical Pen: G2 Mini - Titanium Tumbled/OD Green Monkey Edge FRAG Pattern - TiClicker</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-two-tone-teal-spiral-fluted-single-lock/" rel="noopener">Nottingham Tactical Pen: G2 Mini - Titanium Two Tone Teal - Spiral Fluted - Single Lock</a> <span class="mute">· $349</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-smoothie/" rel="noopener">Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Smoothie</a> <span class="mute">· $175</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-standard/" rel="noopener">Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Standard</a> <span class="mute">· $175</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-straight-fluted-w-dots/" rel="noopener">Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Straight Fluted w/Dots </a> <span class="mute">· $225</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-trifecta-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Brass Two Tone - Trifecta - Single Lock</a> <span class="mute">· $325</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-honey-badger-single-lock-nht0497/" rel="noopener">Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0497)</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-honey-badger-single-lock-nht0499/" rel="noopener">Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0499)</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-trifecta-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Trifecta - Single Lock</a> <span class="mute">· $325</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-crystalti-teal-spiral-fluted-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - CrystalTi Teal - Spiral Fluted - Single Lock</a> <span class="mute">· $810</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-carved-grip-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Carved Grip - Single Lock</a> <span class="mute">· $2425</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-digital-grip-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Digital Grip - Single Lock</a> <span class="mute">· $2425</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-honey-badger-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Honey badger - Single Lock</a> <span class="mute">· $2475</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-stalker-tip-trifecta-single-lock-nht0431/" rel="noopener">Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip + Stalker Tip - Trifecta - Single Lock (NHT0431)</a> <span class="mute">· $2475</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-carved/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium - Carved</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-honey-badger/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium - Honey Badger</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-marksman/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium - Marksman</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-rip/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium - RIP</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-smoothie/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium - Smoothie</a> <span class="mute">· $150</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-spiral-fluted/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium - Spiral Fluted</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-straight-fluted/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium - Straight Fluted</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-straight-fluted-w-dots/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium - Straight Fluted w/Dots</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-trifecta/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium - Trifecta </a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-yknott/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium - YKNOTT</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-afterburn-monkey-edge-frag-pattern/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Afterburn - Monkey Edge FRAG Pattern</a> <span class="mute">· $400</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-yknott/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Anodized - YKNOTT</a> <span class="mute">· $225</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-honey-badger/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Anodized Honey Badger</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-killer-beez/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Anodized Killer Beez</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blackened-dottingham/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Blackened - Dottingham</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blackened-killer-beez/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Blackened Killer Beez</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blasted-carved/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Blasted - Carved</a> <span class="mute">· $260</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-distressed-od-green-trifecta-single-lock-nht0457/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0457)</a> <span class="mute">· $349</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-distressed-od-green-trifecta-single-lock-nht0459/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0459)</a> <span class="mute">· $349</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-od-green-monkey-edge-frag-pattern-ticlicker/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium OD Green - Monkey Edge FRAG Pattern - TiClicker</a> <span class="mute">· $200</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-tumbled-od-green-black-spiral-fluted-w-stars-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Tumbled OD Green/Black - Spiral Fluted w/Stars - Single Lock</a> <span class="mute">· $299</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-black-honey-badger-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Two Tone Black - Honey Badger - Single Lock</a> <span class="mute">· $349</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted - Single Lock</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-double-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Double Lock</a> <span class="mute">· $349</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0410/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0410)</a> <span class="mute">· $375</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0412/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0412)</a> <span class="mute">· $349</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0420/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0420)</a> <span class="mute">· $349</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-purplexed-trifecta-single-lock/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Two Tone Purplexed - Trifecta - Single Lock</a> <span class="mute">· $349</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-satin-monkey-edge-frag-pattern/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium Two Tone Satin - Monkey Edge FRAG Pattern</a> <span class="mute">· $250</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-w-carved-grip/" rel="noopener">Nottingham Tactical Pen: Standard - Titanium w/Carved Grip</a> <span class="mute">· $150</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-tb-360-titanium-tumbled-smoothie/" rel="noopener">Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled Smoothie</a> <span class="mute">· $175</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-tb-360-titanium-tumbled-w-digital-grip/" rel="noopener">Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled w/Digital Grip</a> <span class="mute">· $175</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-g2-mini-pen-zircuti-w-machined-clip-carved-grip-single-lock/" rel="noopener">Nottingham Tactical: G2 Mini Pen - ZircuTi w/Machined Clip - Carved Grip - Single Lock</a> <span class="mute">· $1410</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-standard-pen-copper-tumbled-standard-single-lock/" rel="noopener">Nottingham Tactical: Standard Pen - Copper Tumbled - Standard - Single Lock</a> <span class="mute">· $170</span></li>
+        <li><a href="https://monkeyedge.com/nottingham-tactical-standard-pen-zirconium-oilslick-carved-single-lock/" rel="noopener">Nottingham Tactical: Standard Pen - Zirconium Oilslick - Carved  - Single Lock</a> <span class="mute">· $910</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed/" rel="noopener">Tuff Writer Analog Press Pen -  Titanium Brushed</a> <span class="mute">· $215</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed-flamed/" rel="noopener">Tuff Writer Analog Press Pen -  Titanium Brushed/Flamed</a> <span class="mute">· $230</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-tumbled/" rel="noopener">Tuff Writer Analog Press Pen -  Titanium Tumbled</a> <span class="mute">· $199</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-analog-press-pen-aluminum/" rel="noopener">Tuff Writer Analog Press Pen - Aluminum</a> <span class="mute">· $99</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-mini-click-aluminum/" rel="noopener">Tuff Writer Mini Click - Aluminum</a> <span class="mute">· $82.49</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-mini-click-aluminum-color-matched-tip/" rel="noopener">Tuff Writer Mini Click - Aluminum Color Matched Tip</a> <span class="mute">· $84.99</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-mini-click-inverse-limited-edition-purple/" rel="noopener">Tuff Writer Mini Click - Inverse Limited Edition - Purple</a> <span class="mute">· $89.99</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-mini-press-pen-brushed-brass/" rel="noopener">Tuff Writer Mini Press Pen - Brushed Brass</a> <span class="mute">· $139</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-mini-press-pen-burnished-brass/" rel="noopener">Tuff Writer Mini Press Pen - Burnished Brass</a> <span class="mute">· $174</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-mini-press-pen-stainless-steel-deluxe/" rel="noopener">Tuff Writer Mini Press Pen - Stainless Steel Deluxe</a> <span class="mute">· $229</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-mk-2-special-mission-pen-titanium-bronze-copper/" rel="noopener">Tuff Writer MK 2 Special Mission Pen - Titanium Bronze/Copper</a> <span class="mute">· $325</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-precision-press-series-aluminum/" rel="noopener">Tuff Writer Precision Press Series - Aluminum </a> <span class="mute">· $95</span></li>
+        <li><a href="https://monkeyedge.com/tuff-writer-precision-press-series-netrunner-v-spec/" rel="noopener">Tuff Writer Precision Press Series - NETRUNNER V-SPEC</a> <span class="mute">· $164</span></li>
+      </ul>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#monkey-edge">See all stock activity →</a></p>
+    </section>
+    <section class="maker-section" aria-labelledby="links-h">
+      <h2 class="maker-kicker" id="links-h">Links</h2>
+      <p class="maker-links"><a class="maker-link" href="https://monkeyedge.com/edc-holsters/writing-tools/" rel="noopener">Pen collection at Monkey Edge</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer maker-foot">
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+  </footer>
+  <script src="/restocks.js?v=20261212c" defer></script>
+</body>
+</html>
