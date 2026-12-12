@@ -4056,9 +4056,9 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-12T18:15:57.023Z",
-      "in_stock": 40,
-      "total": 558,
+      "changed_at": "2026-12-12T18:30:58.180Z",
+      "in_stock": 43,
+      "total": 561,
       "items": [
         {
           "name": "Clickshift™ \"Skelly 1000\" - Custom Titanium Pen (Matte)",
@@ -4131,6 +4131,16 @@
           "product_url": "https://magnuspens.com/products/pl-712-x-clickshift™-double-hex"
         },
         {
+          "name": "PL-713-W: \"Clickshift™ \"Viking\"",
+          "url": "https://magnuspens.com/products/pl-778-l-clickshift™-viking",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-713-W: \"Clickshift™ \"Viking\"",
+          "product_url": "https://magnuspens.com/products/pl-778-l-clickshift™-viking"
+        },
+        {
           "name": "PL-720-W: Bolty \"Box\"",
           "url": "https://magnuspens.com/products/pl-7185-l-bolty-box",
           "price": {
@@ -4189,6 +4199,16 @@
           },
           "product": "PL-742-X: Clickshift™ \"Mort\"",
           "product_url": "https://magnuspens.com/products/pl-742-x-clickshift™-mort"
+        },
+        {
+          "name": "PL-743-W :  Clickshift™ \"Double Hex\"",
+          "url": "https://magnuspens.com/products/pl-743-w-clickshift™-double-hex",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-743-W :  Clickshift™ \"Double Hex\"",
+          "product_url": "https://magnuspens.com/products/pl-743-w-clickshift™-double-hex"
         },
         {
           "name": "PL-743-X: Clickshift™ \"Mort\"",
@@ -4349,6 +4369,16 @@
           },
           "product": "PL-760-X: Clickshift™ \"Suppressor\"",
           "product_url": "https://magnuspens.com/products/pl-760-x-clickshift™-suppressor"
+        },
+        {
+          "name": "PL-762-X: Clickshift™ \"Suppressor\"",
+          "url": "https://magnuspens.com/products/pl-762-x-clickshift™-suppressor",
+          "price": {
+            "amount": 347,
+            "currency": "USD"
+          },
+          "product": "PL-762-X: Clickshift™ \"Suppressor\"",
+          "product_url": "https://magnuspens.com/products/pl-762-x-clickshift™-suppressor"
         },
         {
           "name": "PL-765-X: Clickshift™ \"Golf Ball\"",
@@ -23858,6 +23888,51 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-magnus-pens-72295546028285-20261212T183030",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-762-X: Clickshift™ \"Suppressor\"",
+      "product_url": "https://magnuspens.com/products/pl-762-x-clickshift™-suppressor",
+      "detected_at": "2026-12-12T18:30:30.068Z",
+      "price": {
+        "amount": 347,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-762-X: Clickshift™ \"Suppressor\""
+    },
+    {
+      "id": "new-magnus-pens-71896063836413-20261212T183030",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-743-W :  Clickshift™ \"Double Hex\"",
+      "product_url": "https://magnuspens.com/products/pl-743-w-clickshift™-double-hex",
+      "detected_at": "2026-12-12T18:30:30.068Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-743-W :  Clickshift™ \"Double Hex\""
+    },
+    {
+      "id": "new-magnus-pens-71876395073789-20261212T183030",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-713-W: \"Clickshift™ \"Viking\"",
+      "product_url": "https://magnuspens.com/products/pl-778-l-clickshift™-viking",
+      "detected_at": "2026-12-12T18:30:30.068Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-713-W: \"Clickshift™ \"Viking\""
+    },
     {
       "id": "new-magnus-pens-72295787036925-20261212T181526",
       "type": "new",

@@ -52998,7 +52998,7 @@
     },
     "magnus-pens": {
       "baselined_at": "2026-12-10T21:32:04.740Z",
-      "checked_at": "2026-12-12T18:15:26.583Z",
+      "checked_at": "2026-12-12T18:30:30.068Z",
       "products": {
         "72280706056445": {
           "name": "PL-753-X: Clickshift™ \"Mort\"",
@@ -60808,6 +60808,48 @@
           "listed_at": "2026-12-13T07:01:17+13:00",
           "first_seen": "2026-12-12T18:15:26.583Z",
           "in_stock_since": "2026-12-12T18:01:17.000Z"
+        },
+        "71876395073789": {
+          "name": "PL-713-W: \"Clickshift™ \"Viking\"",
+          "url": "https://magnuspens.com/products/pl-778-l-clickshift™-viking",
+          "available": true,
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-713-W: \"Clickshift™ \"Viking\"",
+          "product_url": "https://magnuspens.com/products/pl-778-l-clickshift™-viking",
+          "listed_at": "2026-12-13T07:29:14+13:00",
+          "first_seen": "2026-12-12T18:30:30.068Z",
+          "in_stock_since": "2026-12-12T18:29:14.000Z"
+        },
+        "71896063836413": {
+          "name": "PL-743-W :  Clickshift™ \"Double Hex\"",
+          "url": "https://magnuspens.com/products/pl-743-w-clickshift™-double-hex",
+          "available": true,
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-743-W :  Clickshift™ \"Double Hex\"",
+          "product_url": "https://magnuspens.com/products/pl-743-w-clickshift™-double-hex",
+          "listed_at": "2026-12-13T07:29:13+13:00",
+          "first_seen": "2026-12-12T18:30:30.068Z",
+          "in_stock_since": "2026-12-12T18:29:13.000Z"
+        },
+        "72295546028285": {
+          "name": "PL-762-X: Clickshift™ \"Suppressor\"",
+          "url": "https://magnuspens.com/products/pl-762-x-clickshift™-suppressor",
+          "available": true,
+          "price": {
+            "amount": 347,
+            "currency": "USD"
+          },
+          "product": "PL-762-X: Clickshift™ \"Suppressor\"",
+          "product_url": "https://magnuspens.com/products/pl-762-x-clickshift™-suppressor",
+          "listed_at": "2026-12-13T07:29:11+13:00",
+          "first_seen": "2026-12-12T18:30:30.068Z",
+          "in_stock_since": "2026-12-12T18:29:11.000Z"
         }
       }
     },
