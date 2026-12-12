@@ -254,8 +254,8 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-10T20:29:27.691Z",
-      "in_stock": 5,
+      "changed_at": "2026-12-12T01:00:38.663Z",
+      "in_stock": 4,
       "total": 28,
       "items": [
         {
@@ -297,16 +297,6 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium"
-        },
-        {
-          "name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
-          "url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-          "price": {
-            "amount": 180,
-            "currency": "USD"
-          },
-          "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
-          "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose"
         }
       ]
     },
@@ -3709,6 +3699,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-billetspin-fusion-6a8da74a0a85fb63b4129347-20261212T010035",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
+      "detected_at": "2026-12-12T01:00:35.969Z",
+      "price": {
+        "amount": 180,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose"
+    },
     {
       "id": "restock-focusworks-sideswipe-68367308292228-20261212T000031",
       "type": "restock",
