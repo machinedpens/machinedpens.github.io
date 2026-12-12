@@ -296,6 +296,20 @@
         "pen tray",
         "pen clips"
       ]
+    },
+    {
+      "id": "tuff-writer",
+      "maker_slug": "tuff-writer",
+      "label": "Tuff Writer",
+      "url": "https://tuffwriter.com/collections/tuff-pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://tuffwriter.com/collections/tuff-pens/products.json?limit=250",
+        "product_base": "https://tuffwriter.com"
+      },
+      "how": "Shopify collection products.json for the Tuff Pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
+      "short": "TW",
+      "short_label": "TW"
     }
   ],
   "stock_now": {
