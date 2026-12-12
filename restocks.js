@@ -10,6 +10,29 @@
   var LAST_CHECKED_KEY = 'mm_restocks_last_checked';
   var LAST_CHECKED_TTL = 180000; // 3 minutes
   var GITHUB_RUNS_URL = 'https://api.github.com/repos/machinedpens/machinedpens.github.io/actions/workflows/restocks.yml/runs?per_page=1&status=completed';
+  var FAV_KEY = 'machinedpens-maker-map-favorites';
+
+  var favOnly = false;
+
+  function readFavorites() {
+    try {
+      var raw = localStorage.getItem(FAV_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.map(function (s) { return String(s).toLowerCase(); });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function byFav(arr) {
+    var favs = readFavorites();
+    if (!favOnly || !favs.length) return arr;
+    var set = {};
+    favs.forEach(function (s) { set[s] = true; });
+    return arr.filter(function (g) { return g.maker_slug && set[g.maker_slug.toLowerCase()]; });
+  }
 
   // Retained helpers
   function groupByProduct(items) {
@@ -274,6 +297,18 @@
         .filter(function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; });
       var minSoldOutMs = soldOutDurations.length > 0 ? Math.min.apply(null, soldOutDurations) : null;
 
+      // Lowest price among events with same direction as latest
+      var sameDirectionEvents = groupEvents.filter(function (e) {
+        return (e.type === 'sold_out') === latestIsSold;
+      });
+      var minPrice = null;
+      sameDirectionEvents.forEach(function (e) {
+        var amt = e.price && e.price.amount;
+        if (typeof amt === 'number' && amt > 0) {
+          if (minPrice === null || amt < minPrice) minPrice = amt;
+        }
+      });
+
       var g = {
         title: title,
         url: url,
@@ -287,7 +322,8 @@
         fast: latest.fast === true,
         listed_at: latest.listed_at || null,
         source_url: latest.source_url || null,
-        sold_out_in_ms: minSoldOutMs
+        sold_out_in_ms: minSoldOutMs,
+        min_price: minPrice
       };
 
       if (latestIsSold) {
@@ -351,7 +387,8 @@
       return '<span class="sw-tag sw-tag-back">' + escapeHtml('\u21ba Back in stock') + '</span>';
     } else { // sold
       var text = g.fast ? '\u2715 Sold out fast' : '\u2715 Sold out';
-      return '<span class="sw-tag sw-tag-sold">' + escapeHtml(text) + '</span>';
+      var cls = g.fast ? 'sw-tag sw-tag-sold sw-tag-fast' : 'sw-tag sw-tag-sold';
+      return '<span class="' + cls + '">' + escapeHtml(text) + '</span>';
     }
   }
 
@@ -365,8 +402,27 @@
     var tag = tagHtml(g, preorder);
     var makerName = makersMap[g.maker_slug] || g.maker_slug;
     var parts = [];
-    if (!opts.hideMaker) parts.push(makerName);
-    if (g.options > 1) parts.push(g.options + ' options');
+    if (!opts.hideMaker && g.maker_slug) {
+      var slug = escapeHtml(g.maker_slug.toLowerCase());
+      var name = escapeHtml(makerName);
+      parts.push('<a class="sw-maker" href="/makers/' + slug + '/">' + name + '</a>');
+    } else if (!opts.hideMaker) {
+      parts.push(escapeHtml(makerName));
+    }
+
+    // Price formatting
+    var priceStr = priceText(g.price);
+    var minPriceStr = g.min_price != null ? priceText({ amount: g.min_price }) : null;
+    if (g.options > 1) {
+      if (minPriceStr) {
+        parts.push('<span class="sw-price">from ' + minPriceStr + ' \u00b7 ' + g.options + ' options</span>');
+      } else {
+        parts.push('<span class="sw-price">' + g.options + ' options</span>');
+      }
+    } else if (priceStr) {
+      parts.push('<span class="sw-price">' + priceStr + '</span>');
+    }
+
     if (g.kind === 'sold' && g.partial) parts.push('some options left');
 
     // Fast sold out: add "Listed ... · gone by next check" before time
@@ -382,8 +438,6 @@
       }
     }
 
-    var priceStr = priceText(g.price);
-    if (priceStr) parts.push(priceStr);
     if (g.kind === 'sold' && !g.fast && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
       parts.push('Sold out in ' + formatDuration(g.sold_out_in_ms));
     }
@@ -391,9 +445,11 @@
     var timeHtml = '<time datetime="' + escapeHtml(g.detected_at) + '" title="' + escapeHtml(new Date(Date.parse(g.detected_at)).toLocaleString()) + '">' + escapeHtml(timeStr) + '</time>';
     parts.push(timeHtml);
     var meta = parts.join(' \u00b7 ');
-    return '<li class="sw-row">' +
+    var rowClass = 'sw-row' + (g.kind === 'sold' ? ' is-sold' : '');
+    return '<li class="' + rowClass + '">' +
       '<a class="sw-name" href="' + escapeHtml(g.url) + '" rel="noopener">' + escapeHtml(g.title) + '</a>' +
       '<p class="sw-meta">' + tag + ' ' + meta + '</p>' +
+      '<span class="sw-chev" aria-hidden="true">&#8250;</span>' +
       '</li>';
   }
 
@@ -534,6 +590,25 @@
   }
 
   function renderPageMode(groups) {
+    var favs = readFavorites();
+    var hasFavs = favs.length > 0;
+
+    // Favorites toggle button
+    var favToggle = document.getElementById('sw-fav-toggle');
+    if (favToggle) {
+      if (!hasFavs) {
+        favToggle.hidden = true;
+      } else {
+        favToggle.hidden = false;
+        favToggle.textContent = '\u2605 Favorites (' + favs.length + ')';
+        favToggle.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
+      }
+    }
+
+    // Apply favorites filter
+    var landed = byFav(groups.landed);
+    var sold = byFav(groups.sold);
+
     // Note
     var note = earlyNote();
     if (swNote) {
@@ -543,32 +618,48 @@
 
     // Landed
     if (swLanded) {
-      if (groups.landed.length > 0) {
-        swLanded.innerHTML = listHtml(groups.landed, SHOW_CAP);
+      if (landed.length > 0) {
+        swLanded.innerHTML = listHtml(landed, SHOW_CAP);
       } else {
-        swLanded.innerHTML = '<p class="restocks-empty">Nothing new in the last 3 days. Checked every 15 minutes.</p>';
+        var msg = favOnly && hasFavs
+          ? 'No activity from your favorite makers in the last 3 days.'
+          : 'Nothing new in the last 3 days. Checked every 15 minutes.';
+        swLanded.innerHTML = '<p class="restocks-empty">' + escapeHtml(msg) + '</p>';
       }
     }
 
     // Sold
     if (swSold) {
-      if (groups.sold.length > 0) {
-        swSold.innerHTML = listHtml(groups.sold, SHOW_CAP);
+      if (sold.length > 0) {
+        swSold.innerHTML = listHtml(sold, SHOW_CAP);
       } else {
-        swSold.innerHTML = '<p class="restocks-empty">No sell-outs in the last 3 days.</p>';
+        var msg = favOnly && hasFavs
+          ? 'No activity from your favorite makers in the last 3 days.'
+          : 'No sell-outs in the last 3 days.';
+        swSold.innerHTML = '<p class="restocks-empty">' + escapeHtml(msg) + '</p>';
       }
     }
+
+    // Chip counts
+    var landedCountEl = document.querySelector('[data-sw-count="landed"]');
+    var soldCountEl = document.querySelector('[data-sw-count="sold"]');
+    var stockCountEl = document.querySelector('[data-sw-count="stock"]');
+    if (landedCountEl) landedCountEl.textContent = String(landed.length);
+    if (soldCountEl) soldCountEl.textContent = String(sold.length);
 
     // Stock summary per shop
     if (swStock && data) {
       var watchList = data.watch || [];
       var stockNow = data.stock_now || {};
+      var filteredWatchList = byFav(watchList);
+      var totalStockGroups = 0;
       var html = '<ul class="restock-shops">';
-      watchList.forEach(function (w) {
+      filteredWatchList.forEach(function (w) {
         var snap = stockNow[w.id] || {};
         var items = Array.isArray(snap.items) ? snap.items : [];
         var groups = groupByProduct(items);
         var N = groups.length;
+        totalStockGroups += N;
         var preorder = isPreorder(w, snap);
         var makerName = makersMap[w.maker_slug] || w.maker_slug;
         var makerUrl = '/makers/' + escapeHtml(w.maker_slug) + '/';
@@ -599,17 +690,29 @@
         html += '</li>';
       });
       html += '</ul>';
-      swStock.innerHTML = html;
+      if (stockCountEl) stockCountEl.textContent = String(totalStockGroups);
+      if (favOnly && hasFavs && filteredWatchList.length === 0) {
+        swStock.innerHTML = '<p class="restocks-empty">None of your favorite makers are watched yet.</p>';
+      } else {
+        swStock.innerHTML = html;
+      }
     }
   }
 
   function renderHomepageMode(groups) {
     if (!panel || !list) return;
 
+    var favs = readFavorites();
+    var hasFavs = favs.length > 0;
+
+    // Apply favorites filter
+    var landed = byFav(groups.landed);
+    var sold = byFav(groups.sold);
+
     // Count badge
     if (countEl) {
-      if (groups.landed.length > 0) {
-        countEl.textContent = groups.landed.length;
+      if (landed.length > 0) {
+        countEl.textContent = landed.length;
         countEl.hidden = false;
       } else {
         countEl.hidden = true;
@@ -618,7 +721,7 @@
 
     // Toggle subtitle
     if (toggleSub) {
-      toggleSub.textContent = groups.landed.length + ' landed \u00b7 ' + groups.sold.length + ' sold out \u00b7 3d';
+      toggleSub.textContent = landed.length + ' landed \u00b7 ' + sold.length + ' sold out \u00b7 3d';
       toggleSub.hidden = false;
     }
 
@@ -629,18 +732,29 @@
       html += '<p class="restocks-empty">' + escapeHtml(note) + '</p>';
     }
 
+    // Favorites chip button in sheet
+    if (hasFavs) {
+      html += '<button type="button" class="sw-chip sw-chip-fav" data-sw-fav-sheet aria-pressed="' + (favOnly ? 'true' : 'false') + '">\u2605 Favorites (' + favs.length + ')</button>';
+    }
+
     html += '<h3 class="drops-group-label">Just landed</h3>';
-    if (groups.landed.length > 0) {
-      html += listHtml(groups.landed, SHEET_LANDED);
+    if (landed.length > 0) {
+      html += listHtml(landed, SHEET_LANDED);
     } else {
-      html += '<p class="restocks-empty">Nothing new in the last 3 days. Checked every 15 minutes.</p>';
+      var msg = favOnly && hasFavs
+        ? 'No activity from your favorite makers in the last 3 days.'
+        : 'Nothing new in the last 3 days. Checked every 15 minutes.';
+      html += '<p class="restocks-empty">' + escapeHtml(msg) + '</p>';
     }
 
     html += '<h3 class="drops-group-label">Just sold out</h3>';
-    if (groups.sold.length > 0) {
-      html += listHtml(groups.sold, SHEET_SOLD);
+    if (sold.length > 0) {
+      html += listHtml(sold, SHEET_SOLD);
     } else {
-      html += '<p class="restocks-empty">No sell-outs in the last 3 days.</p>';
+      var msg = favOnly && hasFavs
+        ? 'No activity from your favorite makers in the last 3 days.'
+        : 'No sell-outs in the last 3 days.';
+      html += '<p class="restocks-empty">' + escapeHtml(msg) + '</p>';
     }
 
     html += '<p class="restocks-empty">' + escapeHtml(stockSummary()) + '</p>';
@@ -723,6 +837,15 @@
       setInterval(updateLastCheckedElements, 60000);
     }
 
+    // Favorites toggle handler (page mode)
+    var favToggle = document.getElementById('sw-fav-toggle');
+    if (favToggle) {
+      favToggle.addEventListener('click', function () {
+        favOnly = !favOnly;
+        render();
+      });
+    }
+
     // Homepage mode event listeners
     if (isHomepageMode) {
       if (toggle) {
@@ -743,6 +866,16 @@
           if (isPhone) setRestocksOpen(false);
         }
       });
+      // Favorites chip in sheet (event delegation)
+      if (list) {
+        list.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-sw-fav-sheet]');
+          if (btn) {
+            favOnly = !favOnly;
+            render();
+          }
+        });
+      }
     } else if (body) {
       body.hidden = false;
     }

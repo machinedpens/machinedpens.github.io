@@ -150,6 +150,12 @@
     if (upWrap) upWrap.hidden = !upcoming.length;
     if (pastWrap) pastWrap.hidden = true;
     if (noneEl) noneEl.hidden = upcoming.length > 0;
+
+    // Stock Watch page: show/hide Drops section and compact "none" line
+    var dropsSection = document.getElementById('drops');
+    var dropsNoneCompact = document.getElementById('sw-drops-none');
+    if (dropsSection) dropsSection.hidden = upcoming.length === 0;
+    if (dropsNoneCompact) dropsNoneCompact.hidden = upcoming.length > 0;
   }
 
   function getJson(url) {

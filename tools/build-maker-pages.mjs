@@ -19,7 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
 const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
-const STOCK_ASSET_V = "20261211c";
+const STOCK_ASSET_V = "20261211d";
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
@@ -338,10 +338,7 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
       <h2 class="maker-kicker" id="drops-h">Drops</h2>
       ${upcoming.map((d) => renderDrop(d, now)).join("\n      ")}
     </section>`
-    : `<section class="maker-section maker-drops" aria-labelledby="drops-h">
-      <h2 class="maker-kicker" id="drops-h">Drops</h2>
-      <p class="maker-empty">No upcoming drops.</p>
-    </section>`;
+    : ``;
   // Past drops are no longer shown on maker pages
   const pastHtml = "";
 

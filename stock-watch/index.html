@@ -270,7 +270,7 @@
     })();
   </script>
   <link rel="stylesheet" href="/style.css?v=20261209b">
-  <link rel="stylesheet" href="/restocks.css?v=20261211b">
+  <link rel="stylesheet" href="/restocks.css?v=20261211d">
 </head>
 <body class="maker-page">
 <header class="site-header maker-header">
@@ -309,6 +309,14 @@
     <a class="maker-back" href="/"><span aria-hidden="true">←</span> Maker Map</a>
     <h1 class="maker-name">Stock Watch</h1>
     <p class="restocks-empty sw-checked" data-sw-checked>Checked every 15 minutes</p>
+    <p class="restocks-empty sw-drops-none" id="sw-drops-none" hidden>Drops: none scheduled</p>
+    <nav class="sw-chips" id="sw-chips" aria-label="Stock Watch sections">
+      <a class="sw-chip" href="#landed">Landed <span class="sw-chip-n" data-sw-count="landed"></span></a>
+      <a class="sw-chip" href="#sold">Sold out <span class="sw-chip-n" data-sw-count="sold"></span></a>
+      <a class="sw-chip" href="#in-stock">In stock <span class="sw-chip-n" data-sw-count="stock"></span></a>
+      <button type="button" class="sw-chip sw-chip-fav" id="sw-fav-toggle" aria-pressed="false" hidden>&#9733; Favorites</button>
+    </nav>
+    <p class="restocks-empty sw-fav-hint" id="sw-fav-hint" hidden></p>
 
     <section class="maker-section dr-drops" id="drops" aria-labelledby="drops-h">
       <h2 class="maker-kicker" id="drops-h">Drops</h2>
@@ -316,18 +324,20 @@
       <p class="restocks-empty" id="drops-none" hidden>No upcoming drops right now.</p>
     </section>
 
-    <section class="maker-section sw-section" id="restocks-panel" aria-labelledby="landed-h">
-      <h2 class="maker-kicker" id="landed-h">Just landed · last 3 days</h2>
-      <p class="restocks-empty" id="sw-note" hidden></p>
-      <div id="sw-landed"></div>
-    </section>
+    <div class="sw-two-col">
+      <section class="maker-section sw-section" id="landed" aria-labelledby="landed-h">
+        <h2 class="maker-kicker" id="landed-h">Just landed · last 3 days</h2>
+        <p class="restocks-empty" id="sw-note" hidden></p>
+        <div id="sw-landed"></div>
+      </section>
 
-    <section class="maker-section sw-section" aria-labelledby="sold-h">
-      <h2 class="maker-kicker" id="sold-h">Just sold out · last 3 days</h2>
-      <div id="sw-sold"></div>
-    </section>
+      <section class="maker-section sw-section" id="sold" aria-labelledby="sold-h">
+        <h2 class="maker-kicker" id="sold-h">Just sold out · last 3 days</h2>
+        <div id="sw-sold"></div>
+      </section>
+    </div>
 
-    <section class="maker-section sw-section" aria-labelledby="stock-h">
+    <section class="maker-section sw-section" id="in-stock" aria-labelledby="stock-h">
       <h2 class="maker-kicker" id="stock-h">In stock now</h2>
       <div id="sw-stock"></div>
     </section>
@@ -336,7 +346,7 @@
 <footer class="site-footer maker-foot">
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
-  <script src="/drops-restocks.js?v=20261210f" defer></script>
-  <script src="/restocks.js?v=20261211c" defer></script>
+  <script src="/drops-restocks.js?v=20261211d" defer></script>
+  <script src="/restocks.js?v=20261211d" defer></script>
 </body>
 </html>
