@@ -696,6 +696,7 @@
     "billetspin-fusion": {
       "label": "Billetspin Fusion pens",
       "maker_slug": "billetspin",
+      "retailer": false,
       "url": "https://www.billetspin.com/fusion",
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
@@ -749,6 +750,7 @@
     "trc-titanium-bolt-action-pens": {
       "label": "The Right Choice Painting Company - Titanium Bolt Action Pens",
       "maker_slug": "the-right-choice-painting-company",
+      "retailer": false,
       "url": "https://therightchoicepaintingcompany.com/collections/click-pens/products/titanium-bolt-action-pens",
       "baselined_at": "2026-12-09T22:01:04.963Z",
       "short": "TRCPC",
@@ -761,6 +763,7 @@
     "focusworks-sideswipe": {
       "label": "FocusWorks Sideswipe collection",
       "maker_slug": "focusworks",
+      "retailer": false,
       "url": "https://focusworksedc.com/collections/sideswipe",
       "baselined_at": "2026-12-10T00:22:42.846Z",
       "stock_label": "preorder",
@@ -985,6 +988,7 @@
     "tactile-turn": {
       "label": "Tactile Turn",
       "maker_slug": "tactile-turn",
+      "retailer": false,
       "url": "https://tactileturn.com/collections/all?sort_by=created-descending",
       "baselined_at": "2026-12-10T15:51:45.258Z",
       "short": "TT",
@@ -1468,6 +1472,7 @@
     "karas-pen-co": {
       "label": "Karas Pen Co",
       "maker_slug": "karas-pen-co",
+      "retailer": false,
       "url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
@@ -2481,6 +2486,7 @@
     "machine-era": {
       "label": "Machine Era",
       "maker_slug": "machine-era",
+      "retailer": false,
       "url": "https://www.machine-era.com/collections/catalog",
       "baselined_at": "2026-12-10T15:51:45.757Z",
       "short": "ME",
@@ -2544,6 +2550,7 @@
     "modern-fuel": {
       "label": "Modern Fuel",
       "maker_slug": "modern-fuel",
+      "retailer": false,
       "url": "https://modernfuel.com/",
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
@@ -3057,6 +3064,7 @@
     "inventery": {
       "label": "Inventery",
       "maker_slug": "inventery",
+      "retailer": false,
       "url": "https://www.inventery.co/",
       "baselined_at": "2026-12-10T20:29:27.497Z",
       "short": "INV",
@@ -3650,6 +3658,7 @@
     "matthew-martin-makes": {
       "label": "Matthew Martin Makes",
       "maker_slug": "matthew-martin-makes",
+      "retailer": false,
       "url": "https://www.matthewmartinmakes.com/shop",
       "baselined_at": "2026-12-10T20:29:27.644Z",
       "short": "MMM",
@@ -3893,6 +3902,7 @@
     "magnus-pens": {
       "label": "Magnus Pens",
       "maker_slug": "magnus-pens",
+      "retailer": false,
       "url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
@@ -4116,6 +4126,7 @@
     "everyday-karas": {
       "label": "Everyday Karas",
       "maker_slug": "everyday-karas",
+      "retailer": false,
       "url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
       "baselined_at": "2026-12-12T03:56:41.454Z",
       "short": "EK",
@@ -4313,6 +4324,7 @@
     "og-brad": {
       "label": "OG Brad",
       "maker_slug": "og-brad",
+      "retailer": false,
       "url": "https://ogbrad.com/collections/all?sort_by=created-descending",
       "baselined_at": "2026-12-12T03:56:41.657Z",
       "short": "OGB",
@@ -4346,6 +4358,7 @@
     "autmog": {
       "label": "Autmog",
       "maker_slug": "autmog",
+      "retailer": false,
       "url": "https://www.autmog.com/collections/currently-available",
       "baselined_at": "2026-12-12T03:56:41.867Z",
       "short": "AUT",
@@ -4358,6 +4371,7 @@
     "tuff-writer": {
       "label": "Tuff Writer",
       "maker_slug": "tuff-writer",
+      "retailer": false,
       "url": "https://tuffwriter.com/collections/tuff-pens",
       "baselined_at": "2026-12-12T06:30:28.508Z",
       "short": "TW",
@@ -4431,6 +4445,7 @@
     "ensso": {
       "label": "Ensso",
       "maker_slug": "ensso",
+      "retailer": false,
       "url": "https://www.ensso.com/collections/frontpage",
       "baselined_at": "2026-12-12T06:33:42.693Z",
       "short": "ENS",
@@ -4594,6 +4609,7 @@
     "prometheus-writes": {
       "label": "Prometheus Lights",
       "maker_slug": "prometheus-writes",
+      "retailer": false,
       "url": "https://darksucks.com/collections/alpha-executive-pens",
       "baselined_at": "2026-12-12T06:33:42.944Z",
       "short": "PL",
@@ -4767,6 +4783,7 @@
     "machinewise": {
       "label": "MachineWise",
       "maker_slug": "machinewise",
+      "retailer": false,
       "url": "https://machinewise.com/collections/pen-inventory",
       "baselined_at": "2026-12-12T06:36:07.113Z",
       "short": "MW",
@@ -4779,6 +4796,7 @@
     "ti2-design": {
       "label": "Ti2 Design",
       "maker_slug": "ti2-design",
+      "retailer": false,
       "url": "https://ti2design.com/collections/pens",
       "baselined_at": "2026-12-12T06:37:42.184Z",
       "short": "TI2",
@@ -5292,6 +5310,7 @@
     "oz-long-john": {
       "label": "OZ Machine Company - Long John",
       "maker_slug": "oz-machine-company",
+      "retailer": false,
       "url": "https://ozmachinecompany.com/collections/long-john-pens",
       "baselined_at": "2026-12-12T06:37:42.472Z",
       "short": "OZ",
@@ -5304,6 +5323,7 @@
     "oz-little-john": {
       "label": "OZ Machine Company - Little John",
       "maker_slug": "oz-machine-company",
+      "retailer": false,
       "url": "https://ozmachinecompany.com/collections/little-john-pens",
       "baselined_at": "2026-12-12T06:37:42.587Z",
       "short": "OZ",
@@ -5316,6 +5336,7 @@
     "grimsmo": {
       "label": "Grimsmo",
       "maker_slug": "grimsmo",
+      "retailer": false,
       "url": "https://grimsmoknives.com/collections/saga-inventory",
       "baselined_at": "2026-12-12T06:48:59.579Z",
       "short": "GRI",
@@ -5328,6 +5349,7 @@
     "confounded-machine": {
       "label": "Confounded Machine",
       "maker_slug": "confounded-machine",
+      "retailer": false,
       "url": "https://www.confoundedmachine.com/store",
       "baselined_at": "2026-12-12T06:48:59.652Z",
       "short": "CM",
@@ -5340,6 +5362,7 @@
     "fellhoelter": {
       "label": "Fellhoelter",
       "maker_slug": "fellhoelter",
+      "retailer": false,
       "url": "https://fellhoelter.com",
       "baselined_at": "2026-12-12T06:48:59.772Z",
       "short": "FELL",
@@ -5413,6 +5436,7 @@
     "nottingham-tactical": {
       "label": "Nottingham Tactical",
       "maker_slug": "nottingham-tactical",
+      "retailer": false,
       "url": "https://nottinghamtactical.com/collections/pens",
       "baselined_at": "2026-12-12T06:48:59.948Z",
       "short": "NT",
@@ -8146,6 +8170,7 @@
     "q3d": {
       "label": "Q3D",
       "maker_slug": "q3d",
+      "retailer": false,
       "url": "https://www.shopq3d.com",
       "baselined_at": "2026-12-12T06:49:00.104Z",
       "short": "Q3D",
@@ -8173,6 +8198,7 @@
     "schon-dsgn": {
       "label": "Schon DSGN",
       "maker_slug": "schon-dsgn",
+      "retailer": false,
       "url": "https://www.schondsgn.com",
       "baselined_at": "2026-12-12T06:49:00.254Z",
       "short": "SCHON",
@@ -10166,6 +10192,7 @@
     "big-idea-design": {
       "label": "Big Idea Design",
       "maker_slug": "big-idea-design",
+      "retailer": false,
       "url": "https://bigidesign.com/collections/pens",
       "baselined_at": "2026-12-12T06:49:00.424Z",
       "short": "BID",
@@ -10959,6 +10986,7 @@
     "spoke-design": {
       "label": "Spoke Design",
       "maker_slug": "spoke-design",
+      "retailer": false,
       "url": "https://spokedesign.com",
       "baselined_at": "2026-12-12T06:49:00.949Z",
       "short": "SPOKE",
@@ -11957,6 +11985,7 @@
     "kyuseido": {
       "label": "Kyuseido",
       "maker_slug": "kyuseido",
+      "retailer": false,
       "url": "https://www.kyuseidotokyo.com/shop-all",
       "baselined_at": "2026-12-12T06:49:01.012Z",
       "short": "KYU",
@@ -11990,6 +12019,7 @@
     "spp": {
       "label": "SPP",
       "maker_slug": "spp",
+      "retailer": false,
       "url": "https://verrettengineering.com",
       "baselined_at": "2026-12-12T06:49:01.134Z",
       "short": "SPP",
@@ -12002,6 +12032,7 @@
     "mig-shed": {
       "label": "MIG Shed",
       "maker_slug": "mig-shed",
+      "retailer": false,
       "url": "https://migshed.com.au/collections/writing-gear",
       "baselined_at": "2026-12-12T06:49:01.318Z",
       "short": "MIG",
@@ -12014,6 +12045,7 @@
     "sunderland-machine-works": {
       "label": "Sunderland Machine Works",
       "maker_slug": "sunderland-machine-works",
+      "retailer": false,
       "url": "https://www.sunderlandmw.com",
       "baselined_at": "2026-12-12T06:49:01.493Z",
       "short": "SMW",
@@ -12237,6 +12269,7 @@
     "seguin": {
       "label": "Seguin",
       "maker_slug": "seguin",
+      "retailer": false,
       "url": "https://seguinink.com",
       "baselined_at": "2026-12-12T06:49:01.627Z",
       "short": "SEG",
@@ -12245,6 +12278,2050 @@
       "in_stock": 0,
       "total": 3,
       "items": []
+    },
+    "monkey-edge": {
+      "label": "Monkey Edge",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "baselined_at": "2026-12-12T07:01:09.646Z",
+      "short": "ME",
+      "short_label": "ME",
+      "changed_at": "2026-12-12T07:01:09.702Z",
+      "in_stock": 203,
+      "total": 203,
+      "items": [
+        {
+          "name": "Blackside Customs Pen - Titanium Blasted/Tumbled",
+          "url": "",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Titanium Blasted/Tumbled",
+          "product_url": ""
+        },
+        {
+          "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
+          "url": "",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
+          "product_url": ""
+        },
+        {
+          "name": "Blackside Customs Pen - Titanium Polished",
+          "url": "",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Titanium Polished",
+          "product_url": ""
+        },
+        {
+          "name": "Blackside Customs Pen - Titanium Polished/Flamed",
+          "url": "",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Titanium Polished/Flamed",
+          "product_url": ""
+        },
+        {
+          "name": "Blackside Customs Pen - Titanium Tumbled/Anodized",
+          "url": "",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Titanium Tumbled/Anodized",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Ace - Titanium Matte/Bronze (DSP0633)",
+          "url": "",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Ace - Titanium Matte/Bronze (DSP0633)",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Ace - Titanium Satin/Blue",
+          "url": "",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Ace - Titanium Satin/Blue",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Ace - Titanium/Mokume Engraved",
+          "url": "",
+          "price": {
+            "amount": 1499,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Ace - Titanium/Mokume Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Ace Flottiglia Mas - Titanium Damask Engraved",
+          "url": "",
+          "price": {
+            "amount": 799,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Ace Flottiglia Mas - Titanium Damask Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Amelia - Bubbles Blue/Bronze",
+          "url": "",
+          "price": {
+            "amount": 499,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Amelia - Bubbles Blue/Bronze",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Amelia - Titanium Damask Ink Splatter Bronze/Blue Engraved",
+          "url": "",
+          "price": {
+            "amount": 599,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Amelia - Titanium Damask Ink Splatter Bronze/Blue Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Amelia - Titanium Damask Quill Engraved Bronze/Blue",
+          "url": "",
+          "price": {
+            "amount": 599,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Amelia - Titanium Damask Quill Engraved Bronze/Blue",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0618)",
+          "url": "",
+          "price": {
+            "amount": 899,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0618)",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0635)",
+          "url": "",
+          "price": {
+            "amount": 899,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0635)",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Hitori - Damask Horse Engraved",
+          "url": "",
+          "price": {
+            "amount": 599,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Hitori - Damask Horse Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Hitori - Dragon Engraved",
+          "url": "",
+          "price": {
+            "amount": 799,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Hitori - Dragon Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Hitori Fountain - Damask Dog Engraved",
+          "url": "",
+          "price": {
+            "amount": 750,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Hitori Fountain - Damask Dog Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Icebreaker - Damask Engraved",
+          "url": "",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Icebreaker - Damask Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Kamikaze - Shark Engraved",
+          "url": "",
+          "price": {
+            "amount": 699,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Kamikaze - Shark Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Kamikaze Mon - Bronze",
+          "url": "",
+          "price": {
+            "amount": 500,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Kamikaze Mon - Bronze",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0707)",
+          "url": "",
+          "price": {
+            "amount": 1999,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0707)",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0708)",
+          "url": "",
+          "price": {
+            "amount": 1999,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0708)",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "url": "",
+          "price": {
+            "amount": 650,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "url": "",
+          "price": {
+            "amount": 650,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "url": "",
+          "price": {
+            "amount": 650,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "url": "",
+          "price": {
+            "amount": 650,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium African Buffalo Engraved",
+          "url": "",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium African Buffalo Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Leopard Engraved",
+          "url": "",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Leopard Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Lion Engraved",
+          "url": "",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Lion Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Brass Tumbled Wilson",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Brass Tumbled Wilson",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Damasteel Spiral Fluted w/FAP Cap - Cptn Axel Collab",
+          "url": "",
+          "price": {
+            "amount": 2699,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Damasteel Spiral Fluted w/FAP Cap - Cptn Axel Collab",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Superconductor Dragon w/Damasteel Bolt - Cptn Axel Collab",
+          "url": "",
+          "price": {
+            "amount": 3199,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Superconductor Dragon w/Damasteel Bolt - Cptn Axel Collab",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Spiral Engraved",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Spiral Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Anarchy",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Anarchy",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Baby Dragon",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Baby Dragon",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Celtic",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Celtic",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Circles",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Circles",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Dots",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Dots",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Dragon",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Dragon",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled ISO",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled ISO",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Spiral Fluted",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Spiral Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Straight Fluted",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Straight Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Warthog",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Warthog",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Wilson",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Wilson",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Black G10 w/Drip Tip",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Black G10 w/Drip Tip",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Tuxedo Baby Dragon - Cptn Axel Collab",
+          "url": "",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Tuxedo Baby Dragon - Cptn Axel Collab",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Tumbled Dots",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Tumbled Dots",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Wilson",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Wilson",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt G2 Pen - Zirconium Kryptek w/Damasteel Bolt - Cptn Axel Collab",
+          "url": "",
+          "price": {
+            "amount": 1399,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt G2 Pen - Zirconium Kryptek w/Damasteel Bolt - Cptn Axel Collab",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Anarchy (KW0257)",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Anarchy (KW0257)",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
+          "url": "",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled BrewBolt",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled BrewBolt",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Broken Heart",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Broken Heart",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Celtic",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Celtic",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled ISO",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled ISO",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Marine",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Marine",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Sine Wave",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Sine Wave",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Engraved",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Fluted",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Stars",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Stars",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Straight Fluted",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Straight Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Straight Fluted - Left Handed",
+          "url": "",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Straight Fluted - Left Handed",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Wilson",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Wilson",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled/Black G10 w/Drip Tip",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled/Black G10 w/Drip Tip",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Tuxedo BrewBolt Cptn Axel Collab",
+          "url": "",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Tuxedo BrewBolt Cptn Axel Collab",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Two Tone BrewBolt",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Two Tone BrewBolt",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Two Tone ISO",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Two Tone ISO",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Two Tone Stars (KW0985)",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Two Tone Stars (KW0985)",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Titanium Two Tone Tumbled Diamonds",
+          "url": "",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Titanium Two Tone Tumbled Diamonds",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler G2 Pen - Damasteel Straight Fluted w/Zirc Fap Cap",
+          "url": "",
+          "price": {
+            "amount": 1999,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler G2 Pen - Damasteel Straight Fluted w/Zirc Fap Cap",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Marsh Logo Engraved",
+          "url": "",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Marsh Logo Engraved",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Straight Fluted",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Straight Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen - Damasteel Straight Fluted w/Zirc Tip + Mech Cptn Axel Collab",
+          "url": "",
+          "price": {
+            "amount": 1999,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen - Damasteel Straight Fluted w/Zirc Tip + Mech Cptn Axel Collab",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen - Titanium Deluxe Flag - Cptn Axel Collab",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen - Titanium Deluxe Flag - Cptn Axel Collab",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen - Titanium Standard Flag - Cptn Axel Collab",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen - Titanium Standard Flag - Cptn Axel Collab",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Baby Dragon",
+          "url": "",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Baby Dragon",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Celtic",
+          "url": "",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Celtic",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Deluxe",
+          "url": "",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Deluxe",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Spiral Fluted",
+          "url": "",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Spiral Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Straight Fluted",
+          "url": "",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Straight Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled w/Rings",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled w/Rings",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt - Brass Baby Dragon",
+          "url": "",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt - Brass Baby Dragon",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt - Brass Topo w/18K Tip + Cap - Cptn Axel Collab",
+          "url": "",
+          "price": {
+            "amount": 1085,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt - Brass Topo w/18K Tip + Cap - Cptn Axel Collab",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt - Brass Tumbled Celtic",
+          "url": "",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt - Brass Tumbled Celtic",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt - Brass Tumbled Celtic w/Rings",
+          "url": "",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt - Brass Tumbled Celtic w/Rings",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt - Brass WWIII",
+          "url": "",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt - Brass WWIII",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Brass Deluxe",
+          "url": "",
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Brass Deluxe",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Brass Standard",
+          "url": "",
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Brass Standard",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Copper Tumbled Baby Dragon",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Copper Tumbled Baby Dragon",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Copper Tumbled Deluxe (KW0719-MB1018)",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Copper Tumbled Deluxe (KW0719-MB1018)",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Copper Tuxedo WWIII Cptn Axel Collab",
+          "url": "",
+          "price": {
+            "amount": 360,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Copper Tuxedo WWIII Cptn Axel Collab",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Copper WWIII",
+          "url": "",
+          "price": {
+            "amount": 260,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Copper WWIII",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Anarchy",
+          "url": "",
+          "price": {
+            "amount": 210,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Anarchy",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled ISO",
+          "url": "",
+          "price": {
+            "amount": 210,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled ISO",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Pentagram",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Pentagram",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Spiral Fluted",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Spiral Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Wilson",
+          "url": "",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Wilson",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tuxedo ISO Cptn Axel Collab",
+          "url": "",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tuxedo ISO Cptn Axel Collab",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Two Tone Tumbled ISO",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Two Tone Tumbled ISO",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Zirconium Anarchy w/Rings",
+          "url": "",
+          "price": {
+            "amount": 520,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Zirconium Anarchy w/Rings",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings",
+          "url": "",
+          "price": {
+            "amount": 520,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings",
+          "product_url": ""
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Zirconium Pentagram w/Rings",
+          "url": "",
+          "price": {
+            "amount": 520,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Zirconium Pentagram w/Rings",
+          "product_url": ""
+        },
+        {
+          "name": "Hidetoshi Nakayama Clicker Pen - Satin w/Clip",
+          "url": "",
+          "price": {
+            "amount": 660,
+            "currency": "USD"
+          },
+          "product": "Hidetoshi Nakayama Clicker Pen - Satin w/Clip",
+          "product_url": ""
+        },
+        {
+          "name": "Hidetoshi Nakayama Sleeve Lock System Pen - Satin w/Clip",
+          "url": "",
+          "price": {
+            "amount": 540,
+            "currency": "USD"
+          },
+          "product": "Hidetoshi Nakayama Sleeve Lock System Pen - Satin w/Clip",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium - Marksman",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium - Marksman",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium - RIP",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium - RIP",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium - Trifecta",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium - Trifecta",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "url": "",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Anodized - Honey Badger - Double Lock",
+          "url": "",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Anodized - Honey Badger - Double Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Blackened - Killer Beez",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Blackened - Killer Beez",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Blackened - YKNOTT",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Blackened - YKNOTT",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium FDE Straight Fluted - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 320,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium FDE Straight Fluted - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium FDE w/Carved Grip - Double Lock",
+          "url": "",
+          "price": {
+            "amount": 320,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium FDE w/Carved Grip - Double Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Midnight Bronze - Straight Fluted - Double Lock",
+          "url": "",
+          "price": {
+            "amount": 320,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Midnight Bronze - Straight Fluted - Double Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Spiral Fluted w/Dots",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Spiral Fluted w/Dots",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Straight Fluted",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Straight Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Straight Fluted w/Dots",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Straight Fluted w/Dots",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Marksman - Single Lock (NHT0424)",
+          "url": "",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Marksman - Single Lock (NHT0424)",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled Smoothie",
+          "url": "",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled Smoothie",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled w/Digital Grip",
+          "url": "",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled w/Digital Grip",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Digital - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 270,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Digital - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Standard - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Standard - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium - Carved",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium - Carved",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "url": "",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Anodized - Honey Badger",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Anodized - Honey Badger",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Anodized Killer Beez",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Anodized Killer Beez",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Blackened Killer Beez",
+          "url": "",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Blackened Killer Beez",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Straight Fluted",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Straight Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Tumbled/OD Green Monkey Edge FRAG Pattern - TiClicker",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Tumbled/OD Green Monkey Edge FRAG Pattern - TiClicker",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Two Tone Teal - Spiral Fluted - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Two Tone Teal - Spiral Fluted - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Smoothie",
+          "url": "",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Smoothie",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Standard",
+          "url": "",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Standard",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Straight Fluted w/Dots ",
+          "url": "",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Straight Fluted w/Dots ",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Brass Two Tone - Trifecta - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Brass Two Tone - Trifecta - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0497)",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0497)",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0499)",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0499)",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Trifecta - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Trifecta - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - CrystalTi Teal - Spiral Fluted - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 810,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - CrystalTi Teal - Spiral Fluted - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Carved Grip - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 2425,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Carved Grip - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Digital Grip - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 2425,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Digital Grip - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Honey badger - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 2475,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Honey badger - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip + Stalker Tip - Trifecta - Single Lock (NHT0431)",
+          "url": "",
+          "price": {
+            "amount": 2475,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip + Stalker Tip - Trifecta - Single Lock (NHT0431)",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Carved",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Carved",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Honey Badger",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Honey Badger",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Marksman",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Marksman",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - RIP",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - RIP",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Smoothie",
+          "url": "",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Smoothie",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Spiral Fluted",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Spiral Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Straight Fluted",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Straight Fluted",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Straight Fluted w/Dots",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Straight Fluted w/Dots",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - Trifecta ",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - Trifecta ",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium - YKNOTT",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium - YKNOTT",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "url": "",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Anodized - YKNOTT",
+          "url": "",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Anodized - YKNOTT",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Anodized Honey Badger",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Anodized Honey Badger",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Anodized Killer Beez",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Anodized Killer Beez",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Blackened - Dottingham",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Blackened - Dottingham",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Blackened Killer Beez",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Blackened Killer Beez",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Blasted - Carved",
+          "url": "",
+          "price": {
+            "amount": 260,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Blasted - Carved",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0457)",
+          "url": "",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0457)",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0459)",
+          "url": "",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0459)",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium OD Green - Monkey Edge FRAG Pattern - TiClicker",
+          "url": "",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium OD Green - Monkey Edge FRAG Pattern - TiClicker",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Tumbled OD Green/Black - Spiral Fluted w/Stars - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Tumbled OD Green/Black - Spiral Fluted w/Stars - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone Black - Honey Badger - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone Black - Honey Badger - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Double Lock",
+          "url": "",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Double Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0410)",
+          "url": "",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0410)",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0412)",
+          "url": "",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0412)",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0420)",
+          "url": "",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0420)",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone Purplexed - Trifecta - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone Purplexed - Trifecta - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone Satin - Monkey Edge FRAG Pattern",
+          "url": "",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone Satin - Monkey Edge FRAG Pattern",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Titanium w/Carved Grip",
+          "url": "",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Titanium w/Carved Grip",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled Smoothie",
+          "url": "",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled Smoothie",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled w/Digital Grip",
+          "url": "",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled w/Digital Grip",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical: G2 Mini Pen - ZircuTi w/Machined Clip - Carved Grip - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 1410,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical: G2 Mini Pen - ZircuTi w/Machined Clip - Carved Grip - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical: Standard Pen - Copper Tumbled - Standard - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical: Standard Pen - Copper Tumbled - Standard - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Nottingham Tactical: Standard Pen - Zirconium Oilslick - Carved  - Single Lock",
+          "url": "",
+          "price": {
+            "amount": 910,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical: Standard Pen - Zirconium Oilslick - Carved  - Single Lock",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Analog Press Pen -  Titanium Brushed",
+          "url": "",
+          "price": {
+            "amount": 215,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Analog Press Pen -  Titanium Brushed",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Analog Press Pen -  Titanium Brushed/Flamed",
+          "url": "",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Analog Press Pen -  Titanium Brushed/Flamed",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Analog Press Pen -  Titanium Tumbled",
+          "url": "",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Analog Press Pen -  Titanium Tumbled",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Analog Press Pen - Aluminum",
+          "url": "",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Analog Press Pen - Aluminum",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Mini Click - Aluminum",
+          "url": "",
+          "price": {
+            "amount": 82.49,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Click - Aluminum",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Mini Click - Aluminum Color Matched Tip",
+          "url": "",
+          "price": {
+            "amount": 84.99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Click - Aluminum Color Matched Tip",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Mini Click - Inverse Limited Edition - Purple",
+          "url": "",
+          "price": {
+            "amount": 89.99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Click - Inverse Limited Edition - Purple",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Mini Press Pen - Brushed Brass",
+          "url": "",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Press Pen - Brushed Brass",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Mini Press Pen - Burnished Brass",
+          "url": "",
+          "price": {
+            "amount": 174,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Press Pen - Burnished Brass",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Mini Press Pen - Stainless Steel Deluxe",
+          "url": "",
+          "price": {
+            "amount": 229,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Mini Press Pen - Stainless Steel Deluxe",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer MK 2 Special Mission Pen - Titanium Bronze/Copper",
+          "url": "",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer MK 2 Special Mission Pen - Titanium Bronze/Copper",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Precision Press Series - Aluminum ",
+          "url": "",
+          "price": {
+            "amount": 95,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Series - Aluminum ",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Precision Press Series - NETRUNNER V-SPEC",
+          "url": "",
+          "price": {
+            "amount": 164,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Series - NETRUNNER V-SPEC",
+          "product_url": ""
+        },
+        {
+          "name": "Tuff Writer Precision Press Series - SCRIB DOON",
+          "url": "",
+          "price": {
+            "amount": 159,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Series - SCRIB DOON",
+          "product_url": ""
+        }
+      ]
     }
   },
   "restocks": [
