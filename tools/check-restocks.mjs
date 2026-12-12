@@ -66,6 +66,14 @@ function extractPrice(variants) {
   return { amount: minPrice, currency: 'USD' };
 }
 
+function soldOutDuration(savedProduct, detectedAt) {
+  if (!savedProduct || !savedProduct.in_stock_since) return null;
+  const since = Date.parse(savedProduct.in_stock_since);
+  const at = Date.parse(detectedAt);
+  if (isNaN(since) || isNaN(at) || at - since < 0) return null;
+  return { in_stock_since: savedProduct.in_stock_since, sold_out_in_ms: at - since };
+}
+
 async function fetchWithTimeout(url, options = {}) {
   const controller = AbortSignal.timeout(FETCH_TIMEOUT);
   const response = await fetch(url, {
@@ -344,9 +352,12 @@ async function main() {
             source_url: watch.url,
             product: savedProduct.product
           };
+          const dur = soldOutDuration(savedProduct, detectedAt);
+          if (dur) Object.assign(event, dur);
           newSoldOuts.unshift(event); // newest first
         }
         updatedProducts[pid] = { ...savedProduct, available: false };
+        delete updatedProducts[pid].in_stock_since;
       }
     }
 
@@ -387,6 +398,13 @@ async function main() {
             product: product.product
           };
           newRestocks.unshift(event); // newest first
+          product.in_stock_since = detectedAt;
+          if (eventType === 'new' && product.listed_at && savedWatch.baselined_at) {
+            const lt = Date.parse(product.listed_at);
+            if (!isNaN(lt) && lt > Date.parse(savedWatch.baselined_at) && lt <= Date.parse(detectedAt)) {
+              product.in_stock_since = new Date(lt).toISOString();
+            }
+          }
         } else {
           // Fast sold-out detection for newly seen unavailable variants
           const listedAt = product.listed_at;
@@ -454,6 +472,7 @@ async function main() {
             product: product.product
           };
           newRestocks.unshift(event); // newest first
+          product.in_stock_since = detectedAt;
         } else if (wasAvailable && !isAvailable) {
           // Sold-out event
           const eventId = `soldout-${watchId}-${pid}-${detectedAtCompact}`;
@@ -469,7 +488,12 @@ async function main() {
             source_url: watch.url,
             product: product.product
           };
+          const dur = soldOutDuration(savedProduct, detectedAt);
+          if (dur) Object.assign(event, dur);
           newSoldOuts.unshift(event); // newest first
+        } else if (wasAvailable && isAvailable) {
+          // Stays in stock: preserve in_stock_since
+          if (savedProduct.in_stock_since) product.in_stock_since = savedProduct.in_stock_since;
         }
       }
       // Preserve fast_emitted flag across polls

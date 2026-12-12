@@ -59,6 +59,18 @@
     return '$' + (p.amount % 1 ? p.amount.toFixed(2) : String(p.amount));
   }
 
+  function formatDuration(ms) {
+    if (ms < 60000) return '<1m';
+    if (ms < 3600000) return Math.floor(ms / 60000) + 'm';
+    if (ms < 86400000) {
+      var h = Math.floor(ms / 3600000);
+      var m = Math.floor((ms % 3600000) / 60000);
+      if (m === 0 || h >= 10) return h + 'h';
+      return h + 'h ' + m + 'm';
+    }
+    return Math.floor(ms / 86400000) + 'd';
+  }
+
   function escapeHtml(text) {
     var div = document.createElement('div');
     div.textContent = text;
@@ -256,6 +268,12 @@
         });
       }
 
+      var soldOutDurations = groupEvents
+        .filter(function (e) { return e.type === 'sold_out'; })
+        .map(function (e) { return e.sold_out_in_ms; })
+        .filter(function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; });
+      var minSoldOutMs = soldOutDurations.length > 0 ? Math.min.apply(null, soldOutDurations) : null;
+
       var g = {
         title: title,
         url: url,
@@ -268,7 +286,8 @@
         partial: partial,
         fast: latest.fast === true,
         listed_at: latest.listed_at || null,
-        source_url: latest.source_url || null
+        source_url: latest.source_url || null,
+        sold_out_in_ms: minSoldOutMs
       };
 
       if (latestIsSold) {
@@ -365,6 +384,9 @@
 
     var priceStr = priceText(g.price);
     if (priceStr) parts.push(priceStr);
+    if (g.kind === 'sold' && !g.fast && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
+      parts.push('Sold out in ' + formatDuration(g.sold_out_in_ms));
+    }
     var timeStr = timeAgo(new Date(Date.parse(g.detected_at)));
     var timeHtml = '<time datetime="' + escapeHtml(g.detected_at) + '" title="' + escapeHtml(new Date(Date.parse(g.detected_at)).toLocaleString()) + '">' + escapeHtml(timeStr) + '</time>';
     parts.push(timeHtml);
