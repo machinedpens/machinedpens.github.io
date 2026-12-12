@@ -45257,7 +45257,7 @@
     },
     "karas-pen-co": {
       "baselined_at": "2026-12-10T15:51:45.561Z",
-      "checked_at": "2026-12-12T03:15:21.596Z",
+      "checked_at": "2026-12-12T16:45:21.211Z",
       "products": {
         "69274951319652": {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -45782,7 +45782,7 @@
           "url": "https://karaskustoms.com/products/neon-pumpkin-dragonskin-cerakote-edk-limited-release",
           "available": true,
           "price": {
-            "amount": 110,
+            "amount": 75,
             "currency": "USD"
           },
           "product": "Neon Pumpkin Dragonskin Cerakote EDK Limited Release",
@@ -45796,7 +45796,7 @@
           "url": "https://karaskustoms.com/products/neon-pumpkin-ink-fountain-pen-cerakote-release",
           "available": true,
           "price": {
-            "amount": 140,
+            "amount": 90,
             "currency": "USD"
           },
           "product": "Neon Pumpkin INK Cerakote Limited Release",
@@ -45810,7 +45810,7 @@
           "url": "https://karaskustoms.com/products/neon-pumpkin-decograph-cerakote-release",
           "available": true,
           "price": {
-            "amount": 155,
+            "amount": 100,
             "currency": "USD"
           },
           "product": "Neon Pumpkin Decograph Cerakote Limited Release",
@@ -46709,7 +46709,7 @@
           "url": "https://karaskustoms.com/products/ranger-vertex-cerakote-release",
           "available": true,
           "price": {
-            "amount": 150,
+            "amount": 90,
             "currency": "USD"
           },
           "product": "Ranger Vertex Cerakote Release",
@@ -83380,7 +83380,7 @@
     },
     "big-idea-design": {
       "baselined_at": "2026-12-12T06:49:00.424Z",
-      "checked_at": "2026-12-12T06:49:00.424Z",
+      "checked_at": "2026-12-12T16:45:25.612Z",
       "products": {
         "53568475791674": {
           "name": "USA Bolt Action Pen",
@@ -83833,7 +83833,7 @@
         "39664192356406": {
           "name": "Bolt Action Pen – Brass",
           "url": "https://bigidesign.com/products/bolt-action-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 100,
             "currency": "USD"
