@@ -690,6 +690,109 @@
       "how": "BigCommerce category pages (all pages, scraped): each product is an item, in stock when its card shows Add to Cart or Choose Options. Only the Pens & Pencils category is tracked; parts, tips, clips and holders are skipped. Price is in dollars.",
       "short": "ME",
       "short_label": "ME"
+    },
+    {
+      "id": "bladeandbeam",
+      "label": "Blade & Beam",
+      "retailer": true,
+      "url": "https://www.bladeandbeam.com/collections/pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.bladeandbeam.com/collections/pens/products.json?limit=250",
+        "product_base": "https://www.bladeandbeam.com"
+      },
+      "exclude_types": [
+        "pen accessory",
+        "pencil"
+      ],
+      "exclude": [
+        "pocket clip -",
+        "round pry",
+        "releaded"
+      ],
+      "how": "Shopify collection products.json (all pages): each product variant is an item, in stock when available is true. Pocket clips, pry bars, pencils and accessories are skipped. Maker comes from the Shopify vendor. Price is in dollars.",
+      "short": "BB",
+      "short_label": "BB"
+    },
+    {
+      "id": "recon1",
+      "label": "Recon 1",
+      "retailer": true,
+      "url": "https://recon1.com/collections/new-gear-pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://recon1.com/collections/new-gear-pens/products.json?limit=250",
+        "product_base": "https://recon1.com",
+        "allow_empty": true
+      },
+      "how": "Shopify 'New Pens' collection products.json: each product variant is an item, in stock when available is true. Recon 1 only lists in-stock pens there, so a pen leaving the collection counts as sold out. Maker comes from the Shopify vendor. Price is in dollars.",
+      "short": "R1",
+      "short_label": "R1"
+    },
+    {
+      "id": "ncblade",
+      "label": "NC Blade",
+      "retailer": true,
+      "brand_source": "tag:Brand_",
+      "url": "https://ncblade.com/collections/pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://ncblade.com/collections/pens/products.json?limit=250",
+        "product_base": "https://ncblade.com"
+      },
+      "exclude": [
+        "pre-owned",
+        "pre owned",
+        "consignment",
+        "pencil"
+      ],
+      "how": "Shopify collection products.json (all pages): each product variant is an item, in stock when available is true. Pre-owned, consignment and pencil listings are skipped. Maker comes from the Brand_ tag, or the start of the title when untagged. Price is in dollars.",
+      "short": "NCB",
+      "short_label": "NCB"
+    },
+    {
+      "id": "edclifestyle",
+      "label": "EDC Lifestyle",
+      "retailer": true,
+      "brand_source": "title",
+      "url": "https://www.edclifestyle.com/edc-gear/",
+      "check": {
+        "method": "bigcommerce-category",
+        "card_style": "edc",
+        "limit": 100,
+        "urls": [
+          "https://www.edclifestyle.com/other-makers/sergey-rogovets/pens/",
+          "https://www.edclifestyle.com/other-makers/chaves-knives/pens/",
+          "https://www.edclifestyle.com/chaves-knives/clicker-pen/",
+          "https://www.edclifestyle.com/microtech-knives/kyroh-pen/",
+          "https://www.edclifestyle.com/microtech-knives/siphon/",
+          "https://www.edclifestyle.com/daily-carry-co/bolt-action-tipen/",
+          "https://www.edclifestyle.com/borka-blades/edc-accessories/pens/",
+          "https://www.edclifestyle.com/other-makers/heretic-knives/scribe-pen/",
+          "https://www.edclifestyle.com/edc-gear/"
+        ]
+      },
+      "title_include": [
+        "pen",
+        "tibolt",
+        "tickler",
+        "tinybolt",
+        "siphon",
+        "scribe",
+        "techliner",
+        "boltliner",
+        "tipen"
+      ],
+      "exclude": [
+        "pocket clip",
+        "pencil",
+        "releaded",
+        "pendant",
+        "opener"
+      ],
+      "how": "BigCommerce category pages (9 pen categories plus EDC Gear, all pages, scraped with a short pause between pages): each product is an item, in stock when its card shows Add to Cart. Only pen titles are kept; clips, pencils and other gear are skipped. Maker comes from the start of the title. Price is in dollars.",
+      "short": "EDC",
+      "short_label": "EDC"
     }
   ],
   "stock_now": {

@@ -2130,6 +2130,30 @@
         "Clicker",
         "Sleeve lock"
       ]
+    },
+    {
+      "name": "Sergey Rogovets",
+      "slug": "sergey-rogovets",
+      "website": "https://www.rogovets.com/",
+      "city": "New York",
+      "region": "NY",
+      "region_name": "New York",
+      "country": "US",
+      "est_year": null,
+      "shop_founded": null,
+      "priceLow": 325,
+      "priceHigh": 900,
+      "city_unconfirmed": true,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 40.7128,
+      "lon": -74.006,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": ["regular"],
+      "mechanisms": ["bolt-action"],
+      "materials": ["titanium", "zirconium", "titanium-damascus", "steel-damascus", "carbon-fiber", "heavy-metals"],
+      "attrs_source": "EDC Lifestyle listings, rogovets.com and BladeReviews interview 2026-12-12"
     }
   ],
   "attrs_source": "catalog 2026-11-27"

@@ -385,9 +385,13 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
       if (isWatched || stockSnapshots.length) {
         parts.push(`${esc(m.name)} shop ${directCount}`);
       }
-      // Retailer parts
-      for (const g of retailerGroups) {
+      // Retailer parts: top 3 retailers by in-stock count (groups arrive pre-sorted), then "+N more"
+      const shownRetailers = retailerGroups.slice(0, 3);
+      for (const g of shownRetailers) {
         parts.push(`<a href="/retailers/${esc(g.watch_id)}/">${esc(g.label)}</a> ${g.items.length}`);
+      }
+      if (retailerGroups.length > shownRetailers.length) {
+        parts.push(`+${retailerGroups.length - shownRetailers.length} more`);
       }
       sections.push(`      <p class="maker-stock-summary">In stock: ${parts.join(' \u00b7 ')}</p>`);
     }
@@ -727,6 +731,11 @@ async function main() {
       if (!retailerStockByMaker.has(makerSlug)) retailerStockByMaker.set(makerSlug, []);
       retailerStockByMaker.get(makerSlug).push({ watch_id: watchId, label: snapshot.label, items: makerItems });
     }
+  }
+
+  // Sort each maker's retailer groups: most in-stock items first, then label A-Z.
+  for (const groups of retailerStockByMaker.values()) {
+    groups.sort((a, b) => (b.items.length - a.items.length) || String(a.label).localeCompare(String(b.label)));
   }
 
   // Build aliasesBySlug: slug -> array of raw alias strings (longest first)

@@ -52,6 +52,7 @@ export async function loadAliases(file) {
  *   Choose longest matching alias.
  *   If found: {maker: slug, brand: '', reviewed: true}
  *   Otherwise: {maker: null, brand: '', reviewed: false}
+ * - A leading "Pre-Owned"/"Pre Owned"/"Pre-Order" is stripped from the normalized title before prefix matching.
  */
 export function resolveMaker(aliases, brand, title) {
   const rawBrandTrimmed = String(brand ?? '').trim();
@@ -66,7 +67,7 @@ export function resolveMaker(aliases, brand, title) {
   }
 
   // Brand is empty: anchored start-of-title prefix fallback
-  const normTitle = normalizeBrand(title);
+  const normTitle = normalizeBrand(title).replace(/^(pre owned|preowned|pre order|preorder) /, '');
   let bestAlias = '';
   let bestSlug = null;
 
