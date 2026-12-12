@@ -66655,31 +66655,31 @@
     },
     "fellhoelter": {
       "baselined_at": "2026-12-12T06:48:59.772Z",
-      "checked_at": "2026-12-12T06:48:59.772Z",
+      "checked_at": "2026-12-12T22:15:26.497Z",
       "products": {
         "71934862852349": {
-          "name": "9TiBolt Prototype – Pre-Order – Standard",
+          "name": "9TiBolt Prototype – Standard",
           "url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
           "available": false,
           "price": {
             "amount": 200,
             "currency": "USD"
           },
-          "product": "9TiBolt Prototype – Pre-Order",
+          "product": "9TiBolt Prototype",
           "product_url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
           "listed_at": "2026-11-16T03:58:56-06:00",
           "first_seen": "2026-12-12T06:48:59.772Z",
           "baseline": true
         },
         "71934862885117": {
-          "name": "9TiBolt Prototype – Pre-Order – Deluxe",
+          "name": "9TiBolt Prototype – Deluxe",
           "url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
           "available": false,
           "price": {
             "amount": 200,
             "currency": "USD"
           },
-          "product": "9TiBolt Prototype – Pre-Order",
+          "product": "9TiBolt Prototype",
           "product_url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
           "listed_at": "2026-11-16T03:58:56-06:00",
           "first_seen": "2026-12-12T06:48:59.772Z",
