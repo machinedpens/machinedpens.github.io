@@ -88432,7 +88432,7 @@
     },
     "monkey-edge": {
       "baselined_at": "2026-12-12T07:01:09.646Z",
-      "checked_at": "2026-12-12T09:00:43.123Z",
+      "checked_at": "2026-12-12T12:30:35.686Z",
       "products": {
         "48791": {
           "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
@@ -91343,7 +91343,7 @@
         "58780": {
           "name": "Tuff Writer Precision Press Series - SCRIB DOON",
           "url": "",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 159,
             "currency": "USD"
@@ -91352,8 +91352,7 @@
           "product_url": "",
           "listed_at": null,
           "first_seen": "2026-12-12T07:01:09.646Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-12T09:00:43.123Z"
+          "baseline": true
         },
         "58781": {
           "name": "Tuff Writer Mini Press Pen - Burnished Brass",

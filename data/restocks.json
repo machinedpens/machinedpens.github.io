@@ -12287,8 +12287,8 @@
       "baselined_at": "2026-12-12T07:01:09.646Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-12T09:00:43.193Z",
-      "in_stock": 203,
+      "changed_at": "2026-12-12T12:30:35.753Z",
+      "in_stock": 202,
       "total": 203,
       "items": [
         {
@@ -14310,21 +14310,28 @@
           },
           "product": "Tuff Writer Precision Press Series - NETRUNNER V-SPEC",
           "product_url": ""
-        },
-        {
-          "name": "Tuff Writer Precision Press Series - SCRIB DOON",
-          "url": "",
-          "price": {
-            "amount": 159,
-            "currency": "USD"
-          },
-          "product": "Tuff Writer Precision Press Series - SCRIB DOON",
-          "product_url": ""
         }
       ]
     }
   },
   "restocks": [
+    {
+      "id": "soldout-monkey-edge-58780-20261212T123035",
+      "type": "sold_out",
+      "maker_slug": null,
+      "watch_id": "monkey-edge",
+      "product_name": "Tuff Writer Precision Press Series - SCRIB DOON",
+      "product_url": "",
+      "detected_at": "2026-12-12T12:30:35.686Z",
+      "price": {
+        "amount": 159,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Tuff Writer Precision Press Series - SCRIB DOON",
+      "in_stock_since": "2026-12-12T09:00:43.123Z",
+      "sold_out_in_ms": 12592563
+    },
     {
       "id": "restock-monkey-edge-58787-20261212T090043",
       "type": "restock",
