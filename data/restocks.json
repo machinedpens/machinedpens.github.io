@@ -3503,8 +3503,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-10T21:32:04.798Z",
-      "in_stock": 22,
+      "changed_at": "2026-12-12T06:15:25.186Z",
+      "in_stock": 21,
       "total": 539,
       "items": [
         {
@@ -3606,16 +3606,6 @@
           },
           "product": "PL-736-W:  Clickshift™ \"Snake\"",
           "product_url": "https://magnuspens.com/products/pl-736-w-clickshift™-snake"
-        },
-        {
-          "name": "PL-738-W : Clickshift™ \"Shard\"",
-          "url": "https://magnuspens.com/products/pl-738-w-clickshift™-shard",
-          "price": {
-            "amount": 247,
-            "currency": "USD"
-          },
-          "product": "PL-738-W : Clickshift™ \"Shard\"",
-          "product_url": "https://magnuspens.com/products/pl-738-w-clickshift™-shard"
         },
         {
           "name": "PL-742-W : Clickshift™ \"Shard\"",
@@ -3973,6 +3963,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-71896062394621-20261212T061524",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-738-W : Clickshift™ \"Shard\"",
+      "product_url": "https://magnuspens.com/products/pl-738-w-clickshift™-shard",
+      "detected_at": "2026-12-12T06:15:24.620Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-738-W : Clickshift™ \"Shard\""
+    },
     {
       "id": "soldout-matthew-martin-makes-6b0629096686a278857be951-20261212T051525",
       "type": "sold_out",

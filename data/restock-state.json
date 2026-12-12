@@ -52998,7 +52998,7 @@
     },
     "magnus-pens": {
       "baselined_at": "2026-12-10T21:32:04.740Z",
-      "checked_at": "2026-12-12T03:15:23.372Z",
+      "checked_at": "2026-12-12T06:15:24.620Z",
       "products": {
         "72280706056445": {
           "name": "PL-753-X: Clickshift™ \"Mort\"",
@@ -53409,7 +53409,7 @@
         "71896062394621": {
           "name": "PL-738-W : Clickshift™ \"Shard\"",
           "url": "https://magnuspens.com/products/pl-738-w-clickshift™-shard",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 247,
             "currency": "USD"
@@ -61642,7 +61642,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-12T04:15:26.461Z",
+      "checked_at": "2026-12-12T06:15:25.156Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -63525,7 +63525,7 @@
           "url": "https://www.autmog.com/products/38-464-brass-pilot-g2-rollerball",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 464 Brass - Pilot G2 (Rollerball)",
@@ -63581,7 +63581,7 @@
           "url": "https://www.autmog.com/products/38-brass-brass-clip-pilot-g2",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 Brass - Brass Clip -  Rollerball (Pilot G2)",
@@ -63637,7 +63637,7 @@
           "url": "https://www.autmog.com/products/38-aluminum-iso-g2-parker-smooth-body-aluminum-clip",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 Aluminum - ISO G2 (Parker) Smooth Body - Aluminum Clip",
