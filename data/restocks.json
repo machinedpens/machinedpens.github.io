@@ -880,8 +880,8 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-12T01:00:38.663Z",
-      "in_stock": 4,
+      "changed_at": "2026-12-12T17:15:57.214Z",
+      "in_stock": 3,
       "total": 28,
       "items": [
         {
@@ -913,16 +913,6 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium"
-        },
-        {
-          "name": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
-          "url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
-          "price": {
-            "amount": 170,
-            "currency": "USD"
-          },
-          "product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
-          "product_url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium"
         }
       ]
     },
@@ -23678,6 +23668,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-billetspin-fusion-6afb54d6def2010167718d23-20261212T171525",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
+      "detected_at": "2026-12-12T17:15:25.166Z",
+      "price": {
+        "amount": 170,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium"
+    },
     {
       "id": "soldout-big-idea-design-39664192356406-20261212T164525",
       "type": "sold_out",

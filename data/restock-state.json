@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-12T01:00:35.969Z",
+      "checked_at": "2026-12-12T17:15:25.166Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -98,7 +98,7 @@
         "6afb54d6def2010167718d23": {
           "name": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
           "url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 170,
             "currency": "USD"
