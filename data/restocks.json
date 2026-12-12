@@ -4046,8 +4046,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-12T19:45:51.793Z",
-      "in_stock": 37,
+      "changed_at": "2026-12-12T20:01:01.703Z",
+      "in_stock": 35,
       "total": 563,
       "items": [
         {
@@ -4261,16 +4261,6 @@
           "product_url": "https://magnuspens.com/products/pl-757-w-clickshift™-skelly-helix"
         },
         {
-          "name": "PL-758-X: Clickshift™ \"Mort\"",
-          "url": "https://magnuspens.com/products/pl-758-x-clickshift™-mort",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-758-X: Clickshift™ \"Mort\"",
-          "product_url": "https://magnuspens.com/products/pl-758-x-clickshift™-mort"
-        },
-        {
           "name": "PL-759-W: Clickshift™ \"Skelly Hex\"",
           "url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex",
           "price": {
@@ -4279,16 +4269,6 @@
           },
           "product": "PL-759-W: Clickshift™ \"Skelly Hex\"",
           "product_url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex"
-        },
-        {
-          "name": "PL-759-X: Clickshift™ \"Mort\"",
-          "url": "https://magnuspens.com/products/pl-759-x-clickshift™-mort",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-759-X: Clickshift™ \"Mort\"",
-          "product_url": "https://magnuspens.com/products/pl-759-x-clickshift™-mort"
         },
         {
           "name": "PL-760-X: Clickshift™ \"Suppressor\"",
@@ -23859,6 +23839,40 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72295787036925-20261212T200031",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-759-X: Clickshift™ \"Mort\"",
+      "product_url": "https://magnuspens.com/products/pl-759-x-clickshift™-mort",
+      "detected_at": "2026-12-12T20:00:31.553Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-759-X: Clickshift™ \"Mort\"",
+      "in_stock_since": "2026-12-12T18:01:17.000Z",
+      "sold_out_in_ms": 7154553
+    },
+    {
+      "id": "soldout-magnus-pens-72295785595133-20261212T200031",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-758-X: Clickshift™ \"Mort\"",
+      "product_url": "https://magnuspens.com/products/pl-758-x-clickshift™-mort",
+      "detected_at": "2026-12-12T20:00:31.553Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-758-X: Clickshift™ \"Mort\"",
+      "in_stock_since": "2026-12-12T18:01:20.000Z",
+      "sold_out_in_ms": 7151553
+    },
     {
       "id": "soldout-magnus-pens-72295782875389-20261212T194524",
       "type": "sold_out",
