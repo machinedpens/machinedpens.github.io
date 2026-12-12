@@ -208,6 +208,7 @@ async function main() {
       const seenProductIds = new Set();
       let fetchError = null;
       let invalidShape = false;
+      let prevPageHadNext = false;
 
       for (let page = 1; page <= 15; page++) {
         const pageUrl = new URL(baseUrl);
@@ -222,8 +223,18 @@ async function main() {
         // Split into product cards
         const cardRegex = /<li class="product"[\s\S]*?<\/li>/g;
         const cards = html.match(cardRegex) || [];
+        // Strict pagination: card count must match opening tag count
+        const openingTagCount = (html.match(/<li class="product"/g) || []).length;
+        if (cards.length !== openingTagCount) {
+          fetchError = new Error('Card count mismatch on page ' + page);
+          break;
+        }
         if (cards.length === 0) {
-          if (page === 1) invalidShape = true;
+          if (page === 1) {
+            invalidShape = true;
+          } else if (prevPageHadNext) {
+            fetchError = new Error('Unexpected empty page ' + page);
+          }
           break;
         }
         let newIdsOnPage = 0;
@@ -240,9 +251,36 @@ async function main() {
           const nameMatch = card.match(/<article[^>]*data-name="([^"]*)"/i);
           const name = nameMatch ? decodeEntities(nameMatch[1]) : '';
 
-          // Extract url from <a class="card-figure__link">
-          const urlMatch = card.match(/<a[^>]*class="[^"]*card-figure__link[^"]*"[^>]*href="([^"]*)"/i);
-          const url = urlMatch ? decodeEntities(urlMatch[1]) : '';
+          // Extract url from <a ... card-figure__link ...> (href may come before class)
+          let url = '';
+          const aTagMatch = card.match(/<a\b[^>]*card-figure__link[^>]*>/i);
+          if (aTagMatch) {
+            const hrefMatch = aTagMatch[0].match(/href="([^"]*)"/i);
+            if (hrefMatch) {
+              url = decodeEntities(hrefMatch[1]);
+            }
+          }
+          // Fallback: href from <h4 class="card-title"> <a>
+          if (!url) {
+            const h4Match = card.match(/<h4[^>]*class="[^"]*card-title[^"]*"[^>]*>[\s\S]*?<a\b[^>]*href="([^"]*)"/i);
+            if (h4Match) {
+              url = decodeEntities(h4Match[1]);
+            }
+          }
+          if (url) {
+            try {
+              const resolved = new URL(url, baseUrl);
+              resolved.search = '';
+              resolved.hash = '';
+              url = resolved.toString();
+            } catch {
+              url = '';
+            }
+          }
+          if (!url) {
+            fetchError = new Error('Monkey Edge card without URL ' + id);
+            break;
+          }
 
           // Extract category from data-product-category on <article>
           const catMatch = card.match(/<article[^>]*data-product-category="([^"]*)"/i);
@@ -256,13 +294,28 @@ async function main() {
           // Extract button text from element with class containing 'card-figcaption-button'
           const buttonMatch = card.match(/class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/i);
           const buttonText = buttonMatch ? decodeEntities(buttonMatch[1].replace(/<[^>]+>/g, '').trim()) : '';
-          const available = /add to cart|choose options|pre-?order/i.test(buttonText);
+          let available;
+          if (/add to cart|choose options|pre-?order/i.test(buttonText)) {
+            available = true;
+          } else if (/sold out|out of stock|unavailable|notify/i.test(buttonText)) {
+            available = false;
+          } else {
+            fetchError = new Error('Unrecognized card button on page ' + page);
+            break;
+          }
 
           allProducts.push({ id, name, url, category, price, available });
         }
+        if (fetchError) break;
         if (newIdsOnPage === 0) break;
         // Check for next pagination link
-        if (!/pagination-item--next/i.test(html)) break;
+        const hasNext = /pagination-item--next/i.test(html);
+        if (page === 15 && hasNext) {
+          fetchError = new Error('Pagination exceeded 15 pages');
+          break;
+        }
+        prevPageHadNext = hasNext;
+        if (!hasNext) break;
       }
 
       if (fetchError) {
