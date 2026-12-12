@@ -52998,7 +52998,7 @@
     },
     "magnus-pens": {
       "baselined_at": "2026-12-10T21:32:04.740Z",
-      "checked_at": "2026-12-12T18:30:30.068Z",
+      "checked_at": "2026-12-12T18:45:24.407Z",
       "products": {
         "72280706056445": {
           "name": "PL-753-X: Clickshift™ \"Mort\"",
@@ -60850,6 +60850,34 @@
           "listed_at": "2026-12-13T07:29:11+13:00",
           "first_seen": "2026-12-12T18:30:30.068Z",
           "in_stock_since": "2026-12-12T18:29:11.000Z"
+        },
+        "71896062853373": {
+          "name": "PL-740-W : Clickshift™ \"Shard\"",
+          "url": "https://magnuspens.com/products/pl-740-w-clickshift™-shard",
+          "available": true,
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-740-W : Clickshift™ \"Shard\"",
+          "product_url": "https://magnuspens.com/products/pl-740-w-clickshift™-shard",
+          "listed_at": "2026-12-13T07:33:00+13:00",
+          "first_seen": "2026-12-12T18:45:24.407Z",
+          "in_stock_since": "2026-12-12T18:33:00.000Z"
+        },
+        "71896062460157": {
+          "name": "PL-739-W : Clickshift™ \"Shard\"",
+          "url": "https://magnuspens.com/products/pl-739-w-clickshift™-shard",
+          "available": true,
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-739-W : Clickshift™ \"Shard\"",
+          "product_url": "https://magnuspens.com/products/pl-739-w-clickshift™-shard",
+          "listed_at": "2026-12-13T07:32:59+13:00",
+          "first_seen": "2026-12-12T18:45:24.407Z",
+          "in_stock_since": "2026-12-12T18:32:59.000Z"
         }
       }
     },

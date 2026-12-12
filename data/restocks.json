@@ -4056,9 +4056,9 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-12T18:30:58.180Z",
-      "in_stock": 43,
-      "total": 561,
+      "changed_at": "2026-12-12T18:45:54.101Z",
+      "in_stock": 45,
+      "total": 563,
       "items": [
         {
           "name": "Clickshift™ \"Skelly 1000\" - Custom Titanium Pen (Matte)",
@@ -4179,6 +4179,26 @@
           },
           "product": "PL-736-W:  Clickshift™ \"Snake\"",
           "product_url": "https://magnuspens.com/products/pl-736-w-clickshift™-snake"
+        },
+        {
+          "name": "PL-739-W : Clickshift™ \"Shard\"",
+          "url": "https://magnuspens.com/products/pl-739-w-clickshift™-shard",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-739-W : Clickshift™ \"Shard\"",
+          "product_url": "https://magnuspens.com/products/pl-739-w-clickshift™-shard"
+        },
+        {
+          "name": "PL-740-W : Clickshift™ \"Shard\"",
+          "url": "https://magnuspens.com/products/pl-740-w-clickshift™-shard",
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "PL-740-W : Clickshift™ \"Shard\"",
+          "product_url": "https://magnuspens.com/products/pl-740-w-clickshift™-shard"
         },
         {
           "name": "PL-742-W : Clickshift™ \"Shard\"",
@@ -23888,6 +23908,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-magnus-pens-71896062460157-20261212T184524",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-739-W : Clickshift™ \"Shard\"",
+      "product_url": "https://magnuspens.com/products/pl-739-w-clickshift™-shard",
+      "detected_at": "2026-12-12T18:45:24.407Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-739-W : Clickshift™ \"Shard\""
+    },
+    {
+      "id": "new-magnus-pens-71896062853373-20261212T184524",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-740-W : Clickshift™ \"Shard\"",
+      "product_url": "https://magnuspens.com/products/pl-740-w-clickshift™-shard",
+      "detected_at": "2026-12-12T18:45:24.407Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-740-W : Clickshift™ \"Shard\""
+    },
     {
       "id": "new-magnus-pens-72295546028285-20261212T183030",
       "type": "new",
