@@ -5167,10 +5167,61 @@
       "baselined_at": "2026-12-12T06:36:07.113Z",
       "short": "MW",
       "short_label": "MW",
-      "changed_at": "2026-12-12T06:36:07.160Z",
-      "in_stock": 0,
-      "total": 0,
-      "items": []
+      "changed_at": "2026-12-12T19:01:02.705Z",
+      "in_stock": 5,
+      "total": 5,
+      "items": [
+        {
+          "name": "ROTA 0484 - Pencil",
+          "url": "https://machinewise.com/products/rota-0484-pencil",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "ROTA 0484 - Pencil",
+          "product_url": "https://machinewise.com/products/rota-0484-pencil"
+        },
+        {
+          "name": "ROTA 0502 - Twist",
+          "url": "https://machinewise.com/products/rota-0502-twist",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "ROTA 0502 - Twist",
+          "product_url": "https://machinewise.com/products/rota-0502-twist"
+        },
+        {
+          "name": "ROTA 0505 - Pencil",
+          "url": "https://machinewise.com/products/rota-0505-pencil",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "ROTA 0505 - Pencil",
+          "product_url": "https://machinewise.com/products/rota-0505-pencil"
+        },
+        {
+          "name": "ROTA 0525 - Twist",
+          "url": "https://machinewise.com/products/rota-0525-twist",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "ROTA 0525 - Twist",
+          "product_url": "https://machinewise.com/products/rota-0525-twist"
+        },
+        {
+          "name": "ROTA 0532 - Twist",
+          "url": "https://machinewise.com/products/rota-0532-twist",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "ROTA 0532 - Twist",
+          "product_url": "https://machinewise.com/products/rota-0532-twist"
+        }
+      ]
     },
     "ti2-design": {
       "label": "Ti2 Design",
@@ -23908,6 +23959,81 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-machinewise-45669207834683-20261212T190034",
+      "type": "new",
+      "maker_slug": "machinewise",
+      "watch_id": "machinewise",
+      "product_name": "ROTA 0484 - Pencil",
+      "product_url": "https://machinewise.com/products/rota-0484-pencil",
+      "detected_at": "2026-12-12T19:00:34.493Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://machinewise.com/collections/pen-inventory",
+      "product": "ROTA 0484 - Pencil"
+    },
+    {
+      "id": "new-machinewise-45669232607291-20261212T190034",
+      "type": "new",
+      "maker_slug": "machinewise",
+      "watch_id": "machinewise",
+      "product_name": "ROTA 0502 - Twist",
+      "product_url": "https://machinewise.com/products/rota-0502-twist",
+      "detected_at": "2026-12-12T19:00:34.493Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://machinewise.com/collections/pen-inventory",
+      "product": "ROTA 0502 - Twist"
+    },
+    {
+      "id": "new-machinewise-45669249548347-20261212T190034",
+      "type": "new",
+      "maker_slug": "machinewise",
+      "watch_id": "machinewise",
+      "product_name": "ROTA 0505 - Pencil",
+      "product_url": "https://machinewise.com/products/rota-0505-pencil",
+      "detected_at": "2026-12-12T19:00:34.493Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://machinewise.com/collections/pen-inventory",
+      "product": "ROTA 0505 - Pencil"
+    },
+    {
+      "id": "new-machinewise-45669305319483-20261212T190034",
+      "type": "new",
+      "maker_slug": "machinewise",
+      "watch_id": "machinewise",
+      "product_name": "ROTA 0525 - Twist",
+      "product_url": "https://machinewise.com/products/rota-0525-twist",
+      "detected_at": "2026-12-12T19:00:34.493Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://machinewise.com/collections/pen-inventory",
+      "product": "ROTA 0525 - Twist"
+    },
+    {
+      "id": "new-machinewise-45669340839995-20261212T190034",
+      "type": "new",
+      "maker_slug": "machinewise",
+      "watch_id": "machinewise",
+      "product_name": "ROTA 0532 - Twist",
+      "product_url": "https://machinewise.com/products/rota-0532-twist",
+      "detected_at": "2026-12-12T19:00:34.493Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://machinewise.com/collections/pen-inventory",
+      "product": "ROTA 0532 - Twist"
+    },
     {
       "id": "new-magnus-pens-71896062460157-20261212T184524",
       "type": "new",
