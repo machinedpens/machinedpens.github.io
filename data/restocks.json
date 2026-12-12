@@ -259,6 +259,20 @@
       "short": "EK",
       "short_label": "EK",
       "exclude": ["holder", "parts kit", "pry", "ti-key"]
+    },
+    {
+      "id": "og-brad",
+      "maker_slug": "og-brad",
+      "label": "OG Brad",
+      "url": "https://ogbrad.com/collections/all?sort_by=created-descending",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://ogbrad.com/products.json?limit=250",
+        "product_base": "https://ogbrad.com"
+      },
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars. All products are tracked, not just pens.",
+      "short": "OGB",
+      "short_label": "OGB"
     }
   ],
   "stock_now": {
