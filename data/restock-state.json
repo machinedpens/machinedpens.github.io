@@ -64381,6 +64381,634 @@
           "baseline": true
         }
       }
+    },
+    "ensso": {
+      "baselined_at": "2026-12-12T06:33:42.693Z",
+      "checked_at": "2026-12-12T06:33:42.693Z",
+      "products": {
+        "48246171533620": {
+          "name": "BOLT Retractable Nib Fountain Pen - Titanium – Extra Fine (EF)",
+          "url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
+          "available": true,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "BOLT Retractable Nib Fountain Pen - Titanium",
+          "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
+          "listed_at": "2026-10-12T18:51:56-07:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "48246171631924": {
+          "name": "BOLT Retractable Nib Fountain Pen - Titanium – Fine (F)",
+          "url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
+          "available": true,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "BOLT Retractable Nib Fountain Pen - Titanium",
+          "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
+          "listed_at": "2026-10-12T18:51:56-07:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "48246171664692": {
+          "name": "BOLT Retractable Nib Fountain Pen - Titanium – Medium (M)",
+          "url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
+          "available": true,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "BOLT Retractable Nib Fountain Pen - Titanium",
+          "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
+          "listed_at": "2026-10-12T18:51:56-07:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "48894797414708": {
+          "name": "BOLT Retractable Nib Fountain Pen - Black Aluminum – Extra Fine (EF)",
+          "url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum",
+          "available": true,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "BOLT Retractable Nib Fountain Pen - Black Aluminum",
+          "product_url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum",
+          "listed_at": "2025-09-15T10:59:22-07:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "48894797447476": {
+          "name": "BOLT Retractable Nib Fountain Pen - Black Aluminum – Fine (F)",
+          "url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum",
+          "available": true,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "BOLT Retractable Nib Fountain Pen - Black Aluminum",
+          "product_url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum",
+          "listed_at": "2025-09-15T10:59:22-07:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "48894797480244": {
+          "name": "BOLT Retractable Nib Fountain Pen - Black Aluminum – Medium (M)",
+          "url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum",
+          "available": true,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "BOLT Retractable Nib Fountain Pen - Black Aluminum",
+          "product_url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum",
+          "listed_at": "2025-09-15T10:59:22-07:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "49388546556212": {
+          "name": "UNO XL Minimalist Pen For HI-TEC-C - Titanium",
+          "url": "https://www.ensso.com/products/uno-xl-minimalist-pen-for-hi-tec-c-titanium",
+          "available": true,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "UNO XL Minimalist Pen For HI-TEC-C - Titanium",
+          "product_url": "https://www.ensso.com/products/uno-xl-minimalist-pen-for-hi-tec-c-titanium",
+          "listed_at": "2026-11-13T11:43:16-08:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "49239988240692": {
+          "name": "XS Minimalist Pocket Fountain Pen - Titanium – Fine (F) - Black Lacquered Steel",
+          "url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium",
+          "available": true,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "XS Minimalist Pocket Fountain Pen - Titanium",
+          "product_url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium",
+          "listed_at": "2026-08-10T12:29:19-07:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "49239988273460": {
+          "name": "XS Minimalist Pocket Fountain Pen - Titanium – Medium (M) - Black Lacquered Steel",
+          "url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium",
+          "available": true,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "XS Minimalist Pocket Fountain Pen - Titanium",
+          "product_url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium",
+          "listed_at": "2026-08-10T12:29:19-07:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "49239988306228": {
+          "name": "XS Minimalist Pocket Fountain Pen - Titanium – Broad (B) - Black Lacquered Steel",
+          "url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium",
+          "available": true,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "XS Minimalist Pocket Fountain Pen - Titanium",
+          "product_url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium",
+          "listed_at": "2026-08-10T12:29:19-07:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "49301305033012": {
+          "name": "ARIA Ballpoint Pen For BiC - Titanium",
+          "url": "https://www.ensso.com/products/aria-ballpoint-pen-for-bic-titanium",
+          "available": false,
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "ARIA Ballpoint Pen For BiC - Titanium",
+          "product_url": "https://www.ensso.com/products/aria-ballpoint-pen-for-bic-titanium",
+          "listed_at": "2026-09-24T12:27:46-07:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "12206668152855": {
+          "name": "UNO Minimalist Pen - Natural Aluminum - Limited Edition",
+          "url": "https://www.ensso.com/products/pen-uno-raw-aluminum-minimalist-pen",
+          "available": true,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "UNO Minimalist Pen - Natural Aluminum - Limited Edition",
+          "product_url": "https://www.ensso.com/products/pen-uno-raw-aluminum-minimalist-pen",
+          "listed_at": "2018-05-31T13:09:39-07:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "48633686229300": {
+          "name": "UNO D1 Minimalist Pen - Multiple Colors – Red",
+          "url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "available": true,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "UNO D1 Minimalist Pen - Multiple Colors",
+          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "listed_at": "2025-11-11T10:16:58-08:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "48633686294836": {
+          "name": "UNO D1 Minimalist Pen - Multiple Colors – Gold",
+          "url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "available": true,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "UNO D1 Minimalist Pen - Multiple Colors",
+          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "listed_at": "2025-11-11T10:16:58-08:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "48633686327604": {
+          "name": "UNO D1 Minimalist Pen - Multiple Colors – Rose Gold",
+          "url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "available": true,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "UNO D1 Minimalist Pen - Multiple Colors",
+          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "listed_at": "2025-11-11T10:16:58-08:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        },
+        "49320658370868": {
+          "name": "UNO D1 Minimalist Pen - Multiple Colors – Black",
+          "url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "available": true,
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "UNO D1 Minimalist Pen - Multiple Colors",
+          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "listed_at": "2025-11-11T10:16:58-08:00",
+          "first_seen": "2026-12-12T06:33:42.693Z",
+          "baseline": true
+        }
+      }
+    },
+    "prometheus-writes": {
+      "baselined_at": "2026-12-12T06:33:42.944Z",
+      "checked_at": "2026-12-12T06:33:42.944Z",
+      "products": {
+        "50051748757794": {
+          "name": "Sigma Clicky Pen – Electroless Nickel",
+          "url": "https://darksucks.com/products/sigma-clicky-pens",
+          "available": true,
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Sigma Clicky Pen",
+          "product_url": "https://darksucks.com/products/sigma-clicky-pens",
+          "listed_at": "2025-06-24T14:13:38-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "50051748725026": {
+          "name": "Sigma Clicky Pen – Raw Titanium",
+          "url": "https://darksucks.com/products/sigma-clicky-pens",
+          "available": true,
+          "price": {
+            "amount": 247,
+            "currency": "USD"
+          },
+          "product": "Sigma Clicky Pen",
+          "product_url": "https://darksucks.com/products/sigma-clicky-pens",
+          "listed_at": "2025-06-24T14:13:38-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "67710487494946": {
+          "name": "Sigma Clicky Special Edition – Ti Sunset Blvd",
+          "url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "available": true,
+          "price": {
+            "amount": 290,
+            "currency": "USD"
+          },
+          "product": "Sigma Clicky Special Edition",
+          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "listed_at": "2026-11-04T09:17:19-08:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "67711562809634": {
+          "name": "Sigma Clicky Special Edition – Ti Neon Nights",
+          "url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "available": true,
+          "price": {
+            "amount": 290,
+            "currency": "USD"
+          },
+          "product": "Sigma Clicky Special Edition",
+          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "listed_at": "2026-11-04T09:17:19-08:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "67712662503714": {
+          "name": "Sigma Clicky Special Edition – Ti Burgess",
+          "url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "available": true,
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Sigma Clicky Special Edition",
+          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "listed_at": "2026-11-04T09:17:19-08:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "67710485725474": {
+          "name": "Sigma Clicky Special Edition – Ultem",
+          "url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "available": true,
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Sigma Clicky Special Edition",
+          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "listed_at": "2026-11-04T09:17:19-08:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "25577596486": {
+          "name": "Alpha Executive Pens – (v2) Elecroless Nickel",
+          "url": "https://darksucks.com/products/alpha-pen-ti",
+          "available": true,
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "Alpha Executive Pens",
+          "product_url": "https://darksucks.com/products/alpha-pen-ti",
+          "listed_at": "2016-08-01T13:58:00-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "19564686999665": {
+          "name": "Alpha Executive Pens – Solid Brass",
+          "url": "https://darksucks.com/products/alpha-pen-ti",
+          "available": true,
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Alpha Executive Pens",
+          "product_url": "https://darksucks.com/products/alpha-pen-ti",
+          "listed_at": "2016-08-01T13:58:00-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "19564687032433": {
+          "name": "Alpha Executive Pens – Solid Copper",
+          "url": "https://darksucks.com/products/alpha-pen-ti",
+          "available": false,
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Alpha Executive Pens",
+          "product_url": "https://darksucks.com/products/alpha-pen-ti",
+          "listed_at": "2016-08-01T13:58:00-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "19564687065201": {
+          "name": "Alpha Executive Pens – (v2) 6/4 Titanium (Raw)",
+          "url": "https://darksucks.com/products/alpha-pen-ti",
+          "available": true,
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Alpha Executive Pens",
+          "product_url": "https://darksucks.com/products/alpha-pen-ti",
+          "listed_at": "2016-08-01T13:58:00-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "48644144300322": {
+          "name": "Alpha Executive Pens – (v2) 6/4 Titanium (Stone Wash)",
+          "url": "https://darksucks.com/products/alpha-pen-ti",
+          "available": false,
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Alpha Executive Pens",
+          "product_url": "https://darksucks.com/products/alpha-pen-ti",
+          "listed_at": "2016-08-01T13:58:00-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "49165461487906": {
+          "name": "Alpha pen special edition – Alpha Pen (Ultem)",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": true,
+          "price": {
+            "amount": 195,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "51594412687650": {
+          "name": "Alpha pen special edition – Protocol Droid",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": true,
+          "price": {
+            "amount": 327,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "51594412720418": {
+          "name": "Alpha pen special edition – Bounty Hunter",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": false,
+          "price": {
+            "amount": 327,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "50776146968866": {
+          "name": "Alpha pen special edition – Alpha Fountain Pen (Velvet EN)",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": true,
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "50490308886818": {
+          "name": "Alpha pen special edition – Alpha Fountain Pen (Vintage Brass)",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": true,
+          "price": {
+            "amount": 235,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "50127734669602": {
+          "name": "Alpha pen special edition – Alpha Pen (Vintage Brass)",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": false,
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "50682158940450": {
+          "name": "Alpha pen special edition – Alpha Pen: Ti Burgess",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": false,
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "50682246594850": {
+          "name": "Alpha pen special edition – Alpha Pen: Ti Blue",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": false,
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "49793093370146": {
+          "name": "Alpha pen special edition – Alpha Fountain Pen (Frosted Nickel)",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": false,
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "49165459915042": {
+          "name": "Alpha pen special edition – Alpha Fountain Pen (Black Anodize)",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": false,
+          "price": {
+            "amount": 195,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "31474428346481": {
+          "name": "Alpha pen special edition – Alpha Pen (Montblanc)",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": false,
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "31474428379249": {
+          "name": "Alpha pen special edition – Alpha Fountain Pen: Bamboo",
+          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "available": false,
+          "price": {
+            "amount": 295,
+            "currency": "USD"
+          },
+          "product": "Alpha pen special edition",
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "listed_at": "2020-03-31T14:50:08-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "1131267620889": {
+          "name": "Alpha Bamboo Fountain Pen – Electroless Nickel",
+          "url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
+          "available": false,
+          "price": {
+            "amount": 195,
+            "currency": "USD"
+          },
+          "product": "Alpha Bamboo Fountain Pen",
+          "product_url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
+          "listed_at": "2016-08-01T13:58:00-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "1131349311513": {
+          "name": "Alpha Bamboo Fountain Pen – Brass",
+          "url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
+          "available": true,
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Alpha Bamboo Fountain Pen",
+          "product_url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
+          "listed_at": "2016-08-01T13:58:00-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "1131349344281": {
+          "name": "Alpha Bamboo Fountain Pen – Copper",
+          "url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
+          "available": true,
+          "price": {
+            "amount": 210,
+            "currency": "USD"
+          },
+          "product": "Alpha Bamboo Fountain Pen",
+          "product_url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
+          "listed_at": "2016-08-01T13:58:00-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "1131349377049": {
+          "name": "Alpha Bamboo Fountain Pen – 6/4 Titanium",
+          "url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
+          "available": false,
+          "price": {
+            "amount": 265,
+            "currency": "USD"
+          },
+          "product": "Alpha Bamboo Fountain Pen",
+          "product_url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
+          "listed_at": "2016-08-01T13:58:00-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        },
+        "49793132626210": {
+          "name": "Prometheus Fridge Pen",
+          "url": "https://darksucks.com/products/prometheus-fridge-pen",
+          "available": true,
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Prometheus Fridge Pen",
+          "product_url": "https://darksucks.com/products/prometheus-fridge-pen",
+          "listed_at": "2025-04-04T10:56:56-07:00",
+          "first_seen": "2026-12-12T06:33:42.944Z",
+          "baseline": true
+        }
+      }
     }
   }
 }
