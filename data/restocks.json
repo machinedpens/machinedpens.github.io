@@ -13423,7 +13423,9 @@
           },
           "product": "Blackside Customs Pen - Titanium Blasted/Tumbled",
           "product_url": "https://monkeyedge.com/blackside-customs-pen-titanium-blasted-tumbled/",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
@@ -13447,7 +13449,9 @@
           },
           "product": "Blackside Customs Pen - Titanium Polished",
           "product_url": "https://monkeyedge.com/blackside-customs-pen-titanium-polished/",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs Pen - Titanium Polished/Flamed",
@@ -13469,7 +13473,9 @@
           },
           "product": "Blackside Customs Pen - Titanium Tumbled/Anodized",
           "product_url": "https://monkeyedge.com/blackside-customs-pen-titanium-tumbled-anodized/",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Ace - Titanium Matte/Bronze (DSP0633)",
@@ -14434,7 +14440,9 @@
           },
           "product": "Fellhoelter TiNyBolt - Brass Baby Dragon",
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-baby-dragon/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiNyBolt - Brass Topo w/18K Tip + Cap - Cptn Axel Collab",
@@ -14482,7 +14490,9 @@
           },
           "product": "Fellhoelter TiNyBolt - Brass WWIII",
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-wwiii/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiNyBolt Pen - Brass Deluxe",
@@ -14519,7 +14529,9 @@
           },
           "product": "Fellhoelter TiNyBolt Pen - Copper Tumbled Baby Dragon",
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-baby-dragon/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiNyBolt Pen - Copper Tumbled Deluxe (KW0719-MB1018)",
@@ -14554,7 +14566,9 @@
           },
           "product": "Fellhoelter TiNyBolt Pen - Copper WWIII",
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-wwiii/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Anarchy",
@@ -15656,7 +15670,9 @@
           },
           "product": "Tuff Writer Mini Click - Inverse Limited Edition - Purple",
           "product_url": "https://monkeyedge.com/tuff-writer-mini-click-inverse-limited-edition-purple/",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Mini Press Pen - Brushed Brass",
@@ -18570,7 +18586,9 @@
           },
           "product": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronzed Accents 401-ATGFRTIBRZ-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-frag-titanium-w-bronzed-accents-401-atgfrtibrz-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever 401-AGSSTIBZ-MCK",
@@ -18691,7 +18709,9 @@
           },
           "product": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Frag Titanium 401-TIFR-APCS",
           "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-frag-titanium-401-tifr-apcs/",
-          "maker": null
+          "maker": null,
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Stainless Steel 401-SS-APCS",
@@ -18702,7 +18722,9 @@
           },
           "product": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Stainless Steel 401-SS-APCS",
           "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-stainless-steel-401-ss-apcs/",
-          "maker": null
+          "maker": null,
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Titanium 401-TI-APCS",
@@ -18713,7 +18735,9 @@
           },
           "product": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Titanium 401-TI-APCS",
           "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-titanium-401-ti-apcs/",
-          "maker": null
+          "maker": null,
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Knives Siphon II Dagger Logo Engraved Apocalyptic Stainless Steel 401-SS-APDS",
@@ -18724,7 +18748,9 @@
           },
           "product": "Microtech Knives Siphon II Dagger Logo Engraved Apocalyptic Stainless Steel 401-SS-APDS",
           "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-dagger-logo-engraved-apocalyptic-stainless-steel-401-ss-apds/",
-          "maker": null
+          "maker": null,
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Brass",
@@ -18902,7 +18928,9 @@
           },
           "product": "Ti2 Brass Techliner Dice Cap Shorty 5\" Pen",
           "product_url": "https://www.edclifestyle.com/ti2-brass-techliner-dice-cap-shorty-5-pen/",
-          "maker": "ti2-design"
+          "maker": "ti2-design",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Ti2 Brass Techliner Galaxy LE Acid Washed/Brunished Shorty 5\" Pen",
@@ -18926,7 +18954,9 @@
           },
           "product": "Ti2 Copper Techliner Galaga LE Shorty 5\" Pen",
           "product_url": "https://www.edclifestyle.com/ti2-copper-techliner-galaga-le-shorty-5-pen/",
-          "maker": "ti2-design"
+          "maker": "ti2-design",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Ti2 Design Boltliner with Borka Blades Skulls - Full Size Pen",
@@ -18963,7 +18993,9 @@
           },
           "product": "Ti2 Titanium Techliner Blue Galaga LE Shorty 5\" Pen",
           "product_url": "https://www.edclifestyle.com/ti2-titanium-techliner-blue-galaga-le-shorty-5-pen/",
-          "maker": "ti2-design"
+          "maker": "ti2-design",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Ti2 Titanium Techliner Ladetta Light Blue Shorty 5\" Pen",
@@ -21439,7 +21471,9 @@
           },
           "product": "Nottingham Tactical Lead Slinger Copper 0.5mm - Safety Lock - Old School - Tumbled",
           "product_url": "https://www.dlttrading.com/nottingham-tactical-lead-slinger-copper-0-5mm-safety-lock-old-school-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Lead Slinger Titanium 0.5mm - Safety Lock - Old School - Tumbled",
@@ -21450,7 +21484,9 @@
           },
           "product": "Nottingham Tactical Lead Slinger Titanium 0.5mm - Safety Lock - Old School - Tumbled",
           "product_url": "https://www.dlttrading.com/nottingham-tactical-lead-slinger-titanium-0-5mm-safety-lock-old-school-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Nottabolt Titanium - Pilot G2 Full Size - Partially Carved - Tumbled",
@@ -21461,7 +21497,9 @@
           },
           "product": "Nottingham Tactical Nottabolt Titanium - Pilot G2 Full Size - Partially Carved - Tumbled",
           "product_url": "https://www.dlttrading.com/nottingham-tactical-nottabolt-titanium-pilot-g2-full-size-partially-carved-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Nottabolt Titanium - Pilot G2 Full Size - Standard - Tumbled",
@@ -21472,7 +21510,9 @@
           },
           "product": "Nottingham Tactical Nottabolt Titanium - Pilot G2 Full Size - Standard - Tumbled",
           "product_url": "https://www.dlttrading.com/nottingham-tactical-nottabolt-titanium-pilot-g2-full-size-standard-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TB360 - Parker - Partially Digital - Right Hand Single Lock - Tumbled",
@@ -21736,7 +21776,9 @@
           },
           "product": "Nottingham Tactical TiButton Titanium Double Lock - Pilot G2 Full Size - Honey Badger - Tumbled",
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-double-lock-pilot-g2-full-size-honey-badger-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Titanium G2 Full Size - Full Carved - Right Hand Single Lock - Distressed FDE & Black Cerakote",
@@ -21999,7 +22041,9 @@
           "product": "Spartan Blades Grafi Titanium Pen",
           "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen",
           "maker": null,
-          "brand": "Spartan Blades"
+          "brand": "Spartan Blades",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Spartan Blades Grafi Titanium Pen - Blue Hardware",
@@ -22011,7 +22055,9 @@
           "product": "Spartan Blades Grafi Titanium Pen - Blue Hardware",
           "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-blue-hardware",
           "maker": null,
-          "brand": "Spartan Blades"
+          "brand": "Spartan Blades",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Spartan Blades Grafi Titanium Pen - Bronze Hardware",
@@ -22023,7 +22069,9 @@
           "product": "Spartan Blades Grafi Titanium Pen - Bronze Hardware",
           "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-bronze-hardware",
           "maker": null,
-          "brand": "Spartan Blades"
+          "brand": "Spartan Blades",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware",

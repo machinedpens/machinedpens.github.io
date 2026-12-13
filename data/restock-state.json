@@ -90131,7 +90131,7 @@
     },
     "monkey-edge": {
       "baselined_at": "2026-12-12T13:42:17.351Z",
-      "checked_at": "2026-12-13T04:15:52.851Z",
+      "checked_at": "2026-12-13T04:31:01.547Z",
       "products": {
         "48791": {
           "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
@@ -90829,12 +90829,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-wilson/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49541": {
           "name": "Fellhoelter TiNyBolt Pen - Titanium Two Tone Tumbled ISO",
@@ -90848,12 +90848,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-two-tone-tumbled-iso/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 4,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49550": {
           "name": "Fellhoelter TiNyBolt Pen - Zirconium Anarchy w/Rings",
@@ -90867,12 +90867,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-anarchy-w-rings/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49554": {
           "name": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings",
@@ -90886,12 +90886,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-celtic-w-rings/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49566": {
           "name": "Fellhoelter TiNyBolt Pen - Zirconium Pentagram w/Rings",
@@ -90905,12 +90905,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-pentagram-w-rings/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49633": {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Anodized - Honey Badger - Double Lock",
@@ -90924,12 +90924,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-anodized-honey-badger-double-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49739": {
           "name": "Nottingham Tactical Pen: G2 Mini - Titanium Tumbled/OD Green Monkey Edge FRAG Pattern - TiClicker",
@@ -90943,12 +90943,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-tumbled-od-green-monkey-edge-frag-pattern-ticlicker/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 16,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49789": {
           "name": "Nottingham Tactical Pen: Standard - Titanium OD Green - Monkey Edge FRAG Pattern - TiClicker",
@@ -90962,12 +90962,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-od-green-monkey-edge-frag-pattern-ticlicker/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 7,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49954": {
           "name": "Tuff Writer Mini Click - Inverse Limited Edition - Purple",
@@ -90982,7 +90982,11 @@
           "listed_at": null,
           "brand": "Tuff Writer Pens",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 4,
+          "qty_variants": 1
         },
         "49989": {
           "name": "Blackside Customs Pen - Titanium Tumbled/Anodized",
@@ -90997,7 +91001,11 @@
           "listed_at": null,
           "brand": "Blackside Customs",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "49990": {
           "name": "Blackside Customs Pen - Titanium Polished",
@@ -91012,7 +91020,11 @@
           "listed_at": null,
           "brand": "Blackside Customs",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "50007": {
           "name": "Fellhoelter TiNyBolt - Brass WWIII",
@@ -91027,7 +91039,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 5,
+          "qty_variants": 1
         },
         "50014": {
           "name": "Fellhoelter TiNyBolt Pen - Copper WWIII",
@@ -91042,7 +91058,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 7,
+          "qty_variants": 1
         },
         "50090": {
           "name": "Fellhoelter TiNyBolt - Brass Baby Dragon",
@@ -91057,7 +91077,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "50240": {
           "name": "Blackside Customs Pen - Titanium Blasted/Tumbled",
@@ -91072,7 +91096,11 @@
           "listed_at": null,
           "brand": "Blackside Customs",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "50858": {
           "name": "Fellhoelter TiNyBolt Pen - Copper Tumbled Baby Dragon",
@@ -91087,7 +91115,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "50897": {
           "name": "Dmitry Streltsov Pen: Amelia - Bubbles Blue/Bronze",
@@ -100782,7 +100814,7 @@
     },
     "edclifestyle": {
       "baselined_at": "2026-12-12T15:27:40.142Z",
-      "checked_at": "2026-12-13T04:16:08.987Z",
+      "checked_at": "2026-12-13T04:31:18.033Z",
       "products": {
         "158": {
           "name": "Microtech Knives Siphon II 401-ss-RE Robin Egg Stainless Steel",
@@ -102457,12 +102489,12 @@
           "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - ISO",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-iso/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "9676": {
           "name": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Standard",
@@ -102475,12 +102507,12 @@
           "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Standard",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-standard/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "9677": {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Celtic",
@@ -102493,12 +102525,12 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Celtic",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-celtic/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "9678": {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Stars",
@@ -102511,12 +102543,12 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Stars",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-stars/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "9679": {
           "name": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Standard",
@@ -102529,12 +102561,12 @@
           "product": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Standard",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-standard/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "9680": {
           "name": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Diamond",
@@ -102617,12 +102649,12 @@
           "product": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Marine Crayon",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-marine-crayon/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "9686": {
           "name": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Mud Flap Lady",
@@ -102635,12 +102667,12 @@
           "product": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Mud Flap Lady",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-mud-flap-lady/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "9687": {
           "name": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Anarchy",
@@ -102667,12 +102699,12 @@
           "product": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Pentagram",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-pentagram/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "10185": {
           "name": "Ti2 Copper Techliner Galaga LE Shorty 5\" Pen",
@@ -102686,7 +102718,11 @@
           "product_url": "https://www.edclifestyle.com/ti2-copper-techliner-galaga-le-shorty-5-pen/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 5,
+          "qty_variants": 1
         },
         "10186": {
           "name": "Ti2 Titanium Techliner Blue Galaga LE Shorty 5\" Pen",
@@ -102700,7 +102736,11 @@
           "product_url": "https://www.edclifestyle.com/ti2-titanium-techliner-blue-galaga-le-shorty-5-pen/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 6,
+          "qty_variants": 1
         },
         "10187": {
           "name": "Ti2 Brass Techliner Dice Cap Shorty 5\" Pen",
@@ -102714,7 +102754,11 @@
           "product_url": "https://www.edclifestyle.com/ti2-brass-techliner-dice-cap-shorty-5-pen/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "10939": {
           "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Stainless Steel 401-SS-APCS",
@@ -102728,7 +102772,11 @@
           "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-stainless-steel-401-ss-apcs/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 4,
+          "qty_variants": 1
         },
         "10940": {
           "name": "Microtech Knives Siphon II Dagger Logo Engraved Apocalyptic Stainless Steel 401-SS-APDS",
@@ -102742,7 +102790,11 @@
           "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-dagger-logo-engraved-apocalyptic-stainless-steel-401-ss-apds/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "10941": {
           "name": "Microtech Knives Siphon II Dagger Logo Engraved Apocalyptic Frag Stainless Steel 401-SSFR-APDS",
@@ -102798,7 +102850,11 @@
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-frag-titanium-w-bronzed-accents-401-atgfrtibrz-mck/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 5,
+          "qty_variants": 1
         },
         "11179": {
           "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Frag Titanium 401-TIFR-APCS",
@@ -102812,7 +102868,11 @@
           "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-frag-titanium-401-tifr-apcs/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "11236": {
           "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Titanium 401-TI-APCS",
@@ -102826,7 +102886,11 @@
           "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-titanium-401-ti-apcs/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 4,
+          "qty_variants": 1
         },
         "11384": {
           "name": "Marfione Custom Siphon II Ice Blue Slab Side Titanium w/Blue Ti Lever 401-IBSSTIBL-MCK",
@@ -108072,7 +108136,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T04:16:09.743Z",
+      "checked_at": "2026-12-13T04:31:19.114Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -110141,12 +110205,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-full-spiral-flute-tumbled",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "131230": {
           "name": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - Spiral Flute with Dots - Tumbled",
@@ -110160,12 +110224,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-spiral-flute-with-dots-tumbled",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "131231": {
           "name": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - Honey Badger - Tumbled",
@@ -110179,12 +110243,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-honey-badger-tumbled",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "131232": {
           "name": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - Honey Badger - Blackened",
@@ -110198,12 +110262,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-honey-badger-blackened",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "131233": {
           "name": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - Killer Beez - Tumbled",
@@ -110232,12 +110296,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-killer-beez-blackened",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "131235": {
           "name": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - RIP - Tumbled",
@@ -110281,12 +110345,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-standard-tumbled",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "131238": {
           "name": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - Yknott - Tumbled",
@@ -110300,12 +110364,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-yknott-tumbled",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "131239": {
           "name": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - Yknott - Anodized",
@@ -110349,12 +110413,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-parker-standard-tumbled",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:16:12.080Z",
           "qty_ok_at": "2026-12-13T04:16:12.080Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "131242": {
           "name": "Nottingham Tactical TiButton Titanium Double Lock - Pilot G2 Full Size - Honey Badger - Tumbled",
@@ -110369,7 +110433,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "131243": {
           "name": "Nottingham Tactical TiButton Titanium Double Lock - Pilot G2 Full Size - Killer Beez - Tumbled",
@@ -110429,7 +110497,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "131247": {
           "name": "Nottingham Tactical Nottabolt Titanium - Pilot G2 Full Size - Partially Carved - Blasted",
@@ -110459,7 +110531,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "131249": {
           "name": "Nottingham Tactical TiButton Brass Single Lock - Parker - Partially Carved - Tumbled",
@@ -110549,7 +110625,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "131255": {
           "name": "Nottingham Tactical Lead Slinger Titanium 0.7mm - Safety Lock - Old School - Tumbled",
@@ -110579,7 +110659,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "131257": {
           "name": "Nottingham Tactical Lead Slinger Copper 0.7mm - Safety Lock - Old School - Tumbled",
@@ -110609,7 +110693,11 @@
           "listed_at": null,
           "brand": "Spartan Blades",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 7,
+          "qty_variants": 1
         },
         "133208": {
           "name": "Spartan Blades Grafi Titanium Pen - Blue Hardware",
@@ -110624,7 +110712,11 @@
           "listed_at": null,
           "brand": "Spartan Blades",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "133209": {
           "name": "Spartan Blades Grafi Titanium Pen - Bronze Hardware",
@@ -110639,7 +110731,11 @@
           "listed_at": null,
           "brand": "Spartan Blades",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T04:31:21.380Z",
+          "qty_ok_at": "2026-12-13T04:31:21.380Z",
+          "qty": 4,
+          "qty_variants": 1
         },
         "133210": {
           "name": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware",
