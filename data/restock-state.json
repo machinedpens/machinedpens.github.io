@@ -65757,7 +65757,7 @@
     },
     "prometheus-writes": {
       "baselined_at": "2026-12-12T06:33:42.944Z",
-      "checked_at": "2026-12-13T02:18:09.252Z",
+      "checked_at": "2026-12-13T14:30:37.486Z",
       "products": {
         "50051748757794": {
           "name": "Sigma Clicky Pen – Electroless Nickel",
@@ -66148,7 +66148,7 @@
           "product": "Alpha Bamboo Fountain Pen",
           "product_url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
           "listed_at": "2016-08-01T13:58:00-07:00",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1,
           "first_seen": "2026-12-12T06:33:42.944Z",
           "baseline": true
