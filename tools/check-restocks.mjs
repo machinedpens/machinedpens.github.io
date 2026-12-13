@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { loadAliases, resolveMaker } from './brand-match.mjs';
+import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -365,6 +366,7 @@ async function main() {
   const newSoldOuts = [];
   const inStockNow = {};
   let totalChecked = 0;
+  const qtyJobs = [];
 
   for (const watch of watches) {
     const watchId = watch.id;
@@ -803,6 +805,12 @@ async function main() {
 
     inStockNow[watchId] = inStockCount;
 
+    // Cached HTML quantities (opt-in via watch.qty_source): carry the cached counts forward, a later pass refreshes a few pages per run.
+    if (watch.qty_source) {
+      carryOverQty(products, savedWatch?.products, Date.now());
+      qtyJobs.push({ watchId, watch, products, savedProducts: savedWatch?.products || {}, meta: { ...(savedWatch?.qty_meta || {}) } });
+    }
+
     // A) first_seen / baseline flags on every product record
     for (const [pid, p] of Object.entries(products)) {
       if (isBaseline) {
@@ -1031,6 +1039,21 @@ async function main() {
     };
   }
 
+  // Polite cached HTML quantity pass. It never throws, never touches availability or events, and mutates the same product records already stored in state.
+  let qtyStats = null;
+  if (qtyJobs.length > 0 && !DRY_RUN) {
+    try {
+      qtyStats = await runHtmlQtyPass(qtyJobs, { log: (m) => console.error(m) });
+    } catch (e) {
+      console.error('qty pass failed: ' + e.message);
+    }
+  }
+  for (const job of qtyJobs) {
+    if (!state[job.watchId]) continue;
+    if (Object.keys(job.meta).length > 0) state[job.watchId].qty_meta = job.meta;
+    else delete state[job.watchId].qty_meta;
+  }
+
   // Write state file unless nothing changed (keeps scheduled runs from committing every time)
   const stateOut = JSON.stringify({ watches: state }, null, 2) + '\n';
   const statePrev = await readFile(STATE_FILE, 'utf8').catch(() => null);
@@ -1146,7 +1169,8 @@ async function main() {
       product_url: e.product_url
     })),
     in_stock_now: inStockNow,
-    errors
+    errors,
+    qty_pass: qtyStats
   };
 
   console.log(JSON.stringify(output));

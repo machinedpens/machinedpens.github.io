@@ -34,7 +34,8 @@
       "short_label": "TRCPC Bolt Action",
       "exclude": [
         "add 1"
-      ]
+      ],
+      "qty_source": "shopify-productjson"
     },
     {
       "id": "focusworks-sideswipe",
@@ -111,7 +112,8 @@
         "conversion kit",
         "springs",
         "nibs"
-      ]
+      ],
+      "qty_source": "rez"
     },
     {
       "id": "machine-era",
@@ -181,7 +183,8 @@
         "pencil",
         "mechanism",
         "gift cards"
-      ]
+      ],
+      "qty_source": "bis-config"
     },
     {
       "id": "inventery",
@@ -245,7 +248,8 @@
       "short_label": "MAG",
       "exclude": [
         "titanium pens"
-      ]
+      ],
+      "qty_source": "magnus-enterprise"
     },
     {
       "id": "everyday-karas",
@@ -265,7 +269,8 @@
         "parts kit",
         "pry",
         "ti-key"
-      ]
+      ],
+      "qty_source": "rez"
     },
     {
       "id": "og-brad",
@@ -697,7 +702,8 @@
       ],
       "how": "BigCommerce category pages (all pages, scraped): each product is an item, in stock when its card shows Add to Cart or Choose Options. Only the Pens & Pencils category is tracked; parts, tips, clips and holders are skipped. Price is in dollars.",
       "short": "ME",
-      "short_label": "ME"
+      "short_label": "ME",
+      "qty_source": "bc-stencil"
     },
     {
       "id": "bladeandbeam",
@@ -800,7 +806,8 @@
       ],
       "how": "BigCommerce category pages (9 pen categories plus EDC Gear, all pages, scraped with a short pause between pages): each product is an item, in stock when its card shows Add to Cart. Only pen titles are kept; clips, pencils and other gear are skipped. Maker comes from the start of the title. Price is in dollars.",
       "short": "EDC",
-      "short_label": "EDC"
+      "short_label": "EDC",
+      "qty_source": "bc-stencil"
     },
     {
       "id": "knifejoy",
@@ -855,7 +862,8 @@
       ],
       "how": "DLT Trading publishes its Pens page as a public JSON feed (the same one the page itself loads): each product is an item, in stock when in_stock is true. Pry bars, refills, pencils, sleeves and mass-market pen brands (Fisher, Rite in the Rain, Olight, Boker, CRKT, Coeburn, William Henry) are skipped. Maker comes from the feed's brand. Price is the sale price when there is one, in dollars.",
       "short": "DLT",
-      "short_label": "DLT"
+      "short_label": "DLT",
+      "qty_source": "bc-stencil"
     },
     {
       "id": "eknives",
@@ -1942,7 +1950,9 @@
             "currency": "USD"
           },
           "product": "Cerakote & Copper Retrakt Limited Releases",
-          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy"
+          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Cerakote & Copper Retrakt Limited Releases – Liberty Blue",
@@ -1952,7 +1962,9 @@
             "currency": "USD"
           },
           "product": "Cerakote & Copper Retrakt Limited Releases",
-          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy"
+          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Cerakote & Copper Retrakt Limited Releases – Mardi Gras",
@@ -1962,7 +1974,9 @@
             "currency": "USD"
           },
           "product": "Cerakote & Copper Retrakt Limited Releases",
-          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy"
+          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+          "qty": 23,
+          "qty_variants": 1
         },
         {
           "name": "Cerakote & Copper Retrakt Limited Releases – SIG® PINK",
@@ -1972,7 +1986,9 @@
             "currency": "USD"
           },
           "product": "Cerakote & Copper Retrakt Limited Releases",
-          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy"
+          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+          "qty": 17,
+          "qty_variants": 1
         },
         {
           "name": "Creme Caramel Vertex Fountain Pen Day Special Release",
@@ -1992,7 +2008,9 @@
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
-          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "qty": 11,
+          "qty_variants": 1
         },
         {
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Bright Purple",
@@ -2002,7 +2020,9 @@
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
-          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "qty": 13,
+          "qty_variants": 1
         },
         {
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Habanero Red",
@@ -2012,7 +2032,9 @@
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
-          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "qty": 16,
+          "qty_variants": 1
         },
         {
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Mardi Gras",
@@ -2022,7 +2044,9 @@
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
-          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Ridgeway Blue",
@@ -2032,7 +2056,9 @@
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
-          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "qty": 16,
+          "qty_variants": 1
         },
         {
           "name": "Grand Prix Bolt BLOWOUT – Dragonskin - Gold",
@@ -2042,7 +2068,9 @@
             "currency": "USD"
           },
           "product": "Grand Prix Bolt BLOWOUT",
-          "product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout"
+          "product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
+          "qty": 35,
+          "qty_variants": 1
         },
         {
           "name": "Grand Prix Bolt BLOWOUT – Smooth - Gold",
@@ -2052,7 +2080,9 @@
             "currency": "USD"
           },
           "product": "Grand Prix Bolt BLOWOUT",
-          "product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout"
+          "product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
+          "qty": 13,
+          "qty_variants": 1
         },
         {
           "name": "Grand Prix Modal BLOWOUT – Dragonskin - Gold",
@@ -2062,7 +2092,9 @@
             "currency": "USD"
           },
           "product": "Grand Prix Modal BLOWOUT",
-          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout"
+          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+          "qty": 19,
+          "qty_variants": 1
         },
         {
           "name": "Grand Prix Modal BLOWOUT – Fluted - Gold",
@@ -2072,7 +2104,9 @@
             "currency": "USD"
           },
           "product": "Grand Prix Modal BLOWOUT",
-          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout"
+          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "Grand Prix Modal BLOWOUT – MkII (Frag) - Gold",
@@ -2082,7 +2116,9 @@
             "currency": "USD"
           },
           "product": "Grand Prix Modal BLOWOUT",
-          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout"
+          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Grand Prix Modal BLOWOUT – Smooth - Gold",
@@ -2092,7 +2128,9 @@
             "currency": "USD"
           },
           "product": "Grand Prix Modal BLOWOUT",
-          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout"
+          "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Green Apple Vertex Fountain Pen Day Special Release",
@@ -2172,7 +2210,9 @@
             "currency": "USD"
           },
           "product": "Ranger Galaxie XL Cerakote Release",
-          "product_url": "https://karaskustoms.com/products/ranger-galaxie-xl-cerakote-release"
+          "product_url": "https://karaskustoms.com/products/ranger-galaxie-xl-cerakote-release",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Ranger Vertex Cerakote Release",
@@ -2482,7 +2522,9 @@
             "currency": "USD"
           },
           "product": "Ultra Black Wide-Boy Bolt Experimental Limited Release",
-          "product_url": "https://karaskustoms.com/products/ultra-black-wide-boy-bolt-experimental-limited-release"
+          "product_url": "https://karaskustoms.com/products/ultra-black-wide-boy-bolt-experimental-limited-release",
+          "qty": 16,
+          "qty_variants": 1
         },
         {
           "name": "Wide-Boy Brass Bolt Experimental Release",
@@ -2502,7 +2544,9 @@
             "currency": "USD"
           },
           "product": "Wide-Boy Copper Bolt Experimental Release",
-          "product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release"
+          "product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release",
+          "qty": 27,
+          "qty_variants": 1
         },
         {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -2512,7 +2556,9 @@
             "currency": "USD"
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
-          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
+          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+          "qty": 13,
+          "qty_variants": 1
         },
         {
           "name": "XVIII Anniversary Limited Edition Bundle – Monteverde P41BK Extra Fine Gel - Black",
@@ -2522,7 +2568,9 @@
             "currency": "USD"
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
-          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
+          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "XVIII Anniversary Limited Edition Bundle – Monteverde P42BK Fine Gel - Black",
@@ -2532,7 +2580,9 @@
             "currency": "USD"
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
-          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
+          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+          "qty": 13,
+          "qty_variants": 1
         },
         {
           "name": "XVIII Anniversary Limited Edition Bundle – Schmidt EasyFlow 9000 - Black",
@@ -2542,7 +2592,9 @@
             "currency": "USD"
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
-          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
+          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+          "qty": 13,
+          "qty_variants": 1
         },
         {
           "name": "Zombie Blood Splatter Decograph Cerakote Limited Release",
@@ -2710,7 +2762,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "Adjustable Bolt Action Pen – Bronze / Grooved / Clipless",
@@ -2720,7 +2774,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "ADJUSTABLE BOLT ACTION PEN – Bronze / Smooth",
@@ -2740,7 +2796,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "Adjustable Bolt Action Pen – Bronze / Smooth / Clipless",
@@ -2750,7 +2808,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "ADJUSTABLE BOLT ACTION PEN – Copper / Grooved",
@@ -2770,7 +2830,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "Adjustable Bolt Action Pen – Copper / Grooved / Clipless",
@@ -2780,7 +2842,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "Adjustable Bolt Action Pen – Stainless Steel / Grooved / Clip",
@@ -2790,7 +2854,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "Adjustable Bolt Action Pen – Stainless Steel / Smooth / Clip",
@@ -2800,7 +2866,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "ADJUSTABLE BOLT ACTION PEN – Titanium / Grooved",
@@ -2820,7 +2888,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 14,
+          "qty_variants": 1
         },
         {
           "name": "Adjustable Bolt Action Pen – Titanium / Grooved / Clipless",
@@ -2830,7 +2900,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 14,
+          "qty_variants": 1
         },
         {
           "name": "ADJUSTABLE BOLT ACTION PEN – Titanium / Smooth",
@@ -2850,7 +2922,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "Adjustable Bolt Action Pen – Titanium / Smooth / Clipless",
@@ -2860,7 +2934,9 @@
             "currency": "USD"
           },
           "product": "Adjustable Bolt Action Pen",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Bronze / Grooved",
@@ -2870,7 +2946,9 @@
             "currency": "USD"
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Bronze / Smooth",
@@ -2880,7 +2958,9 @@
             "currency": "USD"
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Copper / Grooved",
@@ -2890,7 +2970,9 @@
             "currency": "USD"
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Stainless Steel / Grooved",
@@ -2900,7 +2982,9 @@
             "currency": "USD"
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Stainless Steel / Smooth",
@@ -2910,7 +2994,9 @@
             "currency": "USD"
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Titanium / Grooved",
@@ -2920,7 +3006,9 @@
             "currency": "USD"
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "qty": 14,
+          "qty_variants": 1
         },
         {
           "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Titanium / Smooth",
@@ -2930,7 +3018,9 @@
             "currency": "USD"
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
-          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition – Black",
@@ -2940,7 +3030,9 @@
             "currency": "USD"
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
-          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition"
+          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
+          "qty": 28,
+          "qty_variants": 1
         },
         {
           "name": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition – Orange",
@@ -2950,7 +3042,9 @@
             "currency": "USD"
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
-          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition"
+          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
+          "qty": 277,
+          "qty_variants": 1
         },
         {
           "name": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition – Purple",
@@ -2960,7 +3054,9 @@
             "currency": "USD"
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
-          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition"
+          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
+          "qty": 364,
+          "qty_variants": 1
         },
         {
           "name": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition – Red",
@@ -2970,7 +3066,9 @@
             "currency": "USD"
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
-          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition"
+          "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
+          "qty": 364,
+          "qty_variants": 1
         },
         {
           "name": "Fountain Pen – Stainless",
@@ -2980,7 +3078,9 @@
             "currency": "USD"
           },
           "product": "Fountain Pen",
-          "product_url": "https://modernfuel.com/products/fountain-pen"
+          "product_url": "https://modernfuel.com/products/fountain-pen",
+          "qty": 30,
+          "qty_variants": 1
         },
         {
           "name": "Fountain Pen – Studio Bronze",
@@ -2990,7 +3090,9 @@
             "currency": "USD"
           },
           "product": "Fountain Pen",
-          "product_url": "https://modernfuel.com/products/fountain-pen"
+          "product_url": "https://modernfuel.com/products/fountain-pen",
+          "qty": 154,
+          "qty_variants": 1
         },
         {
           "name": "Fountain Pen – Titanium",
@@ -3000,7 +3102,9 @@
             "currency": "USD"
           },
           "product": "Fountain Pen",
-          "product_url": "https://modernfuel.com/products/fountain-pen"
+          "product_url": "https://modernfuel.com/products/fountain-pen",
+          "qty": 98,
+          "qty_variants": 1
         },
         {
           "name": "Modern Fuel Fountain Pen – Stainless",
@@ -3010,7 +3114,9 @@
             "currency": "USD"
           },
           "product": "Modern Fuel Fountain Pen",
-          "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen"
+          "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+          "qty": 30,
+          "qty_variants": 1
         },
         {
           "name": "Modern Fuel Fountain Pen – Studio Bronze",
@@ -3020,7 +3126,9 @@
             "currency": "USD"
           },
           "product": "Modern Fuel Fountain Pen",
-          "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen"
+          "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+          "qty": 154,
+          "qty_variants": 1
         },
         {
           "name": "Modern Fuel Fountain Pen – Titanium",
@@ -3030,7 +3138,9 @@
             "currency": "USD"
           },
           "product": "Modern Fuel Fountain Pen",
-          "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen"
+          "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+          "qty": 98,
+          "qty_variants": 1
         },
         {
           "name": "THE BOLT ACTION WITH LEGENDS – Bronze",
@@ -3040,7 +3150,9 @@
             "currency": "USD"
           },
           "product": "THE BOLT ACTION WITH LEGENDS",
-          "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends"
+          "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "THE BOLT ACTION WITH LEGENDS – Titanium",
@@ -3050,7 +3162,9 @@
             "currency": "USD"
           },
           "product": "THE BOLT ACTION WITH LEGENDS",
-          "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends"
+          "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "The Fountain Pen – Aluminum Black",
@@ -3060,7 +3174,9 @@
             "currency": "USD"
           },
           "product": "The Fountain Pen",
-          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+          "product_url": "https://modernfuel.com/products/the-fountain-pen",
+          "qty": 28,
+          "qty_variants": 1
         },
         {
           "name": "The Fountain Pen – Aluminum Orange",
@@ -3070,7 +3186,9 @@
             "currency": "USD"
           },
           "product": "The Fountain Pen",
-          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+          "product_url": "https://modernfuel.com/products/the-fountain-pen",
+          "qty": 277,
+          "qty_variants": 1
         },
         {
           "name": "The Fountain Pen – Aluminum Purple",
@@ -3080,7 +3198,9 @@
             "currency": "USD"
           },
           "product": "The Fountain Pen",
-          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+          "product_url": "https://modernfuel.com/products/the-fountain-pen",
+          "qty": 364,
+          "qty_variants": 1
         },
         {
           "name": "The Fountain Pen – Aluminum Red",
@@ -3090,7 +3210,9 @@
             "currency": "USD"
           },
           "product": "The Fountain Pen",
-          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+          "product_url": "https://modernfuel.com/products/the-fountain-pen",
+          "qty": 364,
+          "qty_variants": 1
         },
         {
           "name": "The Fountain Pen – Stainless Steel",
@@ -3100,7 +3222,9 @@
             "currency": "USD"
           },
           "product": "The Fountain Pen",
-          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+          "product_url": "https://modernfuel.com/products/the-fountain-pen",
+          "qty": 30,
+          "qty_variants": 1
         },
         {
           "name": "The Fountain Pen – Studio Bronze",
@@ -3110,7 +3234,9 @@
             "currency": "USD"
           },
           "product": "The Fountain Pen",
-          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+          "product_url": "https://modernfuel.com/products/the-fountain-pen",
+          "qty": 154,
+          "qty_variants": 1
         },
         {
           "name": "The Fountain Pen – Titanium",
@@ -3120,7 +3246,9 @@
             "currency": "USD"
           },
           "product": "The Fountain Pen",
-          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+          "product_url": "https://modernfuel.com/products/the-fountain-pen",
+          "qty": 98,
+          "qty_variants": 1
         },
         {
           "name": "Titanium Wallet – 12-card",
@@ -3130,7 +3258,9 @@
             "currency": "USD"
           },
           "product": "Titanium Wallet",
-          "product_url": "https://modernfuel.com/products/titanium-wallet"
+          "product_url": "https://modernfuel.com/products/titanium-wallet",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Titanium Wallet – 5-card",
@@ -3140,7 +3270,9 @@
             "currency": "USD"
           },
           "product": "Titanium Wallet",
-          "product_url": "https://modernfuel.com/products/titanium-wallet"
+          "product_url": "https://modernfuel.com/products/titanium-wallet",
+          "qty": 28,
+          "qty_variants": 1
         },
         {
           "name": "Titanium Wallet – 8-card",
@@ -3150,7 +3282,9 @@
             "currency": "USD"
           },
           "product": "Titanium Wallet",
-          "product_url": "https://modernfuel.com/products/titanium-wallet"
+          "product_url": "https://modernfuel.com/products/titanium-wallet",
+          "qty": 158,
+          "qty_variants": 1
         },
         {
           "name": "Two Bolt Action Pens – Bronze / Bronze",
@@ -4437,7 +4571,9 @@
             "currency": "USD"
           },
           "product": "Autumn Breeze basik.000 Cerakote Limited Release",
-          "product_url": "https://everydaykaras.com/products/autumn-breeze-basik-000-cerakote-limited-release"
+          "product_url": "https://everydaykaras.com/products/autumn-breeze-basik-000-cerakote-limited-release",
+          "qty": 26,
+          "qty_variants": 1
         },
         {
           "name": "basik.001 rollerball pen",
@@ -4531,7 +4667,9 @@
             "currency": "USD"
           },
           "product": "COMPAKT.bxx1 limited release",
-          "product_url": "https://everydaykaras.com/products/compakt-bxx1-limited-release"
+          "product_url": "https://everydaykaras.com/products/compakt-bxx1-limited-release",
+          "qty": 66,
+          "qty_variants": 1
         },
         {
           "name": "COMPAKT.bxx9 limited release",
@@ -4541,7 +4679,9 @@
             "currency": "USD"
           },
           "product": "COMPAKT.bxx9 limited release",
-          "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release"
+          "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release",
+          "qty": 68,
+          "qty_variants": 1
         },
         {
           "name": "Difference Engine basik.000 Cerakote Limited Release",
@@ -4551,7 +4691,9 @@
             "currency": "USD"
           },
           "product": "Difference Engine basik.000 Cerakote Limited Release",
-          "product_url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release"
+          "product_url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Prospector COMPAKT.002 ballpoint pen",
@@ -4581,7 +4723,9 @@
             "currency": "USD"
           },
           "product": "tactical turkey basik.cstm rollerball pen limited edition",
-          "product_url": "https://everydaykaras.com/products/tactical-turkey-basik-cstm-rollerball-pen-limited-edition"
+          "product_url": "https://everydaykaras.com/products/tactical-turkey-basik-cstm-rollerball-pen-limited-edition",
+          "qty": 32,
+          "qty_variants": 1
         },
         {
           "name": "tactical turkey COMPAKT.003a rollerball pen limited edition",
@@ -4591,7 +4735,9 @@
             "currency": "USD"
           },
           "product": "tactical turkey COMPAKT.003a rollerball pen limited edition",
-          "product_url": "https://everydaykaras.com/products/tactical-turkey-compakt-003-rollerball-pen-limited-edition"
+          "product_url": "https://everydaykaras.com/products/tactical-turkey-compakt-003-rollerball-pen-limited-edition",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "Zombie Green Hallow's Eve basik.000 Cerakote Limited Release",
@@ -11695,7 +11841,7 @@
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
           "product_url": "https://bigidesign.com/products/ti-mini-pen",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -13110,7 +13256,9 @@
           },
           "product": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
           "product_url": "https://monkeyedge.com/blackside-customs-pen-titanium-matte-blue-blasted-tumbled/",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs Pen - Titanium Polished",
@@ -13451,7 +13599,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Spiral Engraved",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-spiral-engraved/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Anarchy",
@@ -13462,7 +13612,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Anarchy",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-anarchy/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Baby Dragon",
@@ -13473,7 +13625,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Baby Dragon",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-baby-dragon/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Celtic",
@@ -13484,7 +13638,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Celtic",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-celtic/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Circles",
@@ -13495,7 +13651,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Circles",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-circles/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Dots",
@@ -17602,7 +17760,9 @@
           },
           "product": "Chaves Knives Titanium Clicker Pen - Vertical Lines",
           "product_url": "https://www.edclifestyle.com/chaves-knives-titanium-clicker-pen-vertical-lines/",
-          "maker": null
+          "maker": null,
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Daily Carry Co TiPen Titanium Bolt Action",
@@ -18427,7 +18587,9 @@
           },
           "product": "Ti2 Brass Techliner Galaxy LE Acid Washed/Brunished Shorty 5\" Pen",
           "product_url": "https://www.edclifestyle.com/ti2-brass-techliner-galaxy-le-acid-washed-brunished-shorty-5-pen/",
-          "maker": "ti2-design"
+          "maker": "ti2-design",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Ti2 Copper Techliner Galaga LE Shorty 5\" Pen",
@@ -18449,7 +18611,9 @@
           },
           "product": "Ti2 Design Boltliner with Borka Blades Skulls - Full Size Pen",
           "product_url": "https://www.edclifestyle.com/ti2-design-boltliner-with-borka-blades-skulls-full-size-pen/",
-          "maker": "ti2-design"
+          "maker": "ti2-design",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Ti2 Design Techliner with Borka Blades Copper Skulls - Full Size Pen",
@@ -18460,7 +18624,9 @@
           },
           "product": "Ti2 Design Techliner with Borka Blades Copper Skulls - Full Size Pen",
           "product_url": "https://www.edclifestyle.com/ti2-design-techliner-with-borka-blades-copper-skulls-full-size-pen/",
-          "maker": "ti2-design"
+          "maker": "ti2-design",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Ti2 Titanium Techliner Blue Galaga LE Shorty 5\" Pen",
@@ -18482,7 +18648,9 @@
           },
           "product": "Ti2 Titanium Techliner Ladetta Light Blue Shorty 5\" Pen",
           "product_url": "https://www.edclifestyle.com/ti2-titanium-techliner-ladetta-light-blue-shorty-5-pen/",
-          "maker": "ti2-design"
+          "maker": "ti2-design",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Ti2 Titanium Techliner Ladetta Shorty 5\" Pen",
@@ -18493,7 +18661,9 @@
           },
           "product": "Ti2 Titanium Techliner Ladetta Shorty 5\" Pen",
           "product_url": "https://www.edclifestyle.com/ti2-titanium-techliner-ladetta-shorty-5-pen/",
-          "maker": "ti2-design"
+          "maker": "ti2-design",
+          "qty": 2,
+          "qty_variants": 1
         }
       ]
     },
@@ -20287,7 +20457,9 @@
           "product": "LionSteel Nyala Pen - Bronze Shine - Carbon Fiber",
           "product_url": "https://www.dlttrading.com/lionsteel-nyala-pen-bronze-shine-carbon-fiber",
           "maker": null,
-          "brand": "LionSteel"
+          "brand": "LionSteel",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "MachineWise ROTA Pen - Aqua Fade Dimple Titanium - Click Mechanism - #0423",
@@ -20894,7 +21066,9 @@
           "product": "Microtech 401-SS-BB Siphon II - Stainless Steel  - Bead Blasted",
           "product_url": "https://www.dlttrading.com/microtech-401-ss-bb-siphon-ii-stainless-steel--bead-blasted-628",
           "maker": null,
-          "brand": "Microtech Knives"
+          "brand": "Microtech Knives",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Microtech 401-SS-BKBZAP Siphon II - Black - Bronze Apocalyptic Hardware",
@@ -22473,7 +22647,9 @@
           },
           "product": "Tuff Writer Precision Press Pen - Black Aluminum",
           "product_url": "https://www.dlttrading.com/tuff-writer-precision-press-pen-black",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Precision Press Pen - Netrunner V-Spec",
@@ -22495,7 +22671,9 @@
           },
           "product": "Tuff Writer Precision Press Pen - Olive Drab Aluminum",
           "product_url": "https://www.dlttrading.com/tuff-writer-precision-press-pen-olive-drab",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Precision Press Pen - Slate Gray Aluminum",
@@ -22506,7 +22684,9 @@
           },
           "product": "Tuff Writer Precision Press Pen - Slate Gray Aluminum",
           "product_url": "https://www.dlttrading.com/tuff-writer-precision-press-pen-gray",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "WE Knife Baculus Tactical Pen TP-07A - Plain Titanium - Spinner Bearing Top",
