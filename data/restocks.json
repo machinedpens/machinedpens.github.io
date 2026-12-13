@@ -2935,8 +2935,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-13T20:16:56.847Z",
-      "in_stock": 50,
+      "changed_at": "2026-12-13T23:02:09.812Z",
+      "in_stock": 49,
       "total": 169,
       "items": [
         {
@@ -3453,18 +3453,6 @@
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
           "qty": 95,
-          "qty_variants": 1
-        },
-        {
-          "name": "Titanium Wallet – 12-card",
-          "url": "https://modernfuel.com/products/titanium-wallet",
-          "price": {
-            "amount": 199,
-            "currency": "USD"
-          },
-          "product": "Titanium Wallet",
-          "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -26211,6 +26199,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-modern-fuel-56363412914467-20261213T230034",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Titanium Wallet – 12-card",
+      "product_url": "https://modernfuel.com/products/titanium-wallet",
+      "detected_at": "2026-12-13T23:00:34.293Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Titanium Wallet"
+    },
     {
       "id": "soldout-spoke-design-41225313386664-20261213T224548",
       "type": "sold_out",
