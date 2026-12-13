@@ -13,6 +13,12 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Machined Pens Maker Map">
   <link rel="canonical" href="https://machinedpens.github.io/stock-watch/">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Stock Watch">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2410c'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%231b1612' stroke-width='2.5'/%3E%3C/svg%3E">
   <script>
     /* Themes. There are four themes (Default, Terminal, Notebook, Coffee) and each has a Light and a Dark mode.
@@ -270,12 +276,13 @@
     })();
   </script>
   <link rel="stylesheet" href="/style.css?v=20261209b">
-  <link rel="stylesheet" href="/restocks.css?v=20261213b">
+  <link rel="stylesheet" href="/restocks.css?v=20261213c">
 </head>
 <body class="maker-page">
 <header class="site-header maker-header">
     <div class="header-row">
       <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <button type="button" class="theme-toggle alerts-toggle" id="alerts-toggle" aria-label="Stock Watch alerts" aria-haspopup="dialog" aria-expanded="false" title="Stock Watch alerts"><svg class="alerts-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 17h12l-1.6-2.4V10.5a4.4 4.4 0 0 0-8.8 0v4.1L6 17z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -361,6 +368,7 @@
   </footer>
   <script src="/drops-restocks.js?v=20261213a" defer></script>
   <script src="/restocks.js?v=20261213b" defer></script>
+  <script src="/push-ui.js?v=20261213c" defer></script>
   <script>
     (function () {
       if (/[?&]still=1\b/.test(location.search)) return;

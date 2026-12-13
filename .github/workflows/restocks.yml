@@ -41,6 +41,13 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: node tools/notify-discord.mjs
 
+      - name: Push alerts
+        continue-on-error: true
+        env:
+          PUSH_NOTIFY_URL: ${{ secrets.PUSH_NOTIFY_URL }}
+          PUSH_NOTIFY_SECRET: ${{ secrets.PUSH_NOTIFY_SECRET }}
+        run: node tools/notify-push.mjs
+
       - name: Build MogSwipe data
         continue-on-error: true
         run: node tools/build-mogswipe.mjs

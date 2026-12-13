@@ -1,0 +1,518 @@
+/**
+ * Cloudflare Worker for Web Push notifications (Maker Map Stock Watch)
+ *
+ * KV DATA MODEL:
+ * - "sub:<id>" -> JSON {endpoint, keys:{p256dh,auth}, makers:[slug...], retailers:boolean, created:number, updated:number, last_test:number}
+ *   id = first 22 chars of base64url(SHA-256(endpoint))
+ * - "idx:<maker>" -> JSON array of [id, r] where r=1 if subscriber wants retailer drops, else 0
+ *
+ * ENDPOINTS:
+ * GET  /vapid-public-key          -> {key}
+ * POST /subscribe                 -> {ok,id,changed}
+ * POST /unsubscribe               -> {ok:true}
+ * POST /test                      -> {ok,status} or 410 {error}
+ * POST /notify (server-to-server) -> {ok,sent,failed,pruned,remaining,next_cursor,total}
+ *
+ * ENV: SUBS (KV), VAPID_PUBLIC, VAPID_PRIVATE, VAPID_SUBJECT, NOTIFY_SECRET, ALLOWED_ORIGINS, CHUNK_SIZE
+ */
+
+import { buildPushPayload } from "@block65/webcrypto-web-push";
+
+const ALLOWED_PUSH_HOSTS = [
+  "fcm.googleapis.com",
+  "push.apple.com",
+  "push.services.mozilla.com",
+  "notify.windows.com"
+];
+
+const MAKER_SLUG_RE = /^[a-z0-9-]{1,60}$/;
+const MAX_BODY_CHARS = 8192;
+const MAX_NOTIFY_BODY_CHARS = 200000;
+const MAX_ENDPOINT_LEN = 1000;
+const MAX_KEY_LEN = 200;
+const MAX_MAKERS = 70;
+const MAX_URL_LEN = 500;
+const MAX_TAG_LEN = 80;
+const TEST_COOLDOWN_SEC = 30;
+const DEFAULT_CHUNK_SIZE = 30;
+const MAX_CHUNK_SIZE = 40;
+const MIN_CHUNK_SIZE = 1;
+const MAX_BATCHES = 100;
+
+function json(data, status = 200, extraHeaders = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    "Cache-Control": "no-store",
+    ...extraHeaders
+  };
+  return new Response(JSON.stringify(data), { status, headers });
+}
+
+function corsHeaders(request, env) {
+  const origin = request.headers.get("Origin");
+  const allowed = (env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
+  if (origin && allowed.includes(origin)) {
+    return {
+      "Access-Control-Allow-Origin": origin,
+      "Vary": "Origin",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "86400"
+    };
+  }
+  return {
+    "Vary": "Origin",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400"
+  };
+}
+
+async function sha256Base64Url(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  const bytes = new Uint8Array(buf);
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function sendOne(env, record, data) {
+  let payload;
+  try {
+    payload = await buildPushPayload(
+      { data: data, options: { ttl: 3600, urgency: "high" } },
+      { endpoint: record.endpoint, expirationTime: null, keys: record.keys },
+      { subject: env.VAPID_SUBJECT, publicKey: env.VAPID_PUBLIC, privateKey: env.VAPID_PRIVATE }
+    );
+  } catch (e) {
+    return "dead";
+  }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const resp = await fetch(record.endpoint, payload);
+      if (resp.status >= 200 && resp.status < 300) return "sent";
+      if (resp.status === 404 || resp.status === 410) return "dead";
+      if (resp.status !== 429 && resp.status < 500) return "failed";
+    } catch (e) {
+      // network error: retry once
+    }
+    if (attempt === 0) await sleep(500);
+  }
+  return "failed";
+}
+
+async function constantTimeEquals(a, b) {
+  const ha = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(a));
+  const hb = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(b));
+  const ua = new Uint8Array(ha);
+  const ub = new Uint8Array(hb);
+  if (ua.length !== ub.length) return false;
+  let diff = 0;
+  for (let i = 0; i < ua.length; i++) diff |= ua[i] ^ ub[i];
+  return diff === 0;
+}
+
+function validEndpoint(urlStr) {
+  try {
+    const u = new URL(urlStr);
+    if (u.protocol !== "https:") return false;
+    if (urlStr.length > MAX_ENDPOINT_LEN) return false;
+    const host = u.hostname;
+    for (const allowed of ALLOWED_PUSH_HOSTS) {
+      if (host === allowed || host.endsWith("." + allowed)) return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function validateMakers(makers) {
+  if (!Array.isArray(makers) || makers.length === 0 || makers.length > MAX_MAKERS) return false;
+  const seen = new Set();
+  for (const m of makers) {
+    if (typeof m !== "string" || !MAKER_SLUG_RE.test(m)) return false;
+    if (seen.has(m)) return false;
+    seen.add(m);
+  }
+  return true;
+}
+
+function validateKeys(keys) {
+  if (!keys || typeof keys !== "object") return false;
+  const { p256dh, auth } = keys;
+  if (typeof p256dh !== "string" || p256dh.length === 0 || p256dh.length > MAX_KEY_LEN) return false;
+  if (typeof auth !== "string" || auth.length === 0 || auth.length > MAX_KEY_LEN) return false;
+  return true;
+}
+
+function validateSubscriptionBody(body) {
+  if (!body || typeof body !== "object") return { error: "invalid body" };
+  const { subscription, makers, retailers } = body;
+  if (!subscription || typeof subscription !== "object") return { error: "missing subscription" };
+  const { endpoint, keys } = subscription;
+  if (typeof endpoint !== "string" || !validEndpoint(endpoint)) return { error: "invalid endpoint" };
+  if (!validateKeys(keys)) return { error: "invalid keys" };
+  if (!validateMakers(makers)) return { error: "invalid makers" };
+  if (typeof retailers !== "boolean") return { error: "retailers must be boolean" };
+  return { endpoint, keys, makers, retailers };
+}
+
+function validateUnsubscribeBody(body) {
+  if (!body || typeof body !== "object") return { error: "invalid body" };
+  const { endpoint } = body;
+  if (typeof endpoint !== "string" || !validEndpoint(endpoint)) return { error: "invalid endpoint" };
+  return { endpoint };
+}
+
+function validateTestBody(body) {
+  if (!body || typeof body !== "object") return { error: "invalid body" };
+  const { endpoint } = body;
+  if (typeof endpoint !== "string" || !validEndpoint(endpoint)) return { error: "invalid endpoint" };
+  return { endpoint };
+}
+
+function validateNotifyBody(body) {
+  if (!body || typeof body !== "object") return { error: "invalid body" };
+  const { batches, cursor } = body;
+  if (!Array.isArray(batches) || batches.length === 0 || batches.length > MAX_BATCHES) return { error: "invalid batches" };
+  for (const batch of batches) {
+    if (!batch || typeof batch !== "object") return { error: "invalid batch" };
+    const { key, maker, source, has_direct_shop, title, body: bodyText, url, tag } = batch;
+    if (typeof key !== "string" || key.length === 0) return { error: "batch missing key" };
+    if (typeof maker !== "string" || !MAKER_SLUG_RE.test(maker)) return { error: "invalid maker" };
+    if (source !== "direct" && source !== "retailer") return { error: "invalid source" };
+    if (typeof has_direct_shop !== "boolean") return { error: "has_direct_shop must be boolean" };
+    if (typeof title !== "string") return { error: "title must be string" };
+    const trimmedTitle = title.trim();
+    if (trimmedTitle.length === 0 || trimmedTitle.length > 400) return { error: "title must be 1..400 chars" };
+    if (typeof bodyText !== "string") return { error: "body must be string" };
+    const trimmedBody = bodyText.trim();
+    if (trimmedBody.length === 0) return { error: "body must not be empty" };
+    if (typeof url !== "string" || !(url.startsWith("/") || url.startsWith("https://")) || url.length > MAX_URL_LEN) return { error: "invalid url" };
+    if (typeof tag !== "string" || tag.length > MAX_TAG_LEN) return { error: "invalid tag" };
+  }
+  if (cursor !== null && cursor !== undefined && typeof cursor !== "string") return { error: "invalid cursor" };
+  return { batches, cursor: cursor || "" };
+}
+
+async function readSub(env, id) {
+  const val = await env.SUBS.get(`sub:${id}`);
+  return val ? JSON.parse(val) : null;
+}
+
+async function writeSub(env, id, record) {
+  await env.SUBS.put(`sub:${id}`, JSON.stringify(record));
+}
+
+async function deleteSub(env, id) {
+  await env.SUBS.delete(`sub:${id}`);
+}
+
+async function readIndex(env, maker) {
+  const val = await env.SUBS.get(`idx:${maker}`);
+  return val ? JSON.parse(val) : [];
+}
+
+async function writeIndex(env, maker, arr) {
+  if (arr.length === 0) {
+    await env.SUBS.delete(`idx:${maker}`);
+  } else {
+    await env.SUBS.put(`idx:${maker}`, JSON.stringify(arr));
+  }
+}
+
+function parseIndexEntry(entry) {
+  const [id, r] = entry;
+  return { id, r: r === 1 };
+}
+
+function makeIndexEntry(id, r) {
+  return [id, r ? 1 : 0];
+}
+
+async function addToIndex(env, maker, id, r) {
+  const arr = await readIndex(env, maker);
+  const filtered = arr.filter(e => e[0] !== id);
+  filtered.push(makeIndexEntry(id, r));
+  await writeIndex(env, maker, filtered);
+}
+
+async function removeFromIndex(env, maker, id) {
+  const arr = await readIndex(env, maker);
+  const filtered = arr.filter(e => e[0] !== id);
+  await writeIndex(env, maker, filtered);
+}
+
+async function removeFromAllIndexes(env, record) {
+  for (const maker of record.makers) {
+    await removeFromIndex(env, maker, record.id);
+  }
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const path = url.pathname;
+    const method = request.method;
+
+    // CORS preflight for browser endpoints
+    const browserEndpoints = ["/vapid-public-key", "/subscribe", "/unsubscribe", "/test"];
+    const isBrowserEndpoint = browserEndpoints.includes(path);
+    const cors = corsHeaders(request, env);
+
+    if (method === "OPTIONS" && isBrowserEndpoint) {
+      return new Response(null, { status: 204, headers: cors });
+    }
+
+    // Origin check for mutating browser endpoints
+    if (isBrowserEndpoint && method === "POST") {
+      const origin = request.headers.get("Origin");
+      const allowed = (env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
+      if (origin && !allowed.includes(origin)) {
+        return json({ error: "forbidden" }, 403, cors);
+      }
+    }
+
+    // Route handling
+    try {
+      if (method === "GET" && path === "/vapid-public-key") {
+        return json({ key: env.VAPID_PUBLIC }, 200, cors);
+      }
+
+      if (method === "POST" && path === "/subscribe") {
+        const text = await request.text();
+        if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413, cors);
+        let body;
+        try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400, cors); }
+        const validated = validateSubscriptionBody(body);
+        if (validated.error) return json({ error: validated.error }, 400, cors);
+        const { endpoint, keys, makers, retailers } = validated;
+
+        const id = (await sha256Base64Url(endpoint)).slice(0, 22);
+        const now = Math.floor(Date.now() / 1000);
+        const existing = await readSub(env, id);
+
+        const newRecord = {
+          id,
+          endpoint,
+          keys,
+          makers,
+          retailers,
+          created: existing?.created ?? now,
+          updated: now,
+          last_test: existing?.last_test ?? 0
+        };
+
+        if (existing &&
+            existing.endpoint === endpoint &&
+            existing.keys.p256dh === keys.p256dh &&
+            existing.keys.auth === keys.auth &&
+            JSON.stringify(existing.makers) === JSON.stringify(makers) &&
+            existing.retailers === retailers) {
+          return json({ ok: true, id, changed: false }, 200, cors);
+        }
+
+        // Update indexes for maker changes
+        const oldMakers = new Set(existing?.makers ?? []);
+        const newMakers = new Set(makers);
+        const allMakers = new Set([...oldMakers, ...newMakers]);
+
+        for (const maker of allMakers) {
+          const wasInOld = oldMakers.has(maker);
+          const isInNew = newMakers.has(maker);
+          const oldR = existing?.retailers ?? false;
+          const newR = retailers;
+
+          if (!wasInOld && isInNew) {
+            await addToIndex(env, maker, id, newR);
+          } else if (wasInOld && !isInNew) {
+            await removeFromIndex(env, maker, id);
+          } else if (wasInOld && isInNew && oldR !== newR) {
+            await addToIndex(env, maker, id, newR);
+          }
+        }
+
+        await writeSub(env, id, newRecord);
+        return json({ ok: true, id, changed: true }, 200, cors);
+      }
+
+      if (method === "POST" && path === "/unsubscribe") {
+        const text = await request.text();
+        if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413, cors);
+        let body;
+        try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400, cors); }
+        const validated = validateUnsubscribeBody(body);
+        if (validated.error) return json({ error: validated.error }, 400, cors);
+        const { endpoint } = validated;
+
+        const id = (await sha256Base64Url(endpoint)).slice(0, 22);
+        const existing = await readSub(env, id);
+        if (existing) {
+          await removeFromAllIndexes(env, existing);
+          await deleteSub(env, id);
+        }
+        return json({ ok: true }, 200, cors);
+      }
+
+      if (method === "POST" && path === "/test") {
+        const text = await request.text();
+        if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413, cors);
+        let body;
+        try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400, cors); }
+        const validated = validateTestBody(body);
+        if (validated.error) return json({ error: validated.error }, 400, cors);
+        const { endpoint } = validated;
+
+        const id = (await sha256Base64Url(endpoint)).slice(0, 22);
+        const record = await readSub(env, id);
+        if (!record) return json({ error: "unknown subscription" }, 404, cors);
+
+        const nowSec = Math.floor(Date.now() / 1000);
+        if (nowSec - (record.last_test || 0) < TEST_COOLDOWN_SEC) {
+          return json({ error: "rate limited" }, 429, cors);
+        }
+
+        record.last_test = nowSec;
+        await writeSub(env, id, record);
+
+        const result = await sendOne(env, record, {
+          title: "Stock Watch test alert",
+          body: "Alerts are working. You'll get a ping when your makers drop pens.",
+          tag: "stock-watch-test",
+          url: "/stock-watch/"
+        });
+        if (result === "dead") {
+          await removeFromAllIndexes(env, record);
+          await deleteSub(env, id);
+          return json({ error: "subscription expired" }, 410, cors);
+        }
+        if (result === "failed") {
+          return json({ error: "push service error" }, 502, cors);
+        }
+        return json({ ok: true }, 200, cors);
+      }
+
+      if (method === "POST" && path === "/notify") {
+        // Server-to-server: no CORS headers
+        const authHeader = request.headers.get("Authorization");
+        if (!env.NOTIFY_SECRET) return json({ error: "not configured" }, 503);
+        if (!authHeader || !authHeader.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401);
+        const provided = authHeader.slice(7);
+        if (!(await constantTimeEquals(provided, env.NOTIFY_SECRET))) return json({ error: "unauthorized" }, 401);
+
+        const text = await request.text();
+        if (text.length > MAX_NOTIFY_BODY_CHARS) return json({ error: "body too large" }, 413);
+        let body;
+        try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+        const validated = validateNotifyBody(body);
+        if (validated.error) return json({ error: validated.error }, 400);
+        const { batches, cursor } = validated;
+
+        const chunkSize = Math.min(Math.max(parseInt(env.CHUNK_SIZE || String(DEFAULT_CHUNK_SIZE), 10), MIN_CHUNK_SIZE), MAX_CHUNK_SIZE);
+
+        // Build delivery list
+        const indexCache = new Map();
+        const deliveries = []; // {batchIndex, id}
+
+        for (let batchIndex = 0; batchIndex < batches.length; batchIndex++) {
+          const batch = batches[batchIndex];
+          const { maker, source, has_direct_shop } = batch;
+          let idx = indexCache.get(maker);
+          if (!idx) {
+            idx = await readIndex(env, maker);
+            indexCache.set(maker, idx);
+          }
+          for (const entry of idx) {
+            const { id, r } = parseIndexEntry(entry);
+            const matches = source === "direct" || (source === "retailer" && (r || !has_direct_shop));
+            if (matches) {
+              deliveries.push({ batchIndex, id });
+            }
+          }
+        }
+
+        // A subscriber who matches a direct batch for a maker does not also get that maker's retailer batch.
+        const directKeys = new Set();
+        for (const d of deliveries) { if (batches[d.batchIndex].source === "direct") directKeys.add(batches[d.batchIndex].maker + "|" + d.id); }
+        const deduped = deliveries.filter(function (d) { const b = batches[d.batchIndex]; return !(b.source === "retailer" && directKeys.has(b.maker + "|" + d.id)); });
+        // Plain code-unit comparison, the same comparison the cursor check below uses.
+        deduped.sort(function (a, b) { if (a.batchIndex !== b.batchIndex) return a.batchIndex - b.batchIndex; return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
+
+        // Apply cursor
+        let startIdx = 0;
+        if (cursor) {
+          const sep = cursor.indexOf(":");
+          const cursorBatchIdx = parseInt(cursor.slice(0, sep), 10);
+          const cursorId = cursor.slice(sep + 1);
+          if (sep > 0 && !isNaN(cursorBatchIdx)) {
+            startIdx = deduped.length;
+            for (let i = 0; i < deduped.length; i++) {
+              const d = deduped[i];
+              if (d.batchIndex > cursorBatchIdx || (d.batchIndex === cursorBatchIdx && d.id > cursorId)) { startIdx = i; break; }
+            }
+          }
+        }
+
+        const chunk = deduped.slice(startIdx, startIdx + chunkSize);
+
+        const results = await Promise.all(chunk.map(async function (delivery) {
+          const record = await readSub(env, delivery.id);
+          if (!record) return { id: delivery.id, result: "skipped" };
+          const batch = batches[delivery.batchIndex];
+          const result = await sendOne(env, record, {
+            title: batch.title.slice(0, 120),
+            body: batch.body.slice(0, 300),
+            tag: batch.tag,
+            url: batch.url
+          });
+          return { id: delivery.id, result: result };
+        }));
+
+        let sent = 0;
+        let failed = 0;
+        const prunedIds = new Set();
+        for (const r of results) {
+          if (r.result === "sent") sent++;
+          else if (r.result === "failed") failed++;
+          else if (r.result === "dead") prunedIds.add(r.id);
+        }
+
+        // Prune dead subscriptions
+        let pruned = 0;
+        for (const pid of prunedIds) {
+          const rec = await readSub(env, pid);
+          if (rec) {
+            await removeFromAllIndexes(env, rec);
+            await deleteSub(env, pid);
+            pruned++;
+          }
+        }
+
+        const remaining = deduped.length - startIdx - chunk.length;
+        const nextCursor = chunk.length > 0
+          ? `${chunk[chunk.length - 1].batchIndex}:${chunk[chunk.length - 1].id}`
+          : cursor;
+
+        return json({
+          ok: true,
+          sent,
+          failed,
+          pruned,
+          remaining,
+          next_cursor: nextCursor,
+          total: deduped.length
+        });
+      }
+
+      return json({ error: "not found" }, 404, cors);
+    } catch (e) {
+      // Never leak secrets in error messages
+      return json({ error: "internal error" }, 500, cors);
+    }
+  }
+};
