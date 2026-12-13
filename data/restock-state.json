@@ -45263,7 +45263,7 @@
     },
     "karas-pen-co": {
       "baselined_at": "2026-12-10T15:51:45.561Z",
-      "checked_at": "2026-12-13T03:00:27.733Z",
+      "checked_at": "2026-12-13T03:15:21.595Z",
       "products": {
         "69274951319652": {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -45732,12 +45732,12 @@
           "product": "Creme Caramel Vertex Fountain Pen Day Special Release",
           "product_url": "https://karaskustoms.com/products/creme-caramel-vertex-fountain-pen-day-special-release",
           "listed_at": "2026-11-06T12:07:35-07:00",
-          "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-10T15:51:45.561Z",
+          "baseline": true
         },
         "68016617422948": {
           "name": "Green Apple Vertex Fountain Pen Day Special Release",
@@ -45750,12 +45750,12 @@
           "product": "Green Apple Vertex Fountain Pen Day Special Release",
           "product_url": "https://karaskustoms.com/products/green-apple-vertex-fountain-pen-day-special-release",
           "listed_at": "2026-11-06T12:07:34-07:00",
-          "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 26,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-10T15:51:45.561Z",
+          "baseline": true
         },
         "68016600678500": {
           "name": "Blueberry Vertex Fountain Pen Day Special Release",
@@ -45768,12 +45768,12 @@
           "product": "Blueberry Vertex Fountain Pen Day Special Release",
           "product_url": "https://karaskustoms.com/products/blueberry-vertex-fountain-pen-special-release",
           "listed_at": "2026-11-06T12:07:33-07:00",
-          "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 19,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-10T15:51:45.561Z",
+          "baseline": true
         },
         "67925685502052": {
           "name": "Zombie Blood Splatter Decograph Cerakote Limited Release",
@@ -45786,12 +45786,12 @@
           "product": "Zombie Blood Splatter Decograph Cerakote Limited Release",
           "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-decograph-cerakote-limited-release",
           "listed_at": "2026-10-30T16:07:35-07:00",
-          "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 10,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-10T15:51:45.561Z",
+          "baseline": true
         },
         "67925652340836": {
           "name": "Zombie Blood Splatter INK Cerakote Limited Release",
@@ -45818,12 +45818,12 @@
           "product": "Zombie Blood Splatter Mk II Modal Cerakote Limited Release",
           "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-mk-ii-modal-cerakote-limited-release",
           "listed_at": "2026-10-30T16:07:34-07:00",
-          "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 10,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-10T15:51:45.561Z",
+          "baseline": true
         },
         "67925633269860": {
           "name": "Zombie Blood Splatter Fluted Modal Cerakote Limited Release",
@@ -45837,7 +45837,11 @@
           "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-fluted-modal-cerakote-limited-release",
           "listed_at": "2026-10-30T16:07:33-07:00",
           "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 9,
+          "qty_variants": 1
         },
         "67925586706532": {
           "name": "Zombie Blood Splatter Modal Cerakote Limited Release",
@@ -45851,7 +45855,11 @@
           "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-modal-cerakote-limited-release",
           "listed_at": "2026-10-30T16:07:33-07:00",
           "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 5,
+          "qty_variants": 1
         },
         "67925563998308": {
           "name": "Zombie Blood Splatter Dragonskin Modal Cerakote Limited Release",
@@ -45865,7 +45873,11 @@
           "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-modal-cerakote-limited-release",
           "listed_at": "2026-10-30T16:07:32-07:00",
           "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 4,
+          "qty_variants": 1
         },
         "67925360017508": {
           "name": "Zombie Blood Splatter Dragonskin EDK Cerakote Limited Release",
@@ -45879,7 +45891,11 @@
           "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-cerakote-edk-limited-release",
           "listed_at": "2026-10-30T16:07:31-07:00",
           "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 12,
+          "qty_variants": 1
         },
         "67903168217188": {
           "name": "Black Widow Pocket Modal Special Release",
@@ -45893,7 +45909,11 @@
           "product_url": "https://karaskustoms.com/products/black-widow-pocket-modal-special-release",
           "listed_at": "2026-10-28T17:57:51-07:00",
           "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "67822337720420": {
           "name": "Neon Pumpkin Dragonskin Cerakote EDK Limited Release",
@@ -53394,7 +53414,7 @@
     },
     "magnus-pens": {
       "baselined_at": "2026-12-10T21:32:04.740Z",
-      "checked_at": "2026-12-13T03:00:31.149Z",
+      "checked_at": "2026-12-13T03:15:24.558Z",
       "products": {
         "72280706056445": {
           "name": "PL-753-X: Clickshift™ \"Mort\"",
@@ -53715,10 +53735,10 @@
           "product": "PL-709-X: Clickshift™ \"Skelly Dragon\"",
           "product_url": "https://magnuspens.com/products/pl-709-x-clickshift™-skelly-dragon",
           "listed_at": "2026-12-01T12:14:30+13:00",
-          "first_seen": "2026-12-10T21:32:04.740Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
-          "qty_ok_at": "2026-12-13T03:01:18.175Z"
+          "qty_ok_at": "2026-12-13T03:01:18.175Z",
+          "first_seen": "2026-12-10T21:32:04.740Z",
+          "baseline": true
         },
         "72075829117181": {
           "name": "PL-708-X: Clickshift™ \"Skelly Dragon\"",
@@ -53759,10 +53779,10 @@
           "product": "PL-759-W: Clickshift™ \"Skelly Hex\"",
           "product_url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex",
           "listed_at": "2026-12-01T12:10:50+13:00",
-          "first_seen": "2026-12-10T21:32:04.740Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
-          "qty_ok_at": "2026-12-13T03:01:18.175Z"
+          "qty_ok_at": "2026-12-13T03:01:18.175Z",
+          "first_seen": "2026-12-10T21:32:04.740Z",
+          "baseline": true
         },
         "71876376756477": {
           "name": "PL-709-W: Clickshift™ \"Golf Ball\"",
@@ -53789,10 +53809,10 @@
           "product": "PL-724-W: Clickshift™ \"Silencer\"",
           "product_url": "https://magnuspens.com/products/pl-790-l-clickshift™-silencer",
           "listed_at": "2026-12-01T12:07:45+13:00",
-          "first_seen": "2026-12-10T21:32:04.740Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
-          "qty_ok_at": "2026-12-13T03:01:18.175Z"
+          "qty_ok_at": "2026-12-13T03:01:18.175Z",
+          "first_seen": "2026-12-10T21:32:04.740Z",
+          "baseline": true
         },
         "71896038310141": {
           "name": "PL-733-W :  Clickshift™ \"Double Hex\"",
@@ -53834,7 +53854,9 @@
           "product_url": "https://magnuspens.com/products/pl-736-w-clickshift™-snake",
           "listed_at": "2026-12-01T12:03:44+13:00",
           "first_seen": "2026-12-10T21:32:04.740Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z"
         },
         "71876586635517": {
           "name": "PL-721-W: Clickshift™ \"Small Worm\"",
@@ -53946,7 +53968,9 @@
           "product_url": "https://magnuspens.com/products/pl-791-w-bolty™-smooth",
           "listed_at": "2026-11-26T13:03:13+13:00",
           "first_seen": "2026-12-10T21:32:04.740Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z"
         },
         "72038786990333": {
           "name": "PL-792-W: Bolty™ - Grip - \"Smooth\"",
@@ -53960,7 +53984,9 @@
           "product_url": "https://magnuspens.com/products/pl-792-w-bolty™-smooth",
           "listed_at": "2026-11-26T13:03:13+13:00",
           "first_seen": "2026-12-10T21:32:04.740Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z"
         },
         "72038770245885": {
           "name": "PL-793-W: Bolty™ - Grip - \"Smooth\"",
@@ -53974,7 +54000,9 @@
           "product_url": "https://magnuspens.com/products/pl-793-w-bolty™-smooth",
           "listed_at": "2026-11-26T13:03:12+13:00",
           "first_seen": "2026-12-10T21:32:04.740Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z"
         },
         "72038751731965": {
           "name": "PL-794-W: Bolty™ - Grip - \"Smooth\"",
@@ -54044,7 +54072,9 @@
           "product_url": "https://magnuspens.com/products/pl-796-w-bolty-grip-fine-golf",
           "listed_at": "2026-11-26T13:03:09+13:00",
           "first_seen": "2026-12-10T21:32:04.740Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z"
         },
         "72038514983165": {
           "name": "PL-797-W: Bolty - Grip \"Fine Golf\"",
@@ -61068,10 +61098,10 @@
           "product": "PL-760-X: Clickshift™ \"Suppressor\"",
           "product_url": "https://magnuspens.com/products/pl-760-x-clickshift™-suppressor",
           "listed_at": "2026-12-13T07:14:56+13:00",
-          "first_seen": "2026-12-12T18:15:26.583Z",
-          "in_stock_since": "2026-12-12T18:14:56.000Z",
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
-          "qty_ok_at": "2026-12-13T03:01:18.175Z"
+          "qty_ok_at": "2026-12-13T03:01:18.175Z",
+          "first_seen": "2026-12-12T18:15:26.583Z",
+          "in_stock_since": "2026-12-12T18:14:56.000Z"
         },
         "72295614578941": {
           "name": "PL-742-X: Clickshift™ \"Mort\"",
@@ -61300,7 +61330,7 @@
     },
     "everyday-karas": {
       "baselined_at": "2026-12-12T03:56:41.454Z",
-      "checked_at": "2026-12-13T03:00:31.344Z",
+      "checked_at": "2026-12-13T03:15:24.783Z",
       "products": {
         "68128746569977": {
           "name": "Difference Engine basik.000 Cerakote Limited Release",
@@ -61589,12 +61619,12 @@
           "product": "Caped Crusader basik.003 Cerakote Limited Edition",
           "product_url": "https://everydaykaras.com/products/caped-crusader-basik-003-cerakote-release",
           "listed_at": "2026-10-31T11:48:09-07:00",
-          "first_seen": "2026-12-12T03:56:41.454Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 6,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
         },
         "67534857404665": {
           "name": "Zombie Green Hallow's Eve basik.000 Cerakote Limited Release",
@@ -61607,12 +61637,12 @@
           "product": "Zombie Green Hallow's Eve basik.000 Cerakote Limited Release",
           "product_url": "https://everydaykaras.com/products/green-hallows-eve-basik-000-cerakote-limited-release",
           "listed_at": "2026-10-29T13:36:05-07:00",
-          "first_seen": "2026-12-12T03:56:41.454Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 5,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
         },
         "48457980084473": {
           "name": "COMPAKT.003 ballpoint pen",
@@ -61639,12 +61669,12 @@
           "product": "COMPAKT.001 ballpoint pen",
           "product_url": "https://everydaykaras.com/products/cmpkt_001_alum",
           "listed_at": "2026-06-15T13:28:02-07:00",
-          "first_seen": "2026-12-12T03:56:41.454Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 5,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
         },
         "47230481924345": {
           "name": "basik.009 rollerball pen",
@@ -61657,12 +61687,12 @@
           "product": "basik.009 rollerball pen",
           "product_url": "https://everydaykaras.com/products/basik-009-rollerball-pen",
           "listed_at": "2026-03-13T10:18:20-07:00",
-          "first_seen": "2026-12-12T03:56:41.454Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 68,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
         },
         "46915847094521": {
           "name": "basik.003 rollerball pen",
@@ -61676,7 +61706,11 @@
           "product_url": "https://everydaykaras.com/products/basik-003-rollerball-pen",
           "listed_at": "2025-10-14T13:50:44-07:00",
           "first_seen": "2026-12-12T03:56:41.454Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 26,
+          "qty_variants": 1
         },
         "46915847192825": {
           "name": "basik.001 rollerball pen",
@@ -61690,7 +61724,11 @@
           "product_url": "https://everydaykaras.com/products/basik-001-rollerball-pen",
           "listed_at": "2025-10-14T11:44:11-07:00",
           "first_seen": "2026-12-12T03:56:41.454Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 71,
+          "qty_variants": 1
         }
       }
     },
@@ -62455,7 +62493,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-13T02:15:23.000Z",
+      "checked_at": "2026-12-13T03:15:25.276Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -62714,7 +62752,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-x-kvr-6al-4v-titanium-recessed-body-step-nose-grip-lines-c63000-bronze-mechanism-pilot-g2",
           "available": false,
           "price": {
-            "amount": 262,
+            "amount": 261,
             "currency": "USD"
           },
           "product": "38 Clipless Click Pen x KVR - 6Al-4V Titanium Recessed Body - Step Nose Grip Lines - C63000 Bronze Mechanism - Pilot G2",
@@ -62938,7 +62976,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-step-nose-iso-g2-parker",
           "available": false,
           "price": {
-            "amount": 140,
+            "amount": 139,
             "currency": "USD"
           },
           "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Step Nose  - ISO G2 (Parker)",
@@ -63302,7 +63340,7 @@
           "url": "https://www.autmog.com/products/36-clipless-click-pen-x-kvr-finishing-anodizing-6al-4v-titanium-464-brass-mechanism-cone-nose-iso-g2-schmidt-9000-parker",
           "available": false,
           "price": {
-            "amount": 140,
+            "amount": 139,
             "currency": "USD"
           },
           "product": "36 Clipless Click Pen x KVR Finishing Anodizing - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - ISO G2 Schmidt 9000 (Parker)",
@@ -64338,7 +64376,7 @@
           "url": "https://www.autmog.com/products/38-464-brass-pilot-g2-rollerball",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 464 Brass - Pilot G2 (Rollerball)",
@@ -64394,7 +64432,7 @@
           "url": "https://www.autmog.com/products/38-brass-brass-clip-pilot-g2",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 Brass - Brass Clip -  Rollerball (Pilot G2)",
@@ -64450,7 +64488,7 @@
           "url": "https://www.autmog.com/products/38-aluminum-iso-g2-parker-smooth-body-aluminum-clip",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 Aluminum - ISO G2 (Parker) Smooth Body - Aluminum Clip",
@@ -89827,7 +89865,7 @@
     },
     "monkey-edge": {
       "baselined_at": "2026-12-12T13:42:17.351Z",
-      "checked_at": "2026-12-13T03:00:59.072Z",
+      "checked_at": "2026-12-13T03:15:51.457Z",
       "products": {
         "48791": {
           "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
@@ -90031,12 +90069,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-straight-fluted/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49185": {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Wilson",
@@ -90050,12 +90088,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-wilson/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 11,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49201": {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Wilson",
@@ -90069,12 +90107,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-wilson/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49315": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Anarchy (KW0257)",
@@ -90088,12 +90126,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-anarchy-kw0257/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "49316": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon",
@@ -90108,7 +90146,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "49318": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled BrewBolt",
@@ -90123,7 +90165,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 9,
+          "qty_variants": 1
         },
         "49319": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Broken Heart",
@@ -90138,7 +90184,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 5,
+          "qty_variants": 1
         },
         "49320": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Celtic",
@@ -90153,7 +90203,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 4,
+          "qty_variants": 1
         },
         "49330": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled ISO",
@@ -90168,7 +90222,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 10,
+          "qty_variants": 1
         },
         "49331": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Marine",
@@ -100358,7 +100416,7 @@
     },
     "edclifestyle": {
       "baselined_at": "2026-12-12T15:27:40.142Z",
-      "checked_at": "2026-12-13T03:01:15.207Z",
+      "checked_at": "2026-12-13T03:16:06.645Z",
       "products": {
         "158": {
           "name": "Microtech Knives Siphon II 401-ss-RE Robin Egg Stainless Steel",
@@ -101447,12 +101505,12 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Tumbled Circles",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-tumbled-circles/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "9637": {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Straight Flute",
@@ -101465,12 +101523,12 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Straight Flute",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-straight-flute/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "9638": {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Anarchy",
@@ -101483,12 +101541,12 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Anarchy",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-anarchy/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "9639": {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Bamboo",
@@ -101501,12 +101559,12 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Bamboo",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-bamboo/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
           "qty_ok_at": "2026-12-13T03:01:18.175Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "9640": {
           "name": "Fellhoelter TiNyBolt Titanium Bolt Action Pen 4.0\" - WWII",
@@ -101534,7 +101592,11 @@
           "product_url": "https://www.edclifestyle.com/fellhoelter-tinybolt-titanium-bolt-action-pen-4-0-dots/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "9642": {
           "name": "Fellhoelter TiNyBolt Titanium Bolt Action Pen 4.0\" - Spiral Flute",
@@ -101562,7 +101624,11 @@
           "product_url": "https://www.edclifestyle.com/fellhoelter-tinybolt-titanium-bolt-action-pen-4-0-celtic/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "9644": {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Original",
@@ -101590,7 +101656,11 @@
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-dragon-scale/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "9647": {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Big Sine Waves",
@@ -101604,7 +101674,11 @@
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-big-sine-waves/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "9648": {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Stars",
@@ -107536,7 +107610,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T03:01:15.959Z",
+      "checked_at": "2026-12-13T03:16:07.521Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -108703,10 +108777,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn--bolt-action-mini-copper-519",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
-          "qty_ok_at": "2026-12-13T03:01:18.175Z"
+          "qty_ok_at": "2026-12-13T03:01:18.175Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "80695": {
           "name": "Tactile Turn  - Bolt Action Short - Copper",
@@ -108720,10 +108794,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn--bolt-action-short-copper-519",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
-          "qty_ok_at": "2026-12-13T03:01:18.175Z"
+          "qty_ok_at": "2026-12-13T03:01:18.175Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "80696": {
           "name": "Tactile Turn  - Bolt Action Mini - Bronze",
@@ -108752,10 +108826,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn--bolt-action-short-bronze-519",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
-          "qty_ok_at": "2026-12-13T03:01:18.175Z"
+          "qty_ok_at": "2026-12-13T03:01:18.175Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "80698": {
           "name": "Tactile Turn  - Bolt Action Mini - Titanium - Damascus Bolt",
@@ -108769,10 +108843,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn--bolt-action-mini-titanium-damascus-bolt-519",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T03:01:18.175Z",
-          "qty_ok_at": "2026-12-13T03:01:18.175Z"
+          "qty_ok_at": "2026-12-13T03:01:18.175Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "80699": {
           "name": "Tactile Turn  - Bolt Action Short - Titanium - Damascus Bolt",
@@ -108787,7 +108861,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z"
         },
         "80700": {
           "name": "Tactile Turn  - Bolt Action Standard - Titanium - Damascus Bolt",
@@ -108802,7 +108878,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z"
         },
         "80835": {
           "name": "Tactile Turn  - Bolt Action Mini - Bronze - Damascus Bolt",
@@ -108817,7 +108895,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z"
         },
         "80836": {
           "name": "Tactile Turn  - Bolt Action Mini - Copper - Damascus Bolt",
@@ -108832,7 +108912,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T03:16:09.951Z",
+          "qty_ok_at": "2026-12-13T03:16:09.951Z"
         },
         "80837": {
           "name": "Tactile Turn  - Bolt Action Short - Bronze - Damascus Bolt",

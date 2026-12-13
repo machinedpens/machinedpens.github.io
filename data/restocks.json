@@ -1890,7 +1890,9 @@
             "currency": "USD"
           },
           "product": "Black Widow Pocket Modal Special Release",
-          "product_url": "https://karaskustoms.com/products/black-widow-pocket-modal-special-release"
+          "product_url": "https://karaskustoms.com/products/black-widow-pocket-modal-special-release",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Blue Bolt Pen – Dragonskin - Blue / Monteverde P41BK Extra Fine Gel - Black",
@@ -2638,7 +2640,9 @@
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Dragonskin EDK Cerakote Limited Release",
-          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-cerakote-edk-limited-release"
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-cerakote-edk-limited-release",
+          "qty": 12,
+          "qty_variants": 1
         },
         {
           "name": "Zombie Blood Splatter Dragonskin Modal Cerakote Limited Release",
@@ -2648,7 +2652,9 @@
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Dragonskin Modal Cerakote Limited Release",
-          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-modal-cerakote-limited-release"
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-modal-cerakote-limited-release",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Zombie Blood Splatter Fluted Modal Cerakote Limited Release",
@@ -2658,7 +2664,9 @@
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Fluted Modal Cerakote Limited Release",
-          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-fluted-modal-cerakote-limited-release"
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-fluted-modal-cerakote-limited-release",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Zombie Blood Splatter Mk II Modal Cerakote Limited Release",
@@ -2680,7 +2688,9 @@
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Modal Cerakote Limited Release",
-          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-modal-cerakote-limited-release"
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-modal-cerakote-limited-release",
+          "qty": 5,
+          "qty_variants": 1
         }
       ]
     },
@@ -4627,7 +4637,9 @@
             "currency": "USD"
           },
           "product": "basik.001 rollerball pen",
-          "product_url": "https://everydaykaras.com/products/basik-001-rollerball-pen"
+          "product_url": "https://everydaykaras.com/products/basik-001-rollerball-pen",
+          "qty": 71,
+          "qty_variants": 1
         },
         {
           "name": "basik.001+COMPAKT.bxx1 Bundle",
@@ -4644,7 +4656,9 @@
             "currency": "USD"
           },
           "product": "basik.003 rollerball pen",
-          "product_url": "https://everydaykaras.com/products/basik-003-rollerball-pen"
+          "product_url": "https://everydaykaras.com/products/basik-003-rollerball-pen",
+          "qty": 26,
+          "qty_variants": 1
         },
         {
           "name": "basik.009 rollerball pen",
@@ -13906,7 +13920,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-baby-dragon/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
@@ -13928,7 +13944,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled BrewBolt",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-brewbolt/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Broken Heart",
@@ -13939,7 +13957,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Broken Heart",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-broken-heart/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Celtic",
@@ -13950,7 +13970,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Celtic",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-celtic/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled ISO",
@@ -13961,7 +13983,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled ISO",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-iso/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Marine",
@@ -18047,7 +18071,9 @@
           },
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Big Sine Waves",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-big-sine-waves/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Big Sine Waves Two Tone",
@@ -18102,7 +18128,9 @@
           },
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Dragon Scale",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-dragon-scale/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - ISO",
@@ -18227,7 +18255,9 @@
           },
           "product": "Fellhoelter TiNyBolt Titanium Bolt Action Pen 4.0\" - Celtic",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tinybolt-titanium-bolt-action-pen-4-0-celtic/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiNyBolt Titanium Bolt Action Pen 4.0\" - Dots",
@@ -18238,7 +18268,9 @@
           },
           "product": "Fellhoelter TiNyBolt Titanium Bolt Action Pen 4.0\" - Dots",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tinybolt-titanium-bolt-action-pen-4-0-dots/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Heretic / Maverick Customs Scribe Flipper Pen Black W/ Green Splatter H083-BLK-GRNSP",
