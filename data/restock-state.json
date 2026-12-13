@@ -108770,7 +108770,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T11:31:16.585Z",
+      "checked_at": "2026-12-13T11:46:15.023Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -117221,12 +117221,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-parker-smoothie-matte-right-hand-single-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:31:34.919Z",
           "qty_ok_at": "2026-12-13T11:31:34.919Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181808": {
           "name": "Nottingham Tactical TiButton Carbon Fiber Parker - Smoothie Satin - Right Hand Single Lock",
@@ -117240,12 +117240,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-parker-smoothie-satin-right-hand-single-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:31:34.919Z",
           "qty_ok_at": "2026-12-13T11:31:34.919Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181809": {
           "name": "Nottingham Tactical TiButton Carbon Fiber Parker - Smoothie Satin - Right Hand Double Lock",
@@ -117259,12 +117259,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-parker-smoothie-satin-right-hand-double-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:31:34.919Z",
           "qty_ok_at": "2026-12-13T11:31:34.919Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181810": {
           "name": "Nottingham Tactical TiButton Dark Titanium G2 Full Size - Full Digital - Right Hand Single Lock - Full Build",
@@ -117278,12 +117278,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-dark-titanium-g2-full-size-full-digital-right-hand-single-lock-full-build-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:31:34.919Z",
           "qty_ok_at": "2026-12-13T11:31:34.919Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181811": {
           "name": "Nottingham Tactical TiButton Dark Titanium Parker - Standard - Right Hand Double Lock - Full Build - Finger Print Machined Clip #803",
@@ -117297,12 +117297,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-dark-titanium-parker-standard-right-hand-double-lock-full-build-finger-print-machined-clip-803-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:31:34.919Z",
           "qty_ok_at": "2026-12-13T11:31:34.919Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181812": {
           "name": "Nottingham Tactical TiButton Mokuti G2 Full Size - Full Digital - Right Hand Single Lock - Full Build",
@@ -117361,12 +117361,12 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-switch-pen-standard-machined-titanium-1022",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:31:34.919Z",
           "qty_ok_at": "2026-12-13T11:31:34.919Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181916": {
           "name": "Tactile Turn Slim Switch Pen - Standard - Machined Titanium",
@@ -117380,12 +117380,12 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-slim-switch-pen-standard-machined-titanium-1022",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:31:34.919Z",
           "qty_ok_at": "2026-12-13T11:31:34.919Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "182131": {
           "name": "Fellhoelter G2 TiBolt Pen - Stonewash Sterile Titanium",
@@ -117399,12 +117399,12 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tibolt-pen-stonewash-sterile-titanium-1030",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:31:34.919Z",
           "qty_ok_at": "2026-12-13T11:31:34.919Z",
           "qty": 4,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "182132": {
           "name": "Fellhoelter G2 TiBolt Pen - Stonewash Celtic Titanium",
@@ -117419,7 +117419,11 @@
           "listed_at": null,
           "brand": "Fellhoelter Pens",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:46:46.372Z",
+          "qty_ok_at": "2026-12-13T11:46:46.372Z",
+          "qty": 4,
+          "qty_variants": 1
         },
         "182133": {
           "name": "Fellhoelter G2 TiBolt Pen - Stonewash Twist Titanium",
@@ -117434,7 +117438,11 @@
           "listed_at": null,
           "brand": "Fellhoelter Pens",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:46:46.372Z",
+          "qty_ok_at": "2026-12-13T11:46:46.372Z",
+          "qty": 4,
+          "qty_variants": 1
         },
         "182134": {
           "name": "Fellhoelter TiBolt Pen - Full Size - Small Aliens Engraved Titanium",
@@ -117479,7 +117487,11 @@
           "listed_at": null,
           "brand": "MachineWise",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:46:46.372Z",
+          "qty_ok_at": "2026-12-13T11:46:46.372Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "182623": {
           "name": "MachineWise ROTA Pen - Polished Raw Dimple Titanium - Parker Length Tip - Twist Mechanism #0498",
@@ -117494,7 +117506,11 @@
           "listed_at": null,
           "brand": "MachineWise",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:46:46.372Z",
+          "qty_ok_at": "2026-12-13T11:46:46.372Z",
+          "qty": 1,
+          "qty_variants": 1
         }
       }
     },

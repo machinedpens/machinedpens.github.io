@@ -20737,7 +20737,9 @@
           },
           "product": "Fellhoelter G2 TiBolt Pen - Stonewash Celtic Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tibolt-pen-stonewash-celtic-titanium-1030",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter G2 TiBolt Pen - Stonewash Sterile Titanium",
@@ -20761,7 +20763,9 @@
           },
           "product": "Fellhoelter G2 TiBolt Pen - Stonewash Twist Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tibolt-pen-stonewash-twist-titanium-1030",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter G2 TiBolt Pen - Warthog Engraved Titanium",
@@ -21324,7 +21328,9 @@
           },
           "product": "MachineWise ROTA Pen - Polished Raw Dimple Titanium - Parker Length Tip - Twist Mechanism #0498",
           "product_url": "https://www.dlttrading.com/machinewise-rota-pen-polished-raw-dimple-titanium-parker-length-tip-twist-mechanism-0498-1116",
-          "maker": "machinewise"
+          "maker": "machinewise",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "MachineWise ROTA Pen - Raw Stonewash Dimple Titanium - G2 Length Tip - Twist Mechanism #0495",
@@ -21335,7 +21341,9 @@
           },
           "product": "MachineWise ROTA Pen - Raw Stonewash Dimple Titanium - G2 Length Tip - Twist Mechanism #0495",
           "product_url": "https://www.dlttrading.com/machinewise-rota-pen-raw-stonewash-dimple-titanium-g2-length-tip-twist-mechanism-0495-1116",
-          "maker": "machinewise"
+          "maker": "machinewise",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Aluminum Cerakote #22",
