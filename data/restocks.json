@@ -885,6 +885,60 @@
       "how": "BigCommerce Pens category (all pages, scraped with a short pause between pages): each product is an item, in stock when its card shows Add to Cart. EKnives only lists in-stock pens there, so a pen leaving the category counts as sold out. Yo-yos, clips and pencils are skipped. Maker comes from the card's brand. Price is in dollars.",
       "short": "EK",
       "short_label": "EK"
+    },
+    {
+      "id": "arizona-custom-knives",
+      "label": "Arizona Custom Knives",
+      "retailer": true,
+      "known_makers_only": true,
+      "url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
+      "check": {
+        "method": "ack-search-html",
+        "url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added"
+      },
+      "exclude": [
+        "pencil",
+        "endcap",
+        "fap cap",
+        "tip/cap",
+        "exacto",
+        "knife"
+      ],
+      "how": "Arizona Custom Knives advanced search filtered to the Pens category and available items (all pages, scraped with a short pause between pages): each listing is an item, in stock when its card shows Buy Now. Only pens from makers on the Maker Map are kept. Endcaps, fap caps, tip/cap sets, pencils and knives are skipped. Maker comes from the card's maker name. Price is in dollars.",
+      "short": "ACK",
+      "short_label": "ACK"
+    },
+    {
+      "id": "penchetta",
+      "label": "Penchetta",
+      "retailer": true,
+      "known_makers_only": true,
+      "url": "https://www.penchetta.com/collections/writing-all",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.penchetta.com/products.json?limit=250",
+        "product_base": "https://www.penchetta.com",
+        "max_pages": 30
+      },
+      "exclude": [
+        "knife",
+        "balisong",
+        "fidget",
+        "refill",
+        "pencil"
+      ],
+      "exclude_types": [
+        "folding knives",
+        "balisong",
+        "balisong trainer",
+        "fixed blade",
+        "fidget toy",
+        "pocket knife",
+        "auto folder"
+      ],
+      "how": "Shopify full catalog products.json (all pages): each product variant is an item, in stock when available is true. Only pens from makers on the Maker Map are kept. Knives, balisongs, fidgets, refills and pencils are skipped. Maker comes from the Shopify vendor. Price is in dollars.",
+      "short": "PEN",
+      "short_label": "PEN"
     }
   ],
   "stock_now": {
@@ -13462,7 +13516,9 @@
           },
           "product": "Blackside Customs Pen - Titanium Polished/Flamed",
           "product_url": "https://monkeyedge.com/blackside-customs-pen-titanium-polished-flamed/",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs Pen - Titanium Tumbled/Anodized",
@@ -13530,7 +13586,9 @@
           },
           "product": "Dmitry Streltsov Pen: Amelia - Bubbles Blue/Bronze",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-bubbles-blue-bronze/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Amelia - Titanium Damask Ink Splatter Bronze/Blue Engraved",
@@ -13541,7 +13599,9 @@
           },
           "product": "Dmitry Streltsov Pen: Amelia - Titanium Damask Ink Splatter Bronze/Blue Engraved",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-titanium-damask-ink-splatter-bronze-blue-engraved/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Amelia - Titanium Damask Quill Engraved Bronze/Blue",
@@ -13552,7 +13612,9 @@
           },
           "product": "Dmitry Streltsov Pen: Amelia - Titanium Damask Quill Engraved Bronze/Blue",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-titanium-damask-quill-engraved-bronze-blue/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0618)",
@@ -13607,7 +13669,9 @@
           },
           "product": "Dmitry Streltsov Pen: Hitori Fountain - Damask Dog Engraved",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-fountain-damask-dog-engraved/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Icebreaker - Damask Engraved",
@@ -13618,7 +13682,9 @@
           },
           "product": "Dmitry Streltsov Pen: Icebreaker - Damask Engraved",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-icebreaker-damask-engraved/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Kamikaze - Shark Engraved",
@@ -13717,7 +13783,9 @@
           },
           "product": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium African Buffalo Engraved",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-african-buffalo-engraved/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Leopard Engraved",
@@ -13728,7 +13796,9 @@
           },
           "product": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Leopard Engraved",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-leopard-engraved/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Lion Engraved",
@@ -13739,7 +13809,9 @@
           },
           "product": "Dmitry Streltsov Pen: Zeppelin Safari - Titanium Lion Engraved",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-lion-engraved/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Brass Tumbled Wilson",
@@ -13981,7 +14053,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Tumbled Dots",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-tumbled-dots/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Wilson",
@@ -14016,7 +14090,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Anarchy (KW0257)",
@@ -14142,7 +14218,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Engraved",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-spiral-engraved/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Fluted",
@@ -14286,7 +14364,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Two Tone Stars (KW0985)",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-stars-kw0985/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Two Tone Tumbled Diamonds",
@@ -14297,7 +14377,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Two Tone Tumbled Diamonds",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-tumbled-diamonds/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCkler G2 Pen - Damasteel Straight Fluted w/Zirc Fap Cap",
@@ -14707,7 +14789,9 @@
           },
           "product": "Hidetoshi Nakayama Clicker Pen - Satin w/Clip",
           "product_url": "https://monkeyedge.com/hidetoshi-nakayama-clicker-pen-satin-w-clip/",
-          "maker": "hidetoshi-nakayama"
+          "maker": "hidetoshi-nakayama",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Hidetoshi Nakayama Sleeve Lock System Pen - Satin w/Clip",
@@ -14718,7 +14802,9 @@
           },
           "product": "Hidetoshi Nakayama Sleeve Lock System Pen - Satin w/Clip",
           "product_url": "https://monkeyedge.com/hidetoshi-nakayama-sleeve-lock-system-pen-satin-w-clip/",
-          "maker": "hidetoshi-nakayama"
+          "maker": "hidetoshi-nakayama",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium - Marksman",
@@ -14885,7 +14971,9 @@
           },
           "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
@@ -14896,7 +14984,9 @@
           },
           "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted - Single Lock",
@@ -14907,7 +14997,9 @@
           },
           "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
@@ -14918,7 +15010,9 @@
           },
           "product": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled Smoothie",
@@ -15096,7 +15190,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Brass Two Tone - Trifecta - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-trifecta-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0497)",
@@ -15439,7 +15535,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
@@ -15450,7 +15548,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
@@ -15461,7 +15561,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Double Lock",
@@ -18043,7 +18145,9 @@
           },
           "product": "Daily Carry Co TiPen Titanium Bolt Action",
           "product_url": "https://www.edclifestyle.com/daily-carry-co-tipen-titanium-bolt-action/",
-          "maker": null
+          "maker": null,
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Anarchy",
@@ -18509,7 +18613,9 @@
           },
           "product": "Heretic / Maverick Customs Scribe Flipper Pen Black W/ Green Splatter H083-BLK-GRNSP",
           "product_url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-black-w-green-splatter-h083-blk-grnsp/",
-          "maker": null
+          "maker": null,
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Heretic / Maverick Customs Scribe Flipper Pen Black/Green Fade W/ Green Splatter H083-BGF-GRNSP",
@@ -18520,7 +18626,9 @@
           },
           "product": "Heretic / Maverick Customs Scribe Flipper Pen Black/Green Fade W/ Green Splatter H083-BGF-GRNSP",
           "product_url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-black-green-fade-w-green-splatter-h083-bgf-grnsp/",
-          "maker": null
+          "maker": null,
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Heretic / Maverick Customs Scribe Flipper Pen Green W/ Black Splatter H083-GRN-BLKSP",
@@ -18531,7 +18639,9 @@
           },
           "product": "Heretic / Maverick Customs Scribe Flipper Pen Green W/ Black Splatter H083-GRN-BLKSP",
           "product_url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-green-w-black-splatter-h083-grn-blksp/",
-          "maker": null
+          "maker": null,
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Antique Blue Frag Titanium w/Blue Ti Lever 401-ABFRBLTI-MCK",
@@ -18542,7 +18652,9 @@
           },
           "product": "Marfione Custom Siphon II Antique Blue Frag Titanium w/Blue Ti Lever 401-ABFRBLTI-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-frag-titanium-w-blue-ti-lever-401-abfrblti-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever 401-ABSSTIBL-MCK",
@@ -18553,7 +18665,9 @@
           },
           "product": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever 401-ABSSTIBL-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-slab-titanium-w-blue-ti-lever-401-absstibl-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever Dagger Logo 401-ABTIBLAP-MCK",
@@ -18564,7 +18678,9 @@
           },
           "product": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever Dagger Logo 401-ABTIBLAP-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-slab-titanium-w-blue-ti-lever-dagger-logo-401-abtiblap-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGFRTIBZCP-MCK",
@@ -18599,7 +18715,9 @@
           },
           "product": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever 401-AGSSTIBZ-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-401-agsstibz-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGTIBZCP-MCK",
@@ -18621,7 +18739,9 @@
           },
           "product": "Marfione Custom Siphon II Copper w/Stonewash Naval Brass Lever 401-CPBRBZTI-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-copper-w-stonewash-naval-brass-lever-401-cpbrbzti-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Ice Blue Frag Titanium w/Blue Ti Lever 401-ICFRTIBL-MCK",
@@ -18632,7 +18752,9 @@
           },
           "product": "Marfione Custom Siphon II Ice Blue Frag Titanium w/Blue Ti Lever 401-ICFRTIBL-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-ice-blue-frag-titanium-w-blue-ti-lever-401-icfrtibl-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Ice Blue Slab Side Titanium w/Blue Ti Lever 401-IBSSTIBL-MCK",
@@ -18643,7 +18765,9 @@
           },
           "product": "Marfione Custom Siphon II Ice Blue Slab Side Titanium w/Blue Ti Lever 401-IBSSTIBL-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-ice-blue-slab-side-titanium-w-blue-ti-lever-401-ibsstibl-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Naval Brass w/Stonewash Copper Lever 401-BRCPBZTI-MCK",
@@ -18654,7 +18778,9 @@
           },
           "product": "Marfione Custom Siphon II Naval Brass w/Stonewash Copper Lever 401-BRCPBZTI-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-naval-brass-w-stonewash-copper-lever-401-brcpbzti-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Purple Haze Frag Titanium w/Purple Ti Lever 401-PHFRTIPU-MCK",
@@ -18665,7 +18791,9 @@
           },
           "product": "Marfione Custom Siphon II Purple Haze Frag Titanium w/Purple Ti Lever 401-PHFRTIPU-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-purple-haze-frag-titanium-w-purple-ti-lever-401-phfrtipu-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Purple Haze Slab Titanium w/Purple Ti Lever 401-PHSSTIPU-MCK",
@@ -18676,7 +18804,9 @@
           },
           "product": "Marfione Custom Siphon II Purple Haze Slab Titanium w/Purple Ti Lever 401-PHSSTIPU-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-purple-haze-slab-titanium-w-purple-ti-lever-401-phsstipu-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 11,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Royal Purple Frag Titanium w/Bronze Ti Lever 401-RPFRTIBZSW-WCK",
@@ -18761,7 +18891,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Brass",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V1",
@@ -18772,7 +18904,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V1",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v1/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V2",
@@ -18783,7 +18917,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V2",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v2/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V3",
@@ -18816,7 +18952,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Brass/Copper",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-copper/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Brass/Copper Blue Box",
@@ -18827,7 +18965,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Brass/Copper Blue Box",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-copper-blue-box/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Copper/Brass",
@@ -18838,7 +18978,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Copper/Brass",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-copper-brass/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Damasteel V1",
@@ -18871,7 +19013,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Timascus S7",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-timascus-s7/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Timascus S9",
@@ -18882,7 +19026,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Timascus S9",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-timascus-s9/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Timascus/Zirconium S8",
@@ -18893,7 +19039,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Timascus/Zirconium S8",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-timascus-zirconium-s8/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Zirconium",
@@ -18904,7 +19052,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Zirconium",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-zirconium-g32f/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Ti2 Brass Techliner Checkered Paisley Acid Washed Shorty 5\" Pen",
@@ -20010,7 +20160,9 @@
           },
           "product": "Big Idea Design Base Line Bolt Action Pen - Raw Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-base-line-bolt-action-pen-raw-titanium",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Bolt Action Marker - Brass",
@@ -20065,7 +20217,9 @@
           },
           "product": "Big Idea Design Click EDC Pen - Red Tone Copper",
           "product_url": "https://www.dlttrading.com/big-idea-design-click-edc-pen-red-tone-copper",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Dual Side Click Pen - Black Titanium",
@@ -20098,7 +20252,9 @@
           },
           "product": "Big Idea Design Fountain EDC Pen - Raw Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-fountain-edc-pen-raw-titanium",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Fountain EDC Pen - Stonewashed Titanium",
@@ -20109,7 +20265,9 @@
           },
           "product": "Big Idea Design Fountain EDC Pen - Stonewashed Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-fountain-edc-pen-stonewashed-titanium",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Mini Pen - Brass - The Patina Edition",
@@ -20175,7 +20333,9 @@
           },
           "product": "Big Idea Design Slim Click Pen - Machined Raw Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-slim-click-pen-machined-raw-titanium",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Slim Click Pen - Stonewashed Titanium",
@@ -20186,7 +20346,9 @@
           },
           "product": "Big Idea Design Slim Click Pen - Stonewashed Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-slim-click-pen-stonewashed-titanium",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Ti Arto EDC Pen - Machined Raw Titanium",
@@ -20197,7 +20359,9 @@
           },
           "product": "Big Idea Design Ti Arto EDC Pen - Machined Raw Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-arto-edc-pen-machined-raw-titanium",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Ti Arto EDC Pen - Stonewashed",
@@ -20208,7 +20372,9 @@
           },
           "product": "Big Idea Design Ti Arto EDC Pen - Stonewashed",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-arto-edc-pen-stonewashed",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Ti Click EDC Pen - Machined Raw Titanium",
@@ -20219,7 +20385,9 @@
           },
           "product": "Big Idea Design Ti Click EDC Pen - Machined Raw Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-click-edc-pen-machined-raw-titanium",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Ti Click EDC Pen - Stonewashed",
@@ -20230,7 +20398,9 @@
           },
           "product": "Big Idea Design Ti Click EDC Pen - Stonewashed",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-click-edc-pen-stonewashed",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Ti Mini Pen - Black DLC Titanium",
@@ -20252,7 +20422,9 @@
           },
           "product": "Big Idea Design Ti Mini Pen - Machined Raw Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-mini-pen-machined-raw-titanium",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design USA Ti Pocket Pro Pen - Stonewashed Titanium",
@@ -20624,7 +20796,9 @@
           },
           "product": "Fellhoelter TiCkler Pen - Deluxe Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tickler-pen-deluxe-titanium",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCkler Pen - Spiral Fluted Titanium",
@@ -21460,7 +21634,9 @@
           "product": "Microtech 401-SS-SWCS Siphon II - Stainless Steel - Deep Engraved Claw Logo",
           "product_url": "https://www.dlttrading.com/microtech-401-ss-swcs-siphon-ii-stainless-steel-deep-engraved-claw-logo-914",
           "maker": null,
-          "brand": "Microtech Knives"
+          "brand": "Microtech Knives",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Lead Slinger Copper 0.5mm - Safety Lock - Old School - Tumbled",
@@ -22083,7 +22259,9 @@
           "product": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware",
           "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-ti-damascus-hardware",
           "maker": null,
-          "brand": "Spartan Blades"
+          "brand": "Spartan Blades",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn  - Bolt Action Mini - Bronze - Damascus Bolt",
@@ -22468,7 +22646,9 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Darkwash Titanium - Blue Accents",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-darkwash-titanium-blue-accents",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 52,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Desert Camo Cerakote Titanium",
@@ -24916,6 +25096,1013 @@
           "product": "Tuff Writer Precision Press Slate Gray Aluminum 6\" Click Pen",
           "product_url": "https://eknives.com/tuff-writer-precision-press-slate-gray-aluminum-6-click-pen/",
           "maker": "tuff-writer"
+        }
+      ]
+    },
+    "arizona-custom-knives": {
+      "label": "Arizona Custom Knives",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
+      "baselined_at": "2026-12-13T04:43:59.097Z",
+      "short": "ACK",
+      "short_label": "ACK",
+      "changed_at": "2026-12-13T04:44:24.501Z",
+      "in_stock": 47,
+      "total": 47,
+      "items": [
+        {
+          "name": "Blue Aluminu Pen",
+          "url": "https://www.arizonacustomknives.com/products/1123027/",
+          "price": {
+            "amount": 185,
+            "currency": "USD"
+          },
+          "product": "Blue Aluminu Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1123027/",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Bolt Action Pen",
+          "url": "https://www.arizonacustomknives.com/products/1114854/",
+          "price": {
+            "amount": 495,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1114854/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Bolt Action Pen",
+          "url": "https://www.arizonacustomknives.com/products/1149433/",
+          "price": {
+            "amount": 345,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1149433/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Bolt Action Pen - Bakelite",
+          "url": "https://www.arizonacustomknives.com/products/1127483/",
+          "price": {
+            "amount": 695,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Bakelite",
+          "product_url": "https://www.arizonacustomknives.com/products/1127483/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Bolt Action Pen - Burl wood",
+          "url": "https://www.arizonacustomknives.com/products/1110618/",
+          "price": {
+            "amount": 470,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen - Burl wood",
+          "product_url": "https://www.arizonacustomknives.com/products/1110618/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Bolt Action Pen w/ Silver Octopus",
+          "url": "https://www.arizonacustomknives.com/products/1061669/",
+          "price": {
+            "amount": 1095,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen w/ Silver Octopus",
+          "product_url": "https://www.arizonacustomknives.com/products/1061669/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "BSC-P - Titanium Stonewashed with Flamed Ports",
+          "url": "https://www.arizonacustomknives.com/products/1118060/",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "BSC-P - Titanium Stonewashed with Flamed Ports",
+          "product_url": "https://www.arizonacustomknives.com/products/1118060/",
+          "maker": "blackside-customs"
+        },
+        {
+          "name": "BSC-P Copper Click Tank - Starlingear Collab - One of a Kind",
+          "url": "https://www.arizonacustomknives.com/products/1149382/",
+          "price": {
+            "amount": 2400,
+            "currency": "USD"
+          },
+          "product": "BSC-P Copper Click Tank - Starlingear Collab - One of a Kind",
+          "product_url": "https://www.arizonacustomknives.com/products/1149382/",
+          "maker": "blackside-customs"
+        },
+        {
+          "name": "BSC-P Copper Click Tank - Starlingear Collab - One of a Kind",
+          "url": "https://www.arizonacustomknives.com/products/1149385/",
+          "price": {
+            "amount": 2395,
+            "currency": "USD"
+          },
+          "product": "BSC-P Copper Click Tank - Starlingear Collab - One of a Kind",
+          "product_url": "https://www.arizonacustomknives.com/products/1149385/",
+          "maker": "blackside-customs"
+        },
+        {
+          "name": "Captain Axel Bamboo TiBolt",
+          "url": "https://www.arizonacustomknives.com/products/1150134/",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Captain Axel Bamboo TiBolt",
+          "product_url": "https://www.arizonacustomknives.com/products/1150134/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Captain Axel DarkTi Deluxe Tibolt - Zirc Accents",
+          "url": "https://www.arizonacustomknives.com/products/1150140/",
+          "price": {
+            "amount": 2345,
+            "currency": "USD"
+          },
+          "product": "Captain Axel DarkTi Deluxe Tibolt - Zirc Accents",
+          "product_url": "https://www.arizonacustomknives.com/products/1150140/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Click Pen",
+          "url": "https://www.arizonacustomknives.com/products/1114859/",
+          "price": {
+            "amount": 495,
+            "currency": "USD"
+          },
+          "product": "Click Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1114859/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Click Pen",
+          "url": "https://www.arizonacustomknives.com/products/1133105/",
+          "price": {
+            "amount": 545,
+            "currency": "USD"
+          },
+          "product": "Click Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1133105/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Copper Bolt Action Pen - Starlingear Collab",
+          "url": "https://www.arizonacustomknives.com/products/1124962/",
+          "price": {
+            "amount": 1095,
+            "currency": "USD"
+          },
+          "product": "Copper Bolt Action Pen - Starlingear Collab",
+          "product_url": "https://www.arizonacustomknives.com/products/1124962/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Deluxe Zirconium TiBolt Pen",
+          "url": "https://www.arizonacustomknives.com/products/1159228/",
+          "price": {
+            "amount": 575,
+            "currency": "USD"
+          },
+          "product": "Deluxe Zirconium TiBolt Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1159228/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Engraved Clip Pen",
+          "url": "https://www.arizonacustomknives.com/products/1061657/",
+          "price": {
+            "amount": 1745,
+            "currency": "USD"
+          },
+          "product": "Engraved Clip Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1061657/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "G2 TiCkler Click Pen - Plain",
+          "url": "https://www.arizonacustomknives.com/products/1141020/",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "G2 TiCkler Click Pen - Plain",
+          "product_url": "https://www.arizonacustomknives.com/products/1141020/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Ghosts Pen - Titanium",
+          "url": "https://www.arizonacustomknives.com/products/1148659/",
+          "price": {
+            "amount": 1200,
+            "currency": "USD"
+          },
+          "product": "Ghosts Pen - Titanium",
+          "product_url": "https://www.arizonacustomknives.com/products/1148659/",
+          "maker": "dmitry-streltsov"
+        },
+        {
+          "name": "Mark22 Deluxe Capt Axel - Full Damasteel",
+          "url": "https://www.arizonacustomknives.com/products/1120445/",
+          "price": {
+            "amount": 1995,
+            "currency": "USD"
+          },
+          "product": "Mark22 Deluxe Capt Axel - Full Damasteel",
+          "product_url": "https://www.arizonacustomknives.com/products/1120445/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "OG1 #251",
+          "url": "https://www.arizonacustomknives.com/products/1131584/",
+          "price": {
+            "amount": 305,
+            "currency": "USD"
+          },
+          "product": "OG1 #251",
+          "product_url": "https://www.arizonacustomknives.com/products/1131584/",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "Reaper Titanium Pen",
+          "url": "https://www.arizonacustomknives.com/products/1148728/",
+          "price": {
+            "amount": 800,
+            "currency": "USD"
+          },
+          "product": "Reaper Titanium Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1148728/",
+          "maker": "dmitry-streltsov"
+        },
+        {
+          "name": "Ride the Wing Pen",
+          "url": "https://www.arizonacustomknives.com/products/1061668/",
+          "price": {
+            "amount": 945,
+            "currency": "USD"
+          },
+          "product": "Ride the Wing Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1061668/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Ride the Wing Pen",
+          "url": "https://www.arizonacustomknives.com/products/1114847/",
+          "price": {
+            "amount": 795,
+            "currency": "USD"
+          },
+          "product": "Ride the Wing Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1114847/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Shonk - Bronzed Titanium",
+          "url": "https://www.arizonacustomknives.com/products/1131571/",
+          "price": {
+            "amount": 265,
+            "currency": "USD"
+          },
+          "product": "Shonk - Bronzed Titanium",
+          "product_url": "https://www.arizonacustomknives.com/products/1131571/",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "Shonk - Flamed Titanium",
+          "url": "https://www.arizonacustomknives.com/products/1131574/",
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Shonk - Flamed Titanium",
+          "product_url": "https://www.arizonacustomknives.com/products/1131574/",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "Shonk- Ti",
+          "url": "https://www.arizonacustomknives.com/products/1131568/",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Shonk- Ti",
+          "product_url": "https://www.arizonacustomknives.com/products/1131568/",
+          "maker": "matthew-martin-makes"
+        },
+        {
+          "name": "Slim Bolt Action Pen",
+          "url": "https://www.arizonacustomknives.com/products/1114857/",
+          "price": {
+            "amount": 495,
+            "currency": "USD"
+          },
+          "product": "Slim Bolt Action Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1114857/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Slim Bolt Action Pen",
+          "url": "https://www.arizonacustomknives.com/products/1114858/",
+          "price": {
+            "amount": 495,
+            "currency": "USD"
+          },
+          "product": "Slim Bolt Action Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1114858/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Steampunk Pen - Steam Shift",
+          "url": "https://www.arizonacustomknives.com/products/1114853/",
+          "price": {
+            "amount": 495,
+            "currency": "USD"
+          },
+          "product": "Steampunk Pen - Steam Shift",
+          "product_url": "https://www.arizonacustomknives.com/products/1114853/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Super Conductor G2 TiCkler Click Pen - Spiral Fluted w/ Damasteel Clip",
+          "url": "https://www.arizonacustomknives.com/products/1141030/",
+          "price": {
+            "amount": 2875,
+            "currency": "USD"
+          },
+          "product": "Super Conductor G2 TiCkler Click Pen - Spiral Fluted w/ Damasteel Clip",
+          "product_url": "https://www.arizonacustomknives.com/products/1141030/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Ti2 Small Techliner \"Pen of the Month\" Copper",
+          "url": "https://www.arizonacustomknives.com/products/1091262/",
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "Ti2 Small Techliner \"Pen of the Month\" Copper",
+          "product_url": "https://www.arizonacustomknives.com/products/1091262/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Techliner",
+          "url": "https://www.arizonacustomknives.com/products/1097104/",
+          "price": {
+            "amount": 195,
+            "currency": "USD"
+          },
+          "product": "Ti2 Techliner",
+          "product_url": "https://www.arizonacustomknives.com/products/1097104/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Techliner",
+          "url": "https://www.arizonacustomknives.com/products/1097105/",
+          "price": {
+            "amount": 195,
+            "currency": "USD"
+          },
+          "product": "Ti2 Techliner",
+          "product_url": "https://www.arizonacustomknives.com/products/1097105/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Techliner \"Pen of the Month\"",
+          "url": "https://www.arizonacustomknives.com/products/1091257/",
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "Ti2 Techliner \"Pen of the Month\"",
+          "product_url": "https://www.arizonacustomknives.com/products/1091257/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Techliner \"Pen of the Month\"",
+          "url": "https://www.arizonacustomknives.com/products/1091260/",
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "Ti2 Techliner \"Pen of the Month\"",
+          "product_url": "https://www.arizonacustomknives.com/products/1091260/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Techliner \"Pen of the Month\" Copper",
+          "url": "https://www.arizonacustomknives.com/products/1091255/",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Ti2 Techliner \"Pen of the Month\" Copper",
+          "product_url": "https://www.arizonacustomknives.com/products/1091255/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2 Techliner \"Pen of the Month\" Copper",
+          "url": "https://www.arizonacustomknives.com/products/1091258/",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Ti2 Techliner \"Pen of the Month\" Copper",
+          "product_url": "https://www.arizonacustomknives.com/products/1091258/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "TiBolt Damasteel Fluted",
+          "url": "https://www.arizonacustomknives.com/products/1151597/",
+          "price": {
+            "amount": 2000,
+            "currency": "USD"
+          },
+          "product": "TiBolt Damasteel Fluted",
+          "product_url": "https://www.arizonacustomknives.com/products/1151597/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt G2 Damasteel - All Special Hardware",
+          "url": "https://www.arizonacustomknives.com/products/1146856/",
+          "price": {
+            "amount": 2475,
+            "currency": "USD"
+          },
+          "product": "TiBolt G2 Damasteel - All Special Hardware",
+          "product_url": "https://www.arizonacustomknives.com/products/1146856/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt Pen - \"Captain Axel\" Custom Full Zirc Lights Out Afrankart",
+          "url": "https://www.arizonacustomknives.com/products/1151607/",
+          "price": {
+            "amount": 2900,
+            "currency": "USD"
+          },
+          "product": "TiBolt Pen - \"Captain Axel\" Custom Full Zirc Lights Out Afrankart",
+          "product_url": "https://www.arizonacustomknives.com/products/1151607/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt Pen - Engraved Big Sine",
+          "url": "https://www.arizonacustomknives.com/products/1140992/",
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "TiBolt Pen - Engraved Big Sine",
+          "product_url": "https://www.arizonacustomknives.com/products/1140992/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt Pen - Engraved Circles",
+          "url": "https://www.arizonacustomknives.com/products/1140994/",
+          "price": {
+            "amount": 205,
+            "currency": "USD"
+          },
+          "product": "TiBolt Pen - Engraved Circles",
+          "product_url": "https://www.arizonacustomknives.com/products/1140994/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt Pen - Fluted",
+          "url": "https://www.arizonacustomknives.com/products/1140988/",
+          "price": {
+            "amount": 215,
+            "currency": "USD"
+          },
+          "product": "TiBolt Pen - Fluted",
+          "product_url": "https://www.arizonacustomknives.com/products/1140988/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt Pen - Plain",
+          "url": "https://www.arizonacustomknives.com/products/1140984/",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "TiBolt Pen - Plain",
+          "product_url": "https://www.arizonacustomknives.com/products/1140984/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiCkler Click Pen",
+          "url": "https://www.arizonacustomknives.com/products/1141007/",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "TiCkler Click Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1141007/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiCkler Click Pen - Deluxe",
+          "url": "https://www.arizonacustomknives.com/products/1159229/",
+          "price": {
+            "amount": 255,
+            "currency": "USD"
+          },
+          "product": "TiCkler Click Pen - Deluxe",
+          "product_url": "https://www.arizonacustomknives.com/products/1159229/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiNyBolt - Copper Deluxe",
+          "url": "https://www.arizonacustomknives.com/products/1124939/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "TiNyBolt - Copper Deluxe",
+          "product_url": "https://www.arizonacustomknives.com/products/1124939/",
+          "maker": "fellhoelter"
+        }
+      ]
+    },
+    "penchetta": {
+      "label": "Penchetta",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://www.penchetta.com/collections/writing-all",
+      "baselined_at": "2026-12-13T04:42:28.700Z",
+      "short": "PEN",
+      "short_label": "PEN",
+      "changed_at": "2026-12-13T04:42:38.114Z",
+      "in_stock": 42,
+      "total": 179,
+      "items": [
+        {
+          "name": "*Consignment* Big Design Ti Arto EDC Adjustable Pen",
+          "url": "https://www.penchetta.com/products/consignment-big-design-ti-arto-edc-adjustable-pen",
+          "price": {
+            "amount": 99.99,
+            "currency": "USD"
+          },
+          "product": "*Consignment* Big Design Ti Arto EDC Adjustable Pen",
+          "product_url": "https://www.penchetta.com/products/consignment-big-design-ti-arto-edc-adjustable-pen",
+          "maker": "big-idea-design"
+        },
+        {
+          "name": "*Consignment* Tactile Turn Fallout Side-Click Mini Ballpoint Pen",
+          "url": "https://www.penchetta.com/products/tactile-turn-fallout-side-click-mini-ballpoint-pen",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "*Consignment* Tactile Turn Fallout Side-Click Mini Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-fallout-side-click-mini-ballpoint-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "*Consignment* Tactile Turn Fallout Side-Click Short Ballpoint Pen",
+          "url": "https://www.penchetta.com/products/consignment-tactile-turn-fallout-side-click-short-ballpoint-pen",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "*Consignment* Tactile Turn Fallout Side-Click Short Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/consignment-tactile-turn-fallout-side-click-short-ballpoint-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Big i Design Mini Ballpoint Pen Blade Show Texas 2025 – DLC Black Ti",
+          "url": "https://www.penchetta.com/products/big-design-mini-ballpoint-pen-blade-show-texas-2025",
+          "price": {
+            "amount": 35,
+            "currency": "USD"
+          },
+          "product": "Big i Design Mini Ballpoint Pen Blade Show Texas 2025",
+          "product_url": "https://www.penchetta.com/products/big-design-mini-ballpoint-pen-blade-show-texas-2025",
+          "maker": "big-idea-design"
+        },
+        {
+          "name": "Big Idea Design EDC Click Ballpoint Pen – Solid Copper",
+          "url": "https://www.penchetta.com/products/big-idea-design-edc-click-ballpoint-pen",
+          "price": {
+            "amount": 99.99,
+            "currency": "USD"
+          },
+          "product": "Big Idea Design EDC Click Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/big-idea-design-edc-click-ballpoint-pen",
+          "maker": "big-idea-design"
+        },
+        {
+          "name": "Big Idea Design EDC Slim Click Ballpoint Pen – Copper",
+          "url": "https://www.penchetta.com/products/big-idea-design-edc-slim-click-ballpoint-pen",
+          "price": {
+            "amount": 99.99,
+            "currency": "USD"
+          },
+          "product": "Big Idea Design EDC Slim Click Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/big-idea-design-edc-slim-click-ballpoint-pen",
+          "maker": "big-idea-design"
+        },
+        {
+          "name": "MachineWise ROTA Titanium Ballpoint Pen – Click - Rose Pink Fluted - 381",
+          "url": "https://www.penchetta.com/products/machinewise-rota-click-titanium-ballpoint-pen",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "MachineWise ROTA Titanium Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/machinewise-rota-click-titanium-ballpoint-pen",
+          "maker": "machinewise"
+        },
+        {
+          "name": "Magnus ClickShift Titanium \"Small Worm\" Ballpoint Pen",
+          "url": "https://www.penchetta.com/products/magnus-clickshift-titanium-small-worm-ballpoint-pen",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Magnus ClickShift Titanium \"Small Worm\" Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/magnus-clickshift-titanium-small-worm-ballpoint-pen",
+          "maker": "magnus-pens"
+        },
+        {
+          "name": "Magnus ClickShift Titanium Tumbled Ice Blue Grip \"Small Frag\" Ballpoint Pen",
+          "url": "https://www.penchetta.com/products/magnus-clickshift-titanium-tumbled-ice-blue-grip-small-frag-ballpoint-pen",
+          "price": {
+            "amount": 349,
+            "currency": "USD"
+          },
+          "product": "Magnus ClickShift Titanium Tumbled Ice Blue Grip \"Small Frag\" Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/magnus-clickshift-titanium-tumbled-ice-blue-grip-small-frag-ballpoint-pen",
+          "maker": "magnus-pens"
+        },
+        {
+          "name": "Maverick Custom Flipper Universal Pen – Brass / Milled Clip / Mokume",
+          "url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "price": {
+            "amount": 599.99,
+            "currency": "USD"
+          },
+          "product": "Maverick Custom Flipper Universal Pen",
+          "product_url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Custom Flipper Universal Pen – Cerakote / Milled Clip / Black Cherry",
+          "url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "price": {
+            "amount": 114.99,
+            "currency": "USD"
+          },
+          "product": "Maverick Custom Flipper Universal Pen",
+          "product_url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Custom Flipper Universal Pen – Cerakote / Milled Clip / Teal",
+          "url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "price": {
+            "amount": 114.99,
+            "currency": "USD"
+          },
+          "product": "Maverick Custom Flipper Universal Pen",
+          "product_url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Custom Flipper Universal Pen – Cerakote / Milled Clip / White / Black Splash",
+          "url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "price": {
+            "amount": 114.99,
+            "currency": "USD"
+          },
+          "product": "Maverick Custom Flipper Universal Pen",
+          "product_url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Custom Flipper Universal Pen – Cerakote / Milled Clip / White / Blue Splash",
+          "url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "price": {
+            "amount": 114.99,
+            "currency": "USD"
+          },
+          "product": "Maverick Custom Flipper Universal Pen",
+          "product_url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Custom Flipper Universal Pen – Cerakote / Standard Clip / Black Cherry Fade",
+          "url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "price": {
+            "amount": 99.99,
+            "currency": "USD"
+          },
+          "product": "Maverick Custom Flipper Universal Pen",
+          "product_url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Custom Flipper Universal Pen – Cerakote / Standard Clip / Teal",
+          "url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "price": {
+            "amount": 99.99,
+            "currency": "USD"
+          },
+          "product": "Maverick Custom Flipper Universal Pen",
+          "product_url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Custom Flipper Universal Pen – Titanium / Milled Clip / Timascus",
+          "url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "price": {
+            "amount": 599.99,
+            "currency": "USD"
+          },
+          "product": "Maverick Custom Flipper Universal Pen",
+          "product_url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Custom Flipper Universal Pen – Zirconium / Milled Clip / Raw",
+          "url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "price": {
+            "amount": 599.99,
+            "currency": "USD"
+          },
+          "product": "Maverick Custom Flipper Universal Pen",
+          "product_url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Tactile Turn Abstract Short Bolt Action Ballpoint Pen – Black",
+          "url": "https://www.penchetta.com/products/tactile-turn-abstract-short-bolt-action-ballpoint-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Short Bolt Action Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-abstract-short-bolt-action-ballpoint-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Abstract Short Bolt Action Ballpoint Pen – Blue",
+          "url": "https://www.penchetta.com/products/tactile-turn-abstract-short-bolt-action-ballpoint-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Short Bolt Action Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-abstract-short-bolt-action-ballpoint-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Abstract Short Bolt Action Ballpoint Pen – Red",
+          "url": "https://www.penchetta.com/products/tactile-turn-abstract-short-bolt-action-ballpoint-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Short Bolt Action Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-abstract-short-bolt-action-ballpoint-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Abstract Short Bolt Action Ballpoint Pen – Yellow",
+          "url": "https://www.penchetta.com/products/tactile-turn-abstract-short-bolt-action-ballpoint-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Short Bolt Action Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-abstract-short-bolt-action-ballpoint-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn ANSØ Pen – Brass",
+          "url": "https://www.penchetta.com/products/tactile-turn-anso-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn ANSØ Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-anso-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn ANSØ Pen – Titanium",
+          "url": "https://www.penchetta.com/products/tactile-turn-anso-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn ANSØ Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-anso-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen – Amethyst Tonal / Standard",
+          "url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen – Bronze / Short",
+          "url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen – Bronze / Standard",
+          "url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen – Forest Tonal / Standard",
+          "url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen – Skeletonized Aluminum / Standard",
+          "url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen – Titanium / Mini",
+          "url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen – Titanium / Standard",
+          "url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Anodized Aluminum Ballpoint Pen – OD Green",
+          "url": "https://www.penchetta.com/products/tactile-turn-bolt-action-short-anodized-aluminum-black-ballpoint-pen",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Anodized Aluminum Ballpoint Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-bolt-action-short-anodized-aluminum-black-ballpoint-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Camo Bolt Action Pen – Desert / Short",
+          "url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Camo Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Camo Bolt Action Pen – Desert / Standard",
+          "url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Camo Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Camo Bolt Action Pen – Space / Short",
+          "url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Camo Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Camo Bolt Action Pen – Space / Standard",
+          "url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Camo Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Clip Action Pen – DLC Titanium",
+          "url": "https://www.penchetta.com/products/tactile-turn-clip-action-pen",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-clip-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Clip Action Pen – Raw Titanium",
+          "url": "https://www.penchetta.com/products/tactile-turn-clip-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-clip-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Slim Bolt Action Pen – Titanium / Mini",
+          "url": "https://www.penchetta.com/products/tactile-turn-slim-bolt-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-slim-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Slim Bolt Action Pen – Titanium / Standard",
+          "url": "https://www.penchetta.com/products/tactile-turn-slim-bolt-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Bolt Action Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-slim-bolt-action-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Switch Titanium Rollerball Pen – Short",
+          "url": "https://www.penchetta.com/products/tactile-turn-switch-copper-button",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Titanium Rollerball Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-switch-copper-button",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Switch Titanium Rollerball Pen – Standard",
+          "url": "https://www.penchetta.com/products/tactile-turn-switch-copper-button",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Titanium Rollerball Pen",
+          "product_url": "https://www.penchetta.com/products/tactile-turn-switch-copper-button",
+          "maker": "tactile-turn"
         }
       ]
     }

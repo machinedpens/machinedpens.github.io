@@ -371,7 +371,7 @@ async function main() {
   for (const watch of watches) {
     const watchId = watch.id;
     const method = watch.check?.method;
-    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json') {
+    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json' && method !== 'ack-search-html') {
       continue;
     }
     totalChecked++;
@@ -387,10 +387,13 @@ async function main() {
       let page = 1;
       let fetchError = null;
       let invalidShape = false;
+      let lastPageCount = 0;
 
-      for (page = 1; page <= 10; page++) {
+      const maxPages = Number(watch.check.max_pages) > 0 ? Number(watch.check.max_pages) : 10;
+      for (page = 1; page <= maxPages; page++) {
         const pageUrl = new URL(baseUrl);
         pageUrl.searchParams.set('page', String(page));
+        if (page > 1) await sleep(400);
         let pageJson;
         try {
           pageJson = await fetchWithTimeout(pageUrl.toString());
@@ -404,6 +407,7 @@ async function main() {
           break;
         }
         const pageProducts = pageJson.products;
+        lastPageCount = pageProducts.length;
         if (pageProducts.length === 0) {
           break;
         }
@@ -418,6 +422,10 @@ async function main() {
           break;
         }
       }
+      if (page > maxPages && lastPageCount >= limit) {
+        errors.push({ watch: watchId, message: 'Shopify pagination exceeded max_pages' });
+        continue;
+      }
 
       if (fetchError) {
         errors.push({ watch: watchId, message: fetchError.message });
@@ -429,6 +437,64 @@ async function main() {
         continue;
       }
       items = allProducts;
+    } else if (method === 'ack-search-html') {
+      // Arizona Custom Knives advanced-search HTML (server-rendered cards)
+      let fetchError = null;
+      items = [];
+      const seen = new Set();
+      let totalExpected = null;
+      for (let page = 1; page <= 10; page++) {
+        const pageUrl = new URL(watch.check.url);
+        pageUrl.searchParams.set('page', String(page));
+        if (page > 1) await sleep(1000);
+        let html;
+        try {
+          html = await fetchTextWithTimeout(pageUrl.toString());
+        } catch (e) {
+          fetchError = e;
+          break;
+        }
+        const cards = html.match(/<article class="item[\s\S]*?<\/article>/g) || [];
+        if (page === 1) {
+          const totalMatch = html.match(/OF ([\d,]+)/);
+          if (totalMatch) {
+            totalExpected = parseInt(totalMatch[1].replace(/,/g, ''), 10);
+          }
+        }
+        if (cards.length === 0) {
+          break;
+        }
+        for (const card of cards) {
+          const idMatch = card.match(/data-product-id="(\d+)"/);
+          if (!idMatch) continue;
+          const id = idMatch[1];
+          if (seen.has(id)) continue;
+          seen.add(id);
+          const nameMatch = card.match(/<h3[^>]*>\s*<a\b[^>]*>([\s\S]*?)<\/a>/i);
+          const name = nameMatch ? decodeEntities(nameMatch[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()) : '';
+          const url = 'https://www.arizonacustomknives.com/products/' + id + '/';
+          const brandMatch = card.match(/<p class="author">[\s\S]*?<a\b[^>]*>([\s\S]*?)<\/a>/i);
+          const brand = brandMatch ? decodeEntities(brandMatch[1].replace(/<[^>]+>/g, '').trim()) : '';
+          const priceMatch = card.match(/aria-label="Price: ([\d.,]+)"/);
+          const priceValue = priceMatch ? parseFloat(priceMatch[1].replace(/,/g, '')) : NaN;
+          const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
+          const available = /Buy Now/i.test(card);
+          items.push({ id, name, url, category: '', price, available, brand });
+        }
+        if (items.length >= (totalExpected || Infinity)) break;
+      }
+      if (fetchError) {
+        errors.push({ watch: watchId, message: fetchError.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+      if (totalExpected !== null && items.length < totalExpected) {
+        errors.push({ watch: watchId, message: 'Incomplete listing: expected ' + totalExpected + ' items, got ' + items.length });
+        continue;
+      }
     } else if (method === 'bigcommerce-category' && watch.check?.card_style === 'edc') {
       try {
         items = await fetchEdcStyleItems(watch);
@@ -708,7 +774,7 @@ async function main() {
         products[productId] = productRecord;
         if (available) inStockCount++;
       }
-    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json') {
+    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json' || method === 'ack-search-html') {
       // BigCommerce category: items are {id,name,url,category,price,available,brand}
       for (const item of items) {
         const productId = String(item.id);
@@ -804,6 +870,19 @@ async function main() {
     }
 
     inStockNow[watchId] = inStockCount;
+
+    // known_makers_only: drop products that don't resolve to a mapped maker (retailer watches only)
+    if (watch.retailer && watch.known_makers_only === true) {
+      for (const [pid, p] of Object.entries(products)) {
+        const mf = makerFields(aliases, p, null, watch);
+        if (!mf.maker) {
+          excludedIds.add(pid);
+          if (p.available === true) inStockCount = Math.max(0, inStockCount - 1);
+          delete products[pid];
+        }
+      }
+      inStockNow[watchId] = inStockCount;
+    }
 
     // Cached HTML quantities (opt-in via watch.qty_source): carry the cached counts forward, a later pass refreshes a few pages per run.
     if (watch.qty_source) {
