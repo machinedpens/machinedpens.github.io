@@ -1,4 +1,4 @@
-var PUSH_WORKER_URL = ""; // base URL of the deployed push-worker, e.g. "https://stock-watch-push.<account>.workers.dev" (no trailing slash). Empty = server not deployed yet.
+var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // deployed push-worker base URL, no trailing slash. Empty = server not deployed yet.
 
 (function () {
   "use strict";
