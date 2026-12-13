@@ -13695,7 +13695,9 @@
           },
           "product": "Dmitry Streltsov Pen: Kamikaze - Shark Engraved",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-kamikaze-shark-engraved/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Kamikaze Mon - Bronze",
@@ -13839,7 +13841,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Damasteel Spiral Fluted w/FAP Cap - Cptn Axel Collab",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-damasteel-spiral-fluted-w-fap-cap-cptn-axel-collab/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Superconductor Dragon w/Damasteel Bolt - Cptn Axel Collab",
@@ -13850,7 +13854,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Superconductor Dragon w/Damasteel Bolt - Cptn Axel Collab",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-superconductor-dragon-w-damasteel-bolt-cptn-axel-collab/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Spiral Engraved",
@@ -15798,7 +15804,9 @@
           },
           "product": "Tuff Writer Analog Press Pen -  Titanium Brushed",
           "product_url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed/",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Analog Press Pen -  Titanium Brushed/Flamed",
@@ -15809,7 +15817,9 @@
           },
           "product": "Tuff Writer Analog Press Pen -  Titanium Brushed/Flamed",
           "product_url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed-flamed/",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Analog Press Pen -  Titanium Tumbled",
@@ -15820,7 +15830,9 @@
           },
           "product": "Tuff Writer Analog Press Pen -  Titanium Tumbled",
           "product_url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-tumbled/",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Analog Press Pen - Aluminum",
@@ -21161,7 +21173,9 @@
           "product": "Kunwu Timascus Pen",
           "product_url": "https://www.dlttrading.com/kunwu-timascus-pen-513",
           "maker": null,
-          "brand": "Kunwu Knives"
+          "brand": "Kunwu Knives",
+          "qty": 14,
+          "qty_variants": 1
         },
         {
           "name": "LionSteel Nyala Pen - Bronze Shine - Carbon Fiber",
@@ -23558,7 +23572,9 @@
           "product": "WE Knife Baculus Tactical Pen TP-07A - Plain Titanium - Spinner Bearing Top",
           "product_url": "https://www.dlttrading.com/we-knife-baculus-tactical-pen-tp-07a-plain-titanium-spinner-bearing-top",
           "maker": null,
-          "brand": "We Knife Company"
+          "brand": "We Knife Company",
+          "qty": 1,
+          "qty_variants": 1
         }
       ]
     },
