@@ -2,7 +2,7 @@
 
 This doc hands off the **per-maker Web Push** work for [Stock Watch](https://machinedpens.github.io/stock-watch/) to another coding agent. It covers the goal, how the system is built, where it stands today, the exact go-live steps, free-tier limits, known decisions, and the rules for working in this repo alongside another AI.
 
-**Status in one line:** the static site, service worker, bell UI, Cloudflare Worker, and Actions hook are implemented and covered by `node --test tools/test-push.mjs`. Delivery is still **dark**. `PUSH_WORKER_URL` in `push-ui.js` is empty and the two GitHub Actions secrets are not set, so no push can be sent yet. Real push delivery to a real device has **not** been tested. Teja still has to deploy the Worker (see §4).
+**Status in one line:** the Worker is deployed at `https://stock-watch-push.machinedpens.workers.dev`, and `PUSH_WORKER_URL` in `push-ui.js` points there, so a visitor can subscribe. GitHub Actions still cannot send alerts until the secrets `PUSH_NOTIFY_URL` (that same base URL, no `/notify`) and `PUSH_NOTIFY_SECRET` (the Worker's `NOTIFY_SECRET`) are set. Real push delivery to a real device has **not** been tested.
 
 This doc contains no secret values. Never put any in the repo.
 
@@ -46,8 +46,8 @@ Browser on machinedpens.github.io/stock-watch/:
 | `manifest.json` | `name` "Maker Map – Stock Watch", `short_name` "Stock Watch", `start_url` `/stock-watch/`, `scope` `/`, `display` `standalone`, theme/background `#f5ecdc`, icons incl. maskable. |
 | `sw.js` (site root) | Service worker that handles **only** `push` (always shows a notification, as iOS requires) and `notificationclick`. A same-origin target navigates/focuses an existing tab; an external product URL opens a new window. **No `fetch` handler and no caching**, so the site's `?v=` cache-busting keeps working. |
 | `icons/` | `icon-192.png`, `icon-512.png`, `icon-192-maskable.png`, `apple-touch-icon.png` (180×180). |
-| `push-ui.js` | Bell, sheet and subscribe flow. `PUSH_WORKER_URL` is the single top-level constant at the top of the file (empty for now). Stores `machinedpens-push-prefs` = `{makers, retailers, synced}` and re-syncs its subscription with the Worker at most once a day. |
-| `stock-watch/index.html` | Adds the manifest and apple-touch-icon links, the PWA meta tags, the header bell (`#alerts-toggle`) and `<script src="/push-ui.js?v=20261213d">`. |
+| `push-ui.js` | Bell, sheet and subscribe flow. `PUSH_WORKER_URL` is the single top-level constant at the top of the file (`https://stock-watch-push.machinedpens.workers.dev`). Stores `machinedpens-push-prefs` = `{makers, retailers, synced}` and re-syncs its subscription with the Worker at most once a day. |
+| `stock-watch/index.html` | Adds the manifest and apple-touch-icon links, the PWA meta tags, the header bell (`#alerts-toggle`) and `<script src="/push-ui.js?v=20261213e">`. |
 | `restocks.css` | Styles for the bell (`.alerts-toggle`) and sheet (`.alerts-*`). |
 
 `restocks.js` already supports the `#<watch_id>` and `#<retailer>/<maker>` deep links that notifications open.
@@ -125,7 +125,7 @@ Teja needs a free Cloudflare account. **`wrangler login` opens a browser, so Tej
 
 1. `cd push-worker && npm install`
 2. `npx wrangler login` (Teja, in a browser)
-3. `npx wrangler kv namespace create SUBS`, then paste the printed namespace id into `push-worker/wrangler.toml` in place of `REPLACE_WITH_KV_NAMESPACE_ID`. The id is not a secret, so committing it is fine.
+3. Done. KV namespace `SUBS` id `c9d7eb7c148346cf9459cb19c375c86e` is in `push-worker/wrangler.toml`. The id is not a secret.
 4. `npx web-push generate-vapid-keys --json` → `publicKey` and `privateKey`. Keep them out of the repo.
 5. Set the 4 Worker secrets (each prompts for the value):
    ```
@@ -134,13 +134,13 @@ Teja needs a free Cloudflare account. **`wrangler login` opens a browser, so Tej
    npx wrangler secret put VAPID_SUBJECT    # mailto:<contact email>
    npx wrangler secret put NOTIFY_SECRET    # long random string, e.g. openssl rand -base64 32
    ```
-6. `npx wrangler deploy` → note the Worker URL, `https://stock-watch-push.<account>.workers.dev`.
-   - Check: `curl <worker-url>/vapid-public-key` returns a key.
-   - Check: `curl -X POST <worker-url>/notify` without the secret returns 401.
-7. In GitHub, go to the repo's **Settings → Secrets and variables → Actions** and add:
-   - `PUSH_NOTIFY_URL` = the **base** Worker URL (no `/notify`). The script appends `/notify` itself. A value that already ends in `/notify` also works. `push-worker/README.md` says the same thing.
-   - `PUSH_NOTIFY_SECRET` = the same value as the Worker's `NOTIFY_SECRET`.
-8. Set `PUSH_WORKER_URL` at the top of `push-ui.js` to the Worker URL (no trailing slash), and **bump the `?v=`** on the `push-ui.js` script tag in `stock-watch/index.html` (currently `?v=20261213d`). Commit, `git pull --rebase`, push.
+6. Done. Worker URL: `https://stock-watch-push.machinedpens.workers.dev`.
+   - Check: `curl https://stock-watch-push.machinedpens.workers.dev/vapid-public-key` returns a key.
+   - Check: `curl -X POST https://stock-watch-push.machinedpens.workers.dev/notify` without the secret returns 401.
+7. **Still required.** In GitHub, go to the repo's **Settings → Secrets and variables → Actions** and add:
+   - `PUSH_NOTIFY_URL` = `https://stock-watch-push.machinedpens.workers.dev` (the **base** URL, no `/notify`). The script appends `/notify` itself. A value that already ends in `/notify` also works.
+   - `PUSH_NOTIFY_SECRET` = the same value as the Worker's `NOTIFY_SECRET`. Do not commit this value.
+8. Done. `PUSH_WORKER_URL` is set, and the script tag is `push-ui.js?v=20261213e`.
 9. **iPhone test:** on Teja's iPhone, open `/stock-watch/` in Safari → Share → Add to Home Screen → open from the Home Screen → tap 🔔 → pick a maker → **Turn on alerts** (allow) → **Send test alert**. Repeat on desktop Chrome/Android if possible. Try a retailer toggle change and **Turn off alerts** too.
 10. **First Actions run** after the secrets exist: the "Push alerts" step only creates the baseline (`data/push-state.json`) and sends nothing. Its log says `Baseline: marked N existing events as announced; nothing sent.` Alerts start with the **next** run that finds new `new`/`restock` events. Watch that run's log for `Push: N batches, sent …`.
 
