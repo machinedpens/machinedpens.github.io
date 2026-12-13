@@ -3772,8 +3772,8 @@
       "baselined_at": "2026-12-10T20:29:27.644Z",
       "short": "MMM",
       "short_label": "MMM",
-      "changed_at": "2026-12-12T05:15:26.816Z",
-      "in_stock": 23,
+      "changed_at": "2026-12-13T01:15:57.710Z",
+      "in_stock": 22,
       "total": 24,
       "items": [
         {
@@ -3845,16 +3845,6 @@
           },
           "product": "OG1 #375 - Moku-me, Zirconium, Titanium",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj"
-        },
-        {
-          "name": "OG1 #376 - Moku-me, Zirconium",
-          "url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj-y9zge",
-          "price": {
-            "amount": 675,
-            "currency": "USD"
-          },
-          "product": "OG1 #376 - Moku-me, Zirconium",
-          "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj-y9zge"
         },
         {
           "name": "OG1 #380 - Zirconium, Moku-me, Titanium",
@@ -23768,6 +23758,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-matthew-martin-makes-6b00b8fa1c56b330b3a45f05-20261213T011524",
+      "type": "sold_out",
+      "maker_slug": "matthew-martin-makes",
+      "watch_id": "matthew-martin-makes",
+      "product_name": "OG1 #376 - Moku-me, Zirconium",
+      "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj-y9zge",
+      "detected_at": "2026-12-13T01:15:24.987Z",
+      "price": {
+        "amount": 675,
+        "currency": "USD"
+      },
+      "source_url": "https://www.matthewmartinmakes.com/shop",
+      "product": "OG1 #376 - Moku-me, Zirconium"
+    },
     {
       "id": "soldout-karas-pen-co-49073573953636-20261213T004521",
       "type": "sold_out",
