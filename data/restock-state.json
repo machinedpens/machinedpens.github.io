@@ -108770,7 +108770,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T10:31:19.152Z",
+      "checked_at": "2026-12-13T10:46:47.895Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -116553,12 +116553,12 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-side-click-standard-dlc-titanium-819",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:31:37.370Z",
           "qty_ok_at": "2026-12-13T10:31:37.370Z",
           "qty": 4,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "180114": {
           "name": "Tactile Turn Slim Bolt Action Standard - DLC Titanium",
@@ -116572,12 +116572,12 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-slim-bolt-action-standard-dlc-titanium-819",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:31:37.370Z",
           "qty_ok_at": "2026-12-13T10:31:37.370Z",
           "qty": 4,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "180115": {
           "name": "Tactile Turn Bolt Action Standard - DLC Titanium",
@@ -116591,12 +116591,12 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-dlc-titanium-819",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:31:37.370Z",
           "qty_ok_at": "2026-12-13T10:31:37.370Z",
           "qty": 4,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "180116": {
           "name": "Tactile Turn Switch Standard - DLC Titanium",
@@ -116610,12 +116610,12 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-switch-standard-dlc-titanium-819",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:31:37.370Z",
           "qty_ok_at": "2026-12-13T10:31:37.370Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "180127": {
           "name": "Big Idea Design - Lil Sancho Bolt Action Pen - Copper",
@@ -116629,12 +116629,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-lil-sancho-bolt-action-pen-copper-819",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:31:37.370Z",
           "qty_ok_at": "2026-12-13T10:31:37.370Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "180128": {
           "name": "Big Idea Design - Lil Sancho Bolt Action Pen - Brass",
@@ -116648,12 +116648,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-lil-sancho-bolt-action-pen-brass-819",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:31:37.370Z",
           "qty_ok_at": "2026-12-13T10:31:37.370Z",
           "qty": 6,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "180129": {
           "name": "Big Idea Design - Lil Sancho Bolt Action Pen - Machined Raw Titanium",
@@ -116667,12 +116667,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-lil-sancho-bolt-action-pen-machined-raw-titanium-819",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:31:37.370Z",
           "qty_ok_at": "2026-12-13T10:31:37.370Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "180130": {
           "name": "Big Idea Design - Lil Sancho Bolt Action Pen - DLC Black Titanium",
@@ -116686,12 +116686,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-lil-sancho-bolt-action-pen-dlc-black-titanium--819",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:31:37.370Z",
           "qty_ok_at": "2026-12-13T10:31:37.370Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "180131": {
           "name": "Big Idea Design - Lil Sancho Bolt Action Pen - Stonewashed Titanium",
@@ -116706,7 +116706,11 @@
           "listed_at": null,
           "brand": "Big Idea Design",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:47:09.460Z",
+          "qty_ok_at": "2026-12-13T10:47:09.460Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "180274": {
           "name": "Tactile Turn Bolt Action Standard - Titanium - UFO Bolt - Roswell",
@@ -116721,7 +116725,11 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:47:09.460Z",
+          "qty_ok_at": "2026-12-13T10:47:09.460Z",
+          "qty": 15,
+          "qty_variants": 1
         },
         "180275": {
           "name": "Tactile Turn Bolt Action Short - Titanium - UFO Bolt - Roswell",
@@ -116736,7 +116744,11 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:47:09.460Z",
+          "qty_ok_at": "2026-12-13T10:47:09.460Z",
+          "qty": 5,
+          "qty_variants": 1
         },
         "180418": {
           "name": "Marfione Custom Siphon II - Antique Green Ano Titanium - Stonewash Copper Cartridge Tube - Bronze Lever - 401-AGTIBZCP-MCK",
@@ -116781,7 +116793,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:47:09.460Z",
+          "qty_ok_at": "2026-12-13T10:47:09.460Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181785": {
           "name": "Nottingham Tactical TiButton Titanium Parker - Right Hand Single Lock - Black Cherry Cerakote",
@@ -116796,7 +116812,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:47:09.460Z",
+          "qty_ok_at": "2026-12-13T10:47:09.460Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "181786": {
           "name": "Nottingham Tactical TiButton Titanium Parker - Full Carved - Right Hand Single Lock - Distressed FDE & Black Cerakote",
@@ -116811,7 +116831,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:47:09.460Z",
+          "qty_ok_at": "2026-12-13T10:47:09.460Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181787": {
           "name": "Nottingham Tactical TiButton Titanium Parker - Honey Badger - Right Hand Single Lock - Distressed White & Black Cerakote",
@@ -116826,7 +116850,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:47:09.460Z",
+          "qty_ok_at": "2026-12-13T10:47:09.460Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181788": {
           "name": "Nottingham Tactical TiButton Titanium G2 Full Size - Full Carved - Right Hand Single Lock - Distressed FDE & Black Cerakote",
@@ -116841,7 +116869,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:47:09.460Z",
+          "qty_ok_at": "2026-12-13T10:47:09.460Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181789": {
           "name": "Nottingham Tactical TiButton Titanium G2 Full Size - Honey Badger - Right Hand Single Lock - Distressed White & Black Cerakote",
