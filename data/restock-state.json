@@ -108770,7 +108770,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T11:16:10.207Z",
+      "checked_at": "2026-12-13T11:31:16.585Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -117054,12 +117054,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-g2-full-size-straight-flute-with-dots-right-hand-double-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:16:28.791Z",
           "qty_ok_at": "2026-12-13T11:16:28.791Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181799": {
           "name": "Nottingham Tactical TB360 Field Edition Titanium G2 Full Size - Partially Digital - Right Hand Double Lock",
@@ -117073,12 +117073,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-g2-full-size-partially-digital-right-hand-double-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:16:28.791Z",
           "qty_ok_at": "2026-12-13T11:16:28.791Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181800": {
           "name": "Nottingham Tactical TB360 Field Edition Titanium G2 Full Size - Partially Digital - Right Hand Single Lock",
@@ -117107,12 +117107,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-g2-full-size-full-digital-right-hand-single-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:16:28.791Z",
           "qty_ok_at": "2026-12-13T11:16:28.791Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181802": {
           "name": "Nottingham Tactical TB360 Field Edition Titanium G2 Full Size - Full Digital - Right Hand Double Lock",
@@ -117126,12 +117126,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-g2-full-size-full-digital-right-hand-double-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:16:28.791Z",
           "qty_ok_at": "2026-12-13T11:16:28.791Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181803": {
           "name": "Nottingham Tactical TB360 Field Edition Titanium G2 Full Size - Standard - Right Hand Double Lock",
@@ -117145,12 +117145,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-g2-full-size-standard-right-hand-double-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:16:28.791Z",
           "qty_ok_at": "2026-12-13T11:16:28.791Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181804": {
           "name": "Nottingham Tactical TiButton Carbon Fiber G2 Full Size - Smoothie Satin - Right Hand Single Lock",
@@ -117164,12 +117164,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-g2-full-size-smoothie-satin-right-hand-single-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:16:28.791Z",
           "qty_ok_at": "2026-12-13T11:16:28.791Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181805": {
           "name": "Nottingham Tactical TiButton Carbon Fiber G2 Full Size - Smoothie Matte - Right Hand Single Lock",
@@ -117183,12 +117183,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-g2-full-size-smoothie-matte-right-hand-single-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:16:28.791Z",
           "qty_ok_at": "2026-12-13T11:16:28.791Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181806": {
           "name": "Nottingham Tactical TiButton Carbon Fiber G2 Full Size - Smoothie Matte - Right Hand Double Lock",
@@ -117202,12 +117202,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-g2-full-size-smoothie-matte-right-hand-double-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:16:28.791Z",
           "qty_ok_at": "2026-12-13T11:16:28.791Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181807": {
           "name": "Nottingham Tactical TiButton Carbon Fiber Parker - Smoothie Matte - Right Hand Single Lock",
@@ -117222,7 +117222,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:31:34.919Z",
+          "qty_ok_at": "2026-12-13T11:31:34.919Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "181808": {
           "name": "Nottingham Tactical TiButton Carbon Fiber Parker - Smoothie Satin - Right Hand Single Lock",
@@ -117237,7 +117241,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:31:34.919Z",
+          "qty_ok_at": "2026-12-13T11:31:34.919Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181809": {
           "name": "Nottingham Tactical TiButton Carbon Fiber Parker - Smoothie Satin - Right Hand Double Lock",
@@ -117252,7 +117260,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:31:34.919Z",
+          "qty_ok_at": "2026-12-13T11:31:34.919Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "181810": {
           "name": "Nottingham Tactical TiButton Dark Titanium G2 Full Size - Full Digital - Right Hand Single Lock - Full Build",
@@ -117267,7 +117279,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:31:34.919Z",
+          "qty_ok_at": "2026-12-13T11:31:34.919Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181811": {
           "name": "Nottingham Tactical TiButton Dark Titanium Parker - Standard - Right Hand Double Lock - Full Build - Finger Print Machined Clip #803",
@@ -117282,7 +117298,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:31:34.919Z",
+          "qty_ok_at": "2026-12-13T11:31:34.919Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181812": {
           "name": "Nottingham Tactical TiButton Mokuti G2 Full Size - Full Digital - Right Hand Single Lock - Full Build",
@@ -117342,7 +117362,11 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:31:34.919Z",
+          "qty_ok_at": "2026-12-13T11:31:34.919Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "181916": {
           "name": "Tactile Turn Slim Switch Pen - Standard - Machined Titanium",
@@ -117357,7 +117381,11 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:31:34.919Z",
+          "qty_ok_at": "2026-12-13T11:31:34.919Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "182131": {
           "name": "Fellhoelter G2 TiBolt Pen - Stonewash Sterile Titanium",
@@ -117372,7 +117400,11 @@
           "listed_at": null,
           "brand": "Fellhoelter Pens",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:31:34.919Z",
+          "qty_ok_at": "2026-12-13T11:31:34.919Z",
+          "qty": 4,
+          "qty_variants": 1
         },
         "182132": {
           "name": "Fellhoelter G2 TiBolt Pen - Stonewash Celtic Titanium",
