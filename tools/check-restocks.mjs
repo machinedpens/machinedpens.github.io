@@ -611,6 +611,7 @@ async function main() {
     const detectedAt = checkedAt;
     const detectedAtCompact = compactDateISO(now);
 
+    const shopifyHandles = new Map();
     const products = {};
     let inStockCount = 0;
     const excludedIds = new Set();
@@ -676,6 +677,7 @@ async function main() {
           const productRecord = { name, url, available, price, product: productTitle, product_url: url, listed_at: listedAt };
           if (watch.retailer && brand) productRecord.brand = brand;
           products[productId] = productRecord;
+          if (watch.shopify_qty === true && handle) shopifyHandles.set(productId, handle);
           if (available) inStockCount++;
         }
       }
@@ -755,6 +757,47 @@ async function main() {
         }
         products[productId] = productRecord;
         if (available) inStockCount++;
+      }
+    }
+
+    // Shopify exact quantities (opt-in via watch.shopify_qty): one /products/<handle>.js per in-stock product.
+    // Failures here never fail the watch and never change availability or events.
+    if (method === 'shopify-collection' && watch.shopify_qty === true && shopifyHandles.size > 0) {
+      const origin = new URL(watch.check.url).origin;
+      const handles = [];
+      const seenHandles = new Set();
+      for (const [pid, h] of shopifyHandles) {
+        if (products[pid]?.available === true && !seenHandles.has(h)) {
+          seenHandles.add(h);
+          handles.push(h);
+        }
+      }
+      let consecutiveFailures = 0;
+      for (let i = 0; i < handles.length; i++) {
+        if (consecutiveFailures >= 3) break;
+        if (i > 0) await sleep(250);
+        let pj;
+        try {
+          pj = await fetchWithTimeout(`${origin}/products/${encodeURIComponent(handles[i])}.js`);
+        } catch (e) {
+          consecutiveFailures++;
+          continue;
+        }
+        if (!Array.isArray(pj?.variants)) {
+          consecutiveFailures++;
+          continue;
+        }
+        consecutiveFailures = 0;
+        for (const v of pj.variants) {
+          const rec = products[String(v.id)];
+          if (!rec || rec.available !== true) continue;
+          if (shopifyHandles.get(String(v.id)) !== handles[i]) continue;
+          const q = v.inventory_quantity;
+          if (v.inventory_management && v.inventory_policy !== 'continue' && Number.isInteger(q) && q > 0) {
+            rec.qty = q;
+            rec.qty_variants = 1;
+          }
+        }
       }
     }
 

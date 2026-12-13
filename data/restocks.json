@@ -138,7 +138,8 @@
         "pencil",
         "acs.",
         "wallet"
-      ]
+      ],
+      "shopify_qty": true
     },
     {
       "id": "modern-fuel",
@@ -331,7 +332,8 @@
         "silicone seals",
         "replacement pin",
         "replacement parts"
-      ]
+      ],
+      "shopify_qty": true
     },
     {
       "id": "prometheus-writes",
@@ -345,7 +347,8 @@
       },
       "how": "Shopify collection products.json for the Alpha Executive Pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars.",
       "short": "PL",
-      "short_label": "PL"
+      "short_label": "PL",
+      "shopify_qty": true
     },
     {
       "id": "machinewise",
@@ -419,7 +422,8 @@
       },
       "how": "Shopify collection products.json for the saga-inventory collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars. allow_empty treats an empty store/collection as 0 in stock instead of an error.",
       "short": "GRI",
-      "short_label": "GRI"
+      "short_label": "GRI",
+      "shopify_qty": true
     },
     {
       "id": "confounded-machine",
@@ -552,7 +556,8 @@
       "exclude_types": [
         "gift card",
         "pen cleaning tool"
-      ]
+      ],
+      "shopify_qty": true
     },
     {
       "id": "big-idea-design",
@@ -571,7 +576,8 @@
         "clip",
         "sleeve",
         "pencil"
-      ]
+      ],
+      "shopify_qty": true
     },
     {
       "id": "spoke-design",
@@ -659,7 +665,8 @@
       },
       "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
       "short": "SMW",
-      "short_label": "SMW"
+      "short_label": "SMW",
+      "shopify_qty": true
     },
     {
       "id": "seguin",
@@ -2619,7 +2626,9 @@
             "currency": "USD"
           },
           "product": "Field Pen | Bolt",
-          "product_url": "https://www.machine-era.com/products/bolt"
+          "product_url": "https://www.machine-era.com/products/bolt",
+          "qty": 43,
+          "qty_variants": 1
         },
         {
           "name": "Fountain Kit | Stainless Steel",
@@ -2629,7 +2638,9 @@
             "currency": "USD"
           },
           "product": "Fountain Kit | Stainless Steel",
-          "product_url": "https://www.machine-era.com/products/fountain-kit-stainless-steel"
+          "product_url": "https://www.machine-era.com/products/fountain-kit-stainless-steel",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Machine Era Pen | Original Brass – Brass",
@@ -2639,7 +2650,9 @@
             "currency": "USD"
           },
           "product": "Machine Era Pen | Original Brass",
-          "product_url": "https://www.machine-era.com/products/machine-era-pen-solid-brass"
+          "product_url": "https://www.machine-era.com/products/machine-era-pen-solid-brass",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Machine Era Pen | Stainless Steel – Stainless Steel | 0.7",
@@ -2649,7 +2662,9 @@
             "currency": "USD"
           },
           "product": "Machine Era Pen | Stainless Steel",
-          "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel"
+          "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "Original Brass 10 Pack",
@@ -2659,7 +2674,9 @@
             "currency": "USD"
           },
           "product": "Original Brass 10 Pack",
-          "product_url": "https://www.machine-era.com/products/original-brass-10-pack"
+          "product_url": "https://www.machine-era.com/products/original-brass-10-pack",
+          "qty": 14,
+          "qty_variants": 1
         }
       ]
     },
@@ -4729,7 +4746,9 @@
             "currency": "USD"
           },
           "product": "BOLT Retractable Nib Fountain Pen - Black Aluminum",
-          "product_url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum"
+          "product_url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "BOLT Retractable Nib Fountain Pen - Black Aluminum – Fine (F)",
@@ -4739,7 +4758,9 @@
             "currency": "USD"
           },
           "product": "BOLT Retractable Nib Fountain Pen - Black Aluminum",
-          "product_url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum"
+          "product_url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "BOLT Retractable Nib Fountain Pen - Black Aluminum – Medium (M)",
@@ -4749,7 +4770,9 @@
             "currency": "USD"
           },
           "product": "BOLT Retractable Nib Fountain Pen - Black Aluminum",
-          "product_url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum"
+          "product_url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "BOLT Retractable Nib Fountain Pen - Titanium – Extra Fine (EF)",
@@ -4759,7 +4782,9 @@
             "currency": "USD"
           },
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
-          "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium"
+          "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "BOLT Retractable Nib Fountain Pen - Titanium – Fine (F)",
@@ -4769,7 +4794,9 @@
             "currency": "USD"
           },
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
-          "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium"
+          "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "BOLT Retractable Nib Fountain Pen - Titanium – Medium (M)",
@@ -4779,7 +4806,9 @@
             "currency": "USD"
           },
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
-          "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium"
+          "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "UNO D1 Minimalist Pen - Multiple Colors – Black",
@@ -4789,7 +4818,9 @@
             "currency": "USD"
           },
           "product": "UNO D1 Minimalist Pen - Multiple Colors",
-          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy"
+          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "UNO D1 Minimalist Pen - Multiple Colors – Gold",
@@ -4799,7 +4830,9 @@
             "currency": "USD"
           },
           "product": "UNO D1 Minimalist Pen - Multiple Colors",
-          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy"
+          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "UNO D1 Minimalist Pen - Multiple Colors – Red",
@@ -4809,7 +4842,9 @@
             "currency": "USD"
           },
           "product": "UNO D1 Minimalist Pen - Multiple Colors",
-          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy"
+          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "UNO D1 Minimalist Pen - Multiple Colors – Rose Gold",
@@ -4819,7 +4854,9 @@
             "currency": "USD"
           },
           "product": "UNO D1 Minimalist Pen - Multiple Colors",
-          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy"
+          "product_url": "https://www.ensso.com/products/uno-minimalist-pen-red-aluminum-copy",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "UNO Minimalist Pen - Natural Aluminum - Limited Edition",
@@ -4829,7 +4866,9 @@
             "currency": "USD"
           },
           "product": "UNO Minimalist Pen - Natural Aluminum - Limited Edition",
-          "product_url": "https://www.ensso.com/products/pen-uno-raw-aluminum-minimalist-pen"
+          "product_url": "https://www.ensso.com/products/pen-uno-raw-aluminum-minimalist-pen",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "UNO XL Minimalist Pen For HI-TEC-C - Titanium",
@@ -4839,7 +4878,9 @@
             "currency": "USD"
           },
           "product": "UNO XL Minimalist Pen For HI-TEC-C - Titanium",
-          "product_url": "https://www.ensso.com/products/uno-xl-minimalist-pen-for-hi-tec-c-titanium"
+          "product_url": "https://www.ensso.com/products/uno-xl-minimalist-pen-for-hi-tec-c-titanium",
+          "qty": 28,
+          "qty_variants": 1
         },
         {
           "name": "XS Minimalist Pocket Fountain Pen - Titanium – Broad (B) - Black Lacquered Steel",
@@ -4849,7 +4890,9 @@
             "currency": "USD"
           },
           "product": "XS Minimalist Pocket Fountain Pen - Titanium",
-          "product_url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium"
+          "product_url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "XS Minimalist Pocket Fountain Pen - Titanium – Fine (F) - Black Lacquered Steel",
@@ -4859,7 +4902,9 @@
             "currency": "USD"
           },
           "product": "XS Minimalist Pocket Fountain Pen - Titanium",
-          "product_url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium"
+          "product_url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "XS Minimalist Pocket Fountain Pen - Titanium – Medium (M) - Black Lacquered Steel",
@@ -4869,7 +4914,9 @@
             "currency": "USD"
           },
           "product": "XS Minimalist Pocket Fountain Pen - Titanium",
-          "product_url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium"
+          "product_url": "https://www.ensso.com/products/xs-minimalist-pocket-fountain-pen-titanium",
+          "qty": 7,
+          "qty_variants": 1
         }
       ]
     },
@@ -4893,7 +4940,9 @@
             "currency": "USD"
           },
           "product": "Alpha Bamboo Fountain Pen",
-          "product_url": "https://darksucks.com/products/alpha-pen-en-bamboo-se"
+          "product_url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
+          "qty": 40,
+          "qty_variants": 1
         },
         {
           "name": "Alpha Bamboo Fountain Pen – Copper",
@@ -4903,7 +4952,9 @@
             "currency": "USD"
           },
           "product": "Alpha Bamboo Fountain Pen",
-          "product_url": "https://darksucks.com/products/alpha-pen-en-bamboo-se"
+          "product_url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Alpha Executive Pens – (v2) 6/4 Titanium (Raw)",
@@ -4913,7 +4964,9 @@
             "currency": "USD"
           },
           "product": "Alpha Executive Pens",
-          "product_url": "https://darksucks.com/products/alpha-pen-ti"
+          "product_url": "https://darksucks.com/products/alpha-pen-ti",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Alpha Executive Pens – (v2) Elecroless Nickel",
@@ -4923,7 +4976,9 @@
             "currency": "USD"
           },
           "product": "Alpha Executive Pens",
-          "product_url": "https://darksucks.com/products/alpha-pen-ti"
+          "product_url": "https://darksucks.com/products/alpha-pen-ti",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Alpha Executive Pens – Solid Brass",
@@ -4933,7 +4988,9 @@
             "currency": "USD"
           },
           "product": "Alpha Executive Pens",
-          "product_url": "https://darksucks.com/products/alpha-pen-ti"
+          "product_url": "https://darksucks.com/products/alpha-pen-ti",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Alpha pen special edition – Alpha Fountain Pen (Velvet EN)",
@@ -4943,7 +5000,9 @@
             "currency": "USD"
           },
           "product": "Alpha pen special edition",
-          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens"
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Alpha pen special edition – Alpha Fountain Pen (Vintage Brass)",
@@ -4953,7 +5012,9 @@
             "currency": "USD"
           },
           "product": "Alpha pen special edition",
-          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens"
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Alpha pen special edition – Alpha Pen (Ultem)",
@@ -4963,7 +5024,9 @@
             "currency": "USD"
           },
           "product": "Alpha pen special edition",
-          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens"
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Alpha pen special edition – Protocol Droid",
@@ -4973,7 +5036,9 @@
             "currency": "USD"
           },
           "product": "Alpha pen special edition",
-          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens"
+          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Prometheus Fridge Pen",
@@ -4983,7 +5048,9 @@
             "currency": "USD"
           },
           "product": "Prometheus Fridge Pen",
-          "product_url": "https://darksucks.com/products/prometheus-fridge-pen"
+          "product_url": "https://darksucks.com/products/prometheus-fridge-pen",
+          "qty": 29,
+          "qty_variants": 1
         },
         {
           "name": "Sigma Clicky Pen – Electroless Nickel",
@@ -4993,7 +5060,9 @@
             "currency": "USD"
           },
           "product": "Sigma Clicky Pen",
-          "product_url": "https://darksucks.com/products/sigma-clicky-pens"
+          "product_url": "https://darksucks.com/products/sigma-clicky-pens",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Sigma Clicky Pen – Raw Titanium",
@@ -5003,7 +5072,9 @@
             "currency": "USD"
           },
           "product": "Sigma Clicky Pen",
-          "product_url": "https://darksucks.com/products/sigma-clicky-pens"
+          "product_url": "https://darksucks.com/products/sigma-clicky-pens",
+          "qty": 20,
+          "qty_variants": 1
         },
         {
           "name": "Sigma Clicky Special Edition – Ti Burgess",
@@ -5013,7 +5084,9 @@
             "currency": "USD"
           },
           "product": "Sigma Clicky Special Edition",
-          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition"
+          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Sigma Clicky Special Edition – Ti Neon Nights",
@@ -5023,7 +5096,9 @@
             "currency": "USD"
           },
           "product": "Sigma Clicky Special Edition",
-          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition"
+          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Sigma Clicky Special Edition – Ti Sunset Blvd",
@@ -5033,7 +5108,9 @@
             "currency": "USD"
           },
           "product": "Sigma Clicky Special Edition",
-          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition"
+          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Sigma Clicky Special Edition – Ultem",
@@ -5043,7 +5120,9 @@
             "currency": "USD"
           },
           "product": "Sigma Clicky Special Edition",
-          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition"
+          "product_url": "https://darksucks.com/products/sigma-clicky-special-edition",
+          "qty": 45,
+          "qty_variants": 1
         }
       ]
     },
@@ -8513,7 +8592,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Apple Cider Full Sized",
@@ -8523,7 +8604,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Autumn Origins Full Sized",
@@ -8533,7 +8616,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 14,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Bismuth Crystal Full Sized",
@@ -8543,7 +8628,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Black Anodized Full Sized",
@@ -8553,7 +8640,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 17,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Bubblegum Full Sized",
@@ -8563,7 +8652,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Cherry Barb Full Sized",
@@ -8573,7 +8664,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Eventful Horizon Full Sized",
@@ -8583,7 +8676,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Fedex Confetti Full Sized",
@@ -8593,7 +8688,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Fierce Glacier Full Sized",
@@ -8603,7 +8700,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Figure on the Ice Full Sized",
@@ -8613,7 +8712,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Indigo Inkblot Full Sized",
@@ -8623,7 +8724,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Into Thin Air Full Sized",
@@ -8633,7 +8736,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – July Inkblot Full Sized",
@@ -8643,7 +8748,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 18,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Lilac Attack Full Sized",
@@ -8653,7 +8760,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 18,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Limoncello Full Sized",
@@ -8663,7 +8772,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 13,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Liza Frunk Full Sized",
@@ -8673,7 +8784,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Mondrian Full Sized",
@@ -8683,7 +8796,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 20,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Orchid Gravel Full Sized",
@@ -8693,7 +8808,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 12,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Pinkwash Full Sized",
@@ -8703,7 +8820,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Purple Stuff Full Sized",
@@ -8713,7 +8832,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Rainbow Gravel Full Sized",
@@ -8723,7 +8844,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Rainbow Ink Full Sized",
@@ -8733,7 +8856,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Rainbow Scratchboard Full Sized",
@@ -8743,7 +8868,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Rorschach Full Sized",
@@ -8753,7 +8880,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Spiaggia Rosa Full Sized",
@@ -8763,7 +8892,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Surfstyle Full Sized",
@@ -8773,7 +8904,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Tragic Kingdom Full Sized",
@@ -8783,7 +8916,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Trapper Keeper Full Sized",
@@ -8793,7 +8928,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Tribal Grimace Full Sized",
@@ -8803,7 +8940,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Turquoise Gravel Full Sized",
@@ -8813,7 +8952,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Valentine Nebula Full Sized",
@@ -8823,7 +8964,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Watercolor Scarf Full Sized",
@@ -8833,7 +8976,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Wired Barb Full Sized",
@@ -8843,7 +8988,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 13,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Full Sized\" Fountain Pen – Yikes Full Sized",
@@ -8853,7 +9000,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
+          "qty": 18,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Anodized Silver",
@@ -8863,7 +9012,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 19,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Apple Cider",
@@ -8873,7 +9024,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Artifact",
@@ -8883,7 +9036,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Autumn Origins",
@@ -8893,7 +9048,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 19,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Bizmuth Crystal",
@@ -8903,7 +9060,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 18,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Blue Silver Fade",
@@ -8913,7 +9072,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Fall Feelings",
@@ -8923,7 +9084,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Golden Smoke",
@@ -8933,7 +9096,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Grey Matter",
@@ -8943,7 +9108,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – HyperColor",
@@ -8953,7 +9120,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Icey Smoke",
@@ -8963,7 +9132,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Lizard Skin",
@@ -8973,7 +9144,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Pink Smoke",
@@ -8983,7 +9156,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Plein Air",
@@ -8993,7 +9168,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Polaris",
@@ -9003,7 +9180,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 14,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Racing Green Splash",
@@ -9013,7 +9192,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 11,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Red Light Green Light",
@@ -9023,7 +9204,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Regal Splash",
@@ -9033,7 +9216,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Rorschach",
@@ -9043,7 +9228,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Saffron Cement",
@@ -9053,7 +9240,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Trapper Keeper",
@@ -9063,7 +9252,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Fountain Pen – Yikes",
@@ -9073,7 +9264,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+          "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+          "qty": 22,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum \"Pocket Six\" Inkball Pen – Faceted Jet Black Anodized Aluminum",
@@ -9093,7 +9286,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 12,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Algal Faceted",
@@ -9103,7 +9298,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 18,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Anodized Black Faceted",
@@ -9113,7 +9310,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 45,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Anodized Silver Faceted",
@@ -9123,7 +9322,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 48,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Apple Cider Faceted",
@@ -9133,7 +9334,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 14,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Aurora Faceted",
@@ -9143,7 +9346,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Autumn Origins Faceted",
@@ -9153,7 +9358,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 14,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Azure Twilight Faceted",
@@ -9163,7 +9370,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Black Cherry Faceted",
@@ -9173,7 +9382,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 12,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Bluebell Faceted",
@@ -9183,7 +9394,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Citrus Faceted",
@@ -9193,7 +9406,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Coneflower Mesh Faceted",
@@ -9203,7 +9418,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Confetti Disco Faceted",
@@ -9213,7 +9430,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Congratulations! Faceted",
@@ -9223,7 +9442,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 18,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Creamsicle Faceted",
@@ -9233,7 +9454,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 14,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Festival Faceted",
@@ -9243,7 +9466,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Fierce Glacier Faceted",
@@ -9253,7 +9478,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 18,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Gold Dégradé Faceted",
@@ -9263,7 +9490,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 17,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Honeycomb Faceted",
@@ -9273,7 +9502,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Lava Lamp Faceted",
@@ -9283,7 +9514,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Lilac Attack Faceted",
@@ -9293,7 +9526,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 17,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Lizard Skin Faceted",
@@ -9303,7 +9538,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Mariana Trench Faceted",
@@ -9313,7 +9550,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 36,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Midnight Flamingo Faceted",
@@ -9323,7 +9562,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Oracle Faceted",
@@ -9333,7 +9574,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 14,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Outer Banks Faceted",
@@ -9343,7 +9586,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 18,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Oxide Faceted",
@@ -9353,7 +9598,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 13,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Pillars of Creation Faceted",
@@ -9363,7 +9610,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Red Dwarf Faceted",
@@ -9373,7 +9622,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Redshift Faceted",
@@ -9383,7 +9634,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Regalia Faceted",
@@ -9393,7 +9646,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Roman Candle Faceted",
@@ -9403,7 +9658,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 16,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Rorschach Faceted",
@@ -9413,7 +9670,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Saint Jazz Faceted",
@@ -9423,7 +9682,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Silver Sky Faceted",
@@ -9433,7 +9694,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 13,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Spiaggia Rosa Faceted",
@@ -9443,7 +9706,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Spritzer Faceted",
@@ -9453,7 +9718,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Sub Zero Faceted",
@@ -9463,7 +9730,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Synthwave: the Sequel Faceted",
@@ -9473,7 +9742,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Teal Ombre Faceted",
@@ -9483,7 +9754,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Ticker Tape Faceted",
@@ -9493,7 +9766,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 17,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Trapper Keeper Faceted",
@@ -9503,7 +9778,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 19,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Wavelength Faceted",
@@ -9513,7 +9790,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Yikes Faceted",
@@ -9523,7 +9802,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 20,
+          "qty_variants": 1
         },
         {
           "name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Zinc Ink Faceted",
@@ -9533,7 +9814,9 @@
             "currency": "USD"
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six"
+          "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Engineered Plastics \"Full Sized\" Fountain Pen - Ultem/Peek/Black Ultem – Black Ultem",
@@ -9563,7 +9846,9 @@
             "currency": "USD"
           },
           "product": "Engineered Plastics \"Full Sized\" Fountain Pen - Ultem/Peek/Black Ultem",
-          "product_url": "https://www.schondsgn.com/products/engineered-plastics"
+          "product_url": "https://www.schondsgn.com/products/engineered-plastics",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Engineered Plastics \"Full Sized\" Fountain Pen - Ultem/Peek/Black Ultem – Spiral Black Ultem - Straight Wall",
@@ -9593,7 +9878,9 @@
             "currency": "USD"
           },
           "product": "Engineered Plastics \"Full Sized\" Fountain Pen - Ultem/Peek/Black Ultem",
-          "product_url": "https://www.schondsgn.com/products/engineered-plastics"
+          "product_url": "https://www.schondsgn.com/products/engineered-plastics",
+          "qty": 16,
+          "qty_variants": 1
         },
         {
           "name": "Engineered Plastics \"Full Sized\" Inkball Pen - Ultem/Peek/Black Ultem – Black Ultem",
@@ -9603,7 +9890,9 @@
             "currency": "USD"
           },
           "product": "Engineered Plastics \"Full Sized\" Inkball Pen - Ultem/Peek/Black Ultem",
-          "product_url": "https://www.schondsgn.com/products/inkball-vers-pocket-engineered-plastics-ultem-peek-black-ultem"
+          "product_url": "https://www.schondsgn.com/products/inkball-vers-pocket-engineered-plastics-ultem-peek-black-ultem",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Engineered Plastics \"Full Sized\" Inkball Pen - Ultem/Peek/Black Ultem – Natural Ultem",
@@ -9653,7 +9942,9 @@
             "currency": "USD"
           },
           "product": "Engineered Plastics \"Smoltem\" Pocket Fountain Pen - Ultem/Peek/Black Ultem",
-          "product_url": "https://www.schondsgn.com/products/mini-engineered-plastics"
+          "product_url": "https://www.schondsgn.com/products/mini-engineered-plastics",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Engineered Plastics \"Smoltem\" Pocket Inkball Pen - Ultem/Peek/Black Ultem – Black Ultem",
@@ -9683,7 +9974,9 @@
             "currency": "USD"
           },
           "product": "Engineered Plastics \"Smoltem\" Pocket Inkball Pen - Ultem/Peek/Black Ultem",
-          "product_url": "https://www.schondsgn.com/products/inkball-vers-engineered-plastics-pocket-ultem-peek-black-ultem"
+          "product_url": "https://www.schondsgn.com/products/inkball-vers-engineered-plastics-pocket-ultem-peek-black-ultem",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Faceted Titanium Shell Fountain Pen – Titanium Shell Pen -12",
@@ -9693,7 +9986,9 @@
             "currency": "USD"
           },
           "product": "Faceted Titanium Shell Fountain Pen",
-          "product_url": "https://www.schondsgn.com/products/faceted-titanium-shell-fountain-pen"
+          "product_url": "https://www.schondsgn.com/products/faceted-titanium-shell-fountain-pen",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Solid Brass and Faceted Brass \"Pocket Six\" Fountain Pen – Faceted Brass w/ Curved Grip",
@@ -9823,7 +10118,9 @@
             "currency": "USD"
           },
           "product": "Spare Cartridges for the Machined Pen V2 Ballpoint",
-          "product_url": "https://www.schondsgn.com/products/spare-cartridges-for-the-v2-anniversary-ballpoint"
+          "product_url": "https://www.schondsgn.com/products/spare-cartridges-for-the-v2-anniversary-ballpoint",
+          "qty": 14,
+          "qty_variants": 1
         },
         {
           "name": "Spare Cartridges for the Machined Pen V2 Ballpoint – Blue Easy Flow 9000 from Schmidt",
@@ -9833,7 +10130,9 @@
             "currency": "USD"
           },
           "product": "Spare Cartridges for the Machined Pen V2 Ballpoint",
-          "product_url": "https://www.schondsgn.com/products/spare-cartridges-for-the-v2-anniversary-ballpoint"
+          "product_url": "https://www.schondsgn.com/products/spare-cartridges-for-the-v2-anniversary-ballpoint",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Spare Ink Cartridges for Fountain Pen and Inkballs – 6 Pack of Document Black",
@@ -9843,7 +10142,9 @@
             "currency": "USD"
           },
           "product": "Spare Ink Cartridges for Fountain Pen and Inkballs",
-          "product_url": "https://www.schondsgn.com/products/spare-ink-cartridges-for-fountain-pen-and-rollerballs"
+          "product_url": "https://www.schondsgn.com/products/spare-ink-cartridges-for-fountain-pen-and-rollerballs",
+          "qty": 49,
+          "qty_variants": 1
         },
         {
           "name": "Spare Ink Cartridges for Fountain Pen and Inkballs – 6 Pack of Document Blue",
@@ -9853,7 +10154,9 @@
             "currency": "USD"
           },
           "product": "Spare Ink Cartridges for Fountain Pen and Inkballs",
-          "product_url": "https://www.schondsgn.com/products/spare-ink-cartridges-for-fountain-pen-and-rollerballs"
+          "product_url": "https://www.schondsgn.com/products/spare-ink-cartridges-for-fountain-pen-and-rollerballs",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Spare Ink Cartridges for Fountain Pen and Inkballs – Empty Cartridges- 6 qty",
@@ -10003,7 +10306,9 @@
             "currency": "USD"
           },
           "product": "The Machined Pen V2",
-          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition"
+          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "The Machined Pen V2 – Anodized Aluminum - Autumn Origins",
@@ -10013,7 +10318,9 @@
             "currency": "USD"
           },
           "product": "The Machined Pen V2",
-          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition"
+          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "The Machined Pen V2 – Anodized Aluminum - Blue Galaxy",
@@ -10023,7 +10330,9 @@
             "currency": "USD"
           },
           "product": "The Machined Pen V2",
-          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition"
+          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "The Machined Pen V2 – Anodized Aluminum - Matte Silver",
@@ -10033,7 +10342,9 @@
             "currency": "USD"
           },
           "product": "The Machined Pen V2",
-          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition"
+          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition",
+          "qty": 20,
+          "qty_variants": 1
         },
         {
           "name": "The Machined Pen V2 – Anodized Aluminum - Polished Black",
@@ -10043,7 +10354,9 @@
             "currency": "USD"
           },
           "product": "The Machined Pen V2",
-          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition"
+          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition",
+          "qty": 23,
+          "qty_variants": 1
         },
         {
           "name": "The Machined Pen V2 – Anodized Aluminum - Polished Silver",
@@ -10053,7 +10366,9 @@
             "currency": "USD"
           },
           "product": "The Machined Pen V2",
-          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition"
+          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition",
+          "qty": 28,
+          "qty_variants": 1
         },
         {
           "name": "The Machined Pen V2 – Anodized Aluminum - Purple Snowstorm",
@@ -10063,7 +10378,9 @@
             "currency": "USD"
           },
           "product": "The Machined Pen V2",
-          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition"
+          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition",
+          "qty": 17,
+          "qty_variants": 1
         },
         {
           "name": "The Machined Pen V2 – Anodized Aluminum - Redshift",
@@ -10073,7 +10390,9 @@
             "currency": "USD"
           },
           "product": "The Machined Pen V2",
-          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition"
+          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "The Machined Pen V2 – Anodized Aluminum - Rorschach",
@@ -10083,7 +10402,9 @@
             "currency": "USD"
           },
           "product": "The Machined Pen V2",
-          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition"
+          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "The Machined Pen V2 – Anodized Aluminum - Saffron Cement",
@@ -10093,7 +10414,9 @@
             "currency": "USD"
           },
           "product": "The Machined Pen V2",
-          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition"
+          "product_url": "https://www.schondsgn.com/products/the-machined-pen-v2-the-anniversary-edition",
+          "qty": 12,
+          "qty_variants": 1
         },
         {
           "name": "The Machined Pen V2 – Polished Brass",
@@ -10373,7 +10696,9 @@
             "currency": "USD"
           },
           "product": "The Original Classic Machined Pen",
-          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen"
+          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "The Original Classic Machined Pen – Garnet / No Clip",
@@ -10383,7 +10708,9 @@
             "currency": "USD"
           },
           "product": "The Original Classic Machined Pen",
-          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen"
+          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "The Original Classic Machined Pen – Hornet / No Clip",
@@ -10393,7 +10720,9 @@
             "currency": "USD"
           },
           "product": "The Original Classic Machined Pen",
-          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen"
+          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
+          "qty": 20,
+          "qty_variants": 1
         },
         {
           "name": "The Original Classic Machined Pen – Hornet / With Pocket Clip",
@@ -10403,7 +10732,9 @@
             "currency": "USD"
           },
           "product": "The Original Classic Machined Pen",
-          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen"
+          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "The Original Classic Machined Pen – Polished Aluminum / No Clip",
@@ -10413,7 +10744,9 @@
             "currency": "USD"
           },
           "product": "The Original Classic Machined Pen",
-          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen"
+          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "The Original Classic Machined Pen – Red + Yellow + Gray / No Clip",
@@ -10423,7 +10756,9 @@
             "currency": "USD"
           },
           "product": "The Original Classic Machined Pen",
-          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen"
+          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
+          "qty": 25,
+          "qty_variants": 1
         },
         {
           "name": "The Original Classic Machined Pen – Sunspot / No Clip",
@@ -10433,7 +10768,9 @@
             "currency": "USD"
           },
           "product": "The Original Classic Machined Pen",
-          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen"
+          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
+          "qty": 27,
+          "qty_variants": 1
         },
         {
           "name": "The Original Classic Machined Pen – Tumbled Stainless Steel / No Clip",
@@ -10443,7 +10780,9 @@
             "currency": "USD"
           },
           "product": "The Original Classic Machined Pen",
-          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen"
+          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "The Original Classic Machined Pen – Turquoise and Black / No Clip",
@@ -10453,7 +10792,9 @@
             "currency": "USD"
           },
           "product": "The Original Classic Machined Pen",
-          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen"
+          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
+          "qty": 11,
+          "qty_variants": 1
         },
         {
           "name": "The Original Classic Machined Pen – Turquoise and Pink / With Pocket Clip",
@@ -10463,7 +10804,9 @@
             "currency": "USD"
           },
           "product": "The Original Classic Machined Pen",
-          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen"
+          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "The Original Classic Machined Pen – Turquoise and Purple / With Pocket Clip",
@@ -10473,7 +10816,9 @@
             "currency": "USD"
           },
           "product": "The Original Classic Machined Pen",
-          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen"
+          "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
+          "qty": 4,
+          "qty_variants": 1
         }
       ]
     },
@@ -10497,7 +10842,9 @@
             "currency": "USD"
           },
           "product": "Base Line Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Base Line Bolt Action Pen – Titanium - Raw",
@@ -10507,7 +10854,9 @@
             "currency": "USD"
           },
           "product": "Base Line Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Base Line Bolt Action Pen – Titanium - Stonewashed",
@@ -10517,7 +10866,9 @@
             "currency": "USD"
           },
           "product": "Base Line Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Base Line Capped Pen – Brass",
@@ -10527,7 +10878,9 @@
             "currency": "USD"
           },
           "product": "Base Line Capped Pen",
-          "product_url": "https://bigidesign.com/products/base-line-capped-pen"
+          "product_url": "https://bigidesign.com/products/base-line-capped-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Base Line Capped Pen – Copper",
@@ -10537,7 +10890,9 @@
             "currency": "USD"
           },
           "product": "Base Line Capped Pen",
-          "product_url": "https://bigidesign.com/products/base-line-capped-pen"
+          "product_url": "https://bigidesign.com/products/base-line-capped-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Base Line Capped Pen – Titanium - DLC Black",
@@ -10547,7 +10902,9 @@
             "currency": "USD"
           },
           "product": "Base Line Capped Pen",
-          "product_url": "https://bigidesign.com/products/base-line-capped-pen"
+          "product_url": "https://bigidesign.com/products/base-line-capped-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Base Line Capped Pen – Titanium - Raw",
@@ -10557,7 +10914,9 @@
             "currency": "USD"
           },
           "product": "Base Line Capped Pen",
-          "product_url": "https://bigidesign.com/products/base-line-capped-pen"
+          "product_url": "https://bigidesign.com/products/base-line-capped-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Base Line Capped Pen – Titanium - Stonewashed",
@@ -10567,7 +10926,9 @@
             "currency": "USD"
           },
           "product": "Base Line Capped Pen",
-          "product_url": "https://bigidesign.com/products/base-line-capped-pen"
+          "product_url": "https://bigidesign.com/products/base-line-capped-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Bolt Action Multi Pen – Brass",
@@ -10637,7 +10998,9 @@
             "currency": "USD"
           },
           "product": "Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Bolt Action Pen – Titanium DLC Black",
@@ -10647,7 +11010,9 @@
             "currency": "USD"
           },
           "product": "Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Bolt Action Pen – Titanium Raw",
@@ -10657,7 +11022,9 @@
             "currency": "USD"
           },
           "product": "Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Bolt Action Pen – Titanium Stonewashed",
@@ -10667,7 +11034,9 @@
             "currency": "USD"
           },
           "product": "Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Click EDC Pen – Brass (Yellow Tone)",
@@ -10677,7 +11046,9 @@
             "currency": "USD"
           },
           "product": "Click EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-click-edc-pen"
+          "product_url": "https://bigidesign.com/products/ti-click-edc-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Click EDC Pen – Copper (Red Tone)",
@@ -10687,7 +11058,9 @@
             "currency": "USD"
           },
           "product": "Click EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-click-edc-pen"
+          "product_url": "https://bigidesign.com/products/ti-click-edc-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Click EDC Pen – Machined Raw",
@@ -10697,7 +11070,9 @@
             "currency": "USD"
           },
           "product": "Click EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-click-edc-pen"
+          "product_url": "https://bigidesign.com/products/ti-click-edc-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Click EDC Pen – Midnight Black",
@@ -10707,7 +11082,9 @@
             "currency": "USD"
           },
           "product": "Click EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-click-edc-pen"
+          "product_url": "https://bigidesign.com/products/ti-click-edc-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Click EDC Pen – Stonewashed",
@@ -10717,7 +11094,9 @@
             "currency": "USD"
           },
           "product": "Click EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-click-edc-pen"
+          "product_url": "https://bigidesign.com/products/ti-click-edc-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Click EDC Pen – Zirconium",
@@ -10727,7 +11106,9 @@
             "currency": "USD"
           },
           "product": "Click EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-click-edc-pen"
+          "product_url": "https://bigidesign.com/products/ti-click-edc-pen",
+          "qty": 34,
+          "qty_variants": 1
         },
         {
           "name": "Dual Side Click Pen – Brass",
@@ -10737,7 +11118,9 @@
             "currency": "USD"
           },
           "product": "Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/dual-side-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Dual Side Click Pen – Copper",
@@ -10747,7 +11130,9 @@
             "currency": "USD"
           },
           "product": "Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/dual-side-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Dual Side Click Pen – Titanium Black",
@@ -10757,7 +11142,9 @@
             "currency": "USD"
           },
           "product": "Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/dual-side-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Dual Side Click Pen – Titanium Raw",
@@ -10767,7 +11154,9 @@
             "currency": "USD"
           },
           "product": "Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/dual-side-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Dual Side Click Pen – Titanium Stonewashed",
@@ -10777,7 +11166,9 @@
             "currency": "USD"
           },
           "product": "Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/dual-side-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Dual Side Click Pen – Zirconium",
@@ -10787,7 +11178,9 @@
             "currency": "USD"
           },
           "product": "Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/dual-side-click-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "Fountain EDC Pen – Brass",
@@ -10797,7 +11190,9 @@
             "currency": "USD"
           },
           "product": "Fountain EDC Pen",
-          "product_url": "https://bigidesign.com/products/fountain-edc"
+          "product_url": "https://bigidesign.com/products/fountain-edc",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Fountain EDC Pen – Copper",
@@ -10807,7 +11202,9 @@
             "currency": "USD"
           },
           "product": "Fountain EDC Pen",
-          "product_url": "https://bigidesign.com/products/fountain-edc"
+          "product_url": "https://bigidesign.com/products/fountain-edc",
+          "qty": 40,
+          "qty_variants": 1
         },
         {
           "name": "Fountain EDC Pen – Titanium DLC Black",
@@ -10817,7 +11214,9 @@
             "currency": "USD"
           },
           "product": "Fountain EDC Pen",
-          "product_url": "https://bigidesign.com/products/fountain-edc"
+          "product_url": "https://bigidesign.com/products/fountain-edc",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Fountain EDC Pen – Titanium Raw",
@@ -10827,7 +11226,9 @@
             "currency": "USD"
           },
           "product": "Fountain EDC Pen",
-          "product_url": "https://bigidesign.com/products/fountain-edc"
+          "product_url": "https://bigidesign.com/products/fountain-edc",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Fountain EDC Pen – Titanium Stonewashed",
@@ -10837,7 +11238,9 @@
             "currency": "USD"
           },
           "product": "Fountain EDC Pen",
-          "product_url": "https://bigidesign.com/products/fountain-edc"
+          "product_url": "https://bigidesign.com/products/fountain-edc",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Fountain EDC Pen – Zirconium",
@@ -10847,7 +11250,9 @@
             "currency": "USD"
           },
           "product": "Fountain EDC Pen",
-          "product_url": "https://bigidesign.com/products/fountain-edc"
+          "product_url": "https://bigidesign.com/products/fountain-edc",
+          "qty": 36,
+          "qty_variants": 1
         },
         {
           "name": "Mini Bolt Action Pen – Titanium DLC Black",
@@ -10857,7 +11262,9 @@
             "currency": "USD"
           },
           "product": "Mini Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/mini-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/mini-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Bolt Action Pen – Titanium Raw",
@@ -10867,7 +11274,9 @@
             "currency": "USD"
           },
           "product": "Mini Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/mini-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/mini-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Bolt Action Pen – Zirconium",
@@ -10877,7 +11286,9 @@
             "currency": "USD"
           },
           "product": "Mini Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/mini-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/mini-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Click Pen – Solid Brass",
@@ -10887,7 +11298,9 @@
             "currency": "USD"
           },
           "product": "Mini Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-click-pens"
+          "product_url": "https://bigidesign.com/products/mini-click-pens",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Click Pen – Solid Copper",
@@ -10897,7 +11310,9 @@
             "currency": "USD"
           },
           "product": "Mini Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-click-pens"
+          "product_url": "https://bigidesign.com/products/mini-click-pens",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Click Pen – Titanium - Black",
@@ -10907,7 +11322,9 @@
             "currency": "USD"
           },
           "product": "Mini Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-click-pens"
+          "product_url": "https://bigidesign.com/products/mini-click-pens",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Click Pen – Titanium - Machined Raw",
@@ -10917,7 +11334,9 @@
             "currency": "USD"
           },
           "product": "Mini Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-click-pens"
+          "product_url": "https://bigidesign.com/products/mini-click-pens",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Click Pen – Titanium - Stonewashed",
@@ -10927,7 +11346,9 @@
             "currency": "USD"
           },
           "product": "Mini Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-click-pens"
+          "product_url": "https://bigidesign.com/products/mini-click-pens",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Click Pen – Zirconium",
@@ -10937,7 +11358,9 @@
             "currency": "USD"
           },
           "product": "Mini Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-click-pens"
+          "product_url": "https://bigidesign.com/products/mini-click-pens",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Dual Side Click Pen – Brass",
@@ -10947,7 +11370,9 @@
             "currency": "USD"
           },
           "product": "Mini Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Dual Side Click Pen – Copper",
@@ -10957,7 +11382,9 @@
             "currency": "USD"
           },
           "product": "Mini Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Dual Side Click Pen – Titanium DLC Black",
@@ -10967,7 +11394,9 @@
             "currency": "USD"
           },
           "product": "Mini Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Dual Side Click Pen – Titanium Raw",
@@ -10977,7 +11406,9 @@
             "currency": "USD"
           },
           "product": "Mini Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Dual Side Click Pen – Titanium Stonewashed",
@@ -10987,7 +11418,9 @@
             "currency": "USD"
           },
           "product": "Mini Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Mini Dual Side Click Pen – Zirconium",
@@ -10997,7 +11430,9 @@
             "currency": "USD"
           },
           "product": "Mini Dual Side Click Pen",
-          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen"
+          "product_url": "https://bigidesign.com/products/mini-dual-side-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Pocket Pro Pen: The Auto Adjusting EDC Pen – Antique Black",
@@ -11007,7 +11442,9 @@
             "currency": "USD"
           },
           "product": "Pocket Pro Pen: The Auto Adjusting EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-pocket-pro"
+          "product_url": "https://bigidesign.com/products/ti-pocket-pro",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Pocket Pro Pen: The Auto Adjusting EDC Pen – Brass (Yellow Tone)",
@@ -11017,7 +11454,9 @@
             "currency": "USD"
           },
           "product": "Pocket Pro Pen: The Auto Adjusting EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-pocket-pro"
+          "product_url": "https://bigidesign.com/products/ti-pocket-pro",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Pocket Pro Pen: The Auto Adjusting EDC Pen – Copper (Red Tone)",
@@ -11027,7 +11466,9 @@
             "currency": "USD"
           },
           "product": "Pocket Pro Pen: The Auto Adjusting EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-pocket-pro"
+          "product_url": "https://bigidesign.com/products/ti-pocket-pro",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Pocket Pro Pen: The Auto Adjusting EDC Pen – Raw",
@@ -11037,7 +11478,9 @@
             "currency": "USD"
           },
           "product": "Pocket Pro Pen: The Auto Adjusting EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-pocket-pro"
+          "product_url": "https://bigidesign.com/products/ti-pocket-pro",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Pocket Pro Pen: The Auto Adjusting EDC Pen – Stonewashed Titanium",
@@ -11047,7 +11490,9 @@
             "currency": "USD"
           },
           "product": "Pocket Pro Pen: The Auto Adjusting EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-pocket-pro"
+          "product_url": "https://bigidesign.com/products/ti-pocket-pro",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Pocket Pro Pen: The Auto Adjusting EDC Pen – Zirconium",
@@ -11057,7 +11502,9 @@
             "currency": "USD"
           },
           "product": "Pocket Pro Pen: The Auto Adjusting EDC Pen",
-          "product_url": "https://bigidesign.com/products/ti-pocket-pro"
+          "product_url": "https://bigidesign.com/products/ti-pocket-pro",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Slim Bolt Action Pen – Brass",
@@ -11067,7 +11514,9 @@
             "currency": "USD"
           },
           "product": "Slim Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Slim Bolt Action Pen – Copper",
@@ -11077,7 +11526,9 @@
             "currency": "USD"
           },
           "product": "Slim Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Slim Bolt Action Pen – Titanium Black",
@@ -11087,7 +11538,9 @@
             "currency": "USD"
           },
           "product": "Slim Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Slim Bolt Action Pen – Titanium Raw",
@@ -11097,7 +11550,9 @@
             "currency": "USD"
           },
           "product": "Slim Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Slim Bolt Action Pen – Titanium Stonewashed",
@@ -11107,7 +11562,9 @@
             "currency": "USD"
           },
           "product": "Slim Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Slim Bolt Action Pen – Zirconium",
@@ -11117,7 +11574,9 @@
             "currency": "USD"
           },
           "product": "Slim Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/slim-bolt-action-pen",
+          "qty": 23,
+          "qty_variants": 1
         },
         {
           "name": "Slim Click Pen – DLC Black Titanium",
@@ -11127,7 +11586,9 @@
             "currency": "USD"
           },
           "product": "Slim Click Pen",
-          "product_url": "https://bigidesign.com/products/slim-click-pen"
+          "product_url": "https://bigidesign.com/products/slim-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Slim Click Pen – Machined Raw Titanium",
@@ -11137,7 +11598,9 @@
             "currency": "USD"
           },
           "product": "Slim Click Pen",
-          "product_url": "https://bigidesign.com/products/slim-click-pen"
+          "product_url": "https://bigidesign.com/products/slim-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Slim Click Pen – Stonewashed Titanium",
@@ -11147,7 +11610,9 @@
             "currency": "USD"
           },
           "product": "Slim Click Pen",
-          "product_url": "https://bigidesign.com/products/slim-click-pen"
+          "product_url": "https://bigidesign.com/products/slim-click-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Slim Click Pen – Zirconium",
@@ -11157,7 +11622,9 @@
             "currency": "USD"
           },
           "product": "Slim Click Pen",
-          "product_url": "https://bigidesign.com/products/slim-click-pen"
+          "product_url": "https://bigidesign.com/products/slim-click-pen",
+          "qty": 24,
+          "qty_variants": 1
         },
         {
           "name": "The Lil Sancho Bolt Action Pen – DLC Black - Titanium",
@@ -11167,7 +11634,9 @@
             "currency": "USD"
           },
           "product": "The Lil Sancho Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "The Lil Sancho Bolt Action Pen – Stonewashed - Titanium",
@@ -11177,7 +11646,9 @@
             "currency": "USD"
           },
           "product": "The Lil Sancho Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen"
+          "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Ti Arto EDC : The Ultimate Refill Friendly Everyday Carry Pen – Machined Raw",
@@ -11187,7 +11658,9 @@
             "currency": "USD"
           },
           "product": "Ti Arto EDC : The Ultimate Refill Friendly Everyday Carry Pen",
-          "product_url": "https://bigidesign.com/products/ti-arto-edc-pen"
+          "product_url": "https://bigidesign.com/products/ti-arto-edc-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Ti Arto EDC : The Ultimate Refill Friendly Everyday Carry Pen – Midnight Black",
@@ -11197,7 +11670,9 @@
             "currency": "USD"
           },
           "product": "Ti Arto EDC : The Ultimate Refill Friendly Everyday Carry Pen",
-          "product_url": "https://bigidesign.com/products/ti-arto-edc-pen"
+          "product_url": "https://bigidesign.com/products/ti-arto-edc-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Ti Arto EDC : The Ultimate Refill Friendly Everyday Carry Pen – Stonewashed",
@@ -11207,7 +11682,9 @@
             "currency": "USD"
           },
           "product": "Ti Arto EDC : The Ultimate Refill Friendly Everyday Carry Pen",
-          "product_url": "https://bigidesign.com/products/ti-arto-edc-pen"
+          "product_url": "https://bigidesign.com/products/ti-arto-edc-pen",
+          "qty": 50,
+          "qty_variants": 1
         },
         {
           "name": "Ti Mini Pen & Brass / Copper Mini Pen – Copper",
@@ -11217,7 +11694,9 @@
             "currency": "USD"
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
-          "product_url": "https://bigidesign.com/products/ti-mini-pen"
+          "product_url": "https://bigidesign.com/products/ti-mini-pen",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Ti Mini Pen & Brass / Copper Mini Pen – Titanium - Black",
@@ -11227,7 +11706,9 @@
             "currency": "USD"
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
-          "product_url": "https://bigidesign.com/products/ti-mini-pen"
+          "product_url": "https://bigidesign.com/products/ti-mini-pen",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "Ti Mini Pen & Brass / Copper Mini Pen – Titanium - Machined Raw",
@@ -11237,7 +11718,9 @@
             "currency": "USD"
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
-          "product_url": "https://bigidesign.com/products/ti-mini-pen"
+          "product_url": "https://bigidesign.com/products/ti-mini-pen",
+          "qty": 35,
+          "qty_variants": 1
         },
         {
           "name": "Ti Ultra Pen – Stonewashed",
@@ -11247,7 +11730,9 @@
             "currency": "USD"
           },
           "product": "Ti Ultra Pen",
-          "product_url": "https://bigidesign.com/products/ti-ultra-pen"
+          "product_url": "https://bigidesign.com/products/ti-ultra-pen",
+          "qty": 50,
+          "qty_variants": 1
         }
       ]
     },
@@ -12334,7 +12819,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Black Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-black-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-black-anodized",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Black Anodized with Black DLC Clip",
@@ -12344,7 +12831,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Black Anodized with Black DLC Clip",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-black-anodized-with-black-dlc-clip"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-black-anodized-with-black-dlc-clip",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Clear Anodized – 17-4 Stainless Steel Clip",
@@ -12354,7 +12843,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Clear Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-clear-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-clear-anodized",
+          "qty": 25,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Clear Anodized – Black DLC Clip",
@@ -12364,7 +12855,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Clear Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-clear-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-clear-anodized",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - CLIPLESS Black Anodized",
@@ -12374,7 +12867,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - CLIPLESS Black Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-clipless-black-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-clipless-black-anodized",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Dark Green Anodized – 17-4 Stainless Steel Clip",
@@ -12384,7 +12879,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Dark Green Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-dark-green-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-dark-green-anodized",
+          "qty": 25,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Dark Green Anodized – Black DLC Clip",
@@ -12394,7 +12891,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Dark Green Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-dark-green-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-dark-green-anodized",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Dark Green with Black Accents and Black DLC Clip",
@@ -12404,7 +12903,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Dark Green with Black Accents and Black DLC Clip",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-black-cap-and-dark-green-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-black-cap-and-dark-green-anodized",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Gold Anodized – 17-4 Stainless Steel Clip",
@@ -12414,7 +12915,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Gold Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-gold-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-gold-anodized",
+          "qty": 13,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Gold Anodized – Black DLC Clip",
@@ -12424,7 +12927,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Gold Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-gold-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-gold-anodized",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Nickel – 17-4 Stainless Steel Clip",
@@ -12434,7 +12939,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Nickel",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Nickel – Black DLC Clip",
@@ -12444,7 +12951,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Nickel",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Orange Anodized – 17-4 Stainless Steel Clip",
@@ -12454,7 +12963,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Orange Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-orange-anodized-copy"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-orange-anodized-copy",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Purple Anodized – 17-4 Stainless Steel Clip",
@@ -12464,7 +12975,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Purple Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-purple-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-purple-anodized",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Purple Anodized – Black DLC Clip",
@@ -12474,7 +12987,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Purple Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-purple-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-purple-anodized",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Raspberry Anodized – 17-4 Stainless Steel Clip",
@@ -12484,7 +12999,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Raspberry Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-raspberry-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-raspberry-anodized",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Raspberry Anodized – Black DLC Clip",
@@ -12494,7 +13011,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Raspberry Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-raspberry-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-raspberry-anodized",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Red Anodized – 17-4 Stainless Steel Clip",
@@ -12504,7 +13023,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Red Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-red-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-red-anodized",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Red Anodized – Black DLC Clip",
@@ -12514,7 +13035,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Red Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-red-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-red-anodized",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Turquoise Anodized – 17-4 Stainless Steel Clip",
@@ -12524,7 +13047,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Turquoise Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-turquoise-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-turquoise-anodized",
+          "qty": 12,
+          "qty_variants": 1
         },
         {
           "name": "Sunderland mk1 - Turquoise Anodized – Black DLC Clip",
@@ -12534,7 +13059,9 @@
             "currency": "USD"
           },
           "product": "Sunderland mk1 - Turquoise Anodized",
-          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-turquoise-anodized"
+          "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-turquoise-anodized",
+          "qty": 8,
+          "qty_variants": 1
         }
       ]
     },
