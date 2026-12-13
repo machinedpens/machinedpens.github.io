@@ -14007,7 +14007,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Warthog",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-warthog/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Wilson",
@@ -14070,7 +14072,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Tuxedo Baby Dragon - Cptn Axel Collab",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tuxedo-baby-dragon-cptn-axel-collab/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Tumbled Dots",
@@ -14107,7 +14111,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Zirconium Kryptek w/Damasteel Bolt - Cptn Axel Collab",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-zirconium-kryptek-w-damasteel-bolt-cptn-axel-collab/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
@@ -14493,7 +14499,9 @@
           },
           "product": "Fellhoelter TiCkler Pen - Titanium Standard Flag - Cptn Axel Collab",
           "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-standard-flag-cptn-axel-collab/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCkler Pen V1 - Titanium Tumbled Baby Dragon",
@@ -15119,7 +15127,9 @@
           },
           "product": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Digital - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-digital-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Standard - Single Lock",
@@ -15130,7 +15140,9 @@
           },
           "product": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Standard - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-standard-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: G2 Mini - Titanium - Carved",
@@ -15796,7 +15808,9 @@
           },
           "product": "Nottingham Tactical: Standard Pen - Copper Tumbled - Standard - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-standard-pen-copper-tumbled-standard-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical: Standard Pen - Zirconium Oilslick - Carved  - Single Lock",
@@ -15962,7 +15976,9 @@
           },
           "product": "Tuff Writer Precision Press Series - NETRUNNER V-SPEC",
           "product_url": "https://monkeyedge.com/tuff-writer-precision-press-series-netrunner-v-spec/",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 3,
+          "qty_variants": 1
         }
       ]
     },
@@ -20454,7 +20470,9 @@
           },
           "product": "Big Idea Design Notorius EDC Jot N Pop Ti Pocket Pro Pen",
           "product_url": "https://www.dlttrading.com/big-idea-design-notorius-edc-jot-n-pop-ti-pocket-pro-pen-526",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Sancho Pen - KNAFS Collab - Brass",
@@ -21177,7 +21195,9 @@
           "product": "Heretic Thoth Titanium Pen - Miami Vice Cel Shading",
           "product_url": "https://www.dlttrading.com/heretic-thoth-titanium-pen-miami-vice-cel-shading-68",
           "maker": null,
-          "brand": "Heretic Knives"
+          "brand": "Heretic Knives",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Kunwu Timascus Pen",
@@ -21304,7 +21324,9 @@
           },
           "product": "Maverick Customs FU Pen - Antique Brass #7",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-7-616",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Antique Brass #8",
@@ -21853,7 +21875,9 @@
           },
           "product": "Maverick Customs FU Pen - Shipwreck Brass #5",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-shipwreck-brass-5-616",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Titanium - Crystalized Finish - Timascus Flipper & Clip #2",
@@ -22941,7 +22965,9 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Camo Cerakote Titanium - Orange Bolt",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-camo-cerakote-titanium-orange-bolt-611",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Darkwash Titanium - Blue Accents",
@@ -23550,7 +23576,9 @@
           },
           "product": "Tuff Writer Precision Press Pen - Netrunner V-Spec",
           "product_url": "https://www.dlttrading.com/tuff-writer-precision-press-pen-netrunner-v-spec-611",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Precision Press Pen - Olive Drab Aluminum",
