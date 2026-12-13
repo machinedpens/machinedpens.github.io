@@ -5181,7 +5181,7 @@
           },
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
           "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -5265,7 +5265,7 @@
           },
           "product": "UNO Minimalist Pen - Natural Aluminum - Limited Edition",
           "product_url": "https://www.ensso.com/products/pen-uno-raw-aluminum-minimalist-pen",
-          "qty": 15,
+          "qty": 14,
           "qty_variants": 1
         },
         {
@@ -14017,7 +14017,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Black G10 w/Drip Tip",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-black-g10-w-drip-tip/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
@@ -14028,7 +14030,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-carbon-fiber-w-drip-tip/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
@@ -14317,7 +14321,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-carbon-fiber-w-drip-tip/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
@@ -15529,7 +15535,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Titanium Tumbled OD Green/Black - Spiral Fluted w/Stars - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-tumbled-od-green-black-spiral-fluted-w-stars-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone Black - Honey Badger - Single Lock",
@@ -15590,7 +15598,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Double Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-double-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0410)",
@@ -15601,7 +15611,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0410)",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0410/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0412)",
@@ -15612,7 +15624,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0412)",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0412/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0420)",
@@ -15623,7 +15637,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0420)",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0420/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone Purplexed - Trifecta - Single Lock",
@@ -21527,7 +21543,9 @@
           },
           "product": "Maverick Customs FU Pen - Custom Cerakote #52",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-52",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Custom Cerakote #53",
@@ -21538,7 +21556,9 @@
           },
           "product": "Maverick Customs FU Pen - Custom Cerakote #53",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-53",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Custom Cerakote #56",
@@ -21626,7 +21646,9 @@
           },
           "product": "Maverick Customs FU Pen - Titanium - Crystalized Finish - Timascus Flipper & Clip #2",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-titanium-crystalized-finish-timascus-flipper-clip-2",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Microtech 401-SS-AP Siphon II Pen - Apocalyptic Stainless Steel",
