@@ -4454,7 +4454,7 @@
           },
           "product": "Clickshift™ \"Skelly Helix\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-helix-custom-titanium-pen-matte",
-          "qty": 92,
+          "qty": 91,
           "qty_variants": 1
         },
         {
@@ -20224,7 +20224,9 @@
           "product": "Bestechman Scribe - Blue Titanium with Glass Breaker & Carabiner",
           "product_url": "https://www.dlttrading.com/bestechman-scribe-blue-titanium-with-glass-breaker-carabiner-76",
           "maker": null,
-          "brand": "Bestechman"
+          "brand": "Bestechman",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Bestechman Scribe - Bronze & Black Titanium with Carabiner",
@@ -20236,7 +20238,9 @@
           "product": "Bestechman Scribe - Bronze & Black Titanium with Carabiner",
           "product_url": "https://www.dlttrading.com/bestechman-scribe-bronze-black-titanium-with-carabiner-76",
           "maker": null,
-          "brand": "Bestechman"
+          "brand": "Bestechman",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Bestechman Scribe - Bronze Titanium with Carabiner",
@@ -20248,7 +20252,9 @@
           "product": "Bestechman Scribe - Bronze Titanium with Carabiner",
           "product_url": "https://www.dlttrading.com/bestechman-scribe-bronze-titanium-with-carabiner-76",
           "maker": null,
-          "brand": "Bestechman"
+          "brand": "Bestechman",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Bestechman Scribe - Grey Titanium with Glass Breaker & Carabiner",
@@ -20260,7 +20266,9 @@
           "product": "Bestechman Scribe - Grey Titanium with Glass Breaker & Carabiner",
           "product_url": "https://www.dlttrading.com/bestechman-scribe-grey-titanium-with-glass-breaker-carabiner-76",
           "maker": null,
-          "brand": "Bestechman"
+          "brand": "Bestechman",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design - Lil Sancho Bolt Action Pen - Brass",
@@ -22890,7 +22898,9 @@
           },
           "product": "Tactile Turn Bolt Action Mini - OD Green Aluminum",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-mini-od-green-aluminum-76",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Short - Abstract - Black",
@@ -23016,7 +23026,9 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Arcade Pen",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-arcade-pen-76",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Camo Cerakote Titanium - Orange Bolt",
@@ -23263,7 +23275,9 @@
           },
           "product": "Tactile Turn Side Click Short - Arcade Pen",
           "product_url": "https://www.dlttrading.com/tactile-turn-side-click-short-arcade-pen-76",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Side Click Short - Bronze",
