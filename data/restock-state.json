@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-13T06:15:19.610Z",
+      "checked_at": "2026-12-13T07:30:23.318Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -29,7 +29,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
-          "qty": 14,
+          "qty": 13,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
@@ -90127,7 +90127,7 @@
     },
     "monkey-edge": {
       "baselined_at": "2026-12-12T13:42:17.351Z",
-      "checked_at": "2026-12-13T07:15:54.774Z",
+      "checked_at": "2026-12-13T07:31:00.473Z",
       "products": {
         "48791": {
           "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
@@ -92901,10 +92901,10 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-straight-fluted/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
-          "qty_ok_at": "2026-12-13T07:16:46.461Z"
+          "qty_ok_at": "2026-12-13T07:16:46.461Z",
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57285": {
           "name": "Nottingham Tactical Pen: Standard - Titanium - Honey Badger",
@@ -92918,10 +92918,10 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-honey-badger/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
-          "qty_ok_at": "2026-12-13T07:16:46.461Z"
+          "qty_ok_at": "2026-12-13T07:16:46.461Z",
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57364": {
           "name": "Nottingham Tactical Pen: Standard - Titanium Anodized - YKNOTT",
@@ -92935,10 +92935,10 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-yknott/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
-          "qty_ok_at": "2026-12-13T07:16:46.461Z"
+          "qty_ok_at": "2026-12-13T07:16:46.461Z",
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57424": {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium - Trifecta",
@@ -92952,10 +92952,10 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-trifecta/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
-          "qty_ok_at": "2026-12-13T07:16:46.461Z"
+          "qty_ok_at": "2026-12-13T07:16:46.461Z",
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57430": {
           "name": "Nottingham Tactical Pen: Standard - Titanium - Trifecta ",
@@ -92969,10 +92969,10 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-trifecta/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
-          "qty_ok_at": "2026-12-13T07:16:46.461Z"
+          "qty_ok_at": "2026-12-13T07:16:46.461Z",
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57475": {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium - Marksman",
@@ -92986,10 +92986,10 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-marksman/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
-          "qty_ok_at": "2026-12-13T07:16:46.461Z"
+          "qty_ok_at": "2026-12-13T07:16:46.461Z",
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57476": {
           "name": "Nottingham Tactical Pen: Standard - Titanium - Marksman",
@@ -93003,10 +93003,10 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-marksman/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
-          "qty_ok_at": "2026-12-13T07:16:46.461Z"
+          "qty_ok_at": "2026-12-13T07:16:46.461Z",
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57480": {
           "name": "Tuff Writer Analog Press Pen - Aluminum",
@@ -93020,10 +93020,10 @@
           "product_url": "https://monkeyedge.com/tuff-writer-analog-press-pen-aluminum/",
           "listed_at": null,
           "brand": "Tuff Writer Pens",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
-          "qty_ok_at": "2026-12-13T07:16:46.461Z"
+          "qty_ok_at": "2026-12-13T07:16:46.461Z",
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57558": {
           "name": "Tuff Writer Precision Press Series - Aluminum ",
@@ -93038,7 +93038,9 @@
           "listed_at": null,
           "brand": "Tuff Writer Pens",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z"
         },
         "57570": {
           "name": "Nottingham Tactical Pen: G2 Mini TB 360 - Titanium Tumbled Straight Fluted w/Dots ",
@@ -93053,7 +93055,9 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z"
         },
         "57635": {
           "name": "Nottingham Tactical Pen: Standard - Titanium Afterburn - Monkey Edge FRAG Pattern",
@@ -93068,7 +93072,9 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z"
         },
         "57636": {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Afterburn - Monkey Edge FRAG Pattern",
@@ -93083,7 +93089,9 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z"
         },
         "57638": {
           "name": "Nottingham Tactical Pen: G2 Mini - Titanium Afterburn - Monkey Edge FRAG Pattern",
@@ -93098,7 +93106,9 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z"
         },
         "57656": {
           "name": "Fellhoelter TiNyBolt - Brass Topo w/18K Tip + Cap - Cptn Axel Collab",
@@ -93113,7 +93123,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "57772": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
@@ -93128,7 +93142,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "57776": {
           "name": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Straight Fluted",
@@ -93143,7 +93161,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "57777": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Straight Fluted - Left Handed",
@@ -108608,7 +108630,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T07:16:13.454Z",
+      "checked_at": "2026-12-13T07:31:19.234Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -113789,12 +113811,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-bolt-action-marker-dlc-black-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
           "qty_ok_at": "2026-12-13T07:16:46.461Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "174971": {
           "name": "Big Idea Design Bolt Action Marker - Stonewashed Titanium",
@@ -113823,12 +113845,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-usa-ti-pocket-pro-pen-stonewashed-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
           "qty_ok_at": "2026-12-13T07:16:46.461Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "175849": {
           "name": "Big Idea Design Dual Side Click Pen - Black Titanium",
@@ -113842,12 +113864,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-dual-side-click-pen-black-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
           "qty_ok_at": "2026-12-13T07:16:46.461Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "175850": {
           "name": "Big Idea Design Dual Side Click Pen - Stonewashed Titanium",
@@ -113861,12 +113883,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-dual-side-click-pen-stonewashed-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
           "qty_ok_at": "2026-12-13T07:16:46.461Z",
           "qty": 4,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "175990": {
           "name": "Fellhoelter TinyBolt Pen - Warthog Engraved Titanium",
@@ -113880,12 +113902,12 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-tiny-bolt-pen-titanium-warthog-engraved",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
           "qty_ok_at": "2026-12-13T07:16:46.461Z",
           "qty": 9,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "175991": {
           "name": "Fellhoelter G2 TiBolt Pen - Warthog Engraved Titanium",
@@ -113899,12 +113921,12 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tibolt-titanium-warthog-engraved",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
           "qty_ok_at": "2026-12-13T07:16:46.461Z",
           "qty": 10,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "175992": {
           "name": "Fellhoelter TiBolt Pen - Full Size - Warthog Engraved Titanium",
@@ -113918,12 +113940,12 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-titanium-warthog-engraved",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
           "qty_ok_at": "2026-12-13T07:16:46.461Z",
           "qty": 6,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "175993": {
           "name": "Fellhoelter G2 TiCkler Pen - Sterile Titanium",
@@ -113967,12 +113989,12 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tickler-deluxe",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T07:16:46.461Z",
           "qty_ok_at": "2026-12-13T07:16:46.461Z",
           "qty": 11,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "175996": {
           "name": "Fellhoelter G2 TiCkler Pen - Straight Fluted Titanium",
@@ -113987,7 +114009,11 @@
           "listed_at": null,
           "brand": "Fellhoelter Pens",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z",
+          "qty": 5,
+          "qty_variants": 1
         },
         "175997": {
           "name": "Fellhoelter G2 TiCkler Pen - Straight Fluted Titanium - Ribbed Top",
@@ -114017,7 +114043,11 @@
           "listed_at": null,
           "brand": "Griffin Co.",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "176102": {
           "name": "Griffin Mini Click Pen - Vintage Brass",
@@ -114032,7 +114062,11 @@
           "listed_at": null,
           "brand": "Griffin Co.",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z",
+          "qty": 9,
+          "qty_variants": 1
         },
         "176103": {
           "name": "Griffin Mini Click Pen - Satin Titanium",
@@ -114047,7 +114081,11 @@
           "listed_at": null,
           "brand": "Griffin Co.",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z",
+          "qty": 4,
+          "qty_variants": 1
         },
         "176104": {
           "name": "Griffin Mini Click Pen - Blackened Titanium",
@@ -114062,7 +114100,11 @@
           "listed_at": null,
           "brand": "Griffin Co.",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z",
+          "qty": 5,
+          "qty_variants": 1
         },
         "176105": {
           "name": "Griffin Mini Click Pen - Blasted & Tumbled Titanium",
@@ -114077,7 +114119,11 @@
           "listed_at": null,
           "brand": "Griffin Co.",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z",
+          "qty": 5,
+          "qty_variants": 1
         },
         "176106": {
           "name": "Griffin Mini Click Pen - Orange Peel Oil Slick Zirc",
@@ -114092,7 +114138,11 @@
           "listed_at": null,
           "brand": "Griffin Co.",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "176125": {
           "name": "Nottingham Tactical TB360 - Parker - Full Digital - Right Hand Double Lock - Tumbled",
@@ -114152,7 +114202,9 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T07:31:48.502Z",
+          "qty_ok_at": "2026-12-13T07:31:48.502Z"
         },
         "176129": {
           "name": "Nottingham Tactical TB360 - Pilot G2 Full Size - Partially Digital - Right Hand Single Lock - Tumbled",

@@ -975,7 +975,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
-          "qty": 14,
+          "qty": 13,
           "qty_variants": 1
         },
         {
@@ -14141,7 +14141,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-bamboo/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled BrewBolt",
@@ -14432,7 +14434,9 @@
           },
           "product": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Straight Fluted",
           "product_url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-straight-fluted/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCkler Pen - Damasteel Straight Fluted w/Zirc Tip + Mech Cptn Axel Collab",
@@ -14569,7 +14573,9 @@
           },
           "product": "Fellhoelter TiNyBolt - Brass Topo w/18K Tip + Cap - Cptn Axel Collab",
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-topo-w-18k-tip-cap-cptn-axel-collab/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiNyBolt - Brass Tumbled Celtic",
@@ -20738,7 +20744,9 @@
           },
           "product": "Fellhoelter G2 TiCkler Pen - Straight Fluted Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tickler-straight-flutes",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter G2 TiCkler Pen - Twisted Flutes Titanium",
@@ -21043,7 +21051,9 @@
           "product": "Griffin Mini Click Pen - Blackened Titanium",
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-blackened-titanium",
           "maker": null,
-          "brand": "Griffin Co."
+          "brand": "Griffin Co.",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Griffin Mini Click Pen - Blasted & Tumbled Titanium",
@@ -21055,7 +21065,9 @@
           "product": "Griffin Mini Click Pen - Blasted & Tumbled Titanium",
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-blasted-tumbled-titanium",
           "maker": null,
-          "brand": "Griffin Co."
+          "brand": "Griffin Co.",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Griffin Mini Click Pen - Orange Peel Oil Slick Zirc",
@@ -21067,7 +21079,9 @@
           "product": "Griffin Mini Click Pen - Orange Peel Oil Slick Zirc",
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-orange-peel-oil-slick-zirc",
           "maker": null,
-          "brand": "Griffin Co."
+          "brand": "Griffin Co.",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Griffin Mini Click Pen - Satin Brass",
@@ -21079,7 +21093,9 @@
           "product": "Griffin Mini Click Pen - Satin Brass",
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-satin-brass",
           "maker": null,
-          "brand": "Griffin Co."
+          "brand": "Griffin Co.",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Griffin Mini Click Pen - Satin Titanium",
@@ -21091,7 +21107,9 @@
           "product": "Griffin Mini Click Pen - Satin Titanium",
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-satin-titanium",
           "maker": null,
-          "brand": "Griffin Co."
+          "brand": "Griffin Co.",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Griffin Mini Click Pen - Vintage Brass",
@@ -21103,7 +21121,9 @@
           "product": "Griffin Mini Click Pen - Vintage Brass",
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-vintage-brass",
           "maker": null,
-          "brand": "Griffin Co."
+          "brand": "Griffin Co.",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Heretic Thoth Titanium Pen - Miami Vice Cel Shading",
