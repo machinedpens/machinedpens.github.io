@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-12T17:15:25.166Z",
+      "checked_at": "2026-12-13T01:38:45.854Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -14,6 +14,8 @@
           },
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose-xc46a",
+          "qty": 4,
+          "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
         },
@@ -27,6 +29,8 @@
           },
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
+          "qty": 15,
+          "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
         },
@@ -92,6 +96,8 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
+          "qty": 9,
+          "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
         },
@@ -52680,7 +52686,7 @@
     },
     "matthew-martin-makes": {
       "baselined_at": "2026-12-10T20:29:27.644Z",
-      "checked_at": "2026-12-13T01:15:24.987Z",
+      "checked_at": "2026-12-13T01:38:47.897Z",
       "products": {
         "6b062974050342377ac710da": {
           "name": "OG1 #413 - Full Damascus",
@@ -52692,6 +52698,8 @@
           },
           "product": "OG1 #413 - Full Damascus",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk-kdymn-9pyh2-225e6-wr7by-73p64-t8ywx",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52705,6 +52713,8 @@
           },
           "product": "OG1 #411 - Zirconium, Damascus, Titanium",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk-kdymn-9pyh2-225e6-wr7by",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52718,6 +52728,8 @@
           },
           "product": "OG1 #408 - Titanium, Zirconium, Damascus",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk-kdymn",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52731,6 +52743,8 @@
           },
           "product": "OG1 #407 - Titanium, Zirconium, Damascus",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l-nsmtk",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52744,6 +52758,8 @@
           },
           "product": "OG1 #406 - Zirconium, Titanium, Damascus",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28-9l774-xnm9g-xlhtm-5z25t-9926l",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52770,6 +52786,8 @@
           },
           "product": "OG1 #396 - Crystal Ti, Gem Bronze",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52783,6 +52801,8 @@
           },
           "product": "OG1 #395 - Crystal Ti, Gem Bronze",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-dh995",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52796,6 +52816,8 @@
           },
           "product": "OG1 #394 - Crystal Ti, Gem Bronze",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52809,6 +52831,8 @@
           },
           "product": "OG1 #384 - Crystal Ti, Zirconium",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5-afswl-mxsxz",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52822,6 +52846,8 @@
           },
           "product": "OG1 #383 - Titanium, Crystal Ti",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5-r3a8h",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52835,6 +52861,8 @@
           },
           "product": "OG1 #382 - Crystal Ti, Zirconium",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5-afswl",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52848,6 +52876,8 @@
           },
           "product": "OG1 #381 - Crystal Ti, Titanium",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52861,6 +52891,8 @@
           },
           "product": "OG1 #380 - Zirconium, Moku-me, Titanium",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj-y9zge-xfs3n-xg5aj",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52887,6 +52919,8 @@
           },
           "product": "OG1 #375 - Moku-me, Zirconium, Titanium",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52900,6 +52934,8 @@
           },
           "product": "OG1 #373 - Moku-me, Titanium",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52939,6 +52975,8 @@
           },
           "product": "OG1 #354 - PEEK, Titanium",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-ezys9",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52952,6 +52990,8 @@
           },
           "product": "OG1 #347 - Titanium, Anodized",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52965,6 +53005,8 @@
           },
           "product": "OG1 #297 - Titanium",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-297",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52978,6 +53020,8 @@
           },
           "product": "OG1 #308 - Crystal Titanium",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-308",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         },
@@ -52991,6 +53035,8 @@
           },
           "product": "OG1 #304 - Triple Pink Anodized",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304",
+          "qty": 1,
+          "qty_variants": 1,
           "first_seen": "2026-12-10T20:29:27.644Z",
           "baseline": true
         }
@@ -87769,7 +87815,7 @@
     },
     "kyuseido": {
       "baselined_at": "2026-12-12T06:49:01.012Z",
-      "checked_at": "2026-12-12T06:49:01.012Z",
+      "checked_at": "2026-12-13T01:38:52.729Z",
       "products": {
         "6aa766a98b710e32dd4c034b": {
           "name": "Kyuseido Kosumi FS Akari",
@@ -87833,6 +87879,8 @@
           },
           "product": "Mokume-gane Kyuseido Kakari FS",
           "product_url": "https://www.kyuseidotokyo.com/shop-all/p/mokumegane-kakari-fs",
+          "qty": 9,
+          "qty_variants": 3,
           "first_seen": "2026-12-12T06:49:01.012Z",
           "baseline": true
         },
@@ -87846,6 +87894,8 @@
           },
           "product": "Mokume-gane Kyuseido Kosumi FS",
           "product_url": "https://www.kyuseidotokyo.com/shop-all/p/mokumegane-kosumi-fs",
+          "qty": 12,
+          "qty_variants": 4,
           "first_seen": "2026-12-12T06:49:01.012Z",
           "baseline": true
         },

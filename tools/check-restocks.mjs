@@ -740,7 +740,20 @@ async function main() {
         const available = variants.some(v => v.unlimited === true || Number(v.qtyInStock) > 0);
         const price = extractPrice(variants);
 
-        products[productId] = { name, url, available, price, product: name, product_url: url };
+        const productRecord = { name, url, available, price, product: name, product_url: url };
+        // Squarespace: optional inventory quantity (only when available, no unlimited variants, and sum > 0)
+        if (available && !variants.some(v => v.unlimited === true)) {
+          let sum = 0, nvar = 0;
+          for (const v of variants) {
+            const q = Number(v.qtyInStock);
+            if (Number.isFinite(q) && q > 0) { sum += q; nvar++; }
+          }
+          if (sum > 0) {
+            productRecord.qty = sum;
+            productRecord.qty_variants = nvar;
+          }
+        }
+        products[productId] = productRecord;
         if (available) inStockCount++;
       }
     }
@@ -816,6 +829,8 @@ async function main() {
         }
         updatedProducts[pid] = { ...savedProduct, available: false };
         delete updatedProducts[pid].in_stock_since;
+        delete updatedProducts[pid].qty;
+        delete updatedProducts[pid].qty_variants;
       }
     }
 
@@ -992,14 +1007,15 @@ async function main() {
     const finalProducts = state[watchId]?.products || {};
     const inStockEntries = Object.entries(finalProducts).filter(([, p]) => p.available === true);
     const inStockItems = inStockEntries
-      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}) }))
+      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}), ...(typeof p.qty === 'number' ? { qty: p.qty } : {}), ...(typeof p.qty_variants === 'number' ? { qty_variants: p.qty_variants } : {}) }))
       .sort((a, b) => a.name.localeCompare(b.name));
       
     const prevSnapshot = previousStockNow[watchId];
     // Determine changed_at: keep previous if stock unchanged, else use current checked_at
     // We'll compare the new items (without changed_at) with previous items to detect stock changes
     const prevItems = prevSnapshot?.items || [];
-    const itemsChanged = JSON.stringify(inStockItems) !== JSON.stringify(prevItems);
+    const stripQty = (arr) => (arr || []).map(({ qty, qty_variants, ...rest }) => rest);
+    const itemsChanged = JSON.stringify(stripQty(inStockItems)) !== JSON.stringify(stripQty(prevItems));
     // Stock changed since the last saved snapshot -> stamp this check's time.
     const changedAt = !prevSnapshot || itemsChanged
       ? nowISO
@@ -1014,6 +1030,7 @@ async function main() {
       ...(watch.stock_label ? { stock_label: watch.stock_label } : {}),
       ...(watch.short ? { short: watch.short } : {}),
       ...(watch.short_label ? { short_label: watch.short_label } : {}),
+      ...(watch.hide_qty === true ? { hide_qty: true } : {}),
       changed_at: changedAt,
       in_stock: inStockItems.length,
       total: Object.keys(finalProducts).length,

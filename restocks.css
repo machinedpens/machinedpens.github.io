@@ -166,6 +166,10 @@ a.sw-at:hover { opacity:1; text-decoration:underline; }
 .restock-item .sw-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .restock-item .restock-price{grid-column:2;grid-row:1;margin-left:0;font-weight:600;color:var(--ink);text-align:right}
 .restock-item .sw-opts{grid-column:1;font-size:12px;color:var(--ink-3)}
+.restock-item .sw-qty{grid-column:1;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.restock-item .sw-opts + .sw-qty::before{content:" \00b7 "}
+.restock-item .sw-qty--low{color:var(--accent);font-weight:600}
+:root[data-mode="dark"] .restock-item .sw-qty--low{color:#fb923c}
 .maker-stock-list{list-style:none;margin:0;padding:0}
 .maker-stock-details .restock-items,.sw-maker-group .restock-items{list-style:none;margin:0;padding:0}
 .sw-maker-group{border-top:1px solid var(--line)}

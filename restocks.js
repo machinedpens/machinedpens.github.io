@@ -102,15 +102,26 @@
     });
     return list;
   }
-  function modelRowHtml(g, stripName) {
+  function modelRowHtml(g, stripName, hideQty) {
     var shortTitle = stripName ? stripPrefix(g.product, stripName) : g.product;
     var price = groupPriceText(g);
+    var qtyHtml = '';
+    if (typeof hideQty === 'boolean' && !hideQty && g.qtyMissing === false && typeof g.qty === 'number' && g.qty > 0) {
+      var qtyText = (g.qty > 20 ? '20+' : String(g.qty)) + ' left';
+      if (g.qtyVariants > 1) {
+        qtyText += ' \u00b7 ' + g.qtyVariants + ' options';
+      }
+      var cls = 'sw-qty' + (g.qty <= 2 ? ' sw-qty--low' : '');
+      var titleAttr = g.qtyVariants > 1 ? ' title="Summed across in-stock options"' : '';
+      qtyHtml = '<span class="' + cls + '"' + titleAttr + '>' + escapeHtml(qtyText) + '</span>';
+    }
+    var optsHtml = (g.count > 1 ? '<span class="sw-opts">' + g.count + ' options</span>' : '');
     return '<li class="restock-item"><a class="restock-link" href="' + escapeHtml(g.url) + '" rel="noopener" title="' + escapeHtml(g.product) + '"><span class="sw-t">' + escapeHtml(shortTitle) + '</span></a>' +
       (price ? '<span class="restock-price">' + escapeHtml(price) + '</span>' : '') +
-      (g.count > 1 ? '<span class="sw-opts">' + g.count + ' options</span>' : '') + '</li>';
+      optsHtml + qtyHtml + '</li>';
   }
   // Rows for a list of models. stripName strips the maker prefix. In "Other brands" (isOther) rows are ordered by brand and each brand run gets a sw-brand-label line.
-  function modelRowsHtml(groups, stripName, isOther) {
+  function modelRowsHtml(groups, stripName, isOther, hideQty) {
     var list = groups;
     var anyBrand = !!isOther && groups.some(function (g) { return g.brand; });
     if (anyBrand) {
@@ -124,7 +135,7 @@
         last = g.brand;
         html += '<li class="sw-brand-label">' + escapeHtml(g.brand || 'Other') + '</li>';
       }
-      html += modelRowHtml(g, stripName);
+      html += modelRowHtml(g, stripName, hideQty);
     });
     return html;
   }
@@ -169,7 +180,10 @@
           min: null,
           max: null,
           maker: item.maker || null,
-          brand: item.brand || ''
+          brand: item.brand || '',
+          qty: 0,
+          qtyMissing: false,
+          qtyVariants: 0
         };
         groups.push(seen[key]);
       }
@@ -179,6 +193,12 @@
       if (typeof amt === 'number' && amt > 0) {
         if (g.min === null || amt < g.min) g.min = amt;
         if (g.max === null || amt > g.max) g.max = amt;
+      }
+      if (typeof item.qty === 'number' && item.qty > 0) {
+        g.qty += item.qty;
+        g.qtyVariants += (typeof item.qty_variants === 'number' ? item.qty_variants : 1);
+      } else {
+        g.qtyMissing = true;
       }
     });
     return groups;
@@ -256,6 +276,7 @@
 
       if (N > 0) {
         var buckets = r.isRetailer ? groupByMaker(r.groups) : [];
+        var hideQty = r.w.hide_qty === true || r.snap.hide_qty === true;
         if (r.isRetailer && buckets.length > 1) {
           // Totals per maker before searching decide the default open state.
           var totals = {};
@@ -269,13 +290,13 @@
             var nText = searching ? b.groups.length + ' of ' + total : String(b.groups.length);
             html += '<details class="sw-maker-group" data-key="' + escapeHtml(gkey) + '" data-maker="' + escapeHtml(bk) + '"' + (gOpen ? ' open' : '') + '>';
             html += '<summary><span class="sw-mg-name">' + escapeHtml(b.name) + '</span><span class="sw-mg-n">' + nText + '</span></summary>';
-            html += '<ul class="restock-items">' + modelRowsHtml(sortModels(b.groups, swState.sort), b.slug ? b.name : '', !b.slug) + '</ul>';
+            html += '<ul class="restock-items">' + modelRowsHtml(sortModels(b.groups, swState.sort), b.slug ? b.name : '', !b.slug, hideQty) + '</ul>';
             html += '</details>';
           });
         } else if (buckets.length === 1) {
-          html += '<ul class="restock-items">' + modelRowsHtml(sortModels(buckets[0].groups, swState.sort), buckets[0].slug ? buckets[0].name : '', !buckets[0].slug) + '</ul>';
+          html += '<ul class="restock-items">' + modelRowsHtml(sortModels(buckets[0].groups, swState.sort), buckets[0].slug ? buckets[0].name : '', !buckets[0].slug, hideQty) + '</ul>';
         } else {
-          html += '<ul class="restock-items">' + modelRowsHtml(sortModels(r.groups, swState.sort), '', false) + '</ul>';
+          html += '<ul class="restock-items">' + modelRowsHtml(sortModels(r.groups, swState.sort), '', false, hideQty) + '</ul>';
         }
       } else {
         html += '<p class="restocks-empty">' + (preorder ? 'Nothing on preorder right now.' : 'Nothing in stock right now.') + '</p>';
