@@ -38,6 +38,9 @@ const DEFAULT_CHUNK_SIZE = 30;
 const MAX_CHUNK_SIZE = 40;
 const MIN_CHUNK_SIZE = 1;
 const MAX_BATCHES = 100;
+// Workers Free allows 50 subrequests per invocation. Each push is one fetch,
+// and a 429/5xx is retried once, so a full chunk of retries must stay under 50.
+const MAX_NOTIFY_FETCHES = 45;
 
 function json(data, status = 200, extraHeaders = {}) {
   const headers = {
@@ -80,7 +83,7 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function sendOne(env, record, data) {
+async function sendOne(env, record, data, budget) {
   let payload;
   try {
     payload = await buildPushPayload(
@@ -92,6 +95,8 @@ async function sendOne(env, record, data) {
     return "dead";
   }
   for (let attempt = 0; attempt < 2; attempt++) {
+    if (budget && budget.used >= budget.max) return "failed";
+    if (budget) budget.used += 1;
     try {
       const resp = await fetch(record.endpoint, payload);
       if (resp.status >= 200 && resp.status < 300) return "sent";
@@ -100,7 +105,10 @@ async function sendOne(env, record, data) {
     } catch (e) {
       // network error: retry once
     }
-    if (attempt === 0) await sleep(500);
+    if (attempt === 0) {
+      if (budget && budget.used >= budget.max) return "failed";
+      await sleep(500);
+    }
   }
   return "failed";
 }
@@ -459,6 +467,7 @@ export default {
         }
 
         const chunk = deduped.slice(startIdx, startIdx + chunkSize);
+        const budget = { used: 0, max: MAX_NOTIFY_FETCHES };
 
         const results = await Promise.all(chunk.map(async function (delivery) {
           const record = await readSub(env, delivery.id);
@@ -469,7 +478,7 @@ export default {
             body: batch.body.slice(0, 300),
             tag: batch.tag,
             url: batch.url
-          });
+          }, budget);
           return { id: delivery.id, result: result };
         }));
 

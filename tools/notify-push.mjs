@@ -10,11 +10,50 @@ const RESTOCKS_FILE = resolve(ROOT, 'data', ['restocks', 'json'].join('.'));
 const MAKERS_FILE = resolve(ROOT, 'makers.json');
 const STATE_FILE = resolve(ROOT, 'data', 'push-state.json');
 
-const PUSH_NOTIFY_URL = (process.env.PUSH_NOTIFY_URL || '').replace(/\/+$/, '');
+const PUSH_NOTIFY_URL = (process.env.PUSH_NOTIFY_URL || '').trim();
 const PUSH_NOTIFY_SECRET = process.env.PUSH_NOTIFY_SECRET || '';
 const DRY_RUN = process.argv.includes('--dry') || process.env.PUSH_DRY_RUN === '1';
 const PUSH_NOW = process.env.PUSH_NOW ? new Date(process.env.PUSH_NOW).getTime() : null;
 const PUSH_MAX_AGE_MIN = parseInt(process.env.PUSH_MAX_AGE_MIN || '120', 10);
+const MAKER_SLUG_RE = /^[a-z0-9-]{1,60}$/;
+const MAX_PUSH_URL_LEN = 500;
+
+// The script always posts to <base>/notify. A secret that already ends in
+// /notify (the old README) is accepted and not doubled.
+function notifyEndpoint(raw) {
+  let url = String(raw || '').trim().replace(/\/+$/, '');
+  if (url.endsWith('/notify')) url = url.slice(0, -'/notify'.length).replace(/\/+$/, '');
+  return `${url}/notify`;
+}
+
+function safePushUrl(raw) {
+  if (typeof raw !== 'string' || raw.length === 0 || raw.length > MAX_PUSH_URL_LEN) {
+    return '/stock-watch/#landed';
+  }
+  if (raw.startsWith('/') || raw.startsWith('https://')) return raw;
+  return '/stock-watch/#landed';
+}
+
+// Oldest first, so a later slice(-500) keeps the most recent ids.
+function remember(announced, events) {
+  const ordered = events.slice().sort((a, b) => {
+    const da = Date.parse(a.detected_at);
+    const db = Date.parse(b.detected_at);
+    const aTime = Number.isNaN(da) ? 0 : da;
+    const bTime = Number.isNaN(db) ? 0 : db;
+    if (aTime !== bTime) return aTime - bTime;
+    return String(a.id).localeCompare(String(b.id));
+  });
+  for (const event of ordered) announced.add(event.id);
+}
+
+function persistAnnounced(stateExists, state, announced) {
+  const newState = { announced: Array.from(announced).slice(-500) };
+  const prev = Array.isArray(state.announced) ? state.announced : [];
+  if (stateExists && JSON.stringify(newState.announced) === JSON.stringify(prev)) return false;
+  saveJson(STATE_FILE, newState);
+  return true;
+}
 
 function loadJson(path) {
   if (!existsSync(path)) return null;
@@ -86,23 +125,24 @@ async function main() {
 
   // 3. Baseline: first run - mark all existing new/restock events as announced
   if (!stateExists) {
-    const baselineIds = (restocksData.restocks || [])
-      .filter(e => e.type === 'new' || e.type === 'restock')
-      .map(e => e.id);
-    
+    const baselineEvents = (restocksData.restocks || [])
+      .filter(e => e.type === 'new' || e.type === 'restock');
+
     if (DRY_RUN) {
-      console.log(`Baseline: would mark ${baselineIds.length} existing events as announced; nothing sent.`);
+      console.log(`Baseline: would mark ${baselineEvents.length} existing events as announced; nothing sent.`);
       process.exit(0);
     }
-    
-    for (const id of baselineIds) announced.add(id);
-    const newState = { announced: Array.from(announced).sort().slice(-500) };
-    saveJson(STATE_FILE, newState);
+
+    remember(announced, baselineEvents);
+    persistAnnounced(false, state, announced);
+    const kept = Math.min(baselineEvents.length, 500);
+    console.log(`Baseline: marked ${kept} existing events as announced; nothing sent.`);
     process.exit(0);
   }
 
   // 4. Collect candidates
   const candidates = [];
+  const silent = [];
   let skippedUnmapped = 0;
   let skippedStale = 0;
 
@@ -111,26 +151,33 @@ async function main() {
     if (announced.has(e.id)) continue;
 
     const maker = e.maker_slug || e.maker;
-    if (!maker) {
+    if (!maker || !MAKER_SLUG_RE.test(maker)) {
       skippedUnmapped++;
-      announced.add(e.id);
+      silent.push(e);
       continue;
     }
 
     const detectedAt = Date.parse(e.detected_at);
     if (isNaN(detectedAt) || now - detectedAt > maxAgeMs) {
       skippedStale++;
-      announced.add(e.id);
+      silent.push(e);
       continue;
     }
 
     candidates.push(e);
   }
 
+  // Unmapped and stale events are announced even when nothing is sent, so the
+  // next run does not scan them again. A dry run still writes nothing.
+  remember(announced, silent);
+
   if (candidates.length === 0) {
     if (DRY_RUN) {
       console.log('Nothing to post.');
       console.log(`Summary: candidates=0, batches=0, skipped unmapped=${skippedUnmapped}, stale=${skippedStale}`);
+    } else if (silent.length) {
+      persistAnnounced(stateExists, state, announced);
+      console.log(`Push: nothing to send (skipped unmapped=${skippedUnmapped}, stale=${skippedStale}).`);
     }
     process.exit(0);
   }
@@ -196,8 +243,15 @@ async function main() {
 
     // Title
     let title;
-    if (n === 1) {
+    let body;
+    if (n < 1) {
+      title = `${makerName}: pens in stock`;
+      body = 'In stock';
+    } else if (n === 1) {
       title = newCount ? `${makerName}: new pen in stock` : `${makerName}: back in stock`;
+      const [productName, data] = distinctProducts[0];
+      const priceStr = formatPrice(data.price);
+      body = priceStr ? `${productName} · ${priceStr}` : productName;
     } else if (newCount === n) {
       title = `${makerName}: ${n} new pens in stock`;
     } else if (restockCount === n) {
@@ -207,18 +261,13 @@ async function main() {
     }
     title += where;
 
-    // Body
-    let body;
-    if (n === 1) {
-      const [productName, data] = distinctProducts[0];
-      const priceStr = formatPrice(data.price);
-      body = priceStr ? `${productName} · ${priceStr}` : productName;
-    } else {
+    // Body (multi-item). An empty body would make the Worker reject every batch.
+    if (n > 1) {
       const names = distinctProducts.slice(0, 3).map(([name]) => name);
       body = names.join(', ');
       if (n > 3) body += ` +${n - 3} more`;
     }
-    body = truncate(body, 200);
+    body = truncate((body || '').trim(), 200) || 'In stock';
 
     // URL
     let url;
@@ -238,6 +287,7 @@ async function main() {
         url = '/stock-watch/#landed';
       }
     }
+    url = safePushUrl(url);
 
     const tag = `maker-${maker}`;
     const eventIds = events.map(e => e.id);
@@ -272,7 +322,7 @@ async function main() {
   }
 
   // 8. POST to worker
-  const endpoint = `${PUSH_NOTIFY_URL}/notify`;
+  const endpoint = notifyEndpoint(PUSH_NOTIFY_URL);
   const headers = {
     'Authorization': `Bearer ${PUSH_NOTIFY_SECRET}`,
     'Content-Type': 'application/json'
@@ -333,28 +383,10 @@ async function main() {
     success = false;
   }
 
-  // 9. State update
-  const allCandidateIds = candidates.map(e => e.id);
-  const skippedIds = Array.from(announced).filter(id => !allCandidateIds.includes(id));
-  // Actually, we need to track which IDs were skipped (unmapped + stale) vs candidates
-  // The announced set already has skippedUnmapped and skippedStale added during candidate collection
-  // We need to add all candidate IDs on success, or only the skipped ones on failure
-  
-  let newAnnounced;
-  if (success) {
-    newAnnounced = new Set([...announced, ...allCandidateIds]);
-  } else {
-    newAnnounced = new Set(announced); // only skipped/unmapped/stale already in announced
-  }
-
-  const newState = {
-    announced: Array.from(newAnnounced).slice(-500)
-  };
-
-  const stateChanged = !stateExists || JSON.stringify(newState) !== JSON.stringify(state);
-  if (stateChanged) {
-    saveJson(STATE_FILE, newState);
-  }
+  // 9. State update. Silent skips are already in `announced`. Candidates are
+  // added only after the Worker accepts the whole run, so a failed POST retries.
+  if (success) remember(announced, candidates);
+  persistAnnounced(stateExists, state, announced);
 
   console.log(`Push: ${batches.length} batches, sent ${totalSent}, failed ${totalFailed}, pruned ${totalPruned}.`);
   process.exit(success ? 0 : 1);
