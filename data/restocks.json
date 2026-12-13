@@ -2704,7 +2704,7 @@
           },
           "product": "Ultra Black Wide-Boy Bolt Experimental Limited Release",
           "product_url": "https://karaskustoms.com/products/ultra-black-wide-boy-bolt-experimental-limited-release",
-          "qty": 16,
+          "qty": 14,
           "qty_variants": 1
         },
         {
@@ -3284,7 +3284,7 @@
           },
           "product": "Fountain Pen",
           "product_url": "https://modernfuel.com/products/fountain-pen",
-          "qty": 29,
+          "qty": 28,
           "qty_variants": 1
         },
         {
@@ -3296,7 +3296,7 @@
           },
           "product": "Fountain Pen",
           "product_url": "https://modernfuel.com/products/fountain-pen",
-          "qty": 153,
+          "qty": 151,
           "qty_variants": 1
         },
         {
@@ -3308,7 +3308,7 @@
           },
           "product": "Fountain Pen",
           "product_url": "https://modernfuel.com/products/fountain-pen",
-          "qty": 97,
+          "qty": 95,
           "qty_variants": 1
         },
         {
@@ -3320,7 +3320,7 @@
           },
           "product": "Modern Fuel Fountain Pen",
           "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
-          "qty": 29,
+          "qty": 28,
           "qty_variants": 1
         },
         {
@@ -3332,7 +3332,7 @@
           },
           "product": "Modern Fuel Fountain Pen",
           "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
-          "qty": 153,
+          "qty": 151,
           "qty_variants": 1
         },
         {
@@ -3344,7 +3344,7 @@
           },
           "product": "Modern Fuel Fountain Pen",
           "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
-          "qty": 97,
+          "qty": 95,
           "qty_variants": 1
         },
         {
@@ -3356,7 +3356,7 @@
           },
           "product": "THE BOLT ACTION WITH LEGENDS",
           "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends",
-          "qty": 16,
+          "qty": 14,
           "qty_variants": 1
         },
         {
@@ -3368,7 +3368,7 @@
           },
           "product": "THE BOLT ACTION WITH LEGENDS",
           "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends",
-          "qty": 16,
+          "qty": 14,
           "qty_variants": 1
         },
         {
@@ -3500,7 +3500,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1
         },
         {
@@ -3512,7 +3512,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1
         },
         {
@@ -3524,7 +3524,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1
         },
         {
@@ -3536,7 +3536,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1
         }
       ]
@@ -4793,7 +4793,7 @@
           },
           "product": "Autumn Breeze basik.000 Cerakote Limited Release",
           "product_url": "https://everydaykaras.com/products/autumn-breeze-basik-000-cerakote-limited-release",
-          "qty": 26,
+          "qty": 25,
           "qty_variants": 1
         },
         {
@@ -6111,20 +6111,10 @@
       "baselined_at": "2026-12-12T06:48:59.772Z",
       "short": "FELL",
       "short_label": "FELL",
-      "changed_at": "2026-12-13T20:16:56.847Z",
-      "in_stock": 7,
+      "changed_at": "2026-12-13T21:16:55.450Z",
+      "in_stock": 6,
       "total": 271,
       "items": [
-        {
-          "name": "9TiBolt Prototype – Deluxe",
-          "url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
-          "price": {
-            "amount": 200,
-            "currency": "USD"
-          },
-          "product": "9TiBolt Prototype",
-          "product_url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order"
-        },
         {
           "name": "Side Effects – Full Set, Micro, Kiss, Spike, Orb (4 side effects)",
           "url": "https://fellhoelter.com/products/side-effects",
@@ -12096,7 +12086,7 @@
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
           "product_url": "https://bigidesign.com/products/ti-mini-pen",
-          "qty": 29,
+          "qty": 28,
           "qty_variants": 1
         },
         {
@@ -26631,6 +26621,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-fellhoelter-71934862885117-20261213T211535",
+      "type": "sold_out",
+      "maker_slug": "fellhoelter",
+      "watch_id": "fellhoelter",
+      "product_name": "9TiBolt Prototype – Deluxe",
+      "product_url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
+      "detected_at": "2026-12-13T21:15:35.350Z",
+      "price": {
+        "amount": 200,
+        "currency": "USD"
+      },
+      "source_url": "https://fellhoelter.com",
+      "product": "9TiBolt Prototype",
+      "in_stock_since": "2026-12-13T18:15:39.179Z",
+      "sold_out_in_ms": 10796171
+    },
     {
       "id": "restock-monkey-edge-51381-20261213T204558",
       "type": "restock",
