@@ -2307,7 +2307,7 @@
           },
           "product": "Prospector Dragonskin Pocket Modal Special Release",
           "product_url": "https://karaskustoms.com/products/prospector-dragonskin-pocket-modal-special-release",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -2947,7 +2947,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
-          "qty": 24,
+          "qty": 21,
           "qty_variants": 1
         },
         {
@@ -2983,7 +2983,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
-          "qty": 24,
+          "qty": 21,
           "qty_variants": 1
         },
         {
@@ -3019,7 +3019,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
-          "qty": 24,
+          "qty": 21,
           "qty_variants": 1
         },
         {
@@ -3115,7 +3115,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
-          "qty": 24,
+          "qty": 21,
           "qty_variants": 1
         },
         {
@@ -4823,7 +4823,7 @@
           },
           "product": "basik.003 rollerball pen",
           "product_url": "https://everydaykaras.com/products/basik-003-rollerball-pen",
-          "qty": 26,
+          "qty": 25,
           "qty_variants": 1
         },
         {
@@ -4835,7 +4835,7 @@
           },
           "product": "basik.009 rollerball pen",
           "product_url": "https://everydaykaras.com/products/basik-009-rollerball-pen",
-          "qty": 68,
+          "qty": 67,
           "qty_variants": 1
         },
         {
@@ -20689,7 +20689,9 @@
           },
           "product": "Fellhoelter G2 TiBolt Pen - Green G-10",
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-g2-green-g-10-618",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter G2 TiBolt Pen - Spiral Fluted Titanium",
@@ -20840,7 +20842,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Full Size - Anarchy Engraved Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-anarchy-engraved-titanium-618",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Full Size - Broken Heart Brass",
@@ -20864,7 +20868,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Full Size - Green G-10",
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-green-g-10-618",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Full Size - Laserwork Captain Axel Custom - 006",
@@ -20925,7 +20931,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Full Size - Spirograph Engraved Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-spirograph-engraved-titanium-618",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Full Size - Stars Engraved Titanium",
@@ -20973,7 +20981,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Full Size - Twist Engraved Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-twist-engraved-titanium-618",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Full Size - Two Tone WWII Engraved Titanium",
@@ -21075,7 +21085,9 @@
           },
           "product": "Fellhoelter TinyBolt Pen - Mini Dragon Engraved Zirconium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tinybolt-mini-dragon-engraved-zirconium-618",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TinyBolt Pen - Standard Titanium",
