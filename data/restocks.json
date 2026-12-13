@@ -6110,22 +6110,12 @@
       "baselined_at": "2026-12-12T06:48:59.772Z",
       "short": "FELL",
       "short_label": "FELL",
-      "changed_at": "2026-12-13T18:17:00.822Z",
-      "in_stock": 8,
+      "changed_at": "2026-12-13T19:46:50.907Z",
+      "in_stock": 7,
       "total": 271,
       "items": [
         {
           "name": "9TiBolt Prototype – Deluxe",
-          "url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
-          "price": {
-            "amount": 200,
-            "currency": "USD"
-          },
-          "product": "9TiBolt Prototype",
-          "product_url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order"
-        },
-        {
-          "name": "9TiBolt Prototype – Standard",
           "url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
           "price": {
             "amount": 200,
@@ -26640,6 +26630,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-fellhoelter-71934862852349-20261213T194534",
+      "type": "sold_out",
+      "maker_slug": "fellhoelter",
+      "watch_id": "fellhoelter",
+      "product_name": "9TiBolt Prototype – Standard",
+      "product_url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
+      "detected_at": "2026-12-13T19:45:34.171Z",
+      "price": {
+        "amount": 200,
+        "currency": "USD"
+      },
+      "source_url": "https://fellhoelter.com",
+      "product": "9TiBolt Prototype",
+      "in_stock_since": "2026-12-13T18:15:39.179Z",
+      "sold_out_in_ms": 5394992
+    },
     {
       "id": "restock-fellhoelter-71934862885117-20261213T181539",
       "type": "restock",
