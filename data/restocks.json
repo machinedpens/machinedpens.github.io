@@ -11569,7 +11569,7 @@
           },
           "product": "Fountain EDC Pen",
           "product_url": "https://bigidesign.com/products/fountain-edc",
-          "qty": 40,
+          "qty": 39,
           "qty_variants": 1
         },
         {
@@ -20508,7 +20508,9 @@
           },
           "product": "Big Idea Design Sancho Pen - KNAFS Collab - Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-sancho-pen-knafs-collab-titanium-623",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Slim Click Pen - Machined Raw Titanium",
@@ -21141,7 +21143,9 @@
           "product": "Griffin Mini Click Pen - Aged Titanium",
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-aged-titanium-625",
           "maker": null,
-          "brand": "Griffin Co."
+          "brand": "Griffin Co.",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Griffin Mini Click Pen - Blackened Titanium",
@@ -23115,7 +23119,9 @@
           },
           "product": "Tactile Turn Clip Action Pen Short - DLC Titanium",
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-short-dlc-titanium-626",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Clip Action Pen Short - Machined Titanium",
@@ -23126,7 +23132,9 @@
           },
           "product": "Tactile Turn Clip Action Pen Short - Machined Titanium",
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-short-machined-titanium-626",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Clip Action Pen Short - Stonewash Titanium",
@@ -23137,7 +23145,9 @@
           },
           "product": "Tactile Turn Clip Action Pen Short - Stonewash Titanium",
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-short-stonewash-titanium-626",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Clip Action Pen Standard - DLC Titanium",
@@ -23148,7 +23158,9 @@
           },
           "product": "Tactile Turn Clip Action Pen Standard - DLC Titanium",
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-standard-dlc-titanium-626",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Clip Action Pen Standard - Machined Titanium",
@@ -23159,7 +23171,9 @@
           },
           "product": "Tactile Turn Clip Action Pen Standard - Machined Titanium",
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-standard-machined-titanium-626",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Clip Action Pen Standard - Stonewash Titanium",
@@ -23170,7 +23184,9 @@
           },
           "product": "Tactile Turn Clip Action Pen Standard - Stonewash Titanium",
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-standard-stonewash-titanium-626",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Divot Switch Pen - Dual Tone Titanium",
