@@ -13542,7 +13542,9 @@
           },
           "product": "Dmitry Streltsov Pen: Ace - Titanium Matte/Bronze (DSP0633)",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-matte-bronze-dsp0633/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Ace - Titanium Satin/Blue",
@@ -13553,7 +13555,9 @@
           },
           "product": "Dmitry Streltsov Pen: Ace - Titanium Satin/Blue",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-satin-blue/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Ace - Titanium/Mokume Engraved",
@@ -13625,7 +13629,9 @@
           },
           "product": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0618)",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0618/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0635)",
@@ -13636,7 +13642,9 @@
           },
           "product": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0635)",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0635/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Hitori - Damask Horse Engraved",
@@ -14031,7 +14039,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-od-green-g10-w-drip-tip/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tuxedo Baby Dragon - Cptn Axel Collab",
@@ -14294,7 +14304,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled/Black G10 w/Drip Tip",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-black-g10-w-drip-tip/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
@@ -14316,7 +14328,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-od-green-g10-w-drip-tip/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tuxedo BrewBolt Cptn Axel Collab",
@@ -15258,7 +15272,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Digital Grip - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-digital-grip-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Honey badger - Single Lock",
@@ -18691,7 +18707,9 @@
           },
           "product": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGFRTIBZCP-MCK",
           "product_url": "https://www.edclifestyle.com/copy-of-marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronzed Accents 401-ATGFRTIBRZ-MCK",
@@ -18728,7 +18746,9 @@
           },
           "product": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGTIBZCP-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Copper w/Stonewash Naval Brass Lever 401-CPBRBZTI-MCK",
@@ -18817,7 +18837,9 @@
           },
           "product": "Marfione Custom Siphon II Royal Purple Frag Titanium w/Bronze Ti Lever 401-RPFRTIBZSW-WCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-frag-titanium-w-bronze-ti-lever-401-rpfrtibzsw-wck/",
-          "maker": null
+          "maker": null,
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Royal Purple Slab Titanium w/Bronze Ti Lever 401-RPTIBZSW-MCK",
@@ -18828,7 +18850,9 @@
           },
           "product": "Marfione Custom Siphon II Royal Purple Slab Titanium w/Bronze Ti Lever 401-RPTIBZSW-MCK",
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-slab-titanium-w-bronze-ti-lever-401-rptibzsw-mck/",
-          "maker": null
+          "maker": null,
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Frag Titanium 401-TIFR-APCS",
@@ -18930,7 +18954,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V3",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v3/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V4",
@@ -18941,7 +18967,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V4",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v4/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Brass/Copper",
@@ -18991,7 +19019,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Damasteel V1",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v1/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Damasteel V2",
@@ -19002,7 +19032,9 @@
           },
           "product": "Sergey Rogovets Bolt Action Pen Damasteel V2",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v2/",
-          "maker": "sergey-rogovets"
+          "maker": "sergey-rogovets",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Sergey Rogovets Bolt Action Pen Timascus S7",
@@ -20651,7 +20683,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Full Size - Broken Heart Brass",
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-broken-heart-brass",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Full Size - Green G-10",
@@ -20684,7 +20718,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Full Size - Marine Copper",
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-marine-copper",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Full Size - Mini Dragon Engraved Titanium",
@@ -20706,7 +20742,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Full Size - Spiral Fluted Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-spiral-fluted-titanium",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Full Size - Spirograph Engraved Titanium",
@@ -20809,7 +20847,9 @@
           },
           "product": "Fellhoelter TiCkler Pen - Spiral Fluted Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tickler-pen-spiral-fluted-titanium",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCkler Pen - Standard Titanium",
@@ -20820,7 +20860,9 @@
           },
           "product": "Fellhoelter TiCkler Pen - Standard Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tickler-pen-standard-titanium",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCkler Pen - Sterile Titanium",
@@ -20831,7 +20873,9 @@
           },
           "product": "Fellhoelter TiCkler Pen - Sterile Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tickler-pen-sterile-titanium",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCkler Pen - Straight Fluted Titanium",
@@ -20842,7 +20886,9 @@
           },
           "product": "Fellhoelter TiCkler Pen - Straight Fluted Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tickler-pen-straight-fluted-titanium",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TinyBolt Pen - Mini Dragon Engraved Zirconium",

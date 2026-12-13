@@ -90131,7 +90131,7 @@
     },
     "monkey-edge": {
       "baselined_at": "2026-12-12T13:42:17.351Z",
-      "checked_at": "2026-12-13T04:45:01.589Z",
+      "checked_at": "2026-12-13T05:00:59.424Z",
       "products": {
         "48791": {
           "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
@@ -91437,12 +91437,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "52986": {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
@@ -91456,12 +91456,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "52989": {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
@@ -91475,12 +91475,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "52998": {
           "name": "Nottingham Tactical Pen: Standard - Brass Two Tone - Trifecta - Single Lock",
@@ -91494,12 +91494,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-trifecta-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53002": {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock",
@@ -91513,12 +91513,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53011": {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock",
@@ -91532,12 +91532,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53012": {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted - Single Lock",
@@ -91551,12 +91551,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53015": {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Straight Fluted - Single Lock",
@@ -91570,12 +91570,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53037": {
           "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Digital Grip - Single Lock",
@@ -91590,7 +91590,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "53046": {
           "name": "Dmitry Streltsov Pen: Ace - Titanium Satin/Blue",
@@ -91605,7 +91609,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "53048": {
           "name": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0618)",
@@ -91620,7 +91628,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "53349": {
           "name": "Dmitry Streltsov Pen: Amelia Spooky - Titanium Damask Engraved (DSP0635)",
@@ -91635,7 +91647,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "53351": {
           "name": "Dmitry Streltsov Pen: Ace - Titanium Matte/Bronze (DSP0633)",
@@ -91650,7 +91666,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "53615": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
@@ -91665,7 +91685,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "53616": {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/OD Green G10 w/Drip Tip",
@@ -91680,7 +91704,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "53637": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled/Black G10 w/Drip Tip",
@@ -91695,7 +91723,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 5,
+          "qty_variants": 1
         },
         "53638": {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Black G10 w/Drip Tip",
@@ -100910,7 +100942,7 @@
     },
     "edclifestyle": {
       "baselined_at": "2026-12-12T15:27:40.142Z",
-      "checked_at": "2026-12-13T04:45:15.988Z",
+      "checked_at": "2026-12-13T05:01:15.640Z",
       "products": {
         "158": {
           "name": "Microtech Knives Siphon II 401-ss-RE Robin Egg Stainless Steel",
@@ -103441,12 +103473,12 @@
           "product": "Heretic / Maverick Customs Scribe Flipper Pen Green W/ Black Splatter H083-GRN-BLKSP",
           "product_url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-green-w-black-splatter-h083-grn-blksp/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "13158": {
           "name": "Sergey Rogovets Bolt Action Pen Copper",
@@ -103473,12 +103505,12 @@
           "product": "Sergey Rogovets Bolt Action Pen Brass",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 4,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "13160": {
           "name": "Sergey Rogovets Bolt Action Pen Copper/Brass",
@@ -103491,12 +103523,12 @@
           "product": "Sergey Rogovets Bolt Action Pen Copper/Brass",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-copper-brass/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "13161": {
           "name": "Sergey Rogovets Bolt Action Pen Brass/Copper",
@@ -103509,12 +103541,12 @@
           "product": "Sergey Rogovets Bolt Action Pen Brass/Copper",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-copper/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "13162": {
           "name": "Sergey Rogovets Bolt Action Pen Brass/Copper Blue Box",
@@ -103527,12 +103559,12 @@
           "product": "Sergey Rogovets Bolt Action Pen Brass/Copper Blue Box",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-copper-blue-box/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "13163": {
           "name": "Sergey Rogovets Bolt Action Pen Zirconium",
@@ -103545,12 +103577,12 @@
           "product": "Sergey Rogovets Bolt Action Pen Zirconium",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-zirconium-g32f/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "13320": {
           "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V1",
@@ -103563,12 +103595,12 @@
           "product": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V1",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v1/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "13321": {
           "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V2",
@@ -103581,12 +103613,12 @@
           "product": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V2",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v2/",
           "listed_at": null,
-          "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:27:40.142Z",
+          "baseline": true
         },
         "13322": {
           "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V3",
@@ -103600,7 +103632,11 @@
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v3/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "13323": {
           "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V4",
@@ -103614,7 +103650,11 @@
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v4/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "13324": {
           "name": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V5",
@@ -103642,7 +103682,11 @@
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v1/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "13396": {
           "name": "Sergey Rogovets Bolt Action Pen Damasteel V2",
@@ -103656,7 +103700,11 @@
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v2/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "13397": {
           "name": "Sergey Rogovets Bolt Action Pen Damasteel V3",
@@ -103684,7 +103732,11 @@
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-frag-titanium-w-bronze-ti-lever-401-rpfrtibzsw-wck/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "13481": {
           "name": "Marfione Custom Siphon II Royal Purple Slab Titanium w/Bronze Ti Lever 401-RPTIBZSW-MCK",
@@ -103698,7 +103750,11 @@
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-slab-titanium-w-bronze-ti-lever-401-rptibzsw-mck/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "13619": {
           "name": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGTIBZCP-MCK",
@@ -103712,7 +103768,11 @@
           "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "13620": {
           "name": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGFRTIBZCP-MCK",
@@ -103726,7 +103786,11 @@
           "product_url": "https://www.edclifestyle.com/copy-of-marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
           "listed_at": null,
           "first_seen": "2026-12-12T15:27:40.142Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 2,
+          "qty_variants": 1
         }
       }
     },
@@ -108328,7 +108392,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T04:45:16.897Z",
+      "checked_at": "2026-12-13T05:01:16.705Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -111617,12 +111681,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-mini-pen-machined-raw-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 10,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "167451": {
           "name": "Big Idea Design Ti Mini Pen - Stonewashed Titanium",
@@ -111651,12 +111715,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-click-edc-pen-red-tone-copper",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 7,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "167453": {
           "name": "Big Idea Design Ti Click EDC Pen - Stonewashed",
@@ -111670,12 +111734,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-click-edc-pen-stonewashed",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 8,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "167454": {
           "name": "Big Idea Design Ti Click EDC Pen - Machined Raw Titanium",
@@ -111689,12 +111753,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-click-edc-pen-machined-raw-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 7,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "167455": {
           "name": "Big Idea Design Ti Arto EDC Pen - Stonewashed",
@@ -111708,12 +111772,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-arto-edc-pen-stonewashed",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 8,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "167456": {
           "name": "Big Idea Design Ti Arto EDC Pen - Machined Raw Titanium",
@@ -111727,12 +111791,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-arto-edc-pen-machined-raw-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 8,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "167460": {
           "name": "Big Idea Design USA Bronze Pocket Pro Pen",
@@ -111761,12 +111825,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-base-line-bolt-action-pen-raw-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "167462": {
           "name": "Big Idea Design Base Line Bolt Action Pen - Stonewashed Titanium",
@@ -111795,12 +111859,12 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-tickler-pen-deluxe-titanium",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T04:45:38.267Z",
           "qty_ok_at": "2026-12-13T04:45:38.267Z",
           "qty": 7,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "167802": {
           "name": "Fellhoelter TiCkler Pen - Standard Titanium",
@@ -111815,7 +111879,11 @@
           "listed_at": null,
           "brand": "Fellhoelter Pens",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "167803": {
           "name": "Fellhoelter TiCkler Pen - Spiral Fluted Titanium",
@@ -111830,7 +111898,11 @@
           "listed_at": null,
           "brand": "Fellhoelter Pens",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 6,
+          "qty_variants": 1
         },
         "167804": {
           "name": "Fellhoelter TiCkler Pen - Straight Fluted Titanium",
@@ -111845,7 +111917,11 @@
           "listed_at": null,
           "brand": "Fellhoelter Pens",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "167805": {
           "name": "Fellhoelter TiCkler Pen - Sterile Titanium",
@@ -111860,7 +111936,11 @@
           "listed_at": null,
           "brand": "Fellhoelter Pens",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "167806": {
           "name": "Fellhoelter TiCkler Pen - Dragon Titanium",
@@ -111905,7 +111985,11 @@
           "listed_at": null,
           "brand": "Fellhoelter Pens",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 6,
+          "qty_variants": 1
         },
         "167809": {
           "name": "Fellhoelter TiBolt Pen - Full Size - Celtic Two Tone Titanium",
@@ -111950,7 +112034,11 @@
           "listed_at": null,
           "brand": "Fellhoelter Pens",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "167812": {
           "name": "Fellhoelter TiBolt Pen - Full Size - Circle Copper",
@@ -111980,7 +112068,11 @@
           "listed_at": null,
           "brand": "Fellhoelter Pens",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "167814": {
           "name": "Fellhoelter TiBolt Pen - Full Size - Spiral Fluted Copper",
@@ -112055,7 +112147,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:01:37.424Z",
+          "qty_ok_at": "2026-12-13T05:01:37.424Z"
         },
         "168001": {
           "name": "Tactile Turn All Star Seasonal Release - Bolt Action - Short",
