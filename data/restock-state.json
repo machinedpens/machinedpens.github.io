@@ -90127,7 +90127,7 @@
     },
     "monkey-edge": {
       "baselined_at": "2026-12-12T13:42:17.351Z",
-      "checked_at": "2026-12-13T08:01:02.436Z",
+      "checked_at": "2026-12-13T08:15:54.841Z",
       "products": {
         "48791": {
           "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
@@ -93323,10 +93323,10 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-tb-360-titanium-tumbled-w-digital-grip/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
-          "qty_ok_at": "2026-12-13T08:01:47.565Z"
+          "qty_ok_at": "2026-12-13T08:01:47.565Z",
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57835": {
           "name": "Nottingham Tactical Pen: G2 Full Size TB 360 - Titanium Tumbled w/Digital Grip",
@@ -93340,10 +93340,10 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-tb-360-titanium-tumbled-w-digital-grip/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
-          "qty_ok_at": "2026-12-13T08:01:47.565Z"
+          "qty_ok_at": "2026-12-13T08:01:47.565Z",
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57843": {
           "name": "Dmitry Streltsov Pen: Kamikaze - Shark Engraved",
@@ -93357,12 +93357,12 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-kamikaze-shark-engraved/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
           "qty_ok_at": "2026-12-13T08:01:47.565Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57943": {
           "name": "Tuff Writer Analog Press Pen -  Titanium Brushed",
@@ -93376,12 +93376,12 @@
           "product_url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed/",
           "listed_at": null,
           "brand": "Tuff Writer Pens",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
           "qty_ok_at": "2026-12-13T08:01:47.565Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57944": {
           "name": "Tuff Writer Analog Press Pen -  Titanium Tumbled",
@@ -93395,12 +93395,12 @@
           "product_url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-tumbled/",
           "listed_at": null,
           "brand": "Tuff Writer Pens",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
           "qty_ok_at": "2026-12-13T08:01:47.565Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "57946": {
           "name": "Tuff Writer Analog Press Pen -  Titanium Brushed/Flamed",
@@ -93414,12 +93414,12 @@
           "product_url": "https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed-flamed/",
           "listed_at": null,
           "brand": "Tuff Writer Pens",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
           "qty_ok_at": "2026-12-13T08:01:47.565Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "58106": {
           "name": "Fellhoelter TiBolt G2 Pen - Superconductor Dragon w/Damasteel Bolt - Cptn Axel Collab",
@@ -93433,12 +93433,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-superconductor-dragon-w-damasteel-bolt-cptn-axel-collab/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
           "qty_ok_at": "2026-12-13T08:01:47.565Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "58112": {
           "name": "Fellhoelter TiBolt G2 Pen - Damasteel Spiral Fluted w/FAP Cap - Cptn Axel Collab",
@@ -93452,12 +93452,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-damasteel-spiral-fluted-w-fap-cap-cptn-axel-collab/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
           "qty_ok_at": "2026-12-13T08:01:47.565Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "58115": {
           "name": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Marsh Logo Engraved",
@@ -93472,7 +93472,11 @@
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z",
+          "qty": 3,
+          "qty_variants": 1
         },
         "58181": {
           "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
@@ -93487,7 +93491,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "58182": {
           "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
@@ -93502,7 +93510,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "58183": {
           "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
@@ -93517,7 +93529,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "58185": {
           "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Polar Bear",
@@ -93532,7 +93548,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "58189": {
           "name": "Dmitry Streltsov Pen: Ace - Titanium/Mokume Engraved",
@@ -93547,7 +93567,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "58241": {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Midnight Bronze - Straight Fluted - Double Lock",
@@ -93562,7 +93586,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "58245": {
           "name": "Nottingham Tactical: Standard Pen - Zirconium Oilslick - Carved  - Single Lock",
@@ -93577,7 +93605,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "58249": {
           "name": "Nottingham Tactical Pen: G2 Mini - Copper Tumbled - Standard - Single Lock",
@@ -108682,7 +108714,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T08:01:20.207Z",
+      "checked_at": "2026-12-13T08:16:13.151Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -114626,12 +114658,12 @@
           "product_url": "https://www.dlttrading.com/we-knife-baculus-tactical-pen-tp-07a-plain-titanium-spinner-bearing-top",
           "listed_at": null,
           "brand": "We Knife Company",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
           "qty_ok_at": "2026-12-13T08:01:47.565Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "176396": {
           "name": "Tuff Writer Precision Press Pen - TUFF-TEC V SPEC",
@@ -114690,10 +114722,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-anso-pen-brass",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
-          "qty_ok_at": "2026-12-13T08:01:47.565Z"
+          "qty_ok_at": "2026-12-13T08:01:47.565Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "176617": {
           "name": "Tactile Turn Anso Pen - Titanium",
@@ -114722,10 +114754,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-side-click-standard-off-grid-511",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
-          "qty_ok_at": "2026-12-13T08:01:47.565Z"
+          "qty_ok_at": "2026-12-13T08:01:47.565Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "176971": {
           "name": "Tactile Turn Side Click Short - Off Grid",
@@ -114754,10 +114786,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-tonal-bolt-action-standard-forest-511",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
-          "qty_ok_at": "2026-12-13T08:01:47.565Z"
+          "qty_ok_at": "2026-12-13T08:01:47.565Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "176975": {
           "name": "Tactile Turn Tonal Bolt Action Standard - Amethyst",
@@ -114771,10 +114803,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-tonal-bolt-action-standard-amethyst-511",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
-          "qty_ok_at": "2026-12-13T08:01:47.565Z"
+          "qty_ok_at": "2026-12-13T08:01:47.565Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "177024": {
           "name": "Kunwu Timascus Pen",
@@ -114788,12 +114820,12 @@
           "product_url": "https://www.dlttrading.com/kunwu-timascus-pen-513",
           "listed_at": null,
           "brand": "Kunwu Knives",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
           "qty_ok_at": "2026-12-13T08:01:47.565Z",
           "qty": 14,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "177236": {
           "name": "Tactile Turn Bolt Action Standard - Orange G-10",
@@ -114822,10 +114854,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-slim-bolt-action-standard-stonewashed-titanium-520",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
-          "qty_ok_at": "2026-12-13T08:01:47.565Z"
+          "qty_ok_at": "2026-12-13T08:01:47.565Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "177238": {
           "name": "Tactile Turn Slim Bolt Action Short - Stonewashed Titanium",
@@ -114839,10 +114871,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-slim-bolt-action-short-stonewashed-titanium-520",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T08:01:47.565Z",
-          "qty_ok_at": "2026-12-13T08:01:47.565Z"
+          "qty_ok_at": "2026-12-13T08:01:47.565Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "177239": {
           "name": "Tactile Turn Slim Bolt Action Mini - Stonewashed Titanium",
@@ -114857,7 +114889,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z"
         },
         "177240": {
           "name": "Tactile Turn Switch Pen - Short - Machined Titanium",
@@ -114872,7 +114906,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z"
         },
         "177241": {
           "name": "Tactile Turn Switch Pen - Standard - Stonewashed Titanium",
@@ -114887,7 +114923,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z"
         },
         "177242": {
           "name": "Tactile Turn Switch Pen - Short - Stonewashed Titanium",
@@ -114902,7 +114940,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z"
         },
         "177243": {
           "name": "Tactile Turn Slim Switch Pen - Short - Machined Titanium",
@@ -114917,7 +114957,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z"
         },
         "177244": {
           "name": "Tactile Turn Side Click Standard - Stonewashed Titanium",
@@ -114932,7 +114974,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z"
         },
         "177245": {
           "name": "Tactile Turn Side Click Short - Stonewashed Titanium",
@@ -114947,7 +114991,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z"
         },
         "177246": {
           "name": "Tactile Turn Side Click Mini - Stonewashed Titanium",
@@ -114962,7 +115008,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T08:16:31.772Z",
+          "qty_ok_at": "2026-12-13T08:16:31.772Z"
         },
         "177336": {
           "name": "Big Idea Design Notorius EDC Jot N Pop Ti Pocket Pro Pen",
