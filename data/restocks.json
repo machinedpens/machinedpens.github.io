@@ -20841,7 +20841,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Full Size - Sterile Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-full-size-tibolt-sterile",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Full Size - Stonewashed Dragon Engraved Titanium",
@@ -22717,7 +22719,9 @@
           },
           "product": "Tactile Turn Bolt Action Short - Abstract - Black",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-short-abstract-black",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Short - Abstract - Blue",
@@ -22728,7 +22732,9 @@
           },
           "product": "Tactile Turn Bolt Action Short - Abstract - Blue",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-short-abstract-blue",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Short - Abstract - Red",
@@ -22750,7 +22756,9 @@
           },
           "product": "Tactile Turn Bolt Action Short - Abstract - Yellow",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-short-abstract-yellow",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Short - Titanium - UFO Bolt - Roswell",
@@ -22772,7 +22780,9 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Abstract - Black",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-abstract-black",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Abstract - Blue",
@@ -22783,7 +22793,9 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Abstract - Blue",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-abstract-blue",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Abstract - Red",
@@ -22805,7 +22817,9 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Abstract - Yellow",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-abstract-yellow",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Arcade Pen",
@@ -23486,8 +23500,8 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-13T06:01:55.051Z",
-      "in_stock": 161,
+      "changed_at": "2026-12-13T06:46:51.535Z",
+      "in_stock": 162,
       "total": 162,
       "items": [
         {
@@ -23743,6 +23757,17 @@
           },
           "product": "Blackside Customs Click Pen Copper 314",
           "product_url": "https://eknives.com/blackside-customs-click-pen-copper-314/",
+          "maker": "blackside-customs"
+        },
+        {
+          "name": "Blackside Customs Click Tank Pen Brass Body Titanium Clip",
+          "url": "https://eknives.com/blackside-customs-click-tank-pen-brass-body-titanium-clip/",
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Click Tank Pen Brass Body Titanium Clip",
+          "product_url": "https://eknives.com/blackside-customs-click-tank-pen-brass-body-titanium-clip/",
           "maker": "blackside-customs"
         },
         {
@@ -26289,6 +26314,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-eknives-33789-20261213T064617",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "blackside-customs",
+      "watch_id": "eknives",
+      "product_name": "Blackside Customs Click Tank Pen Brass Body Titanium Clip",
+      "product_url": "https://eknives.com/blackside-customs-click-tank-pen-brass-body-titanium-clip/",
+      "detected_at": "2026-12-13T06:46:17.279Z",
+      "price": {
+        "amount": 280,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Blackside Customs Click Tank Pen Brass Body Titanium Clip"
+    },
     {
       "id": "soldout-karas-pen-co-67679286394980-20261213T061521",
       "type": "sold_out",
