@@ -62755,7 +62755,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-13T09:15:27.456Z",
+      "checked_at": "2026-12-13T10:15:24.744Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -63014,7 +63014,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-x-kvr-6al-4v-titanium-recessed-body-step-nose-grip-lines-c63000-bronze-mechanism-pilot-g2",
           "available": false,
           "price": {
-            "amount": 261,
+            "amount": 262,
             "currency": "USD"
           },
           "product": "38 Clipless Click Pen x KVR - 6Al-4V Titanium Recessed Body - Step Nose Grip Lines - C63000 Bronze Mechanism - Pilot G2",
@@ -63238,7 +63238,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-step-nose-iso-g2-parker",
           "available": false,
           "price": {
-            "amount": 139,
+            "amount": 140,
             "currency": "USD"
           },
           "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Step Nose  - ISO G2 (Parker)",
@@ -63602,7 +63602,7 @@
           "url": "https://www.autmog.com/products/36-clipless-click-pen-x-kvr-finishing-anodizing-6al-4v-titanium-464-brass-mechanism-cone-nose-iso-g2-schmidt-9000-parker",
           "available": false,
           "price": {
-            "amount": 139,
+            "amount": 140,
             "currency": "USD"
           },
           "product": "36 Clipless Click Pen x KVR Finishing Anodizing - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - ISO G2 Schmidt 9000 (Parker)",
@@ -108770,7 +108770,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T10:01:15.111Z",
+      "checked_at": "2026-12-13T10:16:08.282Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -116222,12 +116222,12 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-mini-od-green-aluminum-76",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:01:45.538Z",
           "qty_ok_at": "2026-12-13T10:01:45.538Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "178721": {
           "name": "Tactile Turn Bolt Action Standard - Arcade Pen",
@@ -116241,12 +116241,12 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-arcade-pen-76",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:01:45.538Z",
           "qty_ok_at": "2026-12-13T10:01:45.538Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "178722": {
           "name": "Tactile Turn Side Click Short - Arcade Pen",
@@ -116260,12 +116260,12 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-side-click-short-arcade-pen-76",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:01:45.538Z",
           "qty_ok_at": "2026-12-13T10:01:45.538Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "178723": {
           "name": "Tactile Turn Ultem Bolt Action Short - Black",
@@ -116309,12 +116309,12 @@
           "product_url": "https://www.dlttrading.com/bestechman-scribe-bronze-titanium-with-carabiner-76",
           "listed_at": null,
           "brand": "Bestechman",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:01:45.538Z",
           "qty_ok_at": "2026-12-13T10:01:45.538Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "178864": {
           "name": "Bestechman Scribe - Bronze & Black Titanium with Carabiner",
@@ -116328,12 +116328,12 @@
           "product_url": "https://www.dlttrading.com/bestechman-scribe-bronze-black-titanium-with-carabiner-76",
           "listed_at": null,
           "brand": "Bestechman",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:01:45.538Z",
           "qty_ok_at": "2026-12-13T10:01:45.538Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "178865": {
           "name": "Bestechman Scribe - Grey Titanium with Glass Breaker & Carabiner",
@@ -116347,12 +116347,12 @@
           "product_url": "https://www.dlttrading.com/bestechman-scribe-grey-titanium-with-glass-breaker-carabiner-76",
           "listed_at": null,
           "brand": "Bestechman",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:01:45.538Z",
           "qty_ok_at": "2026-12-13T10:01:45.538Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "178866": {
           "name": "Bestechman Scribe - Blue Titanium with Glass Breaker & Carabiner",
@@ -116366,12 +116366,12 @@
           "product_url": "https://www.dlttrading.com/bestechman-scribe-blue-titanium-with-glass-breaker-carabiner-76",
           "listed_at": null,
           "brand": "Bestechman",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:01:45.538Z",
           "qty_ok_at": "2026-12-13T10:01:45.538Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "179733": {
           "name": "Tactile Turn - Side Click Standard - Robin's Egg Blue Titanium - Black Accents",
@@ -116385,10 +116385,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-side-click-standard-robins-egg-blue-titanium-black-accents-83",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:01:45.538Z",
-          "qty_ok_at": "2026-12-13T10:01:45.538Z"
+          "qty_ok_at": "2026-12-13T10:01:45.538Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "179739": {
           "name": "Tactile Turn Bolt Action Standard - Desert Camo Cerakote Titanium",
@@ -116403,7 +116403,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:16:34.210Z",
+          "qty_ok_at": "2026-12-13T10:16:34.210Z"
         },
         "179740": {
           "name": "Tactile Turn Bolt Action Standard - Gray Camo Cerakote Titanium",
@@ -116418,7 +116420,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:16:34.210Z",
+          "qty_ok_at": "2026-12-13T10:16:34.210Z"
         },
         "179741": {
           "name": "Tactile Turn Bolt Action Standard - Space Camo Cerakote Titanium",
@@ -116433,7 +116437,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:16:34.210Z",
+          "qty_ok_at": "2026-12-13T10:16:34.210Z"
         },
         "179742": {
           "name": "Tactile Turn Side Click Standard - Desert Camo Cerakote Titanium",
@@ -116448,7 +116454,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:16:34.210Z",
+          "qty_ok_at": "2026-12-13T10:16:34.210Z"
         },
         "179743": {
           "name": "Tactile Turn Side Click Standard - Gray Camo Cerakote Titanium",
@@ -116463,7 +116471,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:16:34.210Z",
+          "qty_ok_at": "2026-12-13T10:16:34.210Z"
         },
         "179744": {
           "name": "Tactile Turn Side Click Standard - Space Camo Cerakote Titanium",
@@ -116478,7 +116488,9 @@
           "listed_at": null,
           "brand": "Tactile Turn",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:16:34.210Z",
+          "qty_ok_at": "2026-12-13T10:16:34.210Z"
         },
         "180043": {
           "name": "MachineWise ROTA Pen - Green Straight Fluted Titanium - Click Mechanism - #0375",
@@ -116493,7 +116505,9 @@
           "listed_at": null,
           "brand": "MachineWise",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:16:34.210Z",
+          "qty_ok_at": "2026-12-13T10:16:34.210Z"
         },
         "180044": {
           "name": "MachineWise ROTA Pen - Aqua Fade Dimple Titanium - Click Mechanism - #0423",
@@ -116508,7 +116522,9 @@
           "listed_at": null,
           "brand": "MachineWise",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T10:16:34.210Z",
+          "qty_ok_at": "2026-12-13T10:16:34.210Z"
         },
         "180111": {
           "name": "Tactile Turn Slim Switch Pen - Standard - Stonewashed Titanium",
