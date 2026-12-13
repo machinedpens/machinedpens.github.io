@@ -1,0 +1,12 @@
+# Copy to push-worker/.dev.vars for `npx wrangler dev`.
+# .dev.vars is gitignored. Never commit real values.
+#
+# Generate the key pair with:
+#   npx web-push generate-vapid-keys --json
+# Put publicKey in VAPID_PUBLIC and privateKey in VAPID_PRIVATE.
+# Do not rotate these once anyone has subscribed.
+
+VAPID_PUBLIC=
+VAPID_PRIVATE=
+VAPID_SUBJECT=mailto:you@example.com
+NOTIFY_SECRET=

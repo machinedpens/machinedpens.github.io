@@ -2,7 +2,7 @@
 
 This doc hands off the **per-maker Web Push** work for [Stock Watch](https://machinedpens.github.io/stock-watch/) to another coding agent. It covers the goal, how the system is built, where it stands today, the exact go-live steps, free-tier limits, known decisions, and the rules for working in this repo alongside another AI.
 
-**Status in one line:** the code was shipped in commit `d521908` and is live on GitHub Pages, but it is **dark**. `PUSH_WORKER_URL` in `push-ui.js` is empty and the two GitHub Actions secrets are not set, so no push can be sent yet. Real push delivery to a real device has **not** been tested.
+**Status in one line:** the static site, service worker, bell UI, Cloudflare Worker, and Actions hook are implemented and covered by `node --test tools/test-push.mjs`. Delivery is still **dark**. `PUSH_WORKER_URL` in `push-ui.js` is empty and the two GitHub Actions secrets are not set, so no push can be sent yet. Real push delivery to a real device has **not** been tested. Teja still has to deploy the Worker (see §4).
 
 This doc contains no secret values. Never put any in the repo.
 
@@ -47,7 +47,7 @@ Browser on machinedpens.github.io/stock-watch/:
 | `sw.js` (site root) | Service worker that handles **only** `push` (always shows a notification, as iOS requires) and `notificationclick`. A same-origin target navigates/focuses an existing tab; an external product URL opens a new window. **No `fetch` handler and no caching**, so the site's `?v=` cache-busting keeps working. |
 | `icons/` | `icon-192.png`, `icon-512.png`, `icon-192-maskable.png`, `apple-touch-icon.png` (180×180). |
 | `push-ui.js` | Bell, sheet and subscribe flow. `PUSH_WORKER_URL` is the single top-level constant at the top of the file (empty for now). Stores `machinedpens-push-prefs` = `{makers, retailers, synced}` and re-syncs its subscription with the Worker at most once a day. |
-| `stock-watch/index.html` | Adds the manifest and apple-touch-icon links, the PWA meta tags, the header bell (`#alerts-toggle`) and `<script src="/push-ui.js?v=20261213c">`. |
+| `stock-watch/index.html` | Adds the manifest and apple-touch-icon links, the PWA meta tags, the header bell (`#alerts-toggle`) and `<script src="/push-ui.js?v=20261213d">`. |
 | `restocks.css` | Styles for the bell (`.alerts-toggle`) and sheet (`.alerts-*`). |
 
 `restocks.js` already supports the `#<watch_id>` and `#<retailer>/<maker>` deep links that notifications open.
@@ -71,7 +71,7 @@ Files: `push-worker/src/index.js`, `wrangler.toml` (name `stock-watch-push`, KV 
   - `direct` batches go to every subscriber following that maker.
   - `retailer` batches go to subscribers with `retailers: true`. If the maker has **no** direct shop (`has_direct_shop: false`, e.g. Blackside Customs, Dmitry Streltsov, Hidetoshi Nakayama, Maverick Customs, Sergey Rogovets, Hypercut MFG), everyone following the maker gets them, whatever the toggle says.
   - If a subscriber matches both a direct and a retailer batch for the **same maker** in the same call, the retailer one is dropped.
-- **Cursor chunking:** Workers Free allows only **50 outgoing subrequests per invocation**, and each push is one. `/notify` therefore sends at most `CHUNK_SIZE` (30, clamped to 1–40) pushes per call. The delivery list is sorted by batch index and id, and `next_cursor` is the position of the last delivery sent. `tools/notify-push.mjs` loops while `remaining > 0`. Because the cursor is a position in a sorted list, pruning dead subscriptions does not shift later deliveries.
+- **Cursor chunking:** Workers Free allows only **50 outgoing subrequests per invocation**, and each push is one. `/notify` therefore sends at most `CHUNK_SIZE` (30, clamped to 1–40) pushes per call. A 429/5xx is retried once, but retries stop after **45 fetches** in that invocation so a chunk of failures cannot blow the cap. The delivery list is sorted by batch index and id, and `next_cursor` is the position of the last delivery sent. `tools/notify-push.mjs` loops while `remaining > 0`. Because the cursor is a position in a sorted list, pruning dead subscriptions does not shift later deliveries.
 - **Pruning:** push-service responses 404/410, or a stored subscription whose keys fail to encrypt, delete `sub:<id>` and its index entries. 429/5xx/network errors are retried once and then counted as failed.
 - **CORS and validation:**
   - Browser endpoints only allow the origin `https://machinedpens.github.io` (a POST with a different Origin gets 403).
@@ -83,7 +83,10 @@ Files: `push-worker/src/index.js`, `wrangler.toml` (name `stock-watch-push`, KV 
 
 - `tools/notify-push.mjs` runs in `.github/workflows/restocks.yml` in a **"Push alerts"** step placed right after "Discord alerts". The step has `continue-on-error: true`, so a push failure can never break the restock check or commit.
 - **Quiet without secrets:** if `PUSH_NOTIFY_URL` or `PUSH_NOTIFY_SECRET` is missing, it logs "Push alerts inactive" and exits 0 without touching any file.
-- **Baseline:** the first live run with no `data/push-state.json` marks all existing `new`/`restock` events as announced, writes `{announced:[ids]}` (keeping the last 500) and sends nothing. The workflow's existing commit step commits `data/push-state.json` along with the restock data.
+- **URL:** `PUSH_NOTIFY_URL` is the Worker **base** URL. The script appends `/notify`. A value that already ends in `/notify` is accepted and not doubled.
+- **Baseline:** the first live run with no `data/push-state.json` marks all existing `new`/`restock` events as announced, writes `{announced:[ids]}` (keeping the **newest** 500 by `detected_at`) and sends nothing. It logs `Baseline: marked N existing events as announced; nothing sent.` The workflow's existing commit step commits `data/push-state.json` along with the restock data.
+- **Silent skips are saved.** Unmapped brands and events older than 2 hours are marked announced even when that run has nothing to send, so they are not reconsidered every 15 minutes. A dry run still writes nothing.
+- **One bad event cannot fail the post.** A maker slug that is not `^[a-z0-9-]{1,60}$` is treated as unmapped. A batch with no product name still gets a non-empty body. A product URL that is not a root-relative path or `https://` opens `/stock-watch/#landed` instead.
 - **Dry run:** `PUSH_DRY_RUN=1 node tools/notify-push.mjs` (or `--dry`) prints the batches it would send and writes nothing. `PUSH_NOW` (ISO time) and `PUSH_MAX_AGE_MIN` (default 120) are test overrides.
 - **Grouping rules:**
   - Only `type` `new` or `restock`; **never** `sold_out`.
@@ -97,8 +100,14 @@ Files: `push-worker/src/index.js`, `wrangler.toml` (name `stock-watch-push`, KV 
 
 ## 3. Current status
 
-- **Commit `d521908`** ("Stock Watch: per-maker Web Push alerts (PWA, bell UI, Cloudflare Worker, Actions hook)") is on `main` and live. The bell and sheet are visible on `/stock-watch/` but can't subscribe anyone yet.
-- **What was verified at build time:**
+- **Commit `d521908`** shipped the PWA, bell, Worker, and Actions hook. A later pass closed the gaps below. The bell and sheet are on `/stock-watch/`, but nobody can subscribe until §4 is done.
+- **Gaps closed in code (still no live Worker):**
+  - "Turn on alerts" calls `Notification.requestPermission()` before any await. The service worker (`updateViaCache: "none"`) and the VAPID public key are prefetched on load once `PUSH_WORKER_URL` is set, which is what Safari needs in order to show the prompt. A stored subscription whose application server key does not match is replaced.
+  - "Turn off alerts" waits for the Worker's `/unsubscribe` before dropping the browser subscription. A failed server call still turns alerts off on the device.
+  - `/notify` caps push fetches at 45 per invocation, including retries.
+  - `tools/notify-push.mjs` persists silent skips, accepts a `PUSH_NOTIFY_URL` with or without `/notify`, keeps the newest 500 ids, and will not send an empty body or a non-https product URL. `push-worker/README.md` now matches that.
+- **Regression check:** from the repo root, after `cd push-worker && npm install`, run `node --test tools/test-push.mjs`. That covers Worker CORS, validation, no-op re-subscribe, `/notify` auth, cursor chunking, direct/retailer/`has_direct_shop` matching, same-maker de-duplication, 410 pruning, unsubscribe, the test cooldown, the 45-fetch cap, and the Actions script (inactive without secrets, dry-run baseline, live baseline, grouping, chunked loop, retry after a failed POST, stale-only save). This pass also re-opened the sheet in headless Chrome at 390px and 1280px: 62 makers, search, favourites pre-check, the 5-favourite cap, the retailer toggle, the iOS Home Screen guide, the blocked-permission message, and the "Push server deploying soon" save. `wrangler deploy --dry-run` still bundles. A real device push is still not possible from here.
+- **What was verified at build time (original `d521908` pass):**
   - `node --check` on `sw.js`, `push-ui.js`, `tools/notify-push.mjs` and `push-worker/src/index.js`.
   - `wrangler deploy --dry-run` bundles the Worker.
   - Worker logic test with a mock KV and a mock push service (18 checks): CORS, endpoint/slug validation, no-op re-subscribe, `/notify` auth, cursor chunking, direct/retailer/`has_direct_shop` matching, same-maker de-duplication, 410 pruning and unsubscribe.
@@ -129,11 +138,11 @@ Teja needs a free Cloudflare account. **`wrangler login` opens a browser, so Tej
    - Check: `curl <worker-url>/vapid-public-key` returns a key.
    - Check: `curl -X POST <worker-url>/notify` without the secret returns 401.
 7. In GitHub, go to the repo's **Settings → Secrets and variables → Actions** and add:
-   - `PUSH_NOTIFY_URL` = the **base** Worker URL (no `/notify`). The script appends `/notify` itself. `push-worker/README.md` says to include `/notify`, which is wrong.
+   - `PUSH_NOTIFY_URL` = the **base** Worker URL (no `/notify`). The script appends `/notify` itself. A value that already ends in `/notify` also works. `push-worker/README.md` says the same thing.
    - `PUSH_NOTIFY_SECRET` = the same value as the Worker's `NOTIFY_SECRET`.
-8. Set `PUSH_WORKER_URL` at the top of `push-ui.js` to the Worker URL (no trailing slash), and **bump the `?v=`** on the `push-ui.js` script tag in `stock-watch/index.html` (currently `?v=20261213c`). Commit, `git pull --rebase`, push.
+8. Set `PUSH_WORKER_URL` at the top of `push-ui.js` to the Worker URL (no trailing slash), and **bump the `?v=`** on the `push-ui.js` script tag in `stock-watch/index.html` (currently `?v=20261213d`). Commit, `git pull --rebase`, push.
 9. **iPhone test:** on Teja's iPhone, open `/stock-watch/` in Safari → Share → Add to Home Screen → open from the Home Screen → tap 🔔 → pick a maker → **Turn on alerts** (allow) → **Send test alert**. Repeat on desktop Chrome/Android if possible. Try a retailer toggle change and **Turn off alerts** too.
-10. **First Actions run** after the secrets exist: the "Push alerts" step only creates the baseline (`data/push-state.json`) and sends nothing. Alerts start with the **next** run that finds new `new`/`restock` events. Watch that run's log for `Push: N batches, sent …`.
+10. **First Actions run** after the secrets exist: the "Push alerts" step only creates the baseline (`data/push-state.json`) and sends nothing. Its log says `Baseline: marked N existing events as announced; nothing sent.` Alerts start with the **next** run that finds new `new`/`restock` events. Watch that run's log for `Push: N batches, sent …`.
 
 > ⚠️ **Never rotate the VAPID keys.** Every existing subscription is tied to the public key, so rotating them silently breaks all subscribers and forces everyone to re-subscribe.
 

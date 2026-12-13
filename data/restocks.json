@@ -13463,8 +13463,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-13T20:16:56.847Z",
-      "in_stock": 201,
+      "changed_at": "2026-12-13T20:46:53.674Z",
+      "in_stock": 202,
       "total": 202,
       "items": [
         {
@@ -14126,6 +14126,19 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Zirconium Kryptek w/Damasteel Bolt - Cptn Axel Collab",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-zirconium-kryptek-w-damasteel-bolt-cptn-axel-collab/",
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
+          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
+          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/",
           "maker": "fellhoelter",
           "qty": 1,
           "qty_variants": 1
@@ -26618,6 +26631,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-monkey-edge-51381-20261213T204558",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
+      "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/",
+      "detected_at": "2026-12-13T20:45:58.195Z",
+      "price": {
+        "amount": 220,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiBolt Pen - Brass Tumbled ISO"
+    },
     {
       "id": "soldout-monkey-edge-51381-20261213T201558",
       "type": "sold_out",
