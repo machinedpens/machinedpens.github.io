@@ -5037,8 +5037,8 @@
       "baselined_at": "2026-12-12T06:36:07.113Z",
       "short": "MW",
       "short_label": "MW",
-      "changed_at": "2026-12-12T19:30:59.637Z",
-      "in_stock": 4,
+      "changed_at": "2026-12-13T00:30:59.471Z",
+      "in_stock": 3,
       "total": 5,
       "items": [
         {
@@ -5060,16 +5060,6 @@
           },
           "product": "ROTA 0502 - Twist",
           "product_url": "https://machinewise.com/products/rota-0502-twist"
-        },
-        {
-          "name": "ROTA 0505 - Pencil",
-          "url": "https://machinewise.com/products/rota-0505-pencil",
-          "price": {
-            "amount": 300,
-            "currency": "USD"
-          },
-          "product": "ROTA 0505 - Pencil",
-          "product_url": "https://machinewise.com/products/rota-0505-pencil"
         },
         {
           "name": "ROTA 0532 - Twist",
@@ -23798,6 +23788,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-machinewise-45669249548347-20261213T003030",
+      "type": "sold_out",
+      "maker_slug": "machinewise",
+      "watch_id": "machinewise",
+      "product_name": "ROTA 0505 - Pencil",
+      "product_url": "https://machinewise.com/products/rota-0505-pencil",
+      "detected_at": "2026-12-13T00:30:30.502Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://machinewise.com/collections/pen-inventory",
+      "product": "ROTA 0505 - Pencil",
+      "in_stock_since": "2026-12-12T19:00:03.000Z",
+      "sold_out_in_ms": 19827502
+    },
     {
       "id": "soldout-tactile-turn-67657615704432-20261213T001520",
       "type": "sold_out",

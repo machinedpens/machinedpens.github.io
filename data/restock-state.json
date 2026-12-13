@@ -65337,7 +65337,7 @@
     },
     "machinewise": {
       "baselined_at": "2026-12-12T06:36:07.113Z",
-      "checked_at": "2026-12-12T19:30:30.642Z",
+      "checked_at": "2026-12-13T00:30:30.502Z",
       "products": {
         "45669340839995": {
           "name": "ROTA 0532 - Twist",
@@ -65369,7 +65369,7 @@
         "45669249548347": {
           "name": "ROTA 0505 - Pencil",
           "url": "https://machinewise.com/products/rota-0505-pencil",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 300,
             "currency": "USD"
@@ -65377,8 +65377,7 @@
           "product": "ROTA 0505 - Pencil",
           "product_url": "https://machinewise.com/products/rota-0505-pencil",
           "listed_at": "2026-12-12T12:00:03-07:00",
-          "first_seen": "2026-12-12T19:00:34.493Z",
-          "in_stock_since": "2026-12-12T19:00:03.000Z"
+          "first_seen": "2026-12-12T19:00:34.493Z"
         },
         "45669232607291": {
           "name": "ROTA 0502 - Twist",
