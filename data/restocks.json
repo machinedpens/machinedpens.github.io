@@ -988,7 +988,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         }
       ]
@@ -2874,7 +2874,7 @@
           },
           "product": "Field Pen | Bolt",
           "product_url": "https://www.machine-era.com/products/bolt",
-          "qty": 41,
+          "qty": 40,
           "qty_variants": 1
         },
         {
@@ -4406,8 +4406,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-12T20:15:53.844Z",
-      "in_stock": 34,
+      "changed_at": "2026-12-13T23:32:02.747Z",
+      "in_stock": 33,
       "total": 563,
       "items": [
         {
@@ -4647,16 +4647,6 @@
           },
           "product": "PL-762-X: Clickshift™ \"Suppressor\"",
           "product_url": "https://magnuspens.com/products/pl-762-x-clickshift™-suppressor"
-        },
-        {
-          "name": "PL-765-X: Clickshift™ \"Golf Ball\"",
-          "url": "https://magnuspens.com/products/pl-765-x-clickshift™-golf-ball",
-          "price": {
-            "amount": 247,
-            "currency": "USD"
-          },
-          "product": "PL-765-X: Clickshift™ \"Golf Ball\"",
-          "product_url": "https://magnuspens.com/products/pl-765-x-clickshift™-golf-ball"
         },
         {
           "name": "PL-767-X: Clickshift™ \"Golf Ball\"",
@@ -26199,6 +26189,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72295449231613-20261213T233031",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-765-X: Clickshift™ \"Golf Ball\"",
+      "product_url": "https://magnuspens.com/products/pl-765-x-clickshift™-golf-ball",
+      "detected_at": "2026-12-13T23:30:31.018Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-765-X: Clickshift™ \"Golf Ball\"",
+      "in_stock_since": "2026-12-12T18:14:57.000Z",
+      "sold_out_in_ms": 105334018
+    },
     {
       "id": "soldout-modern-fuel-56363412914467-20261213T230034",
       "type": "sold_out",
