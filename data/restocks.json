@@ -975,7 +975,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
-          "qty": 15,
+          "qty": 14,
           "qty_variants": 1
         },
         {
@@ -1682,8 +1682,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-13T00:45:51.100Z",
-      "in_stock": 98,
+      "changed_at": "2026-12-13T06:16:53.220Z",
+      "in_stock": 97,
       "total": 173,
       "items": [
         {
@@ -2000,18 +2000,6 @@
         },
         {
           "name": "Blue Bolt Pen – Dragonskin - Blue / Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/blue-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Blue Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/blue-bolt-pen",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Blue Bolt Pen – Mk II (Frag) - Blue / Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/blue-bolt-pen",
           "price": {
             "amount": 70,
@@ -13657,7 +13645,9 @@
           },
           "product": "Dmitry Streltsov Pen: Hitori - Damask Horse Engraved",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-damask-horse-engraved/",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Pen: Hitori - Dragon Engraved",
@@ -14453,7 +14443,9 @@
           },
           "product": "Fellhoelter TiCkler Pen - Damasteel Straight Fluted w/Zirc Tip + Mech Cptn Axel Collab",
           "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-damasteel-straight-fluted-w-zirc-tip-mech-cptn-axel-collab/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCkler Pen - Titanium Deluxe Flag - Cptn Axel Collab",
@@ -15253,7 +15245,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0497)",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-honey-badger-single-lock-nht0497/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0499)",
@@ -15264,7 +15258,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0499)",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-honey-badger-single-lock-nht0499/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Trifecta - Single Lock",
@@ -15275,7 +15271,9 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Brass Two Tone Cerakote Trifecta - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-trifecta-single-lock/",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard - CrystalTi Teal - Spiral Fluted - Single Lock",
@@ -15898,7 +15896,9 @@
           },
           "product": "Tuff Writer MK 2 Special Mission Pen - Titanium Bronze/Copper",
           "product_url": "https://monkeyedge.com/tuff-writer-mk-2-special-mission-pen-titanium-bronze-copper/",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Precision Press Series - Aluminum ",
@@ -20974,7 +20974,9 @@
           },
           "product": "Fellhoelter TinyBolt Pen - Standard Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tinybolt-standard-titanium",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TinyBolt Pen - Warthog Engraved Titanium",
@@ -21239,7 +21241,9 @@
           },
           "product": "Maverick Customs FU Pen - Christmas Cerakote #13",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-13",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Christmas Cerakote #19",
@@ -21250,7 +21254,9 @@
           },
           "product": "Maverick Customs FU Pen - Christmas Cerakote #19",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-19",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Christmas Cerakote #2",
@@ -21261,7 +21267,9 @@
           },
           "product": "Maverick Customs FU Pen - Christmas Cerakote #2",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-2",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Christmas Cerakote #20",
@@ -21272,7 +21280,9 @@
           },
           "product": "Maverick Customs FU Pen - Christmas Cerakote #20",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-20",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Christmas Cerakote #21",
@@ -21338,7 +21348,9 @@
           },
           "product": "Maverick Customs FU Pen - Christmas Cerakote #3",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-3",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Christmas Cerakote #35",
@@ -21371,7 +21383,9 @@
           },
           "product": "Maverick Customs FU Pen - Christmas Cerakote #7",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-7",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Christmas Cerakote #8",
@@ -21382,7 +21396,9 @@
           },
           "product": "Maverick Customs FU Pen - Christmas Cerakote #8",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-8",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Custom Cerakote #15",
@@ -26257,6 +26273,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-67679286394980-20261213T061521",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Blue Bolt Pen – Mk II (Frag) - Blue / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/blue-bolt-pen",
+      "detected_at": "2026-12-13T06:15:21.057Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Blue Bolt Pen"
+    },
     {
       "id": "soldout-eknives-33789-20261213T060125",
       "type": "sold_out",
