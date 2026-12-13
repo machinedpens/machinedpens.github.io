@@ -90131,7 +90131,7 @@
     },
     "monkey-edge": {
       "baselined_at": "2026-12-12T13:42:17.351Z",
-      "checked_at": "2026-12-13T05:16:00.702Z",
+      "checked_at": "2026-12-13T05:31:01.130Z",
       "products": {
         "48791": {
           "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
@@ -91741,12 +91741,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-black-g10-w-drip-tip/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
           "qty_ok_at": "2026-12-13T05:16:51.850Z",
           "qty": 4,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53639": {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
@@ -91760,12 +91760,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-carbon-fiber-w-drip-tip/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
           "qty_ok_at": "2026-12-13T05:16:51.850Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53640": {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip",
@@ -91779,12 +91779,12 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-carbon-fiber-w-drip-tip/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
           "qty_ok_at": "2026-12-13T05:16:51.850Z",
           "qty": 5,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53742": {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0410)",
@@ -91798,12 +91798,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0410/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
           "qty_ok_at": "2026-12-13T05:16:51.850Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53744": {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0412)",
@@ -91817,12 +91817,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0412/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
           "qty_ok_at": "2026-12-13T05:16:51.850Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53746": {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Double Lock",
@@ -91836,12 +91836,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-double-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
           "qty_ok_at": "2026-12-13T05:16:51.850Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53750": {
           "name": "Nottingham Tactical Pen: Standard - Titanium Tumbled OD Green/Black - Spiral Fluted w/Stars - Single Lock",
@@ -91855,12 +91855,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-tumbled-od-green-black-spiral-fluted-w-stars-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
           "qty_ok_at": "2026-12-13T05:16:51.850Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53752": {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0420)",
@@ -91874,12 +91874,12 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0420/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
           "qty_ok_at": "2026-12-13T05:16:51.850Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T13:42:17.351Z",
+          "baseline": true
         },
         "53756": {
           "name": "Nottingham Tactical Pen: G2 Full Size - Titanium Two Tone OD Green - Marksman - Single Lock (NHT0424)",
@@ -91894,7 +91894,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "53762": {
           "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip + Stalker Tip - Trifecta - Single Lock (NHT0431)",
@@ -91909,7 +91913,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "53765": {
           "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Carved Grip - Single Lock",
@@ -91924,7 +91932,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "53790": {
           "name": "Nottingham Tactical Pen: Standard - Damasteel w/Milled Clip - Honey badger - Single Lock",
@@ -91939,7 +91951,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "54098": {
           "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0708)",
@@ -91954,7 +91970,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "54099": {
           "name": "Dmitry Streltsov Pen: Zeppelin - Titanium Alien Hand Engraved (DSP0707)",
@@ -91969,7 +91989,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "54100": {
           "name": "Dmitry Streltsov Pen: Ace Flottiglia Mas - Titanium Damask Engraved",
@@ -91984,7 +92008,11 @@
           "listed_at": null,
           "brand": "Dmitry Streltsov",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "54105": {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone Black - Honey Badger - Single Lock",
@@ -91999,7 +92027,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "54107": {
           "name": "Nottingham Tactical Pen: Standard - Titanium Two Tone Purplexed - Trifecta - Single Lock",
@@ -108424,7 +108456,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T05:16:19.918Z",
+      "checked_at": "2026-12-13T05:31:20.252Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -112195,10 +112227,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-all-star-seasonal-release-bolt-action-short",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
-          "qty_ok_at": "2026-12-13T05:16:51.850Z"
+          "qty_ok_at": "2026-12-13T05:16:51.850Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "168002": {
           "name": "Tactile Turn All Star Seasonal Release - Bolt Action - Mini",
@@ -112212,10 +112244,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-all-star-seasonal-release-bolt-action-mini",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
-          "qty_ok_at": "2026-12-13T05:16:51.850Z"
+          "qty_ok_at": "2026-12-13T05:16:51.850Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "168003": {
           "name": "Tactile Turn All Star Seasonal Release - Slim Bolt Action - Standard",
@@ -112229,10 +112261,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-all-star-seasonal-release-slim-bolt-action-standard",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
-          "qty_ok_at": "2026-12-13T05:16:51.850Z"
+          "qty_ok_at": "2026-12-13T05:16:51.850Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "168004": {
           "name": "Tactile Turn All Star Seasonal Release - Slim Bolt Action - Short",
@@ -112246,10 +112278,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-all-star-seasonal-release-slim-bolt-action-short",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
-          "qty_ok_at": "2026-12-13T05:16:51.850Z"
+          "qty_ok_at": "2026-12-13T05:16:51.850Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "168005": {
           "name": "Tactile Turn All Star Seasonal Release - Slim Bolt Action - Mini",
@@ -112263,10 +112295,10 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-all-star-seasonal-release-slim-bolt-action-mini",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
-          "qty_ok_at": "2026-12-13T05:16:51.850Z"
+          "qty_ok_at": "2026-12-13T05:16:51.850Z",
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "168566": {
           "name": "Maverick Customs FU Pen - Titanium - Crystalized Finish - Timascus Flipper & Clip #2",
@@ -112280,12 +112312,12 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-titanium-crystalized-finish-timascus-flipper-clip-2",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
           "qty_ok_at": "2026-12-13T05:16:51.850Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "168567": {
           "name": "Maverick Customs FU Pen - Zirconium - Zirc Flipper & Clip",
@@ -112314,12 +112346,12 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-52",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
           "qty_ok_at": "2026-12-13T05:16:51.850Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "170217": {
           "name": "Maverick Customs FU Pen - Custom Cerakote #53",
@@ -112333,12 +112365,12 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-53",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T05:16:51.850Z",
           "qty_ok_at": "2026-12-13T05:16:51.850Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "170220": {
           "name": "Maverick Customs FU Pen - Custom Cerakote #56",
@@ -112353,7 +112385,11 @@
           "listed_at": null,
           "brand": "Maverick Customs",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "170221": {
           "name": "Maverick Customs FU Pen - Custom Cerakote #57",
@@ -112368,7 +112404,11 @@
           "listed_at": null,
           "brand": "Maverick Customs",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "170223": {
           "name": "Maverick Customs FU Pen - Custom Cerakote #59",
@@ -112383,7 +112423,11 @@
           "listed_at": null,
           "brand": "Maverick Customs",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "170224": {
           "name": "Maverick Customs FU Pen - Custom Cerakote #60",
@@ -112398,7 +112442,11 @@
           "listed_at": null,
           "brand": "Maverick Customs",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "170229": {
           "name": "Maverick Customs FU Pen - Custom Cerakote #15",
@@ -112413,7 +112461,11 @@
           "listed_at": null,
           "brand": "Maverick Customs",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "170233": {
           "name": "Maverick Customs FU Pen - Custom Cerakote #19",
@@ -112428,7 +112480,11 @@
           "listed_at": null,
           "brand": "Maverick Customs",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "170234": {
           "name": "Maverick Customs FU Pen - Custom Cerakote #20",
@@ -112443,7 +112499,11 @@
           "listed_at": null,
           "brand": "Maverick Customs",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "170236": {
           "name": "Maverick Customs FU Pen - Custom Cerakote #22",
@@ -112458,7 +112518,11 @@
           "listed_at": null,
           "brand": "Maverick Customs",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T05:31:48.912Z",
+          "qty_ok_at": "2026-12-13T05:31:48.912Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "170237": {
           "name": "Maverick Customs FU Pen - Custom Cerakote #23",
