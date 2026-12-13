@@ -51078,8 +51078,8 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-13T08:46:47.495Z",
-          "qty_ok_at": "2026-12-13T08:46:47.495Z",
+          "qty_checked_at": "2026-12-13T12:01:53.317Z",
+          "qty_ok_at": "2026-12-13T12:01:53.317Z",
           "qty": 22,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
@@ -51095,8 +51095,8 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-13T08:46:47.495Z",
-          "qty_ok_at": "2026-12-13T08:46:47.495Z",
+          "qty_checked_at": "2026-12-13T12:01:53.317Z",
+          "qty_ok_at": "2026-12-13T12:01:53.317Z",
           "qty": 146,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
@@ -51112,8 +51112,8 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-13T08:46:47.495Z",
-          "qty_ok_at": "2026-12-13T08:46:47.495Z",
+          "qty_checked_at": "2026-12-13T12:01:53.317Z",
+          "qty_ok_at": "2026-12-13T12:01:53.317Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
@@ -108770,7 +108770,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T11:46:15.023Z",
+      "checked_at": "2026-12-13T12:01:18.437Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -117418,12 +117418,12 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tibolt-pen-stonewash-celtic-titanium-1030",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:46:46.372Z",
           "qty_ok_at": "2026-12-13T11:46:46.372Z",
           "qty": 4,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "182133": {
           "name": "Fellhoelter G2 TiBolt Pen - Stonewash Twist Titanium",
@@ -117437,12 +117437,12 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tibolt-pen-stonewash-twist-titanium-1030",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:46:46.372Z",
           "qty_ok_at": "2026-12-13T11:46:46.372Z",
           "qty": 4,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "182134": {
           "name": "Fellhoelter TiBolt Pen - Full Size - Small Aliens Engraved Titanium",
@@ -117486,12 +117486,12 @@
           "product_url": "https://www.dlttrading.com/machinewise-rota-pen-raw-stonewash-dimple-titanium-g2-length-tip-twist-mechanism-0495-1116",
           "listed_at": null,
           "brand": "MachineWise",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:46:46.372Z",
           "qty_ok_at": "2026-12-13T11:46:46.372Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "182623": {
           "name": "MachineWise ROTA Pen - Polished Raw Dimple Titanium - Parker Length Tip - Twist Mechanism #0498",
@@ -117505,12 +117505,12 @@
           "product_url": "https://www.dlttrading.com/machinewise-rota-pen-polished-raw-dimple-titanium-parker-length-tip-twist-mechanism-0498-1116",
           "listed_at": null,
           "brand": "MachineWise",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T11:46:46.372Z",
           "qty_ok_at": "2026-12-13T11:46:46.372Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         }
       }
     },
