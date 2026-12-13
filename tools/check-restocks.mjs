@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { realpathSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { loadAliases, resolveMaker } from './brand-match.mjs';
 import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
@@ -167,6 +168,32 @@ function decodeEntities(str) {
 }
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+// A feed that contains only a small fraction of the variants we already track
+// is a bad read (another Shopify market, or a page that ended pagination early),
+// not a sell-out. Variants stay in the feed when they sell; they disappear only
+// when the response is a different or truncated catalog.
+// Small shops are left alone: a 14-variant shop can genuinely empty out.
+// Below a quarter of a catalog of at least 15 variants, with more than half
+// of the saved ids missing, is the bad-read shape.
+export function implausibleCatalogShrink(savedProducts, fetchedIds) {
+  const savedIds = Object.keys(savedProducts || {});
+  const fetched = fetchedIds instanceof Set ? fetchedIds : new Set(Object.keys(fetchedIds || {}));
+  const savedCount = savedIds.length;
+  if (savedCount < 15) return false;
+  if (fetched.size * 4 >= savedCount) return false;
+  let missing = 0;
+  for (const id of savedIds) if (!fetched.has(id)) missing++;
+  return missing / savedCount > 0.5;
+}
+
+// 'skip' keeps the saved catalog and remembers the miss. 'accept' is a second
+// miss in a row, so the smaller catalog is applied instead of sticking forever.
+// null means this poll is a normal catalog.
+export function catalogShrinkAction(savedProducts, fetchedIds, alreadySuspect) {
+  if (!implausibleCatalogShrink(savedProducts, fetchedIds)) return null;
+  return alreadySuspect ? 'accept' : 'skip';
+}
 
 // BigCommerce "edc" card style (EDC Lifestyle): no data-entity-id/data-name/data-product-brand on <article>.
 // id = data-product-id, name = h4.card-title a text, price = data-product-price-without-tax text,
@@ -393,6 +420,10 @@ async function main() {
       for (page = 1; page <= maxPages; page++) {
         const pageUrl = new URL(baseUrl);
         pageUrl.searchParams.set('page', String(page));
+        // Pin a market when the shop's other markets hide the catalog. Shopify
+        // otherwise picks the market from the runner's IP, and a near-empty
+        // market looks like every variant sold out.
+        if (watch.check.country) pageUrl.searchParams.set('country', String(watch.check.country));
         if (page > 1) await sleep(400);
         let pageJson;
         try {
@@ -884,6 +915,27 @@ async function main() {
       inStockNow[watchId] = inStockCount;
     }
 
+    // Wrong market or a truncated page: do not mark the missing variants sold.
+    // A second poll in a row with the same shrink is accepted, so a shop that
+    // really unpublished most of its catalog is not stuck on the old snapshot.
+    if (!isBaseline) {
+      const shrink = catalogShrinkAction(savedWatch.products, new Set(Object.keys(products)), savedWatch.catalog_suspect === true);
+      if (shrink === 'skip') {
+        const savedCount = Object.keys(savedWatch.products || {}).length;
+        errors.push({
+          watch: watchId,
+          message: `Incomplete catalog: ${Object.keys(products).length} variants vs ${savedCount} saved. Skipping so in-stock items are not marked sold.`
+        });
+        inStockNow[watchId] = Object.values(savedWatch.products || {}).filter(p => p.available === true).length;
+        state[watchId] = {
+          ...savedWatch,
+          catalog_suspect: true,
+          checked_at: checkedAt
+        };
+        continue;
+      }
+    }
+
     // Cached HTML quantities (opt-in via watch.qty_source): carry the cached counts forward, a later pass refreshes a few pages per run.
     if (watch.qty_source) {
       carryOverQty(products, savedWatch?.products, Date.now());
@@ -1256,7 +1308,19 @@ async function main() {
   process.exit(0);
 }
 
-main().catch(e => {
-  console.error(e);
-  process.exit(1);
-});
+function isDirectRun() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(entry)).href;
+  } catch {
+    return false;
+  }
+}
+
+if (isDirectRun()) {
+  main().catch(e => {
+    console.error(e);
+    process.exit(1);
+  });
+}
