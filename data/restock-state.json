@@ -48047,7 +48047,7 @@
     },
     "machine-era": {
       "baselined_at": "2026-12-10T15:51:45.757Z",
-      "checked_at": "2026-12-13T03:30:30.924Z",
+      "checked_at": "2026-12-13T11:00:33.926Z",
       "products": {
         "2082024260": {
           "name": "Machine Era Pen | Original Brass – Brass",
@@ -48544,7 +48544,7 @@
           "product": "Machine Era Pen | Stainless Steel",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
           "listed_at": "2016-03-10T18:16:00-05:00",
-          "qty": 15,
+          "qty": 14,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.757Z",
           "baseline": true
@@ -108770,7 +108770,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-13T10:46:47.895Z",
+      "checked_at": "2026-12-13T11:01:21.796Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -116705,12 +116705,12 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-lil-sancho-bolt-action-pen-stonewashed-titanium-819",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:47:09.460Z",
           "qty_ok_at": "2026-12-13T10:47:09.460Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "180274": {
           "name": "Tactile Turn Bolt Action Standard - Titanium - UFO Bolt - Roswell",
@@ -116724,12 +116724,12 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-titanium-ufo-bolt-roswell-822",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:47:09.460Z",
           "qty_ok_at": "2026-12-13T10:47:09.460Z",
           "qty": 15,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "180275": {
           "name": "Tactile Turn Bolt Action Short - Titanium - UFO Bolt - Roswell",
@@ -116743,12 +116743,12 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-short-titanium-ufo-bolt-roswell-822",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:47:09.460Z",
           "qty_ok_at": "2026-12-13T10:47:09.460Z",
           "qty": 5,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "180418": {
           "name": "Marfione Custom Siphon II - Antique Green Ano Titanium - Stonewash Copper Cartridge Tube - Bronze Lever - 401-AGTIBZCP-MCK",
@@ -116792,12 +116792,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-g2-full-size-right-hand-single-lock-black-cherry-cerakote-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:47:09.460Z",
           "qty_ok_at": "2026-12-13T10:47:09.460Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181785": {
           "name": "Nottingham Tactical TiButton Titanium Parker - Right Hand Single Lock - Black Cherry Cerakote",
@@ -116811,12 +116811,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-parker-right-hand-single-lock-black-cherry-cerakote-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:47:09.460Z",
           "qty_ok_at": "2026-12-13T10:47:09.460Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181786": {
           "name": "Nottingham Tactical TiButton Titanium Parker - Full Carved - Right Hand Single Lock - Distressed FDE & Black Cerakote",
@@ -116830,12 +116830,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-parker-full-carved-right-hand-single-lock-distressed-fde-black-cerakote-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:47:09.460Z",
           "qty_ok_at": "2026-12-13T10:47:09.460Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181787": {
           "name": "Nottingham Tactical TiButton Titanium Parker - Honey Badger - Right Hand Single Lock - Distressed White & Black Cerakote",
@@ -116849,12 +116849,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-parker-honey-badger-right-hand-single-lock-distressed-white-black-cerakote-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:47:09.460Z",
           "qty_ok_at": "2026-12-13T10:47:09.460Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181788": {
           "name": "Nottingham Tactical TiButton Titanium G2 Full Size - Full Carved - Right Hand Single Lock - Distressed FDE & Black Cerakote",
@@ -116868,12 +116868,12 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-g2-full-size-full-carved-right-hand-single-lock-distressed-fde-black-cerakote-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true,
           "qty_checked_at": "2026-12-13T10:47:09.460Z",
           "qty_ok_at": "2026-12-13T10:47:09.460Z",
           "qty": 1,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T15:48:49.228Z",
+          "baseline": true
         },
         "181789": {
           "name": "Nottingham Tactical TiButton Titanium G2 Full Size - Honey Badger - Right Hand Single Lock - Distressed White & Black Cerakote",
@@ -116888,7 +116888,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:01:40.448Z",
+          "qty_ok_at": "2026-12-13T11:01:40.448Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181790": {
           "name": "Nottingham Tactical TiButton Titanium Parker - Straight Flute with Dots - Right Hand Single Lock - Brushed Camo Cerakote",
@@ -116903,7 +116907,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:01:40.448Z",
+          "qty_ok_at": "2026-12-13T11:01:40.448Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181791": {
           "name": "Nottingham Tactical TiButton Titanium Parker - Spiral Flute 250th Flag - Right Hand Single Lock - Copper Patina Cerakote",
@@ -116918,7 +116926,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:01:40.448Z",
+          "qty_ok_at": "2026-12-13T11:01:40.448Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181792": {
           "name": "Nottingham Tactical TiButton Titanium G2 Full Size - Straight Flute with Dots - Right Hand Single Lock - Brushed Camo Cerakote",
@@ -116933,7 +116945,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:01:40.448Z",
+          "qty_ok_at": "2026-12-13T11:01:40.448Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181793": {
           "name": "Nottingham Tactical TiButton Titanium G2 Full Size - Spiral Flute 250th Flag - Right Hand Single Lock - Copper Patina Cerakote",
@@ -116948,7 +116964,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:01:40.448Z",
+          "qty_ok_at": "2026-12-13T11:01:40.448Z",
+          "qty": 1,
+          "qty_variants": 1
         },
         "181794": {
           "name": "Nottingham Tactical TB360 Field Edition Titanium Parker - Straight Flute with Dots - Right Hand Double Lock",
@@ -116963,7 +116983,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:01:40.448Z",
+          "qty_ok_at": "2026-12-13T11:01:40.448Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "181795": {
           "name": "Nottingham Tactical TB360 Field Edition Titanium Parker - Partially Digital - Right Hand Double Lock",
@@ -116993,7 +117017,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:01:40.448Z",
+          "qty_ok_at": "2026-12-13T11:01:40.448Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "181797": {
           "name": "Nottingham Tactical TB360 Field Edition Titanium Parker - Standard - Right Hand Double Lock",
@@ -117008,7 +117036,11 @@
           "listed_at": null,
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-12T15:48:49.228Z",
-          "baseline": true
+          "baseline": true,
+          "qty_checked_at": "2026-12-13T11:01:40.448Z",
+          "qty_ok_at": "2026-12-13T11:01:40.448Z",
+          "qty": 2,
+          "qty_variants": 1
         },
         "181798": {
           "name": "Nottingham Tactical TB360 Field Edition Titanium G2 Full Size - Straight Flute with Dots - Right Hand Double Lock",
