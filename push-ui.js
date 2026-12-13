@@ -53,6 +53,57 @@ var PUSH_WORKER_URL = ""; // base URL of the deployed push-worker, e.g. "https:/
     return arr;
   }
 
+  // Filled before the tap so "Turn on alerts" can call requestPermission()
+  // as the first await. Safari drops the prompt if anything is awaited first.
+  var vapidKeyPromise = null;
+  var swRegPromise = null;
+
+  function canAttemptPush() {
+    return pushSupported() && !(isIOS() && !isStandalone());
+  }
+
+  function sameApplicationServerKey(existing, nextBytes) {
+    try {
+      var raw = existing && existing.options && existing.options.applicationServerKey;
+      if (!raw) return true;
+      var cur = new Uint8Array(raw);
+      if (cur.length !== nextBytes.length) return false;
+      for (var i = 0; i < cur.length; i++) {
+        if (cur[i] !== nextBytes[i]) return false;
+      }
+      return true;
+    } catch (e) {
+      return true;
+    }
+  }
+
+  function prefetchPushSetup() {
+    if (!PUSH_WORKER_URL || !canAttemptPush()) return;
+    if (!swRegPromise) {
+      swRegPromise = navigator.serviceWorker
+        .register("/sw.js", { scope: "/", updateViaCache: "none" })
+        .catch(function (err) {
+          swRegPromise = null;
+          throw err;
+        });
+    }
+    if (!vapidKeyPromise) {
+      vapidKeyPromise = fetch(PUSH_WORKER_URL + "/vapid-public-key", { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) throw new Error("VAPID key fetch failed");
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !data.key) throw new Error("No VAPID key");
+          return data.key;
+        })
+        .catch(function (err) {
+          vapidKeyPromise = null;
+          throw err;
+        });
+    }
+  }
+
   function savePrefs(prefs) {
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
@@ -574,7 +625,10 @@ var PUSH_WORKER_URL = ""; // base URL of the deployed push-worker, e.g. "https:/
       return;
     }
 
-    // Request permission (must be first await in user gesture)
+    // Permission is the first await. The service worker and VAPID key were
+    // fetched when the page loaded, so this tap does not wait on the network
+    // before the browser is allowed to show the prompt.
+    prefetchPushSetup();
     Notification.requestPermission()
       .then(function (perm) {
         if (perm !== "granted") {
@@ -586,53 +640,42 @@ var PUSH_WORKER_URL = ""; // base URL of the deployed push-worker, e.g. "https:/
           }
           throw new Error("Permission not granted");
         }
-        // Register SW
-        return navigator.serviceWorker.register("/sw.js", { scope: "/" });
-      })
-      .then(function (reg) {
-        return navigator.serviceWorker.ready.then(function () {
-          return reg;
+        return swRegPromise.then(function () {
+          return navigator.serviceWorker.ready;
+        }).then(function (reg) {
+          return vapidKeyPromise.then(function (key) {
+            return { reg: reg, key: key };
+          });
         });
       })
-      .then(function (reg) {
-        // Get VAPID key
-        return fetch(PUSH_WORKER_URL + "/vapid-public-key")
-          .then(function (res) {
-            if (!res.ok) throw new Error("VAPID key fetch failed");
-            return res.json();
-          })
-          .then(function (data) {
-            var key = data.key;
-            if (!key) throw new Error("No VAPID key");
-            var appServerKey = b64urlToUint8Array(key);
-            // Subscribe
-            return reg.pushManager
-              .getSubscription()
-              .then(function (existing) {
-                if (existing) return existing;
-                return reg.pushManager.subscribe({
-                  userVisibleOnly: true,
-                  applicationServerKey: appServerKey
-                });
-              })
-              .then(function (sub) {
-                currentSubscription = sub;
-                // Send to push worker
-                var body = {
-                  subscription: sub.toJSON(),
-                  makers: selectedMakers.slice(),
-                  retailers: retailersEnabled
-                };
-                return fetch(PUSH_WORKER_URL + "/subscribe", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify(body)
-                }).then(function (res) {
-                  if (!res.ok) throw new Error("Subscribe failed: " + res.status);
-                  return sub;
-                });
-              });
+      .then(function (ready) {
+        var reg = ready.reg;
+        var appServerKey = b64urlToUint8Array(ready.key);
+        return reg.pushManager.getSubscription().then(function (existing) {
+          if (existing && sameApplicationServerKey(existing, appServerKey)) return existing;
+          var drop = existing ? existing.unsubscribe() : Promise.resolve();
+          return drop.then(function () {
+            return reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: appServerKey
+            });
           });
+        }).then(function (sub) {
+          currentSubscription = sub;
+          var body = {
+            subscription: sub.toJSON(),
+            makers: selectedMakers.slice(),
+            retailers: retailersEnabled
+          };
+          return fetch(PUSH_WORKER_URL + "/subscribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          }).then(function (res) {
+            if (!res.ok) throw new Error("Subscribe failed: " + res.status);
+            return sub;
+          });
+        });
       })
       .then(function (sub) {
         currentSubscription = sub;
@@ -744,9 +787,12 @@ var PUSH_WORKER_URL = ""; // base URL of the deployed push-worker, e.g. "https:/
     var originalText = btn.textContent;
     btn.textContent = "Turning off...";
     var endpoint = currentSubscription ? currentSubscription.endpoint : null;
-    // Unsubscribe from push worker (ignore failure)
+    var sub = currentSubscription;
+    // Tell the worker first, then drop the browser subscription. A failed
+    // server call still turns alerts off on this device.
+    var serverPromise = Promise.resolve();
     if (endpoint && PUSH_WORKER_URL) {
-      fetch(PUSH_WORKER_URL + "/unsubscribe", {
+      serverPromise = fetch(PUSH_WORKER_URL + "/unsubscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ endpoint: endpoint })
@@ -754,11 +800,10 @@ var PUSH_WORKER_URL = ""; // base URL of the deployed push-worker, e.g. "https:/
         // ignore
       });
     }
-    // Unsubscribe locally
-    var unsubPromise = currentSubscription
-      ? currentSubscription.unsubscribe()
-      : Promise.resolve();
-    unsubPromise
+    serverPromise
+      .then(function () {
+        return sub ? sub.unsubscribe() : Promise.resolve();
+      })
       .then(function () {
         currentSubscription = null;
         isSubscribed = false;
@@ -855,6 +900,7 @@ var PUSH_WORKER_URL = ""; // base URL of the deployed push-worker, e.g. "https:/
 
     // Detect existing subscription (runs regardless of PUSH_WORKER_URL or prefs age)
     detectPromise = detectSubscription();
+    prefetchPushSetup();
 
     // Load makers first
     fetchMakers()

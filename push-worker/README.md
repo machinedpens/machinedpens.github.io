@@ -30,10 +30,12 @@ npx wrangler deploy
 
 ## Post-Deploy
 
-1. Set `PUSH_WORKER_URL` in `../push-ui.js` to your deployed worker URL (e.g. `https://stock-watch-push.your-subdomain.workers.dev`).
+1. Set `PUSH_WORKER_URL` at the top of `../push-ui.js` to the worker **base** URL (no trailing slash), and bump the `?v=` on that script in `stock-watch/index.html`.
 2. Add GitHub Actions secrets:
-   - `PUSH_NOTIFY_URL` = worker URL + `/notify` (e.g. `https://stock-watch-push.your-subdomain.workers.dev/notify`)
+   - `PUSH_NOTIFY_URL` = the worker **base** URL, with no `/notify`. `tools/notify-push.mjs` appends `/notify` itself. A value that already ends in `/notify` is also accepted.
    - `PUSH_NOTIFY_SECRET` = same value as `NOTIFY_SECRET` above.
+
+Local `wrangler dev` reads secrets from `.dev.vars` (see `.dev.vars.example`). The production Worker only allows the origin `https://machinedpens.github.io`. For a local page, add that page's origin to `ALLOWED_ORIGINS` in `wrangler.toml` while you test, and do not leave extra origins in the deployed config.
 
 ## Important Notes
 
@@ -44,3 +46,4 @@ npx wrangler deploy
 - All endpoints return JSON with `Cache-Control: no-store`.
 - CORS is enforced on browser endpoints (`/vapid-public-key`, `/subscribe`, `/unsubscribe`, `/test`) against `ALLOWED_ORIGINS`.
 - `/notify` is server-to-server only, authenticated via `Authorization: Bearer <NOTIFY_SECRET>` (constant-time compare).
+- Each push is one Worker subrequest, and a 429/5xx is retried once. `/notify` stops retrying once 45 fetches have been used, so a chunk of failures stays under the Free plan's 50-subrequest cap.
