@@ -1950,7 +1950,9 @@
             "currency": "USD"
           },
           "product": "Blueberry Vertex Fountain Pen Day Special Release",
-          "product_url": "https://karaskustoms.com/products/blueberry-vertex-fountain-pen-special-release"
+          "product_url": "https://karaskustoms.com/products/blueberry-vertex-fountain-pen-special-release",
+          "qty": 19,
+          "qty_variants": 1
         },
         {
           "name": "Cerakote & Copper Retrakt Limited Releases – Aztec Teal",
@@ -2008,7 +2010,9 @@
             "currency": "USD"
           },
           "product": "Creme Caramel Vertex Fountain Pen Day Special Release",
-          "product_url": "https://karaskustoms.com/products/creme-caramel-vertex-fountain-pen-day-special-release"
+          "product_url": "https://karaskustoms.com/products/creme-caramel-vertex-fountain-pen-day-special-release",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Aztec Teal",
@@ -2150,7 +2154,9 @@
             "currency": "USD"
           },
           "product": "Green Apple Vertex Fountain Pen Day Special Release",
-          "product_url": "https://karaskustoms.com/products/green-apple-vertex-fountain-pen-day-special-release"
+          "product_url": "https://karaskustoms.com/products/green-apple-vertex-fountain-pen-day-special-release",
+          "qty": 26,
+          "qty_variants": 1
         },
         {
           "name": "Neon Pumpkin Decograph Cerakote Limited Release",
@@ -2620,7 +2626,9 @@
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Decograph Cerakote Limited Release",
-          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-decograph-cerakote-limited-release"
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-decograph-cerakote-limited-release",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Zombie Blood Splatter Dragonskin EDK Cerakote Limited Release",
@@ -2660,7 +2668,9 @@
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Mk II Modal Cerakote Limited Release",
-          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-mk-ii-modal-cerakote-limited-release"
+          "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-mk-ii-modal-cerakote-limited-release",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Zombie Blood Splatter Modal Cerakote Limited Release",
@@ -4644,7 +4654,9 @@
             "currency": "USD"
           },
           "product": "basik.009 rollerball pen",
-          "product_url": "https://everydaykaras.com/products/basik-009-rollerball-pen"
+          "product_url": "https://everydaykaras.com/products/basik-009-rollerball-pen",
+          "qty": 68,
+          "qty_variants": 1
         },
         {
           "name": "basik.009+COMPAKT.bxx9 Bundle",
@@ -4673,7 +4685,9 @@
             "currency": "USD"
           },
           "product": "Caped Crusader basik.003 Cerakote Limited Edition",
-          "product_url": "https://everydaykaras.com/products/caped-crusader-basik-003-cerakote-release"
+          "product_url": "https://everydaykaras.com/products/caped-crusader-basik-003-cerakote-release",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "COMPAKT.001 ballpoint pen",
@@ -4683,7 +4697,9 @@
             "currency": "USD"
           },
           "product": "COMPAKT.001 ballpoint pen",
-          "product_url": "https://everydaykaras.com/products/cmpkt_001_alum"
+          "product_url": "https://everydaykaras.com/products/cmpkt_001_alum",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "COMPAKT.002 ballpoint pen",
@@ -4789,7 +4805,9 @@
             "currency": "USD"
           },
           "product": "Zombie Green Hallow's Eve basik.000 Cerakote Limited Release",
-          "product_url": "https://everydaykaras.com/products/green-hallows-eve-basik-000-cerakote-limited-release"
+          "product_url": "https://everydaykaras.com/products/green-hallows-eve-basik-000-cerakote-limited-release",
+          "qty": 5,
+          "qty_variants": 1
         }
       ]
     },
@@ -5322,8 +5340,8 @@
       "baselined_at": "2026-12-12T06:36:07.113Z",
       "short": "MW",
       "short_label": "MW",
-      "changed_at": "2026-12-13T00:30:59.471Z",
-      "in_stock": 3,
+      "changed_at": "2026-12-13T03:01:25.650Z",
+      "in_stock": 2,
       "total": 5,
       "items": [
         {
@@ -5335,16 +5353,6 @@
           },
           "product": "ROTA 0484 - Pencil",
           "product_url": "https://machinewise.com/products/rota-0484-pencil"
-        },
-        {
-          "name": "ROTA 0502 - Twist",
-          "url": "https://machinewise.com/products/rota-0502-twist",
-          "price": {
-            "amount": 300,
-            "currency": "USD"
-          },
-          "product": "ROTA 0502 - Twist",
-          "product_url": "https://machinewise.com/products/rota-0502-twist"
         },
         {
           "name": "ROTA 0532 - Twist",
@@ -13758,7 +13766,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Straight Fluted",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-straight-fluted/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Warthog",
@@ -13780,7 +13790,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Wilson",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-wilson/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 11,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled/Black G10 w/Drip Tip",
@@ -13846,7 +13858,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Wilson",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-wilson/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen - Zirconium Kryptek w/Damasteel Bolt - Cptn Axel Collab",
@@ -13879,7 +13893,9 @@
           },
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Anarchy (KW0257)",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-anarchy-kw0257/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon",
@@ -17944,7 +17960,9 @@
           },
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Anarchy",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-anarchy/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Celtic",
@@ -18003,7 +18021,9 @@
           },
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Tumbled Circles",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-tumbled-circles/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Bamboo",
@@ -18014,7 +18034,9 @@
           },
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Bamboo",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-bamboo/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Big Sine Waves",
@@ -18126,7 +18148,9 @@
           },
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Straight Flute",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-straight-flute/",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Baby Dragon Scale Grooved Clicker & Cap",
@@ -24575,6 +24599,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-machinewise-45669232607291-20261213T030035",
+      "type": "sold_out",
+      "maker_slug": "machinewise",
+      "watch_id": "machinewise",
+      "product_name": "ROTA 0502 - Twist",
+      "product_url": "https://machinewise.com/products/rota-0502-twist",
+      "detected_at": "2026-12-13T03:00:35.893Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://machinewise.com/collections/pen-inventory",
+      "product": "ROTA 0502 - Twist",
+      "in_stock_since": "2026-12-12T19:00:02.000Z",
+      "sold_out_in_ms": 28833893
+    },
     {
       "id": "soldout-matthew-martin-makes-6b00b8fa1c56b330b3a45f05-20261213T011524",
       "type": "sold_out",
