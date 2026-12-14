@@ -61670,7 +61670,7 @@
     },
     "everyday-karas": {
       "baselined_at": "2026-12-12T03:56:41.454Z",
-      "checked_at": "2026-12-14T20:00:38.767Z",
+      "checked_at": "2026-12-14T20:15:28.918Z",
       "products": {
         "68128746569977": {
           "name": "Difference Engine basik.000 Cerakote Limited Release",
@@ -62077,12 +62077,12 @@
           "product": "Festive Fuchsia COMPAKT.bxx9 Cerakote release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release-copy",
           "listed_at": "2026-12-14T12:48:35-07:00",
-          "first_seen": "2026-12-14T20:00:38.767Z",
-          "in_stock_since": "2026-12-14T19:48:35.000Z",
           "qty_checked_at": "2026-12-14T20:02:12.744Z",
           "qty_ok_at": "2026-12-14T20:02:12.744Z",
           "qty": 14,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-14T20:00:38.767Z",
+          "in_stock_since": "2026-12-14T19:48:35.000Z"
         },
         "68189282238713": {
           "name": "Festive Fuchsia basik.009 Cerakote release",
@@ -62095,12 +62095,12 @@
           "product": "Festive Fuchsia basik.009 Cerakote release",
           "product_url": "https://everydaykaras.com/products/festive-fuchsia-basik-009-cerakote-release",
           "listed_at": "2026-12-14T12:48:30-07:00",
-          "first_seen": "2026-12-14T20:00:38.767Z",
-          "in_stock_since": "2026-12-14T19:48:30.000Z",
           "qty_checked_at": "2026-12-14T20:02:12.744Z",
           "qty_ok_at": "2026-12-14T20:02:12.744Z",
           "qty": 14,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-14T20:00:38.767Z",
+          "in_stock_since": "2026-12-14T19:48:30.000Z"
         }
       }
     },
@@ -62865,7 +62865,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-14T19:15:33.507Z",
+      "checked_at": "2026-12-14T20:15:29.309Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -62900,7 +62900,7 @@
           "url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-round-nose-c360-brass-button-uni-ball-zento",
           "available": false,
           "price": {
-            "amount": 210,
+            "amount": 211,
             "currency": "USD"
           },
           "product": "48 Clipless Click Pen - 6Al-4V Titanium - Round Nose - C360 Brass Button - Uni-Ball Zento",
@@ -63166,7 +63166,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-nickel-aluminum-bronze-round-nose-schmidt-short-rollerball-p8126-refill-copy",
           "available": false,
           "price": {
-            "amount": 164,
+            "amount": 165,
             "currency": "USD"
           },
           "product": "38 Clipless Click Pen - C63000 Nickel Aluminum Bronze Body And Mechanism - 6Al-4V Titanium Button - Round Nose - Schmidt Short Rollerball P8126 Refill",
@@ -63180,7 +63180,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-nickel-aluminum-bronze-round-nose-schmidt-p8126",
           "available": false,
           "price": {
-            "amount": 164,
+            "amount": 165,
             "currency": "USD"
           },
           "product": "38 Clipless Click Pen - C63000 Nickel Aluminum Bronze - Round Nose - Schmidt Short Rollerball P8126 Refill",
@@ -63236,7 +63236,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-c63000-bronze-mechanism-pentel-energel-copy",
           "available": false,
           "price": {
-            "amount": 152,
+            "amount": 153,
             "currency": "USD"
           },
           "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Round Nose Grip Lines - C63000 Bronze Mechanism - Uni-Ball Signo UMR-83",
@@ -63250,7 +63250,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-round-nose-grip-lines-iso-g2-parker",
           "available": false,
           "price": {
-            "amount": 152,
+            "amount": 153,
             "currency": "USD"
           },
           "product": "45 Clipless Click Pen - C63000 Bronze  - Round Nose Grip Lines - ISO G2 (Parker)",
@@ -63306,7 +63306,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-c63000-bronze-mechanism-pentel-energel",
           "available": false,
           "price": {
-            "amount": 140,
+            "amount": 141,
             "currency": "USD"
           },
           "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Conical Nose - C63000 Bronze Mechanism - Pentel EnerGel",
@@ -63404,7 +63404,7 @@
           "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-step-nose-pentel-energel",
           "available": false,
           "price": {
-            "amount": 164,
+            "amount": 165,
             "currency": "USD"
           },
           "product": "40 Click Clipped Pen - 6Al-4V Titanium - Step Nose -  Pentel EnerGel",
@@ -63460,7 +63460,7 @@
           "url": "https://www.autmog.com/products/36-click-clipped-pen-6al-4v-titanium-round-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 140,
+            "amount": 141,
             "currency": "USD"
           },
           "product": "36 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pilot G2",
@@ -63586,7 +63586,7 @@
           "url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-pilot-g2",
           "available": false,
           "price": {
-            "amount": 111,
+            "amount": 112,
             "currency": "USD"
           },
           "product": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Pilot G2",
@@ -64188,7 +64188,7 @@
           "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-pentel-energel-needle-nose-0-7mm",
           "available": false,
           "price": {
-            "amount": 111,
+            "amount": 112,
             "currency": "USD"
           },
           "product": "40 Click Pen - 6Al-4V Titanium - Stepped Nose - Pentel EnerGel Needle Nose 0.7mm",
@@ -64846,7 +64846,7 @@
           "url": "https://www.autmog.com/products/38-copper-ballpoint-iso-g2-parker-smooth-body-brass-clip",
           "available": false,
           "price": {
-            "amount": 41,
+            "amount": 42,
             "currency": "USD"
           },
           "product": "38 Copper - Ballpoint ISO G2 (Parker) Smooth Body - Brass Clip",
@@ -89253,7 +89253,7 @@
     },
     "mig-shed": {
       "baselined_at": "2026-12-12T06:49:01.318Z",
-      "checked_at": "2026-12-14T17:15:59.350Z",
+      "checked_at": "2026-12-14T20:15:50.156Z",
       "products": {
         "29607965491244": {
           "name": "+61 MIG Bolt Pen (Stainless Steel - Polish with black grooves)",
@@ -89400,7 +89400,7 @@
           "url": "https://migshed.com.au/products/copy-of-mig-mech-pencil-brass-u-bolt",
           "available": false,
           "price": {
-            "amount": 79,
+            "amount": 80,
             "currency": "USD"
           },
           "product": "Mig Mech Pencil (Brass U Bolt)",
@@ -89414,7 +89414,7 @@
           "url": "https://migshed.com.au/products/mig-mech-pencil-brass",
           "available": false,
           "price": {
-            "amount": 79,
+            "amount": 80,
             "currency": "USD"
           },
           "product": "Mig Mech Pencil (Brass Straight Pull)",
@@ -92340,8 +92340,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-deluxe/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T08:16:43.940Z",
-          "qty_ok_at": "2026-12-14T08:16:43.940Z",
+          "qty_checked_at": "2026-12-14T20:16:58.148Z",
+          "qty_ok_at": "2026-12-14T20:16:58.148Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -92359,8 +92359,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-v1-titanium-tumbled-w-rings/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T08:16:43.940Z",
-          "qty_ok_at": "2026-12-14T08:16:43.940Z",
+          "qty_checked_at": "2026-12-14T20:16:58.148Z",
+          "qty_ok_at": "2026-12-14T20:16:58.148Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -92378,8 +92378,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-straight-fluted-e5wp/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T08:16:43.940Z",
-          "qty_ok_at": "2026-12-14T08:16:43.940Z",
+          "qty_checked_at": "2026-12-14T20:16:58.148Z",
+          "qty_ok_at": "2026-12-14T20:16:58.148Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -92397,8 +92397,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tuxedo-brewbolt-cptn-axel-collab/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T08:16:43.940Z",
-          "qty_ok_at": "2026-12-14T08:16:43.940Z",
+          "qty_checked_at": "2026-12-14T20:16:58.148Z",
+          "qty_ok_at": "2026-12-14T20:16:58.148Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -92416,8 +92416,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tuxedo-wwiii-cptn-axel-collab/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T08:16:43.940Z",
-          "qty_ok_at": "2026-12-14T08:16:43.940Z",
+          "qty_checked_at": "2026-12-14T20:16:58.148Z",
+          "qty_ok_at": "2026-12-14T20:16:58.148Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -92435,8 +92435,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tuxedo-iso-cptn-axel-collab/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T08:16:43.940Z",
-          "qty_ok_at": "2026-12-14T08:16:43.940Z",
+          "qty_checked_at": "2026-12-14T20:16:58.148Z",
+          "qty_ok_at": "2026-12-14T20:16:58.148Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -92454,8 +92454,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-honey-badger-single-lock-nht0497/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-14T08:16:43.940Z",
-          "qty_ok_at": "2026-12-14T08:16:43.940Z",
+          "qty_checked_at": "2026-12-14T20:16:58.148Z",
+          "qty_ok_at": "2026-12-14T20:16:58.148Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -92473,8 +92473,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-trifecta-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-14T08:16:43.940Z",
-          "qty_ok_at": "2026-12-14T08:16:43.940Z",
+          "qty_checked_at": "2026-12-14T20:16:58.148Z",
+          "qty_ok_at": "2026-12-14T20:16:58.148Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
