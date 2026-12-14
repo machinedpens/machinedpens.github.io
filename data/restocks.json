@@ -2925,8 +2925,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-14T06:02:09.655Z",
-      "in_stock": 50,
+      "changed_at": "2026-12-14T16:32:11.430Z",
+      "in_stock": 49,
       "total": 173,
       "items": [
         {
@@ -3446,18 +3446,6 @@
           "qty_variants": 1
         },
         {
-          "name": "Titanium Wallet – 12-card",
-          "url": "https://modernfuel.com/products/titanium-wallet",
-          "price": {
-            "amount": 199,
-            "currency": "USD"
-          },
-          "product": "Titanium Wallet",
-          "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
           "name": "Titanium Wallet – 5-card",
           "url": "https://modernfuel.com/products/titanium-wallet",
           "price": {
@@ -3478,7 +3466,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 133,
+          "qty": 132,
           "qty_variants": 1
         },
         {
@@ -26122,6 +26110,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-modern-fuel-56363412914467-20261214T163034",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Titanium Wallet – 12-card",
+      "product_url": "https://modernfuel.com/products/titanium-wallet",
+      "detected_at": "2026-12-14T16:30:34.486Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Titanium Wallet",
+      "in_stock_since": "2026-12-14T00:00:37.502Z",
+      "sold_out_in_ms": 59396984
+    },
     {
       "id": "soldout-focusworks-sideswipe-68367308292228-20261214T134524",
       "type": "sold_out",
