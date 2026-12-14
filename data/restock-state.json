@@ -48553,7 +48553,7 @@
     },
     "modern-fuel": {
       "baselined_at": "2026-12-10T15:51:46.283Z",
-      "checked_at": "2026-12-14T16:30:34.486Z",
+      "checked_at": "2026-12-14T16:45:26.892Z",
       "products": {
         "56178552471843": {
           "name": "Titanium Damascus Fountain Pen, Stainless Clip",
@@ -51062,9 +51062,9 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-14T16:32:05.233Z",
-          "qty_ok_at": "2026-12-14T16:32:05.233Z",
-          "qty": 20,
+          "qty_checked_at": "2026-12-14T16:46:52.322Z",
+          "qty_ok_at": "2026-12-14T16:46:52.322Z",
+          "qty": 19,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
         },
@@ -51079,8 +51079,8 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-14T16:32:05.233Z",
-          "qty_ok_at": "2026-12-14T16:32:05.233Z",
+          "qty_checked_at": "2026-12-14T16:46:52.322Z",
+          "qty_ok_at": "2026-12-14T16:46:52.322Z",
           "qty": 132,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
@@ -51088,7 +51088,7 @@
         "56363412914467": {
           "name": "Titanium Wallet – 12-card",
           "url": "https://modernfuel.com/products/titanium-wallet",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 199,
             "currency": "USD"
@@ -51096,7 +51096,12 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "first_seen": "2026-12-11T19:45:26.048Z"
+          "first_seen": "2026-12-11T19:45:26.048Z",
+          "in_stock_since": "2026-12-14T16:45:26.892Z",
+          "qty_checked_at": "2026-12-14T16:46:52.322Z",
+          "qty_ok_at": "2026-12-14T16:46:52.322Z",
+          "qty": 6,
+          "qty_variants": 1
         },
         "56406552019235": {
           "name": "Carbon Fiber RFID Blocking Card – 1 card",
@@ -90172,7 +90177,7 @@
     },
     "monkey-edge": {
       "baselined_at": "2026-12-12T13:42:17.351Z",
-      "checked_at": "2026-12-13T21:01:06.941Z",
+      "checked_at": "2026-12-14T16:45:58.725Z",
       "products": {
         "48791": {
           "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
@@ -90832,8 +90837,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-pentagram/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T04:46:37.980Z",
-          "qty_ok_at": "2026-12-14T04:46:37.980Z",
+          "qty_checked_at": "2026-12-14T16:46:52.322Z",
+          "qty_ok_at": "2026-12-14T16:46:52.322Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -90870,8 +90875,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-wilson/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T04:46:37.980Z",
-          "qty_ok_at": "2026-12-14T04:46:37.980Z",
+          "qty_checked_at": "2026-12-14T16:46:52.322Z",
+          "qty_ok_at": "2026-12-14T16:46:52.322Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -90908,8 +90913,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-anarchy-w-rings/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T04:46:37.980Z",
-          "qty_ok_at": "2026-12-14T04:46:37.980Z",
+          "qty_checked_at": "2026-12-14T16:46:52.322Z",
+          "qty_ok_at": "2026-12-14T16:46:52.322Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -90927,8 +90932,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-celtic-w-rings/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T04:46:37.980Z",
-          "qty_ok_at": "2026-12-14T04:46:37.980Z",
+          "qty_checked_at": "2026-12-14T16:46:52.322Z",
+          "qty_ok_at": "2026-12-14T16:46:52.322Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -93907,7 +93912,7 @@
         "58909": {
           "name": "Dmitry Streltsov Pen: Hitori - Dragon Engraved",
           "url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-dragon-engraved-jvro/",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 799,
             "currency": "USD"
@@ -93918,8 +93923,6 @@
           "brand": "Dmitry Streltsov",
           "qty_checked_at": "2026-12-14T09:46:53.002Z",
           "qty_ok_at": "2026-12-14T09:46:53.002Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
           "baseline": true
         }

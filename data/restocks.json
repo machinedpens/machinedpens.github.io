@@ -2925,8 +2925,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-14T16:32:11.430Z",
-      "in_stock": 49,
+      "changed_at": "2026-12-14T16:46:56.719Z",
+      "in_stock": 50,
       "total": 173,
       "items": [
         {
@@ -3446,6 +3446,18 @@
           "qty_variants": 1
         },
         {
+          "name": "Titanium Wallet – 12-card",
+          "url": "https://modernfuel.com/products/titanium-wallet",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Titanium Wallet",
+          "product_url": "https://modernfuel.com/products/titanium-wallet",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
           "name": "Titanium Wallet – 5-card",
           "url": "https://modernfuel.com/products/titanium-wallet",
           "price": {
@@ -3454,7 +3466,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 20,
+          "qty": 19,
           "qty_variants": 1
         },
         {
@@ -12999,8 +13011,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-13T20:46:53.674Z",
-      "in_stock": 202,
+      "changed_at": "2026-12-14T16:46:56.719Z",
+      "in_stock": 201,
       "total": 202,
       "items": [
         {
@@ -13194,19 +13206,6 @@
           },
           "product": "Dmitry Streltsov Pen: Hitori - Damask Horse Engraved",
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-damask-horse-engraved/",
-          "maker": "dmitry-streltsov",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Dmitry Streltsov Pen: Hitori - Dragon Engraved",
-          "url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-dragon-engraved-jvro/",
-          "price": {
-            "amount": 799,
-            "currency": "USD"
-          },
-          "product": "Dmitry Streltsov Pen: Hitori - Dragon Engraved",
-          "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-dragon-engraved-jvro/",
           "maker": "dmitry-streltsov",
           "qty": 1,
           "qty_variants": 1
@@ -26110,6 +26109,37 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-modern-fuel-56363412914467-20261214T164526",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Titanium Wallet – 12-card",
+      "product_url": "https://modernfuel.com/products/titanium-wallet",
+      "detected_at": "2026-12-14T16:45:26.892Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Titanium Wallet"
+    },
+    {
+      "id": "soldout-monkey-edge-58909-20261214T164558",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "dmitry-streltsov",
+      "watch_id": "monkey-edge",
+      "product_name": "Dmitry Streltsov Pen: Hitori - Dragon Engraved",
+      "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-dragon-engraved-jvro/",
+      "detected_at": "2026-12-14T16:45:58.725Z",
+      "price": {
+        "amount": 799,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Dmitry Streltsov Pen: Hitori - Dragon Engraved"
+    },
     {
       "id": "soldout-modern-fuel-56363412914467-20261214T163034",
       "type": "sold_out",
