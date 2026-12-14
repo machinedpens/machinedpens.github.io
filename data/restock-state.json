@@ -48553,7 +48553,7 @@
     },
     "modern-fuel": {
       "baselined_at": "2026-12-10T15:51:46.283Z",
-      "checked_at": "2026-12-14T00:00:37.502Z",
+      "checked_at": "2026-12-14T00:15:26.823Z",
       "products": {
         "56178552471843": {
           "name": "Titanium Damascus Fountain Pen, Stainless Clip",
@@ -51112,12 +51112,12 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "first_seen": "2026-12-11T19:45:26.048Z",
-          "in_stock_since": "2026-12-14T00:00:37.502Z",
           "qty_checked_at": "2026-12-14T00:01:53.556Z",
           "qty_ok_at": "2026-12-14T00:01:53.556Z",
           "qty": 6,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-11T19:45:26.048Z",
+          "in_stock_since": "2026-12-14T00:00:37.502Z"
         }
       }
     },
@@ -62749,7 +62749,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-13T23:15:27.289Z",
+      "checked_at": "2026-12-14T00:15:29.198Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -63680,7 +63680,7 @@
           "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-cone-nose-grip-lines-pilot-g2",
           "available": false,
           "price": {
-            "amount": 128,
+            "amount": 127,
             "currency": "USD"
           },
           "product": "40 Click Pen - 6Al-4V Titanium - Cone Nose - Grip Lines - Pilot G2",
@@ -63918,7 +63918,7 @@
           "url": "https://www.autmog.com/products/42-click-pen-6061-aluminum-round-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "USD"
           },
           "product": "42 Click Pen - 6061 Aluminum - Round Nose - Pilot G2",
@@ -64268,7 +64268,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-iso-g2-parker-step-nose-6al-4v-titanium-clip",
           "available": false,
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "USD"
           },
           "product": "36 Click Pen - 6Al-4V Titanium - ISO G2 (Parker) Refill - Step Nose - 6Al-4V Titanium Clip",
@@ -64450,7 +64450,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-6al-4v-iso-g2-parker-step-nose",
           "available": false,
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "USD"
           },
           "product": "36 Click Pen - 6Al-4V - ISO G2 (Parker) - Step Nose - 464 Brass Clip",
@@ -89137,7 +89137,7 @@
     },
     "mig-shed": {
       "baselined_at": "2026-12-12T06:49:01.318Z",
-      "checked_at": "2026-12-13T23:15:49.260Z",
+      "checked_at": "2026-12-14T00:15:48.330Z",
       "products": {
         "29607965491244": {
           "name": "+61 MIG Bolt Pen (Stainless Steel - Polish with black grooves)",
@@ -89508,7 +89508,7 @@
           "url": "https://migshed.com.au/products/mig-bolt-pen-stainless-steel-no-clip",
           "available": false,
           "price": {
-            "amount": 133,
+            "amount": 134,
             "currency": "USD"
           },
           "product": "MIG Bolt Pen (Stainless Steel) - Original Prototype Batch",
