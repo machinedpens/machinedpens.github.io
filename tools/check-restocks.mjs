@@ -374,6 +374,12 @@ async function fetchEknivesStyleItems(watch) {
   return items;
 }
 
+export function bcPageDelayMs(watch) {
+  const n = Number(watch && watch.check && watch.check.delay_ms);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.min(n, 10000);
+}
+
 async function main() {
   const [restocksData, stateData] = await Promise.all([
     readJSON(RESTOCKS_FILE, { updated: todayISO(), watch: [], restocks: [] }),
@@ -569,12 +575,15 @@ async function main() {
       let fetchError = null;
       let invalidShape = false;
       let prevPageHadNext = false;
+      let bcRequests = 0;
 
       for (let page = 1; page <= 15; page++) {
         const pageUrl = new URL(baseUrl);
         if (page > 1) pageUrl.searchParams.set('page', String(page));
         let html;
         try {
+          if (bcRequests > 0) { const d = bcPageDelayMs(watch); if (d > 0) await sleep(d); }
+          bcRequests++;
           html = await fetchTextWithTimeout(pageUrl.toString());
         } catch (e) {
           fetchError = e;
