@@ -45263,7 +45263,7 @@
     },
     "karas-pen-co": {
       "baselined_at": "2026-12-10T15:51:45.561Z",
-      "checked_at": "2026-12-14T19:15:28.043Z",
+      "checked_at": "2026-12-14T19:30:31.259Z",
       "products": {
         "69274951319652": {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -48060,12 +48060,12 @@
           "product": "Festive Fuchsia Cerakote Series",
           "product_url": "https://karaskustoms.com/products/festive-fuchsia-cerakote-series",
           "listed_at": "2026-12-14T12:10:24-07:00",
-          "first_seen": "2026-12-14T19:15:28.043Z",
-          "in_stock_since": "2026-12-14T19:10:24.000Z",
           "qty_checked_at": "2026-12-14T19:16:53.668Z",
           "qty_ok_at": "2026-12-14T19:16:53.668Z",
           "qty": 18,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-14T19:15:28.043Z",
+          "in_stock_since": "2026-12-14T19:10:24.000Z"
         }
       }
     },
@@ -113407,8 +113407,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-7",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-14T07:16:43.962Z",
-          "qty_ok_at": "2026-12-14T07:16:43.962Z",
+          "qty_checked_at": "2026-12-14T19:32:13.745Z",
+          "qty_ok_at": "2026-12-14T19:32:13.745Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -113426,8 +113426,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-8",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-14T07:16:43.962Z",
-          "qty_ok_at": "2026-12-14T07:16:43.962Z",
+          "qty_checked_at": "2026-12-14T19:32:13.745Z",
+          "qty_ok_at": "2026-12-14T19:32:13.745Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -113475,8 +113475,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-13",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-14T07:16:43.962Z",
-          "qty_ok_at": "2026-12-14T07:16:43.962Z",
+          "qty_checked_at": "2026-12-14T19:32:13.745Z",
+          "qty_ok_at": "2026-12-14T19:32:13.745Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -113509,8 +113509,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-19",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-14T07:16:43.962Z",
-          "qty_ok_at": "2026-12-14T07:16:43.962Z",
+          "qty_checked_at": "2026-12-14T19:32:13.745Z",
+          "qty_ok_at": "2026-12-14T19:32:13.745Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -123499,6 +123499,2529 @@
           "listed_at": null,
           "brand": "Fellhoelter, Brian",
           "first_seen": "2026-12-13T04:43:59.097Z",
+          "baseline": true
+        }
+      }
+    },
+    "urbanedc": {
+      "baselined_at": "2026-12-14T19:32:01.560Z",
+      "checked_at": "2026-12-14T19:32:01.560Z",
+      "products": {
+        "48900485578845": {
+          "name": "URBAN x Magnus Titanium ClickShift™ Pen - Full Dark Matter Titanium w/ Chaos Seigaiha™ (Limited Edition)",
+          "url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-full-dark-matter-titanium-w-chaos-seigaiha",
+          "available": true,
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "URBAN x Magnus Titanium ClickShift™ Pen - Full Dark Matter Titanium w/ Chaos Seigaiha™ (Limited Edition)",
+          "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-full-dark-matter-titanium-w-chaos-seigaiha",
+          "listed_at": "2026-11-09T21:49:32-08:00",
+          "brand": "MagnusX",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "45065192931421": {
+          "name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™ – Blue",
+          "url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
+          "available": true,
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™",
+          "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
+          "listed_at": "2026-11-09T21:46:01-08:00",
+          "brand": "Blank Forces",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "45065192964189": {
+          "name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™ – Gold",
+          "url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
+          "available": true,
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™",
+          "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
+          "listed_at": "2026-11-09T21:46:01-08:00",
+          "brand": "Blank Forces",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "45065192996957": {
+          "name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™ – Plain",
+          "url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
+          "available": true,
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™",
+          "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
+          "listed_at": "2026-11-09T21:46:01-08:00",
+          "brand": "Blank Forces",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "45048131649629": {
+          "name": "URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Rainbow Ti Chaos Seigaiha™",
+          "url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-rainbow-ti-chaos-seigaiha",
+          "available": true,
+          "price": {
+            "amount": 279,
+            "currency": "USD"
+          },
+          "product": "URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Rainbow Ti Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-rainbow-ti-chaos-seigaiha",
+          "listed_at": "2026-10-12T23:07:48-07:00",
+          "brand": "MagnusX",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44917611167837": {
+          "name": "Drop Date (12/30): URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Blue Ti Chaos Seigaiha™",
+          "url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-blue-ti-chaos-seigaiha",
+          "available": true,
+          "price": {
+            "amount": 279,
+            "currency": "USD"
+          },
+          "product": "Drop Date (12/30): URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Blue Ti Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-blue-ti-chaos-seigaiha",
+          "listed_at": "2026-09-22T22:17:00-07:00",
+          "brand": "MagnusX",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "67634484084829": {
+          "name": "URBAN x Q3D Bolt Action Pen - Twist Ti Damascus & Machined Clip w/ Chaos Seigaiha™",
+          "url": "https://urbanedc.com/products/drop-date-10-28-q3d-x-urban-bolt-action-pen-twist-ti-damascus-machined-clip-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 1200,
+            "currency": "USD"
+          },
+          "product": "URBAN x Q3D Bolt Action Pen - Twist Ti Damascus & Machined Clip w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/drop-date-10-28-q3d-x-urban-bolt-action-pen-twist-ti-damascus-machined-clip-w-chaos-seigaiha",
+          "listed_at": "2026-10-19T22:26:58-07:00",
+          "brand": "Q3D",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "48900469129309": {
+          "name": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
+          "url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-dark-matter-titanium-w-rainbow-ti-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
+          "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-dark-matter-titanium-w-rainbow-ti-chaos-seigaiha",
+          "listed_at": "2026-11-03T00:27:37-08:00",
+          "brand": "MagnusX",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44965570084957": {
+          "name": "URBAN x Q3D Bolt Action Pen - Full Polished Zirconium & Machined Clip w/ Chaos Seigaiha™ – Parker",
+          "url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-full-polished-zirconium-machined-clip-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 699,
+            "currency": "USD"
+          },
+          "product": "URBAN x Q3D Bolt Action Pen - Full Polished Zirconium & Machined Clip w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-full-polished-zirconium-machined-clip-w-chaos-seigaiha",
+          "listed_at": "2026-09-22T22:05:29-07:00",
+          "brand": "Q3D",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44965570117725": {
+          "name": "URBAN x Q3D Bolt Action Pen - Full Polished Zirconium & Machined Clip w/ Chaos Seigaiha™ – G2 Full Size",
+          "url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-full-polished-zirconium-machined-clip-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 699,
+            "currency": "USD"
+          },
+          "product": "URBAN x Q3D Bolt Action Pen - Full Polished Zirconium & Machined Clip w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-full-polished-zirconium-machined-clip-w-chaos-seigaiha",
+          "listed_at": "2026-09-22T22:05:29-07:00",
+          "brand": "Q3D",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44490241212509": {
+          "name": "URBAN x Q3D Bolt Action Pen - Titanium Fade & Machined Clip w/ Chaos Seigaiha™ – Parker",
+          "url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-titanium-fade-machined-clip-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 415,
+            "currency": "USD"
+          },
+          "product": "URBAN x Q3D Bolt Action Pen - Titanium Fade & Machined Clip w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-titanium-fade-machined-clip-w-chaos-seigaiha",
+          "listed_at": "2026-07-05T22:52:47-07:00",
+          "brand": "Q3D",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44490241245277": {
+          "name": "URBAN x Q3D Bolt Action Pen - Titanium Fade & Machined Clip w/ Chaos Seigaiha™ – G2 Full Size",
+          "url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-titanium-fade-machined-clip-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 415,
+            "currency": "USD"
+          },
+          "product": "URBAN x Q3D Bolt Action Pen - Titanium Fade & Machined Clip w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-titanium-fade-machined-clip-w-chaos-seigaiha",
+          "listed_at": "2026-07-05T22:52:47-07:00",
+          "brand": "Q3D",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44483951919197": {
+          "name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Chaos Seigaiha™ – Blue",
+          "url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-chaos-seigaiha",
+          "listed_at": "2026-06-28T21:56:31-07:00",
+          "brand": "Blank Forces",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44483951951965": {
+          "name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Chaos Seigaiha™ – Gold",
+          "url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-chaos-seigaiha",
+          "listed_at": "2026-06-28T21:56:31-07:00",
+          "brand": "Blank Forces",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44483951984733": {
+          "name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Chaos Seigaiha™ – Plain",
+          "url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-chaos-seigaiha",
+          "listed_at": "2026-06-28T21:56:31-07:00",
+          "brand": "Blank Forces",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44259994206301": {
+          "name": "Drop Date (01/13): URBAN x Novel Carry Axial Spinner Pen - Blurple Titanium w/ Blurple Titanium Chaos Seigaiha™ Bead",
+          "url": "https://urbanedc.com/products/novel-carry-x-urban-axial-spinner-pen-blurple-titanium-w-blackwashed-chaos-seigaiha-bead",
+          "available": false,
+          "price": {
+            "amount": 169,
+            "currency": "USD"
+          },
+          "product": "Drop Date (01/13): URBAN x Novel Carry Axial Spinner Pen - Blurple Titanium w/ Blurple Titanium Chaos Seigaiha™ Bead",
+          "product_url": "https://urbanedc.com/products/novel-carry-x-urban-axial-spinner-pen-blurple-titanium-w-blackwashed-chaos-seigaiha-bead",
+          "listed_at": "2026-08-17T22:54:03-07:00",
+          "brand": "Novel Carry",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44211425247325": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™ – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-odins-eye-damasteel-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 2775,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-odins-eye-damasteel-w-chaos-seigaiha",
+          "listed_at": "2026-08-03T21:31:04-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44211425280093": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™ – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-odins-eye-damasteel-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 2775,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-odins-eye-damasteel-w-chaos-seigaiha",
+          "listed_at": "2026-08-03T21:31:04-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44211424362589": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - DarkTi w/ Chaos Seigaiha™ – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-darkti-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 1760,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - DarkTi w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-darkti-w-chaos-seigaiha",
+          "listed_at": "2026-07-05T20:46:46-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44211424395357": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - DarkTi w/ Chaos Seigaiha™ – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-darkti-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 1760,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - DarkTi w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-darkti-w-chaos-seigaiha",
+          "listed_at": "2026-07-05T20:46:46-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44211409223773": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - ZircuTi w/ Chaos Seigaiha™ – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-zircuti-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 1760,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - ZircuTi w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-zircuti-w-chaos-seigaiha",
+          "listed_at": "2026-07-21T20:21:44-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44211409256541": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - ZircuTi w/ Chaos Seigaiha™ – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-zircuti-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 1760,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - ZircuTi w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-zircuti-w-chaos-seigaiha",
+          "listed_at": "2026-07-21T20:21:44-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44211408076893": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - MokuTi w/ Chaos Seigaiha™ – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-mokuti-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 1510,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - MokuTi w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-mokuti-w-chaos-seigaiha",
+          "listed_at": "2026-07-21T21:33:08-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44211408109661": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - MokuTi w/ Chaos Seigaiha™ – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-mokuti-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 1510,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - MokuTi w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-mokuti-w-chaos-seigaiha",
+          "listed_at": "2026-07-21T21:33:08-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44211405258845": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 1085,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+          "listed_at": "2026-07-27T23:01:07-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "44211405291613": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 1085,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+          "listed_at": "2026-07-27T23:01:07-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43817801744477": {
+          "name": "URBAN x Fellhoelter TiCkler Pen - Two-Tone Seigaiha Titanium",
+          "url": "https://urbanedc.com/products/fellhoelter-x-urban-tickler-pen-two-tone-seigaiha-titanium",
+          "available": false,
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "URBAN x Fellhoelter TiCkler Pen - Two-Tone Seigaiha Titanium",
+          "product_url": "https://urbanedc.com/products/fellhoelter-x-urban-tickler-pen-two-tone-seigaiha-titanium",
+          "listed_at": "2025-12-11T19:06:32-08:00",
+          "brand": "Fellhoelter",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43817793093725": {
+          "name": "URBAN x Fellhoelter TiCkler Pen - Stonewashed Seigaiha Titanium",
+          "url": "https://urbanedc.com/products/fellhoelter-x-urban-tickler-pen-stonewashed-seigaiha-titanium",
+          "available": false,
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "URBAN x Fellhoelter TiCkler Pen - Stonewashed Seigaiha Titanium",
+          "product_url": "https://urbanedc.com/products/fellhoelter-x-urban-tickler-pen-stonewashed-seigaiha-titanium",
+          "listed_at": "2026-05-06T00:23:15-07:00",
+          "brand": "Fellhoelter",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793302618205": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - Two-Tone Dark Grey Cerakote & Blue Ano Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-two-tone-dark-grey-cerakote-blue-ano-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 475,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - Two-Tone Dark Grey Cerakote & Blue Ano Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-two-tone-dark-grey-cerakote-blue-ano-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-03-16T21:48:26-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793302650973": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - Two-Tone Dark Grey Cerakote & Blue Ano Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-two-tone-dark-grey-cerakote-blue-ano-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 475,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - Two-Tone Dark Grey Cerakote & Blue Ano Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-two-tone-dark-grey-cerakote-blue-ano-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-03-16T21:48:26-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793299177565": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - Two-Tone Black Ti Cerakote w/ Bronze Ano Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-two-tone-black-ti-cerakote-w-bronze-ano-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 475,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - Two-Tone Black Ti Cerakote w/ Bronze Ano Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-two-tone-black-ti-cerakote-w-bronze-ano-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-04-13T21:23:40-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793299210333": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - Two-Tone Black Ti Cerakote w/ Bronze Ano Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-two-tone-black-ti-cerakote-w-bronze-ano-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 475,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - Two-Tone Black Ti Cerakote w/ Bronze Ano Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-two-tone-black-ti-cerakote-w-bronze-ano-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-04-13T21:23:40-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793296654429": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - Battle-Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - Battle-Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-04-21T23:09:10-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793296687197": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - Battle-Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - Battle-Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-04-21T23:09:10-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793287741533": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - Black Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-black-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 425,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - Black Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-black-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-03-23T19:32:39-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793287774301": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - Black Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-black-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 425,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - Black Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-black-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-03-23T19:32:39-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793248714845": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-tumbled-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-tumbled-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-04-06T21:08:45-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793248747613": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-tumbled-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-tumbled-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-04-06T21:08:45-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793207820381": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - FDE Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-fde-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 425,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - FDE Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-fde-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-03-30T20:45:27-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43793207853149": {
+          "name": "URBAN x Nottingham Tactical TB360™ Pen - FDE Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-fde-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 425,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TB360™ Pen - FDE Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tb360-pen-fde-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+          "listed_at": "2026-03-30T20:45:27-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43178155442269": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Black Ti Cerakote Seigaiha w/ Milled Seigaiha Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-black-ti-cerakote-seigaiha-w-milled-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 425,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Black Ti Cerakote Seigaiha w/ Milled Seigaiha Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-black-ti-cerakote-seigaiha-w-milled-seigaiha-clip",
+          "listed_at": "2025-06-01T07:19:37-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43178155475037": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Black Ti Cerakote Seigaiha w/ Milled Seigaiha Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-black-ti-cerakote-seigaiha-w-milled-seigaiha-clip",
+          "available": false,
+          "price": {
+            "amount": 425,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Black Ti Cerakote Seigaiha w/ Milled Seigaiha Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-black-ti-cerakote-seigaiha-w-milled-seigaiha-clip",
+          "listed_at": "2025-06-01T07:19:37-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43175718846557": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Seigaiha – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-tumbled-ti-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Seigaiha",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-tumbled-ti-seigaiha",
+          "listed_at": "2025-06-19T21:06:47-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43175718879325": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Seigaiha – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-tumbled-ti-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Seigaiha",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-tumbled-ti-seigaiha",
+          "listed_at": "2025-06-19T21:06:47-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43129379651677": {
+          "name": "URBAN x MIG Bolt Action Pen - Seigaiha Titanium w/ Timascus Accents",
+          "url": "https://urbanedc.com/products/mig-x-urban-bolt-action-pen-seigaiha-titanium-w-timascus-accents",
+          "available": false,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "URBAN x MIG Bolt Action Pen - Seigaiha Titanium w/ Timascus Accents",
+          "product_url": "https://urbanedc.com/products/mig-x-urban-bolt-action-pen-seigaiha-titanium-w-timascus-accents",
+          "listed_at": "2025-10-30T21:15:09-07:00",
+          "brand": "MIG",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43129371263069": {
+          "name": "URBAN x MIG Bolt Action Pen - Seigaiha Titanium",
+          "url": "https://urbanedc.com/products/mig-x-urban-bolt-action-pen-seigaiha-titanium",
+          "available": false,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "URBAN x MIG Bolt Action Pen - Seigaiha Titanium",
+          "product_url": "https://urbanedc.com/products/mig-x-urban-bolt-action-pen-seigaiha-titanium",
+          "listed_at": "2025-08-03T07:12:14-07:00",
+          "brand": "MIG",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43003416379485": {
+          "name": "URBAN x Ti2 Design TechLiner Shorty Grid Pen - Laser Tumble Ti Seigaiha",
+          "url": "https://urbanedc.com/products/ti2-design-x-urban-edc-techliner-shorty-grid-pen-laser-tumble-ti-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "URBAN x Ti2 Design TechLiner Shorty Grid Pen - Laser Tumble Ti Seigaiha",
+          "product_url": "https://urbanedc.com/products/ti2-design-x-urban-edc-techliner-shorty-grid-pen-laser-tumble-ti-seigaiha",
+          "listed_at": "2025-02-02T06:27:08-08:00",
+          "brand": "Ti2 Design",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43003416019037": {
+          "name": "URBAN x Ti2 Design TechLiner Shorty Grid Pen - TRD Ti Seigaiha (Yamato Exclusive)",
+          "url": "https://urbanedc.com/products/ti2-design-x-urban-edc-techliner-shorty-grid-pen-trd-ti-seigaiha-yamato-exclusive",
+          "available": false,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "URBAN x Ti2 Design TechLiner Shorty Grid Pen - TRD Ti Seigaiha (Yamato Exclusive)",
+          "product_url": "https://urbanedc.com/products/ti2-design-x-urban-edc-techliner-shorty-grid-pen-trd-ti-seigaiha-yamato-exclusive",
+          "listed_at": "2025-01-19T06:06:19-08:00",
+          "brand": "Ti2 Design",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "43003415920733": {
+          "name": "URBAN x Ti2 Design TechLiner Shorty Grid Pen - Blue Tumble Ti Seigaiha",
+          "url": "https://urbanedc.com/products/ti2-design-x-urban-edc-techliner-shorty-grid-pen-blue-tumble-ti-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "URBAN x Ti2 Design TechLiner Shorty Grid Pen - Blue Tumble Ti Seigaiha",
+          "product_url": "https://urbanedc.com/products/ti2-design-x-urban-edc-techliner-shorty-grid-pen-blue-tumble-ti-seigaiha",
+          "listed_at": "2025-01-26T06:08:22-08:00",
+          "brand": "Ti2 Design",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42949637570653": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Two-Tone Black Ti Cerakote & Blue Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-two-tone-black-ti-cerakote-w-blue-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "available": false,
+          "price": {
+            "amount": 475,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Two-Tone Black Ti Cerakote & Blue Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-two-tone-black-ti-cerakote-w-blue-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "listed_at": "2025-03-19T22:41:14-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42949637603421": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Two-Tone Black Ti Cerakote & Blue Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-two-tone-black-ti-cerakote-w-blue-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "available": false,
+          "price": {
+            "amount": 475,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Two-Tone Black Ti Cerakote & Blue Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-two-tone-black-ti-cerakote-w-blue-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "listed_at": "2025-03-19T22:41:14-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42949605720157": {
+          "name": "Drop Date (TBD): URBAN x Nottingham Tactical TiButton Single Lock Pen - Black Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-black-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "available": false,
+          "price": {
+            "amount": 445,
+            "currency": "USD"
+          },
+          "product": "Drop Date (TBD): URBAN x Nottingham Tactical TiButton Single Lock Pen - Black Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-black-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "listed_at": "2025-03-19T22:38:58-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42949605752925": {
+          "name": "Drop Date (TBD): URBAN x Nottingham Tactical TiButton Single Lock Pen - Black Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-black-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "available": false,
+          "price": {
+            "amount": 445,
+            "currency": "USD"
+          },
+          "product": "Drop Date (TBD): URBAN x Nottingham Tactical TiButton Single Lock Pen - Black Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-black-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "listed_at": "2025-03-19T22:38:58-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42949578424413": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Seigaiha w/ Milled Seigaiha Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-seigaiha-w-milled-seigaiha-clip-exclusive",
+          "available": false,
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Seigaiha w/ Milled Seigaiha Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-seigaiha-w-milled-seigaiha-clip-exclusive",
+          "listed_at": "2025-03-19T22:36:40-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42949578457181": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Seigaiha w/ Milled Seigaiha Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-seigaiha-w-milled-seigaiha-clip-exclusive",
+          "available": false,
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Seigaiha w/ Milled Seigaiha Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-seigaiha-w-milled-seigaiha-clip-exclusive",
+          "listed_at": "2025-03-19T22:36:40-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42949550506077": {
+          "name": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "available": false,
+          "price": {
+            "amount": 395,
+            "currency": "USD"
+          },
+          "product": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "listed_at": "2025-06-23T20:14:48-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42949550538845": {
+          "name": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "available": false,
+          "price": {
+            "amount": 395,
+            "currency": "USD"
+          },
+          "product": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "listed_at": "2025-06-23T20:14:48-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42833253957725": {
+          "name": "URBAN x Blank Forces CHROMA Titanium EDC Ink Keychain Pen - Bronze PVD Ti Seigaiha",
+          "url": "https://urbanedc.com/products/blank-forces-x-urban-edc-chroma-titanium-edc-ink-keychain-pen-bronze-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "URBAN x Blank Forces CHROMA Titanium EDC Ink Keychain Pen - Bronze PVD Ti Seigaiha",
+          "product_url": "https://urbanedc.com/products/blank-forces-x-urban-edc-chroma-titanium-edc-ink-keychain-pen-bronze-seigaiha",
+          "listed_at": "2024-11-24T12:37:34-08:00",
+          "brand": "Blank Forces",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42742177529949": {
+          "name": "URBAN x Blank Forces CHROMA Titanium EDC Ink Keychain Pen - Blue PVD Ti Seigaiha",
+          "url": "https://urbanedc.com/products/blank-forces-chroma-titanium-edc-ink-keychain-pen-blue-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "URBAN x Blank Forces CHROMA Titanium EDC Ink Keychain Pen - Blue PVD Ti Seigaiha",
+          "product_url": "https://urbanedc.com/products/blank-forces-chroma-titanium-edc-ink-keychain-pen-blue-seigaiha",
+          "listed_at": "2025-08-11T22:15:56-07:00",
+          "brand": "Blank Forces",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42727693418589": {
+          "name": "URBAN x Fellhoelter TiBolt Full Size - Seigaiha Copper",
+          "url": "https://urbanedc.com/products/fellhoelter-tibolt-full-size-seigaiha-copper",
+          "available": false,
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "URBAN x Fellhoelter TiBolt Full Size - Seigaiha Copper",
+          "product_url": "https://urbanedc.com/products/fellhoelter-tibolt-full-size-seigaiha-copper",
+          "listed_at": "2025-04-14T20:26:24-07:00",
+          "brand": "Fellhoelter",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42727692927069": {
+          "name": "URBAN x Fellhoelter TiBolt G2 - Seigaiha Titanium – Stonewashed",
+          "url": "https://urbanedc.com/products/fellhoelter-tibolt-g2-seigaiha-titanium",
+          "available": false,
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "URBAN x Fellhoelter TiBolt G2 - Seigaiha Titanium",
+          "product_url": "https://urbanedc.com/products/fellhoelter-tibolt-g2-seigaiha-titanium",
+          "listed_at": "2025-04-14T20:26:21-07:00",
+          "brand": "Fellhoelter",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42727692959837": {
+          "name": "URBAN x Fellhoelter TiBolt G2 - Seigaiha Titanium – Two-Tone",
+          "url": "https://urbanedc.com/products/fellhoelter-tibolt-g2-seigaiha-titanium",
+          "available": false,
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "URBAN x Fellhoelter TiBolt G2 - Seigaiha Titanium",
+          "product_url": "https://urbanedc.com/products/fellhoelter-tibolt-g2-seigaiha-titanium",
+          "listed_at": "2025-04-14T20:26:21-07:00",
+          "brand": "Fellhoelter",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42727691747421": {
+          "name": "URBAN x Fellhoelter TiBolt Full Size - Seigaiha Titanium – Two-Tone",
+          "url": "https://urbanedc.com/products/fellhoelter-tibolt-full-size-seigaiha-titanium",
+          "available": false,
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "URBAN x Fellhoelter TiBolt Full Size - Seigaiha Titanium",
+          "product_url": "https://urbanedc.com/products/fellhoelter-tibolt-full-size-seigaiha-titanium",
+          "listed_at": "2025-04-14T20:26:18-07:00",
+          "brand": "Fellhoelter",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42727691714653": {
+          "name": "URBAN x Fellhoelter TiBolt Full Size - Seigaiha Titanium – Two-Tone w/ Bronze Accent",
+          "url": "https://urbanedc.com/products/fellhoelter-tibolt-full-size-seigaiha-titanium",
+          "available": false,
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "URBAN x Fellhoelter TiBolt Full Size - Seigaiha Titanium",
+          "product_url": "https://urbanedc.com/products/fellhoelter-tibolt-full-size-seigaiha-titanium",
+          "listed_at": "2025-04-14T20:26:18-07:00",
+          "brand": "Fellhoelter",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42634497622109": {
+          "name": "URBAN x Blank Forces CHROMA Titanium EDC Ink Keychain Pen - Seigaiha",
+          "url": "https://urbanedc.com/products/blank-forces-chroma-titanium-edc-ink-keychain-pen-seigaiha",
+          "available": false,
+          "price": {
+            "amount": 89,
+            "currency": "USD"
+          },
+          "product": "URBAN x Blank Forces CHROMA Titanium EDC Ink Keychain Pen - Seigaiha",
+          "product_url": "https://urbanedc.com/products/blank-forces-chroma-titanium-edc-ink-keychain-pen-seigaiha",
+          "listed_at": "2025-04-10T19:40:07-07:00",
+          "brand": "Blank Forces",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42615709466717": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Full-Black Ti Cerakote Seigaiha – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-full-black-ti-cerakote-exclusive",
+          "available": false,
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Full-Black Ti Cerakote Seigaiha",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-full-black-ti-cerakote-exclusive",
+          "listed_at": "2024-09-29T05:26:26-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42615709499485": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Full-Black Ti Cerakote Seigaiha – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-full-black-ti-cerakote-exclusive",
+          "available": false,
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Full-Black Ti Cerakote Seigaiha",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-full-black-ti-cerakote-exclusive",
+          "listed_at": "2024-09-29T05:26:26-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42615708418141": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™ – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-tumbled-ti-chaos-seigaiha-exclusive",
+          "available": false,
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-tumbled-ti-chaos-seigaiha-exclusive",
+          "listed_at": "2025-03-19T22:30:24-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42615708450909": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™ – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-tumbled-ti-chaos-seigaiha-exclusive",
+          "available": false,
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-tumbled-ti-chaos-seigaiha-exclusive",
+          "listed_at": "2025-03-19T22:30:24-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42615707598941": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Two-Tone Black Ti Cerakote & Blue Seigaiha w/ Milled Seigaiha Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-two-tone-black-ti-cerakote-w-blue-seigaiha-exclusive",
+          "available": false,
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Two-Tone Black Ti Cerakote & Blue Seigaiha w/ Milled Seigaiha Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-two-tone-black-ti-cerakote-w-blue-seigaiha-exclusive",
+          "listed_at": "2025-06-15T11:26:39-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "42615707631709": {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Two-Tone Black Ti Cerakote & Blue Seigaiha w/ Milled Seigaiha Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-two-tone-black-ti-cerakote-w-blue-seigaiha-exclusive",
+          "available": false,
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Two-Tone Black Ti Cerakote & Blue Seigaiha w/ Milled Seigaiha Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-two-tone-black-ti-cerakote-w-blue-seigaiha-exclusive",
+          "listed_at": "2025-06-15T11:26:39-07:00",
+          "brand": "Nottingham Tactical",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "41020162506845": {
+          "name": "URBAN x Chaves Ultramar Bolt Action Pen - Seigaiha Titanium",
+          "url": "https://urbanedc.com/products/chaves-knives-ultramar-bolt-action-pen-seigaiha-titanium-exclusive",
+          "available": false,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "URBAN x Chaves Ultramar Bolt Action Pen - Seigaiha Titanium",
+          "product_url": "https://urbanedc.com/products/chaves-knives-ultramar-bolt-action-pen-seigaiha-titanium-exclusive",
+          "listed_at": "2023-05-16T08:46:51-07:00",
+          "brand": "Chaves Knives",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "40621364478045": {
+          "name": "URBAN x Tactile Turn Slim Side Click Pen - Seigaiha Cerakoted Titanium – Standard",
+          "url": "https://urbanedc.com/products/tactile-turn-slim-side-click-pen-standard-seigaiha-cerakoted-titanium",
+          "available": false,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "URBAN x Tactile Turn Slim Side Click Pen - Seigaiha Cerakoted Titanium",
+          "product_url": "https://urbanedc.com/products/tactile-turn-slim-side-click-pen-standard-seigaiha-cerakoted-titanium",
+          "listed_at": "2022-11-01T08:05:42-07:00",
+          "brand": "Tactile Turn",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "40621364510813": {
+          "name": "URBAN x Tactile Turn Slim Side Click Pen - Seigaiha Cerakoted Titanium – Short",
+          "url": "https://urbanedc.com/products/tactile-turn-slim-side-click-pen-standard-seigaiha-cerakoted-titanium",
+          "available": false,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "URBAN x Tactile Turn Slim Side Click Pen - Seigaiha Cerakoted Titanium",
+          "product_url": "https://urbanedc.com/products/tactile-turn-slim-side-click-pen-standard-seigaiha-cerakoted-titanium",
+          "listed_at": "2022-11-01T08:05:42-07:00",
+          "brand": "Tactile Turn",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "40528497213533": {
+          "name": "URBAN x Fellhoelter TiBolt Pen - Stonewashed Seigaiha Titanium",
+          "url": "https://urbanedc.com/products/fellhoelter-engraved-tibolt-g2-titanium-seigaiha-exclusive",
+          "available": false,
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "URBAN x Fellhoelter TiBolt Pen - Stonewashed Seigaiha Titanium",
+          "product_url": "https://urbanedc.com/products/fellhoelter-engraved-tibolt-g2-titanium-seigaiha-exclusive",
+          "listed_at": "2026-05-31T22:55:15-07:00",
+          "brand": "Fellhoelter",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "40389517246557": {
+          "name": "URBAN x Tactile Turn Side Click Mini Pen - Seigaiha Titanium",
+          "url": "https://urbanedc.com/products/tactile-turn-side-click-mini-pen-seigaiha-cerakoted-titanium",
+          "available": false,
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "URBAN x Tactile Turn Side Click Mini Pen - Seigaiha Titanium",
+          "product_url": "https://urbanedc.com/products/tactile-turn-side-click-mini-pen-seigaiha-cerakoted-titanium",
+          "listed_at": "2022-08-30T09:52:05-07:00",
+          "brand": "Tactile Turn",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "40337860788317": {
+          "name": "URBAN x Chaves Ultramar Bolt Action Pen - Seigaiha Copper",
+          "url": "https://urbanedc.com/products/chaves-knives-ultramar-bolt-action-pen-copper-exclusive",
+          "available": false,
+          "price": {
+            "amount": 145,
+            "currency": "USD"
+          },
+          "product": "URBAN x Chaves Ultramar Bolt Action Pen - Seigaiha Copper",
+          "product_url": "https://urbanedc.com/products/chaves-knives-ultramar-bolt-action-pen-copper-exclusive",
+          "listed_at": "2022-08-09T11:51:23-07:00",
+          "brand": "Chaves Knives",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "40201073262685": {
+          "name": "URBAN x Tactile Turn Side Click Standard Pen - Seigaiha Cerakoted Titanium",
+          "url": "https://urbanedc.com/products/tactile-turn-side-click-pen-seigaiha-cerakoted-titanium",
+          "available": false,
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "URBAN x Tactile Turn Side Click Standard Pen - Seigaiha Cerakoted Titanium",
+          "product_url": "https://urbanedc.com/products/tactile-turn-side-click-pen-seigaiha-cerakoted-titanium",
+          "listed_at": "2022-08-23T11:39:09-07:00",
+          "brand": "Tactile Turn",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        },
+        "39297395523677": {
+          "name": "URBAN x Fellhoelter Engraved Tibolt Titanium - Seigaiha",
+          "url": "https://urbanedc.com/products/fellhoelter-engraved-tibolt-titanium-seigaiha-exclusive",
+          "available": false,
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "URBAN x Fellhoelter Engraved Tibolt Titanium - Seigaiha",
+          "product_url": "https://urbanedc.com/products/fellhoelter-engraved-tibolt-titanium-seigaiha-exclusive",
+          "listed_at": "2023-07-11T10:28:57-07:00",
+          "brand": "Fellhoelter",
+          "first_seen": "2026-12-14T19:32:01.560Z",
+          "baseline": true
+        }
+      }
+    },
+    "pvk": {
+      "baselined_at": "2026-12-14T19:32:10.421Z",
+      "checked_at": "2026-12-14T19:32:10.421Z",
+      "products": {
+        "20079": {
+          "name": "Microtech Siphon II Pen 401-SS-BB Stainless Steel Beadblast",
+          "url": "https://pvk.com/microtech-siphon-ii-pen-beadblast-p/1mt-401-ss-bb.htm",
+          "available": true,
+          "price": {
+            "amount": 194,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon II Pen 401-SS-BB Stainless Steel Beadblast",
+          "product_url": "https://pvk.com/microtech-siphon-ii-pen-beadblast-p/1mt-401-ss-bb.htm",
+          "listed_at": null,
+          "brand": "Microtech",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "20080": {
+          "name": "Microtech Siphon II Pen 401-SS-BKAP Stainless Steel Black, Apocalyptic Internals",
+          "url": "https://pvk.com/microtech-siphon-ii-black-pen-apocalyptic-internal-p/1mt-401-ss-bkap.htm",
+          "available": true,
+          "price": {
+            "amount": 194,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon II Pen 401-SS-BKAP Stainless Steel Black, Apocalyptic Internals",
+          "product_url": "https://pvk.com/microtech-siphon-ii-black-pen-apocalyptic-internal-p/1mt-401-ss-bkap.htm",
+          "listed_at": null,
+          "brand": "Microtech",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "20498": {
+          "name": "Microtech Siphon II Pen 401-SS-LGSW Stainless Steel Lime Green , Stonewashed Internals & Hardware",
+          "url": "https://pvk.com/microtech-siphon-ii-pen-lime-green-stonewashed-i-p/2mt401-ss-lgsw.htm",
+          "available": true,
+          "price": {
+            "amount": 194,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon II Pen 401-SS-LGSW Stainless Steel Lime Green , Stonewashed Internals & Hardware",
+          "product_url": "https://pvk.com/microtech-siphon-ii-pen-lime-green-stonewashed-i-p/2mt401-ss-lgsw.htm",
+          "listed_at": null,
+          "brand": "Microtech",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "21146": {
+          "name": "Blackside Customs Pen - Aircraft Aluminum, Black , Ti Clip",
+          "url": "https://pvk.com/blackside-customs-pen-aircraft-aluminum-black-p/bc-bsc-p-alblk.htm",
+          "available": true,
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Aircraft Aluminum, Black , Ti Clip",
+          "product_url": "https://pvk.com/blackside-customs-pen-aircraft-aluminum-black-p/bc-bsc-p-alblk.htm",
+          "listed_at": null,
+          "brand": "Blackside",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "21147": {
+          "name": "Blackside Customs Pen - Aircraft Aluminum, Midnight Blue, Ti Clip",
+          "url": "https://pvk.com/blackside-customs-pen-aircraft-aluminum-midnigh-p/bc-bsc-p-almb.htm",
+          "available": true,
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Aircraft Aluminum, Midnight Blue, Ti Clip",
+          "product_url": "https://pvk.com/blackside-customs-pen-aircraft-aluminum-midnigh-p/bc-bsc-p-almb.htm",
+          "listed_at": null,
+          "brand": "Blackside",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "21152": {
+          "name": "Blackside Customs Pen - Hydra Black And Red Cerakote Copper",
+          "url": "https://pvk.com/blackside-customs-black-and-red-hydra-pen-cerako-p/bc-bsc-p-hydra.htm",
+          "available": true,
+          "price": {
+            "amount": 320,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Hydra Black And Red Cerakote Copper",
+          "product_url": "https://pvk.com/blackside-customs-black-and-red-hydra-pen-cerako-p/bc-bsc-p-hydra.htm",
+          "listed_at": null,
+          "brand": "Blackside",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "21156": {
+          "name": "Blackside Customs Pen - Matte Blue Titanium",
+          "url": "https://pvk.com/blackside-customs-matte-blue-titanium-pen-p/bc-mbtp.htm",
+          "available": true,
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Matte Blue Titanium",
+          "product_url": "https://pvk.com/blackside-customs-matte-blue-titanium-pen-p/bc-mbtp.htm",
+          "listed_at": null,
+          "brand": "Blackside",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "21986": {
+          "name": "Microtech Siphon II Pen 401-SS-GY Stainless Steel Gray, Silver Hardware",
+          "url": "https://pvk.com/microtech-siphon-ii-gray-w-silver-hardware-p/cmt-401-ss-gy.htm",
+          "available": true,
+          "price": {
+            "amount": 194,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon II Pen 401-SS-GY Stainless Steel Gray, Silver Hardware",
+          "product_url": "https://pvk.com/microtech-siphon-ii-gray-w-silver-hardware-p/cmt-401-ss-gy.htm",
+          "listed_at": null,
+          "brand": "Microtech",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "22036": {
+          "name": "CRKT Techliner Magnetic Pen Aluminum Fisher Space Pen",
+          "url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond.htm",
+          "available": true,
+          "price": {
+            "amount": 39.95,
+            "currency": "USD"
+          },
+          "product": "CRKT Techliner Magnetic Pen Aluminum Fisher Space Pen",
+          "product_url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond.htm",
+          "listed_at": null,
+          "brand": "CRKT",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "22037": {
+          "name": "CRKT Techliner Magnetic Pen Aluminum - Blue",
+          "url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond2.htm",
+          "available": true,
+          "price": {
+            "amount": 39.95,
+            "currency": "USD"
+          },
+          "product": "CRKT Techliner Magnetic Pen Aluminum - Blue",
+          "product_url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond2.htm",
+          "listed_at": null,
+          "brand": "CRKT",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "23251": {
+          "name": "Heretic Knives Modular Thoth Pen Titanium Aluminum Barrel",
+          "url": "https://pvk.com/heretic-knives-tool-kit-green-stainless-with-dee-p/ht-h038-tial.htm",
+          "available": true,
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Modular Thoth Pen Titanium Aluminum Barrel",
+          "product_url": "https://pvk.com/heretic-knives-tool-kit-green-stainless-with-dee-p/ht-h038-tial.htm",
+          "listed_at": null,
+          "brand": "Heretic Knives",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "23252": {
+          "name": "Heretic Knives Modular Pen Thoth Titanium Copper Barrel",
+          "url": "https://pvk.com/heretic-knives-modular-pen-thoth-titanium-copper-b-p/ht-h038-ticu.htm",
+          "available": true,
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Modular Pen Thoth Titanium Copper Barrel",
+          "product_url": "https://pvk.com/heretic-knives-modular-pen-thoth-titanium-copper-b-p/ht-h038-ticu.htm",
+          "listed_at": null,
+          "brand": "Heretic Knives",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "23948": {
+          "name": "TPX22 Titanium Tactical Pen",
+          "url": "https://pvk.com/tpx22-titanium-tactical-pen-p/ma-tpx22.htm",
+          "available": true,
+          "price": {
+            "amount": 74.9,
+            "currency": "USD"
+          },
+          "product": "TPX22 Titanium Tactical Pen",
+          "product_url": "https://pvk.com/tpx22-titanium-tactical-pen-p/ma-tpx22.htm",
+          "listed_at": null,
+          "brand": "MecArmy Gear",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "23950": {
+          "name": "TPX33 Titanium Tactical Pen",
+          "url": "https://pvk.com/tpx33-titanium-tactical-pen-p/ma-tpx33.htm",
+          "available": true,
+          "price": {
+            "amount": 89.9,
+            "currency": "USD"
+          },
+          "product": "TPX33 Titanium Tactical Pen",
+          "product_url": "https://pvk.com/tpx33-titanium-tactical-pen-p/ma-tpx33.htm",
+          "listed_at": null,
+          "brand": "MecArmy Gear",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "24555": {
+          "name": "Microtech Siphon II Pen 401-SS-SW Stainless Steel Stonewash",
+          "url": "https://pvk.com/microtech-siphon-ii-ss-stonewash-p/mmt-401-ss-sw.htm",
+          "available": true,
+          "price": {
+            "amount": 194,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon II Pen 401-SS-SW Stainless Steel Stonewash",
+          "product_url": "https://pvk.com/microtech-siphon-ii-ss-stonewash-p/mmt-401-ss-sw.htm",
+          "listed_at": null,
+          "brand": "Microtech",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "26798": {
+          "name": "Enrique Pena Bolt Action Pen, Black Coated Titanium With A Mokuti  Pocket Clip",
+          "url": "https://pvk.com/enrique-pena-bolt-action-pen-black-coated-titaniu-p/pena-pe37.htm",
+          "available": true,
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Enrique Pena Bolt Action Pen, Black Coated Titanium With A Mokuti  Pocket Clip",
+          "product_url": "https://pvk.com/enrique-pena-bolt-action-pen-black-coated-titaniu-p/pena-pe37.htm",
+          "listed_at": null,
+          "brand": "Enrique Pena",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "28385": {
+          "name": "TACTICAL GEEK Tactuator 12 Pen",
+          "url": "https://pvk.com/tactical-geek-tactuator-12-p/th-12.htm",
+          "available": true,
+          "price": {
+            "amount": 295,
+            "currency": "USD"
+          },
+          "product": "TACTICAL GEEK Tactuator 12 Pen",
+          "product_url": "https://pvk.com/tactical-geek-tactuator-12-p/th-12.htm",
+          "listed_at": null,
+          "brand": "Tactical Geek",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "37566": {
+          "name": "Blackside Customs Pen - Mudhorn Finish Copper",
+          "url": "https://pvk.com/blackside-customs-pen-mudhorn-finish-copper/",
+          "available": true,
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen - Mudhorn Finish Copper",
+          "product_url": "https://pvk.com/blackside-customs-pen-mudhorn-finish-copper/",
+          "listed_at": null,
+          "brand": "Blackside",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38332": {
+          "name": "Maverick Customs Full Size FU Flipper Univeral Pen Ringed Zirconium, Zirconium Flipper",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-univeral-pen-ringed-zirconium-zirconium-flipper/",
+          "available": true,
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Univeral Pen Ringed Zirconium, Zirconium Flipper",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-univeral-pen-ringed-zirconium-zirconium-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38333": {
+          "name": "Maverick Customs Full Size FU Flipper Univeral Pen Ringed Timascus, Mokume Flipper",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-univeral-pen-ringed-timascus-mokume-flipper/",
+          "available": true,
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Univeral Pen Ringed Timascus, Mokume Flipper",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-univeral-pen-ringed-timascus-mokume-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38339": {
+          "name": "Maverick Customs Full Size FU Flipper Univeral Pen Ring Grip Timascus, Timascus Flipper",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-univeral-pen-ring-grip-timascus-timascus-flipper/",
+          "available": true,
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Univeral Pen Ring Grip Timascus, Timascus Flipper",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-univeral-pen-ring-grip-timascus-timascus-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38518": {
+          "name": "Maverick Customs Full Size FU Flipper Universal Pen Ringed Zirconium,  Zirconium Flipper & Pocket Clip",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-ringed-zirconium-zirconium-flipper-pocket-clip/",
+          "available": true,
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Universal Pen Ringed Zirconium,  Zirconium Flipper & Pocket Clip",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-ringed-zirconium-zirconium-flipper-pocket-clip/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38530": {
+          "name": "Maverick Customs Full Size FU Flipper Universal Pen Plain Timascus,  Timascus Flipper & Timascus Pocket Clip",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-plain-timascus-timascus-flipper-timascus-pocket-clip/",
+          "available": true,
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Universal Pen Plain Timascus,  Timascus Flipper & Timascus Pocket Clip",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-plain-timascus-timascus-flipper-timascus-pocket-clip/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38531": {
+          "name": "Maverick Customs Full Size FU Flipper Universal Pen Plain Timascus,  Timascus Pocket Clip & Timascus Flipper",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-plain-timascus-timascus-pocket-clip-timascus-flipper/",
+          "available": true,
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Universal Pen Plain Timascus,  Timascus Pocket Clip & Timascus Flipper",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-plain-timascus-timascus-pocket-clip-timascus-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38533": {
+          "name": "Maverick Customs Full Size FU Flipper Universal Pen Crystalized Ringed Titanium,  Timascus Flipper & Pocket Clip",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-crystalized-ringed-titanium-timascus-flipper-pocket-clip/",
+          "available": true,
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Universal Pen Crystalized Ringed Titanium,  Timascus Flipper & Pocket Clip",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-crystalized-ringed-titanium-timascus-flipper-pocket-clip/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38534": {
+          "name": "Maverick Customs Full Size FU Flipper Universal Pen Plain Zirconium,  Zirconium Flipper & Pocket Clip",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-plain-zirconium-zirconium-flipper-pocket-clip/",
+          "available": true,
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Universal Pen Plain Zirconium,  Zirconium Flipper & Pocket Clip",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-plain-zirconium-zirconium-flipper-pocket-clip/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38573": {
+          "name": "Tactile Turn Ultem Bolt Action Pen Standard Size 5.6\", Blue",
+          "url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-standard-size-5-6-blue/",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Ultem Bolt Action Pen Standard Size 5.6\", Blue",
+          "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-standard-size-5-6-blue/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38574": {
+          "name": "Tactile Turn Ultem Bolt Action Pen Standard Size 5.6\", Green",
+          "url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-standard-size-5-6-green/",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Ultem Bolt Action Pen Standard Size 5.6\", Green",
+          "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-standard-size-5-6-green/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38575": {
+          "name": "Tactile Turn Ultem Bolt Action Pen Short Size 5.1\", Blue",
+          "url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-short-size-5-1-blue/",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Ultem Bolt Action Pen Short Size 5.1\", Blue",
+          "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-short-size-5-1-blue/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38576": {
+          "name": "Tactile Turn Ultem Bolt Action Pen Short Size 5.1\", Green",
+          "url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-short-size-5-1-green/",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Ultem Bolt Action Pen Short Size 5.1\", Green",
+          "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-short-size-5-1-green/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38577": {
+          "name": "Tactile Turn Ultem Bolt Action Pen Mini Size 4.4\", Blue",
+          "url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-mini-size-4-4-blue/",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Ultem Bolt Action Pen Mini Size 4.4\", Blue",
+          "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-mini-size-4-4-blue/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38578": {
+          "name": "Tactile Turn Ultem Bolt Action Pen Mini Size 4.4\", Green",
+          "url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-mini-size-4-4-green/",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Ultem Bolt Action Pen Mini Size 4.4\", Green",
+          "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-mini-size-4-4-green/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38579": {
+          "name": "Tactile Turn Tonal Bolt Action Pen Standard Size 5.6\", Terracotta",
+          "url": "https://pvk.com/tactile-turn-tonal-bolt-action-pen-standard-size-5-6-terracotta/",
+          "available": true,
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Tonal Bolt Action Pen Standard Size 5.6\", Terracotta",
+          "product_url": "https://pvk.com/tactile-turn-tonal-bolt-action-pen-standard-size-5-6-terracotta/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38889": {
+          "name": "Maverick Customs Mini FU Flipper Universal Pen Mokume Body With Timascus Clip & Flipper",
+          "url": "https://pvk.com/maverick-customs-mini-fu-flipper-universal-pen-mokume-body-with-timascus-clip-flipper/",
+          "available": true,
+          "price": {
+            "amount": 500,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Mini FU Flipper Universal Pen Mokume Body With Timascus Clip & Flipper",
+          "product_url": "https://pvk.com/maverick-customs-mini-fu-flipper-universal-pen-mokume-body-with-timascus-clip-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38890": {
+          "name": "Maverick Customs Full Size FU Flipper Universal Pen Frag Pattern Timascus,  Timascus Clip & Flipper",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-frag-pattern-timascus-timascus-clip-flipper/",
+          "available": true,
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Universal Pen Frag Pattern Timascus,  Timascus Clip & Flipper",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-frag-pattern-timascus-timascus-clip-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38895": {
+          "name": "Maverick Customs Full Size FU Flipper Universal Pen Milled Zirconium,  Timascus Clip & Flipper",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-milled-zirconium-timascus-clip-flipper/",
+          "available": true,
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Universal Pen Milled Zirconium,  Timascus Clip & Flipper",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-milled-zirconium-timascus-clip-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38898": {
+          "name": "Maverick Customs Full Size FU Flipper Universal Pen Red & White Cerakoted Aluminum,  SW Titanium Clip, Tan G10 Flipper",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-red-white-cerakoted-aluminum-sw-titanium-clip-tan-g10-flipper/",
+          "available": true,
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Universal Pen Red & White Cerakoted Aluminum,  SW Titanium Clip, Tan G10 Flipper",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-red-white-cerakoted-aluminum-sw-titanium-clip-tan-g10-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38901": {
+          "name": "Maverick Customs Full Size FU Flipper Universal Pen Red & Purple Cerakoted Aluminum,  SW Titanium Clip, Black & Red G10 Flipper",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-red-purple-cerakoted-aluminum-sw-titanium-clip-black-red-g10-flipper/",
+          "available": true,
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Universal Pen Red & Purple Cerakoted Aluminum,  SW Titanium Clip, Black & Red G10 Flipper",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-red-purple-cerakoted-aluminum-sw-titanium-clip-black-red-g10-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38902": {
+          "name": "Maverick Customs Full Size FU Flipper Universal Pen Red & White Cerakoted Aluminum,  SW Titanium Clip, Black & Gray G10 Flipper",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-red-white-cerakoted-aluminum-sw-titanium-clip-black-gray-g10-flipper/",
+          "available": true,
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Universal Pen Red & White Cerakoted Aluminum,  SW Titanium Clip, Black & Gray G10 Flipper",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-red-white-cerakoted-aluminum-sw-titanium-clip-black-gray-g10-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38903": {
+          "name": "Maverick Customs Full Size FU Flipper Universal Pen Orange & White Cerakoted Aluminum,  SW Titanium Clip, Black & Purple G10 Flipper",
+          "url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-orange-white-cerakoted-aluminum-sw-titanium-clip-black-purple-g10-flipper/",
+          "available": true,
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Full Size FU Flipper Universal Pen Orange & White Cerakoted Aluminum,  SW Titanium Clip, Black & Purple G10 Flipper",
+          "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-orange-white-cerakoted-aluminum-sw-titanium-clip-black-purple-g10-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38913": {
+          "name": "Maverick Customs Mini FU Flipper Universal Pen Damasteel Body, Zirconium Clip & Flipper",
+          "url": "https://pvk.com/maverick-customs-mini-fu-flipper-universal-pen-damasteel-body-zirconium-clip-flipper/",
+          "available": true,
+          "price": {
+            "amount": 800,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Mini FU Flipper Universal Pen Damasteel Body, Zirconium Clip & Flipper",
+          "product_url": "https://pvk.com/maverick-customs-mini-fu-flipper-universal-pen-damasteel-body-zirconium-clip-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "38914": {
+          "name": "Maverick Customs Mini FU Flipper Universal Pen Damasteel Body, Timascus Clip & Flipper",
+          "url": "https://pvk.com/maverick-customs-mini-fu-flipper-universal-pen-damasteel-body-timascus-clip-flipper/",
+          "available": true,
+          "price": {
+            "amount": 800,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Mini FU Flipper Universal Pen Damasteel Body, Timascus Clip & Flipper",
+          "product_url": "https://pvk.com/maverick-customs-mini-fu-flipper-universal-pen-damasteel-body-timascus-clip-flipper/",
+          "listed_at": null,
+          "brand": "Maverick Customs",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40217": {
+          "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Black Back Piece",
+          "url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-black-back-piece/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Black Back Piece",
+          "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-black-back-piece/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40218": {
+          "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Blue Back Piece",
+          "url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-blue-back-piece/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Blue Back Piece",
+          "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-blue-back-piece/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40219": {
+          "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Red Back Piece",
+          "url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-red-back-piece/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Red Back Piece",
+          "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-red-back-piece/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40220": {
+          "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Yellow Back Piece",
+          "url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-yellow-back-piece/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Yellow Back Piece",
+          "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-yellow-back-piece/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40221": {
+          "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Standard Size 5.6\", Black Back Piece",
+          "url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-standard-size-5-6-black-back-piece/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Standard Size 5.6\", Black Back Piece",
+          "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-standard-size-5-6-black-back-piece/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40222": {
+          "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Standard Size 5.6\", Blue Back Piece",
+          "url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-standard-size-5-6-blue-back-piece/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Standard Size 5.6\", Blue Back Piece",
+          "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-standard-size-5-6-blue-back-piece/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40223": {
+          "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Standard Size 5.6\", Red Back Piece",
+          "url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-standard-size-5-6-red-back-piece/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Standard Size 5.6\", Red Back Piece",
+          "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-standard-size-5-6-red-back-piece/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40224": {
+          "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Standard Size 5.6\", Yellow Back Piece",
+          "url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-standard-size-5-6-yellow-back-piece/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Standard Size 5.6\", Yellow Back Piece",
+          "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-standard-size-5-6-yellow-back-piece/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40398": {
+          "name": "Blackside Customs/Starlingear BSC-P Pen \"One Of a Kind\" Chomper Distressed Copper Pen",
+          "url": "https://pvk.com/blackside-customs-starlingear-bsc-p-pen-one-of-a-kind-chomper-distressed-copper-pen/",
+          "available": true,
+          "price": {
+            "amount": 2450,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs/Starlingear BSC-P Pen \"One Of a Kind\" Chomper Distressed Copper Pen",
+          "product_url": "https://pvk.com/blackside-customs-starlingear-bsc-p-pen-one-of-a-kind-chomper-distressed-copper-pen/",
+          "listed_at": null,
+          "brand": "Blackside",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40787": {
+          "name": "Tactile Turn/Jens Anso Collaboration Side Click Pen, Brass Hexagonal Body Size 5.3\"",
+          "url": "https://pvk.com/tactile-turn-jens-anso-collaboration-side-click-pen-brass-hexagonal-body-size-5-3/",
+          "available": true,
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn/Jens Anso Collaboration Side Click Pen, Brass Hexagonal Body Size 5.3\"",
+          "product_url": "https://pvk.com/tactile-turn-jens-anso-collaboration-side-click-pen-brass-hexagonal-body-size-5-3/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40788": {
+          "name": "Tactile Turn/Jens Anso Collaboration Side Click Pen, Stonewashed Titanium Hexagonal Body Size 5.3\"",
+          "url": "https://pvk.com/tactile-turn-jens-anso-collaboration-side-click-pen-stonewashed-titanium-hexagonal-body-size-5-3/",
+          "available": true,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn/Jens Anso Collaboration Side Click Pen, Stonewashed Titanium Hexagonal Body Size 5.3\"",
+          "product_url": "https://pvk.com/tactile-turn-jens-anso-collaboration-side-click-pen-stonewashed-titanium-hexagonal-body-size-5-3/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40789": {
+          "name": "Tactile Turn \"Off Grid\" Seasonal Release Side Click Pen, Titanium Standard Size 5.8\", Custom Cerakoted Standard Body",
+          "url": "https://pvk.com/tactile-turn-off-grid-seasonal-release-side-click-pen-titanium-standard-size-5-8-custom-cerakoted-standard-body/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn \"Off Grid\" Seasonal Release Side Click Pen, Titanium Standard Size 5.8\", Custom Cerakoted Standard Body",
+          "product_url": "https://pvk.com/tactile-turn-off-grid-seasonal-release-side-click-pen-titanium-standard-size-5-8-custom-cerakoted-standard-body/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "40790": {
+          "name": "Tactile Turn \"Off Grid\" Seasonal Release Side Click Pen, Titanium Short Size 5.3\", Custom Cerakoted Short Body",
+          "url": "https://pvk.com/tactile-turn-off-grid-seasonal-release-side-click-pen-titanium-short-size-5-3-custom-cerakoted-short-body/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn \"Off Grid\" Seasonal Release Side Click Pen, Titanium Short Size 5.3\", Custom Cerakoted Short Body",
+          "product_url": "https://pvk.com/tactile-turn-off-grid-seasonal-release-side-click-pen-titanium-short-size-5-3-custom-cerakoted-short-body/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41445": {
+          "name": "Blackside Customs Titanium Pen Click Tank - Foilcam Finish",
+          "url": "https://pvk.com/blackside-customs-titanium-pen-click-tank-foilcam-finish/",
+          "available": true,
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Titanium Pen Click Tank - Foilcam Finish",
+          "product_url": "https://pvk.com/blackside-customs-titanium-pen-click-tank-foilcam-finish/",
+          "listed_at": null,
+          "brand": "Blackside",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41527": {
+          "name": "Tactile Turn Bolt Action Pen, Tonal Forest Cerakoted Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-bolt-action-pen-tonal-forest-cerakoted-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Tonal Forest Cerakoted Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-tonal-forest-cerakoted-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41528": {
+          "name": "Tactile Turn Bolt Action Pen, Tonal Forest Cerakoted Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-bolt-action-pen-tonal-forest-cerakoted-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Tonal Forest Cerakoted Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-tonal-forest-cerakoted-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41530": {
+          "name": "Tactile Turn Bolt Action Pen, Tonal Amethyst Cerakoted Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-bolt-action-pen-tonal-amethyst-cerakoted-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Tonal Amethyst Cerakoted Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-tonal-amethyst-cerakoted-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41531": {
+          "name": "Tactile Turn Switch Pen, Black DLC Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-switch-pen-black-dlc-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 209,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Pen, Black DLC Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-switch-pen-black-dlc-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41533": {
+          "name": "Tactile Turn Switch Pen, Stonewashed Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-switch-pen-stonewashed-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Pen, Stonewashed Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-switch-pen-stonewashed-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41534": {
+          "name": "Tactile Turn Switch Pen, Machined Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-switch-pen-machined-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Pen, Machined Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-switch-pen-machined-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41537": {
+          "name": "Tactile Turn Switch Pen, Black DLC Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-switch-pen-black-dlc-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 209,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Pen, Black DLC Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-switch-pen-black-dlc-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41538": {
+          "name": "Tactile Turn Switch Pen, Stonewashed Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-switch-pen-stonewashed-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Pen, Stonewashed Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-switch-pen-stonewashed-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41539": {
+          "name": "Tactile Turn Switch Pen, Machined Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-switch-pen-machined-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Pen, Machined Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-switch-pen-machined-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41540": {
+          "name": "Tactile Turn Clip Action Pen, Black DLC Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-clip-action-pen-black-dlc-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Pen, Black DLC Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-clip-action-pen-black-dlc-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41541": {
+          "name": "Tactile Turn Clip Action Pen, Black DLC Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-clip-action-pen-black-dlc-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Pen, Black DLC Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-clip-action-pen-black-dlc-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41542": {
+          "name": "Tactile Turn Clip Action Pen, Stonewashed Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-clip-action-pen-stonewashed-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Pen, Stonewashed Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-clip-action-pen-stonewashed-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41543": {
+          "name": "Tactile Turn Clip Action Pen, Machined Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-clip-action-pen-machined-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Pen, Machined Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-clip-action-pen-machined-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41544": {
+          "name": "Tactile Turn Clip Action Pen, Machined Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-clip-action-pen-machined-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Pen, Machined Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-clip-action-pen-machined-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41545": {
+          "name": "Tactile Turn Clip Action Pen, Stonewashed Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-clip-action-pen-stonewashed-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Pen, Stonewashed Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-clip-action-pen-stonewashed-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41546": {
+          "name": "Tactile Turn Slim Bolt Action Pen, Black DLC Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-black-dlc-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Bolt Action Pen, Black DLC Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-black-dlc-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41547": {
+          "name": "Tactile Turn Slim Bolt Action Pen, Stonewashed Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-stonewashed-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Bolt Action Pen, Stonewashed Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-stonewashed-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41548": {
+          "name": "Tactile Turn Slim Bolt Action Pen, Stonewashed Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-stonewashed-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Bolt Action Pen, Stonewashed Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-stonewashed-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41550": {
+          "name": "Tactile Turn Slim Bolt Action Pen, Machined Titanium, Mini Size 4.4\"",
+          "url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-machined-titanium-mini-size-4-4/",
+          "available": true,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Bolt Action Pen, Machined Titanium, Mini Size 4.4\"",
+          "product_url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-machined-titanium-mini-size-4-4/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41551": {
+          "name": "Tactile Turn Slim Bolt Action Pen, Machined Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-machined-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Bolt Action Pen, Machined Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-machined-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41552": {
+          "name": "Tactile Turn Bolt Action Pen, Black DLC Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-bolt-action-pen-black-dlc-titanium-short-size-5-1/",
+          "available": true,
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Black DLC Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-black-dlc-titanium-short-size-5-1/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41553": {
+          "name": "Tactile Turn Bolt Action Pen, Black DLC Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-bolt-action-pen-black-dlc-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Black DLC Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-black-dlc-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41562": {
+          "name": "Tactile Turn Bolt Action Pen, Stonewashed Titanium, Short Size 5.1\"",
+          "url": "https://pvk.com/tactile-turn-bolt-action-pen-stonewashed-titanium-short-size-5-1-mnpr/",
+          "available": true,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Stonewashed Titanium, Short Size 5.1\"",
+          "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-stonewashed-titanium-short-size-5-1-mnpr/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41564": {
+          "name": "Tactile Turn Bolt Action Pen, Stonewashed Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-bolt-action-pen-stonewashed-titanium-standard-size-5-6-4chh/",
+          "available": true,
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Stonewashed Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-stonewashed-titanium-standard-size-5-6-4chh/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41565": {
+          "name": "Tactile Turn Bolt Action Pen, Machined Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-bolt-action-pen-machined-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Machined Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-machined-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41585": {
+          "name": "Tactile Turn Slim Bolt Action Pen, Black DLC Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-black-dlc-titanium-standard-size-5-6-wef3/",
+          "available": true,
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Bolt Action Pen, Black DLC Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-black-dlc-titanium-standard-size-5-6-wef3/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41592": {
+          "name": "CRKT/Williams Tactical Defense Pen TPENWK, Black Aluminum Pen",
+          "url": "https://pvk.com/crkt-williams-tactical-defense-pen-tpenwk-black-aluminum-pen/",
+          "available": true,
+          "price": {
+            "amount": 58,
+            "currency": "USD"
+          },
+          "product": "CRKT/Williams Tactical Defense Pen TPENWK, Black Aluminum Pen",
+          "product_url": "https://pvk.com/crkt-williams-tactical-defense-pen-tpenwk-black-aluminum-pen/",
+          "listed_at": null,
+          "brand": "CRKT",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41827": {
+          "name": "Tactile Turn X Ti2 Design Bolt Action Pen, Bronze Art Deco Milled Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-bronze-art-deco-milled-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn X Ti2 Design Bolt Action Pen, Bronze Art Deco Milled Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-bronze-art-deco-milled-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41828": {
+          "name": "Tactile Turn X Ti2 Design Bolt Action Pen, Green Art Deco Milled Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-green-art-deco-milled-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn X Ti2 Design Bolt Action Pen, Green Art Deco Milled Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-green-art-deco-milled-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        },
+        "41829": {
+          "name": "Tactile Turn X Ti2 Design Bolt Action Pen, Blue Art Deco Milled Titanium, Standard Size 5.6\"",
+          "url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-blue-art-deco-milled-titanium-standard-size-5-6/",
+          "available": true,
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn X Ti2 Design Bolt Action Pen, Blue Art Deco Milled Titanium, Standard Size 5.6\"",
+          "product_url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-blue-art-deco-milled-titanium-standard-size-5-6/",
+          "listed_at": null,
+          "brand": "Tactile",
+          "first_seen": "2026-12-14T19:32:10.421Z",
+          "baseline": true
+        }
+      }
+    },
+    "asc": {
+      "baselined_at": "2026-12-14T19:32:13.745Z",
+      "checked_at": "2026-12-14T19:32:13.745Z",
+      "products": {
+        "ABKPEN-AG1": {
+          "name": "Full-Size Assegai Bolt Action Titanium Pen",
+          "url": "https://www.africansportingcreations.com/full-size-assegai-bolt-action-titanium-pen.html",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Full-Size Assegai Bolt Action Titanium Pen",
+          "product_url": "https://www.africansportingcreations.com/full-size-assegai-bolt-action-titanium-pen.html",
+          "listed_at": null,
+          "brand": "Arno Bernard",
+          "first_seen": "2026-12-14T19:32:13.745Z",
+          "baseline": true
+        },
+        "ABKPEN-AG2": {
+          "name": "Assegai Mini \"J-Lock\" Titanium Pen",
+          "url": "https://www.africansportingcreations.com/assegai-mini-j-lock-titanium-pen.html",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Assegai Mini \"J-Lock\" Titanium Pen",
+          "product_url": "https://www.africansportingcreations.com/assegai-mini-j-lock-titanium-pen.html",
+          "listed_at": null,
+          "brand": "Arno Bernard",
+          "first_seen": "2026-12-14T19:32:13.745Z",
           "baseline": true
         }
       }

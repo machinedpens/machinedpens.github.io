@@ -270,7 +270,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
-
+<link rel="stylesheet" href="/restocks.css?v=20261214b">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -313,7 +313,22 @@
 
     
     
-    
+    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-summary">In stock: <a href="/retailers/asc/">African Sporting Creations</a> 2</p>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="arno-bernard-pens"><p class="restocks-empty">Checking recent changes…</p></div>
+      <p class="maker-empty">Arno Bernard Pens&#39; own shop isn't watched; showing retailer stock only.</p>
+<details class="maker-stock-details maker-retailer-stock">
+        <summary>In stock now at retailers (2)</summary>
+        <h3 class="maker-retailer-name"><a href="/retailers/asc/">African Sporting Creations</a> · 2 · $190</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.africansportingcreations.com/assegai-mini-j-lock-titanium-pen.html" rel="noopener">Assegai Mini &quot;J-Lock&quot; Titanium Pen</a> <span class="mute">· $190</span></li>
+          <li><a href="https://www.africansportingcreations.com/full-size-assegai-bolt-action-titanium-pen.html" rel="noopener">Full-Size Assegai Bolt Action Titanium Pen</a> <span class="mute">· $190</span></li>
+        </ul>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#asc">See all stock activity →</a></p>
+    </section>
 
     <section class="maker-section" aria-labelledby="about-h">
       <h2 class="maker-kicker" id="about-h">About</h2>
@@ -336,7 +351,7 @@
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
   </footer>
   
-  
+  <script src="/restocks.js?v=20261214b" defer></script>
   <script>
     (function () {
       if (/[?&]still=1\b/.test(location.search)) return;
