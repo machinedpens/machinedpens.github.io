@@ -18,6 +18,7 @@
  */
 
 import { buildPushPayload } from "@block65/webcrypto-web-push";
+import { DEFAULT_CONFIG, validateConfig } from "./tiers.js";
 
 const ALLOWED_PUSH_HOSTS = [
   "fcm.googleapis.com",
@@ -175,6 +176,34 @@ function validateSubscriptionBody(body) {
 
 function accessCodeConfigured(env) {
   return typeof env.ACCESS_CODE === "string" && env.ACCESS_CODE.length > 0;
+}
+
+async function loadConfig(env) {
+  const raw = await env.SUBS.get("cfg");
+  if (!raw) return { config: DEFAULT_CONFIG, source: "default" };
+  try {
+    const parsed = JSON.parse(raw);
+    const result = validateConfig(parsed);
+    if (result.error) return { config: DEFAULT_CONFIG, source: "default" };
+    return { config: result.config, source: "kv" };
+  } catch {
+    return { config: DEFAULT_CONFIG, source: "default" };
+  }
+}
+
+async function requireAdmin(request, env) {
+  if (typeof env.ADMIN_SECRET !== "string" || env.ADMIN_SECRET.length < 32) {
+    return json({ error: "not configured" }, 503);
+  }
+  const authHeader = request.headers.get("Authorization");
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return json({ error: "unauthorized" }, 401);
+  }
+  const provided = authHeader.slice(7);
+  if (!(await constantTimeEquals(provided, env.ADMIN_SECRET))) {
+    return json({ error: "unauthorized" }, 401);
+  }
+  return null;
 }
 
 function clientIp(request) {
@@ -584,6 +613,26 @@ export default {
           next_cursor: nextCursor,
           total: deduped.length
         });
+      }
+
+      if (path.startsWith("/admin/")) {
+        const adminError = await requireAdmin(request, env);
+        if (adminError) return adminError;
+        if (method === "GET" && path === "/admin/config") {
+          const { config, source } = await loadConfig(env);
+          return json({ ok: true, config, source });
+        }
+        if (method === "POST" && path === "/admin/config") {
+          const text = await request.text();
+          if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413);
+          let body;
+          try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+          const result = validateConfig(body);
+          if (result.error) return json({ error: "invalid config" }, 400);
+          await env.SUBS.put("cfg", JSON.stringify(result.config));
+          return json({ ok: true, config: result.config });
+        }
+        return json({ error: "not found" }, 404);
       }
 
       return json({ error: "not found" }, 404, cors);

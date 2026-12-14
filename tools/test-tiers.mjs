@@ -17,6 +17,7 @@ import {
   keyState,
 } from '../push-worker/src/tiers.js';
 import { createKv, makeEnv, ADMIN, useClock } from './test-harness.mjs';
+import worker from '../push-worker/src/index.js';
 
 let clock = null;
 after(() => { if (clock) clock.restore(); });
@@ -195,4 +196,104 @@ test('harness useClock replaces Date.now', () => {
     clock.restore();
     clock = null;
   }
+});
+
+async function adminRequest(env, path, options = {}) {
+  const headers = {};
+  const auth = options.auth === undefined ? ADMIN : options.auth;
+  if (auth !== null) headers.Authorization = auth;
+  const init = { method: options.method || 'GET', headers };
+  if (options.body !== undefined) {
+    init.body = typeof options.body === 'string' ? options.body : JSON.stringify(options.body);
+  }
+  return worker.fetch(new Request(`http://127.0.0.1${path}`, init), env, {});
+}
+
+test('admin auth: no auth, wrong bearer, and NOTIFY_SECRET bearer give 401', async () => {
+  const kv = createKv();
+  const env = makeEnv(kv);
+  env.NOTIFY_SECRET = 'test-notify-secret-0123456789abcdef';
+  const noAuth = await adminRequest(env, '/admin/config', { auth: null });
+  assert.equal(noAuth.status, 401);
+  assert.deepEqual(await noAuth.json(), { error: 'unauthorized' });
+  const wrong = await adminRequest(env, '/admin/config', { auth: 'Bearer wrong-secret-wrong-secret-123456' });
+  assert.equal(wrong.status, 401);
+  assert.deepEqual(await wrong.json(), { error: 'unauthorized' });
+  const notify = await adminRequest(env, '/admin/config', { auth: `Bearer ${env.NOTIFY_SECRET}` });
+  assert.equal(notify.status, 401);
+  assert.deepEqual(await notify.json(), { error: 'unauthorized' });
+});
+
+test('admin auth: unset or short ADMIN_SECRET gives 503', async () => {
+  const envUnset = makeEnv(createKv());
+  envUnset.ADMIN_SECRET = undefined;
+  const unset = await adminRequest(envUnset, '/admin/config');
+  assert.equal(unset.status, 503);
+  assert.deepEqual(await unset.json(), { error: 'not configured' });
+  const envShort = makeEnv(createKv());
+  envShort.ADMIN_SECRET = 'short';
+  const short = await adminRequest(envShort, '/admin/config');
+  assert.equal(short.status, 503);
+  assert.deepEqual(await short.json(), { error: 'not configured' });
+});
+
+test('admin unknown path gives 404 with auth and 401 without', async () => {
+  const env = makeEnv(createKv());
+  const withAuth = await adminRequest(env, '/admin/unknown');
+  assert.equal(withAuth.status, 404);
+  assert.deepEqual(await withAuth.json(), { error: 'not found' });
+  const withoutAuth = await adminRequest(env, '/admin/unknown', { auth: null });
+  assert.equal(withoutAuth.status, 401);
+  assert.deepEqual(await withoutAuth.json(), { error: 'unauthorized' });
+});
+
+test('admin responses have no CORS origin header', async () => {
+  const env = makeEnv(createKv());
+  const ok = await adminRequest(env, '/admin/config');
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers.get('access-control-allow-origin'), null);
+  const unauth = await adminRequest(env, '/admin/config', { auth: null });
+  assert.equal(unauth.status, 401);
+  assert.equal(unauth.headers.get('access-control-allow-origin'), null);
+});
+
+test('GET /admin/config defaults, POST stores and GET returns kv with 1 put', async () => {
+  const kv = createKv();
+  const env = makeEnv(kv);
+  const before = await adminRequest(env, '/admin/config');
+  assert.equal(before.status, 200);
+  assert.deepEqual(await before.json(), { ok: true, config: cloneConfig(), source: 'default' });
+  const putsBefore = kv.puts;
+  const post = await adminRequest(env, '/admin/config', { method: 'POST', body: cloneConfig() });
+  assert.equal(post.status, 200);
+  assert.deepEqual(await post.json(), { ok: true, config: cloneConfig() });
+  assert.equal(kv.puts - putsBefore, 1);
+  const after = await adminRequest(env, '/admin/config');
+  assert.equal(after.status, 200);
+  assert.deepEqual(await after.json(), { ok: true, config: cloneConfig(), source: 'kv' });
+});
+
+test('POST /admin/config invalid gives 400 with 0 puts', async () => {
+  const kv = createKv();
+  const env = makeEnv(kv);
+  const bad = cloneConfig();
+  bad.tiers.public.maxMakers = 0;
+  const putsBefore = kv.puts;
+  const res = await adminRequest(env, '/admin/config', { method: 'POST', body: bad });
+  assert.equal(res.status, 400);
+  assert.deepEqual(await res.json(), { error: 'invalid config' });
+  assert.equal(kv.puts - putsBefore, 0);
+});
+
+test('corrupt cfg falls back to defaults', async () => {
+  const kv = createKv();
+  const env = makeEnv(kv);
+  await kv.put('cfg', 'not json{');
+  const res = await adminRequest(env, '/admin/config');
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true, config: cloneConfig(), source: 'default' });
+  await kv.put('cfg', JSON.stringify({ v: 1 }));
+  const res2 = await adminRequest(env, '/admin/config');
+  assert.equal(res2.status, 200);
+  assert.deepEqual(await res2.json(), { ok: true, config: cloneConfig(), source: 'default' });
 });
