@@ -187,3 +187,160 @@ test('Issue 5 fixture: some magnus-pens landed entry has soldAfter', function ()
     return e.maker_slug === 'magnus-pens' && e.soldAfter === true;
   }));
 });
+
+test('Issue 1: maker label above title for modern-fuel row', function () {
+  sw._setState({ restocks: [], stock_now: {}, watch: [{ id: 'modern-fuel', label: 'Modern Fuel', maker_slug: 'modern-fuel' }] }, { 'modern-fuel': 'Modern Fuel' });
+  const html = sw.rowHtml({
+    kind: 'new',
+    title: 'Titanium Wallet',
+    url: 'https://example.com/wallet',
+    maker_slug: 'modern-fuel',
+    maker: null,
+    watch_id: 'modern-fuel',
+    detected_at: '2026-12-14T10:00:00Z',
+    price: { amount: 100, currency: 'USD' },
+    options: 1
+  });
+  assert.ok(html.indexOf('class="sw-maker-label"') !== -1);
+  assert.ok(html.indexOf('Modern Fuel') !== -1);
+  assert.ok(html.indexOf('sw-maker-label') < html.indexOf('class="sw-name"'));
+  assert.equal(html.indexOf('class="sw-maker"'), -1);
+});
+
+test('Issue 1: hideMaker suppresses maker label', function () {
+  sw._setState({ restocks: [], stock_now: {}, watch: [{ id: 'modern-fuel', label: 'Modern Fuel', maker_slug: 'modern-fuel' }] }, { 'modern-fuel': 'Modern Fuel' });
+  const html = sw.rowHtml({
+    kind: 'new',
+    title: 'Titanium Wallet',
+    url: 'https://example.com/wallet',
+    maker_slug: 'modern-fuel',
+    maker: null,
+    watch_id: 'modern-fuel',
+    detected_at: '2026-12-14T10:00:00Z',
+    price: { amount: 100, currency: 'USD' },
+    options: 1
+  }, { hideMaker: true });
+  assert.equal(html.indexOf('sw-maker-label'), -1);
+});
+
+test('Issue 1: retailer row with maker links label to maker and shows @ retailer', function () {
+  sw._setState({ restocks: [], stock_now: {}, watch: [{ id: 'monkey-edge', label: 'Monkey Edge', retailer: true }] }, { fellhoelter: 'Fellhoelter' });
+  const g = {
+    kind: 'new',
+    title: 'TiBolt',
+    url: 'https://example.com/tibolt',
+    maker_slug: null,
+    maker: 'fellhoelter',
+    watch_id: 'monkey-edge',
+    detected_at: '2026-12-14T10:00:00Z',
+    price: { amount: 100, currency: 'USD' },
+    options: 1
+  };
+  const html = sw.rowHtml(g);
+  assert.ok(html.indexOf('/makers/fellhoelter/') !== -1);
+  assert.ok(html.indexOf('@ Monkey Edge') !== -1);
+  const hidden = sw.rowHtml(g, { hideMaker: true });
+  assert.equal(hidden.indexOf('sw-maker-label'), -1);
+  assert.ok(hidden.indexOf('@ Monkey Edge') !== -1);
+});
+
+test('Issue 1: retailer row without maker links label to retailer and shows sw-retailer', function () {
+  sw._setState({ restocks: [], stock_now: {}, watch: [{ id: 'monkey-edge', label: 'Monkey Edge', retailer: true }] }, {});
+  const html = sw.rowHtml({
+    kind: 'new',
+    title: 'Some Pen',
+    url: 'https://example.com/some-pen',
+    maker_slug: null,
+    maker: null,
+    watch_id: 'monkey-edge',
+    detected_at: '2026-12-14T10:00:00Z',
+    price: { amount: 100, currency: 'USD' },
+    options: 1
+  });
+  assert.ok(html.indexOf('class="sw-maker-label"') !== -1);
+  assert.ok(html.indexOf('/retailers/monkey-edge/') !== -1);
+  assert.ok(html.indexOf('sw-retailer') !== -1);
+});
+
+test('Issue 4: sold row contains sw-tag-sold', function () {
+  sw._setState(dataset([]), {});
+  const html = sw.rowHtml({
+    kind: 'sold',
+    title: 'P https://example.com/sold',
+    url: 'https://example.com/sold',
+    maker_slug: 'mk',
+    watch_id: 'mk',
+    detected_at: '2026-12-14T10:00:00Z',
+    price: { amount: 100, currency: 'USD' },
+    options: 1,
+    fast: false
+  });
+  assert.ok(html.indexOf('sw-tag-sold') !== -1);
+});
+
+test('Issue 4: fast sold row contains sw-tag-fast', function () {
+  sw._setState(dataset([]), {});
+  const html = sw.rowHtml({
+    kind: 'sold',
+    title: 'P https://example.com/soldfast',
+    url: 'https://example.com/soldfast',
+    maker_slug: 'mk',
+    watch_id: 'mk',
+    detected_at: '2026-12-14T10:00:00Z',
+    price: { amount: 100, currency: 'USD' },
+    options: 1,
+    fast: true
+  });
+  assert.ok(html.indexOf('sw-tag-fast') !== -1);
+});
+
+test('Issue 4: sold out in under 24h uses sw-sellfast', function () {
+  sw._setState(dataset([]), {});
+  const html = sw.rowHtml({
+    kind: 'sold',
+    title: 'P https://example.com/sold3h',
+    url: 'https://example.com/sold3h',
+    maker_slug: 'mk',
+    watch_id: 'mk',
+    detected_at: '2026-12-14T10:00:00Z',
+    price: { amount: 100, currency: 'USD' },
+    options: 1,
+    fast: false,
+    sold_out_in_ms: 3 * 3600000
+  });
+  assert.ok(html.indexOf('sw-sellfast') !== -1);
+  assert.ok(html.indexOf('Sold out in ' + sw.formatDuration(3 * 3600000)) !== -1);
+});
+
+test('Issue 4: sold out in 2d is plain text without sw-sellfast', function () {
+  sw._setState(dataset([]), {});
+  const html = sw.rowHtml({
+    kind: 'sold',
+    title: 'P https://example.com/sold2d',
+    url: 'https://example.com/sold2d',
+    maker_slug: 'mk',
+    watch_id: 'mk',
+    detected_at: '2026-12-14T10:00:00Z',
+    price: { amount: 100, currency: 'USD' },
+    options: 1,
+    fast: false,
+    sold_out_in_ms: 2 * 86400000
+  });
+  assert.ok(html.indexOf('Sold out in 2d') !== -1);
+  assert.equal(html.indexOf('sw-sellfast'), -1);
+});
+
+test('Issue 5: landed then sold rowHtml has sw-tag-dim, is-gone and Sold out in', function () {
+  const url = 'https://example.com/landedgone-row';
+  const d = dataset([
+    ev('new', url, 'A', '2026-12-14T10:00:00Z'),
+    ev('sold_out', url, 'A', '2026-12-14T13:00:00Z')
+  ]);
+  const result = sw.computeRecentGroups(d, NOW);
+  assert.equal(result.landed.length, 1);
+  sw._setState(d, {});
+  const html = sw.rowHtml(result.landed[0]);
+  assert.ok(html.indexOf('sw-tag-dim') !== -1);
+  assert.ok(html.indexOf('is-gone') !== -1);
+  assert.ok(html.indexOf('Sold out in ' + sw.formatDuration(3 * 3600000)) !== -1);
+});

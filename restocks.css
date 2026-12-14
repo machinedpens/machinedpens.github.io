@@ -66,11 +66,12 @@ body.still .restocks-panel, body.print .restocks-panel { display: none !importan
 .sw-row:first-child { border-top: 0; }
 .sw-name { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .sw-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sw-maker-label { position: relative; z-index: 1; display: inline-block; margin: 0 0 1px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+.sw-maker-label:hover { text-decoration: underline; }
 .sw-meta { margin: 4px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
 .sw-tag { display: inline-block; margin-right: 4px; padding: 0 8px; border: 1px solid transparent; border-radius: 999px; font-size: 11.5px; font-weight: 700; line-height: 1.6; white-space: nowrap; }
 .sw-tag-new { background: var(--drop-live); border-color: var(--drop-live); color: var(--drop-on-live); }
 .sw-tag-back { background: transparent; border-color: var(--drop-live); color: var(--drop-live); }
-.sw-tag-sold { background: var(--line); color: var(--ink-2); }
 .sw-more > summary { cursor: pointer; padding: 8px 0; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .sw-sheet .drops-group-label { margin: 10px 0 2px; }
 .sw-sheet > .restocks-empty { margin: 8px 0 4px; }
@@ -97,10 +98,17 @@ body.still .restocks-panel, body.print .restocks-panel { display: none !importan
 /* 2) Badges by urgency (good contrast in light and dark) */
 .sw-tag-new { background: #166534; border-color: #166534; color: #ffffff; }
 .sw-tag-back { background: #c2410c; border-color: #c2410c; color: #ffffff; }
-.sw-tag-sold { background: transparent; border-color: var(--line); color: var(--ink-2); }
-.sw-tag-fast { background: transparent; border-color: #b91c1c; color: #b91c1c; }
-:root[data-mode="dark"] .sw-tag-fast { border-color: #fca5a5; color: #fca5a5; }
+.sw-tag-sold { background: rgba(220,38,38,.10); border-color: rgba(220,38,38,.45); color: #b91c1c; }
+:root[data-mode="dark"] .sw-tag-sold { background: rgba(252,165,165,.10); border-color: rgba(252,165,165,.45); color: #fca5a5; }
+.sw-tag-sold.sw-tag-fast { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+:root[data-mode="dark"] .sw-tag-sold.sw-tag-fast { background: #dc2626; border-color: #dc2626; color: #fff; }
+.sw-sellfast { color: #b91c1c; font-weight: 600; }
+:root[data-mode="dark"] .sw-sellfast { color: #fca5a5; }
 .sw-row.is-sold .sw-name { color: var(--ink-2); font-weight: 500; }
+.sw-tag-dim { opacity: .55; }
+.sw-row.is-gone .sw-name { color: var(--ink-2); }
+.sw-partial { color: #b45309; font-weight: 600; }
+:root[data-mode="dark"] .sw-partial { color: #fbbf24; }
 
 /* 3) Chips (jump nav + favorites) */
 .sw-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }

@@ -735,21 +735,13 @@
     }
     var mk = makersOf(g);
     var rw = !g.maker_slug ? retailerWatch(g.watch_id) : null;
-    var makerName = makersMap[mk] || mk;
-    var parts = [];
-    if (!opts.hideMaker && rw && mk) {
-      var slug = escapeHtml(mk.toLowerCase());
-      var name = escapeHtml(makerName);
-      parts.push('<a class="sw-maker" href="/makers/' + slug + '/">' + name + '</a>');
+    var labelHtml = '';
+    if (!opts.hideMaker && mk) {
+      labelHtml = '<a class="sw-maker-label" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(mk)) + '</a>';
     } else if (!opts.hideMaker && rw) {
-      parts.push('<a class="sw-maker" href="/retailers/' + escapeHtml(rw.id) + '/">' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">Retailer</span>');
-    } else if (!opts.hideMaker && mk) {
-      var slug = escapeHtml(mk.toLowerCase());
-      var name = escapeHtml(makerName);
-      parts.push('<a class="sw-maker" href="/makers/' + slug + '/">' + name + '</a>');
-    } else if (!opts.hideMaker) {
-      parts.push(escapeHtml(makerName));
+      labelHtml = '<a class="sw-maker-label" href="/retailers/' + escapeHtml(rw.id) + '/">' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">Retailer</span>';
     }
+    var parts = [];
 
     // Price formatting
     var priceStr = priceText(g.price);
@@ -786,7 +778,11 @@
     }
 
     if (g.kind === 'sold' && !g.fast && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
-      parts.push('Sold out in ' + formatDuration(g.sold_out_in_ms));
+      if (g.sold_out_in_ms < 86400000) {
+        parts.push('<span class="sw-sellfast">Sold out in ' + formatDuration(g.sold_out_in_ms) + '</span>');
+      } else {
+        parts.push('Sold out in ' + formatDuration(g.sold_out_in_ms));
+      }
     }
     var timeStr = timeAgo(new Date(Date.parse(g.detected_at)));
     var timeHtml = '<time datetime="' + escapeHtml(g.detected_at) + '" title="' + escapeHtml(new Date(Date.parse(g.detected_at)).toLocaleString()) + '">' + escapeHtml(timeStr) + '</time>';
@@ -794,6 +790,7 @@
     var meta = parts.join(' \u00b7 ');
     var rowClass = 'sw-row' + (g.kind === 'sold' ? ' is-sold' : '') + ((g.kind === 'new' || g.kind === 'back') && g.soldAfter ? ' is-gone' : '');
     return '<li class="' + rowClass + '">' +
+      labelHtml +
       '<a class="sw-name" href="' + escapeHtml(g.url) + '" rel="noopener">' + escapeHtml(g.title) + '</a>' +
       '<p class="sw-meta">' + tag + ' ' + meta + '</p>' +
       '<span class="sw-chev" aria-hidden="true">&#8250;</span>' +
