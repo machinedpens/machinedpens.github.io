@@ -123,6 +123,57 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     }
   }
 
+  // ---------- ACCESS (TIER) INFO ----------
+  // The server returns an `access` object ({tier, maxMakers, expires}) with each
+  // successful save. It is kept in the prefs namespace under the key "access".
+  function loadAccess() {
+    var prefs = loadPrefs();
+    var a = prefs && prefs.access;
+    return a && typeof a === "object" && typeof a.tier === "string" ? a : null;
+  }
+
+  function makersLimit(accessObj) {
+    if (
+      accessObj &&
+      typeof accessObj.maxMakers === "number" &&
+      accessObj.maxMakers > 0
+    ) {
+      return accessObj.maxMakers;
+    }
+    return 0;
+  }
+
+  function expiryDate(sec) {
+    var d = new Date(sec * 1000);
+    var mo = String(d.getMonth() + 1);
+    var day = String(d.getDate());
+    if (mo.length < 2) mo = "0" + mo;
+    if (day.length < 2) day = "0" + day;
+    return d.getFullYear() + "-" + mo + "-" + day;
+  }
+
+  function tierLine(access) {
+    var names = { "public": "Public", "friend": "Friend", "admin": "Admin" };
+    var line =
+      "Tier: " +
+      (names[access.tier] || access.tier) +
+      ", up to " +
+      access.maxMakers +
+      " makers";
+    if (access.expires === 0) {
+      line += ", no expiry";
+    } else if (access.expires > 0) {
+      line += ", key expires " + expiryDate(access.expires);
+    }
+    return line;
+  }
+
+  function tooManyMakersMessage(accessObj) {
+    var n = makersLimit(accessObj) || makersLimit(loadAccess());
+    if (n > 0) return "This key allows up to " + n + " makers.";
+    return "That's more makers than this key allows.";
+  }
+
   function loadAccessCode() {
     try {
       var raw = localStorage.getItem(ACCESS_CODE_KEY);
@@ -167,15 +218,20 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         accessCode: accessCode
       })
     }).then(function (res) {
-      if (res.ok) return { ok: true };
       return res.json().catch(function () { return {}; }).then(function (data) {
-        return { ok: false, status: res.status, error: (data && data.error) || "" };
+        if (res.ok) return { ok: true, access: (data && data.access) || null };
+        return {
+          ok: false,
+          status: res.status,
+          error: (data && data.error) || "",
+          access: (data && data.access) || null
+        };
       });
     }).catch(function () { return { ok: false, status: 0, error: "network" }; });
   }
 
   function accessFailureMessage(error) {
-    if (error === "bad_access_code") return "That access code isn't right. Check it and try again.";
+    if (error === "bad_access_code") return "That key isn't valid or has expired.";
     if (error === "too_many_attempts") return "Too many tries from this network. Wait about an hour and try again.";
     if (error === "access_code_not_configured") return "Alerts aren't accepting sign-ups right now.";
     if (error === "network") return "Couldn't reach the alerts server. Check your connection and try again.";
@@ -553,6 +609,15 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     countP.className = "alerts-count";
     body.appendChild(countP);
 
+    // Tier info from the last successful save
+    var access = loadAccess();
+    if (access) {
+      var tierP = document.createElement("p");
+      tierP.className = "alerts-note";
+      tierP.textContent = tierLine(access);
+      body.appendChild(tierP);
+    }
+
     // Retailer checkbox
     var optLabel = document.createElement("label");
     optLabel.className = "alerts-opt";
@@ -580,7 +645,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       codeLabel.className = "alerts-code";
       var codeName = document.createElement("span");
       codeName.className = "alerts-code-name";
-      codeName.textContent = "Access code";
+      codeName.textContent = "Access key";
       accessCodeInput = document.createElement("input");
       accessCodeInput.type = "password";
       accessCodeInput.className = "alerts-code-input";
@@ -590,7 +655,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       var codeNote = document.createElement("span");
       codeNote.id = "alerts-code-note";
       codeNote.className = "alerts-note";
-      codeNote.textContent = "Alerts are for subscribers — enter the access code.";
+      codeNote.textContent = "Alerts are for subscribers — enter the access key.";
       accessCodeInput.setAttribute("aria-describedby", "alerts-code-note alerts-form-error");
       if (formError) accessCodeInput.setAttribute("aria-invalid", "true");
       codeLabel.appendChild(codeName);
@@ -638,6 +703,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
             if (idx !== -1) selectedMakers.splice(idx, 1);
           }
           updateCount();
+          updateLimitState();
           updateActions();
         });
         row.appendChild(checkbox);
@@ -653,11 +719,31 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         list.appendChild(row);
       });
       updateCount();
+      updateLimitState();
     }
 
     function updateCount() {
       var n = selectedMakers.length;
-      countP.textContent = n + (n === 1 ? " maker selected" : " makers selected");
+      var text = n + (n === 1 ? " maker selected" : " makers selected");
+      var limit = makersLimit(loadAccess());
+      if (limit > 0 && n >= limit) {
+        text += " — this key allows up to " + limit;
+      }
+      countP.textContent = text;
+    }
+
+    // Client-side maker limit: at the limit further ticks are disabled, and an
+    // over-limit (legacy) list keeps its makers but cannot add more.
+    function updateLimitState() {
+      var limit = makersLimit(loadAccess());
+      var boxes = list.querySelectorAll("input[type=checkbox]");
+      for (var i = 0; i < boxes.length; i++) {
+        var cb = boxes[i];
+        cb.disabled =
+          limit > 0 &&
+          selectedMakers.length >= limit &&
+          selectedMakers.indexOf(cb.value) === -1;
+      }
     }
 
     function updateActions() {
@@ -763,7 +849,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
     var code = accessCodeFromForm();
     if (!code) {
-      showFormError(statusP, "Enter the access code.", true);
+      showFormError(statusP, "Enter the access key.", true);
       return;
     }
     clearFormError();
@@ -812,7 +898,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
           });
         }).then(function (got) {
           return subscribeRequest(got.sub, selectedMakers.slice(), retailersEnabled, code).then(function (result) {
-            if (result.ok) return got.sub;
+            if (result.ok) return { sub: got.sub, access: result.access || null };
             // Turn on is only offered when this device is not subscribed, so a refused
             // code must drop the browser subscription or the bell looks on next visit.
             var remove = Promise.resolve();
@@ -826,20 +912,23 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
             return remove.then(function () {
               var err = new Error(result.error || ("Subscribe failed: " + result.status));
               err.accessError = result.error || "";
+              err.access = result.access || null;
               err.dropped = true;
               throw err;
             });
           });
         });
       })
-      .then(function (sub) {
+      .then(function (got) {
+        var sub = got.sub;
         currentSubscription = sub;
         isSubscribed = true;
         saveAccessCode(code);
         var prefs = {
           makers: selectedMakers.slice(),
           retailers: retailersEnabled,
-          synced: Date.now()
+          synced: Date.now(),
+          access: got.access || null
         };
         savePrefs(prefs);
         syncFavorites(selectedMakers);
@@ -866,6 +955,10 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         if (err.accessError === "bad_access_code") {
           mpTrack("push-bad-code", "Wrong access code");
           promptForAccessCode(statusP, accessFailureMessage("bad_access_code"), code);
+          return;
+        }
+        if (err.accessError === "too_many_makers") {
+          showFormError(statusP, tooManyMakersMessage(err.access), false);
           return;
         }
         var friendly = accessFailureMessage(err.accessError);
@@ -903,7 +996,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     }
     var code = accessCodeFromForm();
     if (!code) {
-      showFormError(statusP, "Enter the access code.", true);
+      showFormError(statusP, "Enter the access key.", true);
       return;
     }
     clearFormError();
@@ -920,6 +1013,10 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
             promptForAccessCode(statusP, accessFailureMessage("bad_access_code"), code);
             return;
           }
+          if (result.error === "too_many_makers") {
+            showFormError(statusP, tooManyMakersMessage(result.access), false);
+            return;
+          }
           var friendly = accessFailureMessage(result.error);
           if (friendly) {
             showFormError(statusP, friendly, false);
@@ -931,7 +1028,8 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         var prefs = {
           makers: selectedMakers.slice(),
           retailers: retailersEnabled,
-          synced: Date.now()
+          synced: Date.now(),
+          access: result.access || null
         };
         savePrefs(prefs);
         syncFavorites(selectedMakers);
@@ -1077,6 +1175,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
           return subscribeRequest(sub, prefs.makers, prefs.retailers !== false, code).then(function (result) {
             if (result.ok) {
               prefs.synced = Date.now();
+              if (result.access) prefs.access = result.access;
               savePrefs(prefs);
               return;
             }
