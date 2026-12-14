@@ -124,9 +124,10 @@
     var path = null;
     var title = (a.textContent || "").trim();
 
-    // product links inside .maker-stock-list
-    if (a.closest(".maker-stock-list")) {
-      var prodSlug = a.getAttribute("data-product") || slug(title);
+    // product links inside .maker-stock-list, plus static restock links on maker/retailer pages
+    if (a.closest(".maker-stock-list") || (a.classList.contains("restock-link") && (location.pathname.indexOf("/retailers/") === 0 || location.pathname.indexOf("/makers/") === 0) && !a.hasAttribute("data-shop"))) {
+      var prodSlug = a.getAttribute("data-product") || slug(a.getAttribute("title") || title);
+      title = a.getAttribute("title") || title;
       path = "out/" + pageSlug + "/" + prodSlug;
     }
     // Website / Pen collection link
