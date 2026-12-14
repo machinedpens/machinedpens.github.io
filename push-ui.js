@@ -168,6 +168,23 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     return line;
   }
 
+  // Expiry nudge (Step 10): computed from the stored access object only,
+  // with no network call. Empty unless the key expires within 3 days or
+  // has already passed.
+  function expiryNudge(access) {
+    if (!access || typeof access.expires !== "number" || access.expires <= 0) {
+      return "";
+    }
+    var now = Math.floor(Date.now() / 1000);
+    if (access.expires <= now) {
+      return "Your access key has expired. Enter the new key and press Save.";
+    }
+    if (access.expires - now <= 3 * 86400) {
+      return "Your access key expires soon. Enter the new key and press Save.";
+    }
+    return "";
+  }
+
   function tooManyMakersMessage(accessObj) {
     var n = makersLimit(accessObj) || makersLimit(loadAccess());
     if (n > 0) return "This key allows up to " + n + " makers.";
@@ -616,6 +633,15 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       tierP.className = "alerts-note";
       tierP.textContent = tierLine(access);
       body.appendChild(tierP);
+    }
+
+    // Expiry nudge (Step 10): from the stored access object, no network call.
+    var nudge = expiryNudge(access);
+    if (nudge) {
+      var nudgeP = document.createElement("p");
+      nudgeP.className = "alerts-form-error";
+      nudgeP.textContent = nudge;
+      body.appendChild(nudgeP);
     }
 
     // Retailer checkbox
