@@ -26181,8 +26181,8 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-14T21:32:33.154Z",
-      "in_stock": 6,
+      "changed_at": "2026-12-14T23:02:29.324Z",
+      "in_stock": 8,
       "total": 79,
       "items": [
         {
@@ -26253,6 +26253,28 @@
           "product": "URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Rainbow Ti Chaos Seigaiha™",
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-rainbow-ti-chaos-seigaiha",
           "maker": "magnus-pens"
+        },
+        {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™ – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-odins-eye-damasteel-w-chaos-seigaiha",
+          "price": {
+            "amount": 2775,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-odins-eye-damasteel-w-chaos-seigaiha",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "URBAN x Q3D Bolt Action Pen - Full Polished Zirconium & Machined Clip w/ Chaos Seigaiha™ – Parker",
+          "url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-full-polished-zirconium-machined-clip-w-chaos-seigaiha",
+          "price": {
+            "amount": 699,
+            "currency": "USD"
+          },
+          "product": "URBAN x Q3D Bolt Action Pen - Full Polished Zirconium & Machined Clip w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-full-polished-zirconium-machined-clip-w-chaos-seigaiha",
+          "maker": "q3d"
         }
       ]
     },
@@ -27268,6 +27290,38 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-urbanedc-44211425280093-20261214T230207",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™ – G2 Full Size",
+      "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-odins-eye-damasteel-w-chaos-seigaiha",
+      "detected_at": "2026-12-14T23:02:07.536Z",
+      "price": {
+        "amount": 2775,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™"
+    },
+    {
+      "id": "restock-urbanedc-44965570084957-20261214T230207",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "q3d",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Q3D Bolt Action Pen - Full Polished Zirconium & Machined Clip w/ Chaos Seigaiha™ – Parker",
+      "product_url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-full-polished-zirconium-machined-clip-w-chaos-seigaiha",
+      "detected_at": "2026-12-14T23:02:07.536Z",
+      "price": {
+        "amount": 699,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Q3D Bolt Action Pen - Full Polished Zirconium & Machined Clip w/ Chaos Seigaiha™"
+    },
     {
       "id": "soldout-magnus-pens-71969701626109-20261214T224529",
       "type": "sold_out",
