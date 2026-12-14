@@ -18,6 +18,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'tools', 'notify-push.mjs');
 const ORIGIN = 'https://machinedpens.github.io';
 const NOW = '2026-12-13T20:00:00.000Z';
+const ACCESS_CODE = 'pen-club';
 
 const realFetch = globalThis.fetch;
 let worker;
@@ -32,8 +33,13 @@ function createKv() {
   const store = new Map();
   const kv = {
     puts: 0,
+    putOpts: [],
     async get(key) { return store.has(key) ? store.get(key) : null; },
-    async put(key, value) { kv.puts += 1; store.set(key, String(value)); },
+    async put(key, value, opts) {
+      kv.puts += 1;
+      store.set(key, String(value));
+      kv.putOpts.push({ key, opts: opts || null });
+    },
     async delete(key) { store.delete(key); },
     dump() { return store; },
   };
@@ -47,16 +53,18 @@ function makeEnv(kv, extra = {}) {
     VAPID_PRIVATE: vapid.privateKey,
     VAPID_SUBJECT: 'mailto:test@example.com',
     NOTIFY_SECRET: 'secret',
+    ACCESS_CODE,
     ALLOWED_ORIGINS: ORIGIN,
     CHUNK_SIZE: '30',
     ...extra,
   };
 }
 
-function call(env, pathName, { method = 'POST', origin = ORIGIN, body, auth } = {}) {
+function call(env, pathName, { method = 'POST', origin = ORIGIN, body, auth, ip } = {}) {
   const headers = {};
   if (origin !== null) headers.Origin = origin;
   if (auth) headers.Authorization = auth;
+  if (ip) headers['CF-Connecting-IP'] = ip;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   return worker.fetch(new Request('https://worker.test' + pathName, {
     method,
@@ -70,6 +78,7 @@ function subBody(endpoint, makers, retailers = true, keys = clientKeys) {
     subscription: { endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } },
     makers,
     retailers,
+    accessCode: ACCESS_CODE,
   };
 }
 
@@ -121,6 +130,114 @@ test('vapid key, CORS, and rejection of a foreign origin', async () => {
     body: subBody('https://fcm.googleapis.com/fcm/send/x', ['billetspin']),
   });
   assert.equal(forbidden.status, 403);
+  assert.deepEqual(await forbidden.json(), { error: 'forbidden' });
+  assert.equal(forbidden.headers.get('access-control-allow-origin'), null);
+});
+
+test('subscribe requires the access code and does not store it', async () => {
+  const kv = createKv();
+  const env = makeEnv(kv);
+  const endpoint = 'https://fcm.googleapis.com/fcm/send/gated';
+  const good = subBody(endpoint, ['billetspin']);
+
+  const missing = await call(env, '/subscribe', {
+    ip: '203.0.113.8',
+    body: { ...good, accessCode: undefined },
+  });
+  assert.equal(missing.status, 403);
+  assert.deepEqual(await missing.json(), { error: 'bad_access_code' });
+  assert.equal(missing.headers.get('access-control-allow-origin'), ORIGIN);
+
+  const wrong = await call(env, '/subscribe', {
+    ip: '203.0.113.8',
+    body: { ...good, accessCode: 'nope' },
+  });
+  assert.equal(wrong.status, 403);
+  assert.deepEqual(await wrong.json(), { error: 'bad_access_code' });
+  assert.equal([...kv.dump().keys()].some((k) => k.startsWith('sub:')), false);
+
+  const numeric = await call(env, '/subscribe', {
+    ip: '203.0.113.9',
+    body: { ...good, accessCode: 1234 },
+  });
+  assert.equal(numeric.status, 403);
+  assert.deepEqual(await numeric.json(), { error: 'bad_access_code' });
+
+  const ok = await call(env, '/subscribe', { ip: '203.0.113.8', body: good });
+  assert.equal(ok.status, 200);
+  const stored = [...kv.dump().entries()].find(([k]) => k.startsWith('sub:'));
+  assert.ok(stored);
+  assert.equal(JSON.parse(stored[1]).accessCode, undefined);
+  assert.equal([...kv.dump().keys()].some((k) => k.startsWith('fail:')), true);
+
+  const bare = makeEnv(createKv(), { ACCESS_CODE: '' });
+  const unset = await call(bare, '/subscribe', { ip: '203.0.113.8', body: good });
+  assert.equal(unset.status, 503);
+  assert.deepEqual(await unset.json(), { error: 'access_code_not_configured' });
+  assert.equal(bare.SUBS.puts, 0);
+
+  const missingSecret = makeEnv(createKv());
+  delete missingSecret.ACCESS_CODE;
+  const closed = await call(missingSecret, '/subscribe', { ip: '203.0.113.8', body: good });
+  assert.equal(closed.status, 503);
+  assert.equal(missingSecret.SUBS.puts, 0);
+});
+
+test('wrong access codes are limited per IP and do not affect other routes', async () => {
+  const kv = createKv();
+  const env = makeEnv(kv);
+  const endpoint = 'https://fcm.googleapis.com/fcm/send/locked';
+  const good = subBody(endpoint, ['billetspin']);
+  const ip = '203.0.113.40';
+
+  for (let i = 0; i < 10; i++) {
+    const res = await call(env, '/subscribe', {
+      ip,
+      body: { ...good, accessCode: 'nope-' + i },
+    });
+    assert.equal(res.status, 403, 'failure ' + (i + 1));
+    assert.deepEqual(await res.json(), { error: 'bad_access_code' });
+  }
+
+  const blocked = await call(env, '/subscribe', { ip, body: good });
+  assert.equal(blocked.status, 429);
+  assert.deepEqual(await blocked.json(), { error: 'too_many_attempts' });
+  assert.equal([...kv.dump().keys()].some((k) => k.startsWith('sub:')), false);
+
+  const failPuts = kv.putOpts.filter((p) => p.key.startsWith('fail:'));
+  assert.equal(failPuts.length, 10);
+  assert.ok(failPuts.every((p) => p.opts && p.opts.expirationTtl >= 60 && p.opts.expirationTtl <= 3600));
+  const putsAfterLock = kv.puts;
+  const again = await call(env, '/subscribe', { ip, body: { ...good, accessCode: 'still-wrong' } });
+  assert.equal(again.status, 429);
+  assert.equal(kv.puts, putsAfterLock);
+
+  const other = await call(env, '/subscribe', {
+    ip: '203.0.113.41',
+    body: subBody('https://fcm.googleapis.com/fcm/send/other-ip', ['billetspin']),
+  });
+  assert.equal(other.status, 200);
+
+  const failKey = [...kv.dump().keys()].find((k) => {
+    const raw = kv.dump().get(k);
+    return k.startsWith('fail:') && raw && raw.includes('"count":10');
+  });
+  assert.ok(failKey);
+  kv.dump().set(failKey, JSON.stringify({ count: 10, exp: 1 }));
+  const reset = await call(env, '/subscribe', { ip, body: { ...good, accessCode: 'nope' } });
+  assert.equal(reset.status, 403);
+  assert.deepEqual(await reset.json(), { error: 'bad_access_code' });
+
+  const keyRes = await call(env, '/vapid-public-key', { method: 'GET' });
+  assert.equal(keyRes.status, 200);
+  const off = await call(env, '/unsubscribe', { body: { endpoint } });
+  assert.equal(off.status, 200);
+  const payload = { batches: [batch({ maker: 'billetspin', source: 'direct', has_direct_shop: true })] };
+  globalThis.fetch = async () => new Response(null, { status: 201 });
+  const notified = await call(env, '/notify', { origin: null, auth: 'Bearer secret', body: payload });
+  assert.equal(notified.status, 200);
+  assert.equal((await notified.json()).sent, 1);
+  globalThis.fetch = realFetch;
 });
 
 test('subscribe validates the endpoint and the maker slug', async () => {

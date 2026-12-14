@@ -5,15 +5,16 @@
  * - "sub:<id>" -> JSON {endpoint, keys:{p256dh,auth}, makers:[slug...], retailers:boolean, created:number, updated:number, last_test:number}
  *   id = first 22 chars of base64url(SHA-256(endpoint))
  * - "idx:<maker>" -> JSON array of [id, r] where r=1 if subscriber wants retailer drops, else 0
+ * - "fail:<hash>" -> JSON {count, exp} failed access-code attempts for one IP. TTL is the rest of that hour.
  *
  * ENDPOINTS:
  * GET  /vapid-public-key          -> {key}
- * POST /subscribe                 -> {ok,id,changed}
+ * POST /subscribe                 -> {ok,id,changed}  (JSON accessCode, constant-time vs ACCESS_CODE)
  * POST /unsubscribe               -> {ok:true}
  * POST /test                      -> {ok,status} or 410 {error}
  * POST /notify (server-to-server) -> {ok,sent,failed,pruned,remaining,next_cursor,total}
  *
- * ENV: SUBS (KV), VAPID_PUBLIC, VAPID_PRIVATE, VAPID_SUBJECT, NOTIFY_SECRET, ALLOWED_ORIGINS, CHUNK_SIZE
+ * ENV: SUBS (KV), VAPID_PUBLIC, VAPID_PRIVATE, VAPID_SUBJECT, NOTIFY_SECRET, ACCESS_CODE, ALLOWED_ORIGINS, CHUNK_SIZE
  */
 
 import { buildPushPayload } from "@block65/webcrypto-web-push";
@@ -34,6 +35,8 @@ const MAX_MAKERS = 70;
 const MAX_URL_LEN = 500;
 const MAX_TAG_LEN = 80;
 const TEST_COOLDOWN_SEC = 30;
+const ACCESS_FAIL_MAX = 10;
+const ACCESS_FAIL_WINDOW_SEC = 3600;
 const DEFAULT_CHUNK_SIZE = 30;
 const MAX_CHUNK_SIZE = 40;
 const MIN_CHUNK_SIZE = 1;
@@ -170,6 +173,55 @@ function validateSubscriptionBody(body) {
   return { endpoint, keys, makers, retailers };
 }
 
+function accessCodeConfigured(env) {
+  return typeof env.ACCESS_CODE === "string" && env.ACCESS_CODE.length > 0;
+}
+
+function clientIp(request) {
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (typeof ip === "string") {
+    const trimmed = ip.trim();
+    if (trimmed.length > 0 && trimmed.length <= 80) return trimmed;
+  }
+  return "unknown";
+}
+
+async function accessFailKey(ip) {
+  const digest = await sha256Base64Url("access-fail:" + ip);
+  return "fail:" + digest.slice(0, 32);
+}
+
+async function readAccessFailures(env, ip) {
+  const key = await accessFailKey(ip);
+  const now = Math.floor(Date.now() / 1000);
+  const raw = await env.SUBS.get(key);
+  if (!raw) return { key, count: 0, exp: 0, now };
+  try {
+    const parsed = JSON.parse(raw);
+    if (
+      parsed &&
+      typeof parsed.count === "number" &&
+      Number.isFinite(parsed.count) &&
+      parsed.count >= 0 &&
+      typeof parsed.exp === "number" &&
+      parsed.exp > now
+    ) {
+      return { key, count: parsed.count, exp: parsed.exp, now };
+    }
+  } catch {
+    // corrupt record: start a fresh window
+  }
+  return { key, count: 0, exp: 0, now };
+}
+
+async function recordAccessFailure(env, state) {
+  const exp = state.count === 0 ? state.now + ACCESS_FAIL_WINDOW_SEC : state.exp;
+  const count = state.count + 1;
+  const ttl = Math.max(60, exp - state.now);
+  await env.SUBS.put(state.key, JSON.stringify({ count, exp }), { expirationTtl: ttl });
+  return count;
+}
+
 function validateUnsubscribeBody(body) {
   if (!body || typeof body !== "object") return { error: "invalid body" };
   const { endpoint } = body;
@@ -297,6 +349,22 @@ export default {
         if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413, cors);
         let body;
         try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400, cors); }
+        if (!body || typeof body !== "object" || Array.isArray(body)) {
+          return json({ error: "invalid body" }, 400, cors);
+        }
+        // Fail closed: a missing secret must not leave sign-ups open.
+        if (!accessCodeConfigured(env)) {
+          return json({ error: "access_code_not_configured" }, 503, cors);
+        }
+        const failures = await readAccessFailures(env, clientIp(request));
+        if (failures.count >= ACCESS_FAIL_MAX) {
+          return json({ error: "too_many_attempts" }, 429, cors);
+        }
+        const provided = typeof body.accessCode === "string" ? body.accessCode : "";
+        if (!(await constantTimeEquals(provided, env.ACCESS_CODE))) {
+          await recordAccessFailure(env, failures);
+          return json({ error: "bad_access_code" }, 403, cors);
+        }
         const validated = validateSubscriptionBody(body);
         if (validated.error) return json({ error: validated.error }, 400, cors);
         const { endpoint, keys, makers, retailers } = validated;
