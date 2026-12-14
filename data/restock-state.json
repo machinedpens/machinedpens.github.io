@@ -51062,8 +51062,8 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-14T06:01:59.386Z",
-          "qty_ok_at": "2026-12-14T06:01:59.386Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 20,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
@@ -51079,8 +51079,8 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-14T06:01:59.386Z",
-          "qty_ok_at": "2026-12-14T06:01:59.386Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 133,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
@@ -51096,8 +51096,8 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-14T06:01:59.386Z",
-          "qty_ok_at": "2026-12-14T06:01:59.386Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 4,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z",
@@ -51150,8 +51150,8 @@
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
           "listed_at": "2026-12-13T23:51:55-06:00",
-          "qty_checked_at": "2026-12-14T06:01:59.386Z",
-          "qty_ok_at": "2026-12-14T06:01:59.386Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 300,
           "qty_variants": 1,
           "first_seen": "2026-12-14T06:00:35.363Z",
@@ -51168,8 +51168,8 @@
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
           "listed_at": "2026-12-13T23:51:55-06:00",
-          "qty_checked_at": "2026-12-14T06:01:59.386Z",
-          "qty_ok_at": "2026-12-14T06:01:59.386Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 50,
           "qty_variants": 1,
           "first_seen": "2026-12-14T06:00:35.363Z",
@@ -62805,7 +62805,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-14T11:15:31.238Z",
+      "checked_at": "2026-12-14T12:15:29.566Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -62826,7 +62826,7 @@
           "url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-button-energel-0-4mm-needlepoint",
           "available": false,
           "price": {
-            "amount": 217,
+            "amount": 216,
             "currency": "USD"
           },
           "product": "48 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Button - EnerGel 0.4mm Needlepoint",
@@ -62854,7 +62854,7 @@
           "url": "https://www.autmog.com/products/48-clipless-click-pen-anodized-6al-4v-titanium-triple-bevel-ohto-pg-m05np-refill",
           "available": false,
           "price": {
-            "amount": 237,
+            "amount": 236,
             "currency": "USD"
           },
           "product": "48 Clipless Click Pen - Anodized - 6Al-4V Titanium - Triple Bevel - OHTO PG-M05NP Refill",
@@ -62882,7 +62882,7 @@
           "url": "https://www.autmog.com/products/47-clipless-twist-pen-6al-4v-titanium-triple-bevel-nose-pentel-energel-anodized",
           "available": false,
           "price": {
-            "amount": 188,
+            "amount": 187,
             "currency": "USD"
           },
           "product": "47 Clipless Twist Pen - Anodized - 6Al-4V Titanium - Triple Bevel Nose - Pentel EnerGel",
@@ -62896,7 +62896,7 @@
           "url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-triple-bevel-sxr-600",
           "available": false,
           "price": {
-            "amount": 205,
+            "amount": 204,
             "currency": "USD"
           },
           "product": "48 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel - SXR-600",
@@ -62910,7 +62910,7 @@
           "url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-conical-nose-zebra-sarasa",
           "available": false,
           "price": {
-            "amount": 198,
+            "amount": 197,
             "currency": "USD"
           },
           "product": "48 Clipless Click Pen - 6Al-4V Titanium - Conical Nose - Zebra Sarasa",
@@ -62924,7 +62924,7 @@
           "url": "https://www.autmog.com/products/45-clipless-twist-pen-6al-4v-titanium-triple-bevel-nose-pentel-energel",
           "available": false,
           "price": {
-            "amount": 164,
+            "amount": 163,
             "currency": "USD"
           },
           "product": "47 Clipless Twist Pen - 6Al-4V Titanium - Triple Bevel Nose - Pentel EnerGel",
@@ -62966,7 +62966,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-step-nose-grip-lines-pilot-juice-up-0-4mm",
           "available": false,
           "price": {
-            "amount": 188,
+            "amount": 187,
             "currency": "USD"
           },
           "product": "38 Clipless Click Pen - 6Al-4V Titanium Recessed Body Step Nose - Grip Lines - Pilot Juice Up 0.4mm",
@@ -62980,7 +62980,7 @@
           "url": "https://www.autmog.com/products/55-clipless-twist-pen-x-kvr-finishing-6al-4v-titanium-body-c63000-bronze-top-triple-bevel-nose-ohto-ceramic-iso-g2",
           "available": false,
           "price": {
-            "amount": 232,
+            "amount": 231,
             "currency": "USD"
           },
           "product": "55 Clipless Twist Pen x KVR - 6Al-4V Titanium Body - C63000 Bronze Top - Triple Bevel Nose - OHTO Ceramic ISO G2",
@@ -63022,7 +63022,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-bronze-conical-nose-6061-aluminum-button-pentel-energel-0-7mm-metal-nose-refill",
           "available": false,
           "price": {
-            "amount": 183,
+            "amount": 182,
             "currency": "USD"
           },
           "product": "38 Clipless Click Pen - C63000 Bronze Conical Nose - 6061 Aluminum Button - Pentel EnerGel 0.7mm Metal Nose Refill",
@@ -63050,7 +63050,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-bronze-round-nose-body-and-button-6061-aluminum-mechanism-ohto-c-305-rollerball-refill",
           "available": false,
           "price": {
-            "amount": 181,
+            "amount": 180,
             "currency": "USD"
           },
           "product": "38 Clipless Click Pen - C63000 Bronze Round Nose Body And Button - 6061 Aluminum Mechanism - OHTO C-307 Rollerball Refill",
@@ -63092,7 +63092,7 @@
           "url": "https://www.autmog.com/products/40-grip-38-mechanism-clipless-click-pen-c63000-nickel-aluminum-bronze-triple-bevel-nose-pentel-energel-needle-tip",
           "available": false,
           "price": {
-            "amount": 176,
+            "amount": 175,
             "currency": "USD"
           },
           "product": "40 Grip - 38 Mechanism Clipless Click Pen - C63000 Nickel Aluminum Bronze - Triple Bevel Nose - Pentel EnerGel Needle Tip",
@@ -63204,7 +63204,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-step-nose-6al-4v-titanium-button-pilot-g2",
           "available": false,
           "price": {
-            "amount": 147,
+            "amount": 146,
             "currency": "USD"
           },
           "product": "45 Clipless Click Pen - C63000 Bronze  - Step Nose - 6Al-4V Titanium Button - Pilot G2",
@@ -63260,7 +63260,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-step-nose-iso-g2-parker",
           "available": false,
           "price": {
-            "amount": 147,
+            "amount": 146,
             "currency": "USD"
           },
           "product": "45 Clipless Click Pen - C63000 Bronze  - Step Nose  - ISO G2 (Parker)",
@@ -63428,7 +63428,7 @@
           "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-mechanism-464-brass-button-and-body-step-nose-grip-lines-pentel-energel",
           "available": false,
           "price": {
-            "amount": 137,
+            "amount": 136,
             "currency": "USD"
           },
           "product": "36 Click Clipped Pen - 6Al-4V Titanium Mechanism - 464 Brass Button and Body - Step Nose - Grip Lines - Pentel EnerGel",
@@ -63470,7 +63470,7 @@
           "url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-pilot-g2-copy",
           "available": false,
           "price": {
-            "amount": 176,
+            "amount": 175,
             "currency": "USD"
           },
           "product": "40 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Pilot G2",
@@ -63540,7 +63540,7 @@
           "url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-conical-nose-iso-g2-schmidt-ef9000-refill-copy",
           "available": false,
           "price": {
-            "amount": 108,
+            "amount": 107,
             "currency": "USD"
           },
           "product": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - ISO G2 Schmidt EF9000 Refill",
@@ -63750,7 +63750,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-round-nose-pentel-energel-6al-4v-titanium-clip",
           "available": false,
           "price": {
-            "amount": 125,
+            "amount": 124,
             "currency": "USD"
           },
           "product": "36 Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel - 6Al-4V Titanium Clip",
@@ -63820,7 +63820,7 @@
           "url": "https://www.autmog.com/products/pre-order-36-click-pen-6al-4v-titanium-round-nose-pentel-energel-0-7mm-6al-4v-titanium-clip",
           "available": false,
           "price": {
-            "amount": 120,
+            "amount": 119,
             "currency": "USD"
           },
           "product": "*PRE-ORDER* 36 Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel - 6Al-4V Titanium Clip",
@@ -63918,7 +63918,7 @@
           "url": "https://www.autmog.com/products/47-click-pen-6al-4v-titanium-conical-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 130,
+            "amount": 129,
             "currency": "USD"
           },
           "product": "47 Click Pen - 6Al-4V Titanium - Conical Nose - Pilot G2",
@@ -63946,7 +63946,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-c110-pure-copper-body-6061-aluminum-clip-round-nose-schmidt-9000-m-iso-g2-parker",
           "available": false,
           "price": {
-            "amount": 103,
+            "amount": 102,
             "currency": "USD"
           },
           "product": "36 Click Pen - C110 Pure Copper Body - 6061 Aluminum Clip - Round Nose - Schmidt 9000 M ISO G2 (Parker)",
@@ -64044,7 +64044,7 @@
           "url": "https://www.autmog.com/products/39-click-pen-6al-4v-titanium-round-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 113,
+            "amount": 112,
             "currency": "USD"
           },
           "product": "39 Click Pen - 6Al-4V Titanium - Round Nose - Pilot G2",
@@ -64086,7 +64086,7 @@
           "url": "https://www.autmog.com/products/38-click-pen-6al-4v-titanium-round-nose-iso-g2-schmidt-9000-parker",
           "available": false,
           "price": {
-            "amount": 115,
+            "amount": 114,
             "currency": "USD"
           },
           "product": "38 Click Pen - 6Al-4V Titanium - Round Nose - ISO G2 Schmidt 9000 (Parker)",
@@ -64100,7 +64100,7 @@
           "url": "https://www.autmog.com/products/38-click-pen-6al-4v-titanium-round-nose-pentel-energel",
           "available": false,
           "price": {
-            "amount": 113,
+            "amount": 112,
             "currency": "USD"
           },
           "product": "38 Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel",
@@ -64156,7 +64156,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-conical-nose-pilot-g2-6al-4v-titanium-clip",
           "available": false,
           "price": {
-            "amount": 103,
+            "amount": 102,
             "currency": "USD"
           },
           "product": "36 Click Pen - 6Al-4V Titanium - Conical Nose - Pilot G2 - 6Al-4V Titanium Clip",
@@ -64464,7 +64464,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-6al-4v-pilot-g2-round-nose-c110-copper-clip",
           "available": false,
           "price": {
-            "amount": 91,
+            "amount": 90,
             "currency": "USD"
           },
           "product": "36 Click Pen - 6Al-4V - Pilot G2 - Round Nose - C110 Copper Clip",
@@ -64814,7 +64814,7 @@
           "url": "https://www.autmog.com/products/38-copper-rollerball-pilot-g2",
           "available": false,
           "price": {
-            "amount": 52,
+            "amount": 51,
             "currency": "USD"
           },
           "product": "38 Twist Action - Pre Order - 110 Copper - Pentel Energel 0.5mm Needle Nose",
@@ -89193,14 +89193,14 @@
     },
     "mig-shed": {
       "baselined_at": "2026-12-12T06:49:01.318Z",
-      "checked_at": "2026-12-14T11:15:50.619Z",
+      "checked_at": "2026-12-14T12:15:50.055Z",
       "products": {
         "29607965491244": {
           "name": "+61 MIG Bolt Pen (Stainless Steel - Polish with black grooves)",
           "url": "https://migshed.com.au/products/61-mig-bolt-pen-stainless-black-grooves",
           "available": false,
           "price": {
-            "amount": 54,
+            "amount": 53,
             "currency": "USD"
           },
           "product": "+61 MIG Bolt Pen (Stainless Steel - Polish with black grooves)",
@@ -89410,7 +89410,7 @@
           "url": "https://migshed.com.au/products/mig-bfp-basic-fountain-pen-in-titanium",
           "available": false,
           "price": {
-            "amount": 117,
+            "amount": 116,
             "currency": "USD"
           },
           "product": "MIG BFP (Basic Fountain Pen) in Titanium",
@@ -89438,7 +89438,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus-gold-plated-hardware-1",
           "available": false,
           "price": {
-            "amount": 266,
+            "amount": 265,
             "currency": "USD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -89452,7 +89452,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus-gold-plated-hardware",
           "available": false,
           "price": {
-            "amount": 266,
+            "amount": 265,
             "currency": "USD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -89466,7 +89466,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus",
           "available": false,
           "price": {
-            "amount": 266,
+            "amount": 265,
             "currency": "USD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -89592,7 +89592,7 @@
           "url": "https://migshed.com.au/products/mini-mig-pen-copper-knurled",
           "available": false,
           "price": {
-            "amount": 107,
+            "amount": 106,
             "currency": "USD"
           },
           "product": "Mini Mig Pen (Copper - Knurled)",
@@ -117266,8 +117266,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-parker-smoothie-matte-right-hand-single-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-13T23:31:55.100Z",
-          "qty_ok_at": "2026-12-13T23:31:55.100Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -117285,8 +117285,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-parker-smoothie-satin-right-hand-single-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-13T23:31:55.100Z",
-          "qty_ok_at": "2026-12-13T23:31:55.100Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -117304,8 +117304,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-parker-smoothie-satin-right-hand-double-lock-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-13T23:46:46.461Z",
-          "qty_ok_at": "2026-12-13T23:46:46.461Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -117323,8 +117323,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-dark-titanium-g2-full-size-full-digital-right-hand-single-lock-full-build-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-13T23:46:46.461Z",
-          "qty_ok_at": "2026-12-13T23:46:46.461Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -117342,8 +117342,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-dark-titanium-parker-standard-right-hand-double-lock-full-build-finger-print-machined-clip-803-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-13T23:46:46.461Z",
-          "qty_ok_at": "2026-12-13T23:46:46.461Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -117406,8 +117406,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-switch-pen-standard-machined-titanium-1022",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-13T23:46:46.461Z",
-          "qty_ok_at": "2026-12-13T23:46:46.461Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -117425,8 +117425,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-slim-switch-pen-standard-machined-titanium-1022",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-13T23:46:46.461Z",
-          "qty_ok_at": "2026-12-13T23:46:46.461Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -117531,8 +117531,8 @@
           "product_url": "https://www.dlttrading.com/machinewise-rota-pen-raw-stonewash-dimple-titanium-g2-length-tip-twist-mechanism-0495-1116",
           "listed_at": null,
           "brand": "MachineWise",
-          "qty_checked_at": "2026-12-13T23:46:46.461Z",
-          "qty_ok_at": "2026-12-13T23:46:46.461Z",
+          "qty_checked_at": "2026-12-14T12:16:47.908Z",
+          "qty_ok_at": "2026-12-14T12:16:47.908Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
