@@ -2935,9 +2935,9 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-14T03:01:59.920Z",
-      "in_stock": 46,
-      "total": 169,
+      "changed_at": "2026-12-14T05:02:12.498Z",
+      "in_stock": 48,
+      "total": 171,
       "items": [
         {
           "name": "ADJUSTABLE BOLT ACTION PEN – Bronze / Grooved",
@@ -3225,6 +3225,30 @@
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
           "qty": 346,
+          "qty_variants": 1
+        },
+        {
+          "name": "Carbon Fiber RFID Blocking Card – 1 card",
+          "url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+          "price": {
+            "amount": 29,
+            "currency": "USD"
+          },
+          "product": "Carbon Fiber RFID Blocking Card",
+          "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+          "qty": 50,
+          "qty_variants": 1
+        },
+        {
+          "name": "Carbon Fiber RFID Blocking Card – 2-pack",
+          "url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+          "price": {
+            "amount": 49,
+            "currency": "USD"
+          },
+          "product": "Carbon Fiber RFID Blocking Card",
+          "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+          "qty": 25,
           "qty_variants": 1
         },
         {
@@ -4383,7 +4407,7 @@
           },
           "product": "Clickshift™ \"Skelly 1000\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-1000-custom-titanium-pen-matte",
-          "qty": 86,
+          "qty": 85,
           "qty_variants": 1
         },
         {
@@ -26106,6 +26130,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-modern-fuel-56406552052003-20261214T050033",
+      "type": "new",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Carbon Fiber RFID Blocking Card – 2-pack",
+      "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+      "detected_at": "2026-12-14T05:00:33.303Z",
+      "price": {
+        "amount": 49,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Carbon Fiber RFID Blocking Card"
+    },
+    {
+      "id": "new-modern-fuel-56406552019235-20261214T050033",
+      "type": "new",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Carbon Fiber RFID Blocking Card – 1 card",
+      "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+      "detected_at": "2026-12-14T05:00:33.303Z",
+      "price": {
+        "amount": 29,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Carbon Fiber RFID Blocking Card"
+    },
     {
       "id": "soldout-dlttrading-131237-20261214T040121",
       "type": "sold_out",
