@@ -1,0 +1,3099 @@
+{
+"updated": "2026-12-14",
+"tracking_since": "2026-12-09T21:44:22.519Z",
+"watch": [
+{
+"id": "billetspin-fusion",
+"label": "Billetspin Fusion pens",
+"maker_slug": "billetspin"
+},
+{
+"id": "trc-titanium-bolt-action-pens",
+"label": "The Right Choice Painting Company - Titanium Bolt Action Pens",
+"maker_slug": "the-right-choice-painting-company"
+},
+{
+"id": "focusworks-sideswipe",
+"label": "FocusWorks Sideswipe collection",
+"maker_slug": "focusworks"
+},
+{
+"id": "tactile-turn",
+"label": "Tactile Turn",
+"maker_slug": "tactile-turn"
+},
+{
+"id": "karas-pen-co",
+"label": "Karas Pen Co",
+"maker_slug": "karas-pen-co"
+},
+{
+"id": "machine-era",
+"label": "Machine Era",
+"maker_slug": "machine-era"
+},
+{
+"id": "modern-fuel",
+"label": "Modern Fuel",
+"maker_slug": "modern-fuel"
+},
+{
+"id": "inventery",
+"label": "Inventery",
+"maker_slug": "inventery"
+},
+{
+"id": "matthew-martin-makes",
+"label": "Matthew Martin Makes",
+"maker_slug": "matthew-martin-makes"
+},
+{
+"id": "magnus-pens",
+"label": "Magnus Pens",
+"maker_slug": "magnus-pens"
+},
+{
+"id": "everyday-karas",
+"label": "Everyday Karas",
+"maker_slug": "everyday-karas"
+},
+{
+"id": "og-brad",
+"label": "OG Brad",
+"maker_slug": "og-brad"
+},
+{
+"id": "autmog",
+"label": "Autmog",
+"maker_slug": "autmog"
+},
+{
+"id": "tuff-writer",
+"label": "Tuff Writer",
+"maker_slug": "tuff-writer"
+},
+{
+"id": "ensso",
+"label": "Ensso",
+"maker_slug": "ensso"
+},
+{
+"id": "prometheus-writes",
+"label": "Prometheus Lights",
+"maker_slug": "prometheus-writes"
+},
+{
+"id": "machinewise",
+"label": "MachineWise",
+"maker_slug": "machinewise"
+},
+{
+"id": "ti2-design",
+"label": "Ti2 Design",
+"maker_slug": "ti2-design"
+},
+{
+"id": "oz-long-john",
+"label": "OZ Machine Company - Long John",
+"maker_slug": "oz-machine-company"
+},
+{
+"id": "oz-little-john",
+"label": "OZ Machine Company - Little John",
+"maker_slug": "oz-machine-company"
+},
+{
+"id": "grimsmo",
+"label": "Grimsmo",
+"maker_slug": "grimsmo"
+},
+{
+"id": "confounded-machine",
+"label": "Confounded Machine",
+"maker_slug": "confounded-machine"
+},
+{
+"id": "fellhoelter",
+"label": "Fellhoelter",
+"maker_slug": "fellhoelter"
+},
+{
+"id": "nottingham-tactical",
+"label": "Nottingham Tactical",
+"maker_slug": "nottingham-tactical"
+},
+{
+"id": "q3d",
+"label": "Q3D",
+"maker_slug": "q3d"
+},
+{
+"id": "schon-dsgn",
+"label": "Schon DSGN",
+"maker_slug": "schon-dsgn"
+},
+{
+"id": "big-idea-design",
+"label": "Big Idea Design",
+"maker_slug": "big-idea-design"
+},
+{
+"id": "spoke-design",
+"label": "Spoke Design",
+"maker_slug": "spoke-design"
+},
+{
+"id": "kyuseido",
+"label": "Kyuseido",
+"maker_slug": "kyuseido"
+},
+{
+"id": "spp",
+"label": "SPP",
+"maker_slug": "spp"
+},
+{
+"id": "mig-shed",
+"label": "MIG Shed",
+"maker_slug": "mig-shed"
+},
+{
+"id": "sunderland-machine-works",
+"label": "Sunderland Machine Works",
+"maker_slug": "sunderland-machine-works"
+},
+{
+"id": "seguin",
+"label": "Seguin",
+"maker_slug": "seguin"
+},
+{
+"id": "monkey-edge",
+"label": "Monkey Edge",
+"retailer": true
+},
+{
+"id": "bladeandbeam",
+"label": "Blade & Beam",
+"retailer": true
+},
+{
+"id": "recon1",
+"label": "Recon 1",
+"retailer": true
+},
+{
+"id": "ncblade",
+"label": "NC Blade",
+"retailer": true
+},
+{
+"id": "edclifestyle",
+"label": "EDC Lifestyle",
+"retailer": true
+},
+{
+"id": "knifejoy",
+"label": "KnifeJoy",
+"retailer": true
+},
+{
+"id": "dlttrading",
+"label": "DLT Trading",
+"retailer": true
+},
+{
+"id": "eknives",
+"label": "EKnives",
+"retailer": true
+},
+{
+"id": "arizona-custom-knives",
+"label": "Arizona Custom Knives",
+"retailer": true
+},
+{
+"id": "penchetta",
+"label": "Penchetta",
+"retailer": true
+}
+],
+"stock_now": {
+"billetspin-fusion": {
+"items": []
+},
+"trc-titanium-bolt-action-pens": {
+"items": []
+},
+"focusworks-sideswipe": {
+"items": [
+{
+"product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium"
+}
+]
+},
+"tactile-turn": {
+"items": [
+{
+"product_url": "https://tactileturn.com/products/bolt-action-pen"
+},
+{
+"product_url": "https://tactileturn.com/products/camo-bolt-action-pen"
+},
+{
+"product_url": "https://tactileturn.com/products/clip-action-grab-bag"
+},
+{
+"product_url": "https://tactileturn.com/products/clip-action-grab-bag-short"
+},
+{
+"product_url": "https://tactileturn.com/products/slim-bolt-action-pen"
+}
+]
+},
+"karas-pen-co": {
+"items": [
+{
+"product_url": "https://karaskustoms.com/products/blue-bolt-pen"
+},
+{
+"product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout"
+},
+{
+"product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout"
+},
+{
+"product_url": "https://karaskustoms.com/products/olive-bolt-pen"
+},
+{
+"product_url": "https://karaskustoms.com/products/ranger-galaxie-xl-cerakote-release"
+},
+{
+"product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy"
+},
+{
+"product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release"
+}
+]
+},
+"machine-era": {
+"items": []
+},
+"modern-fuel": {
+"items": [
+{
+"product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+},
+{
+"product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+},
+{
+"product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card"
+},
+{
+"product_url": "https://modernfuel.com/products/money-clip"
+},
+{
+"product_url": "https://modernfuel.com/products/the-bolt-action"
+},
+{
+"product_url": "https://modernfuel.com/products/titanium-wallet"
+}
+]
+},
+"inventery": {
+"items": []
+},
+"matthew-martin-makes": {
+"items": []
+},
+"magnus-pens": {
+"items": [
+{
+"product_url": "https://magnuspens.com/products/pl-712-x-clickshift\u2122-double-hex"
+},
+{
+"product_url": "https://magnuspens.com/products/pl-739-w-clickshift\u2122-shard"
+},
+{
+"product_url": "https://magnuspens.com/products/pl-740-w-clickshift\u2122-shard"
+},
+{
+"product_url": "https://magnuspens.com/products/pl-743-w-clickshift\u2122-double-hex"
+},
+{
+"product_url": "https://magnuspens.com/products/pl-753-w-clickshift\u2122-shard"
+},
+{
+"product_url": "https://magnuspens.com/products/pl-755-v-clickshift\u2122-small-frag"
+},
+{
+"product_url": "https://magnuspens.com/products/pl-760-x-clickshift\u2122-suppressor"
+},
+{
+"product_url": "https://magnuspens.com/products/pl-762-x-clickshift\u2122-suppressor"
+},
+{
+"product_url": "https://magnuspens.com/products/pl-767-x-clickshift\u2122-golf-ball"
+},
+{
+"product_url": "https://magnuspens.com/products/pl-777-w-clickshift\u2122-viking"
+},
+{
+"product_url": "https://magnuspens.com/products/pl-778-l-clickshift\u2122-viking"
+},
+{
+"product_url": "https://magnuspens.com/products/pl-778-w-clickshift\u2122-double-hex"
+}
+]
+},
+"everyday-karas": {
+"items": []
+},
+"og-brad": {
+"items": []
+},
+"autmog": {
+"items": []
+},
+"tuff-writer": {
+"items": []
+},
+"ensso": {
+"items": []
+},
+"prometheus-writes": {
+"items": []
+},
+"machinewise": {
+"items": [
+{
+"product_url": "https://machinewise.com/products/rota-0484-pencil"
+},
+{
+"product_url": "https://machinewise.com/products/rota-0532-twist"
+}
+]
+},
+"ti2-design": {
+"items": []
+},
+"oz-long-john": {
+"items": []
+},
+"oz-little-john": {
+"items": []
+},
+"grimsmo": {
+"items": []
+},
+"confounded-machine": {
+"items": []
+},
+"fellhoelter": {
+"items": []
+},
+"nottingham-tactical": {
+"items": []
+},
+"q3d": {
+"items": []
+},
+"schon-dsgn": {
+"items": [
+{
+"product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip"
+}
+]
+},
+"big-idea-design": {
+"items": [
+{
+"product_url": "https://bigidesign.com/products/base-line-bolt-action-pen"
+},
+{
+"product_url": "https://bigidesign.com/products/bolt-action-pen"
+}
+]
+},
+"spoke-design": {
+"items": []
+},
+"kyuseido": {
+"items": []
+},
+"spp": {
+"items": []
+},
+"mig-shed": {
+"items": []
+},
+"sunderland-machine-works": {
+"items": []
+},
+"seguin": {
+"items": []
+},
+"monkey-edge": {
+"items": [
+{
+"product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/"
+}
+]
+},
+"bladeandbeam": {
+"items": []
+},
+"recon1": {
+"items": []
+},
+"ncblade": {
+"items": []
+},
+"edclifestyle": {
+"items": []
+},
+"knifejoy": {
+"items": []
+},
+"dlttrading": {
+"items": []
+},
+"eknives": {
+"items": [
+{
+"product_url": "https://eknives.com/blackside-customs-click-tank-pen-brass-body-titanium-clip/"
+}
+]
+},
+"arizona-custom-knives": {
+"items": []
+},
+"penchetta": {
+"items": []
+}
+},
+"restocks": [
+{
+"id": "restock-karas-pen-co-67694627782756-20261214T180036",
+"type": "restock",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Tumbled Brass EDK \u2013 Monteverde P41BK Extra Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
+"detected_at": "2026-12-14T18:00:36.216Z",
+"price": {
+"amount": 50,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Tumbled Brass EDK"
+},
+{
+"id": "soldout-monkey-edge-49554-20261214T171608",
+"type": "sold_out",
+"maker_slug": null,
+"maker": "fellhoelter",
+"watch_id": "monkey-edge",
+"product_name": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings",
+"product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-celtic-w-rings/",
+"detected_at": "2026-12-14T17:16:08.592Z",
+"price": {
+"amount": 520,
+"currency": "USD"
+},
+"source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+"product": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings"
+},
+{
+"id": "restock-modern-fuel-56363412914467-20261214T164526",
+"type": "restock",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Titanium Wallet \u2013 12-card",
+"product_url": "https://modernfuel.com/products/titanium-wallet",
+"detected_at": "2026-12-14T16:45:26.892Z",
+"price": {
+"amount": 199,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Titanium Wallet"
+},
+{
+"id": "soldout-monkey-edge-58909-20261214T164558",
+"type": "sold_out",
+"maker_slug": null,
+"maker": "dmitry-streltsov",
+"watch_id": "monkey-edge",
+"product_name": "Dmitry Streltsov Pen: Hitori - Dragon Engraved",
+"product_url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-dragon-engraved-jvro/",
+"detected_at": "2026-12-14T16:45:58.725Z",
+"price": {
+"amount": 799,
+"currency": "USD"
+},
+"source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+"product": "Dmitry Streltsov Pen: Hitori - Dragon Engraved"
+},
+{
+"id": "soldout-modern-fuel-56363412914467-20261214T163034",
+"type": "sold_out",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Titanium Wallet \u2013 12-card",
+"product_url": "https://modernfuel.com/products/titanium-wallet",
+"detected_at": "2026-12-14T16:30:34.486Z",
+"price": {
+"amount": 199,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Titanium Wallet",
+"in_stock_since": "2026-12-14T00:00:37.502Z",
+"sold_out_in_ms": 59396984
+},
+{
+"id": "soldout-focusworks-sideswipe-68367308292228-20261214T134524",
+"type": "sold_out",
+"maker_slug": "focusworks",
+"watch_id": "focusworks-sideswipe",
+"product_name": "Sideswipe Slim EDC Pen - Titanium \u2013 Stonewashed / Energel / Ultem",
+"product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
+"detected_at": "2026-12-14T13:45:24.841Z",
+"price": {
+"amount": 190,
+"currency": "USD"
+},
+"source_url": "https://focusworksedc.com/collections/sideswipe",
+"product": "Sideswipe Slim EDC Pen - Titanium"
+},
+{
+"id": "soldout-eknives-38456-20261214T113123",
+"type": "sold_out",
+"maker_slug": null,
+"maker": "nottingham-tactical",
+"watch_id": "eknives",
+"product_name": "Nottingham Tactical TiButton Exotic Pen YKNOTT Mokuti 5.5\" G2 RHSL",
+"product_url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-yknott-mokuti-5-5-g2-rhsl/",
+"detected_at": "2026-12-14T11:31:23.122Z",
+"price": {
+"amount": 1560,
+"currency": "USD"
+},
+"source_url": "https://eknives.com/gear/pens/",
+"product": "Nottingham Tactical TiButton Exotic Pen YKNOTT Mokuti 5.5\" G2 RHSL"
+},
+{
+"id": "new-modern-fuel-56407045701923-20261214T060035",
+"type": "new",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Money Clip \u2013 Titanium",
+"product_url": "https://modernfuel.com/products/money-clip",
+"detected_at": "2026-12-14T06:00:35.363Z",
+"price": {
+"amount": 69,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Money Clip"
+},
+{
+"id": "new-modern-fuel-56407045669155-20261214T060035",
+"type": "new",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Money Clip \u2013 Stainless Steel",
+"product_url": "https://modernfuel.com/products/money-clip",
+"detected_at": "2026-12-14T06:00:35.363Z",
+"price": {
+"amount": 39,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Money Clip"
+},
+{
+"id": "soldout-dlttrading-163625-20261214T060124",
+"type": "sold_out",
+"maker_slug": null,
+"maker": "tactile-turn",
+"watch_id": "dlttrading",
+"product_name": "Tactile Turn Stonewashed Titanium Bolt Action - Short",
+"product_url": "https://www.dlttrading.com/tactile-turn-stonewashed-titanium-bolt-action-short",
+"detected_at": "2026-12-14T06:01:24.814Z",
+"price": {
+"amount": 99,
+"currency": "USD"
+},
+"source_url": "https://www.dlttrading.com/pens",
+"product": "Tactile Turn Stonewashed Titanium Bolt Action - Short"
+},
+{
+"id": "new-modern-fuel-56406552052003-20261214T050033",
+"type": "new",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Carbon Fiber RFID Blocking Card \u2013 2-pack",
+"product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+"detected_at": "2026-12-14T05:00:33.303Z",
+"price": {
+"amount": 49,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Carbon Fiber RFID Blocking Card"
+},
+{
+"id": "new-modern-fuel-56406552019235-20261214T050033",
+"type": "new",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Carbon Fiber RFID Blocking Card \u2013 1 card",
+"product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+"detected_at": "2026-12-14T05:00:33.303Z",
+"price": {
+"amount": 29,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Carbon Fiber RFID Blocking Card"
+},
+{
+"id": "soldout-dlttrading-131237-20261214T040121",
+"type": "sold_out",
+"maker_slug": null,
+"maker": "nottingham-tactical",
+"watch_id": "dlttrading",
+"product_name": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - Standard - Tumbled",
+"product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-standard-tumbled",
+"detected_at": "2026-12-14T04:01:21.701Z",
+"price": {
+"amount": 150,
+"currency": "USD"
+},
+"source_url": "https://www.dlttrading.com/pens",
+"product": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - Standard - Tumbled"
+},
+{
+"id": "soldout-ncblade-68890551320804-20261214T030104",
+"type": "sold_out",
+"maker_slug": null,
+"maker": "tactile-turn",
+"watch_id": "ncblade",
+"product_name": "Tactile Turn Titanium Bolt Action Roswell Seasonal Release Slim Standard (5.6\u201d) 10-SB1-SEA-ROS",
+"product_url": "https://ncblade.com/products/tactile-turn-titanium-bolt-action-roswell-seasonal-release-slim-standard-5-6",
+"detected_at": "2026-12-14T03:01:04.613Z",
+"price": {
+"amount": 149,
+"currency": "USD"
+},
+"source_url": "https://ncblade.com/collections/pens",
+"product": "Tactile Turn Titanium Bolt Action Roswell Seasonal Release Slim Standard (5.6\u201d) 10-SB1-SEA-ROS"
+},
+{
+"id": "soldout-modern-fuel-48745861644579-20261214T021527",
+"type": "sold_out",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "ADJUSTABLE BOLT ACTION PEN \u2013 Titanium / Grooved",
+"product_url": "https://modernfuel.com/products/the-bolt-action",
+"detected_at": "2026-12-14T02:15:27.957Z",
+"price": {
+"amount": 109,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "ADJUSTABLE BOLT ACTION PEN"
+},
+{
+"id": "soldout-modern-fuel-54305004650787-20261214T021527",
+"type": "sold_out",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Adjustable Bolt Action Pen \u2013 Titanium / Grooved / Clipless",
+"product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+"detected_at": "2026-12-14T02:15:27.957Z",
+"price": {
+"amount": 109,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Adjustable Bolt Action Pen"
+},
+{
+"id": "soldout-modern-fuel-49111522935075-20261214T021527",
+"type": "sold_out",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Adjustable Bolt Action Pen \u2013 Titanium / Grooved / Clip",
+"product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+"detected_at": "2026-12-14T02:15:27.957Z",
+"price": {
+"amount": 149,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Adjustable Bolt Action Pen"
+},
+{
+"id": "soldout-modern-fuel-54294227124515-20261214T021527",
+"type": "sold_out",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP \u2013 Titanium / Grooved",
+"product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+"detected_at": "2026-12-14T02:15:27.957Z",
+"price": {
+"amount": 149,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP"
+},
+{
+"id": "restock-modern-fuel-56363412914467-20261214T000037",
+"type": "restock",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Titanium Wallet \u2013 12-card",
+"product_url": "https://modernfuel.com/products/titanium-wallet",
+"detected_at": "2026-12-14T00:00:37.502Z",
+"price": {
+"amount": 199,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Titanium Wallet"
+},
+{
+"id": "soldout-knifejoy-52465014571371-20261214T000124",
+"type": "sold_out",
+"maker_slug": null,
+"maker": "nottingham-tactical",
+"watch_id": "knifejoy",
+"product_name": "Nottingham Tactical TiButton 360 Right Hand Double Lock Parker Full Size Straight Flutes with Dots",
+"product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-360-parker-full-size-straight-flutes-with-dots",
+"detected_at": "2026-12-14T00:01:24.477Z",
+"price": {
+"amount": 200,
+"currency": "USD"
+},
+"source_url": "https://www.knifejoy.com/collections/pens",
+"product": "Nottingham Tactical TiButton 360 Right Hand Double Lock Parker Full Size Straight Flutes with Dots"
+},
+{
+"id": "soldout-everyday-karas-68128746569977-20261214T000039",
+"type": "sold_out",
+"maker_slug": "everyday-karas",
+"watch_id": "everyday-karas",
+"product_name": "Difference Engine basik.000 Cerakote Limited Release",
+"product_url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release",
+"detected_at": "2026-12-14T00:00:39.553Z",
+"price": {
+"amount": 80,
+"currency": "USD"
+},
+"source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+"product": "Difference Engine basik.000 Cerakote Limited Release"
+},
+{
+"id": "soldout-magnus-pens-72295449231613-20261213T233031",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-765-X: Clickshift\u2122 \"Golf Ball\"",
+"product_url": "https://magnuspens.com/products/pl-765-x-clickshift\u2122-golf-ball",
+"detected_at": "2026-12-13T23:30:31.018Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-765-X: Clickshift\u2122 \"Golf Ball\"",
+"in_stock_since": "2026-12-12T18:14:57.000Z",
+"sold_out_in_ms": 105334018
+},
+{
+"id": "soldout-modern-fuel-56363412914467-20261213T230034",
+"type": "sold_out",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Titanium Wallet \u2013 12-card",
+"product_url": "https://modernfuel.com/products/titanium-wallet",
+"detected_at": "2026-12-13T23:00:34.293Z",
+"price": {
+"amount": 199,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Titanium Wallet"
+},
+{
+"id": "soldout-spoke-design-41225313386664-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle / Aluminum (select color) \u2013 Black / Cyan",
+"product_url": "https://spokedesign.com/products/axle-aluminum-1",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle / Aluminum (select color)"
+},
+{
+"id": "soldout-spoke-design-41225268035752-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle / Aluminum (select color) \u2013 Black / Red",
+"product_url": "https://spokedesign.com/products/axle-aluminum-1",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle / Aluminum (select color)"
+},
+{
+"id": "soldout-spoke-design-39345311776936-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle / Aluminum (select color) \u2013 Black / Blue",
+"product_url": "https://spokedesign.com/products/axle-aluminum-1",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle / Aluminum (select color)"
+},
+{
+"id": "soldout-spoke-design-39345311744168-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle / Aluminum (select color) \u2013 Black / Black",
+"product_url": "https://spokedesign.com/products/axle-aluminum-1",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle / Aluminum (select color)"
+},
+{
+"id": "soldout-spoke-design-41226331324584-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle / Titanium (select color) \u2013 Cyan",
+"product_url": "https://spokedesign.com/products/axle-titanium-1",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 99,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle / Titanium (select color)"
+},
+{
+"id": "soldout-spoke-design-41226319724712-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle / Titanium (select color) \u2013 Red",
+"product_url": "https://spokedesign.com/products/axle-titanium-1",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 99,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle / Titanium (select color)"
+},
+{
+"id": "soldout-spoke-design-39346189598888-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle / Titanium (select color) \u2013 Blue",
+"product_url": "https://spokedesign.com/products/axle-titanium-1",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 99,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle / Titanium (select color)"
+},
+{
+"id": "soldout-spoke-design-41225680126120-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle S / Aluminum (select color) \u2013 Black / Cyan",
+"product_url": "https://spokedesign.com/products/axle-aluminum",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 79,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle S / Aluminum (select color)"
+},
+{
+"id": "soldout-spoke-design-39345602560168-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle S / Aluminum (select color) \u2013 Black / Red",
+"product_url": "https://spokedesign.com/products/axle-aluminum",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 79,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle S / Aluminum (select color)"
+},
+{
+"id": "soldout-spoke-design-39345602527400-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle S / Aluminum (select color) \u2013 Black / Blue",
+"product_url": "https://spokedesign.com/products/axle-aluminum",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 79,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle S / Aluminum (select color)"
+},
+{
+"id": "soldout-spoke-design-39345602494632-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle S / Aluminum (select color) \u2013 Black / Black",
+"product_url": "https://spokedesign.com/products/axle-aluminum",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 79,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle S / Aluminum (select color)"
+},
+{
+"id": "soldout-spoke-design-41225821847720-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle S / Titanium (select color) \u2013 Cyan",
+"product_url": "https://spokedesign.com/products/axle-s-titanium",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle S / Titanium (select color)"
+},
+{
+"id": "soldout-spoke-design-39345650598056-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle S / Titanium (select color) \u2013 Red",
+"product_url": "https://spokedesign.com/products/axle-s-titanium",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle S / Titanium (select color)"
+},
+{
+"id": "soldout-spoke-design-39345650565288-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle S / Titanium (select color) \u2013 Blue",
+"product_url": "https://spokedesign.com/products/axle-s-titanium",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle S / Titanium (select color)"
+},
+{
+"id": "soldout-spoke-design-39345650532520-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Axle S / Titanium (select color) \u2013 Black",
+"product_url": "https://spokedesign.com/products/axle-s-titanium",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Axle S / Titanium (select color)"
+},
+{
+"id": "soldout-spoke-design-39279107145896-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Icon / Black (customize)",
+"product_url": "https://spokedesign.com/products/icon-black",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 119,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Icon / Black (customize)"
+},
+{
+"id": "soldout-spoke-design-39279111405736-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Icon / Storm Grey (customize)",
+"product_url": "https://spokedesign.com/products/icon-storm-grey",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 119,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Icon / Storm Grey (customize)"
+},
+{
+"id": "soldout-spoke-design-40967432929448-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Icon / Orange (customize)",
+"product_url": "https://spokedesign.com/products/copy-of-icon-black-select-accent-color",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 119,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Icon / Orange (customize)"
+},
+{
+"id": "soldout-spoke-design-40967472513192-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Icon / Lime (customize)",
+"product_url": "https://spokedesign.com/products/icon-lime",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 119,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Icon / Lime (customize)"
+},
+{
+"id": "soldout-spoke-design-40967507247272-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Icon / Red (customize)",
+"product_url": "https://spokedesign.com/products/icon-red",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 119,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Icon / Red (customize)"
+},
+{
+"id": "soldout-spoke-design-41253412176040-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "Icon / Cobalt Blue (customize)",
+"product_url": "https://spokedesign.com/products/copy-of-icon-cyan-customize",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 119,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "Icon / Cobalt Blue (customize)"
+},
+{
+"id": "soldout-spoke-design-47597318471892-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.9mm \u2013 Black/Black",
+"product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.9mm"
+},
+{
+"id": "soldout-spoke-design-47493810520276-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.9mm \u2013 Graphite/Black",
+"product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.9mm"
+},
+{
+"id": "soldout-spoke-design-47244565414100-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.9mm \u2013 Black/Red Slot",
+"product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.9mm"
+},
+{
+"id": "soldout-spoke-design-47244565381332-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.9mm \u2013 Purple/Black Slot",
+"product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.9mm"
+},
+{
+"id": "soldout-spoke-design-47244565348564-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.9mm \u2013 Orange/Black Slot",
+"product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.9mm"
+},
+{
+"id": "soldout-spoke-design-47597314965716-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.3mm \u2013 Black/Black",
+"product_url": "https://spokedesign.com/products/leadstream-0-3mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.3mm"
+},
+{
+"id": "soldout-spoke-design-47493827559636-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.3mm \u2013 Graphite/Black",
+"product_url": "https://spokedesign.com/products/leadstream-0-3mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.3mm"
+},
+{
+"id": "soldout-spoke-design-47244555747540-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.3mm \u2013 Black/Red Slot",
+"product_url": "https://spokedesign.com/products/leadstream-0-3mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.3mm"
+},
+{
+"id": "soldout-spoke-design-47244555714772-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.3mm \u2013 Purple/Black Slot",
+"product_url": "https://spokedesign.com/products/leadstream-0-3mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.3mm"
+},
+{
+"id": "soldout-spoke-design-47244555682004-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.3mm \u2013 Orange/Black Slot",
+"product_url": "https://spokedesign.com/products/leadstream-0-3mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.3mm"
+},
+{
+"id": "soldout-spoke-design-47597316145364-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.5mm \u2013 Black/Black",
+"product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.5mm"
+},
+{
+"id": "soldout-spoke-design-47493825822932-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.5mm \u2013 Graphite/Black",
+"product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.5mm"
+},
+{
+"id": "soldout-spoke-design-47244560433364-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.5mm \u2013 Black/Red Slot",
+"product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.5mm"
+},
+{
+"id": "soldout-spoke-design-47244560400596-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.5mm \u2013 Purple/Black Slot",
+"product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.5mm"
+},
+{
+"id": "soldout-spoke-design-47244558926036-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.5mm \u2013 Orange/Black Slot",
+"product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.5mm"
+},
+{
+"id": "soldout-spoke-design-47597318176980-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.7mm \u2013 Black/Black",
+"product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.7mm"
+},
+{
+"id": "soldout-spoke-design-47493820154068-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.7mm \u2013 Graphite/Black",
+"product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.7mm"
+},
+{
+"id": "soldout-spoke-design-47244563120340-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.7mm \u2013 Black/Red Slot",
+"product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.7mm"
+},
+{
+"id": "soldout-spoke-design-47244563087572-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.7mm \u2013 Purple/Black Slot",
+"product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.7mm"
+},
+{
+"id": "soldout-spoke-design-47244563054804-20261213T224548",
+"type": "sold_out",
+"maker_slug": "spoke-design",
+"watch_id": "spoke-design",
+"product_name": "LeadStream / Aluminum - 0.7mm \u2013 Orange/Black Slot",
+"product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
+"detected_at": "2026-12-13T22:45:48.693Z",
+"price": {
+"amount": 59,
+"currency": "USD"
+},
+"source_url": "https://spokedesign.com",
+"product": "LeadStream / Aluminum - 0.7mm"
+},
+{
+"id": "soldout-fellhoelter-71934862885117-20261213T211535",
+"type": "sold_out",
+"maker_slug": "fellhoelter",
+"watch_id": "fellhoelter",
+"product_name": "9TiBolt Prototype \u2013 Deluxe",
+"product_url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
+"detected_at": "2026-12-13T21:15:35.350Z",
+"price": {
+"amount": 200,
+"currency": "USD"
+},
+"source_url": "https://fellhoelter.com",
+"product": "9TiBolt Prototype",
+"in_stock_since": "2026-12-13T18:15:39.179Z",
+"sold_out_in_ms": 10796171
+},
+{
+"id": "restock-monkey-edge-51381-20261213T204558",
+"type": "restock",
+"maker_slug": null,
+"maker": "fellhoelter",
+"watch_id": "monkey-edge",
+"product_name": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
+"product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/",
+"detected_at": "2026-12-13T20:45:58.195Z",
+"price": {
+"amount": 220,
+"currency": "USD"
+},
+"source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+"product": "Fellhoelter TiBolt Pen - Brass Tumbled ISO"
+},
+{
+"id": "soldout-monkey-edge-51381-20261213T201558",
+"type": "sold_out",
+"maker_slug": null,
+"maker": "fellhoelter",
+"watch_id": "monkey-edge",
+"product_name": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
+"product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/",
+"detected_at": "2026-12-13T20:15:58.675Z",
+"price": {
+"amount": 220,
+"currency": "USD"
+},
+"source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+"product": "Fellhoelter TiBolt Pen - Brass Tumbled ISO"
+},
+{
+"id": "soldout-fellhoelter-71934862852349-20261213T194534",
+"type": "sold_out",
+"maker_slug": "fellhoelter",
+"watch_id": "fellhoelter",
+"product_name": "9TiBolt Prototype \u2013 Standard",
+"product_url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
+"detected_at": "2026-12-13T19:45:34.171Z",
+"price": {
+"amount": 200,
+"currency": "USD"
+},
+"source_url": "https://fellhoelter.com",
+"product": "9TiBolt Prototype",
+"in_stock_since": "2026-12-13T18:15:39.179Z",
+"sold_out_in_ms": 5394992
+},
+{
+"id": "restock-fellhoelter-71934862885117-20261213T181539",
+"type": "restock",
+"maker_slug": "fellhoelter",
+"watch_id": "fellhoelter",
+"product_name": "9TiBolt Prototype \u2013 Deluxe",
+"product_url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
+"detected_at": "2026-12-13T18:15:39.179Z",
+"price": {
+"amount": 200,
+"currency": "USD"
+},
+"source_url": "https://fellhoelter.com",
+"product": "9TiBolt Prototype"
+},
+{
+"id": "restock-fellhoelter-71934862852349-20261213T181539",
+"type": "restock",
+"maker_slug": "fellhoelter",
+"watch_id": "fellhoelter",
+"product_name": "9TiBolt Prototype \u2013 Standard",
+"product_url": "https://fellhoelter.com/products/9tibolt-prototype-pre-order",
+"detected_at": "2026-12-13T18:15:39.179Z",
+"price": {
+"amount": 200,
+"currency": "USD"
+},
+"source_url": "https://fellhoelter.com",
+"product": "9TiBolt Prototype"
+},
+{
+"id": "restock-eknives-33789-20261213T064617",
+"type": "restock",
+"maker_slug": null,
+"maker": "blackside-customs",
+"watch_id": "eknives",
+"product_name": "Blackside Customs Click Tank Pen Brass Body Titanium Clip",
+"product_url": "https://eknives.com/blackside-customs-click-tank-pen-brass-body-titanium-clip/",
+"detected_at": "2026-12-13T06:46:17.279Z",
+"price": {
+"amount": 280,
+"currency": "USD"
+},
+"source_url": "https://eknives.com/gear/pens/",
+"product": "Blackside Customs Click Tank Pen Brass Body Titanium Clip"
+},
+{
+"id": "soldout-karas-pen-co-67679286394980-20261213T061521",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Blue Bolt Pen \u2013 Mk II (Frag) - Blue / Monteverde P41BK Extra Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/blue-bolt-pen",
+"detected_at": "2026-12-13T06:15:21.057Z",
+"price": {
+"amount": 70,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Blue Bolt Pen"
+},
+{
+"id": "soldout-eknives-33789-20261213T060125",
+"type": "sold_out",
+"maker_slug": null,
+"maker": "blackside-customs",
+"watch_id": "eknives",
+"product_name": "Blackside Customs Click Tank Pen Brass Body Titanium Clip",
+"product_url": "https://eknives.com/blackside-customs-click-tank-pen-brass-body-titanium-clip/",
+"detected_at": "2026-12-13T06:01:25.332Z",
+"price": {
+"amount": 280,
+"currency": "USD"
+},
+"source_url": "https://eknives.com/gear/pens/",
+"product": "Blackside Customs Click Tank Pen Brass Body Titanium Clip"
+},
+{
+"id": "soldout-ti2-design-51652182835416-20261213T033038",
+"type": "sold_out",
+"maker_slug": "ti2-design",
+"watch_id": "ti2-design",
+"product_name": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Blue Ano / Hand Sanded) \u2013 Shorty 5.0\" (Pilot G2)",
+"product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-tech-pirate-le-blue-ano-hand-sanded",
+"detected_at": "2026-12-13T03:30:38.811Z",
+"price": {
+"amount": 180,
+"currency": "USD"
+},
+"source_url": "https://ti2design.com/collections/pens",
+"product": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Blue Ano / Hand Sanded)"
+},
+{
+"id": "soldout-machinewise-45669232607291-20261213T030035",
+"type": "sold_out",
+"maker_slug": "machinewise",
+"watch_id": "machinewise",
+"product_name": "ROTA 0502 - Twist",
+"product_url": "https://machinewise.com/products/rota-0502-twist",
+"detected_at": "2026-12-13T03:00:35.893Z",
+"price": {
+"amount": 300,
+"currency": "USD"
+},
+"source_url": "https://machinewise.com/collections/pen-inventory",
+"product": "ROTA 0502 - Twist",
+"in_stock_since": "2026-12-12T19:00:02.000Z",
+"sold_out_in_ms": 28833893
+},
+{
+"id": "soldout-matthew-martin-makes-6b00b8fa1c56b330b3a45f05-20261213T011524",
+"type": "sold_out",
+"maker_slug": "matthew-martin-makes",
+"watch_id": "matthew-martin-makes",
+"product_name": "OG1 #376 - Moku-me, Zirconium",
+"product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-wwlsj-y9zge",
+"detected_at": "2026-12-13T01:15:24.987Z",
+"price": {
+"amount": 675,
+"currency": "USD"
+},
+"source_url": "https://www.matthewmartinmakes.com/shop",
+"product": "OG1 #376 - Moku-me, Zirconium"
+},
+{
+"id": "soldout-karas-pen-co-49073573953636-20261213T004521",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Satin Olive Bolt Pen \u2013 Smooth - Olive / Monteverde P42BK Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/olive-bolt-pen",
+"detected_at": "2026-12-13T00:45:21.337Z",
+"price": {
+"amount": 70,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Satin Olive Bolt Pen"
+},
+{
+"id": "soldout-karas-pen-co-67679286526052-20261213T004521",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Blue Bolt Pen \u2013 Fluted - Blue / Monteverde P41BK Extra Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/blue-bolt-pen",
+"detected_at": "2026-12-13T00:45:21.337Z",
+"price": {
+"amount": 70,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Blue Bolt Pen"
+},
+{
+"id": "soldout-machinewise-45669249548347-20261213T003030",
+"type": "sold_out",
+"maker_slug": "machinewise",
+"watch_id": "machinewise",
+"product_name": "ROTA 0505 - Pencil",
+"product_url": "https://machinewise.com/products/rota-0505-pencil",
+"detected_at": "2026-12-13T00:30:30.502Z",
+"price": {
+"amount": 300,
+"currency": "USD"
+},
+"source_url": "https://machinewise.com/collections/pen-inventory",
+"product": "ROTA 0505 - Pencil",
+"in_stock_since": "2026-12-12T19:00:03.000Z",
+"sold_out_in_ms": 19827502
+},
+{
+"id": "soldout-tactile-turn-67657615704432-20261213T001520",
+"type": "sold_out",
+"maker_slug": "tactile-turn",
+"watch_id": "tactile-turn",
+"product_name": "Clip Action Grab Bag [Short] \u2013 CAS29",
+"product_url": "https://tactileturn.com/products/clip-action-grab-bag-short",
+"detected_at": "2026-12-13T00:15:20.916Z",
+"price": {
+"amount": 179,
+"currency": "USD"
+},
+"source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+"product": "Clip Action Grab Bag [Short]"
+},
+{
+"id": "soldout-big-idea-design-49548968329530-20261212T224528",
+"type": "sold_out",
+"maker_slug": "big-idea-design",
+"watch_id": "big-idea-design",
+"product_name": "Base Line Bolt Action Pen \u2013 Brass",
+"product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
+"detected_at": "2026-12-12T22:45:28.743Z",
+"price": {
+"amount": 65,
+"currency": "USD"
+},
+"source_url": "https://bigidesign.com/collections/pens",
+"product": "Base Line Bolt Action Pen"
+},
+{
+"id": "soldout-dlttrading-80840-20261212T220055",
+"type": "sold_out",
+"maker_slug": null,
+"maker": "tactile-turn",
+"watch_id": "dlttrading",
+"product_name": "Tactile Turn  - Bolt Action Standard - Copper - Damascus Bolt",
+"product_url": "https://www.dlttrading.com/tactile-turn--bolt-action-standard-copper-damascus-bolt-527",
+"detected_at": "2026-12-12T22:00:55.373Z",
+"price": {
+"amount": 119,
+"currency": "USD"
+},
+"source_url": "https://www.dlttrading.com/pens",
+"product": "Tactile Turn  - Bolt Action Standard - Copper - Damascus Bolt"
+},
+{
+"id": "soldout-magnus-pens-72295740899581-20261212T201525",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-747-X: Clickshift\u2122 \"Mort\" *BLEM*",
+"product_url": "https://magnuspens.com/products/pl-747-x-clickshift\u2122-mort-blem",
+"detected_at": "2026-12-12T20:15:25.602Z",
+"price": {
+"amount": 357,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-747-X: Clickshift\u2122 \"Mort\" *BLEM*",
+"in_stock_since": "2026-12-12T18:01:23.000Z",
+"sold_out_in_ms": 8042602
+},
+{
+"id": "soldout-magnus-pens-72295787036925-20261212T200031",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-759-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-759-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T20:00:31.553Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-759-X: Clickshift\u2122 \"Mort\"",
+"in_stock_since": "2026-12-12T18:01:17.000Z",
+"sold_out_in_ms": 7154553
+},
+{
+"id": "soldout-magnus-pens-72295785595133-20261212T200031",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-758-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-758-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T20:00:31.553Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-758-X: Clickshift\u2122 \"Mort\"",
+"in_stock_since": "2026-12-12T18:01:20.000Z",
+"sold_out_in_ms": 7151553
+},
+{
+"id": "soldout-magnus-pens-72295782875389-20261212T194524",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-757-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-757-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T19:45:24.022Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-757-X: Clickshift\u2122 \"Mort\"",
+"in_stock_since": "2026-12-12T18:01:21.000Z",
+"sold_out_in_ms": 6243022
+},
+{
+"id": "soldout-magnus-pens-72295758659837-20261212T194524",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-748-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-748-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T19:45:24.022Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-748-X: Clickshift\u2122 \"Mort\"",
+"in_stock_since": "2026-12-12T18:01:22.000Z",
+"sold_out_in_ms": 6242022
+},
+{
+"id": "soldout-magnus-pens-72295708197117-20261212T194524",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-756-X: Clickshift\u2122 \"Mort\" *BLEM*",
+"product_url": "https://magnuspens.com/products/pl-756-x-clickshift\u2122-mort-blem",
+"detected_at": "2026-12-12T19:45:24.022Z",
+"price": {
+"amount": 357,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-756-X: Clickshift\u2122 \"Mort\" *BLEM*",
+"in_stock_since": "2026-12-12T18:01:24.000Z",
+"sold_out_in_ms": 6240022
+},
+{
+"id": "soldout-magnus-pens-72295640465661-20261212T194524",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-744-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-744-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T19:45:24.022Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-744-X: Clickshift\u2122 \"Mort\"",
+"in_stock_since": "2026-12-12T18:01:27.000Z",
+"sold_out_in_ms": 6237022
+},
+{
+"id": "soldout-magnus-pens-72295631388925-20261212T194524",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-743-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-743-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T19:45:24.022Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-743-X: Clickshift\u2122 \"Mort\"",
+"in_stock_since": "2026-12-12T18:01:28.000Z",
+"sold_out_in_ms": 6236022
+},
+{
+"id": "soldout-magnus-pens-72295614578941-20261212T194524",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-742-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-742-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T19:45:24.022Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-742-X: Clickshift\u2122 \"Mort\"",
+"in_stock_since": "2026-12-12T18:01:29.000Z",
+"sold_out_in_ms": 6235022
+},
+{
+"id": "soldout-machinewise-45669305319483-20261212T193030",
+"type": "sold_out",
+"maker_slug": "machinewise",
+"watch_id": "machinewise",
+"product_name": "ROTA 0525 - Twist",
+"product_url": "https://machinewise.com/products/rota-0525-twist",
+"detected_at": "2026-12-12T19:30:30.642Z",
+"price": {
+"amount": 300,
+"currency": "USD"
+},
+"source_url": "https://machinewise.com/collections/pen-inventory",
+"product": "ROTA 0525 - Twist",
+"in_stock_since": "2026-12-12T19:00:03.000Z",
+"sold_out_in_ms": 1827642
+},
+{
+"id": "soldout-magnus-pens-72295663960317-20261212T193028",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-746-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-746-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T19:30:28.803Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-746-X: Clickshift\u2122 \"Mort\"",
+"in_stock_since": "2026-12-12T18:01:25.000Z",
+"sold_out_in_ms": 5343803
+},
+{
+"id": "soldout-magnus-pens-72295654097149-20261212T193028",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-745-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-745-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T19:30:28.803Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-745-X: Clickshift\u2122 \"Mort\"",
+"in_stock_since": "2026-12-12T18:01:26.000Z",
+"sold_out_in_ms": 5342803
+},
+{
+"id": "soldout-tactile-turn-54155208524144-20261212T193026",
+"type": "sold_out",
+"maker_slug": "tactile-turn",
+"watch_id": "tactile-turn",
+"product_name": "Roswell \u2013 Standard",
+"product_url": "https://tactileturn.com/products/roswell",
+"detected_at": "2026-12-12T19:30:26.103Z",
+"price": {
+"amount": 149,
+"currency": "USD"
+},
+"source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+"product": "Roswell"
+},
+{
+"id": "new-machinewise-45669207834683-20261212T190034",
+"type": "new",
+"maker_slug": "machinewise",
+"watch_id": "machinewise",
+"product_name": "ROTA 0484 - Pencil",
+"product_url": "https://machinewise.com/products/rota-0484-pencil",
+"detected_at": "2026-12-12T19:00:34.493Z",
+"price": {
+"amount": 300,
+"currency": "USD"
+},
+"source_url": "https://machinewise.com/collections/pen-inventory",
+"product": "ROTA 0484 - Pencil"
+},
+{
+"id": "new-machinewise-45669232607291-20261212T190034",
+"type": "new",
+"maker_slug": "machinewise",
+"watch_id": "machinewise",
+"product_name": "ROTA 0502 - Twist",
+"product_url": "https://machinewise.com/products/rota-0502-twist",
+"detected_at": "2026-12-12T19:00:34.493Z",
+"price": {
+"amount": 300,
+"currency": "USD"
+},
+"source_url": "https://machinewise.com/collections/pen-inventory",
+"product": "ROTA 0502 - Twist"
+},
+{
+"id": "new-machinewise-45669249548347-20261212T190034",
+"type": "new",
+"maker_slug": "machinewise",
+"watch_id": "machinewise",
+"product_name": "ROTA 0505 - Pencil",
+"product_url": "https://machinewise.com/products/rota-0505-pencil",
+"detected_at": "2026-12-12T19:00:34.493Z",
+"price": {
+"amount": 300,
+"currency": "USD"
+},
+"source_url": "https://machinewise.com/collections/pen-inventory",
+"product": "ROTA 0505 - Pencil"
+},
+{
+"id": "new-machinewise-45669305319483-20261212T190034",
+"type": "new",
+"maker_slug": "machinewise",
+"watch_id": "machinewise",
+"product_name": "ROTA 0525 - Twist",
+"product_url": "https://machinewise.com/products/rota-0525-twist",
+"detected_at": "2026-12-12T19:00:34.493Z",
+"price": {
+"amount": 300,
+"currency": "USD"
+},
+"source_url": "https://machinewise.com/collections/pen-inventory",
+"product": "ROTA 0525 - Twist"
+},
+{
+"id": "new-machinewise-45669340839995-20261212T190034",
+"type": "new",
+"maker_slug": "machinewise",
+"watch_id": "machinewise",
+"product_name": "ROTA 0532 - Twist",
+"product_url": "https://machinewise.com/products/rota-0532-twist",
+"detected_at": "2026-12-12T19:00:34.493Z",
+"price": {
+"amount": 300,
+"currency": "USD"
+},
+"source_url": "https://machinewise.com/collections/pen-inventory",
+"product": "ROTA 0532 - Twist"
+},
+{
+"id": "new-magnus-pens-71896062460157-20261212T184524",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-739-W : Clickshift\u2122 \"Shard\"",
+"product_url": "https://magnuspens.com/products/pl-739-w-clickshift\u2122-shard",
+"detected_at": "2026-12-12T18:45:24.407Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-739-W : Clickshift\u2122 \"Shard\""
+},
+{
+"id": "new-magnus-pens-71896062853373-20261212T184524",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-740-W : Clickshift\u2122 \"Shard\"",
+"product_url": "https://magnuspens.com/products/pl-740-w-clickshift\u2122-shard",
+"detected_at": "2026-12-12T18:45:24.407Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-740-W : Clickshift\u2122 \"Shard\""
+},
+{
+"id": "new-magnus-pens-72295546028285-20261212T183030",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-762-X: Clickshift\u2122 \"Suppressor\"",
+"product_url": "https://magnuspens.com/products/pl-762-x-clickshift\u2122-suppressor",
+"detected_at": "2026-12-12T18:30:30.068Z",
+"price": {
+"amount": 347,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-762-X: Clickshift\u2122 \"Suppressor\""
+},
+{
+"id": "new-magnus-pens-71896063836413-20261212T183030",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-743-W :  Clickshift\u2122 \"Double Hex\"",
+"product_url": "https://magnuspens.com/products/pl-743-w-clickshift\u2122-double-hex",
+"detected_at": "2026-12-12T18:30:30.068Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-743-W :  Clickshift\u2122 \"Double Hex\""
+},
+{
+"id": "new-magnus-pens-71876395073789-20261212T183030",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-713-W: \"Clickshift\u2122 \"Viking\"",
+"product_url": "https://magnuspens.com/products/pl-778-l-clickshift\u2122-viking",
+"detected_at": "2026-12-12T18:30:30.068Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-713-W: \"Clickshift\u2122 \"Viking\""
+},
+{
+"id": "new-magnus-pens-72295787036925-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-759-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-759-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-759-X: Clickshift\u2122 \"Mort\""
+},
+{
+"id": "new-magnus-pens-72295785595133-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-758-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-758-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-758-X: Clickshift\u2122 \"Mort\""
+},
+{
+"id": "new-magnus-pens-72295782875389-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-757-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-757-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-757-X: Clickshift\u2122 \"Mort\""
+},
+{
+"id": "new-magnus-pens-72295758659837-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-748-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-748-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-748-X: Clickshift\u2122 \"Mort\""
+},
+{
+"id": "new-magnus-pens-72295740899581-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-747-X: Clickshift\u2122 \"Mort\" *BLEM*",
+"product_url": "https://magnuspens.com/products/pl-747-x-clickshift\u2122-mort-blem",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 357,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-747-X: Clickshift\u2122 \"Mort\" *BLEM*"
+},
+{
+"id": "new-magnus-pens-72295708197117-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-756-X: Clickshift\u2122 \"Mort\" *BLEM*",
+"product_url": "https://magnuspens.com/products/pl-756-x-clickshift\u2122-mort-blem",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 357,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-756-X: Clickshift\u2122 \"Mort\" *BLEM*"
+},
+{
+"id": "new-magnus-pens-72295663960317-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-746-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-746-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-746-X: Clickshift\u2122 \"Mort\""
+},
+{
+"id": "new-magnus-pens-72295654097149-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-745-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-745-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-745-X: Clickshift\u2122 \"Mort\""
+},
+{
+"id": "new-magnus-pens-72295640465661-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-744-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-744-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-744-X: Clickshift\u2122 \"Mort\""
+},
+{
+"id": "new-magnus-pens-72295631388925-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-743-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-743-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-743-X: Clickshift\u2122 \"Mort\""
+},
+{
+"id": "new-magnus-pens-72295614578941-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-742-X: Clickshift\u2122 \"Mort\"",
+"product_url": "https://magnuspens.com/products/pl-742-x-clickshift\u2122-mort",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 377,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-742-X: Clickshift\u2122 \"Mort\""
+},
+{
+"id": "new-magnus-pens-72295533150461-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-760-X: Clickshift\u2122 \"Suppressor\"",
+"product_url": "https://magnuspens.com/products/pl-760-x-clickshift\u2122-suppressor",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 347,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-760-X: Clickshift\u2122 \"Suppressor\""
+},
+{
+"id": "new-magnus-pens-72295449231613-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-765-X: Clickshift\u2122 \"Golf Ball\"",
+"product_url": "https://magnuspens.com/products/pl-765-x-clickshift\u2122-golf-ball",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-765-X: Clickshift\u2122 \"Golf Ball\""
+},
+{
+"id": "new-magnus-pens-72115362070781-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-712-X:  Clickshift\u2122 \"Double Hex\"",
+"product_url": "https://magnuspens.com/products/pl-712-x-clickshift\u2122-double-hex",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-712-X:  Clickshift\u2122 \"Double Hex\""
+},
+{
+"id": "new-magnus-pens-72295475871997-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-767-X: Clickshift\u2122 \"Golf Ball\"",
+"product_url": "https://magnuspens.com/products/pl-767-x-clickshift\u2122-golf-ball",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-767-X: Clickshift\u2122 \"Golf Ball\""
+},
+{
+"id": "new-magnus-pens-71969917599997-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-778-W :  Clickshift\u2122 \"Double Hex\"",
+"product_url": "https://magnuspens.com/products/pl-778-w-clickshift\u2122-double-hex",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-778-W :  Clickshift\u2122 \"Double Hex\""
+},
+{
+"id": "new-magnus-pens-71969917042941-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-777-W: Clickshift\u2122 \"Viking\"",
+"product_url": "https://magnuspens.com/products/pl-777-w-clickshift\u2122-viking",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-777-W: Clickshift\u2122 \"Viking\""
+},
+{
+"id": "new-magnus-pens-71789624295677-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-755-V:  Clickshift\u2122 \"Small Frag\"",
+"product_url": "https://magnuspens.com/products/pl-755-v-clickshift\u2122-small-frag",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-755-V:  Clickshift\u2122 \"Small Frag\""
+},
+{
+"id": "new-magnus-pens-71969699168509-20261212T181526",
+"type": "new",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-753-W : Clickshift\u2122 \"Shard\"",
+"product_url": "https://magnuspens.com/products/pl-753-w-clickshift\u2122-shard",
+"detected_at": "2026-12-12T18:15:26.583Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-753-W : Clickshift\u2122 \"Shard\""
+},
+{
+"id": "soldout-billetspin-fusion-6afb54d6def2010167718d23-20261212T171525",
+"type": "sold_out",
+"maker_slug": "billetspin",
+"watch_id": "billetspin-fusion",
+"product_name": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
+"product_url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
+"detected_at": "2026-12-12T17:15:25.166Z",
+"price": {
+"amount": 170,
+"currency": "USD"
+},
+"source_url": "https://www.billetspin.com/fusion",
+"product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium"
+},
+{
+"id": "soldout-big-idea-design-39664192356406-20261212T164525",
+"type": "sold_out",
+"maker_slug": "big-idea-design",
+"watch_id": "big-idea-design",
+"product_name": "Bolt Action Pen \u2013 Brass",
+"product_url": "https://bigidesign.com/products/bolt-action-pen",
+"detected_at": "2026-12-12T16:45:25.612Z",
+"price": {
+"amount": 100,
+"currency": "USD"
+},
+"source_url": "https://bigidesign.com/collections/pens",
+"product": "Bolt Action Pen"
+},
+{
+"id": "soldout-schon-dsgn-41774049394821-20261212T160034",
+"type": "sold_out",
+"maker_slug": "schon-dsgn",
+"watch_id": "schon-dsgn",
+"product_name": "Anodized Aluminum \"Pocket Six\" Fountain Pen \u2013 Indigo Inkblot",
+"product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
+"detected_at": "2026-12-12T16:00:34.454Z",
+"price": {
+"amount": 165,
+"currency": "USD"
+},
+"source_url": "https://www.schondsgn.com",
+"product": "Anodized Aluminum \"Pocket Six\" Fountain Pen"
+},
+{
+"id": "soldout-everyday-karas-67534894235897-20261212T154525",
+"type": "sold_out",
+"maker_slug": "everyday-karas",
+"watch_id": "everyday-karas",
+"product_name": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release",
+"product_url": "https://everydaykaras.com/products/ominious-orange-hallows-eve-basik-000-cerakote-limited-release",
+"detected_at": "2026-12-12T15:45:25.133Z",
+"price": {
+"amount": 85,
+"currency": "USD"
+},
+"source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+"product": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release"
+},
+{
+"id": "soldout-tactile-turn-67657611641200-20261212T150032",
+"type": "sold_out",
+"maker_slug": "tactile-turn",
+"watch_id": "tactile-turn",
+"product_name": "Clip Action Grab Bag [Standard] \u2013 CA18",
+"product_url": "https://tactileturn.com/products/clip-action-grab-bag",
+"detected_at": "2026-12-12T15:00:32.353Z",
+"price": {
+"amount": 179,
+"currency": "USD"
+},
+"source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+"product": "Clip Action Grab Bag [Standard]"
+},
+{
+"id": "soldout-tactile-turn-53793563148656-20261212T141329",
+"type": "sold_out",
+"maker_slug": "tactile-turn",
+"watch_id": "tactile-turn",
+"product_name": "Titanium Bolt Action Pen \u2013 Stonewashed / Standard",
+"product_url": "https://tactileturn.com/products/bolt-action-pen",
+"detected_at": "2026-12-12T14:13:29.864Z",
+"price": {
+"amount": 119,
+"currency": "USD"
+},
+"source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+"product": "Titanium Bolt Action Pen"
+},
+{
+"id": "soldout-magnus-pens-71896062394621-20261212T061524",
+"type": "sold_out",
+"maker_slug": "magnus-pens",
+"watch_id": "magnus-pens",
+"product_name": "PL-738-W : Clickshift\u2122 \"Shard\"",
+"product_url": "https://magnuspens.com/products/pl-738-w-clickshift\u2122-shard",
+"detected_at": "2026-12-12T06:15:24.620Z",
+"price": {
+"amount": 247,
+"currency": "USD"
+},
+"source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+"product": "PL-738-W : Clickshift\u2122 \"Shard\""
+},
+{
+"id": "soldout-matthew-martin-makes-6b0629096686a278857be951-20261212T051525",
+"type": "sold_out",
+"maker_slug": "matthew-martin-makes",
+"watch_id": "matthew-martin-makes",
+"product_name": "OG1 #401 - Titanium, Damascus",
+"product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28",
+"detected_at": "2026-12-12T05:15:25.423Z",
+"price": {
+"amount": 475,
+"currency": "USD"
+},
+"source_url": "https://www.matthewmartinmakes.com/shop",
+"product": "OG1 #401 - Titanium, Damascus"
+},
+{
+"id": "soldout-modern-fuel-56178551783715-20261212T034524",
+"type": "sold_out",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Fluted Zirconium Bolt Action Pen \u2013 Mokume / Regular",
+"product_url": "https://modernfuel.com/products/fluted-zirconium-bolt-action-pen",
+"detected_at": "2026-12-12T03:45:24.182Z",
+"price": {
+"amount": 249,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Fluted Zirconium Bolt Action Pen"
+},
+{
+"id": "soldout-billetspin-fusion-6a8da74a0a85fb63b4129347-20261212T010035",
+"type": "sold_out",
+"maker_slug": "billetspin",
+"watch_id": "billetspin-fusion",
+"product_name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
+"product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
+"detected_at": "2026-12-12T01:00:35.969Z",
+"price": {
+"amount": 180,
+"currency": "USD"
+},
+"source_url": "https://www.billetspin.com/fusion",
+"product": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose"
+},
+{
+"id": "restock-focusworks-sideswipe-68367308292228-20261212T000031",
+"type": "restock",
+"maker_slug": "focusworks",
+"watch_id": "focusworks-sideswipe",
+"product_name": "Sideswipe Slim EDC Pen - Titanium \u2013 Stonewashed / Energel / Ultem",
+"product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
+"detected_at": "2026-12-12T00:00:31.078Z",
+"price": {
+"amount": 190,
+"currency": "USD"
+},
+"source_url": "https://focusworksedc.com/collections/sideswipe",
+"product": "Sideswipe Slim EDC Pen - Titanium"
+},
+{
+"id": "restock-focusworks-sideswipe-68367308226692-20261212T000031",
+"type": "restock",
+"maker_slug": "focusworks",
+"watch_id": "focusworks-sideswipe",
+"product_name": "Sideswipe Slim EDC Pen - Titanium \u2013 Stonewashed / Parker / Ultem",
+"product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
+"detected_at": "2026-12-12T00:00:31.078Z",
+"price": {
+"amount": 190,
+"currency": "USD"
+},
+"source_url": "https://focusworksedc.com/collections/sideswipe",
+"product": "Sideswipe Slim EDC Pen - Titanium"
+},
+{
+"id": "restock-tactile-turn-54155208524144-20261211T234522",
+"type": "restock",
+"maker_slug": "tactile-turn",
+"watch_id": "tactile-turn",
+"product_name": "Roswell \u2013 Standard",
+"product_url": "https://tactileturn.com/products/roswell",
+"detected_at": "2026-12-11T23:45:22.599Z",
+"price": {
+"amount": 149,
+"currency": "USD"
+},
+"source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+"product": "Roswell"
+},
+{
+"id": "restock-tactile-turn-67657615704432-20261211T234522",
+"type": "restock",
+"maker_slug": "tactile-turn",
+"watch_id": "tactile-turn",
+"product_name": "Clip Action Grab Bag [Short] \u2013 CAS29",
+"product_url": "https://tactileturn.com/products/clip-action-grab-bag-short",
+"detected_at": "2026-12-11T23:45:22.599Z",
+"price": {
+"amount": 179,
+"currency": "USD"
+},
+"source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+"product": "Clip Action Grab Bag [Short]"
+},
+{
+"id": "restock-tactile-turn-53793563148656-20261211T233026",
+"type": "restock",
+"maker_slug": "tactile-turn",
+"watch_id": "tactile-turn",
+"product_name": "Titanium Bolt Action Pen \u2013 Stonewashed / Standard",
+"product_url": "https://tactileturn.com/products/bolt-action-pen",
+"detected_at": "2026-12-11T23:30:26.082Z",
+"price": {
+"amount": 119,
+"currency": "USD"
+},
+"source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+"product": "Titanium Bolt Action Pen"
+},
+{
+"id": "soldout-tactile-turn-53793427587440-20261211T200036",
+"type": "sold_out",
+"maker_slug": "tactile-turn",
+"watch_id": "tactile-turn",
+"product_name": "Titanium Slim Bolt Action Pen \u2013 Machined / Standard",
+"product_url": "https://tactileturn.com/products/slim-bolt-action-pen",
+"detected_at": "2026-12-11T20:00:36.617Z",
+"price": {
+"amount": 119,
+"currency": "USD"
+},
+"source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+"product": "Titanium Slim Bolt Action Pen"
+},
+{
+"id": "new-modern-fuel-56363412914467-20261211T194526",
+"type": "new",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Titanium Wallet \u2013 12-card",
+"product_url": "https://modernfuel.com/products/titanium-wallet",
+"detected_at": "2026-12-11T19:45:26.048Z",
+"price": {
+"amount": 199,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Titanium Wallet"
+},
+{
+"id": "new-modern-fuel-56363412881699-20261211T194526",
+"type": "new",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Titanium Wallet \u2013 8-card",
+"product_url": "https://modernfuel.com/products/titanium-wallet",
+"detected_at": "2026-12-11T19:45:26.048Z",
+"price": {
+"amount": 189,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Titanium Wallet"
+},
+{
+"id": "new-modern-fuel-56363412848931-20261211T194526",
+"type": "new",
+"maker_slug": "modern-fuel",
+"watch_id": "modern-fuel",
+"product_name": "Titanium Wallet \u2013 5-card",
+"product_url": "https://modernfuel.com/products/titanium-wallet",
+"detected_at": "2026-12-11T19:45:26.048Z",
+"price": {
+"amount": 179,
+"currency": "USD"
+},
+"source_url": "https://modernfuel.com/",
+"product": "Titanium Wallet"
+},
+{
+"id": "restock-tactile-turn-53793427587440-20261211T193029",
+"type": "restock",
+"maker_slug": "tactile-turn",
+"watch_id": "tactile-turn",
+"product_name": "Titanium Slim Bolt Action Pen \u2013 Machined / Standard",
+"product_url": "https://tactileturn.com/products/slim-bolt-action-pen",
+"detected_at": "2026-12-11T19:30:29.242Z",
+"price": {
+"amount": 119,
+"currency": "USD"
+},
+"source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+"product": "Titanium Slim Bolt Action Pen"
+},
+{
+"id": "soldout-tactile-turn-53942969106800-20261211T193029",
+"type": "sold_out",
+"maker_slug": "tactile-turn",
+"watch_id": "tactile-turn",
+"product_name": "Camo Bolt Action Pen \u2013 Desert / Standard",
+"product_url": "https://tactileturn.com/products/camo-bolt-action-pen",
+"detected_at": "2026-12-11T19:30:29.242Z",
+"price": {
+"amount": 179,
+"currency": "USD"
+},
+"source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+"product": "Camo Bolt Action Pen"
+},
+{
+"id": "new-karas-pen-co-69473286520932-20261211T190031",
+"type": "new",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Grand Prix Bolt BLOWOUT \u2013 Smooth - Gold",
+"product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
+"detected_at": "2026-12-11T19:00:31.544Z",
+"price": {
+"amount": 60,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Grand Prix Bolt BLOWOUT"
+},
+{
+"id": "new-karas-pen-co-69473286488164-20261211T190031",
+"type": "new",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Grand Prix Bolt BLOWOUT \u2013 Dragonskin - Gold",
+"product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
+"detected_at": "2026-12-11T19:00:31.544Z",
+"price": {
+"amount": 60,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Grand Prix Bolt BLOWOUT"
+},
+{
+"id": "new-karas-pen-co-69473130381412-20261211T190031",
+"type": "new",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Grand Prix Modal BLOWOUT \u2013 Smooth - Gold",
+"product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+"detected_at": "2026-12-11T19:00:31.544Z",
+"price": {
+"amount": 60,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Grand Prix Modal BLOWOUT"
+},
+{
+"id": "new-karas-pen-co-69473130348644-20261211T190031",
+"type": "new",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Grand Prix Modal BLOWOUT \u2013 MkII (Frag) - Gold",
+"product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+"detected_at": "2026-12-11T19:00:31.544Z",
+"price": {
+"amount": 60,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Grand Prix Modal BLOWOUT"
+},
+{
+"id": "new-karas-pen-co-69473130315876-20261211T190031",
+"type": "new",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Grand Prix Modal BLOWOUT \u2013 Fluted - Gold",
+"product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+"detected_at": "2026-12-11T19:00:31.544Z",
+"price": {
+"amount": 60,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Grand Prix Modal BLOWOUT"
+},
+{
+"id": "new-karas-pen-co-69473130283108-20261211T190031",
+"type": "new",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Grand Prix Modal BLOWOUT \u2013 Dragonskin - Gold",
+"product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
+"detected_at": "2026-12-11T19:00:31.544Z",
+"price": {
+"amount": 60,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Grand Prix Modal BLOWOUT"
+},
+{
+"id": "new-karas-pen-co-49267059064932-20261211T174525",
+"type": "new",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Ranger Galaxie XL Cerakote Release",
+"product_url": "https://karaskustoms.com/products/ranger-galaxie-xl-cerakote-release",
+"detected_at": "2026-12-11T17:45:25.342Z",
+"price": {
+"amount": 45,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Ranger Galaxie XL Cerakote Release"
+},
+{
+"id": "soldout-karas-pen-co-49293555662948-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Brass Bolt \u2013 Schmidt EasyFlow 9000 - Black",
+"product_url": "https://karaskustoms.com/products/brass-bolt-qb",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 90,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Brass Bolt"
+},
+{
+"id": "soldout-karas-pen-co-67694627782756-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Tumbled Brass EDK \u2013 Monteverde P41BK Extra Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 80,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Tumbled Brass EDK"
+},
+{
+"id": "soldout-karas-pen-co-67695496233060-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Prospector Modal Pen Special Release \u2013 Smooth - Blue / Schmidt EasyFlow 9000 - Black",
+"product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Prospector Modal Pen Special Release"
+},
+{
+"id": "soldout-karas-pen-co-67695558885476-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Prospector Modal Pen Special Release \u2013 Smooth - Blue / Pilot G2 Refill",
+"product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Prospector Modal Pen Special Release"
+},
+{
+"id": "soldout-karas-pen-co-67695496167524-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Prospector Modal Pen Special Release \u2013 Smooth - Blue / Monteverde P42BK Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Prospector Modal Pen Special Release"
+},
+{
+"id": "soldout-karas-pen-co-67695496134756-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Prospector Modal Pen Special Release \u2013 Smooth - Blue / Monteverde P41BK Extra Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Prospector Modal Pen Special Release"
+},
+{
+"id": "soldout-karas-pen-co-67695495970916-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Prospector Modal Pen Special Release \u2013 Mk II (Frag) - Blue / Schmidt EasyFlow 9000 - Black",
+"product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Prospector Modal Pen Special Release"
+},
+{
+"id": "soldout-karas-pen-co-67695495905380-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Prospector Modal Pen Special Release \u2013 Mk II (Frag) - Blue / Monteverde P42BK Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Prospector Modal Pen Special Release"
+},
+{
+"id": "soldout-karas-pen-co-67695495872612-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Prospector Modal Pen Special Release \u2013 Mk II (Frag) - Blue / Monteverde P41BK Extra Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 89,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Prospector Modal Pen Special Release"
+},
+{
+"id": "soldout-karas-pen-co-67695651127396-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Olive & Black Modal Pen Special Release \u2013 Mk II (Frag) - Olive / Monteverde P42BK Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 85,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Olive & Black Modal Pen Special Release"
+},
+{
+"id": "soldout-karas-pen-co-67695651094628-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Olive & Black Modal Pen Special Release \u2013 Fluted - Olive / Pilot G2 Refill",
+"product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 85,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Olive & Black Modal Pen Special Release"
+},
+{
+"id": "soldout-karas-pen-co-67695651029092-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Olive & Black Modal Pen Special Release \u2013 Fluted - Olive / Monteverde P42BK Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 85,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Olive & Black Modal Pen Special Release"
+},
+{
+"id": "soldout-karas-pen-co-67695610822756-20261211T034037",
+"type": "sold_out",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Olive & Black Modal Pen Special Release \u2013 Fluted - Olive / Monteverde P41BK Extra Fine Gel - Black",
+"product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+"detected_at": "2026-12-11T03:40:37.395Z",
+"price": {
+"amount": 85,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+"product": "Olive & Black Modal Pen Special Release"
+},
+{
+"id": "restock-karas-pen-co-68476589375588-20261210T202926",
+"type": "restock",
+"maker_slug": "karas-pen-co",
+"watch_id": "karas-pen-co",
+"product_name": "Wide-Boy Copper Bolt Experimental Release",
+"product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release",
+"detected_at": "2026-12-10T20:29:26.581Z",
+"price": {
+"amount": 125,
+"currency": "USD"
+},
+"source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending"
+},
+{
+"id": "restock-billetspin-fusion-6a8da74a0a85fb63b4129347-20261210T202924",
+"type": "restock",
+"maker_slug": "billetspin",
+"watch_id": "billetspin-fusion",
+"product_name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
+"product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
+"detected_at": "2026-12-10T20:29:24.808Z",
+"price": {
+"amount": 180,
+"currency": "USD"
+},
+"source_url": "https://www.billetspin.com/fusion"
+},
+{
+"id": "soldout-tactile-turn-53793564295536-20261210T202926",
+"type": "sold_out",
+"maker_slug": "tactile-turn",
+"watch_id": "tactile-turn",
+"product_name": "Titanium Bolt Action Pen \u2013 Machined / Short",
+"product_url": "https://tactileturn.com/products/bolt-action-pen",
+"detected_at": "2026-12-10T20:29:26.214Z",
+"price": {
+"amount": 99,
+"currency": "USD"
+},
+"source_url": "https://tactileturn.com/collections/all?sort_by=created-descending"
+},
+{
+"id": "soldout-billetspin-fusion-6afb543cb054f81e1248447a-20261210T202924",
+"type": "sold_out",
+"maker_slug": "billetspin",
+"watch_id": "billetspin-fusion",
+"product_name": "BilletSPIN Fusion - Parker Ringed Satin Titanium",
+"product_url": "https://www.billetspin.com/fusion-pen/p/parker-ringed-satin-titanium",
+"detected_at": "2026-12-10T20:29:24.808Z",
+"price": {
+"amount": 170,
+"currency": "USD"
+},
+"source_url": "https://www.billetspin.com/fusion"
+},
+{
+"id": "soldout-focusworks-sideswipe-68566693937284-20261210T155144",
+"type": "sold_out",
+"maker_slug": "focusworks",
+"watch_id": "focusworks-sideswipe",
+"product_name": "Sideswipe Gen 2 EDC Pen Short Dragonskin- Titanium \u2013 Ultem / Stonewashed / Cone Parker",
+"product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shortdragon-titanium-drop",
+"detected_at": "2026-12-10T15:51:44.737Z",
+"price": {
+"amount": 205,
+"currency": "USD"
+},
+"source_url": "https://focusworksedc.com/collections/sideswipe"
+},
+{
+"id": "soldout-billetspin-fusion-6a7c718286596b540366fb22-20261210T102127",
+"type": "sold_out",
+"maker_slug": "billetspin",
+"watch_id": "billetspin-fusion",
+"product_name": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
+"product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
+"detected_at": "2026-12-10T10:21:27.891Z",
+"price": {
+"amount": 170,
+"currency": "USD"
+},
+"source_url": "https://www.billetspin.com/fusion"
+},
+{
+"id": "soldout-billetspin-fusion-6aaa9affe0aed428289e1993-20261210T011454",
+"type": "sold_out",
+"maker_slug": "billetspin",
+"watch_id": "billetspin-fusion",
+"product_name": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
+"product_url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-bullet-nose",
+"detected_at": "2026-12-10T01:14:54.188Z",
+"price": {
+"amount": 300,
+"currency": "USD"
+},
+"source_url": "https://www.billetspin.com/fusion"
+}
+]
+}
