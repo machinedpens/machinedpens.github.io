@@ -906,6 +906,74 @@ export default {
             total_subscriptions: totalSubscriptions
           });
         }
+        if (method === "POST" && path === "/admin/test-push") {
+          const text = await request.text();
+          if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413);
+          let body;
+          try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+          if (!body || typeof body !== "object" || Array.isArray(body)) {
+            return json({ error: "invalid maker" }, 400);
+          }
+          const maker = body.maker;
+          if (typeof maker !== "string" || !MAKER_SLUG_RE.test(maker)) {
+            return json({ error: "invalid maker" }, 400);
+          }
+          if (body.title !== undefined && (typeof body.title !== "string" || body.title.length > 100)) {
+            return json({ error: "invalid message" }, 400);
+          }
+          if (body.body !== undefined && (typeof body.body !== "string" || body.body.length > 300)) {
+            return json({ error: "invalid message" }, 400);
+          }
+          if (body.dryRun !== undefined && typeof body.dryRun !== "boolean") {
+            return json({ error: "invalid dryRun" }, 400);
+          }
+          let cursor = null;
+          if (body.cursor !== undefined && body.cursor !== null) {
+            if (typeof body.cursor !== "string" || body.cursor.length < 1 || body.cursor.length > 64) {
+              return json({ error: "invalid cursor" }, 400);
+            }
+            cursor = body.cursor;
+          }
+          if (body.dryRun !== true) {
+            return json({ error: "not implemented" }, 501);
+          }
+          const chunkSize = Math.min(Math.max(parseInt(env.CHUNK_SIZE || String(DEFAULT_CHUNK_SIZE), 10), MIN_CHUNK_SIZE), MAX_CHUNK_SIZE);
+          const entries = await readIndex(env, maker);
+          const ids = entries.map(function (e) { return parseIndexEntry(e).id; });
+          ids.sort(function (a, b) { return a < b ? -1 : a > b ? 1 : 0; });
+          let startIdx = 0;
+          if (cursor) {
+            startIdx = ids.length;
+            for (let i = 0; i < ids.length; i++) {
+              if (ids[i] > cursor) { startIdx = i; break; }
+            }
+          }
+          const chunk = ids.slice(startIdx, startIdx + chunkSize);
+          const keys = await loadKeys(env);
+          const nowS = Math.floor(Date.now() / 1000);
+          let recipients = 0;
+          let skipped = 0;
+          for (const id of chunk) {
+            const record = await readSub(env, id);
+            if (!record) continue;
+            if (!isLive(record, keys, nowS)) {
+              skipped++;
+              continue;
+            }
+            recipients++;
+          }
+          const remaining = ids.length - startIdx - chunk.length;
+          const nextCursor = chunk.length > 0 ? chunk[chunk.length - 1] : null;
+          return json({
+            ok: true,
+            dryRun: true,
+            recipients,
+            skipped,
+            remaining,
+            next_cursor: nextCursor,
+            total: ids.length
+          });
+        }
         return json({ error: "not found" }, 404);
       }
 

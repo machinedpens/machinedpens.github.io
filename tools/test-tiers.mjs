@@ -1136,3 +1136,158 @@ test('notify skipped records remain in KV', async () => {
     assert.deepEqual(JSON.parse(await kv.get('idx:test-maker')), [[id, 0, 'p']]);
   });
 });
+
+test('admin test-push requires auth and validates maker, message, dryRun, and cursor', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const noAuth = await adminRequest(env, '/admin/test-push', { method: 'POST', auth: null, body: { maker: 'test-maker', dryRun: true } });
+    assert.equal(noAuth.status, 401);
+    assert.deepEqual(await noAuth.json(), { error: 'unauthorized' });
+    const badMaker = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'Bad Slug', dryRun: true } });
+    assert.equal(badMaker.status, 400);
+    assert.deepEqual(await badMaker.json(), { error: 'invalid maker' });
+    const missingMaker = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { dryRun: true } });
+    assert.equal(missingMaker.status, 400);
+    assert.deepEqual(await missingMaker.json(), { error: 'invalid maker' });
+    const nullBody = await adminRequest(env, '/admin/test-push', { method: 'POST', body: 'null' });
+    assert.equal(nullBody.status, 400);
+    assert.deepEqual(await nullBody.json(), { error: 'invalid maker' });
+    const longTitle = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: true, title: 'x'.repeat(101) } });
+    assert.equal(longTitle.status, 400);
+    assert.deepEqual(await longTitle.json(), { error: 'invalid message' });
+    const longBody = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: true, body: 'x'.repeat(301) } });
+    assert.equal(longBody.status, 400);
+    assert.deepEqual(await longBody.json(), { error: 'invalid message' });
+    const wrongTitle = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: true, title: 5 } });
+    assert.equal(wrongTitle.status, 400);
+    assert.deepEqual(await wrongTitle.json(), { error: 'invalid message' });
+    const badDryRun = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: 'yes' } });
+    assert.equal(badDryRun.status, 400);
+    assert.deepEqual(await badDryRun.json(), { error: 'invalid dryRun' });
+    for (const bad of ['', 'x'.repeat(65), 7]) {
+      const badCursor = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: true, cursor: bad } });
+      assert.equal(badCursor.status, 400);
+      assert.deepEqual(await badCursor.json(), { error: 'invalid cursor' });
+    }
+    const notImplemented = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker' } });
+    assert.equal(notImplemented.status, 501);
+    assert.deepEqual(await notImplemented.json(), { error: 'not implemented' });
+    const dryRunFalse = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: false } });
+    assert.equal(dryRunFalse.status, 501);
+    assert.deepEqual(await dryRunFalse.json(), { error: 'not implemented' });
+    const empty = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'no-such-maker', dryRun: true } });
+    assert.equal(empty.status, 200);
+    const emptyBody = await empty.json();
+    assert.equal(emptyBody.ok, true);
+    assert.equal(emptyBody.dryRun, true);
+    assert.equal(emptyBody.recipients, 0);
+    assert.equal(emptyBody.skipped, 0);
+    assert.equal(emptyBody.remaining, 0);
+    assert.equal(emptyBody.next_cursor, null);
+    assert.equal(emptyBody.total, 0);
+  });
+});
+
+test('admin test-push dryRun counts live recipients across tiers and skips non-live with 0 fetches', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await kv.put('keys', JSON.stringify({
+      v: 1,
+      tiers: {
+        public: { src: 'env', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 },
+        friend: { src: 'kv', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 },
+        admin: { src: 'kv', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 },
+      },
+    }));
+    const pub = await seedNotifySub(kv, { label: 'tp-live-public', tier: 'public', kver: 1 });
+    const friend = await seedNotifySub(kv, { label: 'tp-live-friend', tier: 'friend', kver: 1 });
+    const adminSub = await seedNotifySub(kv, { label: 'tp-live-admin', tier: 'admin', kver: 1 });
+    const dead = await seedNotifySub(kv, { label: 'tp-dead-friend', tier: 'friend', kver: 2 });
+    const missingId = 'tp-missing-id-000000000000';
+    const sorted = [pub.id, friend.id, adminSub.id, dead.id, missingId].sort();
+    await kv.put('idx:test-maker', JSON.stringify([
+      [pub.id, 0, 'p'],
+      [friend.id, 0, 'f'],
+      [adminSub.id, 0, 'a'],
+      [dead.id, 0, 'f'],
+      [missingId, 0, 'f'],
+    ]));
+    await withPushStub(async (calls) => {
+      const res = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: true } });
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(body.ok, true);
+      assert.equal(body.dryRun, true);
+      assert.equal(body.recipients, 3);
+      assert.equal(body.skipped, 1);
+      assert.equal(body.remaining, 0);
+      assert.equal(body.next_cursor, sorted[4]);
+      assert.equal(body.total, 5);
+      assert.deepEqual(calls, []);
+    });
+  });
+});
+
+test('admin test-push cursor and chunk paging with CHUNK_SIZE 2', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv, { CHUNK_SIZE: '2' });
+    await kv.put('keys', JSON.stringify({
+      v: 1,
+      tiers: {
+        public: { src: 'env', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 },
+        friend: null,
+        admin: null,
+      },
+    }));
+    const subs = [];
+    for (const label of ['tp-page-a', 'tp-page-b', 'tp-page-c']) {
+      subs.push(await seedNotifySub(kv, { label, tier: 'public', kver: 1 }));
+    }
+    const sorted = subs.map((s) => s.id).sort();
+    await kv.put('idx:test-maker', JSON.stringify(subs.map((s) => [s.id, 0, 'p'])));
+    const first = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: true } });
+    assert.equal(first.status, 200);
+    const firstBody = await first.json();
+    assert.equal(firstBody.recipients, 2);
+    assert.equal(firstBody.skipped, 0);
+    assert.equal(firstBody.remaining, 1);
+    assert.equal(firstBody.next_cursor, sorted[1]);
+    assert.equal(firstBody.total, 3);
+    const second = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: true, cursor: firstBody.next_cursor } });
+    assert.equal(second.status, 200);
+    const secondBody = await second.json();
+    assert.equal(secondBody.recipients, 1);
+    assert.equal(secondBody.skipped, 0);
+    assert.equal(secondBody.remaining, 0);
+    assert.equal(secondBody.next_cursor, sorted[2]);
+    assert.equal(secondBody.total, 3);
+  });
+});
+
+test('admin test-push dryRun leaves skipped records in KV', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await kv.put('keys', JSON.stringify({ v: 1, tiers: { public: { src: 'kv', version: 2, setAt: 1700000000, expires: 1700000000 + 2592000 }, friend: null, admin: null } }));
+    const { id } = await seedNotifySub(kv, { label: 'tp-skipped-remains', tier: 'public', kver: 1 });
+    await kv.put('idx:test-maker', JSON.stringify([[id, 0, 'p']]));
+    await withPushStub(async (calls) => {
+      const res = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: true } });
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(body.recipients, 0);
+      assert.equal(body.skipped, 1);
+      assert.equal(body.remaining, 0);
+      assert.equal(body.total, 1);
+      assert.deepEqual(calls, []);
+    });
+    assert.ok(await kv.get(`sub:${id}`));
+    assert.deepEqual(JSON.parse(await kv.get('idx:test-maker')), [[id, 0, 'p']]);
+  });
+});
