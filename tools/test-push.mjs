@@ -7,18 +7,16 @@
  */
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, writeFile, readFile, cp, access } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createKv, makeEnv, serve, setVapid, ORIGIN, ACCESS_CODE } from './test-harness.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'tools', 'notify-push.mjs');
-const ORIGIN = 'https://machinedpens.github.io';
 const NOW = '2026-12-13T20:00:00.000Z';
-const ACCESS_CODE = 'pen-club';
 
 const realFetch = globalThis.fetch;
 let worker;
@@ -29,36 +27,6 @@ function b64url(bytes) {
   return Buffer.from(bytes).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-function createKv() {
-  const store = new Map();
-  const kv = {
-    puts: 0,
-    putOpts: [],
-    async get(key) { return store.has(key) ? store.get(key) : null; },
-    async put(key, value, opts) {
-      kv.puts += 1;
-      store.set(key, String(value));
-      kv.putOpts.push({ key, opts: opts || null });
-    },
-    async delete(key) { store.delete(key); },
-    dump() { return store; },
-  };
-  return kv;
-}
-
-function makeEnv(kv, extra = {}) {
-  return {
-    SUBS: kv,
-    VAPID_PUBLIC: vapid.publicKey,
-    VAPID_PRIVATE: vapid.privateKey,
-    VAPID_SUBJECT: 'mailto:test@example.com',
-    NOTIFY_SECRET: 'secret',
-    ACCESS_CODE,
-    ALLOWED_ORIGINS: ORIGIN,
-    CHUNK_SIZE: '30',
-    ...extra,
-  };
-}
 
 function call(env, pathName, { method = 'POST', origin = ORIGIN, body, auth, ip } = {}) {
   const headers = {};
@@ -101,6 +69,7 @@ before(async () => {
   const rawPub = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey));
   const jwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
   vapid = { publicKey: b64url(rawPub), privateKey: jwk.d };
+  setVapid(vapid);
 
   const client = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
   const rawClient = new Uint8Array(await crypto.subtle.exportKey('raw', client.publicKey));
@@ -482,19 +451,6 @@ async function readState(dir) {
   return JSON.parse(await readFile(path.join(dir, 'data', 'push-state.json'), 'utf8'));
 }
 
-function serve(handler) {
-  const server = createServer(handler);
-  return new Promise((resolve) => {
-    server.listen(0, '127.0.0.1', () => {
-      const { port } = server.address();
-      resolve({
-        server,
-        url: `http://127.0.0.1:${port}`,
-        close: () => new Promise((done) => server.close(done)),
-      });
-    });
-  });
-}
 
 test('notify-push stays quiet without secrets and a dry-run baseline writes nothing', async () => {
   const events = [event({ id: 'new-1' })];
