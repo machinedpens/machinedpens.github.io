@@ -344,3 +344,260 @@ test('Issue 5: landed then sold rowHtml has sw-tag-dim, is-gone and Sold out in'
   assert.ok(html.indexOf('is-gone') !== -1);
   assert.ok(html.indexOf('Sold out in ' + sw.formatDuration(3 * 3600000)) !== -1);
 });
+
+function serialEntry(title, iso, extra) {
+  const entry = {
+    kind: 'new',
+    title: title,
+    url: 'https://example.com/item',
+    source_url: 'https://example.com/source',
+    maker_slug: 'magnus-pens',
+    maker: null,
+    watch_id: 'magnus-pens',
+    detected_at: iso,
+    price: { amount: 100, currency: 'USD' },
+    min_price: 100,
+    options: 1,
+    wasNew: true,
+    fast: false,
+    soldAfter: false,
+    partialSold: 0,
+    listed_at: null,
+    sold_out_in_ms: null
+  };
+  if (extra) Object.assign(entry, extra);
+  return entry;
+}
+
+test('Issue 6: modelKey merges Mort serials and BLEM', function () {
+  assert.equal(
+    sw.modelKey('magnus-pens', 'PL-742-X: Clickshift\u2122 "Mort"'),
+    sw.modelKey('magnus-pens', 'PL-747-X: Clickshift\u2122 "Mort" *BLEM*')
+  );
+});
+
+test('Issue 6: modelKey does not merge Mort with Shard or Double Hex with Small Frag', function () {
+  assert.notEqual(
+    sw.modelKey('magnus-pens', 'PL-742-X: Clickshift\u2122 "Mort"'),
+    sw.modelKey('magnus-pens', 'PL-738-W : Clickshift\u2122 "Shard"')
+  );
+  assert.notEqual(
+    sw.modelKey('magnus-pens', 'PL-743-W :  Clickshift\u2122 "Double Hex"'),
+    sw.modelKey('magnus-pens', 'PL-755-V:  Clickshift\u2122 "Small Frag"')
+  );
+});
+
+test('Issue 6: modelKey merges ROTA serials but not Pencil with Twist', function () {
+  assert.equal(
+    sw.modelKey('machinewise', 'ROTA 0484 - Pencil'),
+    sw.modelKey('machinewise', 'ROTA 0505 - Pencil')
+  );
+  assert.notEqual(
+    sw.modelKey('machinewise', 'ROTA 0484 - Pencil'),
+    sw.modelKey('machinewise', 'ROTA 0502 - Twist')
+  );
+});
+
+test('Issue 6: modelKey must not merge spoke-design variants', function () {
+  assert.notEqual(
+    sw.modelKey('spoke-design', 'LeadStream / Aluminum - 0.3mm'),
+    sw.modelKey('spoke-design', 'LeadStream / Aluminum - 0.5mm')
+  );
+  assert.notEqual(
+    sw.modelKey('spoke-design', 'Icon / Black (customize)'),
+    sw.modelKey('spoke-design', 'Icon / Red (customize)')
+  );
+  assert.notEqual(
+    sw.modelKey('spoke-design', 'Axle / Aluminum (select color)'),
+    sw.modelKey('spoke-design', 'Axle S / Aluminum (select color)')
+  );
+});
+
+test('Issue 6: modelKey must not merge 6061 with 7075 or same title under different makers', function () {
+  assert.notEqual(
+    sw.modelKey('some-maker', 'Widget - 6061 Aluminum'),
+    sw.modelKey('some-maker', 'Widget - 7075 Aluminum')
+  );
+  assert.notEqual(
+    sw.modelKey('maker-a', 'Widget - 6061 Aluminum'),
+    sw.modelKey('maker-b', 'Widget - 6061 Aluminum')
+  );
+});
+
+test('Issue 6: modelDisplayTitle examples', function () {
+  assert.equal(sw.modelDisplayTitle('PL-742-X: Clickshift\u2122 "Mort"'), 'Clickshift "Mort"');
+  assert.equal(sw.modelDisplayTitle('PL-747-X: Clickshift\u2122 "Mort" *BLEM*'), 'Clickshift "Mort"');
+  assert.equal(sw.modelDisplayTitle('PL-713-W: "Clickshift\u2122 "Viking"'), 'Clickshift "Viking"');
+  assert.equal(sw.modelDisplayTitle('ROTA 0484 - Pencil'), 'ROTA - Pencil');
+});
+
+test('Issue 6: groupSerialized groups 3 Mort entries and leaves Shard, input unchanged', function () {
+  const input = [
+    serialEntry('PL-742-X: Clickshift\u2122 "Mort"', '2026-12-14T12:00:00Z', { price: { amount: 100, currency: 'USD' }, min_price: 100 }),
+    serialEntry('PL-743-X: Clickshift\u2122 "Mort"', '2026-12-14T11:00:00Z', { price: { amount: 120, currency: 'USD' }, min_price: 120 }),
+    serialEntry('PL-738-W : Clickshift\u2122 "Shard"', '2026-12-14T10:30:00Z', { price: { amount: 90, currency: 'USD' }, min_price: 90 }),
+    serialEntry('PL-747-X: Clickshift\u2122 "Mort" *BLEM*', '2026-12-14T10:00:00Z', { price: { amount: 80, currency: 'USD' }, min_price: 80 })
+  ];
+  const snapshot = JSON.stringify(input);
+  const output = sw.groupSerialized(input);
+  assert.equal(JSON.stringify(input), snapshot);
+  assert.equal(input.length, 4);
+  assert.notStrictEqual(output, input);
+  assert.equal(output.length, 2);
+  assert.equal(output[0].serialGroup, true);
+  assert.equal(output[0].count, 3);
+  assert.equal(output[0].title, 'Clickshift "Mort"');
+  assert.equal(output[0].min_price, 80);
+  assert.equal(output[0].max_price, 120);
+  assert.equal(output[1].serialGroup, undefined);
+  assert.ok(output[1].title.indexOf('Shard') !== -1);
+});
+
+test('Issue 6: groupSerialized is idempotent and batch entries pass through', function () {
+  const batch = serialEntry('Some batch title', '2026-12-14T09:00:00Z', { kind: 'sold', batch: true, batchCount: 12 });
+  const input = [
+    serialEntry('PL-742-X: Clickshift\u2122 "Mort"', '2026-12-14T12:00:00Z'),
+    serialEntry('PL-743-X: Clickshift\u2122 "Mort"', '2026-12-14T11:00:00Z'),
+    batch
+  ];
+  const once = sw.groupSerialized(input);
+  assert.equal(once.length, 2);
+  assert.ok(once.indexOf(batch) !== -1);
+  const twice = sw.groupSerialized(once);
+  assert.equal(twice.length, once.length);
+  assert.strictEqual(twice[0], once[0]);
+  assert.strictEqual(twice[1], batch);
+});
+
+test('Issue 6: rowHtml of a serial group shows listings and member rows', function () {
+  sw._setState({ restocks: [], stock_now: {}, watch: [{ id: 'magnus-pens', label: 'Magnus Pens', maker_slug: 'magnus-pens' }] }, { 'magnus-pens': 'Magnus Pens' });
+  const input = [
+    serialEntry('PL-742-X: Clickshift\u2122 "Mort"', '2026-12-14T12:00:00Z', { price: { amount: 100, currency: 'USD' }, min_price: 100 }),
+    serialEntry('PL-743-X: Clickshift\u2122 "Mort"', '2026-12-14T11:00:00Z', { price: { amount: 120, currency: 'USD' }, min_price: 120 }),
+    serialEntry('PL-747-X: Clickshift\u2122 "Mort" *BLEM*', '2026-12-14T10:00:00Z', { price: { amount: 80, currency: 'USD' }, min_price: 80 })
+  ];
+  const grouped = sw.groupSerialized(input);
+  assert.equal(grouped.length, 1);
+  const html = sw.rowHtml(grouped[0]);
+  assert.ok(html.indexOf('sw-serial') !== -1);
+  assert.ok(html.indexOf('All 3 listings') !== -1);
+  assert.ok(html.indexOf('3 listings') !== -1);
+  assert.ok(html.indexOf('from $80') !== -1);
+  const detailsStart = html.indexOf('sw-serial');
+  assert.ok(detailsStart !== -1);
+  const inside = html.slice(detailsStart);
+  assert.equal(inside.split('class="sw-row').length - 1, 3);
+  assert.equal(inside.split('class="sw-name"').length - 1, 3);
+});
+
+test('Issue 6: rowHtml of a serial group with every member soldAfter shows All sold out', function () {
+  sw._setState({ restocks: [], stock_now: {}, watch: [{ id: 'magnus-pens', label: 'Magnus Pens', maker_slug: 'magnus-pens' }] }, { 'magnus-pens': 'Magnus Pens' });
+  const input = [
+    serialEntry('PL-742-X: Clickshift\u2122 "Mort"', '2026-12-14T12:00:00Z', { soldAfter: true }),
+    serialEntry('PL-743-X: Clickshift\u2122 "Mort"', '2026-12-14T11:00:00Z', { soldAfter: true }),
+    serialEntry('PL-747-X: Clickshift\u2122 "Mort" *BLEM*', '2026-12-14T10:00:00Z', { soldAfter: true })
+  ];
+  const grouped = sw.groupSerialized(input);
+  assert.equal(grouped[0].soldAfter, true);
+  assert.equal(grouped[0].goneCount, 3);
+  const html = sw.rowHtml(grouped[0]);
+  assert.ok(html.indexOf('All sold out') !== -1);
+  const groupPart = html.slice(0, html.indexOf('sw-serial'));
+  assert.ok(groupPart.indexOf('sw-tag-dim') !== -1);
+  assert.ok(groupPart.indexOf('All sold out') !== -1);
+  assert.equal(groupPart.indexOf('Sold out in'), -1);
+});
+
+test('Issue 6: rowHtml of a serial group with some members soldAfter shows gone count', function () {
+  sw._setState({ restocks: [], stock_now: {}, watch: [{ id: 'magnus-pens', label: 'Magnus Pens', maker_slug: 'magnus-pens' }] }, { 'magnus-pens': 'Magnus Pens' });
+  const input = [
+    serialEntry('PL-742-X: Clickshift\u2122 "Mort"', '2026-12-14T12:00:00Z', { soldAfter: true }),
+    serialEntry('PL-743-X: Clickshift\u2122 "Mort"', '2026-12-14T11:00:00Z'),
+    serialEntry('PL-747-X: Clickshift\u2122 "Mort" *BLEM*', '2026-12-14T10:00:00Z')
+  ];
+  const grouped = sw.groupSerialized(input);
+  assert.equal(grouped[0].soldAfter, false);
+  assert.equal(grouped[0].goneCount, 1);
+  const html = sw.rowHtml(grouped[0]);
+  const groupPart = html.slice(0, html.indexOf('sw-serial'));
+  assert.ok(groupPart.indexOf('sw-partial') !== -1);
+  assert.ok(groupPart.indexOf('1 sold out') !== -1);
+  assert.equal(groupPart.indexOf('All sold out'), -1);
+  assert.ok(groupPart.indexOf('$100 \u00b7 3 listings') !== -1);
+});
+
+test('Issue 6: rowHtml of a sold serial group shows sell-through', function () {
+  sw._setState({ restocks: [], stock_now: {}, watch: [{ id: 'magnus-pens', label: 'Magnus Pens', maker_slug: 'magnus-pens' }] }, { 'magnus-pens': 'Magnus Pens' });
+  const input = [
+    serialEntry('PL-742-X: Clickshift\u2122 "Mort"', '2026-12-14T12:00:00Z', { kind: 'sold', fast: false, sold_out_in_ms: 3 * 3600000 }),
+    serialEntry('PL-743-X: Clickshift\u2122 "Mort"', '2026-12-14T11:00:00Z', { kind: 'sold', fast: false, sold_out_in_ms: 5 * 3600000 })
+  ];
+  const grouped = sw.groupSerialized(input);
+  assert.equal(grouped[0].kind, 'sold');
+  assert.equal(grouped[0].sold_out_in_ms, 3 * 3600000);
+  const html = sw.rowHtml(grouped[0]);
+  const groupPart = html.slice(0, html.indexOf('sw-serial'));
+  assert.ok(groupPart.indexOf('sw-sellfast') !== -1);
+  assert.ok(groupPart.indexOf('Sold out in ' + sw.formatDuration(3 * 3600000)) !== -1);
+});
+
+test('Issue 6: rowHtml of a serial group shows @ retailer chip', function () {
+  sw._setState({ restocks: [], stock_now: {}, watch: [{ id: 'monkey-edge', label: 'Monkey Edge', retailer: true }] }, { 'magnus-pens': 'Magnus Pens' });
+  const input = [
+    serialEntry('PL-742-X: Clickshift\u2122 "Mort"', '2026-12-14T12:00:00Z', { maker_slug: null, maker: 'magnus-pens', watch_id: 'monkey-edge' }),
+    serialEntry('PL-743-X: Clickshift\u2122 "Mort"', '2026-12-14T11:00:00Z', { maker_slug: null, maker: 'magnus-pens', watch_id: 'monkey-edge' })
+  ];
+  const grouped = sw.groupSerialized(input);
+  assert.equal(grouped.length, 1);
+  const html = sw.rowHtml(grouped[0]);
+  assert.ok(html.indexOf('@ Monkey Edge') !== -1);
+});
+
+test('Issue 6 fixture: model-key groups only involve magnus-pens and machinewise', function (t) {
+  const result = sw.computeRecentGroups(fixture, NOW);
+  const all = result.landed.concat(result.sold);
+  const pairMap = {};
+  all.forEach(function (g) {
+    const maker = g.maker_slug || g.maker || g.watch_id || '';
+    const title = g.title || '';
+    const pairKey = maker + '|' + title;
+    if (!pairMap[pairKey]) pairMap[pairKey] = { maker: maker, title: title };
+  });
+  const byKey = {};
+  Object.keys(pairMap).forEach(function (pairKey) {
+    const pair = pairMap[pairKey];
+    const key = sw.modelKey(pair.maker, pair.title);
+    if (!byKey[key]) byKey[key] = [];
+    byKey[key].push(pair);
+  });
+  const makersInvolved = new Set();
+  Object.keys(byKey).forEach(function (key) {
+    const pairs = byKey[key];
+    const titles = new Set(pairs.map(function (p) { return p.title; }));
+    if (titles.size >= 2) {
+      pairs.forEach(function (p) { makersInvolved.add(p.maker); });
+      t.diagnostic('modelKey group ' + key + ': ' + pairs.map(function (p) { return p.maker + ' / ' + p.title; }).join(' | '));
+    }
+  });
+  const allowed = new Set(['magnus-pens', 'machinewise']);
+  makersInvolved.forEach(function (maker) {
+    assert.ok(allowed.has(maker), 'unexpected maker in merged model-key group: ' + maker);
+  });
+  function checkDistinct(makerSlug, needle) {
+    const titles = new Set();
+    all.forEach(function (g) {
+      const maker = g.maker_slug || g.maker || g.watch_id || '';
+      if (maker === makerSlug && g.title && g.title.indexOf(needle) !== -1) titles.add(g.title);
+    });
+    if (titles.size) {
+      t.diagnostic(makerSlug + ' ' + needle + ' titles: ' + Array.from(titles).join(' | '));
+    }
+    if (titles.size >= 2) {
+      const keys = new Set(Array.from(titles).map(function (title) { return sw.modelKey(makerSlug, title); }));
+      t.diagnostic(makerSlug + ' ' + needle + ' modelKeys: ' + Array.from(keys).join(' | '));
+      assert.equal(keys.size, titles.size, needle + ' titles should not merge');
+    }
+  }
+  checkDistinct('tactile-turn', 'Roswell');
+  checkDistinct('nottingham-tactical', 'TiButton');
+});

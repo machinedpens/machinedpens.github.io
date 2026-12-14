@@ -453,9 +453,124 @@
     return name.split(' \u2013 ')[0];
   }
 
-  function modelKey(makerSlug, title) { return (makerSlug || '') + '|' + String(title || '').toLowerCase(); }
-  function modelDisplayTitle(title) { return String(title || ''); }
-  function groupSerialized(list) { return list.slice(); }
+  function stripModelSerials(s, useNFKC) {
+    s = String(s || '');
+    s = s.replace(/[\u2122\u00ae\u00a9]/g, '');
+    s = s.replace(/[\u201c\u201d\u201e\u2033]/g, '"').replace(/[\u2018\u2019]/g, "'");
+    if (useNFKC) {
+      try { s = s.normalize('NFKC'); } catch (e) {}
+    }
+    s = s.replace(/^\s*[A-Z]{1,4}-\d{2,6}(?:-[A-Za-z0-9]{1,3})?\s*[:\-\u2013]?\s*/, '');
+    s = s.replace(/#\s*\d+/g, '');
+    s = s.replace(/\bno\.?\s*\d+\b/gi, '');
+    s = s.replace(/\bs\/?n\s*:?\s*\d+/gi, '');
+    s = s.replace(/\bserial\s*(?:no\.?|number|#)?\s*:?\s*\d+/gi, '');
+    s = s.replace(/\b\d+\s*(?:of|\/)\s*\d+\b/gi, '');
+    s = s.replace(/\b0\d{3,}\b/g, '');
+    s = s.replace(/\b\d{5,}\b/g, '');
+    s = s.replace(/\*?\bblem(?:ish|ished)?\b\*?/gi, '');
+    return s;
+  }
+
+  function modelKey(makerSlug, title) {
+    var s = stripModelSerials(title, true);
+    s = s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (s.length < 3) {
+      s = String(title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/^\s+|\s+$/g, '');
+    }
+    return (makerSlug || '') + '|' + s;
+  }
+
+  function modelDisplayTitle(title) {
+    var original = String(title || '');
+    var s = stripModelSerials(original, false);
+    s = s.replace(/\s+/g, ' ');
+    s = s.replace(/^[\s:\-\u2013,]+/, '').replace(/[\s:\-\u2013,]+$/, '');
+    var quoteCount = 0;
+    for (var i = 0; i < s.length; i++) if (s.charAt(i) === '"') quoteCount++;
+    if (quoteCount % 2 === 1) {
+      if (s.charAt(0) === '"') s = s.slice(1);
+      else s = s.replace(/"/g, '');
+    }
+    s = s.replace(/^\s+|\s+$/g, '');
+    if (s.length < 3) return original;
+    return s;
+  }
+
+  function groupSerialized(list) {
+    var input = Array.isArray(list) ? list : [];
+    var output = [];
+    var bucketIndex = {};
+    var bucketMembers = {};
+    input.forEach(function (g) {
+      if (g.batch || g.serialGroup) {
+        output.push(g);
+        return;
+      }
+      var key = g.kind + '|' + (g.watch_id || '') + '|' + modelKey(makersOf(g) || g.watch_id, g.title);
+      if (!Object.prototype.hasOwnProperty.call(bucketIndex, key)) {
+        bucketIndex[key] = output.length;
+        bucketMembers[key] = [g];
+        output.push(g);
+      } else {
+        bucketMembers[key].push(g);
+      }
+    });
+    Object.keys(bucketIndex).forEach(function (key) {
+      var members = bucketMembers[key];
+      if (members.length < 2) return;
+      var sorted = members.slice().sort(function (a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); });
+      var first = sorted[0];
+      var minPrice = null;
+      var maxPrice = null;
+      sorted.forEach(function (m) {
+        var amt = typeof m.min_price === 'number' ? m.min_price : (m.price && m.price.amount);
+        if (typeof amt === 'number' && isFinite(amt) && amt > 0) {
+          if (minPrice === null || amt < minPrice) minPrice = amt;
+          if (maxPrice === null || amt > maxPrice) maxPrice = amt;
+        }
+      });
+      var wasNew = false;
+      var everyFast = true;
+      var everySoldAfter = true;
+      var goneCount = 0;
+      var minSoldOutMs = null;
+      sorted.forEach(function (m) {
+        if (m.wasNew) wasNew = true;
+        if (!m.fast) everyFast = false;
+        if (!m.soldAfter) everySoldAfter = false;
+        if (m.soldAfter) goneCount++;
+        if (typeof m.sold_out_in_ms === 'number' && isFinite(m.sold_out_in_ms)) {
+          if (minSoldOutMs === null || m.sold_out_in_ms < minSoldOutMs) minSoldOutMs = m.sold_out_in_ms;
+        }
+      });
+      output[bucketIndex[key]] = {
+        serialGroup: true,
+        kind: first.kind,
+        items: sorted,
+        count: sorted.length,
+        title: modelDisplayTitle(first.title),
+        url: first.source_url || first.url,
+        source_url: first.source_url || null,
+        maker_slug: first.maker_slug,
+        maker: first.maker || null,
+        watch_id: first.watch_id,
+        detected_at: first.detected_at,
+        price: null,
+        options: sorted.length,
+        min_price: minPrice,
+        max_price: maxPrice,
+        wasNew: wasNew,
+        fast: everyFast,
+        soldAfter: everySoldAfter,
+        goneCount: goneCount,
+        sold_out_in_ms: minSoldOutMs,
+        listed_at: null,
+        partialSold: 0
+      };
+    });
+    return output;
+  }
 
   function computeRecentGroups(d, nowMs) {
     if (!d || !d.restocks) return { landed: [], sold: [] };
@@ -731,7 +846,11 @@
     var tag = tagHtml(g, preorder);
     if ((g.kind === 'new' || g.kind === 'back') && g.soldAfter) {
       tag = tag.replace('class="', 'class="sw-tag-dim ');
-      tag += ' <span class="sw-tag sw-tag-sold">\u2715 Sold out in ' + formatDuration(g.sold_after_ms) + '</span>';
+      if (g.serialGroup) {
+        tag += ' <span class="sw-tag sw-tag-sold">\u2715 All sold out</span>';
+      } else {
+        tag += ' <span class="sw-tag sw-tag-sold">\u2715 Sold out in ' + formatDuration(g.sold_after_ms) + '</span>';
+      }
     }
     var mk = makersOf(g);
     var rw = !g.maker_slug ? retailerWatch(g.watch_id) : null;
@@ -746,7 +865,14 @@
     // Price formatting
     var priceStr = priceText(g.price);
     var minPriceStr = g.min_price != null ? priceText({ amount: g.min_price }) : null;
-    if (g.options > 1) {
+    if (g.serialGroup) {
+      var groupPrice = '<span class="sw-price">';
+      if (g.min_price != null) {
+        groupPrice += (g.min_price === g.max_price ? priceText({ amount: g.min_price }) : 'from ' + priceText({ amount: g.min_price })) + ' \u00b7 ';
+      }
+      groupPrice += g.count + ' listings</span>';
+      parts.push(groupPrice);
+    } else if (g.options > 1) {
       if (minPriceStr) {
         parts.push('<span class="sw-price">from ' + minPriceStr + ' \u00b7 ' + g.options + ' options</span>');
       } else {
@@ -756,6 +882,9 @@
       parts.push('<span class="sw-price">' + priceStr + '</span>');
     }
 
+    if (g.serialGroup && g.goneCount > 0 && g.goneCount < g.count) {
+      parts.push('<span class="sw-partial">' + g.goneCount + ' sold out</span>');
+    }
     if ((g.kind === 'new' || g.kind === 'back') && g.partialSold > 0) {
       parts.push('<span class="sw-partial">' + g.partialSold + (g.partialSold === 1 ? ' option' : ' options') + ' sold out</span>');
     }
@@ -789,12 +918,20 @@
     parts.push(timeHtml);
     var meta = parts.join(' \u00b7 ');
     var rowClass = 'sw-row' + (g.kind === 'sold' ? ' is-sold' : '') + ((g.kind === 'new' || g.kind === 'back') && g.soldAfter ? ' is-gone' : '');
-    return '<li class="' + rowClass + '">' +
+    var html = '<li class="' + rowClass + '">' +
       labelHtml +
       '<a class="sw-name" href="' + escapeHtml(g.url) + '" rel="noopener">' + escapeHtml(g.title) + '</a>' +
       '<p class="sw-meta">' + tag + ' ' + meta + '</p>' +
       '<span class="sw-chev" aria-hidden="true">&#8250;</span>' +
       '</li>';
+    if (g.serialGroup) {
+      html += '<li class="sw-more-li"><details class="sw-maker-more sw-serial"><summary>All ' + g.count + ' listings</summary><ul class="sw-list">';
+      (g.items || []).forEach(function (member) {
+        html += rowHtml(member, { hideMaker: true });
+      });
+      html += '</ul></details></li>';
+    }
+    return html;
   }
 
   function listHtml(groups, cap, opts) {
@@ -1049,6 +1186,9 @@
       sold = sold.filter(feedMatch);
     }
 
+    landed = groupSerialized(landed);
+    sold = groupSerialized(sold);
+
     // Note
     var note = earlyNote();
     if (swNote) {
@@ -1148,6 +1288,9 @@
     var landed = byFav(groups.landed);
     var sold = byFav(groups.sold);
 
+    landed = groupSerialized(landed);
+    sold = groupSerialized(sold);
+
     // Count badge
     if (countEl) {
       if (landed.length > 0) {
@@ -1225,6 +1368,8 @@
     }).sort(function (a, b) {
       return Date.parse(b.detected_at) - Date.parse(a.detected_at);
     });
+
+    all = groupSerialized(all);
 
     if (all.length > 0) {
       makerRecent.innerHTML = listHtml(all, SHOW_CAP, { hideMaker: true });
