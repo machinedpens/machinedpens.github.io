@@ -48553,7 +48553,7 @@
     },
     "modern-fuel": {
       "baselined_at": "2026-12-10T15:51:46.283Z",
-      "checked_at": "2026-12-13T23:00:34.293Z",
+      "checked_at": "2026-12-14T00:00:37.502Z",
       "products": {
         "56178552471843": {
           "name": "Titanium Damascus Fountain Pen, Stainless Clip",
@@ -51078,8 +51078,8 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-13T23:02:01.779Z",
-          "qty_ok_at": "2026-12-13T23:02:01.779Z",
+          "qty_checked_at": "2026-12-14T00:01:53.556Z",
+          "qty_ok_at": "2026-12-14T00:01:53.556Z",
           "qty": 22,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
@@ -51095,16 +51095,16 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-13T23:02:01.779Z",
-          "qty_ok_at": "2026-12-13T23:02:01.779Z",
-          "qty": 140,
+          "qty_checked_at": "2026-12-14T00:01:53.556Z",
+          "qty_ok_at": "2026-12-14T00:01:53.556Z",
+          "qty": 136,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
         },
         "56363412914467": {
           "name": "Titanium Wallet – 12-card",
           "url": "https://modernfuel.com/products/titanium-wallet",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 199,
             "currency": "USD"
@@ -51112,7 +51112,12 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "first_seen": "2026-12-11T19:45:26.048Z"
+          "first_seen": "2026-12-11T19:45:26.048Z",
+          "in_stock_since": "2026-12-14T00:00:37.502Z",
+          "qty_checked_at": "2026-12-14T00:01:53.556Z",
+          "qty_ok_at": "2026-12-14T00:01:53.556Z",
+          "qty": 6,
+          "qty_variants": 1
         }
       }
     },
@@ -61585,12 +61590,12 @@
     },
     "everyday-karas": {
       "baselined_at": "2026-12-12T03:56:41.454Z",
-      "checked_at": "2026-12-13T20:15:29.382Z",
+      "checked_at": "2026-12-14T00:00:39.553Z",
       "products": {
         "68128746569977": {
           "name": "Difference Engine basik.000 Cerakote Limited Release",
           "url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 80,
             "currency": "USD"
@@ -61598,10 +61603,6 @@
           "product": "Difference Engine basik.000 Cerakote Limited Release",
           "product_url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release",
           "listed_at": "2026-12-11T12:26:58-07:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 6,
-          "qty_variants": 1,
           "first_seen": "2026-12-12T03:56:41.454Z",
           "baseline": true
         },
@@ -104168,7 +104169,7 @@
     },
     "knifejoy": {
       "baselined_at": "2026-12-12T15:48:48.899Z",
-      "checked_at": "2026-12-12T15:48:48.899Z",
+      "checked_at": "2026-12-14T00:01:24.477Z",
       "products": {
         "41926119129259": {
           "name": "Tactile Turn KnifeJoy Exclusive Standard Side Click Pen Grinch Green Cerakote",
@@ -106228,7 +106229,7 @@
         "52465014571371": {
           "name": "Nottingham Tactical TiButton 360 Right Hand Double Lock Parker Full Size Straight Flutes with Dots",
           "url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-360-parker-full-size-straight-flutes-with-dots",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 200,
             "currency": "USD"

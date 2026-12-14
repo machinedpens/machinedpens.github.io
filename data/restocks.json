@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -2935,8 +2935,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-13T23:02:09.812Z",
-      "in_stock": 49,
+      "changed_at": "2026-12-14T00:01:53.973Z",
+      "in_stock": 50,
       "total": 169,
       "items": [
         {
@@ -3456,6 +3456,18 @@
           "qty_variants": 1
         },
         {
+          "name": "Titanium Wallet – 12-card",
+          "url": "https://modernfuel.com/products/titanium-wallet",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Titanium Wallet",
+          "product_url": "https://modernfuel.com/products/titanium-wallet",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
           "name": "Titanium Wallet – 5-card",
           "url": "https://modernfuel.com/products/titanium-wallet",
           "price": {
@@ -3476,7 +3488,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 140,
+          "qty": 136,
           "qty_variants": 1
         },
         {
@@ -4758,8 +4770,8 @@
       "baselined_at": "2026-12-12T03:56:41.454Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-13T20:16:56.847Z",
-      "in_stock": 18,
+      "changed_at": "2026-12-14T00:01:53.973Z",
+      "in_stock": 17,
       "total": 24,
       "items": [
         {
@@ -4894,18 +4906,6 @@
           "product": "COMPAKT.bxx9 limited release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release",
           "qty": 68,
-          "qty_variants": 1
-        },
-        {
-          "name": "Difference Engine basik.000 Cerakote Limited Release",
-          "url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release",
-          "price": {
-            "amount": 80,
-            "currency": "USD"
-          },
-          "product": "Difference Engine basik.000 Cerakote Limited Release",
-          "product_url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release",
-          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -18918,8 +18918,8 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-12T15:48:51.113Z",
-      "in_stock": 77,
+      "changed_at": "2026-12-14T00:01:53.973Z",
+      "in_stock": 76,
       "total": 306,
       "items": [
         {
@@ -19404,17 +19404,6 @@
           },
           "product": "Nottingham Tactical TiButton 360 Right Hand Double Lock Parker Full Size Smoothie",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-360-right-hand-double-lock-parker-full-size-smoothie",
-          "maker": "nottingham-tactical"
-        },
-        {
-          "name": "Nottingham Tactical TiButton 360 Right Hand Double Lock Parker Full Size Straight Flutes with Dots",
-          "url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-360-parker-full-size-straight-flutes-with-dots",
-          "price": {
-            "amount": 200,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton 360 Right Hand Double Lock Parker Full Size Straight Flutes with Dots",
-          "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-360-parker-full-size-straight-flutes-with-dots",
           "maker": "nottingham-tactical"
         },
         {
@@ -26189,6 +26178,52 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-modern-fuel-56363412914467-20261214T000037",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Titanium Wallet – 12-card",
+      "product_url": "https://modernfuel.com/products/titanium-wallet",
+      "detected_at": "2026-12-14T00:00:37.502Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Titanium Wallet"
+    },
+    {
+      "id": "soldout-knifejoy-52465014571371-20261214T000124",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "knifejoy",
+      "product_name": "Nottingham Tactical TiButton 360 Right Hand Double Lock Parker Full Size Straight Flutes with Dots",
+      "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-360-parker-full-size-straight-flutes-with-dots",
+      "detected_at": "2026-12-14T00:01:24.477Z",
+      "price": {
+        "amount": 200,
+        "currency": "USD"
+      },
+      "source_url": "https://www.knifejoy.com/collections/pens",
+      "product": "Nottingham Tactical TiButton 360 Right Hand Double Lock Parker Full Size Straight Flutes with Dots"
+    },
+    {
+      "id": "soldout-everyday-karas-68128746569977-20261214T000039",
+      "type": "sold_out",
+      "maker_slug": "everyday-karas",
+      "watch_id": "everyday-karas",
+      "product_name": "Difference Engine basik.000 Cerakote Limited Release",
+      "product_url": "https://everydaykaras.com/products/difference-engine-basik-000-cerakote-limited-release",
+      "detected_at": "2026-12-14T00:00:39.553Z",
+      "price": {
+        "amount": 80,
+        "currency": "USD"
+      },
+      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+      "product": "Difference Engine basik.000 Cerakote Limited Release"
+    },
     {
       "id": "soldout-magnus-pens-72295449231613-20261213T233031",
       "type": "sold_out",
