@@ -1,3 +1,5 @@
+import { DEFAULT_CONFIG, validateConfig } from "./tiers.js";
+
 export const FAST_USER_AGENT = "MachinedPensStockWatch/1.0 (+https://machinedpens.github.io/stock-watch/; stock-availability notifier)";
 
 export const FAST_REGISTRY = {
@@ -171,4 +173,314 @@ export function backoffSeconds(n) {
   const count = Number.isFinite(Number(n)) ? Math.floor(Number(n)) : 1;
   const exp = Math.max(0, count - 1);
   return Math.min(21600, 900 * 2 ** exp);
+}
+
+export const etagMap = new Map();
+export const FAST_ETAGS = etagMap;
+
+export async function loadConfig(env) {
+  try {
+    const raw = await env?.SUBS?.get("cfg");
+    if (!raw) return { config: DEFAULT_CONFIG, source: "default" };
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    const result = validateConfig(parsed);
+    if (!result || result.error) return { config: DEFAULT_CONFIG, source: "default" };
+    return { config: result.config, source: "kv" };
+  } catch {
+    return { config: DEFAULT_CONFIG, source: "default" };
+  }
+}
+
+export async function sendFastAlert(env, watch, restockVariants, now, state, deps) {
+  return { sent: 0, skipped: 0 };
+}
+
+function defaultFastState() {
+  return {
+    rev: 0,
+    avail: [],
+    lastOk: 0,
+    lastHeartbeat: 0,
+    pause: { until: 0, n: 0 },
+    robots: { checked: 0, ok: true },
+    disabled: false,
+    alerted: {},
+    events: [],
+  };
+}
+
+function normalizeState(raw) {
+  const state = defaultFastState();
+  let obj = raw;
+  if (typeof raw === "string") {
+    if (!raw.trim()) return state;
+    try {
+      obj = JSON.parse(raw);
+    } catch {
+      return state;
+    }
+  }
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return state;
+  for (const [k, v] of Object.entries(obj)) state[k] = v;
+  state.rev = Number.isFinite(Number(obj.rev)) ? Math.floor(Number(obj.rev)) : 0;
+  state.avail = Array.isArray(obj.avail) ? obj.avail.map((x) => String(x)) : [];
+  state.lastOk = Number.isFinite(Number(obj.lastOk)) ? Number(obj.lastOk) : 0;
+  state.lastHeartbeat = Number.isFinite(Number(obj.lastHeartbeat)) ? Number(obj.lastHeartbeat) : 0;
+  const pause = obj.pause && typeof obj.pause === "object" ? obj.pause : {};
+  state.pause = {
+    until: Number.isFinite(Number(pause.until)) ? Number(pause.until) : 0,
+    n: Number.isFinite(Number(pause.n)) ? Math.floor(Number(pause.n)) : 0,
+  };
+  const robots = obj.robots && typeof obj.robots === "object" ? obj.robots : {};
+  state.robots = {
+    checked: Number.isFinite(Number(robots.checked)) ? Number(robots.checked) : 0,
+    ok: robots.ok !== false,
+  };
+  state.disabled = obj.disabled === true;
+  state.alerted =
+    obj.alerted && typeof obj.alerted === "object" && !Array.isArray(obj.alerted) ? obj.alerted : {};
+  state.events = Array.isArray(obj.events)
+    ? obj.events
+        .filter((e) => e && typeof e === "object")
+        .map((e) => ({
+          t: Number.isFinite(Number(e.t)) ? Number(e.t) : 0,
+          kind: String(e.kind || "error"),
+        }))
+        .slice(-10)
+    : [];
+  return state;
+}
+
+function addEvent(state, now, kind) {
+  if (!Array.isArray(state.events)) state.events = [];
+  state.events.push({ t: now, kind });
+  if (state.events.length > 10) state.events = state.events.slice(-10);
+}
+
+async function writeState(env, id, state) {
+  state.rev = (Number.isFinite(state.rev) ? state.rev : 0) + 1;
+  state.events = Array.isArray(state.events) ? state.events.slice(-10) : [];
+  await env.SUBS.put(`fast:${id}`, JSON.stringify(state));
+}
+
+function getHeader(resp, name) {
+  const headers = resp && resp.headers;
+  if (!headers) return null;
+  if (typeof headers.get === "function") {
+    try {
+      return headers.get(name);
+    } catch {
+      return null;
+    }
+  }
+  const wanted = name.toLowerCase();
+  for (const key of Object.keys(headers)) {
+    if (key.toLowerCase() === wanted) return headers[key];
+  }
+  return null;
+}
+
+function parseRetryAfter(resp, now) {
+  const raw = getHeader(resp, "retry-after");
+  if (raw === null || raw === undefined || raw === "") return 0;
+  const secs = Number(raw);
+  if (Number.isFinite(secs)) return Math.max(0, Math.floor(secs));
+  const when = Date.parse(String(raw));
+  if (Number.isFinite(when)) return Math.max(0, Math.floor(when / 1000) - now);
+  return 0;
+}
+
+function arraysEqual(a, b) {
+  return a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
+function lastTransientErrorAt(state) {
+  const events = Array.isArray(state.events) ? state.events : [];
+  for (let i = events.length - 1; i >= 0; i--) {
+    if (events[i].kind === "fetch_error" || events[i].kind === "transient_error") return events[i].t;
+  }
+  return null;
+}
+
+function timeoutSignal() {
+  try {
+    return AbortSignal.timeout(5000);
+  } catch {
+    return undefined;
+  }
+}
+
+export async function fastTick(env, now, deps = {}) {
+  const safeDeps = deps || {};
+  const nowSec = Number.isFinite(Number(now)) ? Math.floor(Number(now)) : Math.floor(Date.now() / 1000);
+  const fetchImpl = safeDeps.fetch || globalThis.fetch;
+  let config;
+  try {
+    config = (await loadConfig(env)).config;
+  } catch {
+    config = DEFAULT_CONFIG;
+  }
+  if (!config || !config.fast || !config.fast.enabled) return { skipped: "disabled" };
+  const watches = Array.isArray(config.fast.watches) ? config.fast.watches : [];
+  const results = [];
+  for (const id of watches) {
+    const watch = FAST_REGISTRY[id];
+    if (!watch) {
+      results.push({ id, skipped: "unknown_watch" });
+      continue;
+    }
+    let state = null;
+    try {
+      const raw = await env.SUBS.get(`fast:${id}`);
+      state = normalizeState(raw);
+      const prevRev = state.rev;
+      const prevAvail = [...state.avail];
+      if (state.disabled) {
+        results.push({ id, skipped: "disabled" });
+        continue;
+      }
+      if (nowSec < state.pause.until) {
+        results.push({ id, skipped: "paused" });
+        continue;
+      }
+      let dirty = false;
+      if (nowSec - state.robots.checked >= 86400) {
+        let robotsResp;
+        try {
+          robotsResp = await fetchImpl(`${watch.origin}/robots.txt`, {
+            headers: { "User-Agent": FAST_USER_AGENT, Accept: "text/plain" },
+            signal: timeoutSignal(),
+          });
+        } catch {
+          addEvent(state, nowSec, "robots_error");
+          await writeState(env, id, state);
+          results.push({ id, skipped: "robots_error" });
+          continue;
+        }
+        let robotsText = "";
+        try {
+          robotsText =
+            robotsResp && typeof robotsResp.text === "function" ? await robotsResp.text() : "";
+        } catch {
+          robotsText = "";
+        }
+        const parsedRobots = parseRobots(robotsText, "MachinedPensStockWatch");
+        let feedPath = "/collections/currently-available/products.json";
+        try {
+          const u = new URL(watch.feed);
+          feedPath = u.pathname + u.search;
+        } catch {}
+        const disallowed = !robotsAllows(parsedRobots, feedPath);
+        const crawlTooHigh = parsedRobots.crawlDelay !== null && parsedRobots.crawlDelay > 60;
+        state.robots.checked = nowSec;
+        state.robots.ok = !disallowed && !crawlTooHigh;
+        dirty = true;
+        if (disallowed || crawlTooHigh) {
+          state.disabled = true;
+          addEvent(state, nowSec, "robots_disabled");
+          await writeState(env, id, state);
+          results.push({ id, skipped: "robots_disabled", disabled: true });
+          continue;
+        }
+      }
+      let resp;
+      try {
+        const headers = { "User-Agent": FAST_USER_AGENT, Accept: "application/json" };
+        const etag = etagMap.get(id);
+        if (etag) headers["If-None-Match"] = etag;
+        resp = await fetchImpl(watch.feed, { headers, signal: timeoutSignal() });
+      } catch {
+        state.pause.until = nowSec + 120;
+        const lastErr = lastTransientErrorAt(state);
+        const shouldWrite = dirty || lastErr === null || nowSec - lastErr >= 600;
+        addEvent(state, nowSec, "fetch_error");
+        if (shouldWrite) await writeState(env, id, state);
+        results.push({ id, skipped: "fetch_error" });
+        continue;
+      }
+      const status = resp && Number.isFinite(Number(resp.status)) ? Number(resp.status) : 0;
+      const cfMitigated = getHeader(resp, "cf-mitigated") !== null;
+      if (status === 304) {
+        const etag304 = getHeader(resp, "etag");
+        if (etag304) etagMap.set(id, etag304);
+        const heartbeatDue = nowSec - state.lastHeartbeat >= 3600;
+        const needsReset = state.pause.n !== 0;
+        if (dirty || heartbeatDue || needsReset) {
+          state.pause.n = 0;
+          state.lastOk = nowSec;
+          if (heartbeatDue) state.lastHeartbeat = nowSec;
+          await writeState(env, id, state);
+        }
+        results.push({ id, status: 304, restocks: [] });
+        continue;
+      }
+      let parsedFeed = null;
+      if (status === 200) {
+        let feedText = null;
+        try {
+          feedText = resp && typeof resp.text === "function" ? await resp.text() : null;
+        } catch {
+          feedText = null;
+        }
+        parsedFeed = feedText ? parseFeed(feedText) : null;
+      }
+      const isRefusal =
+        status === 401 || status === 403 || status === 429 || cfMitigated || (status === 200 && !parsedFeed);
+      if (isRefusal) {
+        state.pause.n = (state.pause.n || 0) + 1;
+        const backoff = backoffSeconds(state.pause.n);
+        const retryAfter = parseRetryAfter(resp, nowSec);
+        state.pause.until = nowSec + Math.max(retryAfter, backoff);
+        if (state.pause.n >= 5) state.disabled = true;
+        addEvent(state, nowSec, "refusal");
+        await writeState(env, id, state);
+        results.push({ id, status, refused: true, pauseUntil: state.pause.until, disabled: state.disabled });
+        continue;
+      }
+      if (status !== 200) {
+        state.pause.until = nowSec + 120;
+        const lastErr = lastTransientErrorAt(state);
+        const shouldWrite = dirty || lastErr === null || nowSec - lastErr >= 600;
+        addEvent(state, nowSec, "transient_error");
+        if (shouldWrite) await writeState(env, id, state);
+        results.push({ id, status, skipped: "transient_error" });
+        continue;
+      }
+      const etag = getHeader(resp, "etag");
+      if (etag) etagMap.set(id, etag);
+      const nowAvail = availableSet(parsedFeed.products, watch.exclude);
+      const rawRestocks = diffRestocks(prevAvail, nowAvail);
+      const isBaseline = prevRev === 0;
+      const restocks = isBaseline ? [] : rawRestocks;
+      const availChanged = !arraysEqual(prevAvail, nowAvail);
+      const heartbeatDue = nowSec - state.lastHeartbeat >= 3600;
+      const needsReset = state.pause.n !== 0;
+      state.avail = nowAvail;
+      state.lastOk = nowSec;
+      state.pause.n = 0;
+      if (restocks.length > 0) {
+        try {
+          const sender = safeDeps.sendFastAlert || sendFastAlert;
+          await sender(env, watch, restocks, nowSec, state, safeDeps);
+        } catch {
+          addEvent(state, nowSec, "alert_error");
+        }
+        if (heartbeatDue) state.lastHeartbeat = nowSec;
+        await writeState(env, id, state);
+      } else if (availChanged || heartbeatDue || dirty || needsReset) {
+        if (heartbeatDue) state.lastHeartbeat = nowSec;
+        await writeState(env, id, state);
+      }
+      results.push({ id, status: 200, restocks, avail: nowAvail, baseline: isBaseline });
+    } catch {
+      try {
+        if (state && env && env.SUBS && typeof env.SUBS.put === "function") {
+          addEvent(state, nowSec, "error");
+          await writeState(env, id, state);
+        }
+      } catch {}
+      results.push({ id, error: true });
+    }
+  }
+  return { results };
 }

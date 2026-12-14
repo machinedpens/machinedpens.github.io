@@ -9,7 +9,10 @@ import {
   parseRobots,
   robotsAllows,
   backoffSeconds,
+  fastTick,
+  etagMap,
 } from "../push-worker/src/fast.js";
+import { createKv } from "./test-harness.mjs";
 
 test("FAST_USER_AGENT and FAST_REGISTRY", () => {
   assert.equal(
@@ -205,4 +208,214 @@ test("backoffSeconds doubles from 900 capped at 21600", () => {
   assert.equal(backoffSeconds(5), 14400);
   assert.equal(backoffSeconds(6), 21600);
   assert.equal(backoffSeconds(7), 21600);
+});
+
+const NOW = 1700000000;
+
+function fastConfig(enabled = true) {
+  return {
+    v: 2,
+    tiers: { public: { maxMakers: 5 }, friend: { maxMakers: 10 }, admin: { maxMakers: 70 } },
+    keyTtlDays: { public: 30, friend: 30, admin: 30 },
+    fast: { enabled, watches: ["autmog"] },
+  };
+}
+
+function baseState(overrides = {}) {
+  return {
+    rev: 1,
+    avail: [],
+    lastOk: NOW,
+    lastHeartbeat: NOW,
+    pause: { until: 0, n: 0 },
+    robots: { checked: NOW, ok: true },
+    disabled: false,
+    alerted: {},
+    events: [],
+    ...overrides,
+  };
+}
+
+async function seedFast(kv, state) {
+  await kv.put("fast:autmog", JSON.stringify(state));
+}
+
+async function seedConfig(kv, enabled = true) {
+  await kv.put("cfg", JSON.stringify(fastConfig(enabled)));
+}
+
+function feedBody(variantIds) {
+  return JSON.stringify({
+    products: [
+      {
+        id: 111,
+        handle: "pen-a",
+        title: "Pen A",
+        variants: variantIds.map((id) => ({ id, title: "Default Title", available: true })),
+      },
+    ],
+  });
+}
+
+function stubFetch(handler) {
+  const calls = [];
+  const fetchImpl = async (url, opts = {}) => {
+    calls.push({ url: String(url), opts });
+    return handler(String(url), opts, calls.length);
+  };
+  return { fetchImpl, calls };
+}
+
+async function readState(kv) {
+  return JSON.parse(await kv.get("fast:autmog"));
+}
+
+test("fastTick disabled config does 0 fetches", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, false);
+  await seedFast(kv, baseState());
+  const putsBefore = kv.puts;
+  const { fetchImpl, calls } = stubFetch(() => new Response(feedBody([1001]), { status: 200 }));
+  const res = await fastTick({ SUBS: kv }, NOW, { fetch: fetchImpl });
+  assert.deepEqual(res, { skipped: "disabled" });
+  assert.equal(calls.length, 0);
+  assert.equal(kv.puts, putsBefore);
+});
+
+test("fastTick first run (rev 0) stores state and does not alert", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ rev: 0, avail: [], lastOk: 0, lastHeartbeat: NOW }));
+  const alerts = [];
+  const { fetchImpl, calls } = stubFetch(
+    () => new Response(feedBody([1001]), { status: 200, headers: { ETag: '"e1"' } })
+  );
+  const res = await fastTick(
+    { SUBS: kv },
+    NOW,
+    { fetch: fetchImpl, sendFastAlert: async (...args) => { alerts.push(args); } }
+  );
+  assert.equal(calls.length, 1);
+  assert.equal(alerts.length, 0);
+  assert.deepEqual(res.results[0].restocks, []);
+  const state = await readState(kv);
+  assert.deepEqual(state.avail, ["1001"]);
+  assert.equal(state.rev, 1);
+});
+
+test("fastTick 304 does 0 writes", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"] }));
+  const putsBefore = kv.puts;
+  const { fetchImpl, calls } = stubFetch(() => new Response(null, { status: 304 }));
+  const res = await fastTick({ SUBS: kv }, NOW, { fetch: fetchImpl });
+  assert.equal(calls.length, 1);
+  assert.equal(kv.puts, putsBefore);
+  assert.deepEqual(res.results[0].restocks, []);
+});
+
+test("fastTick restock produces a diff and calls sendFastAlert", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"] }));
+  const alerts = [];
+  const { fetchImpl } = stubFetch(() => new Response(feedBody([1001, 1002]), { status: 200 }));
+  const res = await fastTick(
+    { SUBS: kv },
+    NOW,
+    { fetch: fetchImpl, sendFastAlert: async (env, watch, variants) => { alerts.push(variants); } }
+  );
+  assert.deepEqual(res.results[0].restocks, ["1002"]);
+  assert.deepEqual(alerts, [["1002"]]);
+  const state = await readState(kv);
+  assert.deepEqual(state.avail, ["1001", "1002"]);
+  assert.equal(state.rev, 2);
+});
+
+test("fastTick 403 sets backoff 900s and next tick within it does no fetch", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"] }));
+  const { fetchImpl, calls } = stubFetch(() => new Response("forbidden", { status: 403 }));
+  await fastTick({ SUBS: kv }, NOW, { fetch: fetchImpl });
+  const state = await readState(kv);
+  assert.equal(state.pause.n, 1);
+  assert.equal(state.pause.until, NOW + 900);
+  const putsBefore = kv.puts;
+  const callsBefore = calls.length;
+  const res = await fastTick({ SUBS: kv }, NOW + 60, { fetch: fetchImpl });
+  assert.equal(calls.length, callsBefore);
+  assert.equal(kv.puts, putsBefore);
+  assert.equal(res.results[0].skipped, "paused");
+});
+
+test("fastTick 5th refusal sets disabled", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"], pause: { until: 0, n: 4 } }));
+  const { fetchImpl } = stubFetch(() => new Response("forbidden", { status: 403 }));
+  await fastTick({ SUBS: kv }, NOW, { fetch: fetchImpl });
+  const state = await readState(kv);
+  assert.equal(state.pause.n, 5);
+  assert.equal(state.disabled, true);
+});
+
+test("fastTick robots disallow disables the watch", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ robots: { checked: 0, ok: true } }));
+  const { fetchImpl, calls } = stubFetch((url) => {
+    if (url.endsWith("/robots.txt")) {
+      return new Response("User-agent: *\nDisallow: /collections/\n", { status: 200 });
+    }
+    return new Response(feedBody([1001]), { status: 200 });
+  });
+  const res = await fastTick({ SUBS: kv }, NOW, { fetch: fetchImpl });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, "https://www.autmog.com/robots.txt");
+  const state = await readState(kv);
+  assert.equal(state.disabled, true);
+  assert.equal(state.robots.checked, NOW);
+  assert.equal(state.robots.ok, false);
+  assert.equal(res.results[0].skipped, "robots_disabled");
+});
+
+test("fastTick makes at most 1 feed fetch per watch and sends fixed UA with no cookie", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"] }));
+  const { fetchImpl, calls } = stubFetch(() => new Response(feedBody([1001]), { status: 200 }));
+  await fastTick({ SUBS: kv }, NOW, { fetch: fetchImpl });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, FAST_REGISTRY.autmog.feed);
+  const headers = calls[0].opts.headers || {};
+  assert.equal(headers["User-Agent"], FAST_USER_AGENT);
+  assert.equal(headers.Accept, "application/json");
+  assert.equal(headers.cookie, undefined);
+  assert.equal(headers.Cookie, undefined);
+});
+
+test("fastTick increments rev by 1 on each write", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ rev: 0, avail: [], lastOk: 0 }));
+  let body = feedBody([1001]);
+  const { fetchImpl } = stubFetch(() => new Response(body, { status: 200 }));
+  await fastTick({ SUBS: kv }, NOW, { fetch: fetchImpl });
+  assert.equal((await readState(kv)).rev, 1);
+  body = feedBody([1001, 1002]);
+  await fastTick({ SUBS: kv }, NOW + 60, { fetch: fetchImpl });
+  assert.equal((await readState(kv)).rev, 2);
+  await fastTick({ SUBS: kv }, NOW + 120, { fetch: fetchImpl });
+  assert.equal((await readState(kv)).rev, 2);
 });
