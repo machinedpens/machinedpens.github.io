@@ -20,7 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
 const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
-const STOCK_ASSET_V = "20261214c";
+const STOCK_ASSET_V = "20261214e";
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
@@ -621,6 +621,7 @@ ${about}
   </footer>
   ${upcoming.length ? STATE_SCRIPT : ""}
   ${restocksHtml ? `<script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>` : ""}
+  <script src="/track.js?v=20261214e" defer><\/script>
   <script>
     (function () {
       if (/[?&]still=1\\b/.test(location.search)) return;
@@ -727,6 +728,7 @@ ${itemsHtml}
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   <script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>
+  <script src="/track.js?v=20261214e" defer><\/script>
   <script>
     (function () {
       if (/[?&]still=1\\b/.test(location.search)) return;
