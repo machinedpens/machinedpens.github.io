@@ -940,6 +940,62 @@
       "how": "Shopify full catalog products.json (all pages, country=US). Shopify otherwise serves the catalog for the check machine's country, and Penchetta's non-US markets are almost empty, which would mark every pen sold. Each product variant is an item, in stock when available is true. Only pens from makers on the Maker Map are kept. Knives, balisongs, fidgets, refills and pencils are skipped. Maker comes from the Shopify vendor. Price is in dollars.",
       "short": "PEN",
       "short_label": "PEN"
+    },
+    {
+      "id": "urbanedc",
+      "label": "Urban EDC",
+      "retailer": true,
+      "url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://urbanedc.com/collections/in-stock-pens-pencils/products.json?limit=250",
+        "product_base": "https://urbanedc.com",
+        "user_agent": "MachinedPensStockWatch/1.0 (+https://machinedpens.github.io)"
+      },
+      "exclude": [
+        "pencil",
+        "refill"
+      ],
+      "how": "Shopify collection products.json (one request per check, identified with our own User-Agent): each product variant is an item, in stock when available is true. Only the Pens collection is read, not the whole store. Titles starting with Drop Date are upcoming drops and are tracked like any other listing. Maker comes from the Shopify vendor. Price is in dollars.",
+      "short": "UE",
+      "short_label": "UE"
+    },
+    {
+      "id": "pvk",
+      "label": "PVK",
+      "retailer": true,
+      "url": "https://pvk.com/custom-pens-s/728.htm",
+      "check": {
+        "method": "bigcommerce-category",
+        "url": "https://pvk.com/custom-pens-s/728.htm",
+        "require_category": "Custom Pens",
+        "delay_ms": 1500
+      },
+      "exclude": [
+        "pencil",
+        "refill"
+      ],
+      "how": "BigCommerce Custom Pens category (all pages, scraped with a 1.5 second pause between pages): each product is an item, in stock when its card shows Add to Cart. PVK only lists pens it can sell there, so a pen leaving the category counts as sold out. Only cards in the Custom Pens category are kept. Maker comes from the card's brand. Price is in dollars.",
+      "short": "PVK",
+      "short_label": "PVK"
+    },
+    {
+      "id": "asc",
+      "label": "African Sporting Creations",
+      "retailer": true,
+      "url": "https://www.africansportingcreations.com/assegai-pens.html",
+      "check": {
+        "method": "miva-category-html",
+        "url": "https://www.africansportingcreations.com/assegai-pens.html",
+        "delay_ms": 1000,
+        "max_products": 12
+      },
+      "exclude": [
+        "pen caps"
+      ],
+      "how": "Miva Merchant Assegai Pens category: the category page is read for the pen list, then each pen's own page is read (1 second apart) because the list shows no stock. In stock when the product page has an enabled Add to Cart button; sold out only when the button is missing or disabled and the page says so. Any other page layout is reported as an error instead of guessed. Pen caps are skipped. Maker comes from the listed brand. Price is in dollars.",
+      "short": "ASC",
+      "short_label": "ASC"
     }
   ],
   "stock_now": {
