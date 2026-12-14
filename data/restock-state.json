@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-13T23:30:24.936Z",
+      "checked_at": "2026-12-14T02:15:23.774Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -29,7 +29,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
-          "qty": 13,
+          "qty": 12,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
@@ -96,7 +96,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
-          "qty": 8,
+          "qty": 6,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
@@ -48553,7 +48553,7 @@
     },
     "modern-fuel": {
       "baselined_at": "2026-12-10T15:51:46.283Z",
-      "checked_at": "2026-12-14T00:15:26.823Z",
+      "checked_at": "2026-12-14T02:15:27.957Z",
       "products": {
         "56178552471843": {
           "name": "Titanium Damascus Fountain Pen, Stainless Clip",
@@ -49436,9 +49436,9 @@
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
           "listed_at": "2025-08-29T11:34:52-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49454,9 +49454,9 @@
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
           "listed_at": "2025-08-29T11:34:52-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49472,9 +49472,9 @@
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
           "listed_at": "2025-08-29T11:34:52-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49504,9 +49504,9 @@
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
           "listed_at": "2025-08-29T11:34:52-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49522,9 +49522,9 @@
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
           "listed_at": "2025-08-29T11:34:52-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 59,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49532,7 +49532,7 @@
         "54294227124515": {
           "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Titanium / Grooved",
           "url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 149,
             "currency": "USD"
@@ -49540,10 +49540,6 @@
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
           "listed_at": "2025-08-29T11:34:52-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 12,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
@@ -49558,9 +49554,9 @@
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
           "listed_at": "2025-08-29T11:34:52-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 28,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49576,9 +49572,9 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49608,9 +49604,9 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49668,9 +49664,9 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49686,9 +49682,9 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49704,9 +49700,9 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 59,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49722,9 +49718,9 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 59,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49740,9 +49736,9 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49758,9 +49754,9 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49776,9 +49772,9 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 28,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49794,9 +49790,9 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 28,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -49804,7 +49800,7 @@
         "49111522935075": {
           "name": "Adjustable Bolt Action Pen – Titanium / Grooved / Clip",
           "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 149,
             "currency": "USD"
@@ -49812,17 +49808,13 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 12,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
         "54305004650787": {
           "name": "Adjustable Bolt Action Pen – Titanium / Grooved / Clipless",
           "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 109,
             "currency": "USD"
@@ -49830,10 +49822,6 @@
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
           "listed_at": "2025-03-14T21:59:34-05:00",
-          "qty_checked_at": "2026-12-13T21:01:56.670Z",
-          "qty_ok_at": "2026-12-13T21:01:56.670Z",
-          "qty": 12,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
@@ -50918,9 +50906,9 @@
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
           "listed_at": "2021-04-05T10:36:19-05:00",
-          "qty_checked_at": "2026-12-13T21:31:53.137Z",
-          "qty_ok_at": "2026-12-13T21:31:53.137Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -50936,9 +50924,9 @@
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
           "listed_at": "2021-04-05T10:36:19-05:00",
-          "qty_checked_at": "2026-12-13T21:31:53.137Z",
-          "qty_ok_at": "2026-12-13T21:31:53.137Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 59,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -50954,9 +50942,9 @@
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
           "listed_at": "2021-04-05T10:36:19-05:00",
-          "qty_checked_at": "2026-12-13T21:31:53.137Z",
-          "qty_ok_at": "2026-12-13T21:31:53.137Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 69,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -50972,9 +50960,9 @@
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
           "listed_at": "2021-04-05T10:36:19-05:00",
-          "qty_checked_at": "2026-12-13T21:31:53.137Z",
-          "qty_ok_at": "2026-12-13T21:31:53.137Z",
-          "qty": 14,
+          "qty_checked_at": "2026-12-14T02:16:48.260Z",
+          "qty_ok_at": "2026-12-14T02:16:48.260Z",
+          "qty": 28,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
@@ -50982,7 +50970,7 @@
         "48745861644579": {
           "name": "ADJUSTABLE BOLT ACTION PEN – Titanium / Grooved",
           "url": "https://modernfuel.com/products/the-bolt-action",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 109,
             "currency": "USD"
@@ -50990,10 +50978,6 @@
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
           "listed_at": "2021-04-05T10:36:19-05:00",
-          "qty_checked_at": "2026-12-13T21:31:53.137Z",
-          "qty_ok_at": "2026-12-13T21:31:53.137Z",
-          "qty": 12,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
@@ -62749,7 +62733,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-14T00:15:29.198Z",
+      "checked_at": "2026-12-14T02:15:31.555Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -63008,7 +62992,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-x-kvr-6al-4v-titanium-recessed-body-step-nose-grip-lines-c63000-bronze-mechanism-pilot-g2",
           "available": false,
           "price": {
-            "amount": 262,
+            "amount": 261,
             "currency": "USD"
           },
           "product": "38 Clipless Click Pen x KVR - 6Al-4V Titanium Recessed Body - Step Nose Grip Lines - C63000 Bronze Mechanism - Pilot G2",
@@ -63232,7 +63216,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-step-nose-iso-g2-parker",
           "available": false,
           "price": {
-            "amount": 140,
+            "amount": 139,
             "currency": "USD"
           },
           "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Step Nose  - ISO G2 (Parker)",
@@ -63246,7 +63230,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-pentel-energel",
           "available": false,
           "price": {
-            "amount": 135,
+            "amount": 134,
             "currency": "USD"
           },
           "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Conical Nose  - Pentel EnerGel",
@@ -63596,7 +63580,7 @@
           "url": "https://www.autmog.com/products/36-clipless-click-pen-x-kvr-finishing-anodizing-6al-4v-titanium-464-brass-mechanism-cone-nose-iso-g2-schmidt-9000-parker",
           "available": false,
           "price": {
-            "amount": 140,
+            "amount": 139,
             "currency": "USD"
           },
           "product": "36 Clipless Click Pen x KVR Finishing Anodizing - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - ISO G2 Schmidt 9000 (Parker)",
@@ -63708,7 +63692,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-iso-g2-parker-refill-step-nose-6al-4v-titanium-clip",
           "available": false,
           "price": {
-            "amount": 118,
+            "amount": 117,
             "currency": "USD"
           },
           "product": "36 Click Pen - 6Al-4V Titanium - ISO G2 (Parker) Refill - Step Nose - 6Al-4V Titanium Clip",
@@ -63806,7 +63790,7 @@
           "url": "https://www.autmog.com/products/pre-order-37-click-pen-6al-4v-titanium-round-nose-silicone-nitride-ball-pilot-g2",
           "available": false,
           "price": {
-            "amount": 118,
+            "amount": 117,
             "currency": "USD"
           },
           "product": "*PRE-ORDER* 37 Click Pen - 6Al-4V Titanium - Round Nose - Silicone Nitride Ball - Pilot G2",
@@ -63848,7 +63832,7 @@
           "url": "https://www.autmog.com/products/37-click-pen-6al-4v-titanium-round-nose-silicone-nitride-ball-pilot-g2",
           "available": false,
           "price": {
-            "amount": 118,
+            "amount": 117,
             "currency": "USD"
           },
           "product": "37 Click Pen - 6Al-4V Titanium - Round Nose - Silicone Nitride Ball - Pilot G2",
@@ -63862,7 +63846,7 @@
           "url": "https://www.autmog.com/products/47-click-pen-6al-4v-titanium-conical-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 130,
+            "amount": 129,
             "currency": "USD"
           },
           "product": "47 Click Pen - 6Al-4V Titanium - Conical Nose - Pilot G2",
@@ -63988,7 +63972,7 @@
           "url": "https://www.autmog.com/products/39-click-pen-6al-4v-titanium-round-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 113,
+            "amount": 112,
             "currency": "USD"
           },
           "product": "39 Click Pen - 6Al-4V Titanium - Round Nose - Pilot G2",
@@ -64044,7 +64028,7 @@
           "url": "https://www.autmog.com/products/38-click-pen-6al-4v-titanium-round-nose-pentel-energel",
           "available": false,
           "price": {
-            "amount": 113,
+            "amount": 112,
             "currency": "USD"
           },
           "product": "38 Click Pen - 6Al-4V Titanium - Round Nose - Pentel EnerGel",
@@ -64310,7 +64294,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-464-brass-pentel-energel-0-5mm-needle-nose-clipless-round-nose",
           "available": false,
           "price": {
-            "amount": 57,
+            "amount": 56,
             "currency": "USD"
           },
           "product": "36 Click Pen - 464 Brass - Pentel Energel 0.5mm Needle Nose - Clipless - Round Nose",
@@ -64632,7 +64616,7 @@
           "url": "https://www.autmog.com/products/38-464-brass-pilot-g2-rollerball",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 464 Brass - Pilot G2 (Rollerball)",
@@ -64688,7 +64672,7 @@
           "url": "https://www.autmog.com/products/38-brass-brass-clip-pilot-g2",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 Brass - Brass Clip -  Rollerball (Pilot G2)",
@@ -64744,7 +64728,7 @@
           "url": "https://www.autmog.com/products/38-aluminum-iso-g2-parker-smooth-body-aluminum-clip",
           "available": false,
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "USD"
           },
           "product": "38 Aluminum - ISO G2 (Parker) Smooth Body - Aluminum Clip",
@@ -89137,7 +89121,7 @@
     },
     "mig-shed": {
       "baselined_at": "2026-12-12T06:49:01.318Z",
-      "checked_at": "2026-12-14T00:15:48.330Z",
+      "checked_at": "2026-12-14T02:15:54.051Z",
       "products": {
         "29607965491244": {
           "name": "+61 MIG Bolt Pen (Stainless Steel - Polish with black grooves)",
@@ -89382,7 +89366,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus-gold-plated-hardware-1",
           "available": false,
           "price": {
-            "amount": 267,
+            "amount": 266,
             "currency": "USD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -89396,7 +89380,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus-gold-plated-hardware",
           "available": false,
           "price": {
-            "amount": 267,
+            "amount": 266,
             "currency": "USD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -89410,7 +89394,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus",
           "available": false,
           "price": {
-            "amount": 267,
+            "amount": 266,
             "currency": "USD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -89508,7 +89492,7 @@
           "url": "https://migshed.com.au/products/mig-bolt-pen-stainless-steel-no-clip",
           "available": false,
           "price": {
-            "amount": 134,
+            "amount": 133,
             "currency": "USD"
           },
           "product": "MIG Bolt Pen (Stainless Steel) - Original Prototype Batch",
