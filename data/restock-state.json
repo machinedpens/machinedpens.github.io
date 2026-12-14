@@ -622,7 +622,7 @@
     },
     "focusworks-sideswipe": {
       "baselined_at": "2026-12-10T00:22:42.846Z",
-      "checked_at": "2026-12-14T13:45:24.841Z",
+      "checked_at": "2026-12-14T23:15:23.446Z",
       "products": {
         "51518729420932": {
           "name": "Sideswipe Gen 2 EDC Pen Reverb- Titanium – Stonewashed / Parker / Black Ultem",
@@ -2573,7 +2573,7 @@
         "68367308292228": {
           "name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Energel / Ultem",
           "url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 190,
             "currency": "USD"
@@ -2582,7 +2582,8 @@
           "product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
           "listed_at": "2026-12-04T09:15:12-08:00",
           "first_seen": "2026-12-10T00:22:42.846Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-14T23:15:23.446Z"
         },
         "51258484260996": {
           "name": "Sideswipe Gen 2 EDC Pen P2- Titanium – Raw Titanium / Ultem / Parker",
@@ -45263,7 +45264,7 @@
     },
     "karas-pen-co": {
       "baselined_at": "2026-12-10T15:51:45.561Z",
-      "checked_at": "2026-12-14T21:15:28.742Z",
+      "checked_at": "2026-12-14T23:15:24.869Z",
       "products": {
         "69274951319652": {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -46074,7 +46075,7 @@
         "67694822817892": {
           "name": "Red Modal Pen – Dragonskin - Red / Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46084,15 +46085,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 4,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694815871076": {
           "name": "Red Modal Pen – Dragonskin - Red / Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46102,8 +46101,6 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 2,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
@@ -46124,7 +46121,7 @@
         "67694822883428": {
           "name": "Red Modal Pen – Dragonskin - Red / Schmidt EasyFlow 9000 - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46134,15 +46131,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694822916196": {
           "name": "Red Modal Pen – Fluted - Red / Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46152,15 +46147,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 4,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694822948964": {
           "name": "Red Modal Pen – Fluted - Red / Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46170,15 +46163,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 3,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694822981732": {
           "name": "Red Modal Pen – Fluted - Red / Pilot G2 Refill",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46188,15 +46179,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 4,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694823014500": {
           "name": "Red Modal Pen – Fluted - Red / Schmidt EasyFlow 9000 - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46206,15 +46195,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694823047268": {
           "name": "Red Modal Pen – Mk II (Frag) - Red / Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46224,15 +46211,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 4,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694823080036": {
           "name": "Red Modal Pen – Mk II (Frag) - Red / Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46242,15 +46227,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 2,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694823112804": {
           "name": "Red Modal Pen – Mk II (Frag) - Red / Pilot G2 Refill",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46260,15 +46243,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 2,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694823145572": {
           "name": "Red Modal Pen – Mk II (Frag) - Red / Schmidt EasyFlow 9000 - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46278,15 +46259,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694823178340": {
           "name": "Red Modal Pen – Smooth - Red / Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46296,15 +46275,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 6,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694823211108": {
           "name": "Red Modal Pen – Smooth - Red / Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46314,15 +46291,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 3,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694823243876": {
           "name": "Red Modal Pen – Smooth - Red / Pilot G2 Refill",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46332,15 +46307,13 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 8,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "67694823276644": {
           "name": "Red Modal Pen – Smooth - Red / Schmidt EasyFlow 9000 - Black",
           "url": "https://karaskustoms.com/products/red-modal-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 79,
             "currency": "USD"
@@ -46350,8 +46323,6 @@
           "listed_at": "2026-10-12T13:49:07-07:00",
           "qty_checked_at": "2026-12-14T23:02:22.876Z",
           "qty_ok_at": "2026-12-14T23:02:22.876Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
@@ -47319,7 +47290,7 @@
         "48923328479332": {
           "name": "Red Bolt Pen – Dragonskin - Red / Pilot G2 Refill",
           "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 70,
             "currency": "USD"
@@ -47329,8 +47300,6 @@
           "listed_at": "2026-08-04T09:51:29-07:00",
           "qty_checked_at": "2026-12-14T20:47:15.656Z",
           "qty_ok_at": "2026-12-14T20:47:15.656Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
@@ -47351,7 +47320,7 @@
         "48923330478180": {
           "name": "Red Bolt Pen – Fluted - Red / Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 70,
             "currency": "USD"
@@ -47361,15 +47330,13 @@
           "listed_at": "2026-08-04T09:51:29-07:00",
           "qty_checked_at": "2026-12-14T20:47:15.656Z",
           "qty_ok_at": "2026-12-14T20:47:15.656Z",
-          "qty": 3,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "48923328512100": {
           "name": "Red Bolt Pen – Fluted - Red / Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 70,
             "currency": "USD"
@@ -47379,8 +47346,6 @@
           "listed_at": "2026-08-04T09:51:29-07:00",
           "qty_checked_at": "2026-12-14T20:47:15.656Z",
           "qty_ok_at": "2026-12-14T20:47:15.656Z",
-          "qty": 2,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
@@ -47401,7 +47366,7 @@
         "48923330510948": {
           "name": "Red Bolt Pen – Fluted - Red / Schmidt EasyFlow 9000 - Black",
           "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 70,
             "currency": "USD"
@@ -47411,15 +47376,13 @@
           "listed_at": "2026-08-04T09:51:29-07:00",
           "qty_checked_at": "2026-12-14T20:47:15.656Z",
           "qty_ok_at": "2026-12-14T20:47:15.656Z",
-          "qty": 2,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "48923330543716": {
           "name": "Red Bolt Pen – Mk II (Frag) - Red / Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 70,
             "currency": "USD"
@@ -47429,15 +47392,13 @@
           "listed_at": "2026-08-04T09:51:29-07:00",
           "qty_checked_at": "2026-12-14T20:47:15.656Z",
           "qty_ok_at": "2026-12-14T20:47:15.656Z",
-          "qty": 2,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "48923328577636": {
           "name": "Red Bolt Pen – Mk II (Frag) - Red / Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 70,
             "currency": "USD"
@@ -47447,15 +47408,13 @@
           "listed_at": "2026-08-04T09:51:29-07:00",
           "qty_checked_at": "2026-12-14T20:47:15.656Z",
           "qty_ok_at": "2026-12-14T20:47:15.656Z",
-          "qty": 2,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "48923328610404": {
           "name": "Red Bolt Pen – Mk II (Frag) - Red / Pilot G2 Refill",
           "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 70,
             "currency": "USD"
@@ -47465,15 +47424,13 @@
           "listed_at": "2026-08-04T09:51:29-07:00",
           "qty_checked_at": "2026-12-14T20:47:15.656Z",
           "qty_ok_at": "2026-12-14T20:47:15.656Z",
-          "qty": 3,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "48923330576484": {
           "name": "Red Bolt Pen – Mk II (Frag) - Red / Schmidt EasyFlow 9000 - Black",
           "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 70,
             "currency": "USD"
@@ -47483,15 +47440,13 @@
           "listed_at": "2026-08-04T09:51:29-07:00",
           "qty_checked_at": "2026-12-14T20:47:15.656Z",
           "qty_ok_at": "2026-12-14T20:47:15.656Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
         "48923330609252": {
           "name": "Red Bolt Pen – Smooth - Red / Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 70,
             "currency": "USD"
@@ -47501,8 +47456,6 @@
           "listed_at": "2026-08-04T09:51:29-07:00",
           "qty_checked_at": "2026-12-14T20:47:15.656Z",
           "qty_ok_at": "2026-12-14T20:47:15.656Z",
-          "qty": 5,
-          "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
           "baseline": true
         },
@@ -51154,9 +51107,9 @@
           "product": "Carbon Fiber RFID Blocking Card",
           "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
           "listed_at": "2026-12-13T22:53:39-06:00",
-          "qty_checked_at": "2026-12-14T17:17:01.930Z",
-          "qty_ok_at": "2026-12-14T17:17:01.930Z",
-          "qty": 50,
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
+          "qty": 49,
           "qty_variants": 1,
           "first_seen": "2026-12-14T05:00:33.303Z",
           "in_stock_since": "2026-12-14T04:53:39.000Z"
@@ -51172,9 +51125,9 @@
           "product": "Carbon Fiber RFID Blocking Card",
           "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
           "listed_at": "2026-12-13T22:53:39-06:00",
-          "qty_checked_at": "2026-12-14T17:17:01.930Z",
-          "qty_ok_at": "2026-12-14T17:17:01.930Z",
-          "qty": 25,
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
+          "qty": 24,
           "qty_variants": 1,
           "first_seen": "2026-12-14T05:00:33.303Z",
           "in_stock_since": "2026-12-14T04:53:39.000Z"
@@ -55900,8 +55853,8 @@
           "product": "Clickshift™ \"Skelly 1000\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-1000-custom-titanium-pen-matte",
           "listed_at": "2026-09-28T12:01:05+13:00",
-          "qty_checked_at": "2026-12-14T17:17:01.930Z",
-          "qty_ok_at": "2026-12-14T17:17:01.930Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 85,
           "qty_variants": 1,
           "first_seen": "2026-12-10T21:32:04.740Z",
@@ -55918,8 +55871,8 @@
           "product": "Clickshift™ \"Skelly Helix\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-helix-custom-titanium-pen-matte",
           "listed_at": "2026-09-25T20:26:02+12:00",
-          "qty_checked_at": "2026-12-14T17:17:01.930Z",
-          "qty_ok_at": "2026-12-14T17:17:01.930Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 91,
           "qty_variants": 1,
           "first_seen": "2026-12-10T21:32:04.740Z",
@@ -55936,8 +55889,8 @@
           "product": "Clickshift™ \"Skelly Hex\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-hex-custom-titanium-pen-matte",
           "listed_at": "2026-09-25T20:23:59+12:00",
-          "qty_checked_at": "2026-12-14T17:17:01.930Z",
-          "qty_ok_at": "2026-12-14T17:17:01.930Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 85,
           "qty_variants": 1,
           "first_seen": "2026-12-10T21:32:04.740Z",
@@ -55954,8 +55907,8 @@
           "product": "Clickshift™ \"Skelly Dragon\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-dragon-custom-titanium-pen-matte-1",
           "listed_at": "2026-09-25T20:22:23+12:00",
-          "qty_checked_at": "2026-12-14T17:17:01.930Z",
-          "qty_ok_at": "2026-12-14T17:17:01.930Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 87,
           "qty_variants": 1,
           "first_seen": "2026-12-10T21:32:04.740Z",
@@ -62881,7 +62834,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-14T22:15:29.917Z",
+      "checked_at": "2026-12-14T23:15:30.464Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -63182,7 +63135,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-nickel-aluminum-bronze-round-nose-schmidt-short-rollerball-p8126-refill-copy",
           "available": false,
           "price": {
-            "amount": 165,
+            "amount": 164,
             "currency": "USD"
           },
           "product": "38 Clipless Click Pen - C63000 Nickel Aluminum Bronze Body And Mechanism - 6Al-4V Titanium Button - Round Nose - Schmidt Short Rollerball P8126 Refill",
@@ -63196,7 +63149,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-nickel-aluminum-bronze-round-nose-schmidt-p8126",
           "available": false,
           "price": {
-            "amount": 165,
+            "amount": 164,
             "currency": "USD"
           },
           "product": "38 Clipless Click Pen - C63000 Nickel Aluminum Bronze - Round Nose - Schmidt Short Rollerball P8126 Refill",
@@ -63252,7 +63205,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-c63000-bronze-mechanism-pentel-energel-copy",
           "available": false,
           "price": {
-            "amount": 153,
+            "amount": 152,
             "currency": "USD"
           },
           "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Round Nose Grip Lines - C63000 Bronze Mechanism - Uni-Ball Signo UMR-83",
@@ -63266,7 +63219,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-round-nose-grip-lines-iso-g2-parker",
           "available": false,
           "price": {
-            "amount": 153,
+            "amount": 152,
             "currency": "USD"
           },
           "product": "45 Clipless Click Pen - C63000 Bronze  - Round Nose Grip Lines - ISO G2 (Parker)",
@@ -63420,7 +63373,7 @@
           "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-step-nose-pentel-energel",
           "available": false,
           "price": {
-            "amount": 165,
+            "amount": 164,
             "currency": "USD"
           },
           "product": "40 Click Clipped Pen - 6Al-4V Titanium - Step Nose -  Pentel EnerGel",
@@ -64862,7 +64815,7 @@
           "url": "https://www.autmog.com/products/38-copper-ballpoint-iso-g2-parker-smooth-body-brass-clip",
           "available": false,
           "price": {
-            "amount": 42,
+            "amount": 41,
             "currency": "USD"
           },
           "product": "38 Copper - Ballpoint ISO G2 (Parker) Smooth Body - Brass Clip",
@@ -116445,8 +116398,8 @@
           "product_url": "https://www.dlttrading.com/bestechman-scribe-bronze-black-titanium-with-carabiner-76",
           "listed_at": null,
           "brand": "Bestechman",
-          "qty_checked_at": "2026-12-14T11:16:50.703Z",
-          "qty_ok_at": "2026-12-14T11:16:50.703Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116464,8 +116417,8 @@
           "product_url": "https://www.dlttrading.com/bestechman-scribe-grey-titanium-with-glass-breaker-carabiner-76",
           "listed_at": null,
           "brand": "Bestechman",
-          "qty_checked_at": "2026-12-14T11:16:50.703Z",
-          "qty_ok_at": "2026-12-14T11:16:50.703Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116483,8 +116436,8 @@
           "product_url": "https://www.dlttrading.com/bestechman-scribe-blue-titanium-with-glass-breaker-carabiner-76",
           "listed_at": null,
           "brand": "Bestechman",
-          "qty_checked_at": "2026-12-14T11:16:50.703Z",
-          "qty_ok_at": "2026-12-14T11:16:50.703Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116727,8 +116680,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-switch-standard-dlc-titanium-819",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-14T11:16:50.703Z",
-          "qty_ok_at": "2026-12-14T11:16:50.703Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116746,8 +116699,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-lil-sancho-bolt-action-pen-copper-819",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-14T11:16:50.703Z",
-          "qty_ok_at": "2026-12-14T11:16:50.703Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116784,8 +116737,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-lil-sancho-bolt-action-pen-machined-raw-titanium-819",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-14T11:16:50.703Z",
-          "qty_ok_at": "2026-12-14T11:16:50.703Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116803,8 +116756,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-lil-sancho-bolt-action-pen-dlc-black-titanium--819",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-14T11:16:50.703Z",
-          "qty_ok_at": "2026-12-14T11:16:50.703Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116822,8 +116775,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-lil-sancho-bolt-action-pen-stonewashed-titanium-819",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-14T11:16:50.703Z",
-          "qty_ok_at": "2026-12-14T11:16:50.703Z",
+          "qty_checked_at": "2026-12-14T23:17:04.847Z",
+          "qty_ok_at": "2026-12-14T23:17:04.847Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",

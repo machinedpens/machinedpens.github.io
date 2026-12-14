@@ -1071,8 +1071,8 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-14T13:47:00.071Z",
-      "in_stock": 20,
+      "changed_at": "2026-12-14T23:17:13.180Z",
+      "in_stock": 21,
       "total": 536,
       "items": [
         {
@@ -1264,6 +1264,16 @@
           },
           "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
           "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
+        },
+        {
+          "name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Energel / Ultem",
+          "url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Slim EDC Pen - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium"
         },
         {
           "name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Parker / Ultem",
@@ -1709,8 +1719,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-14T21:02:23.635Z",
-      "in_stock": 101,
+      "changed_at": "2026-12-14T23:17:13.180Z",
+      "in_stock": 77,
       "total": 174,
       "items": [
         {
@@ -2410,294 +2420,6 @@
           "qty_variants": 1
         },
         {
-          "name": "Red Bolt Pen – Dragonskin - Red / Pilot G2 Refill",
-          "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Red Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/red-bolt-pen",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Bolt Pen – Fluted - Red / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Red Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/red-bolt-pen",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Bolt Pen – Fluted - Red / Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Red Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/red-bolt-pen",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Bolt Pen – Fluted - Red / Schmidt EasyFlow 9000 - Black",
-          "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Red Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/red-bolt-pen",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Bolt Pen – Mk II (Frag) - Red / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Red Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/red-bolt-pen",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Bolt Pen – Mk II (Frag) - Red / Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Red Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/red-bolt-pen",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Bolt Pen – Mk II (Frag) - Red / Pilot G2 Refill",
-          "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Red Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/red-bolt-pen",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Bolt Pen – Mk II (Frag) - Red / Schmidt EasyFlow 9000 - Black",
-          "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Red Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/red-bolt-pen",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Bolt Pen – Smooth - Red / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Red Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/red-bolt-pen",
-          "qty": 5,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Dragonskin - Red / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Dragonskin - Red / Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Dragonskin - Red / Schmidt EasyFlow 9000 - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Fluted - Red / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Fluted - Red / Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Fluted - Red / Pilot G2 Refill",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Fluted - Red / Schmidt EasyFlow 9000 - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Mk II (Frag) - Red / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Mk II (Frag) - Red / Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Mk II (Frag) - Red / Pilot G2 Refill",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Mk II (Frag) - Red / Schmidt EasyFlow 9000 - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Smooth - Red / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Smooth - Red / Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Smooth - Red / Pilot G2 Refill",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 8,
-          "qty_variants": 1
-        },
-        {
-          "name": "Red Modal Pen – Smooth - Red / Schmidt EasyFlow 9000 - Black",
-          "url": "https://karaskustoms.com/products/red-modal-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Red Modal Pen",
-          "product_url": "https://karaskustoms.com/products/red-modal-pen",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
           "name": "Satin Olive Bolt Pen – Mk II (Frag) - Olive / Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/olive-bolt-pen",
           "price": {
@@ -3310,7 +3032,7 @@
           },
           "product": "Carbon Fiber RFID Blocking Card",
           "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-          "qty": 50,
+          "qty": 49,
           "qty_variants": 1
         },
         {
@@ -3322,7 +3044,7 @@
           },
           "product": "Carbon Fiber RFID Blocking Card",
           "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-          "qty": 25,
+          "qty": 24,
           "qty_variants": 1
         },
         {
@@ -27290,6 +27012,381 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-focusworks-sideswipe-68367308292228-20261214T231523",
+      "type": "restock",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Energel / Ultem",
+      "product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
+      "detected_at": "2026-12-14T23:15:23.446Z",
+      "price": {
+        "amount": 190,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Slim EDC Pen - Titanium"
+    },
+    {
+      "id": "soldout-karas-pen-co-48923330609252-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Bolt Pen – Smooth - Red / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-bolt-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Bolt Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-48923330576484-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Bolt Pen – Mk II (Frag) - Red / Schmidt EasyFlow 9000 - Black",
+      "product_url": "https://karaskustoms.com/products/red-bolt-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Bolt Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-48923328610404-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Bolt Pen – Mk II (Frag) - Red / Pilot G2 Refill",
+      "product_url": "https://karaskustoms.com/products/red-bolt-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Bolt Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-48923328577636-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Bolt Pen – Mk II (Frag) - Red / Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-bolt-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Bolt Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-48923330543716-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Bolt Pen – Mk II (Frag) - Red / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-bolt-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Bolt Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-48923330510948-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Bolt Pen – Fluted - Red / Schmidt EasyFlow 9000 - Black",
+      "product_url": "https://karaskustoms.com/products/red-bolt-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Bolt Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-48923328512100-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Bolt Pen – Fluted - Red / Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-bolt-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Bolt Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-48923330478180-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Bolt Pen – Fluted - Red / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-bolt-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Bolt Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-48923328479332-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Bolt Pen – Dragonskin - Red / Pilot G2 Refill",
+      "product_url": "https://karaskustoms.com/products/red-bolt-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Bolt Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694823276644-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Smooth - Red / Schmidt EasyFlow 9000 - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694823243876-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Smooth - Red / Pilot G2 Refill",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694823211108-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Smooth - Red / Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694823178340-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Smooth - Red / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694823145572-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Mk II (Frag) - Red / Schmidt EasyFlow 9000 - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694823112804-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Mk II (Frag) - Red / Pilot G2 Refill",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694823080036-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Mk II (Frag) - Red / Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694823047268-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Mk II (Frag) - Red / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694823014500-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Fluted - Red / Schmidt EasyFlow 9000 - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694822981732-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Fluted - Red / Pilot G2 Refill",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694822948964-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Fluted - Red / Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694822916196-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Fluted - Red / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694822883428-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Dragonskin - Red / Schmidt EasyFlow 9000 - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694815871076-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Dragonskin - Red / Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
+    {
+      "id": "soldout-karas-pen-co-67694822817892-20261214T231524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Red Modal Pen – Dragonskin - Red / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/red-modal-pen",
+      "detected_at": "2026-12-14T23:15:24.869Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Red Modal Pen"
+    },
     {
       "id": "restock-urbanedc-44211425280093-20261214T230207",
       "type": "restock",
