@@ -1729,8 +1729,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-14T19:17:02.176Z",
-      "in_stock": 99,
+      "changed_at": "2026-12-14T20:47:26.075Z",
+      "in_stock": 97,
       "total": 174,
       "items": [
         {
@@ -2142,18 +2142,6 @@
           "qty_variants": 1
         },
         {
-          "name": "Creme Caramel Vertex Fountain Pen Day Special Release",
-          "url": "https://karaskustoms.com/products/creme-caramel-vertex-fountain-pen-day-special-release",
-          "price": {
-            "amount": 160,
-            "currency": "USD"
-          },
-          "product": "Creme Caramel Vertex Fountain Pen Day Special Release",
-          "product_url": "https://karaskustoms.com/products/creme-caramel-vertex-fountain-pen-day-special-release",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Aztec Teal",
           "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
           "price": {
@@ -2229,7 +2217,7 @@
           "name": "Grand Prix Bolt BLOWOUT – Dragonskin - Gold",
           "url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
           "price": {
-            "amount": 60,
+            "amount": 55,
             "currency": "USD"
           },
           "product": "Grand Prix Bolt BLOWOUT",
@@ -2241,7 +2229,7 @@
           "name": "Grand Prix Bolt BLOWOUT – Smooth - Gold",
           "url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
           "price": {
-            "amount": 60,
+            "amount": 55,
             "currency": "USD"
           },
           "product": "Grand Prix Bolt BLOWOUT",
@@ -2343,18 +2331,6 @@
           "product": "Neon Pumpkin INK Cerakote Limited Release",
           "product_url": "https://karaskustoms.com/products/neon-pumpkin-ink-fountain-pen-cerakote-release",
           "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Petrified Vertex Special Release",
-          "url": "https://karaskustoms.com/products/petrified-vertex-special-release",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Petrified Vertex Special Release",
-          "product_url": "https://karaskustoms.com/products/petrified-vertex-special-release",
-          "qty": 5,
           "qty_variants": 1
         },
         {
@@ -27315,6 +27291,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-48632612651108-20261214T204524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Petrified Vertex Special Release",
+      "product_url": "https://karaskustoms.com/products/petrified-vertex-special-release",
+      "detected_at": "2026-12-14T20:45:24.955Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Petrified Vertex Special Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-68016702816356-20261214T204524",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Creme Caramel Vertex Fountain Pen Day Special Release",
+      "product_url": "https://karaskustoms.com/products/creme-caramel-vertex-fountain-pen-day-special-release",
+      "detected_at": "2026-12-14T20:45:24.955Z",
+      "price": {
+        "amount": 160,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Creme Caramel Vertex Fountain Pen Day Special Release"
+    },
     {
       "id": "new-arizona-custom-knives-1160841-20261214T203131",
       "type": "new",
