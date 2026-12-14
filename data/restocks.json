@@ -1285,8 +1285,8 @@
       "baselined_at": "2026-12-10T15:51:45.258Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-13T00:15:51.040Z",
-      "in_stock": 43,
+      "changed_at": "2026-12-14T22:32:09.332Z",
+      "in_stock": 41,
       "total": 2652,
       "items": [
         {
@@ -1688,26 +1688,6 @@
           },
           "product": "Titanium Side Click Pen",
           "product_url": "https://tactileturn.com/products/side-click-pen"
-        },
-        {
-          "name": "Titanium Slim Bolt Action Pen – DLC / Short",
-          "url": "https://tactileturn.com/products/slim-bolt-action-pen",
-          "price": {
-            "amount": 199,
-            "currency": "USD"
-          },
-          "product": "Titanium Slim Bolt Action Pen",
-          "product_url": "https://tactileturn.com/products/slim-bolt-action-pen"
-        },
-        {
-          "name": "Titanium Slim Bolt Action Pen – DLC / Standard",
-          "url": "https://tactileturn.com/products/slim-bolt-action-pen",
-          "price": {
-            "amount": 199,
-            "currency": "USD"
-          },
-          "product": "Titanium Slim Bolt Action Pen",
-          "product_url": "https://tactileturn.com/products/slim-bolt-action-pen"
         },
         {
           "name": "Titanium Slim Bolt Action Pen – Machined / Short",
@@ -27328,6 +27308,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-tactile-turn-53793427816816-20261214T223027",
+      "type": "sold_out",
+      "maker_slug": "tactile-turn",
+      "watch_id": "tactile-turn",
+      "product_name": "Titanium Slim Bolt Action Pen – DLC / Short",
+      "product_url": "https://tactileturn.com/products/slim-bolt-action-pen",
+      "detected_at": "2026-12-14T22:30:27.338Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "product": "Titanium Slim Bolt Action Pen"
+    },
+    {
+      "id": "soldout-tactile-turn-53793427784048-20261214T223027",
+      "type": "sold_out",
+      "maker_slug": "tactile-turn",
+      "watch_id": "tactile-turn",
+      "product_name": "Titanium Slim Bolt Action Pen – DLC / Standard",
+      "product_url": "https://tactileturn.com/products/slim-bolt-action-pen",
+      "detected_at": "2026-12-14T22:30:27.338Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "product": "Titanium Slim Bolt Action Pen"
+    },
     {
       "id": "restock-karas-pen-co-50631881687140-20261214T210031",
       "type": "restock",
