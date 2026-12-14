@@ -18,7 +18,7 @@
  */
 
 import { buildPushPayload } from "@block65/webcrypto-web-push";
-import { DEFAULT_CONFIG, validateConfig } from "./tiers.js";
+import { DEFAULT_CONFIG, TIER_NAMES, validateConfig, canonKey, generateKey, validateKeyInput, keyHash, generateSalt, keyState } from "./tiers.js";
 
 const ALLOWED_PUSH_HOSTS = [
   "fcm.googleapis.com",
@@ -189,6 +189,89 @@ async function loadConfig(env) {
   } catch {
     return { config: DEFAULT_CONFIG, source: "default" };
   }
+}
+
+async function readKeys(env) {
+  const raw = await env.SUBS.get("keys");
+  if (raw === null || raw === undefined) return { keys: null, raw: null };
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return { keys: false, raw };
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || parsed.v !== 1) {
+    return { keys: false, raw };
+  }
+  if (!parsed.tiers || typeof parsed.tiers !== "object" || Array.isArray(parsed.tiers)) {
+    return { keys: false, raw };
+  }
+  for (const tier of TIER_NAMES) {
+    const t = parsed.tiers[tier];
+    if (t === null) continue;
+    if (!t || typeof t !== "object" || Array.isArray(t)) return { keys: false, raw };
+    if (!Number.isInteger(t.version) || !Number.isInteger(t.expires)) return { keys: false, raw };
+    if (t.src !== "env" && t.src !== "kv") return { keys: false, raw };
+  }
+  return { keys: parsed, raw };
+}
+
+async function loadKeys(env) {
+  const { keys } = await readKeys(env);
+  return keys === false || keys === null ? null : keys;
+}
+
+async function ensureKeys(env, config, now) {
+  const { keys } = await readKeys(env);
+  if (keys === false) return false;
+  if (keys !== null) return keys;
+  const ttl = config.keyTtlDays.public;
+  const bootstrap = {
+    v: 1,
+    tiers: {
+      public: { src: "env", version: 1, setAt: now, expires: ttl === 0 ? 0 : now + ttl * 86400 },
+      friend: null,
+      admin: null
+    }
+  };
+  await env.SUBS.put("keys", JSON.stringify(bootstrap));
+  return bootstrap;
+}
+
+function keyInfo(t, now) {
+  if (!t) return { set: false, state: "unset", version: null, source: null, setAt: null, expires: null };
+  return {
+    set: true,
+    state: keyState(t, now),
+    version: t.version,
+    source: t.src,
+    setAt: Number.isInteger(t.setAt) ? t.setAt : null,
+    expires: t.expires
+  };
+}
+
+async function keyInUse(env, keys, excludeTier, canon, rawKey) {
+  let inUse = false;
+  for (const other of TIER_NAMES) {
+    if (other === excludeTier) continue;
+    const t = keys.tiers[other];
+    if (!t) continue;
+    if (t.src === "kv") {
+      if (typeof t.salt !== "string" || typeof t.hash !== "string") continue;
+      const h = await keyHash(other, t.salt, canon);
+      if (await constantTimeEquals(h, t.hash)) inUse = true;
+    } else if (t.src === "env" && other === "public" && accessCodeConfigured(env)) {
+      if (await constantTimeEquals(rawKey, env.ACCESS_CODE)) inUse = true;
+      if (await constantTimeEquals(canon, env.ACCESS_CODE)) inUse = true;
+      if (await constantTimeEquals(canon, canonKey(env.ACCESS_CODE))) inUse = true;
+    }
+  }
+  return inUse;
+}
+
+function expiryFor(config, tier, days, now) {
+  const d = days === undefined ? config.keyTtlDays[tier] : days;
+  return d === 0 ? 0 : now + d * 86400;
 }
 
 async function requireAdmin(request, env) {
@@ -631,6 +714,91 @@ export default {
           if (result.error) return json({ error: "invalid config" }, 400);
           await env.SUBS.put("cfg", JSON.stringify(result.config));
           return json({ ok: true, config: result.config });
+        }
+        if (method === "GET" && path === "/admin/keys") {
+          const now = Math.floor(Date.now() / 1000);
+          const { config } = await loadConfig(env);
+          const keys = await ensureKeys(env, config, now);
+          if (keys === false) return json({ error: "keys corrupt" }, 500);
+          return json({
+            ok: true,
+            tiers: {
+              public: keyInfo(keys.tiers.public, now),
+              friend: keyInfo(keys.tiers.friend, now),
+              admin: keyInfo(keys.tiers.admin, now)
+            }
+          });
+        }
+        if (method === "POST" && path === "/admin/keys/rotate") {
+          const text = await request.text();
+          if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413);
+          let body;
+          try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+          if (!body || typeof body !== "object" || Array.isArray(body)) {
+            return json({ error: "invalid tier" }, 400);
+          }
+          const tier = body.tier;
+          if (!TIER_NAMES.includes(tier)) return json({ error: "invalid tier" }, 400);
+          const days = body.days;
+          if (days !== undefined && (!Number.isInteger(days) || days < 0 || days > 365)) {
+            return json({ error: "invalid days" }, 400);
+          }
+          const now = Math.floor(Date.now() / 1000);
+          const { config } = await loadConfig(env);
+          const keys = await ensureKeys(env, config, now);
+          if (keys === false) return json({ error: "keys corrupt" }, 500);
+          let generated = null;
+          let canon = null;
+          for (let attempt = 0; attempt < 3; attempt++) {
+            generated = generateKey();
+            canon = canonKey(generated);
+            if (!(await keyInUse(env, keys, tier, canon, generated))) break;
+          }
+          const salt = generateSalt();
+          const hash = await keyHash(tier, salt, canon);
+          const prev = keys.tiers[tier];
+          const version = (prev && Number.isInteger(prev.version) ? prev.version : 0) + 1;
+          const expires = expiryFor(config, tier, days, now);
+          const next = JSON.parse(JSON.stringify(keys));
+          next.tiers[tier] = { src: "kv", hash, salt, version, setAt: now, expires };
+          await env.SUBS.put("keys", JSON.stringify(next));
+          return json({ ok: true, tier, key: generated, version, expires });
+        }
+        if (method === "POST" && path === "/admin/keys/set") {
+          const text = await request.text();
+          if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413);
+          let body;
+          try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+          if (!body || typeof body !== "object" || Array.isArray(body)) {
+            return json({ error: "invalid tier" }, 400);
+          }
+          const tier = body.tier;
+          if (!TIER_NAMES.includes(tier)) return json({ error: "invalid tier" }, 400);
+          const days = body.days;
+          if (days !== undefined && (!Number.isInteger(days) || days < 0 || days > 365)) {
+            return json({ error: "invalid days" }, 400);
+          }
+          const key = body.key;
+          if (typeof key !== "string" || !validateKeyInput(key)) {
+            return json({ error: "invalid key" }, 400);
+          }
+          const now = Math.floor(Date.now() / 1000);
+          const { config } = await loadConfig(env);
+          const keys = await ensureKeys(env, config, now);
+          if (keys === false) return json({ error: "keys corrupt" }, 500);
+          const canon = canonKey(key);
+          if (await keyInUse(env, keys, tier, canon, key)) {
+            return json({ error: "key in use" }, 409);
+          }
+          const salt = generateSalt();
+          const hash = await keyHash(tier, salt, canon);
+          const prev = keys.tiers[tier];
+          const version = (prev && Number.isInteger(prev.version) ? prev.version : 0) + 1;
+          const expires = expiryFor(config, tier, days, now);
+          const next = JSON.parse(JSON.stringify(keys));
+          next.tiers[tier] = { src: "kv", hash, salt, version, setAt: now, expires };
+          await env.SUBS.put("keys", JSON.stringify(next));
+          return json({ ok: true, tier, version, expires });
         }
         return json({ error: "not found" }, 404);
       }

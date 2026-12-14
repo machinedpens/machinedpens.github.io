@@ -297,3 +297,209 @@ test('corrupt cfg falls back to defaults', async () => {
   assert.equal(res2.status, 200);
   assert.deepEqual(await res2.json(), { ok: true, config: cloneConfig(), source: 'default' });
 });
+
+async function withClock(startSec, fn) {
+  const c = useClock(startSec);
+  clock = c;
+  try {
+    await fn(c);
+  } finally {
+    c.restore();
+    if (clock === c) clock = null;
+  }
+}
+
+test('GET /admin/keys bootstraps public env key once', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const putsBefore = kv.puts;
+    const res = await adminRequest(env, '/admin/keys');
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(kv.puts - putsBefore, 1);
+    assert.deepEqual(body.tiers.public, { set: true, state: 'active', version: 1, source: 'env', setAt: 1700000000, expires: 1700000000 + 2592000 });
+    assert.deepEqual(body.tiers.friend, { set: false, state: 'unset', version: null, source: null, setAt: null, expires: null });
+    assert.deepEqual(body.tiers.admin, { set: false, state: 'unset', version: null, source: null, setAt: null, expires: null });
+    const text = JSON.stringify(body);
+    if (env.ACCESS_CODE) assert.ok(!text.includes(env.ACCESS_CODE));
+    assert.ok(!text.includes('hash'));
+    assert.ok(!text.includes('salt'));
+    const putsAfter = kv.puts;
+    const res2 = await adminRequest(env, '/admin/keys');
+    assert.equal(res2.status, 200);
+    assert.equal(kv.puts, putsAfter);
+  });
+});
+
+test('rotate friend returns formatted key once and stores only hash', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const putsBefore = kv.puts;
+    const res = await adminRequest(env, '/admin/keys/rotate', { method: 'POST', body: { tier: 'friend' } });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(kv.puts - putsBefore, 1);
+    assert.match(body.key, /^([a-km-np-z2-9]{5}-){3}[a-km-np-z2-9]{5}$/);
+    assert.equal(body.tier, 'friend');
+    assert.equal(body.version, 1);
+    assert.equal(body.expires, 1700000000 + 2592000);
+    const stored = JSON.parse(await kv.get('keys'));
+    assert.equal(stored.tiers.friend.src, 'kv');
+    assert.equal(stored.tiers.friend.version, 1);
+    assert.equal(stored.tiers.friend.expires, 1700000000 + 2592000);
+    const dumpText = JSON.stringify(Array.from(kv.dump().entries()));
+    assert.ok(!dumpText.includes(body.key));
+    assert.ok(!dumpText.includes(canonKey(body.key)));
+    const bodyText = JSON.stringify(body);
+    assert.ok(!bodyText.includes(stored.tiers.friend.hash));
+    assert.ok(!bodyText.includes(stored.tiers.friend.salt));
+    const res2 = await adminRequest(env, '/admin/keys/rotate', { method: 'POST', body: { tier: 'friend' } });
+    assert.equal(res2.status, 200);
+    const body2 = await res2.json();
+    assert.equal(body2.version, 2);
+    assert.notEqual(body2.key, body.key);
+  });
+});
+
+test('set admin stores hash, returns no key, rejects bad keys', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const res = await adminRequest(env, '/admin/keys/set', { method: 'POST', body: { tier: 'admin', key: 'AdminChosenKey99!' } });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.key, undefined);
+    assert.equal(body.tier, 'admin');
+    assert.equal(body.version, 1);
+    assert.equal(body.expires, 1700000000 + 2592000);
+    const stored = JSON.parse(await kv.get('keys'));
+    assert.equal(stored.tiers.admin.src, 'kv');
+    const dumpText = JSON.stringify(Array.from(kv.dump().entries()));
+    assert.ok(!dumpText.includes('AdminChosenKey99!'));
+    for (const bad of ['abcdefghijk', 'abcd efghijkl', 'aaaaaaaaaaaa']) {
+      const badRes = await adminRequest(env, '/admin/keys/set', { method: 'POST', body: { tier: 'admin', key: bad } });
+      assert.equal(badRes.status, 400);
+      assert.deepEqual(await badRes.json(), { error: 'invalid key' });
+    }
+  });
+});
+
+test('keys days handling and config ttl', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const zero = await (await adminRequest(env, '/admin/keys/rotate', { method: 'POST', body: { tier: 'friend', days: 0 } })).json();
+    assert.equal(zero.expires, 0);
+    const sevenRes = await adminRequest(env, '/admin/keys/rotate', { method: 'POST', body: { tier: 'friend', days: 7 } });
+    assert.equal(sevenRes.status, 200);
+    assert.equal((await sevenRes.json()).expires, 1700000000 + 604800);
+    for (const badDays of [366, 1.5]) {
+      const badRes = await adminRequest(env, '/admin/keys/rotate', { method: 'POST', body: { tier: 'friend', days: badDays } });
+      assert.equal(badRes.status, 400);
+      assert.deepEqual(await badRes.json(), { error: 'invalid days' });
+    }
+    const cfg = cloneConfig();
+    cfg.keyTtlDays.friend = 0;
+    await kv.put('cfg', JSON.stringify(cfg));
+    const noDays = await (await adminRequest(env, '/admin/keys/rotate', { method: 'POST', body: { tier: 'friend' } })).json();
+    assert.equal(noDays.expires, 0);
+  });
+});
+
+test('rotate restarts clock and leaves other tiers byte-identical', async () => {
+  await withClock(1700000000, async (c) => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    await adminRequest(env, '/admin/keys/set', { method: 'POST', body: { tier: 'admin', key: 'AdminChosenKey99!' } });
+    const before = JSON.parse(await kv.get('keys'));
+    c.advance(10 * 86400);
+    const res = await adminRequest(env, '/admin/keys/rotate', { method: 'POST', body: { tier: 'friend' } });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.expires, 1700000000 + 10 * 86400 + 2592000);
+    const after = JSON.parse(await kv.get('keys'));
+    assert.equal(JSON.stringify(after.tiers.public), JSON.stringify(before.tiers.public));
+    assert.equal(JSON.stringify(after.tiers.admin), JSON.stringify(before.tiers.admin));
+  });
+});
+
+test('set with key in use gives 409 with 0 puts', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    env.ACCESS_CODE = 'EnvAccessCode99!x';
+    await adminRequest(env, '/admin/keys');
+    await adminRequest(env, '/admin/keys/set', { method: 'POST', body: { tier: 'admin', key: 'AdminChosenKey99!' } });
+    const putsBefore = kv.puts;
+    const dup = await adminRequest(env, '/admin/keys/set', { method: 'POST', body: { tier: 'friend', key: 'AdminChosenKey99!' } });
+    assert.equal(dup.status, 409);
+    assert.deepEqual(await dup.json(), { error: 'key in use' });
+    assert.equal(kv.puts, putsBefore);
+    const dupEnv = await adminRequest(env, '/admin/keys/set', { method: 'POST', body: { tier: 'friend', key: 'EnvAccessCode99!x' } });
+    assert.equal(dupEnv.status, 409);
+    assert.deepEqual(await dupEnv.json(), { error: 'key in use' });
+    assert.equal(kv.puts, putsBefore);
+  });
+});
+
+test('rotating public converts env record to kv version 2', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const res = await adminRequest(env, '/admin/keys/rotate', { method: 'POST', body: { tier: 'public' } });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.version, 2);
+    const stored = JSON.parse(await kv.get('keys'));
+    assert.equal(stored.tiers.public.src, 'kv');
+    assert.equal(stored.tiers.public.version, 2);
+    const getRes = await adminRequest(env, '/admin/keys');
+    const getBody = await getRes.json();
+    assert.equal(getBody.tiers.public.source, 'kv');
+    assert.equal(getBody.tiers.public.version, 2);
+    assert.equal(getBody.tiers.public.state, 'active');
+  });
+});
+
+test('keys endpoints require auth, validate tier and days in order, and handle corrupt keys', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const noAuthGet = await adminRequest(env, '/admin/keys', { auth: null });
+    assert.equal(noAuthGet.status, 401);
+    const noAuthRotate = await adminRequest(env, '/admin/keys/rotate', { method: 'POST', auth: null, body: { tier: 'friend' } });
+    assert.equal(noAuthRotate.status, 401);
+    const noAuthSet = await adminRequest(env, '/admin/keys/set', { method: 'POST', auth: null, body: { tier: 'friend', key: 'AdminChosenKey99!' } });
+    assert.equal(noAuthSet.status, 401);
+    await adminRequest(env, '/admin/keys');
+    const badTier = await adminRequest(env, '/admin/keys/rotate', { method: 'POST', body: { tier: 'bogus' } });
+    assert.equal(badTier.status, 400);
+    assert.deepEqual(await badTier.json(), { error: 'invalid tier' });
+    const orderTier = await adminRequest(env, '/admin/keys/set', { method: 'POST', body: { tier: 'bogus', days: 999, key: 'bad' } });
+    assert.deepEqual(await orderTier.json(), { error: 'invalid tier' });
+    const orderDays = await adminRequest(env, '/admin/keys/set', { method: 'POST', body: { tier: 'friend', days: 999, key: 'bad' } });
+    assert.deepEqual(await orderDays.json(), { error: 'invalid days' });
+    await kv.put('keys', 'not json{');
+    const putsBefore = kv.puts;
+    const corruptGet = await adminRequest(env, '/admin/keys');
+    assert.equal(corruptGet.status, 500);
+    assert.deepEqual(await corruptGet.json(), { error: 'keys corrupt' });
+    assert.equal(kv.puts, putsBefore);
+    assert.equal(await kv.get('keys'), 'not json{');
+    const corruptRotate = await adminRequest(env, '/admin/keys/rotate', { method: 'POST', body: { tier: 'friend' } });
+    assert.equal(corruptRotate.status, 500);
+    assert.deepEqual(await corruptRotate.json(), { error: 'keys corrupt' });
+    assert.equal(kv.puts, putsBefore);
+    await kv.put('keys', JSON.stringify({ v: 1, tiers: { public: { src: 'bogus', version: 1, expires: 0 }, friend: null, admin: null } }));
+    const corrupt2 = await adminRequest(env, '/admin/keys');
+    assert.equal(corrupt2.status, 500);
+    assert.deepEqual(await corrupt2.json(), { error: 'keys corrupt' });
+  });
+});
