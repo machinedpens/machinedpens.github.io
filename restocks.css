@@ -223,4 +223,6 @@ html.alerts-open { overflow: hidden; }
 .alerts-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); } .alerts-btn-primary:hover { background: var(--ink); opacity: .9; }
 .alerts-btn-danger { background: none; border-color: transparent; color: var(--accent); margin-left: auto; }
 @media print { .alerts-toggle, .alerts-backdrop, .alerts-sheet { display: none !important; } }
+.sw-checked { cursor: pointer; }
+.sw-checked.refreshing { opacity: 0.7; font-style: italic; }
 
