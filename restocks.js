@@ -4,6 +4,7 @@
   var RESTOCKS_URL = '/data/restocks.json?v=20261210f';
   var MAKERS_URL = '/makers.json?v=20261209g';
   var RECENT_DAYS = 3;
+  var BLIP_MS = 90 * 60000;
   var SHOW_CAP = 10;
   var SHEET_LANDED = 5;
   var SHEET_SOLD = 3;
@@ -20,6 +21,19 @@
   var SMALL_GROUP = 8;    // maker groups with this many models or fewer always start open
   var swState = { q: '', sort: 'default' };
   var openState = {};     // data-key -> true/false: manual open/closed choices (recorded only while no search query)
+
+  if (typeof module === 'object' && module && module.exports) {
+    module.exports = {
+      computeRecentGroups: computeRecentGroups,
+      modelKey: modelKey,
+      modelDisplayTitle: modelDisplayTitle,
+      groupSerialized: groupSerialized,
+      rowHtml: rowHtml,
+      groupedListHtml: groupedListHtml,
+      _setState: function (d, mm) { data = d; makersMap = mm || {}; }
+    };
+    return;
+  }
 
   function norm(s) {
     s = String(s == null ? '' : s).toLowerCase();
@@ -452,12 +466,12 @@
     return name.split(' \u2013 ')[0];
   }
 
-  function recentGroups() {
-    if (!data || !data.restocks) return { landed: [], sold: [] };
-    var cutoff = Date.now() - RECENT_DAYS * 86400000;
+  function computeRecentGroups(d, nowMs) {
+    if (!d || !d.restocks) return { landed: [], sold: [] };
+    var cutoff = nowMs - RECENT_DAYS * 86400000;
 
     // Preview-reversal suppression: drop fast sold_out events that have a later new/restock within 48h
-    var allRestocks = data.restocks;
+    var allRestocks = d.restocks;
     var suppressedKeys = new Set();
     allRestocks.forEach(function (e) {
       if (e.type === 'sold_out' && e.fast === true) {
@@ -477,7 +491,7 @@
       }
     });
 
-    var events = data.restocks.filter(function (e) {
+    var events = d.restocks.filter(function (e) {
       var d = Date.parse(e.detected_at);
       if (isNaN(d) || d < cutoff) return false;
       if (e.type === 'sold_out' && e.fast === true) {
@@ -522,9 +536,9 @@
 
       // Check partial for sold groups: if any stock_now item has this product_url
       var partial = false;
-      if (latestIsSold && data.stock_now) {
-        Object.keys(data.stock_now).forEach(function (watchId) {
-          var snap = data.stock_now[watchId];
+      if (latestIsSold && d.stock_now) {
+        Object.keys(d.stock_now).forEach(function (watchId) {
+          var snap = d.stock_now[watchId];
           var items = Array.isArray(snap.items) ? snap.items : [];
           items.forEach(function (item) {
             if (item.product_url === url) partial = true;
@@ -622,6 +636,8 @@
 
     return { landed: landed, sold: sold };
   }
+
+  function recentGroups() { return computeRecentGroups(data, Date.now()); }
 
   function tagHtml(g, preorder) {
     if (g.kind === 'new') {
@@ -1347,4 +1363,8 @@
   } else {
     init();
   }
+
+  function modelKey(makerSlug, title) { return (makerSlug || '') + '|' + String(title || '').toLowerCase(); }
+  function modelDisplayTitle(title) { return String(title || ''); }
+  function groupSerialized(list) { return list.slice(); }
 })();
