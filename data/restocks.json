@@ -3538,7 +3538,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 6,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -4492,8 +4492,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-13T23:32:02.747Z",
-      "in_stock": 33,
+      "changed_at": "2026-12-14T22:47:15.904Z",
+      "in_stock": 29,
       "total": 563,
       "items": [
         {
@@ -4543,16 +4543,6 @@
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-hex-custom-titanium-pen-matte",
           "qty": 85,
           "qty_variants": 1
-        },
-        {
-          "name": "PL-709-X: Clickshift™ \"Skelly Dragon\"",
-          "url": "https://magnuspens.com/products/pl-709-x-clickshift™-skelly-dragon",
-          "price": {
-            "amount": 477,
-            "currency": "USD"
-          },
-          "product": "PL-709-X: Clickshift™ \"Skelly Dragon\"",
-          "product_url": "https://magnuspens.com/products/pl-709-x-clickshift™-skelly-dragon"
         },
         {
           "name": "PL-712-W: \"Clickshift™ \"Viking\"",
@@ -4683,36 +4673,6 @@
           },
           "product": "PL-755-V:  Clickshift™ \"Small Frag\"",
           "product_url": "https://magnuspens.com/products/pl-755-v-clickshift™-small-frag"
-        },
-        {
-          "name": "PL-756-W: Clickshift™ \"Skelly Helix\"",
-          "url": "https://magnuspens.com/products/pl-756-w-clickshift™-skelly-helix",
-          "price": {
-            "amount": 477,
-            "currency": "USD"
-          },
-          "product": "PL-756-W: Clickshift™ \"Skelly Helix\"",
-          "product_url": "https://magnuspens.com/products/pl-756-w-clickshift™-skelly-helix"
-        },
-        {
-          "name": "PL-757-W: Clickshift™ \"Skelly Helix\"",
-          "url": "https://magnuspens.com/products/pl-757-w-clickshift™-skelly-helix",
-          "price": {
-            "amount": 477,
-            "currency": "USD"
-          },
-          "product": "PL-757-W: Clickshift™ \"Skelly Helix\"",
-          "product_url": "https://magnuspens.com/products/pl-757-w-clickshift™-skelly-helix"
-        },
-        {
-          "name": "PL-759-W: Clickshift™ \"Skelly Hex\"",
-          "url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex",
-          "price": {
-            "amount": 477,
-            "currency": "USD"
-          },
-          "product": "PL-759-W: Clickshift™ \"Skelly Hex\"",
-          "product_url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex"
         },
         {
           "name": "PL-760-X: Clickshift™ \"Suppressor\"",
@@ -27308,6 +27268,66 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-71969701626109-20261214T224529",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-756-W: Clickshift™ \"Skelly Helix\"",
+      "product_url": "https://magnuspens.com/products/pl-756-w-clickshift™-skelly-helix",
+      "detected_at": "2026-12-14T22:45:29.842Z",
+      "price": {
+        "amount": 477,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-756-W: Clickshift™ \"Skelly Helix\""
+    },
+    {
+      "id": "soldout-magnus-pens-71969703952637-20261214T224529",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-757-W: Clickshift™ \"Skelly Helix\"",
+      "product_url": "https://magnuspens.com/products/pl-757-w-clickshift™-skelly-helix",
+      "detected_at": "2026-12-14T22:45:29.842Z",
+      "price": {
+        "amount": 477,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-757-W: Clickshift™ \"Skelly Helix\""
+    },
+    {
+      "id": "soldout-magnus-pens-71969804222717-20261214T224529",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-759-W: Clickshift™ \"Skelly Hex\"",
+      "product_url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex",
+      "detected_at": "2026-12-14T22:45:29.842Z",
+      "price": {
+        "amount": 477,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-759-W: Clickshift™ \"Skelly Hex\""
+    },
+    {
+      "id": "soldout-magnus-pens-72075831083261-20261214T224529",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-709-X: Clickshift™ \"Skelly Dragon\"",
+      "product_url": "https://magnuspens.com/products/pl-709-x-clickshift™-skelly-dragon",
+      "detected_at": "2026-12-14T22:45:29.842Z",
+      "price": {
+        "amount": 477,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-709-X: Clickshift™ \"Skelly Dragon\""
+    },
     {
       "id": "soldout-tactile-turn-53793427816816-20261214T223027",
       "type": "sold_out",

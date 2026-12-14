@@ -51102,8 +51102,8 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-14T16:46:52.322Z",
-          "qty_ok_at": "2026-12-14T16:46:52.322Z",
+          "qty_checked_at": "2026-12-14T22:47:08.346Z",
+          "qty_ok_at": "2026-12-14T22:47:08.346Z",
           "qty": 19,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
@@ -51119,8 +51119,8 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-14T16:46:52.322Z",
-          "qty_ok_at": "2026-12-14T16:46:52.322Z",
+          "qty_checked_at": "2026-12-14T22:47:08.346Z",
+          "qty_ok_at": "2026-12-14T22:47:08.346Z",
           "qty": 132,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
@@ -51136,9 +51136,9 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-14T16:46:52.322Z",
-          "qty_ok_at": "2026-12-14T16:46:52.322Z",
-          "qty": 6,
+          "qty_checked_at": "2026-12-14T22:47:08.346Z",
+          "qty_ok_at": "2026-12-14T22:47:08.346Z",
+          "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z",
           "in_stock_since": "2026-12-14T16:45:26.892Z"
@@ -53739,7 +53739,7 @@
     },
     "magnus-pens": {
       "baselined_at": "2026-12-10T21:32:04.740Z",
-      "checked_at": "2026-12-13T23:30:31.018Z",
+      "checked_at": "2026-12-14T22:45:29.842Z",
       "products": {
         "72280706056445": {
           "name": "PL-753-X: Clickshift™ \"Mort\"",
@@ -54052,7 +54052,7 @@
         "72075831083261": {
           "name": "PL-709-X: Clickshift™ \"Skelly Dragon\"",
           "url": "https://magnuspens.com/products/pl-709-x-clickshift™-skelly-dragon",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 477,
             "currency": "USD"
@@ -54096,7 +54096,7 @@
         "71969804222717": {
           "name": "PL-759-W: Clickshift™ \"Skelly Hex\"",
           "url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 477,
             "currency": "USD"
@@ -54848,7 +54848,7 @@
         "71969703952637": {
           "name": "PL-757-W: Clickshift™ \"Skelly Helix\"",
           "url": "https://magnuspens.com/products/pl-757-w-clickshift™-skelly-helix",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 477,
             "currency": "USD"
@@ -54864,7 +54864,7 @@
         "71969701626109": {
           "name": "PL-756-W: Clickshift™ \"Skelly Helix\"",
           "url": "https://magnuspens.com/products/pl-756-w-clickshift™-skelly-helix",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 477,
             "currency": "USD"
@@ -115964,8 +115964,8 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-mini-dragon-engraved-titanium-618",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "qty_checked_at": "2026-12-14T10:46:52.952Z",
-          "qty_ok_at": "2026-12-14T10:46:52.952Z",
+          "qty_checked_at": "2026-12-14T22:47:08.346Z",
+          "qty_ok_at": "2026-12-14T22:47:08.346Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -115998,8 +115998,8 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tickler-standard-titanium-618",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "qty_checked_at": "2026-12-14T10:46:52.952Z",
-          "qty_ok_at": "2026-12-14T10:46:52.952Z",
+          "qty_checked_at": "2026-12-14T22:47:08.346Z",
+          "qty_ok_at": "2026-12-14T22:47:08.346Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116036,8 +116036,8 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tickler-sterile-titanium-ribbed-top-618",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "qty_checked_at": "2026-12-14T10:46:52.952Z",
-          "qty_ok_at": "2026-12-14T10:46:52.952Z",
+          "qty_checked_at": "2026-12-14T22:47:08.346Z",
+          "qty_ok_at": "2026-12-14T22:47:08.346Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116055,8 +116055,8 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tickler-twisted-flutes-titanium-618",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "qty_checked_at": "2026-12-14T10:46:52.952Z",
-          "qty_ok_at": "2026-12-14T10:46:52.952Z",
+          "qty_checked_at": "2026-12-14T22:47:08.346Z",
+          "qty_ok_at": "2026-12-14T22:47:08.346Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116089,8 +116089,8 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tickler-dragon-engraved-titanium-618",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "qty_checked_at": "2026-12-14T10:46:52.952Z",
-          "qty_ok_at": "2026-12-14T10:46:52.952Z",
+          "qty_checked_at": "2026-12-14T22:47:08.346Z",
+          "qty_ok_at": "2026-12-14T22:47:08.346Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116153,8 +116153,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-sancho-pen-knafs-collab-brass-623",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-14T10:46:52.952Z",
-          "qty_ok_at": "2026-12-14T10:46:52.952Z",
+          "qty_checked_at": "2026-12-14T22:47:08.346Z",
+          "qty_ok_at": "2026-12-14T22:47:08.346Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116191,8 +116191,8 @@
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-aged-titanium-625",
           "listed_at": null,
           "brand": "Griffin Co.",
-          "qty_checked_at": "2026-12-14T10:46:52.952Z",
-          "qty_ok_at": "2026-12-14T10:46:52.952Z",
+          "qty_checked_at": "2026-12-14T22:47:08.346Z",
+          "qty_ok_at": "2026-12-14T22:47:08.346Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -116267,8 +116267,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-short-stonewash-titanium-626",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-14T10:46:52.952Z",
-          "qty_ok_at": "2026-12-14T10:46:52.952Z",
+          "qty_checked_at": "2026-12-14T22:47:08.346Z",
+          "qty_ok_at": "2026-12-14T22:47:08.346Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
