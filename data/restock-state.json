@@ -45263,7 +45263,7 @@
     },
     "karas-pen-co": {
       "baselined_at": "2026-12-10T15:51:45.561Z",
-      "checked_at": "2026-12-14T20:45:24.955Z",
+      "checked_at": "2026-12-14T21:00:31.286Z",
       "products": {
         "69274951319652": {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -46895,7 +46895,7 @@
         "49293555630180": {
           "name": "Brass Bolt – Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/brass-bolt-qb",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 90,
             "currency": "USD"
@@ -46904,7 +46904,12 @@
           "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
           "listed_at": "2026-09-19T08:25:31-07:00",
           "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-14T21:00:31.286Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
+          "qty": 6,
+          "qty_variants": 1
         },
         "49293555662948": {
           "name": "Brass Bolt – Schmidt EasyFlow 9000 - Black",
@@ -46923,7 +46928,7 @@
         "49293555695716": {
           "name": "Brass Bolt – Pilot G2 Refill",
           "url": "https://karaskustoms.com/products/brass-bolt-qb",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 90,
             "currency": "USD"
@@ -46932,7 +46937,12 @@
           "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
           "listed_at": "2026-09-19T08:25:31-07:00",
           "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-14T21:00:31.286Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
+          "qty": 6,
+          "qty_variants": 1
         },
         "49267096027236": {
           "name": "Ranger Vertex Cerakote Release",
@@ -47887,7 +47897,7 @@
         "50631881621604": {
           "name": "Copper Bolt – Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/copper-bolt-qb",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 120,
             "currency": "USD"
@@ -47896,7 +47906,12 @@
           "product_url": "https://karaskustoms.com/products/copper-bolt-qb",
           "listed_at": "2026-04-23T14:17:06-07:00",
           "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-14T21:00:31.286Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
+          "qty": 5,
+          "qty_variants": 1
         },
         "50631881654372": {
           "name": "Copper Bolt – Schmidt EasyFlow 9000 - Black",
@@ -47915,7 +47930,7 @@
         "50631881687140": {
           "name": "Copper Bolt – Pilot G2 Refill",
           "url": "https://karaskustoms.com/products/copper-bolt-qb",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 120,
             "currency": "USD"
@@ -47924,7 +47939,12 @@
           "product_url": "https://karaskustoms.com/products/copper-bolt-qb",
           "listed_at": "2026-04-23T14:17:06-07:00",
           "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-14T21:00:31.286Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
+          "qty": 6,
+          "qty_variants": 1
         },
         "49267059064932": {
           "name": "Ranger Galaxie XL Cerakote Release",
@@ -93538,8 +93558,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-superconductor-dragon-w-damasteel-bolt-cptn-axel-collab/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -93557,8 +93577,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-damasteel-spiral-fluted-w-fap-cap-cptn-axel-collab/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -93576,8 +93596,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-marsh-logo-engraved/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -93595,8 +93615,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -93614,8 +93634,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear-z5kr/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -93633,8 +93653,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear-jg0o/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -93652,8 +93672,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear-0pn0/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -93671,8 +93691,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-mokume-engraved-wkc2/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -114029,8 +114049,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-bolt-action-marker-machined-raw-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -114048,8 +114068,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-bolt-action-marker-dlc-black-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -114082,8 +114102,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-usa-ti-pocket-pro-pen-stonewashed-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -114101,8 +114121,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-dual-side-click-pen-black-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -114279,8 +114299,8 @@
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-satin-brass",
           "listed_at": null,
           "brand": "Griffin Co.",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -114374,8 +114394,8 @@
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-orange-peel-oil-slick-zirc",
           "listed_at": null,
           "brand": "Griffin Co.",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -114626,8 +114646,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-custom-209-parker-full-straight-flute-right-hand-double-lock-midnight-bronze-cerakote",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -114660,8 +114680,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-custom-210-pilot-g2-full-size-full-straight-flute-right-hand-single-lock-midnight-bronze-cerakote",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-14T09:01:53.171Z",
-          "qty_ok_at": "2026-12-14T09:01:53.171Z",
+          "qty_checked_at": "2026-12-14T21:02:14.431Z",
+          "qty_ok_at": "2026-12-14T21:02:14.431Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -122826,7 +122846,7 @@
     },
     "arizona-custom-knives": {
       "baselined_at": "2026-12-13T04:43:59.097Z",
-      "checked_at": "2026-12-14T20:31:31.166Z",
+      "checked_at": "2026-12-14T21:01:33.204Z",
       "products": {
         "1061657": {
           "name": "Engraved Clip Pen",
@@ -123536,7 +123556,7 @@
         "1160839": {
           "name": "Mini Tibolt AFK w/ Engraved Top TiNyBolt",
           "url": "https://www.arizonacustomknives.com/products/1160839/",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 495,
             "currency": "USD"
@@ -123545,8 +123565,7 @@
           "product_url": "https://www.arizonacustomknives.com/products/1160839/",
           "listed_at": null,
           "brand": "Fellhoelter, Brian",
-          "first_seen": "2026-12-14T20:31:31.166Z",
-          "in_stock_since": "2026-12-14T20:31:31.166Z"
+          "first_seen": "2026-12-14T20:31:31.166Z"
         },
         "1160841": {
           "name": "Quick-Release Cap Keychain",
