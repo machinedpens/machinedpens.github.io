@@ -64,6 +64,13 @@ self.addEventListener('notificationclick', function(event) {
     target = new URL('/stock-watch/', self.location.origin);
   }
 
+  // Tag click-throughs from our own pages so the page can count "opened from alert".
+  if (target.origin === self.location.origin) {
+    target.searchParams.set('src', 'push');
+    var nTag = event.notification.tag || '';
+    if (nTag.indexOf('maker-') === 0) target.searchParams.set('maker', nTag.slice(6));
+  }
+
   var isSameOrigin = target.origin === self.location.origin;
 
   event.waitUntil((async function() {

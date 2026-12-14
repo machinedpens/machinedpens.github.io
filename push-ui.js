@@ -7,6 +7,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
   var FAV_KEY = "machinedpens-maker-map-favorites";
   var PREFS_KEY = "machinedpens-push-prefs";
   var ACCESS_CODE_KEY = "machinedpens-push-access-code";
+  function mpTrack(p, t) { try { if (window.MPTrack) window.MPTrack.track(p, t); } catch (e) {} }
   var FAV_MAX = 5;
   var RETAILER_ONLY = [
     "blackside-customs",
@@ -853,6 +854,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         }
         var makerText = selectedMakers.length === 1 ? "1 maker" : selectedMakers.length + " makers";
         statusP.textContent = "Alerts are on for " + makerText + ".";
+        mpTrack("push-on", "Alerts turned on");
         updateBell();
       })
       .catch(function (err) {
@@ -862,6 +864,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
           updateBell();
         }
         if (err.accessError === "bad_access_code") {
+          mpTrack("push-bad-code", "Wrong access code");
           promptForAccessCode(statusP, accessFailureMessage("bad_access_code"), code);
           return;
         }
@@ -913,6 +916,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         if (!result.ok) {
           if (result.error === "bad_access_code") {
             // Keep the browser subscription. The server still has the previous makers.
+            mpTrack("push-bad-code", "Wrong access code");
             promptForAccessCode(statusP, accessFailureMessage("bad_access_code"), code);
             return;
           }
@@ -938,6 +942,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
           if (body) decideAndRender(statusP, body);
         }
         statusP.textContent = "Saved.";
+        mpTrack("push-save/" + selectedMakers.length, "Alert picks saved");
       })
       .catch(function (err) {
         showFormError(statusP, "Couldn't save: " + err.message, false);
@@ -1016,6 +1021,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
           }
         }
         statusP.textContent = "Alerts are off.";
+        mpTrack("push-off", "Alerts turned off");
         updateBell();
       })
       .catch(function (err) {
