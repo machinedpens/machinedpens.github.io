@@ -756,9 +756,12 @@ async function main() {
           const brandMatch = card.match(/<article[^>]*data-product-brand="([^"]*)"/i);
           const brand = brandMatch ? decodeEntities(brandMatch[1]).trim() : '';
 
-          // Extract button text from element with class containing 'card-figcaption-button'
-          const buttonMatch = card.match(/class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/i);
-          const buttonText = buttonMatch ? decodeEntities(buttonMatch[1].replace(/<[^>]+>/g, '').trim()) : '';
+          // Collect ALL card-figcaption-button elements (PVK has "Quick view" + "Add to Cart"),
+          // drop "Quick view", and join the rest. A single-button card gives the same text as before.
+          const buttonTexts = [...card.matchAll(/class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/gi)]
+            .map(m => decodeEntities(m[1].replace(/<[^>]+>/g, '').trim()))
+            .filter(t => t && !/quick view/i.test(t));
+          const buttonText = buttonTexts.join(' ');
           let available;
           if (/add to cart|choose options|pre-?order/i.test(buttonText)) {
             available = true;
