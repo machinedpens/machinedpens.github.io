@@ -13011,8 +13011,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-14T16:46:56.719Z",
-      "in_stock": 201,
+      "changed_at": "2026-12-14T17:17:21.605Z",
+      "in_stock": 200,
       "total": 202,
       "items": [
         {
@@ -14378,19 +14378,6 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-anarchy-w-rings/",
           "maker": "fellhoelter",
           "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings",
-          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-celtic-w-rings/",
-          "price": {
-            "amount": 520,
-            "currency": "USD"
-          },
-          "product": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings",
-          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-celtic-w-rings/",
-          "maker": "fellhoelter",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -26109,6 +26096,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-monkey-edge-49554-20261214T171608",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings",
+      "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-celtic-w-rings/",
+      "detected_at": "2026-12-14T17:16:08.592Z",
+      "price": {
+        "amount": 520,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings"
+    },
     {
       "id": "restock-modern-fuel-56363412914467-20261214T164526",
       "type": "restock",
