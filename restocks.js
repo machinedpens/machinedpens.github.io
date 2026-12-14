@@ -442,9 +442,18 @@
     var title = lastCheckedIso ? new Date(lastCheckedIso).toLocaleString() : '';
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', 'Tap to refresh');
+      if (isRefreshing) {
+        el.textContent = 'Refreshing…';
+        el.classList.add('refreshing');
+        continue;
+      }
       el.textContent = text;
       if (title) el.setAttribute('title', title);
       if (el.tagName === 'TIME') el.setAttribute('datetime', lastCheckedIso || '');
+      el.classList.remove('refreshing');
     }
   }
 
@@ -1080,6 +1089,50 @@
   var lastCheckedIso = null;
   var lastCheckedDone = false;
 
+  var lastFetchTime = 0;
+  var isRefreshing = false;
+  var REFRESH_STALE_MS = 90000;   // 90s
+  var PERIODIC_MS = 300000;       // 5min
+  var initialLoadStarted = false; // prevents duplicate fetch on visibilityreturn
+
+  function fetchStockData(force) {
+    if (isRefreshing) return;
+    if (!force && Date.now() - lastFetchTime <= REFRESH_STALE_MS) return;
+    isRefreshing = true;
+    lastFetchTime = Date.now();
+    var targets = document.querySelectorAll('[data-sw-checked]');
+    for (var i = 0; i < targets.length; i++) {
+      targets[i].textContent = 'Refreshing…';
+      targets[i].classList.add('refreshing');
+    }
+    var url = RESTOCKS_URL + '&t=' + Date.now();
+    fetch(url, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        data = json;
+        lastFetchTime = Date.now();
+        loaded = true;
+        render();
+        isRefreshing = false;
+        updateLastCheckedElements();
+      })
+      .catch(function (err) {
+        console.error('Stock refresh failed:', err);
+        isRefreshing = false;
+        applyLastChecked();
+      });
+  }
+
+  function checkAndRefresh() {
+    if (isRefreshing) return;
+    if (document.visibilityState !== 'visible') return;
+    if (!initialLoadStarted) return;
+    if (Date.now() - lastFetchTime > REFRESH_STALE_MS) fetchStockData(false);
+  }
+
   function setRestocksOpen(open) {
     if (!toggle) return; // only on homepage where toggle exists
 
@@ -1412,12 +1465,15 @@
     }
 
     promise.then(function () {
+      lastFetchTime = Date.now();
+      initialLoadStarted = true;
       return fetch(RESTOCKS_URL);
     })
     .then(function (res) { return res.json(); })
     .then(function (restocksData) {
       data = restocksData;
       loaded = true;
+      lastFetchTime = Date.now();
       scrollToHashSoon();
       render();
     })
@@ -1430,6 +1486,22 @@
       updateLastCheckedElements();
       setInterval(updateLastCheckedElements, 60000);
     }
+
+    document.addEventListener('visibilitychange', checkAndRefresh);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) checkAndRefresh(); });
+    setInterval(checkAndRefresh, PERIODIC_MS);
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var target = e.target.closest('[data-sw-checked]');
+      if (target) fetchStockData(true);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!e.target.closest) return;
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-sw-checked]')) {
+        e.preventDefault(); fetchStockData(true);
+      }
+    });
 
     // Favorites toggle handler (page mode)
     var favToggle = document.getElementById('sw-fav-toggle');
