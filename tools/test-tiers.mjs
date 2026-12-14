@@ -823,3 +823,101 @@ test('subscribe legacy record without tier/kver writes only sub record', async (
     assert.deepEqual(JSON.parse(await kv.get('idx:lmaker-1')), [[id, 0]]);
   });
 });
+
+test('GET /admin/stats counts per tier, retailers, total, and leaks no ids/endpoints', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const friend = await rotateKey(env, 'friend');
+    const admin = await rotateKey(env, 'admin');
+    const pubEndpoint = endpointFor('stats-public');
+    const friendEndpoint = endpointFor('stats-friend');
+    const adminEndpoint = endpointFor('stats-admin');
+    const pubRes = await subscribeRequest(env, { endpoint: pubEndpoint, makers: ['alpha-maker', 'beta-maker'], retailers: true, accessCode: env.ACCESS_CODE });
+    assert.equal(pubRes.status, 200);
+    const pubBody = await pubRes.json();
+    const friendRes = await subscribeRequest(env, { endpoint: friendEndpoint, makers: ['alpha-maker'], retailers: false, accessCode: friend.key });
+    assert.equal(friendRes.status, 200);
+    const friendBody = await friendRes.json();
+    const adminRes = await subscribeRequest(env, { endpoint: adminEndpoint, makers: ['alpha-maker', 'beta-maker'], retailers: false, accessCode: admin.key });
+    assert.equal(adminRes.status, 200);
+    const adminBody = await adminRes.json();
+    const res = await adminRequest(env, '/admin/stats');
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.next_cursor, null);
+    assert.equal(body.total_subscriptions, 3);
+    assert.deepEqual(body.makers, [
+      { maker: 'alpha-maker', subscribers: 3, retailers: 1, byTier: { public: 1, friend: 1, admin: 1 } },
+      { maker: 'beta-maker', subscribers: 2, retailers: 1, byTier: { public: 1, friend: 0, admin: 1 } },
+    ]);
+    const text = JSON.stringify(body);
+    for (const secret of [pubBody.id, friendBody.id, adminBody.id, pubEndpoint, friendEndpoint, adminEndpoint]) {
+      assert.ok(!text.includes(secret));
+    }
+    assert.ok(!text.includes('fcm.googleapis.com'));
+  });
+});
+
+test('GET /admin/stats legacy entries count as public and route requires auth', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const endpoint = endpointFor('stats-legacy');
+    const id = await subIdFor(endpoint);
+    await kv.put(`sub:${id}`, JSON.stringify({
+      id,
+      endpoint,
+      keys: { p256dh: 'test-p256dh-key', auth: 'test-auth-key' },
+      makers: ['legacy-maker'],
+      retailers: true,
+      created: 1700000000,
+      updated: 1700000000,
+      last_test: 0,
+    }));
+    await kv.put('idx:legacy-maker', JSON.stringify([[id, 1]]));
+    const noAuth = await adminRequest(env, '/admin/stats', { auth: null });
+    assert.equal(noAuth.status, 401);
+    assert.deepEqual(await noAuth.json(), { error: 'unauthorized' });
+    const res = await adminRequest(env, '/admin/stats');
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.deepEqual(body.makers, [
+      { maker: 'legacy-maker', subscribers: 1, retailers: 1, byTier: { public: 1, friend: 0, admin: 0 } },
+    ]);
+    assert.equal(body.total_subscriptions, 1);
+    assert.equal(body.next_cursor, null);
+    const text = JSON.stringify(body);
+    assert.ok(!text.includes(id));
+    assert.ok(!text.includes(endpoint));
+  });
+});
+
+test('GET /admin/stats paginates at 40 and total_subscriptions only on first page', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    for (let i = 0; i < 45; i++) {
+      const maker = `page-maker-${String(i).padStart(2, '0')}`;
+      await kv.put(`idx:${maker}`, JSON.stringify([['someid' + i, 0, 'p']]));
+    }
+    const first = await adminRequest(env, '/admin/stats');
+    assert.equal(first.status, 200);
+    const firstBody = await first.json();
+    assert.equal(firstBody.makers.length, 40);
+    assert.equal(firstBody.makers[0].maker, 'page-maker-00');
+    assert.equal(firstBody.makers[39].maker, 'page-maker-39');
+    assert.ok(firstBody.next_cursor !== null && firstBody.next_cursor !== undefined);
+    assert.equal(firstBody.total_subscriptions, 0);
+    const second = await adminRequest(env, `/admin/stats?cursor=${encodeURIComponent(firstBody.next_cursor)}`);
+    assert.equal(second.status, 200);
+    const secondBody = await second.json();
+    assert.equal(secondBody.makers.length, 5);
+    assert.equal(secondBody.makers[0].maker, 'page-maker-40');
+    assert.equal(secondBody.makers[4].maker, 'page-maker-44');
+    assert.equal(secondBody.next_cursor, null);
+    assert.equal(secondBody.total_subscriptions, null);
+  });
+});

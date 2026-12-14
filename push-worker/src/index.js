@@ -863,6 +863,43 @@ export default {
           await env.SUBS.put("keys", JSON.stringify(next));
           return json({ ok: true, tier, version, expires });
         }
+        if (method === "GET" && path === "/admin/stats") {
+          const cursorParam = url.searchParams.get("cursor");
+          let totalSubscriptions = null;
+          if (!cursorParam) {
+            totalSubscriptions = 0;
+            let subCursor;
+            for (;;) {
+              const subPage = await env.SUBS.list({ prefix: "sub:", limit: 1000, cursor: subCursor });
+              totalSubscriptions += subPage.keys.length;
+              if (subPage.list_complete) break;
+              subCursor = subPage.cursor;
+              if (!subCursor) break;
+            }
+          }
+          const idxPage = await env.SUBS.list({ prefix: "idx:", limit: 40, cursor: cursorParam || undefined });
+          const makers = [];
+          for (const keyObj of idxPage.keys) {
+            const maker = keyObj.name.slice(4);
+            const arr = await readIndex(env, maker);
+            const byTier = { public: 0, friend: 0, admin: 0 };
+            let retailers = 0;
+            for (const entry of arr) {
+              const parsed = parseIndexEntry(entry);
+              if (parsed.r) retailers++;
+              if (parsed.t === "f") byTier.friend++;
+              else if (parsed.t === "a") byTier.admin++;
+              else byTier.public++;
+            }
+            makers.push({ maker, subscribers: arr.length, retailers, byTier });
+          }
+          return json({
+            ok: true,
+            makers,
+            next_cursor: idxPage.list_complete ? null : idxPage.cursor,
+            total_subscriptions: totalSubscriptions
+          });
+        }
         return json({ error: "not found" }, 404);
       }
 
