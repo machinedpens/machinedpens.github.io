@@ -427,7 +427,9 @@ async function main() {
         if (page > 1) await sleep(400);
         let pageJson;
         try {
-          pageJson = await fetchWithTimeout(pageUrl.toString());
+          pageJson = await fetchWithTimeout(pageUrl.toString(), watch.check.user_agent
+            ? { headers: { 'User-Agent': String(watch.check.user_agent), 'Accept': 'application/json' } }
+            : {});
         } catch (e) {
           fetchError = e;
           break;
