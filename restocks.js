@@ -442,9 +442,18 @@
     var title = lastCheckedIso ? new Date(lastCheckedIso).toLocaleString() : '';
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', 'Tap to refresh');
+      if (isRefreshing) {
+        el.textContent = 'Refreshing…';
+        el.classList.add('refreshing');
+        continue;
+      }
       el.textContent = text;
       if (title) el.setAttribute('title', title);
       if (el.tagName === 'TIME') el.setAttribute('datetime', lastCheckedIso || '');
+      el.classList.remove('refreshing');
     }
   }
 
