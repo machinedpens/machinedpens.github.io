@@ -1,6 +1,15 @@
 {
   "_comment": "Normalized retailer brand/title-prefix -> Maker Map slug. null = reviewed, not on the map. Missing = unreviewed (logged by tools/check-restocks.mjs). Normalization: lowercase, strip accents, & -> and, non-alphanumerics -> single space.",
   "aliases": {
+    "magnusx": "magnus-pens",
+    "mig": "mig-shed",
+    "blank forces": null,
+    "novel carry": null,
+    "tactile": "tactile-turn",
+    "mecarmy gear": null,
+    "tactical geek": null,
+    "enrique pena": null,
+    "arno bernard": "arno-bernard-pens",
     "aerocrafted": "aerocrafted",
     "ajoto": "ajoto",
     "araki f machine": "araki-f-machine",
