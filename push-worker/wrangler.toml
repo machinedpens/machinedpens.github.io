@@ -13,3 +13,6 @@ id = "c9d7eb7c148346cf9459cb19c375c86e"
 # VAPID_PRIVATE     - base64url private key from `web-push generate-vapid-keys`
 # VAPID_SUBJECT     - mailto: or https: URL (e.g. mailto:you@example.com)
 # NOTIFY_SECRET     - shared secret for server-to-server /notify endpoint
+# ACCESS_CODE       - shared password required on POST /subscribe (sign-up and updates).
+#                     If unset, subscribe fails closed. Rotating it does not delete
+#                     existing subscriptions; they keep receiving /notify alerts.

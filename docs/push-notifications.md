@@ -2,7 +2,7 @@
 
 This doc hands off the **per-maker Web Push** work for [Stock Watch](https://machinedpens.github.io/stock-watch/) to another coding agent. It covers the goal, how the system is built, where it stands today, the exact go-live steps, free-tier limits, known decisions, and the rules for working in this repo alongside another AI.
 
-**Status in one line:** the Worker is deployed at `https://stock-watch-push.machinedpens.workers.dev`, and `PUSH_WORKER_URL` in `push-ui.js` points there, so a visitor can subscribe. GitHub Actions still cannot send alerts until the secrets `PUSH_NOTIFY_URL` (that same base URL, no `/notify`) and `PUSH_NOTIFY_SECRET` (the Worker's `NOTIFY_SECRET`) are set. Real push delivery to a real device has **not** been tested.
+**Status in one line:** the Worker is deployed at `https://stock-watch-push.machinedpens.workers.dev`, and `PUSH_WORKER_URL` in `push-ui.js` points there. New sign-ups and maker-list updates require the shared `ACCESS_CODE` secret (`npx wrangler secret put ACCESS_CODE`). Until that secret is set, `POST /subscribe` fails closed and nobody new can sign up. Subscriptions already stored in KV keep receiving alerts either way. GitHub Actions still cannot send alerts until the secrets `PUSH_NOTIFY_URL` (that same base URL, no `/notify`) and `PUSH_NOTIFY_SECRET` (the Worker's `NOTIFY_SECRET`) are set. Real push delivery to a real device has **not** been tested.
 
 This doc contains no secret values. Never put any in the repo.
 
@@ -10,14 +10,15 @@ This doc contains no secret values. Never put any in the repo.
 
 ## 1. Goal and UX
 
-- **Goal:** **any visitor** can pick their favourite makers and get a push notification when a new pen from one of those makers drops or restocks. That includes pens from the maker's own shop and retailer drops of that maker. There are no accounts, no email and no login, and running costs must stay at **$0/month**.
+- **Goal:** a visitor with the shared access code can pick their favourite makers and get a push notification when a new pen from one of those makers drops or restocks. That includes pens from the maker's own shop and retailer drops of that maker. There are no accounts, no email and no per-person login. The access code is one shared password, and running costs must stay at **$0/month**.
 - **Where:** `/stock-watch/`. A **🔔 bell button** sits in the page header, next to the theme picker. It is deliberately **not** in the sticky mobile toolbar, which is already about 151px tall.
 - **iOS:** Web Push on iPhone/iPad only works for a site **added to the Home Screen** and opened from there (iOS 16.4 or later). In iOS Safari *outside* the Home Screen app, the bell opens a 2-step guide: "Tap the Share button in Safari, then Add to Home Screen" → "Open Stock Watch from your Home Screen and tap the bell to turn on alerts."
 - **Inside the Home Screen app, and on Android/desktop:**
   - Searchable checklist of all 62 Maker Map makers. It is pre-checked from the site's existing favourites (`localStorage["machinedpens-maker-map-favorites"]`). Makers that are only sold through retailers carry a "via retailers" hint.
   - "Notify me on retailer drops too" checkbox, **on by default**.
-  - **"Turn on alerts"** button. It asks for notification permission from the tap itself, which browsers require.
-  - Once subscribed: **Save**, **Send test alert** and **Turn off alerts**. Saving also syncs the picks back to the favourites list (see §6 for the 5-favourite cap).
+  - An **Access code** password field, with the note "Alerts are for subscribers — enter the access code." It sits above **Turn on alerts**. After a successful sign-up the code is saved in `localStorage` (`machinedpens-push-access-code`) so later maker changes are not asked again. A wrong code shows "That access code isn't right" and drops the browser push subscription that the server refused. If the server later rejects a saved code (the secret was rotated), the site forgets it and shows the field again. The existing browser subscription is kept in that case, because the Worker still has the old maker list.
+  - **"Turn on alerts"** button. It asks for notification permission from the tap itself, which browsers require. The access code is read before that prompt.
+  - Once subscribed: **Save**, **Send test alert** and **Turn off alerts**. Saving also syncs the picks back to the favourites list (see §6 for the 5-favourite cap). Save sends the stored access code.
   - If notifications are blocked, a clear message says so.
 - **When the push server isn't deployed yet** (`PUSH_WORKER_URL` empty): the picker still works and picks are saved locally. Tapping "Turn on alerts" shows "Push server deploying soon…" instead of crashing.
 
@@ -46,27 +47,28 @@ Browser on machinedpens.github.io/stock-watch/:
 | `manifest.json` | `name` "Maker Map – Stock Watch", `short_name` "Stock Watch", `start_url` `/stock-watch/`, `scope` `/`, `display` `standalone`, theme/background `#f5ecdc`, icons incl. maskable. |
 | `sw.js` (site root) | Service worker that handles **only** `push` (always shows a notification, as iOS requires) and `notificationclick`. A same-origin target navigates/focuses an existing tab; an external product URL opens a new window. **No `fetch` handler and no caching**, so the site's `?v=` cache-busting keeps working. |
 | `icons/` | `icon-192.png`, `icon-512.png`, `icon-192-maskable.png`, `apple-touch-icon.png` (180×180). |
-| `push-ui.js` | Bell, sheet and subscribe flow. `PUSH_WORKER_URL` is the single top-level constant at the top of the file (`https://stock-watch-push.machinedpens.workers.dev`). Stores `machinedpens-push-prefs` = `{makers, retailers, synced}` and re-syncs its subscription with the Worker at most once a day. |
-| `stock-watch/index.html` | Adds the manifest and apple-touch-icon links, the PWA meta tags, the header bell (`#alerts-toggle`) and `<script src="/push-ui.js?v=20261213e">`. |
+| `push-ui.js` | Bell, sheet and subscribe flow. `PUSH_WORKER_URL` is the single top-level constant at the top of the file (`https://stock-watch-push.machinedpens.workers.dev`). Stores `machinedpens-push-prefs` = `{makers, retailers, synced}` and `machinedpens-push-access-code` (the shared code, after the Worker accepts it). Re-syncs its subscription with the Worker at most once a day, and skips that call when no code is saved. A `bad_access_code` response clears the saved code. |
+| `stock-watch/index.html` | Adds the manifest and apple-touch-icon links, the PWA meta tags, the header bell (`#alerts-toggle`) and `<script src="/push-ui.js?v=20261214a">`. |
 | `restocks.css` | Styles for the bell (`.alerts-toggle`) and sheet (`.alerts-*`). |
 
 `restocks.js` already supports the `#<watch_id>` and `#<retailer>/<maker>` deep links that notifications open.
 
 ### 2b. Cloudflare Worker + KV (`push-worker/`)
 
-Files: `push-worker/src/index.js`, `wrangler.toml` (name `stock-watch-push`, KV binding `SUBS`, vars `ALLOWED_ORIGINS` and `CHUNK_SIZE` = 30), `package.json` (dependency `@block65/webcrypto-web-push` for VAPID ES256 + RFC 8291 aes128gcm), `README.md`. Worker secrets: `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT`, `NOTIFY_SECRET`.
+Files: `push-worker/src/index.js`, `wrangler.toml` (name `stock-watch-push`, KV binding `SUBS`, vars `ALLOWED_ORIGINS` and `CHUNK_SIZE` = 30), `package.json` (dependency `@block65/webcrypto-web-push` for VAPID ES256 + RFC 8291 aes128gcm), `README.md`. Worker secrets: `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT`, `NOTIFY_SECRET`, `ACCESS_CODE`.
 
 | Endpoint | Auth | Purpose |
 |---|---|---|
 | `GET /vapid-public-key` | none | Returns the public VAPID key for `pushManager.subscribe`. |
-| `POST /subscribe` | none (endpoint = credential) | Body `{subscription, makers[], retailers}`. Creates or updates the subscription and its maker indexes. Writes nothing if nothing changed. |
-| `POST /unsubscribe` | none | Body `{endpoint}`. Deletes the record and its index entries (idempotent). |
-| `POST /test` | none | Body `{endpoint}`. Sends one test push; 30 s cooldown per subscription; prunes on 404/410. |
-| `POST /notify` | `Authorization: Bearer <NOTIFY_SECRET>` | Server-to-server, called by GitHub Actions. Body `{batches[], cursor}`. Sends one chunk and returns `{ok, sent, failed, pruned, remaining, next_cursor, total}`. |
+| `POST /subscribe` | JSON `accessCode`, compared in constant time with the `ACCESS_CODE` secret | Body `{subscription, makers[], retailers, accessCode}`. Creates or updates the subscription and its maker indexes. Writes nothing if nothing changed. The access code is not stored on the record. Missing or empty `ACCESS_CODE` → `503` `{error:"access_code_not_configured"}`. Wrong code → `403` `{error:"bad_access_code"}`. After 10 failed attempts from one `CF-Connecting-IP` in an hour → `429` `{error:"too_many_attempts"}` (KV key `fail:<hash>`, TTL through the rest of that hour). |
+| `POST /unsubscribe` | none | Body `{endpoint}`. Deletes the record and its index entries (idempotent). Does not require the access code. |
+| `POST /test` | none | Body `{endpoint}`. Sends one test push; 30 s cooldown per subscription; prunes on 404/410. Does not require the access code. |
+| `POST /notify` | `Authorization: Bearer <NOTIFY_SECRET>` | Server-to-server, called by GitHub Actions. Body `{batches[], cursor}`. Sends one chunk and returns `{ok, sent, failed, pruned, remaining, next_cursor, total}`. Does not require the access code, so rotating `ACCESS_CODE` does not stop alerts to people who already subscribed. |
 
 - **KV layout:**
   - `sub:<id>` → `{id, endpoint, keys{p256dh, auth}, makers[], retailers, created, updated, last_test}`, where `id` is the first 22 characters of base64url(SHA-256(endpoint)).
   - `idx:<maker>` → JSON array of `[id, r]`, where `r` = 1 if that subscriber wants retailer drops. `/notify` reads one index per maker and only loads the `sub:` records it actually sends to.
+  - `fail:<hash>` → `{count, exp}` for wrong access codes from one IP. These are not subscriptions. The key's TTL is the rest of that hour. Rotating `ACCESS_CODE` does not touch `sub:` or `idx:` records.
 - **Matching:** a batch has `source` `"direct"` or `"retailer"` plus `has_direct_shop`.
   - `direct` batches go to every subscriber following that maker.
   - `retailer` batches go to subscribers with `retailers: true`. If the maker has **no** direct shop (`has_direct_shop: false`, e.g. Blackside Customs, Dmitry Streltsov, Hidetoshi Nakayama, Maverick Customs, Sergey Rogovets, Hypercut MFG), everyone following the maker gets them, whatever the toggle says.
@@ -127,24 +129,26 @@ Teja needs a free Cloudflare account. **`wrangler login` opens a browser, so Tej
 2. `npx wrangler login` (Teja, in a browser)
 3. Done. KV namespace `SUBS` id `c9d7eb7c148346cf9459cb19c375c86e` is in `push-worker/wrangler.toml`. The id is not a secret.
 4. `npx web-push generate-vapid-keys --json` → `publicKey` and `privateKey`. Keep them out of the repo.
-5. Set the 4 Worker secrets (each prompts for the value):
+5. Set the Worker secrets (each prompts for the value):
    ```
    npx wrangler secret put VAPID_PUBLIC     # publicKey
    npx wrangler secret put VAPID_PRIVATE    # privateKey
    npx wrangler secret put VAPID_SUBJECT    # mailto:<contact email>
    npx wrangler secret put NOTIFY_SECRET    # long random string, e.g. openssl rand -base64 32
+   npx wrangler secret put ACCESS_CODE      # shared password for POST /subscribe
    ```
+   `ACCESS_CODE` has to be set or every sign-up is rejected. To rotate it later, run `npx wrangler secret put ACCESS_CODE` again. That does not delete KV subscriptions and does not stop `/notify`. Subscribers are asked for the new code the next time they change their makers. A deploy is not required for the new secret to take effect.
 6. Done. Worker URL: `https://stock-watch-push.machinedpens.workers.dev`.
    - Check: `curl https://stock-watch-push.machinedpens.workers.dev/vapid-public-key` returns a key.
    - Check: `curl -X POST https://stock-watch-push.machinedpens.workers.dev/notify` without the secret returns 401.
 7. **Still required.** In GitHub, go to the repo's **Settings → Secrets and variables → Actions** and add:
    - `PUSH_NOTIFY_URL` = `https://stock-watch-push.machinedpens.workers.dev` (the **base** URL, no `/notify`). The script appends `/notify` itself. A value that already ends in `/notify` also works.
    - `PUSH_NOTIFY_SECRET` = the same value as the Worker's `NOTIFY_SECRET`. Do not commit this value.
-8. Done. `PUSH_WORKER_URL` is set, and the script tag is `push-ui.js?v=20261213e`.
+8. Done. `PUSH_WORKER_URL` is set, and the script tag is `push-ui.js?v=20261214a`.
 9. **iPhone test:** on Teja's iPhone, open `/stock-watch/` in Safari → Share → Add to Home Screen → open from the Home Screen → tap 🔔 → pick a maker → **Turn on alerts** (allow) → **Send test alert**. Repeat on desktop Chrome/Android if possible. Try a retailer toggle change and **Turn off alerts** too.
 10. **First Actions run** after the secrets exist: the "Push alerts" step only creates the baseline (`data/push-state.json`) and sends nothing. Its log says `Baseline: marked N existing events as announced; nothing sent.` Alerts start with the **next** run that finds new `new`/`restock` events. Watch that run's log for `Push: N batches, sent …`.
 
-> ⚠️ **Never rotate the VAPID keys.** Every existing subscription is tied to the public key, so rotating them silently breaks all subscribers and forces everyone to re-subscribe.
+> ⚠️ **Never rotate the VAPID keys.** Every existing subscription is tied to the public key, so rotating them silently breaks all subscribers and forces everyone to re-subscribe. Rotating `ACCESS_CODE` is safe: existing subscribers keep receiving alerts, and the site asks for the new code the next time a saved code is rejected.
 
 ## 5. Free-tier limits
 
@@ -164,7 +168,7 @@ Teja needs a free Cloudflare account. **`wrangler login` opens a browser, so Tej
 ## 6. Known decisions and limitations
 
 - **Favourites cap:** the homepage map allows at most **5 favourites** (`machinedpens-maker-map-favorites`). The push list can be longer and is stored in `machinedpens-push-prefs`. When saving, the UI keeps existing favourites that are still ticked, then adds newly ticked makers in tick order, up to 5.
-- **Rate limits skipped:** the spec's per-IP limit on `/subscribe` and the per-subscriber hourly push limit were **not** implemented, because their counters would burn the 1,000 KV writes/day. Validation, body-size limits and the origin check are in place. Abuse protection is an open item.
+- **Failed access-code attempts are limited.** `POST /subscribe` allows 10 wrong codes per `CF-Connecting-IP` per hour, then returns 429. Each wrong code is one KV write (`fail:<hash>`, TTL of the rest of that hour). A correct subscribe does not write a failure key. A general rate limit on successful subscribes, and a per-subscriber hourly push limit, are still not implemented, because those counters would burn the 1,000 KV writes/day on normal use. Validation, body-size limits, the origin check, and this failure cap are the abuse controls.
 - **`/test` cooldown:** one test alert per subscription per 30 seconds; more returns 429.
 - **Latency:** "instant" means within the ~15-minute restock check interval.
 - **No offline mode:** `sw.js` intentionally caches nothing.

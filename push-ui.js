@@ -6,6 +6,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
   // ---------- CONSTANTS ----------
   var FAV_KEY = "machinedpens-maker-map-favorites";
   var PREFS_KEY = "machinedpens-push-prefs";
+  var ACCESS_CODE_KEY = "machinedpens-push-access-code";
   var FAV_MAX = 5;
   var RETAILER_ONLY = [
     "blackside-customs",
@@ -121,6 +122,74 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     }
   }
 
+  function loadAccessCode() {
+    try {
+      var raw = localStorage.getItem(ACCESS_CODE_KEY);
+      return typeof raw === "string" ? raw : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function saveAccessCode(code) {
+    try {
+      localStorage.setItem(ACCESS_CODE_KEY, code);
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  function clearAccessCode() {
+    try {
+      localStorage.removeItem(ACCESS_CODE_KEY);
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  function accessCodeFromForm() {
+    if (accessCodeInput && accessCodeInput.isConnected) {
+      return String(accessCodeInput.value || "").trim();
+    }
+    return String(loadAccessCode() || "").trim();
+  }
+
+  function subscribeRequest(sub, makers, retailers, accessCode) {
+    var payload = sub && sub.toJSON ? sub.toJSON() : sub;
+    return fetch(PUSH_WORKER_URL + "/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        subscription: payload,
+        makers: makers,
+        retailers: retailers,
+        accessCode: accessCode
+      })
+    }).then(function (res) {
+      if (res.ok) return { ok: true };
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { ok: false, status: res.status, error: (data && data.error) || "" };
+      });
+    });
+  }
+
+  function accessFailureMessage(error) {
+    if (error === "bad_access_code") return "That access code isn't right. Check it and try again.";
+    if (error === "too_many_attempts") return "Too many tries from this network. Wait about an hour and try again.";
+    if (error === "access_code_not_configured") return "Alerts aren't accepting sign-ups right now.";
+    return "";
+  }
+
+  function promptForAccessCode(statusP, message) {
+    clearAccessCode();
+    if (sheet) {
+      var body = sheet.querySelector(".alerts-body");
+      if (body) decideAndRender(statusP, body);
+    }
+    statusP.textContent = message;
+    if (accessCodeInput) accessCodeInput.focus();
+  }
+
   function loadFavs() {
     try {
       var raw = localStorage.getItem(FAV_KEY);
@@ -224,6 +293,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
   var retailersEnabled = true;
   var isSubscribed = false;
   var currentSubscription = null;
+  var accessCodeInput = null;
   var makersList = [];
   var selectionReady = false;
   var detectPromise = null;
@@ -472,6 +542,30 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     optLabel.appendChild(optNote);
     body.appendChild(optLabel);
 
+    // Shown until a code has been accepted. A saved code is reused for later maker changes.
+    accessCodeInput = null;
+    if (!loadAccessCode()) {
+      var codeLabel = document.createElement("label");
+      codeLabel.className = "alerts-code";
+      var codeName = document.createElement("span");
+      codeName.className = "alerts-code-name";
+      codeName.textContent = "Access code";
+      accessCodeInput = document.createElement("input");
+      accessCodeInput.type = "password";
+      accessCodeInput.className = "alerts-code-input";
+      accessCodeInput.autocomplete = "off";
+      accessCodeInput.spellcheck = false;
+      var codeNote = document.createElement("span");
+      codeNote.id = "alerts-code-note";
+      codeNote.className = "alerts-note";
+      codeNote.textContent = "Alerts are for subscribers — enter the access code.";
+      accessCodeInput.setAttribute("aria-describedby", "alerts-code-note");
+      codeLabel.appendChild(codeName);
+      codeLabel.appendChild(accessCodeInput);
+      body.appendChild(codeLabel);
+      body.appendChild(codeNote);
+    }
+
     // Actions
     var actions = document.createElement("div");
     actions.className = "alerts-actions";
@@ -528,13 +622,14 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     function updateActions() {
       actions.innerHTML = "";
       var canAct = selectedMakers.length > 0;
+      var codeReady = !accessCodeInput || String(accessCodeInput.value || "").trim().length > 0;
       if (isSubscribed) {
         // Save button
         var saveBtn = document.createElement("button");
         saveBtn.type = "button";
         saveBtn.className = "alerts-btn alerts-btn-primary";
         saveBtn.textContent = "Save";
-        saveBtn.disabled = !canAct;
+        saveBtn.disabled = !canAct || !codeReady;
         saveBtn.addEventListener("click", function () {
           doSave(statusP, saveBtn);
         });
@@ -566,7 +661,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         onBtn.type = "button";
         onBtn.className = "alerts-btn alerts-btn-primary";
         onBtn.textContent = "Turn on alerts";
-        onBtn.disabled = !canAct;
+        onBtn.disabled = !canAct || !codeReady;
         onBtn.addEventListener("click", function () {
           doTurnOn(statusP, onBtn);
         });
@@ -584,6 +679,11 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     search.addEventListener("input", function () {
       populateList(search.value);
     });
+    if (accessCodeInput) {
+      accessCodeInput.addEventListener("input", function () {
+        updateActions();
+      });
+    }
 
     // Initial population
     populateList("");
@@ -605,10 +705,6 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
   // ---------- ACTIONS ----------
   function doTurnOn(statusP, btn) {
-    btn.disabled = true;
-    var originalText = btn.textContent;
-    btn.textContent = "Working...";
-
     // If no push worker URL, save locally and return
     if (!PUSH_WORKER_URL) {
       var prefs = {
@@ -620,10 +716,18 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       syncFavorites(selectedMakers);
       statusP.textContent =
         "Push server deploying soon. Your picks are saved on this device and alerts will start once it's live.";
-      btn.textContent = originalText;
-      btn.disabled = false;
       return;
     }
+
+    var code = accessCodeFromForm();
+    if (!code) {
+      statusP.textContent = "Enter the access code.";
+      return;
+    }
+
+    btn.disabled = true;
+    var originalText = btn.textContent;
+    btn.textContent = "Working...";
 
     // Permission is the first await. The service worker and VAPID key were
     // fetched when the page loaded, so this tap does not wait on the network
@@ -652,34 +756,39 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         var reg = ready.reg;
         var appServerKey = b64urlToUint8Array(ready.key);
         return reg.pushManager.getSubscription().then(function (existing) {
-          if (existing && sameApplicationServerKey(existing, appServerKey)) return existing;
+          if (existing && sameApplicationServerKey(existing, appServerKey)) {
+            return { sub: existing, fresh: false };
+          }
           var drop = existing ? existing.unsubscribe() : Promise.resolve();
           return drop.then(function () {
             return reg.pushManager.subscribe({
               userVisibleOnly: true,
               applicationServerKey: appServerKey
             });
+          }).then(function (sub) {
+            return { sub: sub, fresh: true };
           });
-        }).then(function (sub) {
-          currentSubscription = sub;
-          var body = {
-            subscription: sub.toJSON(),
-            makers: selectedMakers.slice(),
-            retailers: retailersEnabled
-          };
-          return fetch(PUSH_WORKER_URL + "/subscribe", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body)
-          }).then(function (res) {
-            if (!res.ok) throw new Error("Subscribe failed: " + res.status);
-            return sub;
+        }).then(function (got) {
+          return subscribeRequest(got.sub, selectedMakers.slice(), retailersEnabled, code).then(function (result) {
+            if (result.ok) return got.sub;
+            // Turn on is only offered when this device is not subscribed, so a refused
+            // code must drop the browser subscription or the bell looks on next visit.
+            var remove = (result.error === "bad_access_code" && got.sub && got.sub.unsubscribe)
+              ? got.sub.unsubscribe().catch(function () {})
+              : Promise.resolve();
+            return remove.then(function () {
+              var err = new Error(result.error || ("Subscribe failed: " + result.status));
+              err.accessError = result.error || "";
+              err.dropped = result.error === "bad_access_code";
+              throw err;
+            });
           });
         });
       })
       .then(function (sub) {
         currentSubscription = sub;
         isSubscribed = true;
+        saveAccessCode(code);
         var prefs = {
           makers: selectedMakers.slice(),
           retailers: retailersEnabled,
@@ -687,7 +796,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         };
         savePrefs(prefs);
         syncFavorites(selectedMakers);
-        // Re-render as subscribed first, then set status
+        // Re-render as subscribed first, then set status. The saved code hides the field.
         if (sheet) {
           var body = sheet.querySelector(".alerts-body");
           if (body) {
@@ -699,13 +808,29 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         updateBell();
       })
       .catch(function (err) {
+        if (err.accessError === "bad_access_code") {
+          if (err.dropped) {
+            currentSubscription = null;
+            isSubscribed = false;
+          }
+          promptForAccessCode(statusP, accessFailureMessage("bad_access_code"));
+          updateBell();
+          return;
+        }
+        var friendly = accessFailureMessage(err.accessError);
+        if (friendly) {
+          statusP.textContent = friendly;
+          return;
+        }
         if (err.message !== "Permission not granted") {
           statusP.textContent = "Couldn't turn on alerts: " + err.message;
         }
       })
       .finally(function () {
-        btn.textContent = originalText;
-        btn.disabled = false;
+        if (btn.isConnected) {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }
       });
   }
 
@@ -722,21 +847,31 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       statusP.textContent = "Saved.";
       return;
     }
+    var code = accessCodeFromForm();
+    if (!code) {
+      statusP.textContent = "Enter the access code.";
+      return;
+    }
     btn.disabled = true;
     var originalText = btn.textContent;
     btn.textContent = "Saving...";
-    var body = {
-      subscription: currentSubscription.toJSON(),
-      makers: selectedMakers.slice(),
-      retailers: retailersEnabled
-    };
-    fetch(PUSH_WORKER_URL + "/subscribe", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body)
-    })
-      .then(function (res) {
-        if (!res.ok) throw new Error("Save failed: " + res.status);
+    var fieldWasShowing = !!(accessCodeInput && accessCodeInput.isConnected);
+    subscribeRequest(currentSubscription, selectedMakers.slice(), retailersEnabled, code)
+      .then(function (result) {
+        if (!result.ok) {
+          if (result.error === "bad_access_code") {
+            // Keep the browser subscription. The server still has the previous makers.
+            promptForAccessCode(statusP, accessFailureMessage("bad_access_code"));
+            return;
+          }
+          var friendly = accessFailureMessage(result.error);
+          if (friendly) {
+            statusP.textContent = friendly;
+            return;
+          }
+          throw new Error("Save failed: " + result.status);
+        }
+        saveAccessCode(code);
         var prefs = {
           makers: selectedMakers.slice(),
           retailers: retailersEnabled,
@@ -744,14 +879,20 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         };
         savePrefs(prefs);
         syncFavorites(selectedMakers);
+        if (fieldWasShowing && sheet) {
+          var body = sheet.querySelector(".alerts-body");
+          if (body) decideAndRender(statusP, body);
+        }
         statusP.textContent = "Saved.";
       })
       .catch(function (err) {
         statusP.textContent = "Couldn't save: " + err.message;
       })
       .finally(function () {
-        btn.textContent = originalText;
-        btn.disabled = false;
+        if (btn.isConnected) {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }
       });
   }
 
@@ -858,6 +999,8 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     if (!PUSH_WORKER_URL) {
       return;
     }
+    var code = loadAccessCode();
+    if (!code) return;
     var prefs = loadPrefs();
     if (!prefs || !prefs.makers || !prefs.makers.length) return;
     // Check if synced older than 24h
@@ -871,20 +1014,24 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         if (!reg) return;
         return reg.pushManager.getSubscription().then(function (sub) {
           if (!sub) return;
-          // Quietly resync
-          var body = {
-            subscription: sub.toJSON(),
-            makers: prefs.makers,
-            retailers: prefs.retailers !== false
-          };
-          return fetch(PUSH_WORKER_URL + "/subscribe", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body)
-          }).then(function (res) {
-            if (res.ok) {
+          return subscribeRequest(sub, prefs.makers, prefs.retailers !== false, code).then(function (result) {
+            if (result.ok) {
               prefs.synced = Date.now();
               savePrefs(prefs);
+              return;
+            }
+            // A rotated code must be cleared so the next visit asks again, without
+            // dropping the browser subscription the server is still pushing to.
+            if (result.error === "bad_access_code") {
+              clearAccessCode();
+              if (sheet) {
+                var statusP = sheet.querySelector(".alerts-status");
+                var body = sheet.querySelector(".alerts-body");
+                if (statusP && body) {
+                  decideAndRender(statusP, body);
+                  statusP.textContent = accessFailureMessage("bad_access_code");
+                }
+              }
             }
           });
         });

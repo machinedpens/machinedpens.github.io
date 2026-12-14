@@ -10,3 +10,5 @@ VAPID_PUBLIC=
 VAPID_PRIVATE=
 VAPID_SUBJECT=mailto:you@example.com
 NOTIFY_SECRET=
+# Shared password visitors enter to turn on alerts. Subscribe rejects everyone if this is empty.
+ACCESS_CODE=
