@@ -2935,9 +2935,9 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-14T05:02:12.498Z",
-      "in_stock": 48,
-      "total": 171,
+      "changed_at": "2026-12-14T06:02:09.655Z",
+      "in_stock": 50,
+      "total": 173,
       "items": [
         {
           "name": "ADJUSTABLE BOLT ACTION PEN – Bronze / Grooved",
@@ -3324,6 +3324,30 @@
           "qty_variants": 1
         },
         {
+          "name": "Money Clip – Stainless Steel",
+          "url": "https://modernfuel.com/products/money-clip",
+          "price": {
+            "amount": 39,
+            "currency": "USD"
+          },
+          "product": "Money Clip",
+          "product_url": "https://modernfuel.com/products/money-clip",
+          "qty": 300,
+          "qty_variants": 1
+        },
+        {
+          "name": "Money Clip – Titanium",
+          "url": "https://modernfuel.com/products/money-clip",
+          "price": {
+            "amount": 69,
+            "currency": "USD"
+          },
+          "product": "Money Clip",
+          "product_url": "https://modernfuel.com/products/money-clip",
+          "qty": 50,
+          "qty_variants": 1
+        },
+        {
           "name": "THE BOLT ACTION WITH LEGENDS – Bronze",
           "url": "https://modernfuel.com/products/the-bolt-action-with-legends",
           "price": {
@@ -3440,7 +3464,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 6,
+          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -3452,7 +3476,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 22,
+          "qty": 20,
           "qty_variants": 1
         },
         {
@@ -3464,7 +3488,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 136,
+          "qty": 133,
           "qty_variants": 1
         },
         {
@@ -19733,8 +19757,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-14T04:02:03.899Z",
-      "in_stock": 283,
+      "changed_at": "2026-12-14T06:02:09.655Z",
+      "in_stock": 282,
       "total": 516,
       "items": [
         {
@@ -23061,17 +23085,6 @@
           "qty_variants": 1
         },
         {
-          "name": "Tactile Turn Stonewashed Titanium Bolt Action - Short",
-          "url": "https://www.dlttrading.com/tactile-turn-stonewashed-titanium-bolt-action-short",
-          "price": {
-            "amount": 99,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Stonewashed Titanium Bolt Action - Short",
-          "product_url": "https://www.dlttrading.com/tactile-turn-stonewashed-titanium-bolt-action-short",
-          "maker": "tactile-turn"
-        },
-        {
           "name": "Tactile Turn Switch Pen - Short - Machined Titanium",
           "url": "https://www.dlttrading.com/tactile-turn-switch-pen-short-machined-titanium-520",
           "price": {
@@ -26130,6 +26143,52 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-modern-fuel-56407045701923-20261214T060035",
+      "type": "new",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Money Clip – Titanium",
+      "product_url": "https://modernfuel.com/products/money-clip",
+      "detected_at": "2026-12-14T06:00:35.363Z",
+      "price": {
+        "amount": 69,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Money Clip"
+    },
+    {
+      "id": "new-modern-fuel-56407045669155-20261214T060035",
+      "type": "new",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Money Clip – Stainless Steel",
+      "product_url": "https://modernfuel.com/products/money-clip",
+      "detected_at": "2026-12-14T06:00:35.363Z",
+      "price": {
+        "amount": 39,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Money Clip"
+    },
+    {
+      "id": "soldout-dlttrading-163625-20261214T060124",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "dlttrading",
+      "product_name": "Tactile Turn Stonewashed Titanium Bolt Action - Short",
+      "product_url": "https://www.dlttrading.com/tactile-turn-stonewashed-titanium-bolt-action-short",
+      "detected_at": "2026-12-14T06:01:24.814Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Tactile Turn Stonewashed Titanium Bolt Action - Short"
+    },
     {
       "id": "new-modern-fuel-56406552052003-20261214T050033",
       "type": "new",
