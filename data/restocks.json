@@ -1673,8 +1673,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-13T06:16:53.220Z",
-      "in_stock": 97,
+      "changed_at": "2026-12-14T18:01:58.158Z",
+      "in_stock": 98,
       "total": 173,
       "items": [
         {
@@ -2671,6 +2671,18 @@
           "product": "Tumbled Aluminum Bolt",
           "product_url": "https://karaskustoms.com/products/tumbled-aluminum-bolt",
           "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tumbled Brass EDK – Monteverde P41BK Extra Fine Gel - Black",
+          "url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
+          "price": {
+            "amount": 50,
+            "currency": "USD"
+          },
+          "product": "Tumbled Brass EDK",
+          "product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
+          "qty": 15,
           "qty_variants": 1
         },
         {
@@ -26096,6 +26108,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-karas-pen-co-67694627782756-20261214T180036",
+      "type": "restock",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Tumbled Brass EDK – Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
+      "detected_at": "2026-12-14T18:00:36.216Z",
+      "price": {
+        "amount": 50,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Tumbled Brass EDK"
+    },
     {
       "id": "soldout-monkey-edge-49554-20261214T171608",
       "type": "sold_out",

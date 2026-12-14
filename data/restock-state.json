@@ -45263,7 +45263,7 @@
     },
     "karas-pen-co": {
       "baselined_at": "2026-12-10T15:51:45.561Z",
-      "checked_at": "2026-12-13T06:15:21.057Z",
+      "checked_at": "2026-12-14T18:00:36.216Z",
       "products": {
         "69274951319652": {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -46624,15 +46624,21 @@
         "67694627782756": {
           "name": "Tumbled Brass EDK – Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
-          "available": false,
+          "available": true,
           "price": {
-            "amount": 80,
+            "amount": 50,
             "currency": "USD"
           },
           "product": "Tumbled Brass EDK",
           "product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
+          "listed_at": "2026-12-14T10:58:34-07:00",
           "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-14T18:00:36.216Z",
+          "qty_checked_at": "2026-12-14T18:01:56.342Z",
+          "qty_ok_at": "2026-12-14T18:01:56.342Z",
+          "qty": 15,
+          "qty_variants": 1
         },
         "67679280169060": {
           "name": "Blue Bolt Pen – Dragonskin - Blue / Monteverde P41BK Extra Fine Gel - Black",
@@ -91558,8 +91564,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-14T05:46:40.586Z",
-          "qty_ok_at": "2026-12-14T05:46:40.586Z",
+          "qty_checked_at": "2026-12-14T18:01:56.342Z",
+          "qty_ok_at": "2026-12-14T18:01:56.342Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -104002,8 +104008,8 @@
           "product": "Sergey Rogovets Bolt Action Pen Zirconium",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-zirconium-g32f/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-14T05:46:40.586Z",
-          "qty_ok_at": "2026-12-14T05:46:40.586Z",
+          "qty_checked_at": "2026-12-14T18:01:56.342Z",
+          "qty_ok_at": "2026-12-14T18:01:56.342Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
