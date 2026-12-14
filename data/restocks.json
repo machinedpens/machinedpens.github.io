@@ -1673,9 +1673,9 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-14T18:01:58.158Z",
-      "in_stock": 98,
-      "total": 173,
+      "changed_at": "2026-12-14T19:17:02.176Z",
+      "in_stock": 99,
+      "total": 174,
       "items": [
         {
           "name": "Bankers \"Illuminated\" Dragonskin Bolt – Monteverde P41BK Extra Fine Gel - Black",
@@ -2155,6 +2155,18 @@
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
           "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
           "qty": 16,
+          "qty_variants": 1
+        },
+        {
+          "name": "Festive Fuchsia Cerakote Series",
+          "url": "https://karaskustoms.com/products/festive-fuchsia-cerakote-series",
+          "price": {
+            "amount": 105,
+            "currency": "USD"
+          },
+          "product": "Festive Fuchsia Cerakote Series",
+          "product_url": "https://karaskustoms.com/products/festive-fuchsia-cerakote-series",
+          "qty": 18,
           "qty_variants": 1
         },
         {
@@ -26108,6 +26120,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-karas-pen-co-69541202722916-20261214T191528",
+      "type": "new",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Festive Fuchsia Cerakote Series",
+      "product_url": "https://karaskustoms.com/products/festive-fuchsia-cerakote-series",
+      "detected_at": "2026-12-14T19:15:28.043Z",
+      "price": {
+        "amount": 105,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Festive Fuchsia Cerakote Series"
+    },
     {
       "id": "restock-karas-pen-co-67694627782756-20261214T180036",
       "type": "restock",
