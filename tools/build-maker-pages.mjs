@@ -617,7 +617,7 @@ ${about}
   </main>
 
   <footer class="site-footer maker-foot">
-    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   ${upcoming.length ? STATE_SCRIPT : ""}
   ${restocksHtml ? `<script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>` : ""}
@@ -724,7 +724,7 @@ ${itemsHtml}
   </main>
 
   <footer class="site-footer maker-foot">
-    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   <script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>
   <script>
@@ -744,6 +744,7 @@ ${itemsHtml}
 
 function sitemapXml(slugs, lastmod, retailerIds = []) {
   const urls = [`<url><loc>${DOMAIN}/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`];
+  urls.push(`<url><loc>${DOMAIN}/changelog/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>`);
   for (const slug of slugs) {
     urls.push(`<url><loc>${DOMAIN}/makers/${esc(slug)}/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
   }

@@ -1,0 +1,325 @@
+{
+  "title": "What's new at Machined Pens",
+  "intro": "A quick look at what's changed on the Machined Pens Maker Map, Stock Watch and more. Newest first.",
+  "launch": "2026-11-18",
+  "days": [
+    {
+      "date": "2026-12-14",
+      "entries": [
+        {
+          "title": "Home-screen app now refreshes itself.",
+          "text": "If you saved Stock Watch to your home screen, it now pulls the latest stock when you come back to it, and refreshes every 5 minutes while it's open."
+        },
+        {
+          "title": "Tap to refresh.",
+          "text": "Tap the \"Checked … ago\" line on Stock Watch to get the latest stock right away."
+        },
+        {
+          "title": "Stock Watch is easier to read.",
+          "text": "Each listing now shows the maker's name above the title, and sold-out badges are red so they stand out."
+        },
+        {
+          "title": "Numbered and serial listings are grouped.",
+          "text": "When a maker lists several numbered pieces of the same model, they now show as one row (for example, \"11 listings\") that you can open to see each piece."
+        },
+        {
+          "title": "Items that sold out after landing stay visible.",
+          "text": "If something landed and then sold out, it stays in \"Just landed\" with how long it took to sell out, so you can see what you missed."
+        },
+        {
+          "title": "Partly sold out isn't \"sold out\".",
+          "text": "If a pen still has some options in stock, it no longer shows under \"Just sold out\"."
+        },
+        {
+          "title": "Fewer false \"Back in stock\" entries.",
+          "text": "Items that briefly flickered out of stock and came right back no longer show up as new arrivals."
+        },
+        {
+          "title": "More retailers on Stock Watch:",
+          "text": "Urban EDC, PVK and African Sporting Creations."
+        },
+        {
+          "title": "Bug fixes:",
+          "text": "small fixes to Stock Watch alerts."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "title": "Push alerts for Stock Watch, for [Machined Pens subscribers](https://machinedpens.substack.com).",
+          "text": "Tap the bell, pick the makers you follow, and get a push alert when they restock. Works best when you add Stock Watch to your home screen.",
+          "milestone": "Alerts launched"
+        },
+        {
+          "title": "Bug fixes:",
+          "text": "fixed a problem that wrongly showed Penchetta pens as sold out, and cleaned up the incorrect entries it left behind."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "entries": [
+        {
+          "title": "Retailers on Stock Watch.",
+          "text": "Besides makers' own shops, Stock Watch now follows pen retailers too, so you can see when a maker's pens turn up at a shop.",
+          "milestone": "First retailer"
+        },
+        {
+          "title": "New retailer pages",
+          "text": "show what each shop has in stock."
+        },
+        {
+          "title": "Maker pages show retailer stock,",
+          "text": "so you can see where else a maker's pens are available."
+        },
+        {
+          "title": "Retailers added:",
+          "text": "Monkey Edge, Blade & Beam, Recon 1, NC Blade, EDC Lifestyle, KnifeJoy, DLT Trading, EKnives, Arizona Custom Knives and Penchetta."
+        },
+        {
+          "title": "More makers on Stock Watch,",
+          "text": "including Grimsmo, Confounded Machine, Fellhoelter, Schon DSGN, Big Idea Design, Spoke Design, Ti2 Design, OZ Machine Company, MachineWise, Tuff Writer, Ensso and others."
+        },
+        {
+          "title": "Stock Watch makeover:",
+          "text": "retailer shops are split into maker groups you can open and close, plus search, sorting, and tidy two-column rows on phones."
+        },
+        {
+          "title": "Stock counts.",
+          "text": "Where a shop shares it, Stock Watch shows how many are left."
+        },
+        {
+          "title": "\"Just landed\" and \"Just sold out\" are grouped by maker,",
+          "text": "with \"+ N more\" to expand long lists."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "entries": [
+        {
+          "title": "More makers on Stock Watch:",
+          "text": "Autmog, OG Brad and Everyday Karas."
+        },
+        {
+          "title": "Fast sell-outs:",
+          "text": "Stock Watch now spots pens that sold out between checks, and sold-out rows show how long the pen stayed in stock."
+        },
+        {
+          "title": "\"Last checked\" time",
+          "text": "shows when stock was last updated."
+        },
+        {
+          "title": "Easier to get around:",
+          "text": "jump buttons, a Favorites filter, tappable rows with links to maker pages, a homepage Stock Watch card, and a two-column layout on desktop."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "entries": [
+        {
+          "title": "Restocks became Stock Watch,",
+          "text": "with New, Back in stock and Sold out labels covering the last 3 days."
+        },
+        {
+          "title": "Drops now shows only upcoming drops.",
+          "text": ""
+        },
+        {
+          "title": "More makers watched:",
+          "text": "Tactile Turn, Karas Pen Co, Machine Era, Modern Fuel, Inventery, Matthew Martin Makes and Magnus Pens."
+        },
+        {
+          "title": "Pens only:",
+          "text": "accessories, parts and pencils are no longer mixed in with pens."
+        },
+        {
+          "title": "MogSwipe \"Tried it?\" mode:",
+          "text": "go through Autmog pens newest first and mark which ones you've tried, then see and share your wall."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "entries": [
+        {
+          "title": "Restocks launched.",
+          "text": "See what's in stock now and what changed recently, on the homepage, on maker pages, and on a new Drops & Restocks page.",
+          "milestone": "Stock Watch launched"
+        },
+        {
+          "title": "MogSwipe:",
+          "text": "a swipe game for Autmog pens. Swipe right on the ones you like and see your Mog taste at the end."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "entries": [
+        {
+          "title": "Upcoming drops.",
+          "text": "See upcoming pen drops on the map, with a Drops panel, drop badges on maker pins, a \"Has a drop soon\" filter, and drop details on maker pages.",
+          "milestone": "First drops"
+        },
+        {
+          "title": "New maker pages",
+          "text": "for every maker."
+        },
+        {
+          "title": "New makers on the map:",
+          "text": "The SJV Workshop, Thorn Mill, Kyuseido, Conid, Gravitas and Namisu."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "entries": [
+        {
+          "title": "More Coffee theme animations,",
+          "text": "plus small fixes."
+        },
+        {
+          "title": "Footer",
+          "text": "shows the site version and when the maker list was last updated."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "entries": [
+        {
+          "title": "Subtle animations",
+          "text": "across the map, controls and cards."
+        },
+        {
+          "title": "Filter by country,",
+          "text": "and share links that open the map with your filters already applied."
+        },
+        {
+          "title": "A prompt to subscribe to Machined Pens",
+          "text": "at the end of the maker list."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "entries": [
+        {
+          "title": "Coffee theme,",
+          "text": "with a pour-over style maker card and a café-menu list."
+        },
+        {
+          "title": "Light and dark modes for every theme.",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "entries": [
+        {
+          "title": "Dark mode.",
+          "text": ""
+        },
+        {
+          "title": "Terminal and Notebook themes,",
+          "text": "with a theme picker."
+        },
+        {
+          "title": "Filter by mechanism and material.",
+          "text": ""
+        },
+        {
+          "title": "New makers:",
+          "text": "Blackside Customs, Makar Tools and Kasama."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "entries": [
+        {
+          "title": "Price and pen type filters,",
+          "text": "plus search within filters."
+        },
+        {
+          "title": "Curated lists:",
+          "text": "\"lyfl's favs\", PP Top 10 Budget 2026 and PP Top 10 New 2026, with quick filters on the homepage."
+        },
+        {
+          "title": "Thanksgiving seasonal theme.",
+          "text": ""
+        },
+        {
+          "title": "New makers,",
+          "text": "including Magnus Pens and MIG Shed."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "entries": [
+        {
+          "title": "Better world view zoom",
+          "text": "and a consistent map size."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "entries": [
+        {
+          "title": "World view:",
+          "text": "see makers outside the US and Canada, with country zooms and a US & Canada button.",
+          "milestone": "World view"
+        },
+        {
+          "title": "New makers,",
+          "text": "including AJOTO, Wingback, Araki F Machine, Arno Bernard Pens, Herman Knives, Sunderland Machine Works, Tuff Writer, Prometheus Writes, Baronfig and Ensso."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "entries": [
+        {
+          "title": "Favorites now show as orange stars",
+          "text": "on the map and in the share image."
+        },
+        {
+          "title": "Timeline and Price map modes,",
+          "text": "with price ranges."
+        },
+        {
+          "title": "New makers:",
+          "text": "CW&T, Studio Neat, OZ Machine Company and Hypercut MFG."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "entries": [
+        {
+          "title": "The Machined Pens Maker Map launched:",
+          "text": "an interactive map of machined pen makers in the US and Canada, with a maker list.",
+          "milestone": "Map launched"
+        },
+        {
+          "title": "Favorites:",
+          "text": "star the makers you love and share them as a link or an image."
+        },
+        {
+          "title": "Maker list search and sorting",
+          "text": "(by state, A–Z, or newest)."
+        },
+        {
+          "title": "Suggest a maker or an update",
+          "text": "from links on the site."
+        }
+      ]
+    }
+  ]
+}
