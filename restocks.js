@@ -22,19 +22,6 @@
   var swState = { q: '', sort: 'default' };
   var openState = {};     // data-key -> true/false: manual open/closed choices (recorded only while no search query)
 
-  if (typeof module === 'object' && module && module.exports) {
-    module.exports = {
-      computeRecentGroups: computeRecentGroups,
-      modelKey: modelKey,
-      modelDisplayTitle: modelDisplayTitle,
-      groupSerialized: groupSerialized,
-      rowHtml: rowHtml,
-      groupedListHtml: groupedListHtml,
-      _setState: function (d, mm) { data = d; makersMap = mm || {}; }
-    };
-    return;
-  }
-
   function norm(s) {
     s = String(s == null ? '' : s).toLowerCase();
     try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
@@ -350,9 +337,9 @@
   }
 
   function escapeHtml(text) {
-    var div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
+    return String(text == null ? '' : text)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   function slugify(name) {
@@ -466,6 +453,10 @@
     return name.split(' \u2013 ')[0];
   }
 
+  function modelKey(makerSlug, title) { return (makerSlug || '') + '|' + String(title || '').toLowerCase(); }
+  function modelDisplayTitle(title) { return String(title || ''); }
+  function groupSerialized(list) { return list.slice(); }
+
   function computeRecentGroups(d, nowMs) {
     if (!d || !d.restocks) return { landed: [], sold: [] };
     var cutoff = nowMs - RECENT_DAYS * 86400000;
@@ -524,11 +515,11 @@
 
     var events = d.restocks.filter(function (e) {
       if (blipDropped.has(e)) return false;
-      var d = Date.parse(e.detected_at);
-      if (isNaN(d) || d < cutoff) return false;
+      var t = Date.parse(e.detected_at);
+      if (isNaN(t) || t < cutoff) return false;
       if (e.type === 'sold_out' && e.fast === true) {
         var key = e.product_url || e.product_name;
-        if (key && suppressedKeys.has(key + '|' + d)) return false;
+        if (key && suppressedKeys.has(key + '|' + t)) return false;
       }
       return true;
     });
@@ -904,6 +895,22 @@
     if (preorderCount) text += ' \u00b7 ' + preorderCount + ' on preorder';
     text += ' \u00b7 ' + shops + ' shops watched';
     return text;
+  }
+
+  if (typeof module === 'object' && module && module.exports) {
+    module.exports = {
+      computeRecentGroups: computeRecentGroups,
+      modelKey: modelKey,
+      modelDisplayTitle: modelDisplayTitle,
+      groupSerialized: groupSerialized,
+      rowHtml: rowHtml,
+      tagHtml: tagHtml,
+      groupedListHtml: groupedListHtml,
+      formatDuration: formatDuration,
+      escapeHtml: escapeHtml,
+      _setState: function (d, mm) { data = d; makersMap = mm || {}; }
+    };
+    return;
   }
 
   // UI elements
@@ -1446,7 +1453,4 @@
     init();
   }
 
-  function modelKey(makerSlug, title) { return (makerSlug || '') + '|' + String(title || '').toLowerCase(); }
-  function modelDisplayTitle(title) { return String(title || ''); }
-  function groupSerialized(list) { return list.slice(); }
 })();
