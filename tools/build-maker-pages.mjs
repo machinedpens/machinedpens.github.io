@@ -744,6 +744,7 @@ ${itemsHtml}
 
 function sitemapXml(slugs, lastmod, retailerIds = []) {
   const urls = [`<url><loc>${DOMAIN}/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`];
+  urls.push(`<url><loc>${DOMAIN}/changelog/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>`);
   for (const slug of slugs) {
     urls.push(`<url><loc>${DOMAIN}/makers/${esc(slug)}/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
   }
