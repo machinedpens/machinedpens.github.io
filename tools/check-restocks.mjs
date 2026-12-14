@@ -485,7 +485,7 @@ async function main() {
   for (const watch of watches) {
     const watchId = watch.id;
     const method = watch.check?.method;
-    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json' && method !== 'ack-search-html') {
+    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json' && method !== 'ack-search-html' && method !== 'miva-category-html') {
       continue;
     }
     totalChecked++;
@@ -640,6 +640,17 @@ async function main() {
     } else if (method === 'dlt-pens-json') {
       try {
         items = await fetchDltPensItems(watch);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+    } else if (method === 'miva-category-html') {
+      try {
+        items = await fetchMivaCategoryItems(watch);
       } catch (e) {
         errors.push({ watch: watchId, message: e.message });
         continue;
@@ -897,7 +908,7 @@ async function main() {
         products[productId] = productRecord;
         if (available) inStockCount++;
       }
-    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json' || method === 'ack-search-html') {
+    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json' || method === 'ack-search-html' || method === 'miva-category-html') {
       // BigCommerce category: items are {id,name,url,category,price,available,brand}
       for (const item of items) {
         const productId = String(item.id);
