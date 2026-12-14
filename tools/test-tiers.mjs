@@ -16,7 +16,7 @@ import {
   letterTier,
   keyState,
 } from '../push-worker/src/tiers.js';
-import { createKv, makeEnv, ADMIN, useClock } from './test-harness.mjs';
+import { createKv, makeEnv, ADMIN, useClock, setVapid, b64url } from './test-harness.mjs';
 import worker from '../push-worker/src/index.js';
 
 let clock = null;
@@ -919,5 +919,220 @@ test('GET /admin/stats paginates at 40 and total_subscriptions only on first pag
     assert.equal(secondBody.makers[4].maker, 'page-maker-44');
     assert.equal(secondBody.next_cursor, null);
     assert.equal(secondBody.total_subscriptions, null);
+  });
+});
+
+let notifyCryptoReady = false;
+let notifySubscriberKeys = null;
+
+async function ensureNotifyCrypto() {
+  if (notifyCryptoReady) return notifySubscriberKeys;
+  const vapidPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const vapidSpki = new Uint8Array(await crypto.subtle.exportKey('spki', vapidPair.publicKey));
+  const vapidPrivJwk = await crypto.subtle.exportKey('jwk', vapidPair.privateKey);
+  setVapid({ publicKey: b64url(vapidSpki.slice(-65)), privateKey: vapidPrivJwk.d });
+  const subPair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const subSpki = new Uint8Array(await crypto.subtle.exportKey('spki', subPair.publicKey));
+  notifySubscriberKeys = { p256dh: b64url(subSpki.slice(-65)), auth: b64url(crypto.getRandomValues(new Uint8Array(16))) };
+  notifyCryptoReady = true;
+  return notifySubscriberKeys;
+}
+
+async function seedNotifySub(kv, { label, tier, kver }) {
+  const keys = await ensureNotifyCrypto();
+  const endpoint = endpointFor(label);
+  const id = await subIdFor(endpoint);
+  const rec = {
+    id,
+    endpoint,
+    keys,
+    makers: ['test-maker'],
+    retailers: false,
+    created: 1700000000,
+    updated: 1700000000,
+    last_test: 0,
+  };
+  if (tier !== undefined) rec.tier = tier;
+  if (kver !== undefined) rec.kver = kver;
+  await kv.put(`sub:${id}`, JSON.stringify(rec));
+  return { id, endpoint, rec };
+}
+
+async function notifyRequest(env) {
+  return worker.fetch(new Request('http://127.0.0.1/notify', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer secret', 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      batches: [{
+        key: 'notify-batch-1',
+        maker: 'test-maker',
+        source: 'direct',
+        has_direct_shop: true,
+        title: 'Test title',
+        body: 'Test body',
+        url: '/stock-watch/',
+        tag: 'notify-test',
+      }],
+    }),
+  }), env, {});
+}
+
+async function withPushStub(fn) {
+  const calls = [];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => { calls.push(String(url)); return { status: 201 }; };
+  try {
+    return await fn(calls);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+}
+
+test('notify legacy subscription is sent when keys missing and when public v1 unexpired', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    {
+      const kv = createKv();
+      const env = makeEnv(kv);
+      const { id, endpoint } = await seedNotifySub(kv, { label: 'notify-legacy-missing' });
+      await kv.put('idx:test-maker', JSON.stringify([[id, 0]]));
+      await withPushStub(async (calls) => {
+        const res = await notifyRequest(env);
+        assert.equal(res.status, 200);
+        const body = await res.json();
+        assert.equal(body.sent, 1);
+        assert.equal(body.skipped, 0);
+        assert.deepEqual(calls, [endpoint]);
+      });
+      assert.ok(await kv.get(`sub:${id}`));
+    }
+    {
+      const kv = createKv();
+      const env = makeEnv(kv);
+      const { id, endpoint } = await seedNotifySub(kv, { label: 'notify-legacy-v1' });
+      await kv.put('idx:test-maker', JSON.stringify([[id, 0]]));
+      await kv.put('keys', JSON.stringify({ v: 1, tiers: { public: { src: 'env', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 }, friend: null, admin: null } }));
+      await withPushStub(async (calls) => {
+        const res = await notifyRequest(env);
+        assert.equal(res.status, 200);
+        const body = await res.json();
+        assert.equal(body.sent, 1);
+        assert.equal(body.skipped, 0);
+        assert.deepEqual(calls, [endpoint]);
+      });
+    }
+  });
+});
+
+test('notify after public rotation skips legacy and old kver, sends kver 2', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const legacy = await seedNotifySub(kv, { label: 'notify-rot-legacy' });
+    const oldRec = await seedNotifySub(kv, { label: 'notify-rot-old', tier: 'public', kver: 1 });
+    const newRec = await seedNotifySub(kv, { label: 'notify-rot-new', tier: 'public', kver: 2 });
+    await kv.put('idx:test-maker', JSON.stringify([[legacy.id, 0], [oldRec.id, 0, 'p'], [newRec.id, 0, 'p']]));
+    await kv.put('keys', JSON.stringify({ v: 1, tiers: { public: { src: 'kv', version: 2, setAt: 1700000000, expires: 1700000000 + 2592000 }, friend: null, admin: null } }));
+    await withPushStub(async (calls) => {
+      const res = await notifyRequest(env);
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(body.sent, 1);
+      assert.equal(body.skipped, 2);
+      assert.equal(body.failed, 0);
+      assert.equal(body.pruned, 0);
+      assert.deepEqual(calls, [newRec.endpoint]);
+    });
+    assert.ok(await kv.get(`sub:${legacy.id}`));
+    assert.ok(await kv.get(`sub:${oldRec.id}`));
+    assert.ok(await kv.get(`sub:${newRec.id}`));
+  });
+});
+
+test('notify expired friend tier skips friend but sends public', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const friend = await seedNotifySub(kv, { label: 'notify-expired-friend', tier: 'friend', kver: 1 });
+    const pub = await seedNotifySub(kv, { label: 'notify-expired-public', tier: 'public', kver: 1 });
+    await kv.put('idx:test-maker', JSON.stringify([[friend.id, 0, 'f'], [pub.id, 0, 'p']]));
+    await kv.put('keys', JSON.stringify({ v: 1, tiers: { public: { src: 'env', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 }, friend: { src: 'kv', version: 1, setAt: 1700000000, expires: 1699999999 }, admin: null } }));
+    await withPushStub(async (calls) => {
+      const res = await notifyRequest(env);
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(body.sent, 1);
+      assert.equal(body.skipped, 1);
+      assert.deepEqual(calls, [pub.endpoint]);
+    });
+    assert.ok(await kv.get(`sub:${friend.id}`));
+    assert.ok(await kv.get(`sub:${pub.id}`));
+  });
+});
+
+test('notify with keys missing sends everything and skipped is 0', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const a = await seedNotifySub(kv, { label: 'notify-missing-a', tier: 'public', kver: 1 });
+    const b = await seedNotifySub(kv, { label: 'notify-missing-b', tier: 'friend', kver: 1 });
+    await kv.put('idx:test-maker', JSON.stringify([[a.id, 0, 'p'], [b.id, 0, 'f']]));
+    await withPushStub(async (calls) => {
+      const res = await notifyRequest(env);
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(body.sent, 2);
+      assert.equal(body.skipped, 0);
+      assert.equal(calls.length, 2);
+      assert.deepEqual([...calls].sort(), [a.endpoint, b.endpoint].sort());
+    });
+  });
+});
+
+test('notify reads keys exactly once per request', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const { id, endpoint } = await seedNotifySub(kv, { label: 'notify-one-keys-read' });
+    await kv.put('idx:test-maker', JSON.stringify([[id, 0, 'p']]));
+    await kv.put('keys', JSON.stringify({ v: 1, tiers: { public: { src: 'env', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 }, friend: null, admin: null } }));
+    let keysGets = 0;
+    const originalGet = kv.get.bind(kv);
+    kv.get = async (key) => { if (key === 'keys') keysGets++; return originalGet(key); };
+    await withPushStub(async (calls) => {
+      const res = await notifyRequest(env);
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(body.sent, 1);
+      assert.equal(body.skipped, 0);
+      assert.deepEqual(calls, [endpoint]);
+    });
+    assert.equal(keysGets, 1);
+  });
+});
+
+test('notify skipped records remain in KV', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const { id } = await seedNotifySub(kv, { label: 'notify-skipped-remains', tier: 'public', kver: 1 });
+    await kv.put('idx:test-maker', JSON.stringify([[id, 0, 'p']]));
+    await kv.put('keys', JSON.stringify({ v: 1, tiers: { public: { src: 'kv', version: 2, setAt: 1700000000, expires: 1700000000 + 2592000 }, friend: null, admin: null } }));
+    await withPushStub(async (calls) => {
+      const res = await notifyRequest(env);
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(body.sent, 0);
+      assert.equal(body.skipped, 1);
+      assert.equal(body.pruned, 0);
+      assert.deepEqual(calls, []);
+    });
+    assert.ok(await kv.get(`sub:${id}`));
+    assert.deepEqual(JSON.parse(await kv.get('idx:test-maker')), [[id, 0, 'p']]);
   });
 });

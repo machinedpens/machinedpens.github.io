@@ -18,7 +18,7 @@
  */
 
 import { buildPushPayload } from "@block65/webcrypto-web-push";
-import { DEFAULT_CONFIG, TIER_NAMES, validateConfig, buildAccess, canonKey, generateKey, validateKeyInput, keyHash, generateSalt, keyState, tierLetter } from "./tiers.js";
+import { DEFAULT_CONFIG, TIER_NAMES, validateConfig, buildAccess, canonKey, generateKey, validateKeyInput, keyHash, generateSalt, keyState, tierLetter, isLive } from "./tiers.js";
 
 const ALLOWED_PUSH_HOSTS = [
   "fcm.googleapis.com",
@@ -711,10 +711,13 @@ export default {
 
         const chunk = deduped.slice(startIdx, startIdx + chunkSize);
         const budget = { used: 0, max: MAX_NOTIFY_FETCHES };
+        const keys = await loadKeys(env);
+        const nowS = Math.floor(Date.now() / 1000);
 
         const results = await Promise.all(chunk.map(async function (delivery) {
           const record = await readSub(env, delivery.id);
           if (!record) return { id: delivery.id, result: "skipped" };
+          if (!isLive(record, keys, nowS)) return { id: delivery.id, result: "skippedLive" };
           const batch = batches[delivery.batchIndex];
           const result = await sendOne(env, record, {
             title: batch.title.slice(0, 120),
@@ -727,10 +730,12 @@ export default {
 
         let sent = 0;
         let failed = 0;
+        let skipped = 0;
         const prunedIds = new Set();
         for (const r of results) {
           if (r.result === "sent") sent++;
           else if (r.result === "failed") failed++;
+          else if (r.result === "skippedLive") skipped++;
           else if (r.result === "dead") prunedIds.add(r.id);
         }
 
@@ -754,6 +759,7 @@ export default {
           ok: true,
           sent,
           failed,
+          skipped,
           pruned,
           remaining,
           next_cursor: nextCursor,
