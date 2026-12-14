@@ -157,15 +157,15 @@ Add pure functions:
 - modelDisplayTitle(title): steps 1–5 applied to the original-case title, then collapse whitespace, strip leading/trailing
   punctuation and stray quotes so 'PL-713-W: "Clickshift™ "Viking"' → 'Clickshift "Viking"' (balanced quotes; if the
   result has an odd number of '"' remove a leading lone '"'). Fall back to the original title if < 3 chars.
-- groupSerialized(list) → new list. Bucket entries by kind + '|' + (soldAfter ? 1 : 0) + '|' + modelKey(makersOf(g) ||
+- groupSerialized(list) → new list. Bucket entries by kind + '|' + modelKey(makersOf(g) ||
   g.watch_id, g.title). Buckets with 1 entry pass through unchanged. Buckets with >= 2 become ONE entry:
-  { serialGroup: true, items: [members sorted newest first], count: n, kind, soldAfter, title: modelDisplayTitle(first.title),
+  { serialGroup: true, items: [members sorted newest first], count: n, kind, soldAfter: every member soldAfter, goneCount: number of members with soldAfter, title: modelDisplayTitle(first.title),
     url: first.url, maker_slug, maker, watch_id, detected_at: newest member's, min_price: min of member prices
     (price.amount or min_price), max_price: max, fast: every member fast }.
   Keep the overall order = position of each bucket's newest member. Batch entries (g.batch) pass through untouched.
 - Rendering: groupedListHtml(groups, cap) calls groupSerialized(groups) FIRST, then does its maker bucketing as now.
   rowHtml for a serialGroup entry: same row structure (maker label, title link to url), meta shows the tag, price
-  'from $X' (or '$X' if min === max) + ' \u00b7 ' + count + ' listings', time ago of newest. Directly after that <li>, emit
+  'from $X' (or '$X' if min === max) + ' \u00b7 ' + count + ' listings' (plus ' \u00b7 <span class="sw-partial">' + goneCount + ' sold out</span>' when 0 < goneCount < count), time ago of newest. Directly after that <li>, emit
   '<li class="sw-more-li"><details class="sw-maker-more sw-serial"><summary>' + count + ' listings</summary><ul class="sw-list">'
   + member rows via rowHtml(member, { hideMaker: true }) + '</ul></details></li>'.
   This must also work inside the "+ N more from Maker" details (a serialGroup counts as one).
