@@ -8,7 +8,8 @@ Files in scope (edit ONLY these):
 - restocks.js            (all logic + rendering)
 - restocks.css           (styles)
 - tools/test-stock-watch.mjs  (NEW node:test file)
-- index.html, stock-watch/index.html, tools/build-maker-pages.mjs  (cache-bust version strings only)
+- push-ui.js  (issue 7 only)
+- index.html, stock-watch/index.html, tools/build-maker-pages.mjs, and any HTML referencing push-ui.js  (cache-bust version strings only)
 
 Do NOT touch data/, tools/check-restocks.mjs, or any generated makers/ or retailers/ pages.
 
@@ -180,6 +181,53 @@ Acceptance:
 - groupSerialized on 3 Mort entries + 1 Shard entry (same maker, same kind) → 2 entries, first has serialGroup true, count 3.
 - Real-data check in test: over all distinct (maker, title) pairs in the fixture, the only multi-title groups are
   Magnus Pens (by model name) and MachineWise ROTA (Pencil / Twist). Print them in the test via t.diagnostic.
+
+## Issue 7 — wrong access code shows no message (push-ui.js)
+
+Symptom: in the Stock Watch alerts sheet, entering a wrong access code and tapping "Turn on alerts" (or "Save") looks
+silent, although the Worker answers 403 {"error":"bad_access_code"} with proper CORS headers.
+Root cause: the only place the message goes is statusP (p.alerts-status), which buildSheet() puts at the TOP of the
+sheet, above the long maker list. The access-code field is at the BOTTOM. promptForAccessCode() re-renders the body,
+sets statusP and then focuses the code input, which scrolls the (overflow-y:auto) sheet down to the field, so the message
+is out of view. In addition every re-render path clears statusP (decideAndRender sets statusP.textContent = "" in the
+picker path, and the async "Loading makers..." path re-renders later), so a message set before an async re-render is wiped.
+
+Files: push-ui.js, restocks.css (alerts styles live there). ES5 style as in the file.
+Changes:
+7.1 Add module state next to accessCodeInput:  var accessCodeError = "";  var accessCodeErrorEl = null;  var rejectedCode = "";
+7.2 renderPicker(): where the code field is built (inside if (!loadAccessCode())), after codeNote append
+    <p class="alerts-code-error" id="alerts-code-error" role="alert"> whose textContent = accessCodeError and which is
+    hidden (el.hidden = true) when accessCodeError is empty. Store it in accessCodeErrorEl (set accessCodeErrorEl = null
+    at the same place accessCodeInput = null is set). Input gets aria-describedby "alerts-code-note alerts-code-error" and
+    aria-invalid="true" while there is an error. If rejectedCode is non-empty, prefill accessCodeInput.value = rejectedCode.
+    In the existing accessCodeInput "input" listener also clear the error: accessCodeError = ""; rejectedCode = "";
+    hide accessCodeErrorEl; remove aria-invalid.
+7.3 New function showAccessError(statusP, message): accessCodeError = message; statusP.textContent = message;
+    if (accessCodeErrorEl && accessCodeErrorEl.isConnected) { textContent = message; hidden = false;
+    accessCodeInput && accessCodeInput.setAttribute('aria-invalid','true');
+    if (accessCodeErrorEl.scrollIntoView) accessCodeErrorEl.scrollIntoView({ block: 'nearest' }); }
+7.4 promptForAccessCode(statusP, message, typedCode): clearAccessCode(); accessCodeError = message; rejectedCode = typedCode || "";
+    re-render (as now), then showAccessError(statusP, message); focus the input and select() its text. The wrong code
+    must NOT be written to localStorage (saveAccessCode stays only on result.ok). selectedMakers / retailersEnabled are
+    module state and must not be reset, so the maker picks survive the re-render.
+    Pass the typed code from doTurnOn and doSave (the local var code).
+7.5 subscribeRequest(): a rejected fetch (network/CORS failure) resolves to { ok: false, status: 0, error: "network" }
+    instead of rejecting. accessFailureMessage("network") returns
+    "Couldn't reach the alerts server. Check your connection and try again."
+7.6 doTurnOn catch and doSave: for too_many_attempts, access_code_not_configured and network, call
+    showAccessError(statusP, friendly) (no re-render, no clearing of a saved code). In doTurnOn, for "network" also
+    unsubscribe a fresh browser subscription like the bad_access_code path does (so the bell is not left on), i.e. treat
+    err.dropped the same way. Other unexpected errors keep the existing statusP text.
+7.7 Successful subscribe/save: accessCodeError = ""; rejectedCode = "".
+7.8 Resync path (around "A rotated code must be cleared"): use accessCodeError = msg before decideAndRender and
+    showAccessError(statusP, msg) after it, instead of only statusP.textContent.
+7.9 CSS in restocks.css: .alerts-code-error { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: #b91c1c; }
+    :root[data-mode="dark"] .alerts-code-error { color: #fca5a5; }  .alerts-code-error[hidden] { display: none; }
+Acceptance (verified with a jsdom harness outside the repo): mock fetch → 403 bad_access_code; after tapping Turn on with
+code "wrong": .alerts-code-error is visible with "That access code isn't right. Check it and try again.", directly after the
+code field; localStorage has no access code; the previously selected makers are still checked; typing in the field
+hides the error. Same element shows the 429 / 503 / network messages.
+Cache bust: push-ui.js ?v= to 20261214b wherever it is referenced (grep for "push-ui.js?v=").
 
 ## Cache busting
 Bump restocks.js and restocks.css ?v= values to 20261214b in index.html and stock-watch/index.html, and
