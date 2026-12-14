@@ -87,7 +87,7 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function sendOne(env, record, data, budget) {
+export async function sendOne(env, record, data, budget, fetchImpl) {
   let payload;
   try {
     payload = await buildPushPayload(
@@ -102,7 +102,7 @@ async function sendOne(env, record, data, budget) {
     if (budget && budget.used >= budget.max) return "failed";
     if (budget) budget.used += 1;
     try {
-      const resp = await fetch(record.endpoint, payload);
+      const resp = await (fetchImpl || fetch)(record.endpoint, payload);
       if (resp.status >= 200 && resp.status < 300) return "sent";
       if (resp.status === 404 || resp.status === 410) return "dead";
       if (resp.status !== 429 && resp.status < 500) return "failed";
@@ -216,7 +216,7 @@ async function readKeys(env) {
   return { keys: parsed, raw };
 }
 
-async function loadKeys(env) {
+export async function loadKeys(env) {
   const { keys } = await readKeys(env);
   return keys === false || keys === null ? null : keys;
 }
@@ -409,7 +409,7 @@ function validateNotifyBody(body) {
   return { batches, cursor: cursor || "" };
 }
 
-async function readSub(env, id) {
+export async function readSub(env, id) {
   const val = await env.SUBS.get(`sub:${id}`);
   return val ? JSON.parse(val) : null;
 }
@@ -422,7 +422,7 @@ async function deleteSub(env, id) {
   await env.SUBS.delete(`sub:${id}`);
 }
 
-async function readIndex(env, maker) {
+export async function readIndex(env, maker) {
   const val = await env.SUBS.get(`idx:${maker}`);
   return val ? JSON.parse(val) : [];
 }
@@ -435,7 +435,7 @@ async function writeIndex(env, maker, arr) {
   }
 }
 
-function parseIndexEntry(entry) {
+export function parseIndexEntry(entry) {
   const [id, r, t] = entry;
   return { id, r: r === 1, t: t || "p" };
 }

@@ -11,6 +11,7 @@ import {
   backoffSeconds,
   fastTick,
   etagMap,
+  sendFastAlert,
 } from "../push-worker/src/fast.js";
 import { createKv } from "./test-harness.mjs";
 
@@ -418,4 +419,246 @@ test("fastTick increments rev by 1 on each write", async () => {
   assert.equal((await readState(kv)).rev, 2);
   await fastTick({ SUBS: kv }, NOW + 120, { fetch: fetchImpl });
   assert.equal((await readState(kv)).rev, 2);
+});
+
+function seedSub(kv, id, overrides = {}) {
+  const record = {
+    id,
+    endpoint: `https://fcm.googleapis.com/fcm/send/${id}`,
+    keys: { p256dh: "p", auth: "a" },
+    makers: ["autmog"],
+    retailers: true,
+    tier: "friend",
+    kver: 1,
+    created: NOW,
+    updated: NOW,
+    last_test: 0,
+    ...overrides,
+  };
+  return kv.put(`sub:${id}`, JSON.stringify(record));
+}
+
+function liveTiers(overrides = {}) {
+  return {
+    public: { src: "env", version: 1, setAt: NOW, expires: 0 },
+    friend: { src: "kv", hash: "h", salt: "s", version: 1, setAt: NOW, expires: 0 },
+    admin: { src: "kv", hash: "h", salt: "s", version: 1, setAt: NOW, expires: 0 },
+    ...overrides,
+  };
+}
+
+async function seedKeys(kv, tiers) {
+  await kv.put("keys", JSON.stringify({ v: 1, tiers }));
+}
+
+async function seedIndex(kv, entries) {
+  await kv.put("idx:autmog", JSON.stringify(entries));
+}
+
+function countOps(kv) {
+  let ops = 0;
+  for (const name of ["get", "put", "delete", "list"]) {
+    if (typeof kv[name] !== "function") continue;
+    const orig = kv[name].bind(kv);
+    kv[name] = async (...a) => { ops++; return orig(...a); };
+  }
+  return () => ops;
+}
+
+test("sendFastAlert sends only to friend/admin, legacy index is public", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedKeys(kv, liveTiers());
+  await seedIndex(kv, [["pub1", 1, "p"], ["friend1", 1, "f"], ["admin1", 0, "a"], ["legacy1", 1]]);
+  await seedSub(kv, "pub1", { tier: "public", kver: 1 });
+  await seedSub(kv, "friend1", { tier: "friend", kver: 1 });
+  await seedSub(kv, "admin1", { tier: "admin", kver: 1 });
+  await seedSub(kv, "legacy1", { tier: undefined, kver: undefined });
+  const state = baseState({ avail: ["1001"] });
+  const calls = [];
+  const res = await sendFastAlert({ SUBS: kv, CHUNK_SIZE: "15" }, FAST_REGISTRY.autmog, ["1002"], NOW, state, {
+    sendOne: async (e, record, payload) => { calls.push({ id: record.id, payload }); return "sent"; },
+  });
+  assert.equal(res.sent, 2);
+  assert.deepEqual(calls.map((c) => c.id).sort(), ["admin1", "friend1"]);
+  assert.equal(state.alerted["1002"], NOW);
+  assert.equal(calls[0].payload.tag, "fast-autmog");
+  assert.ok(await kv.get("sub:pub1"));
+  assert.ok(await kv.get("sub:legacy1"));
+});
+
+test("sendFastAlert skips non-live friends", async () => {
+  const kv = createKv();
+  await seedKeys(kv, liveTiers({ friend: { src: "kv", hash: "h", salt: "s", version: 2, setAt: NOW, expires: 0 } }));
+  await seedIndex(kv, [["friend1", 1, "f"], ["admin1", 1, "a"]]);
+  await seedSub(kv, "friend1", { tier: "friend", kver: 1 });
+  await seedSub(kv, "admin1", { tier: "admin", kver: 1 });
+  const state = baseState();
+  const calls = [];
+  const res = await sendFastAlert({ SUBS: kv, CHUNK_SIZE: "15" }, FAST_REGISTRY.autmog, ["1002"], NOW, state, {
+    sendOne: async (e, r) => { calls.push(r.id); return "sent"; },
+  });
+  assert.equal(res.sent, 1);
+  assert.equal(res.skipped, 1);
+  assert.deepEqual(calls, ["admin1"]);
+});
+
+test("sendFastAlert dedupes within 6h and prunes after 24h", async () => {
+  const kv = createKv();
+  await seedKeys(kv, liveTiers());
+  await seedIndex(kv, [["friend1", 1, "f"]]);
+  await seedSub(kv, "friend1", {});
+  const state = baseState();
+  let calls = 0;
+  const sendOne = async () => { calls++; return "sent"; };
+  const env = { SUBS: kv, CHUNK_SIZE: "15" };
+  await sendFastAlert(env, FAST_REGISTRY.autmog, ["1002"], NOW, state, { sendOne });
+  assert.equal(calls, 1);
+  assert.equal(state.alerted["1002"], NOW);
+  const res2 = await sendFastAlert(env, FAST_REGISTRY.autmog, ["1002"], NOW + 3600, state, { sendOne });
+  assert.equal(calls, 1);
+  assert.equal(res2.sent, 0);
+  assert.equal(state.alerted["1002"], NOW);
+  await sendFastAlert(env, FAST_REGISTRY.autmog, ["1002"], NOW + 90000, state, { sendOne });
+  assert.equal(calls, 2);
+  assert.equal(state.alerted["1002"], NOW + 90000);
+});
+
+test("sendFastAlert failed push does not mark alerted and dead does not prune", async () => {
+  const kv = createKv();
+  await seedKeys(kv, liveTiers());
+  await seedIndex(kv, [["friend1", 1, "f"]]);
+  await seedSub(kv, "friend1", {});
+  const env = { SUBS: kv, CHUNK_SIZE: "15" };
+  const state1 = baseState();
+  const resF = await sendFastAlert(env, FAST_REGISTRY.autmog, ["1002"], NOW, state1, { sendOne: async () => "failed" });
+  assert.equal(resF.failed, 1);
+  assert.equal(state1.alerted["1002"], undefined);
+  const state2 = baseState();
+  const deletesBefore = kv.deletes || 0;
+  const resD = await sendFastAlert(env, FAST_REGISTRY.autmog, ["1003"], NOW, state2, { sendOne: async () => "dead" });
+  assert.equal(resD.dead, 1);
+  assert.equal(state2.alerted["1003"], NOW);
+  assert.equal(kv.deletes || 0, deletesBefore);
+  assert.ok(await kv.get("sub:friend1"));
+});
+
+test("sendFastAlert payload uses pageUrlBase + handle and variant name", async () => {
+  const kv = createKv();
+  await seedKeys(kv, liveTiers());
+  await seedIndex(kv, [["friend1", 1, "f"]]);
+  await seedSub(kv, "friend1", {});
+  const state = baseState();
+  const calls = [];
+  await sendFastAlert({ SUBS: kv, CHUNK_SIZE: "15" }, FAST_REGISTRY.autmog, [{ id: "2001", handle: "pen-b", productTitle: "Pen B", variantTitle: "Red" }], NOW, state, {
+    sendOne: async (e, r, p) => { calls.push(p); return "sent"; },
+  });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, "https://www.autmog.com/pen-b");
+  assert.equal(calls[0].title, "Pen B – Red");
+  assert.ok(calls[0].body.includes("Pen B"));
+});
+
+test("sendFastAlert pending continues next tick and marks alerted on completion", async () => {
+  const kv = createKv();
+  await seedKeys(kv, liveTiers());
+  await seedIndex(kv, [["f1", 1, "f"], ["f2", 1, "f"], ["f3", 1, "f"]]);
+  await seedSub(kv, "f1", {});
+  await seedSub(kv, "f2", {});
+  await seedSub(kv, "f3", {});
+  const state = baseState();
+  const calls = [];
+  const sendOne = async (e, r) => { calls.push(r.id); return "sent"; };
+  const env = { SUBS: kv, CHUNK_SIZE: "2" };
+  const res1 = await sendFastAlert(env, FAST_REGISTRY.autmog, ["1002"], NOW, state, { sendOne });
+  assert.equal(res1.sent, 2);
+  assert.ok(state.pending);
+  assert.equal(state.pending.cursor, "f2");
+  assert.equal(state.alerted["1002"], undefined);
+  const res2 = await sendFastAlert(env, FAST_REGISTRY.autmog, ["1002"], NOW + 60, state, { sendOne });
+  assert.equal(res2.sent, 1);
+  assert.deepEqual(calls, ["f1", "f2", "f3"]);
+  assert.equal(state.pending, undefined);
+  assert.equal(state.alerted["1002"], NOW + 60);
+});
+
+test("sendFastAlert pending dropped after 3 ticks is not marked alerted", async () => {
+  const kv = createKv();
+  await seedKeys(kv, liveTiers());
+  await seedIndex(kv, [["f1", 1, "f"], ["f2", 1, "f"], ["f3", 1, "f"], ["f4", 1, "f"]]);
+  for (const id of ["f1", "f2", "f3", "f4"]) await seedSub(kv, id, {});
+  const state = baseState();
+  const sendOne = async () => "sent";
+  const env = { SUBS: kv, CHUNK_SIZE: "1" };
+  await sendFastAlert(env, FAST_REGISTRY.autmog, ["1002"], NOW, state, { sendOne });
+  assert.ok(state.pending);
+  await sendFastAlert(env, FAST_REGISTRY.autmog, ["1002"], NOW + 60, state, { sendOne });
+  assert.ok(state.pending);
+  const res3 = await sendFastAlert(env, FAST_REGISTRY.autmog, ["1002"], NOW + 120, state, { sendOne });
+  assert.equal(res3.dropped, true);
+  assert.equal(state.pending, undefined);
+  assert.equal(state.alerted["1002"], undefined);
+});
+
+test("fastTick with CHUNK_SIZE 15 stays within 45 subrequests and continues pending", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"] }));
+  await seedKeys(kv, liveTiers());
+  const entries = [];
+  for (let i = 1; i <= 20; i++) {
+    const id = `f${String(i).padStart(2, "0")}`;
+    entries.push([id, 1, "f"]);
+    await seedSub(kv, id, {});
+  }
+  await seedIndex(kv, entries);
+  const env = { SUBS: kv, CHUNK_SIZE: "15" };
+  const pushCalls = [];
+  const sendOne = async (e, r, p) => { pushCalls.push({ id: r.id, payload: p }); return "sent"; };
+  const { fetchImpl, calls } = stubFetch(() => new Response(feedBody([1001, 1002]), { status: 200 }));
+  const getOps = countOps(kv);
+  const res = await fastTick(env, NOW, { fetch: fetchImpl, sendOne });
+  const ops = getOps() + calls.length + pushCalls.length;
+  assert.ok(ops <= 45, `subrequests ${ops} > 45`);
+  assert.equal(pushCalls.length, 15);
+  assert.deepEqual(res.results[0].restocks, ["1002"]);
+  let state = await readState(kv);
+  assert.ok(state.pending);
+  assert.equal(state.alerted["1002"], undefined);
+  const opsBefore = getOps();
+  const callsBefore = calls.length;
+  await fastTick(env, NOW + 60, { fetch: fetchImpl, sendOne });
+  assert.equal(pushCalls.length, 20);
+  state = await readState(kv);
+  assert.equal(state.pending, undefined);
+  assert.equal(state.alerted["1002"], NOW + 60);
+  assert.ok(getOps() - opsBefore + (calls.length - callsBefore) + 5 <= 45);
+});
+
+test("fastTick long gap and after-pause runs are silent baselines", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: [], lastOk: NOW - 7200, lastHeartbeat: NOW }));
+  await seedKeys(kv, liveTiers());
+  await seedIndex(kv, [["friend1", 1, "f"]]);
+  await seedSub(kv, "friend1", {});
+  const pushCalls = [];
+  const stub1 = stubFetch(() => new Response(feedBody([1001]), { status: 200 }));
+  await fastTick({ SUBS: kv, CHUNK_SIZE: "15" }, NOW, { fetch: stub1.fetchImpl, sendOne: async () => { pushCalls.push(1); return "sent"; } });
+  assert.equal(pushCalls.length, 0);
+  assert.deepEqual((await readState(kv)).avail, ["1001"]);
+  etagMap.clear();
+  const kv2 = createKv();
+  await seedConfig(kv2, true);
+  await seedFast(kv2, baseState({ avail: ["1001"], lastOk: NOW - 100, lastHeartbeat: NOW, pause: { until: NOW - 10, n: 2 } }));
+  await seedKeys(kv2, liveTiers());
+  await seedIndex(kv2, [["friend1", 1, "f"]]);
+  await seedSub(kv2, "friend1", {});
+  const push2 = [];
+  const stub2 = stubFetch(() => new Response(feedBody([1001, 1002]), { status: 200 }));
+  await fastTick({ SUBS: kv2, CHUNK_SIZE: "15" }, NOW, { fetch: stub2.fetchImpl, sendOne: async () => { push2.push(1); return "sent"; } });
+  assert.equal(push2.length, 0);
+  assert.deepEqual((await readState(kv2)).avail, ["1001", "1002"]);
 });

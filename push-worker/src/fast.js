@@ -1,4 +1,4 @@
-import { DEFAULT_CONFIG, validateConfig } from "./tiers.js";
+import { DEFAULT_CONFIG, validateConfig, isLive } from "./tiers.js";
 
 export const FAST_USER_AGENT = "MachinedPensStockWatch/1.0 (+https://machinedpens.github.io/stock-watch/; stock-availability notifier)";
 
@@ -191,8 +191,248 @@ export async function loadConfig(env) {
   }
 }
 
+function pruneAlerted(state, now) {
+  if (!state.alerted || typeof state.alerted !== "object" || Array.isArray(state.alerted)) state.alerted = {};
+  for (const [k, t] of Object.entries(state.alerted)) {
+    if (!Number.isFinite(Number(t)) || now - Number(t) > 86400) delete state.alerted[k];
+  }
+}
+
+function parseIndexEntryLocal(entry) {
+  if (Array.isArray(entry)) return { id: entry[0], r: entry[1] === 1, t: entry[2] || "p" };
+  if (entry && typeof entry === "object") return { id: entry.id, r: entry.r === 1 || entry.r === true, t: entry.t || "p" };
+  return { id: null, r: false, t: "p" };
+}
+
+async function readIndexLocal(env, maker) {
+  const val = await env.SUBS.get(`idx:${maker}`);
+  if (!val) return [];
+  try {
+    const parsed = JSON.parse(val);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function readSubLocal(env, id) {
+  const val = await env.SUBS.get(`sub:${id}`);
+  if (!val) return null;
+  try {
+    return JSON.parse(val);
+  } catch {
+    return null;
+  }
+}
+
+async function loadKeysLocal(env) {
+  try {
+    const raw = await env.SUBS.get("keys");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || parsed.v !== 1 || !parsed.tiers || typeof parsed.tiers !== "object") return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function normalizeVariants(input) {
+  const arr = Array.isArray(input) ? input : input == null ? [] : [input];
+  const out = [];
+  for (const item of arr) {
+    if (typeof item === "string" || typeof item === "number") {
+      out.push({ id: String(item), handle: "", productTitle: "", variantTitle: "", title: "", name: "", raw: item });
+    } else if (item && typeof item === "object") {
+      const id = item.id ?? item.variantId ?? item.variant_id ?? item.variantID ?? "";
+      if (id === "" || id === null || id === undefined) continue;
+      out.push({
+        id: String(id),
+        handle: typeof item.handle === "string" ? item.handle : typeof item.productHandle === "string" ? item.productHandle : "",
+        productTitle: typeof item.productTitle === "string" ? item.productTitle : typeof item.product_title === "string" ? item.product_title : "",
+        variantTitle: typeof item.variantTitle === "string" ? item.variantTitle : typeof item.variant_title === "string" ? item.variant_title : "",
+        title: typeof item.title === "string" ? item.title : "",
+        name: typeof item.name === "string" ? item.name : "",
+        raw: item,
+      });
+    }
+  }
+  return out;
+}
+
+function variantName(v) {
+  if (v.name) return v.name;
+  if (v.productTitle && v.variantTitle) return `${v.productTitle} – ${v.variantTitle}`;
+  if (v.productTitle) return v.productTitle;
+  if (v.title) return v.title;
+  return v.id;
+}
+
+function buildFastPayload(watch, norm) {
+  const first = norm[0] || { id: "" };
+  const rawFirst = first.raw && typeof first.raw === "object" ? first.raw : {};
+  let title = variantName(first);
+  if (typeof rawFirst.payloadTitle === "string") title = rawFirst.payloadTitle;
+  let bodyText;
+  if (typeof rawFirst.body === "string" && norm.length === 1) bodyText = rawFirst.body;
+  else if (norm.length === 1) bodyText = `${variantName(first)} is back in stock`;
+  else bodyText = `${norm.map(variantName).join(", ")} back in stock`;
+  let url;
+  if (typeof rawFirst.url === "string" && rawFirst.url) url = rawFirst.url;
+  else if (first.handle) {
+    const base = String((watch && (watch.pageUrlBase || watch.origin)) || "").replace(/\/$/, "");
+    url = base ? `${base}/${String(first.handle).replace(/^\//, "")}` : `/${first.handle}`;
+  } else url = String((watch && (watch.pageUrlBase || watch.origin)) || "/");
+  const tag = typeof rawFirst.tag === "string" && rawFirst.tag ? rawFirst.tag : `fast-${(watch && watch.maker) || "stock"}`;
+  return {
+    title: String(title || "Back in stock").slice(0, 120),
+    body: String(bodyText).slice(0, 300),
+    tag: String(tag).slice(0, 80),
+    url: String(url).slice(0, 500),
+  };
+}
+
 export async function sendFastAlert(env, watch, restockVariants, now, state, deps) {
-  return { sent: 0, skipped: 0 };
+  const safeDeps = deps || {};
+  const nowSec = Number.isFinite(Number(now)) ? Math.floor(Number(now)) : Math.floor(Date.now() / 1000);
+  const st = state && typeof state === "object" ? state : defaultFastState();
+  if (!st.alerted || typeof st.alerted !== "object" || Array.isArray(st.alerted)) st.alerted = {};
+  pruneAlerted(st, nowSec);
+  let isContinuation = false;
+  let pendingAttempts = 0;
+  let pendingFailed = false;
+  let cursor = null;
+  let rawInput = restockVariants;
+  if (st.pending && Array.isArray(st.pending.variants) && st.pending.variants.length > 0) {
+    isContinuation = true;
+    rawInput = st.pending.variants;
+    cursor = typeof st.pending.cursor === "string" ? st.pending.cursor : null;
+    pendingAttempts = Number.isFinite(Number(st.pending.attempts)) ? Math.floor(Number(st.pending.attempts)) : 0;
+    pendingFailed = st.pending.failed === true;
+  }
+  const normalizedAll = normalizeVariants(rawInput);
+  const seen = new Set();
+  const deduped = [];
+  for (const v of normalizedAll) {
+    if (seen.has(v.id)) continue;
+    seen.add(v.id);
+    deduped.push(v);
+  }
+  const toAlert = [];
+  for (const v of deduped) {
+    const t = st.alerted[v.id];
+    if (typeof t === "number" && nowSec >= t && nowSec - t < 21600) continue;
+    toAlert.push(v);
+  }
+  if (toAlert.length === 0) {
+    if (isContinuation) delete st.pending;
+    return { sent: 0, failed: 0, skipped: 0, dead: 0, pruned: 0, remaining: 0, pending: null, dropped: false, deduped: true, total: 0, variants: [] };
+  }
+  let indexEntries = [];
+  try {
+    indexEntries = typeof safeDeps.readIndex === "function" ? await safeDeps.readIndex(env, watch.maker) : await readIndexLocal(env, watch.maker);
+  } catch {
+    indexEntries = [];
+  }
+  if (!Array.isArray(indexEntries)) indexEntries = [];
+  const recipientIds = [];
+  for (const entry of indexEntries) {
+    const parsed = parseIndexEntryLocal(entry);
+    if (!parsed.id) continue;
+    if (parsed.t === "f" || parsed.t === "a") recipientIds.push(String(parsed.id));
+  }
+  recipientIds.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  const uniqRecipients = [...new Set(recipientIds)];
+  let keys = null;
+  try {
+    keys = typeof safeDeps.loadKeys === "function" ? await safeDeps.loadKeys(env) : await loadKeysLocal(env);
+  } catch {
+    keys = null;
+  }
+  let chunkSize = parseInt((env && env.CHUNK_SIZE) || "30", 10);
+  if (!Number.isFinite(chunkSize)) chunkSize = 30;
+  chunkSize = Math.min(Math.max(chunkSize, 1), 40);
+  let limit = Math.min(chunkSize, 19);
+  if (Number.isFinite(Number(safeDeps.chunkSize))) limit = Math.min(Math.max(Math.floor(Number(safeDeps.chunkSize)), 1), 19);
+  if (Number.isFinite(Number(safeDeps.limit))) limit = Math.min(Math.max(Math.floor(Number(safeDeps.limit)), 1), 19);
+  let startIdx = 0;
+  if (cursor) {
+    startIdx = uniqRecipients.length;
+    for (let i = 0; i < uniqRecipients.length; i++) {
+      if (uniqRecipients[i] > cursor) { startIdx = i; break; }
+    }
+  }
+  const chunkIds = uniqRecipients.slice(startIdx, startIdx + limit);
+  const remainingAfter = uniqRecipients.length - startIdx - chunkIds.length;
+  let sender = safeDeps.sendOne || safeDeps.sendPush || safeDeps.sender || safeDeps.send || null;
+  const fetchImpl = safeDeps.fetch || null;
+  let senderIsImported = false;
+  if (!sender) {
+    try {
+      const mod = await import("./index.js");
+      if (mod && typeof mod.sendOne === "function") { sender = mod.sendOne; senderIsImported = true; }
+    } catch {}
+  }
+  if (!sender) {
+    sender = async (env2, record, payload, budget) => {
+      if (budget && budget.used >= budget.max) return "failed";
+      if (budget) budget.used += 1;
+      const f = fetchImpl || globalThis.fetch;
+      const resp = await f(record.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (resp && resp.status >= 200 && resp.status < 300) return "sent";
+      if (resp && (resp.status === 404 || resp.status === 410)) return "dead";
+      return "failed";
+    };
+  }
+  const payload = buildFastPayload(watch || {}, toAlert);
+  const budget = { used: 0, max: Math.max(chunkIds.length, 45 - 6 - chunkIds.length) };
+  let sent = 0;
+  let failed = 0;
+  let skipped = 0;
+  let dead = 0;
+  let failedThisTick = false;
+  let lastProcessedId = cursor;
+  for (const id of chunkIds) {
+    lastProcessedId = id;
+    let record = null;
+    try {
+      record = typeof safeDeps.readSub === "function" ? await safeDeps.readSub(env, id) : await readSubLocal(env, id);
+    } catch {
+      record = null;
+    }
+    if (!record) { skipped++; continue; }
+    if (watch && watch.source === "retailer" && record.retailers !== true) { skipped++; continue; }
+    if (!isLive(record, keys, nowSec)) { skipped++; continue; }
+    let result;
+    try {
+      result = await sender(env, record, payload, budget, fetchImpl);
+    } catch {
+      result = "failed";
+    }
+    if (result === "sent") sent++;
+    else if (result === "dead") dead++;
+    else { failed++; failedThisTick = true; }
+  }
+  const attempts = pendingAttempts + 1;
+  const accumulatedFailed = pendingFailed || failedThisTick;
+  let pendingOut = null;
+  let dropped = false;
+  if (remainingAfter > 0) {
+    if (attempts >= 3) {
+      dropped = true;
+      delete st.pending;
+    } else {
+      pendingOut = { variants: toAlert.map((v) => v.raw), cursor: lastProcessedId, attempts, failed: accumulatedFailed };
+      st.pending = pendingOut;
+    }
+  } else {
+    delete st.pending;
+    if (!accumulatedFailed) {
+      for (const v of toAlert) st.alerted[v.id] = nowSec;
+    }
+  }
+  pruneAlerted(st, nowSec);
+  return { sent, failed, skipped, dead, pruned: 0, remaining: remainingAfter, pending: pendingOut, dropped, total: uniqRecipients.length, recipients: chunkIds.length, variants: toAlert.map((v) => v.id), cursor: lastProcessedId };
 }
 
 function defaultFastState() {
@@ -248,6 +488,16 @@ function normalizeState(raw) {
         }))
         .slice(-10)
     : [];
+  if (obj.pending && typeof obj.pending === "object" && !Array.isArray(obj.pending) && Array.isArray(obj.pending.variants)) {
+    state.pending = {
+      variants: obj.pending.variants,
+      cursor: typeof obj.pending.cursor === "string" ? obj.pending.cursor : null,
+      attempts: Number.isFinite(Number(obj.pending.attempts)) ? Math.floor(Number(obj.pending.attempts)) : 0,
+      failed: obj.pending.failed === true,
+    };
+  } else {
+    delete state.pending;
+  }
   return state;
 }
 
@@ -257,9 +507,12 @@ function addEvent(state, now, kind) {
   if (state.events.length > 10) state.events = state.events.slice(-10);
 }
 
-async function writeState(env, id, state) {
+async function writeState(env, id, state, now) {
   state.rev = (Number.isFinite(state.rev) ? state.rev : 0) + 1;
   state.events = Array.isArray(state.events) ? state.events.slice(-10) : [];
+  const pruneNow = Number.isFinite(Number(now)) ? Number(now) : Number.isFinite(Number(state.lastOk)) ? Number(state.lastOk) : 0;
+  if (pruneNow) pruneAlerted(state, pruneNow);
+  if (state.pending && !(Array.isArray(state.pending.variants) && state.pending.variants.length > 0)) delete state.pending;
   await env.SUBS.put(`fast:${id}`, JSON.stringify(state));
 }
 
@@ -335,6 +588,9 @@ export async function fastTick(env, now, deps = {}) {
       state = normalizeState(raw);
       const prevRev = state.rev;
       const prevAvail = [...state.avail];
+      const prevLastOk = state.lastOk;
+      const prevPauseN = state.pause ? state.pause.n : 0;
+      const prevPauseUntil = state.pause ? state.pause.until : 0;
       if (state.disabled) {
         results.push({ id, skipped: "disabled" });
         continue;
@@ -405,11 +661,22 @@ export async function fastTick(env, now, deps = {}) {
         if (etag304) etagMap.set(id, etag304);
         const heartbeatDue = nowSec - state.lastHeartbeat >= 3600;
         const needsReset = state.pause.n !== 0;
-        if (dirty || heartbeatDue || needsReset) {
+        if (state.pending && Array.isArray(state.pending.variants) && state.pending.variants.length > 0) {
+          try {
+            const sender304 = safeDeps.sendFastAlert || sendFastAlert;
+            await sender304(env, watch, state.pending.variants, nowSec, state, safeDeps);
+          } catch {
+            addEvent(state, nowSec, "alert_error");
+          }
           state.pause.n = 0;
           state.lastOk = nowSec;
           if (heartbeatDue) state.lastHeartbeat = nowSec;
-          await writeState(env, id, state);
+          await writeState(env, id, state, nowSec);
+        } else if (dirty || heartbeatDue || needsReset) {
+          state.pause.n = 0;
+          state.lastOk = nowSec;
+          if (heartbeatDue) state.lastHeartbeat = nowSec;
+          await writeState(env, id, state, nowSec);
         }
         results.push({ id, status: 304, restocks: [] });
         continue;
@@ -450,26 +717,66 @@ export async function fastTick(env, now, deps = {}) {
       if (etag) etagMap.set(id, etag);
       const nowAvail = availableSet(parsedFeed.products, watch.exclude);
       const rawRestocks = diffRestocks(prevAvail, nowAvail);
-      const isBaseline = prevRev === 0;
+      const wasPaused = prevPauseN !== 0 || (prevPauseUntil > 0 && prevPauseUntil <= nowSec && prevPauseUntil > prevLastOk);
+      const longGap = prevLastOk > 0 && nowSec - prevLastOk > 3600;
+      const isBaseline = prevRev === 0 || longGap || wasPaused;
       const restocks = isBaseline ? [] : rawRestocks;
       const availChanged = !arraysEqual(prevAvail, nowAvail);
       const heartbeatDue = nowSec - state.lastHeartbeat >= 3600;
       const needsReset = state.pause.n !== 0;
+      const prevPending = state.pending && Array.isArray(state.pending.variants) && state.pending.variants.length > 0 ? state.pending : null;
       state.avail = nowAvail;
       state.lastOk = nowSec;
       state.pause.n = 0;
-      if (restocks.length > 0) {
+      pruneAlerted(state, nowSec);
+      const sender = safeDeps.sendFastAlert || sendFastAlert;
+      const alertVariantsFor = (ids) => {
+        if (typeof safeDeps.sendFastAlert === "function") return ids;
+        const byId = new Map();
+        for (const prod of parsedFeed.products || []) {
+          for (const v of prod.variants || []) {
+            byId.set(String(v.id), {
+              id: String(v.id),
+              handle: prod.handle || "",
+              productTitle: prod.title || "",
+              variantTitle: prod.variants && prod.variants.length > 1 ? v.title || "" : "",
+              title: prod.title || "",
+            });
+          }
+        }
+        return ids.map((vid) => byId.get(String(vid)) || String(vid));
+      };
+      if (prevPending) {
         try {
-          const sender = safeDeps.sendFastAlert || sendFastAlert;
-          await sender(env, watch, restocks, nowSec, state, safeDeps);
+          await sender(env, watch, prevPending.variants, nowSec, state, safeDeps);
+        } catch {
+          addEvent(state, nowSec, "alert_error");
+        }
+        if (restocks.length > 0) {
+          const newVariants = alertVariantsFor(restocks);
+          if (state.pending && Array.isArray(state.pending.variants)) {
+            const existingIds = new Set(state.pending.variants.map((x) => String(x && typeof x === "object" ? x.id : x)));
+            for (const nv of newVariants) {
+              const nid = String(nv && typeof nv === "object" ? nv.id : nv);
+              if (!existingIds.has(nid)) state.pending.variants.push(nv);
+            }
+          } else {
+            state.pending = { variants: newVariants, cursor: null, attempts: 0, failed: false };
+          }
+        }
+        if (heartbeatDue) state.lastHeartbeat = nowSec;
+        await writeState(env, id, state, nowSec);
+      } else if (restocks.length > 0) {
+        try {
+          await sender(env, watch, alertVariantsFor(restocks), nowSec, state, safeDeps);
         } catch {
           addEvent(state, nowSec, "alert_error");
         }
         if (heartbeatDue) state.lastHeartbeat = nowSec;
-        await writeState(env, id, state);
+        await writeState(env, id, state, nowSec);
       } else if (availChanged || heartbeatDue || dirty || needsReset) {
         if (heartbeatDue) state.lastHeartbeat = nowSec;
-        await writeState(env, id, state);
+        await writeState(env, id, state, nowSec);
       }
       results.push({ id, status: 200, restocks, avail: nowAvail, baseline: isBaseline });
     } catch {
