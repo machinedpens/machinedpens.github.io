@@ -503,3 +503,323 @@ test('keys endpoints require auth, validate tier and days in order, and handle c
     assert.deepEqual(await corrupt2.json(), { error: 'keys corrupt' });
   });
 });
+
+function makersList(n, prefix = 'maker') {
+  return Array.from({ length: n }, (_, i) => `${prefix}-${i + 1}`);
+}
+
+function endpointFor(label) {
+  return `https://fcm.googleapis.com/fcm/send/${label}`;
+}
+
+async function subscribeRequest(env, { endpoint, makers, retailers = false, accessCode }) {
+  return worker.fetch(new Request('http://127.0.0.1/subscribe', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      subscription: { endpoint, keys: { p256dh: 'test-p256dh-key', auth: 'test-auth-key' } },
+      makers,
+      retailers,
+      accessCode,
+    }),
+  }), env, {});
+}
+
+async function rotateKey(env, tier, days) {
+  const body = { tier };
+  if (days !== undefined) body.days = days;
+  const res = await adminRequest(env, '/admin/keys/rotate', { method: 'POST', body });
+  assert.equal(res.status, 200);
+  return res.json();
+}
+
+async function setKey(env, tier, key, days) {
+  const body = { tier, key };
+  if (days !== undefined) body.days = days;
+  const res = await adminRequest(env, '/admin/keys/set', { method: 'POST', body });
+  assert.equal(res.status, 200);
+  return res.json();
+}
+
+async function subIdFor(endpoint) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint));
+  const bytes = new Uint8Array(buf);
+  let binary = '';
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '').slice(0, 22);
+}
+
+function failKeys(kv) {
+  return Array.from(kv.dump().keys()).filter((k) => k.startsWith('fail:'));
+}
+
+test('subscribe public env key gives access and stores tier/kver', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const endpoint = endpointFor('public-1');
+    const res = await subscribeRequest(env, { endpoint, makers: makersList(2), accessCode: env.ACCESS_CODE });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.changed, true);
+    assert.deepEqual(body.access, { tier: 'public', maxMakers: 5, expires: 1700000000 + 2592000 });
+    const rec = JSON.parse(await kv.get(`sub:${body.id}`));
+    assert.equal(rec.tier, 'public');
+    assert.equal(rec.kver, 1);
+    assert.equal(rec.accessCode, undefined);
+    assert.equal('accessCode' in rec, false);
+  });
+});
+
+test('subscribe unchanged resave returns changed false with access and 0 puts', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const endpoint = endpointFor('unchanged-1');
+    const makers = makersList(2, 'umaker');
+    const first = await subscribeRequest(env, { endpoint, makers, accessCode: env.ACCESS_CODE });
+    assert.equal(first.status, 200);
+    const putsBefore = kv.puts;
+    const second = await subscribeRequest(env, { endpoint, makers, accessCode: env.ACCESS_CODE });
+    assert.equal(second.status, 200);
+    const body = await second.json();
+    assert.equal(body.changed, false);
+    assert.deepEqual(body.access, { tier: 'public', maxMakers: 5, expires: 1700000000 + 2592000 });
+    assert.equal(kv.puts, putsBefore);
+  });
+});
+
+test('subscribe public limit 5 ok, 6 gives too_many_makers with 0 puts and no fail key', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const okRes = await subscribeRequest(env, { endpoint: endpointFor('limit-ok'), makers: makersList(5), accessCode: env.ACCESS_CODE });
+    assert.equal(okRes.status, 200);
+    const putsBefore = kv.puts;
+    const res = await subscribeRequest(env, { endpoint: endpointFor('limit-bad'), makers: makersList(6), accessCode: env.ACCESS_CODE });
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.error, 'too_many_makers');
+    assert.deepEqual(body.access, { tier: 'public', maxMakers: 5, expires: 1700000000 + 2592000 });
+    assert.equal(kv.puts, putsBefore);
+    assert.deepEqual(failKeys(kv), []);
+  });
+});
+
+test('subscribe friend and admin limits, friend key case/hyphen insensitive, set key exact', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const friend = await rotateKey(env, 'friend');
+    const admin = await rotateKey(env, 'admin');
+    const f10 = await subscribeRequest(env, { endpoint: endpointFor('friend-10'), makers: makersList(10, 'fmaker'), accessCode: friend.key });
+    assert.equal(f10.status, 200);
+    assert.deepEqual((await f10.json()).access, { tier: 'friend', maxMakers: 10, expires: 1700000000 + 2592000 });
+    const f11 = await subscribeRequest(env, { endpoint: endpointFor('friend-11'), makers: makersList(11, 'fmaker'), accessCode: friend.key });
+    assert.equal(f11.status, 403);
+    assert.equal((await f11.json()).error, 'too_many_makers');
+    const a11 = await subscribeRequest(env, { endpoint: endpointFor('admin-11'), makers: makersList(11, 'amaker'), accessCode: admin.key });
+    assert.equal(a11.status, 200);
+    const aBody = await a11.json();
+    assert.equal(aBody.access.tier, 'admin');
+    assert.equal(aBody.access.maxMakers, 70);
+    const upper = friend.key.replace(/-/g, '').toUpperCase();
+    const upperRes = await subscribeRequest(env, { endpoint: endpointFor('friend-upper'), makers: makersList(1, 'fmaker'), accessCode: upper });
+    assert.equal(upperRes.status, 200);
+    await setKey(env, 'friend', 'MyChosenKey99!x');
+    const exactRes = await subscribeRequest(env, { endpoint: endpointFor('friend-exact'), makers: makersList(1, 'fmaker'), accessCode: 'MyChosenKey99!x' });
+    assert.equal(exactRes.status, 200);
+    const wrongCaseRes = await subscribeRequest(env, { endpoint: endpointFor('friend-wrongcase'), makers: makersList(1, 'fmaker'), accessCode: 'mychosenkey99!x' });
+    assert.equal(wrongCaseRes.status, 403);
+    assert.deepEqual(await wrongCaseRes.json(), { error: 'bad_access_code' });
+  });
+});
+
+test('subscribe expired tier key gives bad_access_code and fail key, other tiers still work', async () => {
+  await withClock(1700000000, async (c) => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const friend = await rotateKey(env, 'friend', 1);
+    assert.equal(friend.expires, 1700000000 + 86400);
+    c.advance(2 * 86400);
+    const res = await subscribeRequest(env, { endpoint: endpointFor('expired-friend'), makers: makersList(1), accessCode: friend.key });
+    assert.equal(res.status, 403);
+    assert.deepEqual(await res.json(), { error: 'bad_access_code' });
+    assert.ok(failKeys(kv).length >= 1);
+    const pubRes = await subscribeRequest(env, { endpoint: endpointFor('still-public'), makers: makersList(1), accessCode: env.ACCESS_CODE });
+    assert.equal(pubRes.status, 200);
+  });
+});
+
+test('subscribe rotation invalidates old friend key and stores new kver', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const first = await rotateKey(env, 'friend');
+    const endpoint = endpointFor('rotate-friend');
+    const okRes = await subscribeRequest(env, { endpoint, makers: makersList(2, 'rmaker'), accessCode: first.key });
+    assert.equal(okRes.status, 200);
+    const okBody = await okRes.json();
+    let rec = JSON.parse(await kv.get(`sub:${okBody.id}`));
+    assert.equal(rec.kver, 1);
+    const second = await rotateKey(env, 'friend');
+    assert.equal(second.version, 2);
+    const oldRes = await subscribeRequest(env, { endpoint: endpointFor('rotate-old'), makers: makersList(1, 'rmaker'), accessCode: first.key });
+    assert.equal(oldRes.status, 403);
+    assert.deepEqual(await oldRes.json(), { error: 'bad_access_code' });
+    const newRes = await subscribeRequest(env, { endpoint, makers: makersList(2, 'rmaker'), accessCode: second.key });
+    assert.equal(newRes.status, 200);
+    const newBody = await newRes.json();
+    rec = JSON.parse(await kv.get(`sub:${newBody.id}`));
+    assert.equal(rec.tier, 'friend');
+    assert.equal(rec.kver, 2);
+  });
+});
+
+test('subscribe after set public old ACCESS_CODE gives 403', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    const oldCode = env.ACCESS_CODE;
+    await adminRequest(env, '/admin/keys');
+    await setKey(env, 'public', 'PublicChosenKey99!');
+    const res = await subscribeRequest(env, { endpoint: endpointFor('public-set-old'), makers: makersList(1), accessCode: oldCode });
+    assert.equal(res.status, 403);
+    assert.deepEqual(await res.json(), { error: 'bad_access_code' });
+    const okRes = await subscribeRequest(env, { endpoint: endpointFor('public-set-new'), makers: makersList(1), accessCode: 'PublicChosenKey99!' });
+    assert.equal(okRes.status, 200);
+    assert.equal((await okRes.json()).access.tier, 'public');
+  });
+});
+
+test('subscribe rotated-away, unknown and malformed keys give identical bad_access_code', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const first = await rotateKey(env, 'friend');
+    await rotateKey(env, 'friend');
+    const rotatedRes = await subscribeRequest(env, { endpoint: endpointFor('bad-rotated'), makers: makersList(1), accessCode: first.key });
+    assert.equal(rotatedRes.status, 403);
+    assert.deepEqual(await rotatedRes.json(), { error: 'bad_access_code' });
+    const unknownRes = await subscribeRequest(env, { endpoint: endpointFor('bad-unknown'), makers: makersList(1), accessCode: 'abcdefghijkmnpqrstuv' });
+    assert.equal(unknownRes.status, 403);
+    assert.deepEqual(await unknownRes.json(), { error: 'bad_access_code' });
+    const malformedRes = await subscribeRequest(env, { endpoint: endpointFor('bad-malformed'), makers: makersList(1), accessCode: 'x' });
+    assert.equal(malformedRes.status, 403);
+    assert.deepEqual(await malformedRes.json(), { error: 'bad_access_code' });
+  });
+});
+
+test('subscribe ACCESS_CODE unset and fresh KV gives 503 with 0 puts', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    env.ACCESS_CODE = undefined;
+    const putsBefore = kv.puts;
+    const res = await subscribeRequest(env, { endpoint: endpointFor('no-code'), makers: makersList(1), accessCode: 'whatever123456' });
+    assert.equal(res.status, 503);
+    assert.deepEqual(await res.json(), { error: 'access_code_not_configured' });
+    assert.equal(kv.puts, putsBefore);
+  });
+});
+
+test('subscribe existing over-limit record can resave same or fewer but not add', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const endpoint = endpointFor('over-limit');
+    const id = await subIdFor(endpoint);
+    const seven = makersList(7, 'omaker');
+    await kv.put(`sub:${id}`, JSON.stringify({
+      id,
+      endpoint,
+      keys: { p256dh: 'test-p256dh-key', auth: 'test-auth-key' },
+      makers: seven,
+      retailers: false,
+      tier: 'public',
+      kver: 1,
+      created: 1700000000,
+      updated: 1700000000,
+      last_test: 0,
+    }));
+    const sameRes = await subscribeRequest(env, { endpoint, makers: seven, accessCode: env.ACCESS_CODE });
+    assert.equal(sameRes.status, 200);
+    const addedRes = await subscribeRequest(env, { endpoint, makers: [...seven, 'omaker-8'], accessCode: env.ACCESS_CODE });
+    assert.equal(addedRes.status, 403);
+    const addedBody = await addedRes.json();
+    assert.equal(addedBody.error, 'too_many_makers');
+    assert.equal(addedBody.access.tier, 'public');
+    const removedRes = await subscribeRequest(env, { endpoint, makers: seven.slice(0, 6), accessCode: env.ACCESS_CODE });
+    assert.equal(removedRes.status, 200);
+  });
+});
+
+test('subscribe tier change rewrites retained index entries, same-tier rekey writes only sub', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const endpoint = endpointFor('tier-change');
+    const makers = makersList(2, 'tmaker');
+    const pubRes = await subscribeRequest(env, { endpoint, makers, accessCode: env.ACCESS_CODE });
+    assert.equal(pubRes.status, 200);
+    const pubBody = await pubRes.json();
+    const id = pubBody.id;
+    let idx = JSON.parse(await kv.get('idx:tmaker-1'));
+    assert.deepEqual(idx, [[id, 0, 'p']]);
+    const friend = await rotateKey(env, 'friend');
+    const putsBefore = kv.puts;
+    const friendRes = await subscribeRequest(env, { endpoint, makers, accessCode: friend.key });
+    assert.equal(friendRes.status, 200);
+    assert.equal(kv.puts - putsBefore, 3);
+    idx = JSON.parse(await kv.get('idx:tmaker-1'));
+    assert.deepEqual(idx, [[id, 0, 'f']]);
+    idx = JSON.parse(await kv.get('idx:tmaker-2'));
+    assert.deepEqual(idx, [[id, 0, 'f']]);
+    const friend2 = await rotateKey(env, 'friend');
+    const putsBefore2 = kv.puts;
+    const rekeyRes = await subscribeRequest(env, { endpoint, makers, accessCode: friend2.key });
+    assert.equal(rekeyRes.status, 200);
+    assert.equal(kv.puts - putsBefore2, 1);
+    const rec = JSON.parse(await kv.get(`sub:${id}`));
+    assert.equal(rec.kver, 2);
+  });
+});
+
+test('subscribe legacy record without tier/kver writes only sub record', async () => {
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await adminRequest(env, '/admin/keys');
+    const endpoint = endpointFor('legacy-1');
+    const id = await subIdFor(endpoint);
+    const makers = makersList(2, 'lmaker');
+    await kv.put(`sub:${id}`, JSON.stringify({
+      id,
+      endpoint,
+      keys: { p256dh: 'test-p256dh-key', auth: 'test-auth-key' },
+      makers,
+      retailers: false,
+      created: 1700000000,
+      updated: 1700000000,
+      last_test: 0,
+    }));
+    for (const m of makers) {
+      await kv.put(`idx:${m}`, JSON.stringify([[id, 0]]));
+    }
+    const putsBefore = kv.puts;
+    const res = await subscribeRequest(env, { endpoint, makers, accessCode: env.ACCESS_CODE });
+    assert.equal(res.status, 200);
+    assert.equal(kv.puts - putsBefore, 1);
+    const rec = JSON.parse(await kv.get(`sub:${id}`));
+    assert.equal(rec.tier, 'public');
+    assert.equal(rec.kver, 1);
+    assert.deepEqual(JSON.parse(await kv.get('idx:lmaker-1')), [[id, 0]]);
+  });
+});

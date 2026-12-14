@@ -18,7 +18,7 @@
  */
 
 import { buildPushPayload } from "@block65/webcrypto-web-push";
-import { DEFAULT_CONFIG, TIER_NAMES, validateConfig, canonKey, generateKey, validateKeyInput, keyHash, generateSalt, keyState } from "./tiers.js";
+import { DEFAULT_CONFIG, TIER_NAMES, validateConfig, buildAccess, canonKey, generateKey, validateKeyInput, keyHash, generateSalt, keyState, tierLetter } from "./tiers.js";
 
 const ALLOWED_PUSH_HOSTS = [
   "fcm.googleapis.com",
@@ -221,8 +221,8 @@ async function loadKeys(env) {
   return keys === false || keys === null ? null : keys;
 }
 
-async function ensureKeys(env, config, now) {
-  const { keys } = await readKeys(env);
+async function ensureKeys(env, config, now, preReadKeys) {
+  const { keys } = preReadKeys !== undefined ? { keys: preReadKeys } : await readKeys(env);
   if (keys === false) return false;
   if (keys !== null) return keys;
   const ttl = config.keyTtlDays.public;
@@ -236,6 +236,43 @@ async function ensureKeys(env, config, now) {
   };
   await env.SUBS.put("keys", JSON.stringify(bootstrap));
   return bootstrap;
+}
+
+function noKeyUsable(env, keys) {
+  if (accessCodeConfigured(env)) return false;
+  if (!keys || keys === false) return true;
+  for (const tier of TIER_NAMES) {
+    const t = keys.tiers ? keys.tiers[tier] : null;
+    if (t && t.src === "kv") return false;
+  }
+  return true;
+}
+
+async function resolveTier(env, keys, provided, now) {
+  if (provided === "") return null;
+  if (!keys || keys === false) return null;
+  const c = canonKey(provided);
+  let matchedTier = null;
+  let matchedRecord = null;
+  for (const tier of ["admin", "friend", "public"]) {
+    const t = keys.tiers ? keys.tiers[tier] : null;
+    if (!t) continue;
+    let matched = false;
+    if (t.src === "env") {
+      matched = accessCodeConfigured(env) && await constantTimeEquals(provided, env.ACCESS_CODE);
+    } else if (t.src === "kv") {
+      if (typeof t.salt === "string" && typeof t.hash === "string") {
+        matched = await constantTimeEquals(await keyHash(tier, t.salt, c), t.hash);
+      }
+    }
+    if (matched && !matchedTier) {
+      matchedTier = tier;
+      matchedRecord = t;
+    }
+  }
+  if (!matchedTier) return null;
+  if (matchedRecord.expires > 0 && matchedRecord.expires <= now) return null;
+  return { tier: matchedTier, version: matchedRecord.version, expires: matchedRecord.expires };
 }
 
 function keyInfo(t, now) {
@@ -399,18 +436,18 @@ async function writeIndex(env, maker, arr) {
 }
 
 function parseIndexEntry(entry) {
-  const [id, r] = entry;
-  return { id, r: r === 1 };
+  const [id, r, t] = entry;
+  return { id, r: r === 1, t: t || "p" };
 }
 
-function makeIndexEntry(id, r) {
-  return [id, r ? 1 : 0];
+function makeIndexEntry(id, r, t) {
+  return [id, r ? 1 : 0, t || "p"];
 }
 
-async function addToIndex(env, maker, id, r) {
+async function addToIndex(env, maker, id, r, t) {
   const arr = await readIndex(env, maker);
   const filtered = arr.filter(e => e[0] !== id);
-  filtered.push(makeIndexEntry(id, r));
+  filtered.push(makeIndexEntry(id, r, t));
   await writeIndex(env, maker, filtered);
 }
 
@@ -464,8 +501,12 @@ export default {
         if (!body || typeof body !== "object" || Array.isArray(body)) {
           return json({ error: "invalid body" }, 400, cors);
         }
-        // Fail closed: a missing secret must not leave sign-ups open.
-        if (!accessCodeConfigured(env)) {
+        const now = Math.floor(Date.now() / 1000);
+        const { keys: initialKeys } = await readKeys(env);
+        if (initialKeys === false) {
+          return json({ error: "keys_unavailable" }, 503, cors);
+        }
+        if (noKeyUsable(env, initialKeys)) {
           return json({ error: "access_code_not_configured" }, 503, cors);
         }
         const failures = await readAccessFailures(env, clientIp(request));
@@ -473,17 +514,31 @@ export default {
           return json({ error: "too_many_attempts" }, 429, cors);
         }
         const provided = typeof body.accessCode === "string" ? body.accessCode : "";
-        if (!(await constantTimeEquals(provided, env.ACCESS_CODE))) {
+        const { config } = await loadConfig(env);
+        const tierKeys = await ensureKeys(env, config, now, initialKeys);
+        if (tierKeys === false) {
+          return json({ error: "keys_unavailable" }, 503, cors);
+        }
+        const resolved = await resolveTier(env, tierKeys, provided, now);
+        if (!resolved) {
           await recordAccessFailure(env, failures);
           return json({ error: "bad_access_code" }, 403, cors);
         }
+        const { tier, version, expires } = resolved;
+        const access = buildAccess(config, tier, expires);
         const validated = validateSubscriptionBody(body);
         if (validated.error) return json({ error: validated.error }, 400, cors);
         const { endpoint, keys, makers, retailers } = validated;
 
         const id = (await sha256Base64Url(endpoint)).slice(0, 22);
-        const now = Math.floor(Date.now() / 1000);
         const existing = await readSub(env, id);
+
+        if (makers.length > config.tiers[tier].maxMakers) {
+          const canKeep = !!existing && Array.isArray(existing.makers) && makers.every((m) => existing.makers.includes(m));
+          if (!canKeep) {
+            return json({ error: "too_many_makers", access }, 403, cors);
+          }
+        }
 
         const newRecord = {
           id,
@@ -491,24 +546,32 @@ export default {
           keys,
           makers,
           retailers,
+          tier,
+          kver: version,
           created: existing?.created ?? now,
           updated: now,
           last_test: existing?.last_test ?? 0
         };
 
         if (existing &&
+            existing.tier !== undefined &&
+            existing.kver !== undefined &&
+            (existing.tier || "public") === tier &&
+            (existing.kver || 1) === version &&
             existing.endpoint === endpoint &&
-            existing.keys.p256dh === keys.p256dh &&
-            existing.keys.auth === keys.auth &&
+            existing.keys?.p256dh === keys.p256dh &&
+            existing.keys?.auth === keys.auth &&
             JSON.stringify(existing.makers) === JSON.stringify(makers) &&
             existing.retailers === retailers) {
-          return json({ ok: true, id, changed: false }, 200, cors);
+          return json({ ok: true, id, changed: false, access }, 200, cors);
         }
 
         // Update indexes for maker changes
         const oldMakers = new Set(existing?.makers ?? []);
         const newMakers = new Set(makers);
         const allMakers = new Set([...oldMakers, ...newMakers]);
+        const oldTier = existing ? (existing.tier || "public") : null;
+        const letter = tierLetter(tier);
 
         for (const maker of allMakers) {
           const wasInOld = oldMakers.has(maker);
@@ -517,16 +580,16 @@ export default {
           const newR = retailers;
 
           if (!wasInOld && isInNew) {
-            await addToIndex(env, maker, id, newR);
+            await addToIndex(env, maker, id, newR, letter);
           } else if (wasInOld && !isInNew) {
             await removeFromIndex(env, maker, id);
-          } else if (wasInOld && isInNew && oldR !== newR) {
-            await addToIndex(env, maker, id, newR);
+          } else if (wasInOld && isInNew && (oldR !== newR || oldTier !== tier)) {
+            await addToIndex(env, maker, id, newR, letter);
           }
         }
 
         await writeSub(env, id, newRecord);
-        return json({ ok: true, id, changed: true }, 200, cors);
+        return json({ ok: true, id, changed: true, access }, 200, cors);
       }
 
       if (method === "POST" && path === "/unsubscribe") {
