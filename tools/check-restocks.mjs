@@ -380,6 +380,87 @@ export function bcPageDelayMs(watch) {
   return Math.min(n, 10000);
 }
 
+export function parseMivaCategory(html, baseUrl) {
+  const base = new URL(baseUrl);
+  const out = [];
+  const seen = new Set();
+  const re = /<a\b[^>]*data-mm-linktype="product-list-link"[^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    const whole = m[0];
+    const inner = m[1];
+    const hrefM = /\bhref="([^"]+)"/i.exec(whole);
+    if (!hrefM) continue;
+    let url;
+    try { url = new URL(decodeEntities(hrefM[1]), base); } catch { continue; }
+    if (url.host !== base.host) continue;      // never leave the site
+    url.hash = '';
+    const href = url.toString();
+    if (seen.has(href)) continue;
+    const titleM = /\btitle="([^"]*)"/i.exec(whole);
+    let title = titleM ? decodeEntities(titleM[1]).trim() : '';
+    if (!title) {
+      const pM = /<p>([\s\S]*?)(?:<br\s*\/?>|<\/p>)/i.exec(inner);
+      title = pM ? decodeEntities(pM[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim() : '';
+    }
+    if (!title) continue;
+    const brandM = /<small>([\s\S]*?)<\/small>/i.exec(inner);
+    const brand = brandM ? decodeEntities(brandM[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim() : '';
+    const priceM = /<strong>\s*\$\s*([\d,]+(?:\.\d+)?)\s*<\/strong>/i.exec(inner);
+    const price = priceM ? Number(priceM[1].replace(/,/g, '')) : null;
+    seen.add(href);
+    out.push({ url: href, title, brand, price });
+  }
+  return out;
+}
+
+export function parseMivaProductPage(html, url = '') {
+  const idM = /<meta\s+itemprop="identifier"\s+content="([^"]*)"/i.exec(html);
+  const id = idM ? decodeEntities(idM[1]).replace(/^\s*upc:/i, '').trim() || null : null;
+  const inputM = /<input\b[^>]*\bid="js-add-to-cart"[^>]*>/i.exec(html);
+  if (inputM) {
+    return { id, available: !/\bdisabled\b/i.test(inputM[0]) };
+  }
+  const visible = html
+    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ');
+  if (/out of stock|sold out|currently unavailable|notify me/i.test(visible)) {
+    return { id, available: false };
+  }
+  throw new Error('Unrecognized product page state for ' + url);
+}
+
+export async function fetchMivaCategoryItems(watch) {
+  const catUrl = watch.check.url;
+  const delay = Number.isFinite(Number(watch.check.delay_ms)) ? Number(watch.check.delay_ms) : 1000;
+  const maxProducts = Number(watch.check.max_products) > 0 ? Number(watch.check.max_products) : 12;
+  const ex = (watch.exclude || []).map((s) => String(s).toLowerCase());
+  const html = await fetchTextWithTimeout(catUrl);
+  const tiles = parseMivaCategory(html, catUrl)
+    .filter((t) => !ex.some((s) => t.title.toLowerCase().includes(s)));
+  if (tiles.length > maxProducts) {
+    throw new Error('Miva category lists ' + tiles.length + ' products, over max_products ' + maxProducts);
+  }
+  const items = [];
+  for (const tile of tiles) {
+    await sleep(delay);
+    const page = await fetchTextWithTimeout(tile.url);
+    const state = parseMivaProductPage(page, tile.url);   // throws on unknown state
+    const slug = new URL(tile.url).pathname.split('/').filter(Boolean).pop().replace(/\.html?$/i, '');
+    items.push({
+      id: state.id || slug,
+      name: tile.title,
+      url: tile.url,
+      category: '',
+      price: tile.price == null ? null : { amount: tile.price, currency: 'USD' },
+      available: state.available,
+      brand: tile.brand,
+    });
+  }
+  return items;
+}
+
 async function main() {
   const [restocksData, stateData] = await Promise.all([
     readJSON(RESTOCKS_FILE, { updated: todayISO(), watch: [], restocks: [] }),
