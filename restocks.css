@@ -212,6 +212,11 @@ html.alerts-open { overflow: hidden; }
 .alerts-code { display: block; margin: 12px 0 0; }
 .alerts-code-name { display: block; font-size: 15px; font-weight: 600; }
 .alerts-code-input { width: 100%; box-sizing: border-box; min-height: 44px; margin: 8px 0 4px; padding: 0 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.alerts-form-error { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: #b91c1c; }
+:root[data-mode="dark"] .alerts-form-error { color: #fca5a5; }
+.alerts-form-error[hidden] { display: none; }
+.alerts-code-input[aria-invalid="true"] { border-color: #b91c1c; }
+:root[data-mode="dark"] .alerts-code-input[aria-invalid="true"] { border-color: #fca5a5; }
 .alerts-code + .alerts-note { display: block; }
 .alerts-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .alerts-btn { min-height: 44px; padding: 0 16px; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; } .alerts-btn:hover { background: var(--hover); } .alerts-btn:disabled { opacity: .5; cursor: default; }
