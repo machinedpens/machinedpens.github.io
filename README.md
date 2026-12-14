@@ -389,3 +389,12 @@ Stock Watch (20261210c, page at /stock-watch/; the old /drops-restocks/ URL redi
 The scheduled restock check can also post Discord alerts: each new product ("🆕 New: ...") and each back-in-stock ("🔔 Back in stock: ...") and each upcoming drop starting within the next 75 minutes ("⏰ Drop in ~N min: ..."). It stays inactive (exits quietly, posts nothing, writes nothing) until the repo secret DISCORD_WEBHOOK_URL exists. Announced ids are kept in `data/discord-state.json` so nothing posts twice; on its first run it marks existing restocks as announced without posting. Preview with `node tools/notify-discord.mjs --dry`.
 
 To turn it on: in Discord, open Channel settings > Integrations > Webhooks > New Webhook > Copy URL, then in GitHub open the repo's Settings > Secrets and variables > Actions > New repository secret, name it `DISCORD_WEBHOOK_URL`, and paste the URL.
+
+## Changelog page
+
+- The public "What's new" page lives at /changelog/ (changelog/index.html, changelog.js, changelog.css).
+- Its entries are stored in data/changelog.json, newest day first.
+- To add an update: if the day already exists in "days", append an object { "title": "...", "text": "..." } to that day's "entries"; otherwise add a new day object { "date": "YYYY-MM-DD", "entries": [ ... ] } at the top of "days". "text" may be empty.
+- Optional "milestone": "Label" on an entry shows a trophy chip. Current milestone labels: Map launched, World view, First drops, Stock Watch launched, First retailer, Alerts launched.
+- A link can be written as [label](https://...) in a title or text.
+- The stats strip (updates shipped, makers on the map, shops on Stock Watch, days since launch), the shipping streak and the "New since your last visit" badges are computed automatically; nothing else needs updating.
