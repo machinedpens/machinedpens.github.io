@@ -4840,9 +4840,9 @@
       "baselined_at": "2026-12-12T03:56:41.454Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-14T03:01:59.920Z",
-      "in_stock": 17,
-      "total": 24,
+      "changed_at": "2026-12-14T20:02:18.528Z",
+      "in_stock": 19,
+      "total": 26,
       "items": [
         {
           "name": "Autumn Breeze basik.000 Cerakote Limited Release",
@@ -4976,6 +4976,30 @@
           "product": "COMPAKT.bxx9 limited release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release",
           "qty": 67,
+          "qty_variants": 1
+        },
+        {
+          "name": "Festive Fuchsia basik.009 Cerakote release",
+          "url": "https://everydaykaras.com/products/festive-fuchsia-basik-009-cerakote-release",
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Festive Fuchsia basik.009 Cerakote release",
+          "product_url": "https://everydaykaras.com/products/festive-fuchsia-basik-009-cerakote-release",
+          "qty": 14,
+          "qty_variants": 1
+        },
+        {
+          "name": "Festive Fuchsia COMPAKT.bxx9 Cerakote release",
+          "url": "https://everydaykaras.com/products/compakt-bxx9-limited-release-copy",
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Festive Fuchsia COMPAKT.bxx9 Cerakote release",
+          "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release-copy",
+          "qty": 14,
           "qty_variants": 1
         },
         {
@@ -12957,7 +12981,7 @@
           },
           "product": "Sunderland mk1 - Nickel",
           "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1",
-          "qty": 14,
+          "qty": 13,
           "qty_variants": 1
         },
         {
@@ -27269,6 +27293,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-everyday-karas-68189282238713-20261214T200038",
+      "type": "new",
+      "maker_slug": "everyday-karas",
+      "watch_id": "everyday-karas",
+      "product_name": "Festive Fuchsia basik.009 Cerakote release",
+      "product_url": "https://everydaykaras.com/products/festive-fuchsia-basik-009-cerakote-release",
+      "detected_at": "2026-12-14T20:00:38.767Z",
+      "price": {
+        "amount": 55,
+        "currency": "USD"
+      },
+      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+      "product": "Festive Fuchsia basik.009 Cerakote release"
+    },
+    {
+      "id": "new-everyday-karas-68189185573113-20261214T200038",
+      "type": "new",
+      "maker_slug": "everyday-karas",
+      "watch_id": "everyday-karas",
+      "product_name": "Festive Fuchsia COMPAKT.bxx9 Cerakote release",
+      "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release-copy",
+      "detected_at": "2026-12-14T20:00:38.767Z",
+      "price": {
+        "amount": 55,
+        "currency": "USD"
+      },
+      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+      "product": "Festive Fuchsia COMPAKT.bxx9 Cerakote release"
+    },
     {
       "id": "new-karas-pen-co-69541202722916-20261214T191528",
       "type": "new",
