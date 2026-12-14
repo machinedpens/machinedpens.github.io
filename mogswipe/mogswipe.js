@@ -1,6 +1,9 @@
 (function() {
   'use strict';
 
+  function mpTrack(path, title) { try { if (window.MPTrack && window.MPTrack.track) window.MPTrack.track(path, title); } catch (e) {} }
+  function mpSlug(text) { try { if (window.MPTrack && window.MPTrack.slug) return window.MPTrack.slug(text); } catch (e) {} return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'item'; }
+
   // ============ Constants & Config ============
   const STORAGE_KEY = 'mogswipe-v1';
   const SWIPE_THRESHOLD = 80; // px
@@ -545,6 +548,10 @@
       saveState();
     }
 
+    const swipedProduct = productById(productId);
+    const penName = (swipedProduct && swipedProduct.name) || String(productId);
+    mpTrack('mogswipe/' + (dir === 'like' ? 'like' : 'nope') + (isTried() ? '-tried' : '') + '/' + mpSlug(penName), penName);
+
     updateProgress();
     exitTimer = setTimeout(finishExit, 300);
   }
@@ -836,11 +843,13 @@
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({ files: [file], title: 'My Mog taste' });
+        mpTrack('mogswipe/taste-share', 'MogSwipe taste shared');
         return;
       } catch (e) {
         if (e && e.name === 'AbortError') return;
       }
     }
+    mpTrack('mogswipe/taste-share', 'MogSwipe taste shared');
     downloadFile(blob, 'mogswipe-taste.png');
   }
 
@@ -1232,12 +1241,14 @@
     const url = buildCompareLink();
     const text = "I've tried " + triedCount(tried.answers) + ' of ' + products.length + ' mogs';
     if (navigator.share) {
-      try { await navigator.share({ title: 'My Mog wall', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+      try { await navigator.share({ title: 'My Mog wall', text, url }); mpTrack('mogswipe/wall-share', 'MogSwipe wall shared'); return; } catch (e) { if (e && e.name === 'AbortError') return; }
     }
     try {
       await navigator.clipboard.writeText(url);
+      mpTrack('mogswipe/wall-share', 'MogSwipe wall shared');
       alert('Compare link copied');
     } catch (e) {
+      mpTrack('mogswipe/wall-share', 'MogSwipe wall shared');
       prompt('Copy this compare link:', url);
     }
   }
