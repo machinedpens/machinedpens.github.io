@@ -170,24 +170,49 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       return res.json().catch(function () { return {}; }).then(function (data) {
         return { ok: false, status: res.status, error: (data && data.error) || "" };
       });
-    });
+    }).catch(function () { return { ok: false, status: 0, error: "network" }; });
   }
 
   function accessFailureMessage(error) {
     if (error === "bad_access_code") return "That access code isn't right. Check it and try again.";
     if (error === "too_many_attempts") return "Too many tries from this network. Wait about an hour and try again.";
     if (error === "access_code_not_configured") return "Alerts aren't accepting sign-ups right now.";
+    if (error === "network") return "Couldn't reach the alerts server. Check your connection and try again.";
     return "";
   }
 
-  function promptForAccessCode(statusP, message) {
+  function clearFormError() {
+    formError = ""; rejectedCode = "";
+    if (formErrorEl) { formErrorEl.textContent = ""; formErrorEl.hidden = true; }
+    if (accessCodeInput) accessCodeInput.removeAttribute("aria-invalid");
+  }
+  function showFormError(statusP, message, isCodeProblem) {
+    formError = message;
+    if (formErrorEl && formErrorEl.isConnected) {
+      statusP.textContent = "";               // no stale/duplicate message at the top
+      formErrorEl.textContent = message;
+      formErrorEl.hidden = false;
+      if (isCodeProblem && accessCodeInput) accessCodeInput.setAttribute("aria-invalid", "true");
+      if (formErrorEl.scrollIntoView) formErrorEl.scrollIntoView({ block: "nearest" });
+    } else {
+      statusP.textContent = message;
+      if (statusP.scrollIntoView) statusP.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  function promptForAccessCode(statusP, message, typedCode) {
     clearAccessCode();
+    formError = message;
+    rejectedCode = typedCode || "";
     if (sheet) {
       var body = sheet.querySelector(".alerts-body");
       if (body) decideAndRender(statusP, body);
     }
-    statusP.textContent = message;
-    if (accessCodeInput) accessCodeInput.focus();
+    if (accessCodeInput) {
+      accessCodeInput.focus();
+      accessCodeInput.select();
+    }
+    showFormError(statusP, message, true);
   }
 
   function loadFavs() {
@@ -294,6 +319,9 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
   var isSubscribed = false;
   var currentSubscription = null;
   var accessCodeInput = null;
+  var formError = "";        // message shown in the inline error
+  var formErrorEl = null;    // current <p class="alerts-form-error">
+  var rejectedCode = "";     // last refused code, to prefill the field
   var makersList = [];
   var selectionReady = false;
   var detectPromise = null;
@@ -339,6 +367,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
   function closeSheet() {
     if (!sheet) return;
+    formError = ""; rejectedCode = ""; formErrorEl = null;
     document.documentElement.classList.remove("alerts-open");
     document.removeEventListener("keydown", trapFocus);
     if (sheet._closeOnEscape) {
@@ -544,6 +573,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
     // Shown until a code has been accepted. A saved code is reused for later maker changes.
     accessCodeInput = null;
+    formErrorEl = null;
     if (!loadAccessCode()) {
       var codeLabel = document.createElement("label");
       codeLabel.className = "alerts-code";
@@ -555,16 +585,26 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       accessCodeInput.className = "alerts-code-input";
       accessCodeInput.autocomplete = "off";
       accessCodeInput.spellcheck = false;
+      if (rejectedCode) accessCodeInput.value = rejectedCode;
       var codeNote = document.createElement("span");
       codeNote.id = "alerts-code-note";
       codeNote.className = "alerts-note";
       codeNote.textContent = "Alerts are for subscribers — enter the access code.";
-      accessCodeInput.setAttribute("aria-describedby", "alerts-code-note");
+      accessCodeInput.setAttribute("aria-describedby", "alerts-code-note alerts-form-error");
+      if (formError) accessCodeInput.setAttribute("aria-invalid", "true");
       codeLabel.appendChild(codeName);
       codeLabel.appendChild(accessCodeInput);
       body.appendChild(codeLabel);
       body.appendChild(codeNote);
     }
+
+    formErrorEl = document.createElement("p");
+    formErrorEl.className = "alerts-form-error";
+    formErrorEl.id = "alerts-form-error";
+    formErrorEl.setAttribute("role", "alert");
+    formErrorEl.textContent = formError;
+    formErrorEl.hidden = !formError;
+    body.appendChild(formErrorEl);
 
     // Actions
     var actions = document.createElement("div");
@@ -681,6 +721,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     });
     if (accessCodeInput) {
       accessCodeInput.addEventListener("input", function () {
+        clearFormError();
         updateActions();
       });
     }
@@ -721,9 +762,10 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
     var code = accessCodeFromForm();
     if (!code) {
-      statusP.textContent = "Enter the access code.";
+      showFormError(statusP, "Enter the access code.", true);
       return;
     }
+    clearFormError();
 
     btn.disabled = true;
     var originalText = btn.textContent;
@@ -737,10 +779,9 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       .then(function (perm) {
         if (perm !== "granted") {
           if (perm === "denied") {
-            statusP.textContent =
-              "Alerts are blocked for this site. Turn them on in your browser or phone settings, then come back.";
+            showFormError(statusP, "Alerts are blocked for this site. Turn them on in your browser or phone settings, then come back.", false);
           } else {
-            statusP.textContent = "Alerts were not allowed.";
+            showFormError(statusP, "Alerts were not allowed.", false);
           }
           throw new Error("Permission not granted");
         }
@@ -773,13 +814,18 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
             if (result.ok) return got.sub;
             // Turn on is only offered when this device is not subscribed, so a refused
             // code must drop the browser subscription or the bell looks on next visit.
-            var remove = (result.error === "bad_access_code" && got.sub && got.sub.unsubscribe)
-              ? got.sub.unsubscribe().catch(function () {})
-              : Promise.resolve();
+            var remove = Promise.resolve();
+            if (got.sub && got.sub.unsubscribe) {
+              try {
+                remove = Promise.resolve(got.sub.unsubscribe()).catch(function () {});
+              } catch (e) {
+                remove = Promise.resolve();
+              }
+            }
             return remove.then(function () {
               var err = new Error(result.error || ("Subscribe failed: " + result.status));
               err.accessError = result.error || "";
-              err.dropped = result.error === "bad_access_code";
+              err.dropped = true;
               throw err;
             });
           });
@@ -797,6 +843,8 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         savePrefs(prefs);
         syncFavorites(selectedMakers);
         // Re-render as subscribed first, then set status. The saved code hides the field.
+        formError = "";
+        rejectedCode = "";
         if (sheet) {
           var body = sheet.querySelector(".alerts-body");
           if (body) {
@@ -808,22 +856,25 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         updateBell();
       })
       .catch(function (err) {
-        if (err.accessError === "bad_access_code") {
-          if (err.dropped) {
-            currentSubscription = null;
-            isSubscribed = false;
-          }
-          promptForAccessCode(statusP, accessFailureMessage("bad_access_code"));
+        if (err.dropped) {
+          currentSubscription = null;
+          isSubscribed = false;
           updateBell();
+        }
+        if (err.accessError === "bad_access_code") {
+          promptForAccessCode(statusP, accessFailureMessage("bad_access_code"), code);
           return;
         }
         var friendly = accessFailureMessage(err.accessError);
+        if (!friendly && err.name === "TypeError" && /fetch|network|load failed/i.test(err.message)) {
+          friendly = accessFailureMessage("network");
+        }
         if (friendly) {
-          statusP.textContent = friendly;
+          showFormError(statusP, friendly, err.accessError === "too_many_attempts");
           return;
         }
         if (err.message !== "Permission not granted") {
-          statusP.textContent = "Couldn't turn on alerts: " + err.message;
+          showFormError(statusP, "Couldn't turn on alerts: " + err.message, false);
         }
       })
       .finally(function () {
@@ -849,9 +900,10 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     }
     var code = accessCodeFromForm();
     if (!code) {
-      statusP.textContent = "Enter the access code.";
+      showFormError(statusP, "Enter the access code.", true);
       return;
     }
+    clearFormError();
     btn.disabled = true;
     var originalText = btn.textContent;
     btn.textContent = "Saving...";
@@ -861,12 +913,12 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         if (!result.ok) {
           if (result.error === "bad_access_code") {
             // Keep the browser subscription. The server still has the previous makers.
-            promptForAccessCode(statusP, accessFailureMessage("bad_access_code"));
+            promptForAccessCode(statusP, accessFailureMessage("bad_access_code"), code);
             return;
           }
           var friendly = accessFailureMessage(result.error);
           if (friendly) {
-            statusP.textContent = friendly;
+            showFormError(statusP, friendly, false);
             return;
           }
           throw new Error("Save failed: " + result.status);
@@ -879,6 +931,8 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         };
         savePrefs(prefs);
         syncFavorites(selectedMakers);
+        formError = "";
+        rejectedCode = "";
         if (fieldWasShowing && sheet) {
           var body = sheet.querySelector(".alerts-body");
           if (body) decideAndRender(statusP, body);
@@ -886,7 +940,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         statusP.textContent = "Saved.";
       })
       .catch(function (err) {
-        statusP.textContent = "Couldn't save: " + err.message;
+        showFormError(statusP, "Couldn't save: " + err.message, false);
       })
       .finally(function () {
         if (btn.isConnected) {
@@ -1024,12 +1078,13 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
             // dropping the browser subscription the server is still pushing to.
             if (result.error === "bad_access_code") {
               clearAccessCode();
+              formError = accessFailureMessage("bad_access_code");
               if (sheet) {
                 var statusP = sheet.querySelector(".alerts-status");
                 var body = sheet.querySelector(".alerts-body");
                 if (statusP && body) {
                   decideAndRender(statusP, body);
-                  statusP.textContent = accessFailureMessage("bad_access_code");
+                  showFormError(statusP, formError, true);
                 }
               }
             }
