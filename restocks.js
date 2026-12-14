@@ -536,18 +536,13 @@
     var landed = [];
     var sold = [];
 
-    function inStock(url) {
-      if (!url || !d.stock_now) return false;
-      var found = false;
-      Object.keys(d.stock_now).forEach(function (watchId) {
-        var snap = d.stock_now[watchId];
-        var items = snap && Array.isArray(snap.items) ? snap.items : [];
-        items.forEach(function (item) {
-          if (item.product_url === url) found = true;
-        });
+    var inStockUrls = {};
+    Object.keys(d.stock_now || {}).forEach(function (wid) {
+      var snap = d.stock_now[wid];
+      (snap && Array.isArray(snap.items) ? snap.items : []).forEach(function (it) {
+        if (it.product_url) inStockUrls[it.product_url] = true;
       });
-      return found;
-    }
+    });
 
     Object.keys(groups).forEach(function (key) {
       var groupEvents = groups[key];
@@ -583,8 +578,18 @@
         return minPrice;
       }
 
-      var stock = inStock(url);
+      var stock = !!(url && inStockUrls[url]);
       var landedEntry = null;
+
+      function distinctVariantCount(list) {
+        var seen = {};
+        var n = 0;
+        list.forEach(function (e) {
+          var vn = e.product_name || '';
+          if (!Object.prototype.hasOwnProperty.call(seen, vn)) { seen[vn] = true; n++; }
+        });
+        return n;
+      }
 
       if (landEvents.length > 0) {
         landedEntry = {
@@ -595,7 +600,7 @@
           watch_id: latestLand.watch_id,
           price: latestLand.price,
           detected_at: latestLand.detected_at,
-          options: landEvents.length,
+          options: distinctVariantCount(landEvents),
           wasNew: wasNew,
           partial: false,
           fast: latestLand.fast === true,
@@ -631,7 +636,7 @@
           watch_id: latest.watch_id,
           price: latest.price,
           detected_at: latest.detected_at,
-          options: soldEvents.length,
+          options: distinctVariantCount(soldEvents),
           wasNew: wasNew,
           partial: false,
           fast: latest.fast === true,
@@ -673,6 +678,7 @@
           fast: true,
           batch: true,
           batchCount: batch.length,
+          batchUrls: batch.map(function (g) { return g.url; }),
           title: batch.length + ' pens listed & sold out',
           url: first.source_url || ('/makers/' + (first.maker_slug || first.maker) + '/'),
           maker_slug: first.maker_slug,
@@ -1213,7 +1219,9 @@
       if (g.soldAfter && g.url) landedGoneUrls[g.url] = true;
     });
     var soldFiltered = groups.sold.filter(function (g) {
-      return !(g.url && landedGoneUrls[g.url]);
+      if (g.url && landedGoneUrls[g.url]) return false;
+      if (g.batch && g.batchUrls && g.batchUrls.length && g.batchUrls.every(function (u) { return landedGoneUrls[u]; })) return false;
+      return true;
     });
     var all = groups.landed.concat(soldFiltered).filter(function (g) {
       return watchId ? g.watch_id === watchId : makersOf(g) === makerSlug;
@@ -1383,7 +1391,7 @@
     if (!loaded) return [];
     var groups = recentGroups();
     return groups.landed
-      .filter(function (g) { return g.maker_slug === slug; })
+      .filter(function (g) { return g.maker_slug === slug && !g.soldAfter; })
       .map(function (g) {
         return {
           product_name: g.title,
