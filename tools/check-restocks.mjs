@@ -374,6 +374,93 @@ async function fetchEknivesStyleItems(watch) {
   return items;
 }
 
+export function bcPageDelayMs(watch) {
+  const n = Number(watch && watch.check && watch.check.delay_ms);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.min(n, 10000);
+}
+
+export function parseMivaCategory(html, baseUrl) {
+  const base = new URL(baseUrl);
+  const out = [];
+  const seen = new Set();
+  const re = /<a\b[^>]*data-mm-linktype="product-list-link"[^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    const whole = m[0];
+    const inner = m[1];
+    const hrefM = /\bhref="([^"]+)"/i.exec(whole);
+    if (!hrefM) continue;
+    let url;
+    try { url = new URL(decodeEntities(hrefM[1]), base); } catch { continue; }
+    if (url.host !== base.host) continue;      // never leave the site
+    url.hash = '';
+    const href = url.toString();
+    if (seen.has(href)) continue;
+    const titleM = /\btitle="([^"]*)"/i.exec(whole);
+    let title = titleM ? decodeEntities(titleM[1]).trim() : '';
+    if (!title) {
+      const pM = /<p>([\s\S]*?)(?:<br\s*\/?>|<\/p>)/i.exec(inner);
+      title = pM ? decodeEntities(pM[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim() : '';
+    }
+    if (!title) continue;
+    const brandM = /<small>([\s\S]*?)<\/small>/i.exec(inner);
+    const brand = brandM ? decodeEntities(brandM[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim() : '';
+    const priceM = /<strong>\s*\$\s*([\d,]+(?:\.\d+)?)\s*<\/strong>/i.exec(inner);
+    const price = priceM ? Number(priceM[1].replace(/,/g, '')) : null;
+    seen.add(href);
+    out.push({ url: href, title, brand, price });
+  }
+  return out;
+}
+
+export function parseMivaProductPage(html, url = '') {
+  const idM = /<meta\s+itemprop="identifier"\s+content="([^"]*)"/i.exec(html);
+  const id = idM ? decodeEntities(idM[1]).replace(/^\s*upc:/i, '').trim() || null : null;
+  const inputM = /<input\b[^>]*\bid="js-add-to-cart"[^>]*>/i.exec(html);
+  if (inputM) {
+    return { id, available: !/\bdisabled\b/i.test(inputM[0]) };
+  }
+  const visible = html
+    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ');
+  if (/out of stock|sold out|currently unavailable|notify me/i.test(visible)) {
+    return { id, available: false };
+  }
+  throw new Error('Unrecognized product page state for ' + url);
+}
+
+export async function fetchMivaCategoryItems(watch) {
+  const catUrl = watch.check.url;
+  const delay = Number.isFinite(Number(watch.check.delay_ms)) ? Number(watch.check.delay_ms) : 1000;
+  const maxProducts = Number(watch.check.max_products) > 0 ? Number(watch.check.max_products) : 12;
+  const ex = (watch.exclude || []).map((s) => String(s).toLowerCase());
+  const html = await fetchTextWithTimeout(catUrl);
+  const tiles = parseMivaCategory(html, catUrl)
+    .filter((t) => !ex.some((s) => t.title.toLowerCase().includes(s)));
+  if (tiles.length > maxProducts) {
+    throw new Error('Miva category lists ' + tiles.length + ' products, over max_products ' + maxProducts);
+  }
+  const items = [];
+  for (const tile of tiles) {
+    await sleep(delay);
+    const page = await fetchTextWithTimeout(tile.url);
+    const state = parseMivaProductPage(page, tile.url);   // throws on unknown state
+    const slug = new URL(tile.url).pathname.split('/').filter(Boolean).pop().replace(/\.html?$/i, '');
+    items.push({
+      id: state.id || slug,
+      name: tile.title,
+      url: tile.url,
+      category: '',
+      price: tile.price == null ? null : { amount: tile.price, currency: 'USD' },
+      available: state.available,
+      brand: tile.brand,
+    });
+  }
+  return items;
+}
+
 async function main() {
   const [restocksData, stateData] = await Promise.all([
     readJSON(RESTOCKS_FILE, { updated: todayISO(), watch: [], restocks: [] }),
@@ -398,7 +485,7 @@ async function main() {
   for (const watch of watches) {
     const watchId = watch.id;
     const method = watch.check?.method;
-    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json' && method !== 'ack-search-html') {
+    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json' && method !== 'ack-search-html' && method !== 'miva-category-html') {
       continue;
     }
     totalChecked++;
@@ -427,7 +514,9 @@ async function main() {
         if (page > 1) await sleep(400);
         let pageJson;
         try {
-          pageJson = await fetchWithTimeout(pageUrl.toString());
+          pageJson = await fetchWithTimeout(pageUrl.toString(), watch.check.user_agent
+            ? { headers: { 'User-Agent': String(watch.check.user_agent), 'Accept': 'application/json' } }
+            : {});
         } catch (e) {
           fetchError = e;
           break;
@@ -559,6 +648,17 @@ async function main() {
         errors.push({ watch: watchId, message: 'Empty or invalid products array' });
         continue;
       }
+    } else if (method === 'miva-category-html') {
+      try {
+        items = await fetchMivaCategoryItems(watch);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
     } else if (method === 'bigcommerce-category') {
       // BigCommerce category page HTML scraping
       const baseUrl = new URL(watch.check.url);
@@ -567,12 +667,15 @@ async function main() {
       let fetchError = null;
       let invalidShape = false;
       let prevPageHadNext = false;
+      let bcRequests = 0;
 
       for (let page = 1; page <= 15; page++) {
         const pageUrl = new URL(baseUrl);
         if (page > 1) pageUrl.searchParams.set('page', String(page));
         let html;
         try {
+          if (bcRequests > 0) { const d = bcPageDelayMs(watch); if (d > 0) await sleep(d); }
+          bcRequests++;
           html = await fetchTextWithTimeout(pageUrl.toString());
         } catch (e) {
           fetchError = e;
@@ -653,9 +756,12 @@ async function main() {
           const brandMatch = card.match(/<article[^>]*data-product-brand="([^"]*)"/i);
           const brand = brandMatch ? decodeEntities(brandMatch[1]).trim() : '';
 
-          // Extract button text from element with class containing 'card-figcaption-button'
-          const buttonMatch = card.match(/class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/i);
-          const buttonText = buttonMatch ? decodeEntities(buttonMatch[1].replace(/<[^>]+>/g, '').trim()) : '';
+          // Collect ALL card-figcaption-button elements (PVK has "Quick view" + "Add to Cart"),
+          // drop "Quick view", and join the rest. A single-button card gives the same text as before.
+          const buttonTexts = [...card.matchAll(/class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/gi)]
+            .map(m => decodeEntities(m[1].replace(/<[^>]+>/g, '').trim()))
+            .filter(t => t && !/quick view/i.test(t));
+          const buttonText = buttonTexts.join(' ');
           let available;
           if (/add to cart|choose options|pre-?order/i.test(buttonText)) {
             available = true;
@@ -805,7 +911,7 @@ async function main() {
         products[productId] = productRecord;
         if (available) inStockCount++;
       }
-    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json' || method === 'ack-search-html') {
+    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json' || method === 'ack-search-html' || method === 'miva-category-html') {
       // BigCommerce category: items are {id,name,url,category,price,available,brand}
       for (const item of items) {
         const productId = String(item.id);
