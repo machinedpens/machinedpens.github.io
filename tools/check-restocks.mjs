@@ -919,7 +919,7 @@ async function main() {
           const url = `${base}/products/${handle}`;
           const available = variant.available === true;
           const priceValue = Number(variant.price);
-          const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
+          const price = priceValue > 0 ? { amount: priceValue, currency: watch.currency || 'USD' } : null;
           const productRecord = { name, url, available, price, product: productTitle, product_url: url, listed_at: listedAt };
           if (watch.collapse_variants === true) productRecord._pid = String(product.id ?? handle);
           if (watch.retailer && brand) productRecord.brand = brand;
@@ -947,7 +947,7 @@ async function main() {
         const url = `${base}${json.url || ''}?variant=${productId}`;
         const available = v.available === true;
         const cents = Number(v.price);
-        const price = cents > 0 ? { amount: cents / 100, currency: 'USD' } : null;
+        const price = cents > 0 ? { amount: cents / 100, currency: watch.currency || 'USD' } : null;
         const productRecord = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}`, listed_at: listedAt };
         if (watch.collapse_variants === true) productRecord._pid = String(json.id);
         if (watch.retailer && brand) productRecord.brand = brand;
