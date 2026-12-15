@@ -403,6 +403,7 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
     }
     if (!record) { skipped++; continue; }
     if (watch && watch.source === "retailer" && record.retailers !== true) { skipped++; continue; }
+    if (typeof safeDeps.allowRecord === "function" && !safeDeps.allowRecord(record)) { skipped++; continue; }
     if (!isLive(record, keys, nowSec)) { skipped++; continue; }
     let result;
     try {
