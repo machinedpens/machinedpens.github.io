@@ -1352,7 +1352,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-          "qty": 18,
+          "qty": 17,
           "qty_variants": 1
         },
         {
@@ -2662,7 +2662,7 @@
           },
           "product": "Tumbled Brass EDK",
           "product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
-          "qty": 13,
+          "qty": 11,
           "qty_variants": 1
         },
         {
@@ -2892,7 +2892,7 @@
           },
           "product": "Machine Era Pen | Stainless Steel",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
-          "qty": 13,
+          "qty": 12,
           "qty_variants": 1
         },
         {
@@ -3326,7 +3326,7 @@
           },
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
-          "qty": 44,
+          "qty": 42,
           "qty_variants": 1
         },
         {
@@ -4700,9 +4700,9 @@
       "baselined_at": "2026-12-12T03:56:41.454Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-15T16:47:32.667Z",
-      "in_stock": 18,
-      "total": 26,
+      "changed_at": "2026-12-15T18:32:19.587Z",
+      "in_stock": 20,
+      "total": 28,
       "items": [
         {
           "name": "Autumn Breeze basik.000 Cerakote Limited Release",
@@ -4776,6 +4776,30 @@
           "product": "Boy Wonder COMPAKT.002 ballpoint pen",
           "product_url": "https://everydaykaras.com/products/boy-wonder-compakt-002-ballpoint-pen",
           "qty": 7,
+          "qty_variants": 1
+        },
+        {
+          "name": "Brass basik.001+COMPAKT.bxx1 Limited Bundle",
+          "url": "https://everydaykaras.com/products/brass-basik-001-compakt-bxx1-limited-bundle",
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Brass basik.001+COMPAKT.bxx1 Limited Bundle",
+          "product_url": "https://everydaykaras.com/products/brass-basik-001-compakt-bxx1-limited-bundle",
+          "qty": 45,
+          "qty_variants": 1
+        },
+        {
+          "name": "Brass basik.009+COMPAKT.bxx9 Limited Bundle",
+          "url": "https://everydaykaras.com/products/brass-basik-009-compakt-bxx9-limited-bundle",
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Brass basik.009+COMPAKT.bxx9 Limited Bundle",
+          "product_url": "https://everydaykaras.com/products/brass-basik-009-compakt-bxx9-limited-bundle",
+          "qty": 45,
           "qty_variants": 1
         },
         {
@@ -24905,6 +24929,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-everyday-karas-68191792300281-20261215T183034",
+      "type": "new",
+      "maker_slug": "everyday-karas",
+      "watch_id": "everyday-karas",
+      "product_name": "Brass basik.009+COMPAKT.bxx9 Limited Bundle",
+      "product_url": "https://everydaykaras.com/products/brass-basik-009-compakt-bxx9-limited-bundle",
+      "detected_at": "2026-12-15T18:30:34.748Z",
+      "price": {
+        "amount": 75,
+        "currency": "USD"
+      },
+      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+      "product": "Brass basik.009+COMPAKT.bxx9 Limited Bundle"
+    },
+    {
+      "id": "new-everyday-karas-68191791055097-20261215T183034",
+      "type": "new",
+      "maker_slug": "everyday-karas",
+      "watch_id": "everyday-karas",
+      "product_name": "Brass basik.001+COMPAKT.bxx1 Limited Bundle",
+      "product_url": "https://everydaykaras.com/products/brass-basik-001-compakt-bxx1-limited-bundle",
+      "detected_at": "2026-12-15T18:30:34.748Z",
+      "price": {
+        "amount": 75,
+        "currency": "USD"
+      },
+      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+      "product": "Brass basik.001+COMPAKT.bxx1 Limited Bundle"
+    },
     {
       "id": "restock-billetspin-fusion-6a8da74a0a85fb63b4129347-20261215T180032",
       "type": "restock",
