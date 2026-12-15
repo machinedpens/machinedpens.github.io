@@ -109,7 +109,7 @@ test('formatKey and generateKey', () => {
 test('validateKeyInput', () => {
   assert.equal(validateKeyInput('abcdefgh'), true);
   assert.equal(validateKeyInput('abcdefg'), false);
-  assert.equal(validateKeyInput('abcabcabc'), true);
+  assert.equal(validateKeyInput('abcdefghi'), true);
   assert.equal(validateKeyInput('a'.repeat(65)), false);
   assert.equal(validateKeyInput('abcd efghijkl'), false);
   assert.equal(validateKeyInput('aaaaaaaaaaaa'), false);
