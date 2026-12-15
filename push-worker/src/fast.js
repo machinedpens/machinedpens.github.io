@@ -596,6 +596,7 @@ export async function fastTick(env, now, deps = {}) {
   const watches = Array.isArray(config.fast.watches) ? config.fast.watches : [];
   const results = [];
   for (const id of watches) {
+    if (safeDeps.only && id !== safeDeps.only) continue;
     const watch = FAST_REGISTRY[id];
     if (!watch) {
       results.push({ id, skipped: "unknown_watch" });
@@ -815,4 +816,42 @@ export async function fastTick(env, now, deps = {}) {
     }
   }
   return { results };
+}
+
+// Remote checker support: an outside checker (the Machined Pens VM) fetches the
+// feed with the same identified, signed request and reports the outcome here.
+// fastTick then runs unchanged against that report, so dedupe, backoff,
+// refusal handling and alert sending all stay in one place.
+export async function fastProbe(env, id, now) {
+  const nowSec = Math.floor(Number(now) || Date.now() / 1000);
+  const watch = FAST_REGISTRY[id];
+  if (!watch) return { fetch: false, reason: "unknown_watch" };
+  let config;
+  try { config = (await loadConfig(env)).config; } catch { config = DEFAULT_CONFIG; }
+  if (!config || !config.fast || !config.fast.enabled || !Array.isArray(config.fast.watches) || !config.fast.watches.includes(id)) {
+    return { fetch: false, reason: "fast_off" };
+  }
+  const state = normalizeState(await env.SUBS.get("fast:" + id));
+  if (state.disabled) return { fetch: false, reason: "state_disabled" };
+  if (nowSec < state.pause.until) return { fetch: false, reason: "paused", until: state.pause.until };
+  return { fetch: true, robots: nowSec - state.robots.checked >= 86400, feed: watch.feed, robotsUrl: watch.origin + "/robots.txt" };
+}
+
+export function remoteFetchFromReport(watch, report) {
+  return async (url) => {
+    if (url === watch.origin + "/robots.txt") {
+      if (typeof report.robots !== "string") throw new Error("robots not supplied");
+      return { status: 200, headers: {}, text: async () => report.robots };
+    }
+    if (url === watch.feed) {
+      const headers = {};
+      if (report.cfMitigated) headers["cf-mitigated"] = "challenge";
+      if (report.retryAfter !== undefined && report.retryAfter !== null) headers["retry-after"] = String(report.retryAfter);
+      const status = Number(report.status) || 0;
+      if (status === 0) throw new Error("fetch failed on checker");
+      const body = status === 200 && Array.isArray(report.products) ? JSON.stringify({ products: report.products }) : "";
+      return { status, headers, text: async () => body };
+    }
+    throw new Error("unexpected url");
+  };
 }
