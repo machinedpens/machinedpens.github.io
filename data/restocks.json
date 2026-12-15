@@ -2539,7 +2539,7 @@
           },
           "product": "Festive Fuchsia Cerakote Series",
           "product_url": "https://karaskustoms.com/products/festive-fuchsia-cerakote-series",
-          "qty": 18,
+          "qty": 14,
           "qty_variants": 1
         },
         {
@@ -13216,7 +13216,7 @@
       "baselined_at": "2026-12-15T00:45:59.650Z",
       "short": "CWT",
       "short_label": "CWT",
-      "changed_at": "2026-12-15T00:47:13.092Z",
+      "changed_at": "2026-12-15T01:16:58.987Z",
       "in_stock": 3,
       "total": 4,
       "items": [
@@ -13253,7 +13253,7 @@
           },
           "product": "Pencil Type-C",
           "product_url": "https://cwandt.com/products/pencil-type-c",
-          "variants_in_stock": 4,
+          "variants_in_stock": 3,
           "variants_total": 4
         }
       ]
@@ -13742,7 +13742,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-15T00:47:13.092Z",
+      "changed_at": "2026-12-15T01:16:58.987Z",
       "in_stock": 10,
       "total": 21,
       "items": [
@@ -13822,7 +13822,7 @@
           "name": "Mechanical Pen - World Explorer",
           "url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
           "price": {
-            "amount": 326,
+            "amount": 325,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - World Explorer",
@@ -18980,8 +18980,8 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-14T03:01:59.920Z",
-      "in_stock": 92,
+      "changed_at": "2026-12-15T01:16:58.987Z",
+      "in_stock": 91,
       "total": 304,
       "items": [
         {
@@ -19375,18 +19375,6 @@
           },
           "product": "Marfione Custom Siphon Pen II Titanium Purple Haze Slab Side w/ Purple Stippled Cartridge Tube & Purple Accents",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-purple-haze-slab-side-w-purple-stippled-cartridge-tube-purple-accents",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Titanium Royal Purple Frag w/ Brass Cartridge Tube & Bronze Accents",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-royal-purple-frag-w-brass-cartridge-tube-bronze-accents",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Titanium Royal Purple Frag w/ Brass Cartridge Tube & Bronze Accents",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-royal-purple-frag-w-brass-cartridge-tube-bronze-accents",
           "maker": null,
           "brand": "Marfione Custom Knives"
         },
@@ -30120,6 +30108,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-ncblade-68537623478500-20261215T011600",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Marfione Custom Knives",
+      "watch_id": "ncblade",
+      "product_name": "Marfione Custom Siphon Pen II Titanium Royal Purple Frag w/ Brass Cartridge Tube & Bronze Accents",
+      "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-royal-purple-frag-w-brass-cartridge-tube-bronze-accents",
+      "detected_at": "2026-12-15T01:16:00.984Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://ncblade.com/collections/pens",
+      "product": "Marfione Custom Siphon Pen II Titanium Royal Purple Frag w/ Brass Cartridge Tube & Bronze Accents"
+    },
     {
       "id": "soldout-penchetta-52944611606817-20261215T001650",
       "type": "sold_out",
