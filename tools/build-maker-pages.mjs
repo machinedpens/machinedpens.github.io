@@ -326,14 +326,36 @@ function moneyText(amount, currency) {
 }
 
 const MODEL_GROUP_MAKERS = new Set(["tactile-turn", "big-idea-design"]);
-const MODEL_STRIP_WORDS = new Set(["tactile","turn","big","idea","design","bigidea","bigidesign","pen","pens","size","w","with","the","mini","short","standard","slim","titanium","black","dlc","stonewashed","stonewash","machined","raw","brass","copper","bronze","zirconium","stainless","steel","aluminum","aluminium","blue","red","yellow","green","orange","grey","gray","purple","white","silver","gold","polished","cerakote","cerakoted","anodized","ultem","splatter","accent","accents","tone"]);
+const MODEL_STRIP_WORDS = new Set(["tactile","turn","big","idea","design","bigidea","bigidesign","pen","pens","size","w","with","the","mini","short","standard","titanium","black","dlc","stonewashed","stonewash","machined","raw","brass","copper","bronze","zirconium","stainless","steel","aluminum","aluminium","blue","red","yellow","green","orange","grey","gray","purple","white","silver","gold","polished","cerakote","cerakoted","anodized","splatter","accent","accents","tone","schmidt","easyflow","g2","9000","parker","d1","refill","top","back","piece","body","custom","handle","consignment"]);
 
 // Model key for retailer listings: drops brand, size, finish, colour and material words; keeps mechanism and edition/collab words.
-export function retailerModelKey(title) {
-  let s = String(title || "").toLowerCase();
+export function retailerModelKey(title, maker) {
+  const raw = String(title || "").toLowerCase();
+  const keepClip = raw.includes("clip action") || raw.includes("clip-action");
+  let s = raw.replace(/\b\d+-[a-z0-9-]+\b/g, " ").replace(/\btt-[a-z0-9-]+\b/g, " ");
   s = s.replace(/\b\d+(?:\.\d+)?\s*(?:"|”|″|inch(?:es)?\b)/g, " ");
   s = s.replace(/[^a-z0-9\u00c0-\u024f]+/g, " ");
-  return s.split(/\s+/).filter((w) => w && !MODEL_STRIP_WORDS.has(w)).join(" ");
+  return s.split(/\s+/).filter((w) => {
+    if (!w) return false;
+    if (/^20\d\d$/.test(w)) return false;
+    if (/^\d+-[a-z0-9-]+$/.test(w) || /^tt-[a-z0-9-]+$/.test(w)) return false;
+    if (w === "clip" && !keepClip) return false;
+    if (maker === "big-idea-design" && w === "mini") return true;
+    return !MODEL_STRIP_WORDS.has(w);
+  }).join(" ");
+}
+
+function retailerDisplayTitle(title) {
+  let s = String(title || "");
+  for (let i = 0; i < 3; i++) {
+    const before = s;
+    s = s.replace(/^\s*\*?\s*(tactile turn|big idea design|big i design|big design)\s*/i, "");
+    s = s.replace(/^\s*\*?\s*consignment\*?\s*/i, "");
+    s = s.replace(/^[\s\-\u2013\/:,]+/, "");
+    if (s === before) break;
+  }
+  s = s.replace(/[\s\-\u2013\/:,]+$/, "");
+  return s;
 }
 
 // items: retailer stock items of ONE retailer for maker slug m.slug. For tactile-turn and big-idea-design maker pages, merges items
@@ -346,12 +368,13 @@ export function groupRetailerModelItems(items, makerSlug) {
   const index = new Map();
   for (const item of items) {
     const title = item.product || item.name || "";
-    const key = retailerModelKey(title);
-    const entry = { name: item.name || "", url: item.product_url || item.url || "#", price: item.price, listings: 1, grouped: false, key };
+    const key = retailerModelKey(title, makerSlug);
+    const entry = { name: item.name || "", url: item.product_url || item.url || "#", price: item.price, listings: 1, grouped: false, key, displayTitle: retailerDisplayTitle(title) };
     if (!key) { out.push(entry); continue; }
     if (!index.has(key)) { index.set(key, out.length); out.push(entry); continue; }
     const t = out[index.get(key)];
     t.listings++;
+    if (entry.displayTitle && (!t.displayTitle || entry.displayTitle.length < t.displayTitle.length)) t.displayTitle = entry.displayTitle;
     const a = item.price && item.price.amount != null ? Number(item.price.amount) : null;
     const b = t.price && t.price.amount != null ? Number(t.price.amount) : null;
     if (a != null && (b == null || a < b)) t.price = item.price;
@@ -360,8 +383,9 @@ export function groupRetailerModelItems(items, makerSlug) {
   for (const t of out) {
     if (t.listings > 1) {
       t.grouped = true;
-      t.name = t.key.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+      t.name = t.displayTitle || t.name;
     }
+    delete t.displayTitle;
   }
   return out;
 }
