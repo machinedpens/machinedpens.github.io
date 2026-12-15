@@ -1024,9 +1024,6 @@ export default {
             }
             cursor = body.cursor;
           }
-          if (body.dryRun !== true) {
-            return json({ error: "not implemented" }, 501);
-          }
           const chunkSize = Math.min(Math.max(parseInt(env.CHUNK_SIZE || String(DEFAULT_CHUNK_SIZE), 10), MIN_CHUNK_SIZE), MAX_CHUNK_SIZE);
           const entries = await readIndex(env, maker);
           const ids = entries.map(function (e) { return parseIndexEntry(e).id; });
@@ -1043,6 +1040,7 @@ export default {
           const nowS = Math.floor(Date.now() / 1000);
           let recipients = 0;
           let skipped = 0;
+          const liveRecords = [];
           for (const id of chunk) {
             const record = await readSub(env, id);
             if (!record) continue;
@@ -1051,9 +1049,43 @@ export default {
               continue;
             }
             recipients++;
+            liveRecords.push({ id: id, record: record });
           }
           const remaining = ids.length - startIdx - chunk.length;
           const nextCursor = chunk.length > 0 ? chunk[chunk.length - 1] : null;
+          if (body.dryRun !== true) {
+            const budget = { used: 0, max: MAX_NOTIFY_FETCHES };
+            const title = body.title !== undefined ? body.title : "Stock Watch test";
+            const msg = body.body !== undefined ? body.body : "Admin test push";
+            const results = await Promise.all(liveRecords.map(function (entry) {
+              return sendOne(env, entry.record, { title: title, body: msg, tag: "admin-test", url: "/" }, budget).then(function (result) {
+                return { id: entry.id, record: entry.record, result: result };
+              });
+            }));
+            let sent = 0;
+            let failed = 0;
+            let pruned = 0;
+            for (const r of results) {
+              if (r.result === "sent") sent++;
+              else if (r.result === "failed") failed++;
+              else if (r.result === "dead") {
+                await removeFromAllIndexes(env, r.record);
+                await deleteSub(env, r.id);
+                pruned++;
+              }
+            }
+            return json({
+              ok: true,
+              dryRun: false,
+              sent,
+              failed,
+              pruned,
+              skipped,
+              remaining,
+              next_cursor: nextCursor,
+              total: ids.length
+            });
+          }
           return json({
             ok: true,
             dryRun: true,

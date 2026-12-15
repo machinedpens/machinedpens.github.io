@@ -1170,12 +1170,18 @@ test('admin test-push requires auth and validates maker, message, dryRun, and cu
       assert.equal(badCursor.status, 400);
       assert.deepEqual(await badCursor.json(), { error: 'invalid cursor' });
     }
-    const notImplemented = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker' } });
-    assert.equal(notImplemented.status, 501);
-    assert.deepEqual(await notImplemented.json(), { error: 'not implemented' });
+    const noDryRunFlag = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker' } });
+    assert.equal(noDryRunFlag.status, 200);
+    const noDryRunFlagBody = await noDryRunFlag.json();
+    assert.equal(noDryRunFlagBody.ok, true);
+    assert.equal(noDryRunFlagBody.dryRun, false);
+    assert.equal(noDryRunFlagBody.sent, 0);
     const dryRunFalse = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: false } });
-    assert.equal(dryRunFalse.status, 501);
-    assert.deepEqual(await dryRunFalse.json(), { error: 'not implemented' });
+    assert.equal(dryRunFalse.status, 200);
+    const dryRunFalseBody = await dryRunFalse.json();
+    assert.equal(dryRunFalseBody.ok, true);
+    assert.equal(dryRunFalseBody.dryRun, false);
+    assert.equal(dryRunFalseBody.sent, 0);
     const empty = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'no-such-maker', dryRun: true } });
     assert.equal(empty.status, 200);
     const emptyBody = await empty.json();
