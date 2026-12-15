@@ -302,7 +302,8 @@
       "exclude": [
         "pen tray",
         "pen clips"
-      ]
+      ],
+      "currency": "CAD"
     },
     {
       "id": "tuff-writer",
@@ -451,7 +452,8 @@
         "screw",
         "torx",
         "tool"
-      ]
+      ],
+      "currency": "CAD"
     },
     {
       "id": "fellhoelter",
@@ -656,7 +658,8 @@
       "short_label": "MIG",
       "exclude_types": [
         "pen parts"
-      ]
+      ],
+      "currency": "AUD"
     },
     {
       "id": "sunderland-machine-works",
@@ -699,7 +702,8 @@
       },
       "how": "Checks the Blackside Customs writing instruments collection for Click Tank pens.",
       "short": "BLKSD",
-      "short_label": "BLKSD"
+      "short_label": "BLKSD",
+      "collapse_variants": true
     },
     {
       "id": "aerocrafted",
@@ -737,7 +741,8 @@
       "exclude": [
         "sketchbook",
         "case"
-      ]
+      ],
+      "collapse_variants": true
     },
     {
       "id": "studio-neat",
@@ -755,7 +760,8 @@
       "exclude": [
         "refill",
         "tray"
-      ]
+      ],
+      "collapse_variants": true
     },
     {
       "id": "everyman",
@@ -773,7 +779,8 @@
       "exclude": [
         "refill",
         "eraser"
-      ]
+      ],
+      "collapse_variants": true
     },
     {
       "id": "baronfig",
@@ -793,8 +800,10 @@
       ],
       "exclude": [
         "refill",
-        "stand"
-      ]
+        "stand",
+        "bundle pack"
+      ],
+      "collapse_variants": true
     },
     {
       "id": "ajoto",
@@ -811,7 +820,9 @@
       "short_label": "AJOTO",
       "include_types": [
         "pen"
-      ]
+      ],
+      "collapse_variants": true,
+      "currency": "GBP"
     },
     {
       "id": "wingback",
@@ -825,7 +836,9 @@
       },
       "how": "Checks the Wingback ballpoint pens collection; prices are in pounds (GBP) as shown by the shop, though the checker labels them USD.",
       "short": "WING",
-      "short_label": "WING"
+      "short_label": "WING",
+      "collapse_variants": true,
+      "currency": "GBP"
     },
     {
       "id": "gravitas",
@@ -839,7 +852,9 @@
       },
       "how": "Checks the Gravitas fountain pen collection.",
       "short": "GRAV",
-      "short_label": "GRAV"
+      "short_label": "GRAV",
+      "collapse_variants": true,
+      "currency": "EUR"
     },
     {
       "id": "namisu",
@@ -862,7 +877,9 @@
       "exclude": [
         "[ ",
         "kit"
-      ]
+      ],
+      "collapse_variants": true,
+      "currency": "GBP"
     },
     {
       "id": "thorn-mill",
@@ -880,7 +897,8 @@
       "include_types": [
         "fountain pens",
         "ballpoint pens"
-      ]
+      ],
+      "currency": "TRY"
     },
     {
       "id": "arno-bernard-pens",
@@ -897,6 +915,11 @@
       "short_label": "ARNO",
       "include_types": [
         "pen"
+      ],
+      "collapse_variants": true,
+      "currency": "ZAR",
+      "exclude": [
+        "+ r"
       ]
     },
     {
