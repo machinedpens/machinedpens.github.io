@@ -54372,7 +54372,7 @@
     },
     "edclifestyle": {
       "baselined_at": "2026-12-12T15:27:40.142Z",
-      "checked_at": "2026-12-13T05:16:18.522Z",
+      "checked_at": "2026-12-15T02:41:38.704Z",
       "products": {
         "158": {
           "name": "Microtech Knives Siphon II 401-ss-RE Robin Egg Stainless Steel",
@@ -56057,7 +56057,7 @@
         "9676": {
           "name": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Standard",
           "url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-standard/",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 170,
             "currency": "USD"
@@ -56065,10 +56065,6 @@
           "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Standard",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-standard/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-14T17:17:01.930Z",
-          "qty_ok_at": "2026-12-14T17:17:01.930Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
           "baseline": true
         },
