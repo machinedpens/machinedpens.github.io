@@ -31,6 +31,8 @@ jobs:
           node-version: "20"
 
       - name: Check restocks
+        env:
+          WEB_BOT_AUTH_PRIVATE_KEY: ${{ secrets.WEB_BOT_AUTH_PRIVATE_KEY }}
         run: node tools/check-restocks.mjs
 
       - name: Rebuild maker pages
