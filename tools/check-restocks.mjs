@@ -195,6 +195,16 @@ export function catalogShrinkAction(savedProducts, fetchedIds, alreadySuspect) {
   return alreadySuspect ? 'accept' : 'skip';
 }
 
+// Returns true when includeTypes is not a non-empty array, when productType
+// is null/undefined, or when productType exactly matches (case-insensitive,
+// trimmed) one of the includeTypes entries.
+export function passesIncludeTypes(includeTypes, productType) {
+  if (!Array.isArray(includeTypes) || includeTypes.length === 0) return true;
+  if (productType === null || productType === undefined) return true;
+  const needle = String(productType).toLowerCase().trim();
+  return includeTypes.some((t) => String(t).toLowerCase().trim() === needle);
+}
+
 // BigCommerce "edc" card style (EDC Lifestyle): no data-entity-id/data-name/data-product-brand on <article>.
 // id = data-product-id, name = h4.card-title a text, price = data-product-price-without-tax text,
 // availability = card button text ("Add to Cart" etc. = in stock, "Out of stock" etc. = out).
@@ -826,6 +836,8 @@ async function main() {
     // Special rule for exclude entry "pencil": excludes only when text contains pencil/pencils AND does not contain pen/pens.
     const exclude = (watch.exclude || []).map(s => String(s).toLowerCase());
     const excludeTypes = (watch.exclude_types || []).map(s => String(s).toLowerCase());
+    // Optional watch.include_types: list of Shopify product_type values (case-insensitive exact match) to keep; others are skipped.
+    const includeTypes = (watch.include_types || []).map(s => String(s).toLowerCase().trim());
     // Optional watch.title_include: if set, a title must contain at least one of these (case-insensitive) or it is skipped.
     const titleInclude = (watch.title_include || []).map(s => String(s).toLowerCase());
     const failsInclude = (text) => titleInclude.length > 0 && !titleInclude.some(k => String(text || '').toLowerCase().includes(k));
@@ -833,6 +845,7 @@ async function main() {
     const penRegex = /\bpens?\b/i;
 
     function checkExclude(text, productType = null) {
+      if (!passesIncludeTypes(includeTypes, productType)) return true;
       if (failsInclude(text)) return true;
       if (!text) return false;
       const lowerText = String(text).toLowerCase();
