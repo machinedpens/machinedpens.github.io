@@ -14134,7 +14134,7 @@
     },
     "machine-era": {
       "baselined_at": "2026-12-10T15:51:45.757Z",
-      "checked_at": "2026-12-15T18:30:30.737Z",
+      "checked_at": "2026-12-15T19:15:31.902Z",
       "products": {
         "2082024260": {
           "name": "Machine Era Pen | Original Brass – Brass",
@@ -14291,7 +14291,7 @@
           "product": "Field Pen | Bolt",
           "product_url": "https://www.machine-era.com/products/bolt",
           "listed_at": "2025-05-26T10:33:10-04:00",
-          "qty": 37,
+          "qty": 35,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.757Z",
           "baseline": true
@@ -14631,7 +14631,7 @@
           "product": "Machine Era Pen | Stainless Steel",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
           "listed_at": "2016-03-10T18:16:00-05:00",
-          "qty": 12,
+          "qty": 11,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.757Z",
           "baseline": true
@@ -28955,7 +28955,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-15T18:15:32.558Z",
+      "checked_at": "2026-12-15T19:15:37.235Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -29186,7 +29186,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-6061-aluminum-conical-nose-pentel-energel-0-7mm-metal-nose-refill",
           "available": false,
           "price": {
-            "amount": 144,
+            "amount": 143,
             "currency": "CAD"
           },
           "product": "38 Clipless Click Pen - 6061 Aluminum - Conical Nose - Pentel EnerGel 0.7mm Metal Nose Refill",
@@ -29522,7 +29522,7 @@
           "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-conical-nose-iso-g2-parker",
           "available": false,
           "price": {
-            "amount": 161,
+            "amount": 160,
             "currency": "CAD"
           },
           "product": "40 Click Clipped Pen - 6Al-4V Titanium - Conical Nose - ISO G2 (Parker)",
@@ -30236,7 +30236,7 @@
           "url": "https://www.autmog.com/products/38-click-pen-6al-4v-titanium-round-nose-iso-g2-schmidt-9000-parker",
           "available": false,
           "price": {
-            "amount": 115,
+            "amount": 114,
             "currency": "CAD"
           },
           "product": "38 Click Pen - 6Al-4V Titanium - Round Nose - ISO G2 Schmidt 9000 (Parker)",
@@ -30292,7 +30292,7 @@
           "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-iso-g2-schmidt-9000-m-round-nose-6al-4v-titanium-clip",
           "available": false,
           "price": {
-            "amount": 110,
+            "amount": 109,
             "currency": "CAD"
           },
           "product": "40 Click Pen - 6Al-4V Titanium - ISO G2 Schmidt 9000 M - Round Nose - 6Al-4V Titanium Clip",
@@ -30782,7 +30782,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-464-brass",
           "available": false,
           "price": {
-            "amount": 47,
+            "amount": 46,
             "currency": "CAD"
           },
           "product": "36 Click Pen - 464 Brass",
@@ -30992,7 +30992,7 @@
           "url": "https://www.autmog.com/products/38-copper-iso-g2-parker",
           "available": false,
           "price": {
-            "amount": 47,
+            "amount": 46,
             "currency": "CAD"
           },
           "product": "38 Copper - ISO G2 (Parker)",
@@ -43265,7 +43265,7 @@
     },
     "monkey-edge": {
       "baselined_at": "2026-12-12T13:42:17.351Z",
-      "checked_at": "2026-12-15T00:01:07.725Z",
+      "checked_at": "2026-12-15T19:16:11.612Z",
       "products": {
         "48791": {
           "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
@@ -44665,8 +44665,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44684,8 +44684,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44703,8 +44703,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44722,8 +44722,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-digital-grip-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44741,8 +44741,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-satin-blue/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44760,8 +44760,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0618/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44779,8 +44779,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0635/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44798,8 +44798,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-matte-bronze-dsp0633/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -45454,7 +45454,7 @@
         "54394": {
           "name": "Fellhoelter TiNyBolt Pen - Titanium Tuxedo ISO Cptn Axel Collab",
           "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tuxedo-iso-cptn-axel-collab/",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 325,
             "currency": "USD"
@@ -45465,8 +45465,6 @@
           "brand": "Fellhoelter ToolWerks",
           "qty_checked_at": "2026-12-15T09:02:01.391Z",
           "qty_ok_at": "2026-12-15T09:02:01.391Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
           "baseline": true
         },
@@ -65802,8 +65800,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-53",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65821,8 +65819,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-56",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65840,8 +65838,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-57",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65859,8 +65857,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-59",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65878,8 +65876,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-60",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65897,8 +65895,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-15",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65916,8 +65914,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-19",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65935,8 +65933,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-20",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T07:16:51.283Z",
-          "qty_ok_at": "2026-12-15T07:16:51.283Z",
+          "qty_checked_at": "2026-12-15T19:17:17.903Z",
+          "qty_ok_at": "2026-12-15T19:17:17.903Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -80923,7 +80921,7 @@
     },
     "wingback": {
       "baselined_at": "2026-12-15T00:46:01.180Z",
-      "checked_at": "2026-12-15T18:15:59.230Z",
+      "checked_at": "2026-12-15T19:16:06.740Z",
       "products": {
         "p:4114774360144": {
           "name": "Mechanical Pen - Brass",
@@ -81218,7 +81216,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-oxford-blue",
           "available": false,
           "price": {
-            "amount": 264,
+            "amount": 263,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Oxford Blue",
@@ -82855,7 +82853,7 @@
     },
     "namisu": {
       "baselined_at": "2026-12-15T00:46:02.366Z",
-      "checked_at": "2026-12-15T18:15:59.825Z",
+      "checked_at": "2026-12-15T19:16:07.618Z",
       "products": {
         "p:15417035096447": {
           "name": "Ixion Pocket Aluminium Ballpoint",
@@ -82894,7 +82892,7 @@
           "url": "https://www.namisu.com/products/ixion-pocket-titanium-ballpoint",
           "available": true,
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Titanium Ballpoint",
@@ -82910,7 +82908,7 @@
           "url": "https://www.namisu.com/products/ixion-pocket-titanium",
           "available": true,
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Titanium",
@@ -83022,7 +83020,7 @@
           "url": "https://www.namisu.com/products/pulsar-aluminium",
           "available": true,
           "price": {
-            "amount": 60,
+            "amount": 59,
             "currency": "GBP"
           },
           "product": "Pulsar Aluminium",

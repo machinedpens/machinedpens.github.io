@@ -2856,7 +2856,7 @@
           },
           "product": "Field Pen | Bolt",
           "product_url": "https://www.machine-era.com/products/bolt",
-          "qty": 37,
+          "qty": 35,
           "qty_variants": 1
         },
         {
@@ -2892,7 +2892,7 @@
           },
           "product": "Machine Era Pen | Stainless Steel",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
-          "qty": 12,
+          "qty": 11,
           "qty_variants": 1
         },
         {
@@ -9718,7 +9718,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-15T18:17:14.827Z",
+      "changed_at": "2026-12-15T19:17:25.883Z",
       "in_stock": 14,
       "total": 19,
       "items": [
@@ -9750,7 +9750,7 @@
           "name": "Ixion Pocket Titanium",
           "url": "https://www.namisu.com/products/ixion-pocket-titanium",
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Titanium",
@@ -9762,7 +9762,7 @@
           "name": "Ixion Pocket Titanium Ballpoint",
           "url": "https://www.namisu.com/products/ixion-pocket-titanium-ballpoint",
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Titanium Ballpoint",
@@ -9870,7 +9870,7 @@
           "name": "Pulsar Aluminium",
           "url": "https://www.namisu.com/products/pulsar-aluminium",
           "price": {
-            "amount": 60,
+            "amount": 59,
             "currency": "GBP"
           },
           "product": "Pulsar Aluminium",
@@ -10120,8 +10120,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-15T00:02:25.004Z",
-      "in_stock": 199,
+      "changed_at": "2026-12-15T19:17:25.883Z",
+      "in_stock": 198,
       "total": 202,
       "items": [
         {
@@ -11435,19 +11435,6 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-wilson/",
           "maker": "fellhoelter",
           "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Fellhoelter TiNyBolt Pen - Titanium Tuxedo ISO Cptn Axel Collab",
-          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tuxedo-iso-cptn-axel-collab/",
-          "price": {
-            "amount": 325,
-            "currency": "USD"
-          },
-          "product": "Fellhoelter TiNyBolt Pen - Titanium Tuxedo ISO Cptn Axel Collab",
-          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tuxedo-iso-cptn-axel-collab/",
-          "maker": "fellhoelter",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -24929,6 +24916,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-monkey-edge-54394-20261215T191611",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiNyBolt Pen - Titanium Tuxedo ISO Cptn Axel Collab",
+      "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tuxedo-iso-cptn-axel-collab/",
+      "detected_at": "2026-12-15T19:16:11.612Z",
+      "price": {
+        "amount": 325,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiNyBolt Pen - Titanium Tuxedo ISO Cptn Axel Collab"
+    },
     {
       "id": "new-everyday-karas-68191792300281-20261215T183034",
       "type": "new",
