@@ -183,6 +183,7 @@
           count: 0,
           min: null,
           max: null,
+          currency: null,
           maker: item.maker || null,
           brand: item.brand || '',
           qty: 0,
@@ -198,6 +199,7 @@
         if (g.min === null || amt < g.min) g.min = amt;
         if (g.max === null || amt > g.max) g.max = amt;
       }
+      if (!g.currency && item.price && item.price.currency) g.currency = item.price.currency;
       if (typeof item.qty === 'number' && item.qty > 0) {
         g.qty += item.qty;
         g.qtyVariants += (typeof item.qty_variants === 'number' ? item.qty_variants : 1);
@@ -210,8 +212,8 @@
 
   function groupPriceText(g) {
     if (g.min === null || g.max === null) return '';
-    if (g.min === g.max) return priceText({ amount: g.min });
-    return priceText({ amount: g.min }) + '–' + priceText({ amount: g.max });
+    if (g.min === g.max) return priceText({ amount: g.min, currency: g.currency });
+    return priceText({ amount: g.min, currency: g.currency }) + '–' + priceText({ amount: g.max, currency: g.currency });
   }
 
   function groupLine(g, stripName) {
@@ -324,6 +326,14 @@
 
   function priceText(p) {
     if (!p || !(p.amount > 0)) return '';
+    var cur = p.currency || 'USD';
+    if (cur !== 'USD') {
+      try {
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, maximumFractionDigits: p.amount % 1 ? 2 : 0 }).format(p.amount);
+      } catch (e) {
+        return p.amount + ' ' + cur;
+      }
+    }
     return '$' + (p.amount % 1 ? p.amount.toFixed(2) : String(p.amount));
   }
 
@@ -887,11 +897,11 @@
 
     // Price formatting
     var priceStr = priceText(g.price);
-    var minPriceStr = g.min_price != null ? priceText({ amount: g.min_price }) : null;
+    var minPriceStr = g.min_price != null ? priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency }) : null;
     if (g.serialGroup) {
       var groupPrice = '<span class="sw-price">';
       if (g.min_price != null) {
-        groupPrice += (g.min_price === g.max_price ? priceText({ amount: g.min_price }) : 'from ' + priceText({ amount: g.min_price })) + ' \u00b7 ';
+        groupPrice += (g.min_price === g.max_price ? priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency }) : 'from ' + priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency })) + ' \u00b7 ';
       }
       groupPrice += g.count + ' listings</span>';
       parts.push(groupPrice);
