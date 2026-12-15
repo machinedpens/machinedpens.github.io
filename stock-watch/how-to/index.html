@@ -318,11 +318,16 @@
     <h1 class="maker-name">Get Stock Watch alerts</h1>
     <p class="ht-lead">Stock Watch can ping your phone or computer when a pen from a maker you follow lands or comes back in stock. Alerts are only about new pens and restocks, and arrive within about 15 to 45 minutes of the shop's stock changing.</p>
     <p class="ht-note"><strong>Free, and it'll stay that way.</strong> I won't monetize these alerts: no ads, no paywall, no selling your data.</p>
+    <figure class="ht-fig">
+      <img src="/stock-watch/how-to/images/alert-example.webp" alt="iPhone notification from Stock Watch reading “Karas Pen Co: new pen in stock from Stock Watch” with “Festive Fuchsia Cerakote Series · $105” below" width="1206" height="258" loading="lazy">
+      <figcaption>What an alert looks like on iPhone</figcaption>
+    </figure>
     <nav class="ht-toc" aria-label="On this page">
       <ul>
         <li><a href="#turn-on">Turn on alerts</a></li>
         <li><a href="#choose">Choose what to follow</a></li>
         <li><a href="#key">The access key</a></li>
+        <li><a href="#data">What data is collected</a></li>
         <li><a href="#turn-off">Turn alerts off</a></li>
       </ul>
     </nav>
@@ -383,9 +388,19 @@
       <h2 class="maker-kicker">The access key</h2>
       <p>Alerts are for newsletter subscribers. The access key is a shared key given to subscribers of the <a href="https://machinedpens.substack.com" rel="noopener">Machined Pens newsletter</a> on Substack.</p>
       <p>You enter it once in the "Access key" field, and it's remembered on that device, so changing your makers later doesn't ask for it again. This page never shows the key.</p>
-      <p>Each key has a limit on how many makers you can follow. The standard key allows up to 5 makers. Some friends get a key with a higher limit, up to 10, and the maintainers have one for even more. When you hit your limit, the sheet tells you "this key allows up to N".</p>
-      <p>Keys can expire, 30 days by default. When that happens, the sheet asks for the new key: enter it and press Save, or your alerts stop.</p>
-      <p>Keys with the higher limit are also planned to get faster checks, about once a minute on selected makers. That isn't running yet, so for now all keys are checked on the same schedule.</p>
+      <p>The key lets you follow up to 5 makers. When you hit the limit, the sheet tells you "this key allows up to 5".</p>
+    </section>
+    <section class="maker-section ht-section" id="data">
+      <h2 class="maker-kicker">What data is collected</h2>
+      <p>There are no accounts. To send you alerts, the alerts server keeps only what it needs for each device that turns alerts on:</p>
+      <ul>
+        <li>Your browser's push address and the two encryption keys that go with it, which are what let the server deliver a notification to that device.</li>
+        <li>The makers you picked, and whether you want retailer drops too.</li>
+        <li>Which access key you used (not the key itself), and when alerts were turned on, last changed, and last tested.</li>
+      </ul>
+      <p>It doesn't store your name, email address, phone number, or location.</p>
+      <p>To slow down guessing, a wrong access key is counted against a scrambled (hashed) form of the visitor's IP address. That count deletes itself within an hour.</p>
+      <p>To delete your data, tap "Turn off alerts" in the bell on that device. That removes your saved subscription from the server. If your browser reports that the subscription no longer exists, the server removes it on its own.</p>
     </section>
     <section class="maker-section ht-section" id="turn-off"><h2 class="maker-kicker">Turn alerts off</h2><p>Open the bell and tap "Turn off alerts" on the device you want to stop. You can also block notifications for the site in your browser or phone settings. There are no accounts or emails, so that is all it takes.</p></section>
   </main>
