@@ -8,6 +8,9 @@ CHUNK_SIZE = "30"
 [[kv_namespaces]]
 binding = "SUBS"
 id = "c9d7eb7c148346cf9459cb19c375c86e"
+
+[triggers]
+crons = ["* * * * *"]
 # Secrets (set via `wrangler secret put`):
 # VAPID_PUBLIC      - base64url public key from `web-push generate-vapid-keys`
 # VAPID_PRIVATE     - base64url private key from `web-push generate-vapid-keys`

@@ -842,3 +842,97 @@ test("notify partially alerted variants still sends to friend/admin", async () =
     assert.equal(calls.length, json.sent);
   });
 });
+
+const ADMIN_SECRET = "test-admin-secret-0123456789abcdef";
+
+function adminEnv(kv) {
+  return { SUBS: kv, ADMIN_SECRET };
+}
+
+async function adminFetch(env, path, init = {}) {
+  return worker.fetch(new Request(`http://127.0.0.1${path}`, {
+    ...init,
+    headers: { Authorization: `Bearer ${ADMIN_SECRET}`, ...(init.headers || {}) },
+  }), env, {});
+}
+
+test("scheduled runs the fast tick through waitUntil", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"], robots: { checked: Math.floor(Date.now() / 1000), ok: true } }));
+  const original = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url) => {
+    calls.push(String(url));
+    return new Response(feedBody([1001, 1002]), { status: 200 });
+  };
+  try {
+    const waited = [];
+    await worker.scheduled({ cron: "* * * * *" }, { SUBS: kv }, { waitUntil: (p) => waited.push(p) });
+    assert.equal(waited.length, 1);
+    await waited[0];
+    assert.deepEqual(calls, [FAST_REGISTRY.autmog.feed]);
+    assert.deepEqual((await readState(kv)).avail, ["1001", "1002"]);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test("GET /admin/fast lists watches without endpoints, ids or alerted", async () => {
+  const kv = createKv();
+  await kv.put("cfg", JSON.stringify({ ...fastConfig(true), fast: { enabled: true, watches: ["autmog", "ghost"] } }));
+  await seedFast(kv, baseState({
+    avail: ["1001"],
+    alerted: { "1002": NOW },
+    disabled: true,
+    pause: { until: NOW + 900, n: 2 },
+  }));
+  const unauth = await worker.fetch(new Request("http://127.0.0.1/admin/fast"), adminEnv(kv), {});
+  assert.equal(unauth.status, 401);
+  const res = await adminFetch(adminEnv(kv), "/admin/fast");
+  assert.equal(res.status, 200);
+  const json = await res.json();
+  assert.equal(json.ok, true);
+  assert.deepEqual(json.config, { enabled: true, watches: ["autmog", "ghost"] });
+  assert.equal(typeof json.sign.enabled, "boolean");
+  assert.equal(json.watches.length, 2);
+  const known = json.watches.find((w) => w.id === "autmog");
+  assert.equal(known.known, true);
+  assert.deepEqual(
+    Object.keys(known.state).sort(),
+    ["availCount", "disabled", "lastOk", "pause", "recentEvents", "rev", "robots"]
+  );
+  assert.equal(known.state.availCount, 1);
+  assert.equal(known.state.disabled, true);
+  assert.equal(known.state.alerted, undefined);
+  const ghost = json.watches.find((w) => w.id === "ghost");
+  assert.equal(ghost.known, false);
+  assert.equal(ghost.state, null);
+  assert.equal(JSON.stringify(json).includes("alerted"), false);
+});
+
+test("POST /admin/fast/resume validates the id and resumes a known watch with 1 write", async () => {
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ disabled: true, pause: { until: NOW + 900, n: 4 }, robots: { checked: NOW, ok: false } }));
+  const env = adminEnv(kv);
+  const putsBefore = kv.puts;
+  const malformed = await adminFetch(env, "/admin/fast/resume", { method: "POST", body: JSON.stringify({ id: "Not Valid" }) });
+  assert.equal(malformed.status, 400);
+  assert.deepEqual(await malformed.json(), { error: "invalid id" });
+  const unknown = await adminFetch(env, "/admin/fast/resume", { method: "POST", body: JSON.stringify({ id: "nosuchwatch" }) });
+  assert.equal(unknown.status, 404);
+  assert.deepEqual(await unknown.json(), { error: "unknown watch" });
+  assert.equal(kv.puts, putsBefore);
+  const res = await adminFetch(env, "/admin/fast/resume", { method: "POST", body: JSON.stringify({ id: "autmog" }) });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true, id: "autmog" });
+  assert.equal(kv.puts, putsBefore + 1);
+  const state = await readState(kv);
+  assert.equal(state.disabled, false);
+  assert.deepEqual(state.pause, { until: 0, n: 0 });
+  assert.equal(state.robots.checked, 0);
+  assert.ok(Array.isArray(state.events));
+  assert.equal(state.events[state.events.length - 1].kind, "resume");
+});

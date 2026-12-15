@@ -19,6 +19,7 @@
 
 import { buildPushPayload } from "@block65/webcrypto-web-push";
 import { DEFAULT_CONFIG, TIER_NAMES, validateConfig, buildAccess, canonKey, generateKey, validateKeyInput, keyHash, generateSalt, keyState, tierLetter, isLive } from "./tiers.js";
+import { fastTick, FAST_REGISTRY } from "./fast.js";
 
 const ALLOWED_PUSH_HOSTS = [
   "fcm.googleapis.com",
@@ -85,6 +86,10 @@ async function sha256Base64Url(str) {
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function nowSec() {
+  return Math.floor(Date.now() / 1000);
 }
 
 export async function sendOne(env, record, data, budget, fetchImpl) {
@@ -1058,6 +1063,89 @@ export default {
             total: ids.length
           });
         }
+        if (method === "GET" && path === "/admin/fast") {
+          const { config } = await loadConfig(env);
+          const watches = [];
+          for (const id of config.fast.watches) {
+            const known = Object.prototype.hasOwnProperty.call(FAST_REGISTRY, id);
+            let state = null;
+            if (known) {
+              const raw = await env.SUBS.get(`fast:${id}`);
+              if (raw) {
+                try {
+                  const parsed = JSON.parse(raw);
+                  if (parsed && typeof parsed === "object") {
+                    state = {
+                      rev: parsed.rev,
+                      availCount: Array.isArray(parsed.avail) ? parsed.avail.length : 0,
+                      lastOk: parsed.lastOk,
+                      pause: parsed.pause,
+                      robots: parsed.robots,
+                      disabled: parsed.disabled,
+                      recentEvents: Array.isArray(parsed.events) ? parsed.events.slice(-10) : []
+                    };
+                  }
+                } catch {
+                  state = null;
+                }
+              }
+            }
+            watches.push({ id, known, state });
+          }
+          // Web Bot Auth (Part D) is not wired up yet, so signing is never enabled.
+          const signEnabled = false;
+          return json({
+            ok: true,
+            config: { enabled: config.fast.enabled, watches: config.fast.watches },
+            sign: { enabled: signEnabled },
+            watches
+          });
+        }
+        if (method === "POST" && path === "/admin/fast/resume") {
+          const text = await request.text();
+          if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413);
+          let body;
+          try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+          if (!body || typeof body !== "object" || Array.isArray(body)) {
+            return json({ error: "invalid id" }, 400);
+          }
+          const id = body.id;
+          if (typeof id !== "string" || !/^[a-z0-9-]{1,40}$/.test(id)) {
+            return json({ error: "invalid id" }, 400);
+          }
+          if (!Object.prototype.hasOwnProperty.call(FAST_REGISTRY, id)) {
+            return json({ error: "unknown watch" }, 404);
+          }
+          const raw = await env.SUBS.get(`fast:${id}`);
+          let state = null;
+          if (raw) {
+            try { state = JSON.parse(raw); } catch { state = null; }
+          }
+          if (!state || typeof state !== "object") {
+            state = {
+              rev: 0,
+              avail: [],
+              lastOk: 0,
+              lastHeartbeat: 0,
+              pause: { until: 0, n: 0 },
+              robots: { checked: 0, ok: true },
+              disabled: false,
+              alerted: {},
+              events: []
+            };
+          }
+          state.disabled = false;
+          state.pause = { until: 0, n: 0 };
+          if (!state.robots || typeof state.robots !== "object") {
+            state.robots = { checked: 0, ok: true };
+          }
+          state.robots.checked = 0;
+          const events = Array.isArray(state.events) ? state.events.slice(-10) : [];
+          events.push({ t: nowSec(), kind: "resume" });
+          state.events = events.slice(-10);
+          await env.SUBS.put(`fast:${id}`, JSON.stringify(state));
+          return json({ ok: true, id });
+        }
         return json({ error: "not found" }, 404);
       }
 
@@ -1066,5 +1154,11 @@ export default {
       // Never leak secrets in error messages
       return json({ error: "internal error" }, 500, cors);
     }
+  },
+
+  async scheduled(event, env, ctx) {
+    // Web Bot Auth signing (Part D) is not wired up yet; the tick sends unsigned requests until it is.
+    const signer = null;
+    ctx.waitUntil(fastTick(env, nowSec(), { fetch, signer }));
   }
 };
