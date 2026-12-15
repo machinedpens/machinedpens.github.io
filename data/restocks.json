@@ -5957,10 +5957,23 @@
       "baselined_at": "2026-12-12T06:48:59.579Z",
       "short": "GRI",
       "short_label": "GRI",
-      "changed_at": "2026-12-12T06:49:01.674Z",
-      "in_stock": 0,
-      "total": 0,
-      "items": []
+      "changed_at": "2026-12-15T13:17:08.896Z",
+      "in_stock": 1,
+      "total": 1,
+      "items": [
+        {
+          "name": "Saga #9513",
+          "url": "https://grimsmoknives.com/products/saga-9513",
+          "price": {
+            "amount": 330,
+            "currency": "USD"
+          },
+          "product": "Saga #9513",
+          "product_url": "https://grimsmoknives.com/products/saga-9513",
+          "qty": 1,
+          "qty_variants": 1
+        }
+      ]
     },
     "confounded-machine": {
       "label": "Confounded Machine",
@@ -6894,7 +6907,7 @@
           },
           "product": "The Lil Sancho Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
-          "qty": 52,
+          "qty": 51,
           "qty_variants": 2,
           "variants_in_stock": 2,
           "variants_total": 5
@@ -8545,7 +8558,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-15T12:17:16.549Z",
+      "changed_at": "2026-12-15T13:17:08.896Z",
       "in_stock": 10,
       "total": 21,
       "items": [
@@ -8565,7 +8578,7 @@
           "name": "Mechanical Pen - Black Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
           "price": {
-            "amount": 372,
+            "amount": 373,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Black Steel",
@@ -8589,7 +8602,7 @@
           "name": "Mechanical Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "price": {
-            "amount": 372,
+            "amount": 373,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -8613,7 +8626,7 @@
           "name": "Mechanical Pen - Titanium",
           "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
           "price": {
-            "amount": 372,
+            "amount": 373,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Titanium",
@@ -8637,7 +8650,7 @@
           "name": "Pocket Pen - Black Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-black-steel",
           "price": {
-            "amount": 277,
+            "amount": 278,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Black Steel",
@@ -8649,7 +8662,7 @@
           "name": "Pocket Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/pocket-pen-jet-fuel",
           "price": {
-            "amount": 277,
+            "amount": 278,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Jet Fuel",
@@ -24898,6 +24911,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-grimsmo-68236171706456-20261215T131536",
+      "type": "new",
+      "maker_slug": "grimsmo",
+      "watch_id": "grimsmo",
+      "product_name": "Saga #9513",
+      "product_url": "https://grimsmoknives.com/products/saga-9513",
+      "detected_at": "2026-12-15T13:15:36.459Z",
+      "price": {
+        "amount": 330,
+        "currency": "USD"
+      },
+      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
+      "product": "Saga #9513"
+    },
     {
       "id": "soldout-eknives-33789-20261215T063124",
       "type": "sold_out",
