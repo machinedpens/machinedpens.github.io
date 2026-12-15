@@ -2870,7 +2870,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -2882,7 +2882,7 @@
           },
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -2894,7 +2894,7 @@
           },
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -2906,7 +2906,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -2918,7 +2918,7 @@
           },
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -2930,7 +2930,7 @@
           },
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -2942,7 +2942,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -2954,7 +2954,7 @@
           },
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -2966,7 +2966,7 @@
           },
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -2978,7 +2978,7 @@
           },
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -2990,7 +2990,7 @@
           },
           "product": "Adjustable Bolt Action Pen",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -3038,7 +3038,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -3050,7 +3050,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -3062,7 +3062,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -3074,7 +3074,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -3086,7 +3086,7 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -6058,8 +6058,8 @@
       "baselined_at": "2026-12-15T01:30:38.806Z",
       "short": "NT",
       "short_label": "NT",
-      "changed_at": "2026-12-15T01:32:13.156Z",
-      "in_stock": 25,
+      "changed_at": "2026-12-15T15:02:33.634Z",
+      "in_stock": 24,
       "total": 41,
       "items": [
         {
@@ -6265,18 +6265,6 @@
           "product_url": "https://nottinghamtactical.com/products/nottabolt-titanium",
           "variants_in_stock": 8,
           "variants_total": 135
-        },
-        {
-          "name": "St. Nick Limited Edition Pen",
-          "url": "https://nottinghamtactical.com/products/st-nick-2026-limited-edition-pen",
-          "price": {
-            "amount": 270,
-            "currency": "USD"
-          },
-          "product": "St. Nick Limited Edition Pen",
-          "product_url": "https://nottinghamtactical.com/products/st-nick-2026-limited-edition-pen",
-          "variants_in_stock": 64,
-          "variants_total": 64
         },
         {
           "name": "TB360™",
@@ -24888,6 +24876,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-nottingham-tactical-p:9777623695648-20261215T150051",
+      "type": "sold_out",
+      "maker_slug": "nottingham-tactical",
+      "watch_id": "nottingham-tactical",
+      "product_name": "St. Nick Limited Edition Pen",
+      "product_url": "https://nottinghamtactical.com/products/st-nick-2026-limited-edition-pen",
+      "detected_at": "2026-12-15T15:00:51.713Z",
+      "price": {
+        "amount": 270,
+        "currency": "USD"
+      },
+      "source_url": "https://nottinghamtactical.com/collections/pens",
+      "product": "St. Nick Limited Edition Pen"
+    },
     {
       "id": "soldout-everyday-karas-67673924010233-20261215T141530",
       "type": "sold_out",
