@@ -13,3 +13,14 @@ no longer fetches maker sites.
 - If the site refuses twice in a row the checker writes `/var/lib/mpfast/STOPPED` and stops fetching.
   Only remove it (and restart) after the site owner has allowed the bot.
 - Dry run (fetch only, no Worker): `sudo -u mpfast /opt/mpfast/node/bin/node /opt/mpfast/checker.mjs --once --dry`.
+  That dry run is the public watch only. It does not fetch restricted sources.
+
+## Restricted retailer sources
+
+The same process also checks retailer sources that are not in this repo. The list, including any URL, is returned at runtime by `POST /fast/private/due` (`Authorization: Bearer` the ingest secret) and is not written to disk. Log lines carry a short hash of the slug, not a name or a URL. Do not add a source name, URL or platform to this repo.
+
+Once a minute, after the public watch, the checker asks which sources are due and fetches only those. The Worker decides that. Its stored interval is at least 2 minutes (300 seconds when the admin omits one). A source that is disabled or paused is not due.
+
+Each fetch uses the same honest User-Agent as the public watch, and the same Web Bot Auth signer. There is no browser disguise, no cookie and no proxy. When the due row asks for `robots.txt`, the checker fetches it, waits 3 seconds, then fetches the feed, and posts both to `POST /fast/private/ingest`. The Worker disables the source if that `robots.txt` disallows the feed path. A refusal (401, 403, 429, a `cf-mitigated` header, or a 200 that is not an item list) is reported and the Worker pauses the source. The pause is the larger of `Retry-After` and a backoff that starts at 15 minutes and doubles, capped at 6 hours. After 3 refusals the source stays disabled until `POST /admin/private-sources/resume`. That resume is a Worker call. Deleting `/var/lib/mpfast/STOPPED` only restarts the public watch, and a public-watch stop file does not stop these checks.
+
+`PRIVATE_SOURCES=off` skips this tick. `--dry` skips it too. A network failure on one source is not reported, so the Worker does not count it as a refusal. The Worker cron never fetches these sources. With `FAST_SOURCE` set to `remote` it does not fetch the public watch either.
