@@ -13,13 +13,14 @@
  * POST /unsubscribe               -> {ok:true}
  * POST /test                      -> {ok,status} or 410 {error}
  * POST /notify (server-to-server) -> {ok,sent,failed,pruned,remaining,next_cursor,total}
+ * POST /fast/ingest (server-to-server, Bearer FAST_INGEST_SECRET) -> probe or feed report from the fast checker VM
  *
  * ENV: SUBS (KV), VAPID_PUBLIC, VAPID_PRIVATE, VAPID_SUBJECT, NOTIFY_SECRET, ACCESS_CODE, ALLOWED_ORIGINS, CHUNK_SIZE
  */
 
 import { buildPushPayload } from "@block65/webcrypto-web-push";
 import { DEFAULT_CONFIG, TIER_NAMES, validateConfig, buildAccess, canonKey, generateKey, validateKeyInput, keyHash, generateSalt, keyState, tierLetter, isLive } from "./tiers.js";
-import { fastTick, FAST_REGISTRY } from "./fast.js";
+import { fastTick, FAST_REGISTRY, fastProbe, remoteFetchFromReport } from "./fast.js";
 import { loadSigner } from "./wba.mjs";
 
 const ALLOWED_PUSH_HOSTS = [
@@ -695,6 +696,27 @@ export default {
         return json({ ok: true }, 200, cors);
       }
 
+      if (method === "POST" && path === "/fast/ingest") {
+        const authHeader = request.headers.get("Authorization");
+        if (!env.FAST_INGEST_SECRET) return json({ error: "not configured" }, 503);
+        if (!authHeader || !authHeader.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401);
+        if (!(await constantTimeEquals(authHeader.slice(7), env.FAST_INGEST_SECRET))) return json({ error: "unauthorized" }, 401);
+        const text = await request.text();
+        if (text.length > 2000000) return json({ error: "body too large" }, 413);
+        let body;
+        try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+        if (!body || typeof body !== "object" || typeof body.watch !== "string") return json({ error: "invalid body" }, 400);
+        const watch = FAST_REGISTRY[body.watch];
+        if (!watch) return json({ error: "unknown watch" }, 400);
+        const now = nowSec();
+        if (body.probe === true) return json({ ok: true, probe: await fastProbe(env, body.watch, now) });
+        let signer = null;
+        try { signer = await loadSigner(env.WEB_BOT_AUTH_PRIVATE_KEY); } catch { signer = null; }
+        const result = await fastTick(env, now, { fetch: remoteFetchFromReport(watch, body), signer, only: body.watch });
+        const r = result && Array.isArray(result.results) ? result.results[0] || null : result;
+        return json({ ok: true, result: r ? { status: r.status, skipped: r.skipped, refused: r.refused, disabled: r.disabled, pauseUntil: r.pauseUntil, baseline: r.baseline, restocks: Array.isArray(r.restocks) ? r.restocks.length : undefined, avail: Array.isArray(r.avail) ? r.avail.length : undefined, error: r.error } : null });
+      }
+
       if (method === "POST" && path === "/notify") {
         // Server-to-server: no CORS headers
         const authHeader = request.headers.get("Authorization");
@@ -1200,6 +1222,9 @@ export default {
     } catch {
       signer = null;
     }
+    // When FAST_SOURCE is "remote", the VM checker fetches feeds and reports via /fast/ingest;
+    // the Worker never fetches maker sites itself.
+    if (env.FAST_SOURCE === "remote") return;
     ctx.waitUntil(fastTick(env, nowSec(), { fetch, signer }));
   }
 };
