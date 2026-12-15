@@ -60,6 +60,34 @@ function retailerBrand(watch, vendor, tags) {
   return String(vendor || '').trim();
 }
 
+export function collapseVariantRecords(products) {
+  // products: object keyed by variant id -> record { name, url, available, price, product, product_url, listed_at, brand? , _pid? }
+  // Groups records by record._pid (the Shopify product id). Returns a new object keyed by 'p:' + product id with one record per product:
+  // name = product title, product = product title, url/product_url from the first record, available = true if any variant is available,
+  // price = lowest price among available variants (or among all variants if none is available; null if no prices),
+  // listed_at from the first record, variants_in_stock = number of available variants, variants_total = number of variants,
+  // brand copied from the first record when present. The temporary _pid field is not kept in the output.
+  const groups = new Map();
+  for (const rec of Object.values(products || {})) {
+    const pid = String(rec._pid ?? rec.product_url ?? rec.product);
+    if (!groups.has(pid)) groups.set(pid, []);
+    groups.get(pid).push(rec);
+  }
+  const out = {};
+  for (const [pid, recs] of groups) {
+    const first = recs[0];
+    const avail = recs.filter(r => r.available === true);
+    const pool = (avail.length ? avail : recs).map(r => r.price).filter(p => p && typeof p.amount === 'number' && p.amount > 0);
+    let price = null;
+    for (const p of pool) if (!price || p.amount < price.amount) price = p;
+    const title = first.product || first.name;
+    const rec = { name: title, url: first.url, available: avail.length > 0, price, product: title, product_url: first.product_url || first.url, listed_at: first.listed_at ?? null, variants_in_stock: avail.length, variants_total: recs.length };
+    if (first.brand) rec.brand = first.brand;
+    out['p:' + pid] = rec;
+  }
+  return out;
+}
+
 function todayISO() {
   return new Date().toISOString().split('T')[0];
 }
@@ -893,6 +921,7 @@ async function main() {
           const priceValue = Number(variant.price);
           const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
           const productRecord = { name, url, available, price, product: productTitle, product_url: url, listed_at: listedAt };
+          if (watch.collapse_variants === true) productRecord._pid = String(product.id ?? handle);
           if (watch.retailer && brand) productRecord.brand = brand;
           products[productId] = productRecord;
           if (watch.shopify_qty === true && handle) shopifyHandles.set(productId, handle);
@@ -920,6 +949,7 @@ async function main() {
         const cents = Number(v.price);
         const price = cents > 0 ? { amount: cents / 100, currency: 'USD' } : null;
         const productRecord = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}`, listed_at: listedAt };
+        if (watch.collapse_variants === true) productRecord._pid = String(json.id);
         if (watch.retailer && brand) productRecord.brand = brand;
         products[productId] = productRecord;
         if (available) inStockCount++;
@@ -1017,6 +1047,15 @@ async function main() {
           }
         }
       }
+    }
+
+    if (watch.collapse_variants === true && (method === 'shopify-collection' || method === 'shopify-product-js')) {
+      const collapsed = collapseVariantRecords(products);
+      for (const k of Object.keys(products)) delete products[k];
+      Object.assign(products, collapsed);
+      inStockCount = Object.values(products).filter(p => p.available === true).length;
+    } else {
+      for (const p of Object.values(products)) delete p._pid;
     }
 
     inStockNow[watchId] = inStockCount;
