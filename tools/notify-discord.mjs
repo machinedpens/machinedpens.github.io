@@ -26,8 +26,15 @@ function saveJson(path, data) {
 function formatPrice(price) {
   if (!price || typeof price.amount !== 'number') return '';
   const { amount, currency = 'USD' } = price;
-  const formatted = amount % 1 === 0 ? `$${amount}` : `$${amount.toFixed(2)}`;
-  return currency === 'USD' ? formatted : `${formatted} ${currency}`;
+  if (currency !== 'USD') {
+    try {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: amount % 1 ? 2 : 0 }).format(amount);
+    } catch (e) {
+      return amount + ' ' + currency;
+    }
+  }
+  const formatted = amount % 1 === 0 ? '$' + amount : '$' + amount.toFixed(2);
+  return formatted;
 }
 
 function getMakerName(makers, slug) {

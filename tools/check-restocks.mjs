@@ -60,6 +60,34 @@ function retailerBrand(watch, vendor, tags) {
   return String(vendor || '').trim();
 }
 
+export function collapseVariantRecords(products) {
+  // products: object keyed by variant id -> record { name, url, available, price, product, product_url, listed_at, brand? , _pid? }
+  // Groups records by record._pid (the Shopify product id). Returns a new object keyed by 'p:' + product id with one record per product:
+  // name = product title, product = product title, url/product_url from the first record, available = true if any variant is available,
+  // price = lowest price among available variants (or among all variants if none is available; null if no prices),
+  // listed_at from the first record, variants_in_stock = number of available variants, variants_total = number of variants,
+  // brand copied from the first record when present. The temporary _pid field is not kept in the output.
+  const groups = new Map();
+  for (const rec of Object.values(products || {})) {
+    const pid = String(rec._pid ?? rec.product_url ?? rec.product);
+    if (!groups.has(pid)) groups.set(pid, []);
+    groups.get(pid).push(rec);
+  }
+  const out = {};
+  for (const [pid, recs] of groups) {
+    const first = recs[0];
+    const avail = recs.filter(r => r.available === true);
+    const pool = (avail.length ? avail : recs).map(r => r.price).filter(p => p && typeof p.amount === 'number' && p.amount > 0);
+    let price = null;
+    for (const p of pool) if (!price || p.amount < price.amount) price = p;
+    const title = first.product || first.name;
+    const rec = { name: title, url: first.url, available: avail.length > 0, price, product: title, product_url: first.product_url || first.url, listed_at: first.listed_at ?? null, variants_in_stock: avail.length, variants_total: recs.length };
+    if (first.brand) rec.brand = first.brand;
+    out['p:' + pid] = rec;
+  }
+  return out;
+}
+
 function todayISO() {
   return new Date().toISOString().split('T')[0];
 }
@@ -193,6 +221,16 @@ export function implausibleCatalogShrink(savedProducts, fetchedIds) {
 export function catalogShrinkAction(savedProducts, fetchedIds, alreadySuspect) {
   if (!implausibleCatalogShrink(savedProducts, fetchedIds)) return null;
   return alreadySuspect ? 'accept' : 'skip';
+}
+
+// Returns true when includeTypes is not a non-empty array, when productType
+// is null/undefined, or when productType exactly matches (case-insensitive,
+// trimmed) one of the includeTypes entries.
+export function passesIncludeTypes(includeTypes, productType) {
+  if (!Array.isArray(includeTypes) || includeTypes.length === 0) return true;
+  if (productType === null || productType === undefined) return true;
+  const needle = String(productType).toLowerCase().trim();
+  return includeTypes.some((t) => String(t).toLowerCase().trim() === needle);
 }
 
 // BigCommerce "edc" card style (EDC Lifestyle): no data-entity-id/data-name/data-product-brand on <article>.
@@ -826,6 +864,8 @@ async function main() {
     // Special rule for exclude entry "pencil": excludes only when text contains pencil/pencils AND does not contain pen/pens.
     const exclude = (watch.exclude || []).map(s => String(s).toLowerCase());
     const excludeTypes = (watch.exclude_types || []).map(s => String(s).toLowerCase());
+    // Optional watch.include_types: list of Shopify product_type values (case-insensitive exact match) to keep; others are skipped.
+    const includeTypes = (watch.include_types || []).map(s => String(s).toLowerCase().trim());
     // Optional watch.title_include: if set, a title must contain at least one of these (case-insensitive) or it is skipped.
     const titleInclude = (watch.title_include || []).map(s => String(s).toLowerCase());
     const failsInclude = (text) => titleInclude.length > 0 && !titleInclude.some(k => String(text || '').toLowerCase().includes(k));
@@ -833,6 +873,7 @@ async function main() {
     const penRegex = /\bpens?\b/i;
 
     function checkExclude(text, productType = null) {
+      if (!passesIncludeTypes(includeTypes, productType)) return true;
       if (failsInclude(text)) return true;
       if (!text) return false;
       const lowerText = String(text).toLowerCase();
@@ -878,8 +919,9 @@ async function main() {
           const url = `${base}/products/${handle}`;
           const available = variant.available === true;
           const priceValue = Number(variant.price);
-          const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
+          const price = priceValue > 0 ? { amount: priceValue, currency: watch.currency || 'USD' } : null;
           const productRecord = { name, url, available, price, product: productTitle, product_url: url, listed_at: listedAt };
+          if (watch.collapse_variants === true) productRecord._pid = String(product.id ?? handle);
           if (watch.retailer && brand) productRecord.brand = brand;
           products[productId] = productRecord;
           if (watch.shopify_qty === true && handle) shopifyHandles.set(productId, handle);
@@ -905,8 +947,9 @@ async function main() {
         const url = `${base}${json.url || ''}?variant=${productId}`;
         const available = v.available === true;
         const cents = Number(v.price);
-        const price = cents > 0 ? { amount: cents / 100, currency: 'USD' } : null;
+        const price = cents > 0 ? { amount: cents / 100, currency: watch.currency || 'USD' } : null;
         const productRecord = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}`, listed_at: listedAt };
+        if (watch.collapse_variants === true) productRecord._pid = String(json.id);
         if (watch.retailer && brand) productRecord.brand = brand;
         products[productId] = productRecord;
         if (available) inStockCount++;
@@ -1004,6 +1047,15 @@ async function main() {
           }
         }
       }
+    }
+
+    if (watch.collapse_variants === true && (method === 'shopify-collection' || method === 'shopify-product-js')) {
+      const collapsed = collapseVariantRecords(products);
+      for (const k of Object.keys(products)) delete products[k];
+      Object.assign(products, collapsed);
+      inStockCount = Object.values(products).filter(p => p.available === true).length;
+    } else {
+      for (const p of Object.values(products)) delete p._pid;
     }
 
     inStockNow[watchId] = inStockCount;
@@ -1310,7 +1362,7 @@ async function main() {
     const finalProducts = state[watchId]?.products || {};
     const inStockEntries = Object.entries(finalProducts).filter(([, p]) => p.available === true);
     const inStockItems = inStockEntries
-      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}), ...(typeof p.qty === 'number' ? { qty: p.qty } : {}), ...(typeof p.qty_variants === 'number' ? { qty_variants: p.qty_variants } : {}) }))
+      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}), ...(typeof p.qty === 'number' ? { qty: p.qty } : {}), ...(typeof p.qty_variants === 'number' ? { qty_variants: p.qty_variants } : {}), ...(typeof p.variants_in_stock === 'number' ? { variants_in_stock: p.variants_in_stock } : {}), ...(typeof p.variants_total === 'number' ? { variants_total: p.variants_total } : {}) }))
       .sort((a, b) => a.name.localeCompare(b.name));
       
     const prevSnapshot = previousStockNow[watchId];

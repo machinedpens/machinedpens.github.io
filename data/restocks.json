@@ -302,7 +302,8 @@
       "exclude": [
         "pen tray",
         "pen clips"
-      ]
+      ],
+      "currency": "CAD"
     },
     {
       "id": "tuff-writer",
@@ -451,7 +452,8 @@
         "screw",
         "torx",
         "tool"
-      ]
+      ],
+      "currency": "CAD"
     },
     {
       "id": "fellhoelter",
@@ -656,7 +658,8 @@
       "short_label": "MIG",
       "exclude_types": [
         "pen parts"
-      ]
+      ],
+      "currency": "AUD"
     },
     {
       "id": "sunderland-machine-works",
@@ -686,6 +689,238 @@
       "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars.",
       "short": "SEG",
       "short_label": "SEG"
+    },
+    {
+      "id": "blackside-customs",
+      "maker_slug": "blackside-customs",
+      "label": "Blackside Customs",
+      "url": "https://blacksidecustoms.com/collections/writing-instruments",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://blacksidecustoms.com/collections/writing-instruments/products.json?limit=250",
+        "product_base": "https://blacksidecustoms.com"
+      },
+      "how": "Checks the Blackside Customs writing instruments collection for Click Tank pens.",
+      "short": "BLKSD",
+      "short_label": "BLKSD",
+      "collapse_variants": true
+    },
+    {
+      "id": "aerocrafted",
+      "maker_slug": "aerocrafted",
+      "label": "Aerocrafted",
+      "url": "https://aerocrafted.com/collections/edc",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://aerocrafted.com/collections/edc/products.json?limit=250",
+        "product_base": "https://aerocrafted.com"
+      },
+      "how": "Checks the Aerocrafted EDC collection and keeps only pens while excluding openers.",
+      "short": "AERO",
+      "short_label": "AERO",
+      "title_include": [
+        "pen"
+      ],
+      "exclude": [
+        "opener"
+      ]
+    },
+    {
+      "id": "cwandt",
+      "maker_slug": "cwandt",
+      "label": "CW and T",
+      "url": "https://cwandt.com/collections/writing",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://cwandt.com/collections/writing/products.json?limit=250",
+        "product_base": "https://cwandt.com"
+      },
+      "how": "Checks the CW and T writing collection while excluding sketchbooks and cases.",
+      "short": "CWT",
+      "short_label": "CWT",
+      "exclude": [
+        "sketchbook",
+        "case"
+      ],
+      "collapse_variants": true
+    },
+    {
+      "id": "studio-neat",
+      "maker_slug": "studio-neat",
+      "label": "Studio Neat",
+      "url": "https://www.studioneat.com/collections/writing-tools",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.studioneat.com/collections/writing-tools/products.json?limit=250",
+        "product_base": "https://www.studioneat.com"
+      },
+      "how": "Checks the Studio Neat writing tools collection while excluding refills and trays.",
+      "short": "SNEAT",
+      "short_label": "SNEAT",
+      "exclude": [
+        "refill",
+        "tray"
+      ],
+      "collapse_variants": true
+    },
+    {
+      "id": "everyman",
+      "maker_slug": "everyman",
+      "label": "Everyman",
+      "url": "https://everyman.co/collections/pen-and-pencil",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://everyman.co/collections/pen-and-pencil/products.json?limit=250",
+        "product_base": "https://everyman.co"
+      },
+      "how": "Checks the Everyman pen and pencil collection while excluding refills and erasers.",
+      "short": "EVM",
+      "short_label": "EVM",
+      "exclude": [
+        "refill",
+        "eraser"
+      ],
+      "collapse_variants": true
+    },
+    {
+      "id": "baronfig",
+      "maker_slug": "baronfig",
+      "label": "Baronfig",
+      "url": "https://baronfig.com/collections/pens-writing",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://baronfig.com/collections/pens-writing/products.json?limit=250",
+        "product_base": "https://baronfig.com"
+      },
+      "how": "Checks the Baronfig pens and writing collection while excluding Squire accessories, refills and stands.",
+      "short": "BARON",
+      "short_label": "BARON",
+      "exclude_types": [
+        "squire accessories"
+      ],
+      "exclude": [
+        "refill",
+        "stand",
+        "bundle pack"
+      ],
+      "collapse_variants": true
+    },
+    {
+      "id": "ajoto",
+      "maker_slug": "ajoto",
+      "label": "AJOTO",
+      "url": "https://www.ajoto.com",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.ajoto.com/products.json?limit=250",
+        "product_base": "https://www.ajoto.com"
+      },
+      "how": "Checks the AJOTO whole catalog for products of type Pen; prices are in pounds (GBP) as shown by the shop, though the checker labels them USD.",
+      "short": "AJOTO",
+      "short_label": "AJOTO",
+      "include_types": [
+        "pen"
+      ],
+      "collapse_variants": true,
+      "currency": "GBP"
+    },
+    {
+      "id": "wingback",
+      "maker_slug": "wingback",
+      "label": "Wingback",
+      "url": "https://wingback.co.uk/collections/ballpoint-pens",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://wingback.co.uk/collections/ballpoint-pens/products.json?limit=250",
+        "product_base": "https://wingback.co.uk"
+      },
+      "how": "Checks the Wingback ballpoint pens collection; prices are in pounds (GBP) as shown by the shop, though the checker labels them USD.",
+      "short": "WING",
+      "short_label": "WING",
+      "collapse_variants": true,
+      "currency": "GBP"
+    },
+    {
+      "id": "gravitas",
+      "maker_slug": "gravitas",
+      "label": "Gravitas",
+      "url": "https://www.gravitaspens.com/collections/fountain-pen",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.gravitaspens.com/collections/fountain-pen/products.json?limit=250",
+        "product_base": "https://www.gravitaspens.com"
+      },
+      "how": "Checks the Gravitas fountain pen collection.",
+      "short": "GRAV",
+      "short_label": "GRAV",
+      "collapse_variants": true,
+      "currency": "EUR"
+    },
+    {
+      "id": "namisu",
+      "maker_slug": "namisu",
+      "label": "Namisu",
+      "url": "https://www.namisu.com",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://www.namisu.com/products.json?limit=250",
+        "product_base": "https://www.namisu.com"
+      },
+      "how": "Checks the Namisu whole catalog for fountain pens, rollerballs and mechanical pencils while excluding bracketed duplicate listings and conversion kits.",
+      "short": "NAMISU",
+      "short_label": "NAMISU",
+      "include_types": [
+        "fountain pen",
+        "rollerball",
+        "mechanical pencil"
+      ],
+      "exclude": [
+        "[ ",
+        "kit"
+      ],
+      "collapse_variants": true,
+      "currency": "GBP"
+    },
+    {
+      "id": "thorn-mill",
+      "maker_slug": "thorn-mill",
+      "label": "Thorn Mill",
+      "url": "https://thornmill.com",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://thornmill.com/products.json?limit=250",
+        "product_base": "https://thornmill.com"
+      },
+      "how": "Checks the Thorn Mill whole catalog for fountain pens and ballpoint pens with Turkish titles; prices are in the shop's own currency, though the checker labels them USD.",
+      "short": "THORN",
+      "short_label": "THORN",
+      "include_types": [
+        "fountain pens",
+        "ballpoint pens"
+      ],
+      "currency": "TRY"
+    },
+    {
+      "id": "arno-bernard-pens",
+      "maker_slug": "arno-bernard-pens",
+      "label": "Arno Bernard Pens",
+      "url": "https://arnobernardpens.com",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://arnobernardpens.com/products.json?limit=250",
+        "product_base": "https://arnobernardpens.com"
+      },
+      "how": "Checks the Arno Bernard Pens whole catalog for products of type Pen.",
+      "short": "ARNO",
+      "short_label": "ARNO",
+      "include_types": [
+        "pen"
+      ],
+      "collapse_variants": true,
+      "currency": "ZAR",
+      "exclude": [
+        "+ r"
+      ]
     },
     {
       "id": "monkey-edge",
@@ -996,6 +1231,62 @@
       "how": "Miva Merchant Assegai Pens category: the category page is read for the pen list, then each pen's own page is read (1 second apart) because the list shows no stock. In stock when the product page has an enabled Add to Cart button; sold out only when the button is missing or disabled and the page says so. Any other page layout is reported as an error instead of guessed. Pen caps are skipped. Maker comes from the listed brand. Price is in dollars.",
       "short": "ASC",
       "short_label": "ASC"
+    },
+    {
+      "id": "tripleaughtdesign",
+      "retailer": true,
+      "label": "Triple Aught Design",
+      "url": "https://tripleaughtdesign.com/collections/writing-instruments",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://tripleaughtdesign.com/collections/writing-instruments/products.json?limit=250",
+        "product_base": "https://tripleaughtdesign.com"
+      },
+      "how": "Checks the Triple Aught Design writing instruments collection for pens and pencils and matches title prefixes to known makers.",
+      "short": "TAD",
+      "short_label": "TAD",
+      "include_types": [
+        "Office Supplies > Office Instruments > Writing & Drawing Instruments > Pens & Pencils"
+      ],
+      "brand_source": "title",
+      "known_makers_only": true
+    },
+    {
+      "id": "northwestknives",
+      "retailer": true,
+      "label": "Northwest Knives",
+      "url": "https://northwestknives.com/collections/pens-pencils",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://northwestknives.com/collections/pens-pencils/products.json?limit=250",
+        "product_base": "https://northwestknives.com"
+      },
+      "how": "Checks the Northwest Knives pens and pencils collection and keeps only known makers while excluding refills.",
+      "short": "NWK",
+      "short_label": "NWK",
+      "exclude": [
+        "refill"
+      ],
+      "known_makers_only": true
+    },
+    {
+      "id": "southernblades",
+      "retailer": true,
+      "label": "Southern Blades",
+      "url": "https://southernblades.com/collections/blackside-customs",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://southernblades.com/collections/blackside-customs/products.json?limit=250",
+        "product_base": "https://southernblades.com"
+      },
+      "how": "Checks the Southern Blades Blackside Customs collection for Custom Pens and matches title prefixes to known makers.",
+      "short": "SB",
+      "short_label": "SB",
+      "include_types": [
+        "custom pens"
+      ],
+      "brand_source": "title",
+      "known_makers_only": true
     }
   ],
   "stock_now": {
