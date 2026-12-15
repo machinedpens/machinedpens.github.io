@@ -5485,7 +5485,7 @@
           },
           "product": "Prometheus Fridge Pen",
           "product_url": "https://darksucks.com/products/prometheus-fridge-pen",
-          "qty": 29,
+          "qty": 28,
           "qty_variants": 1
         },
         {
@@ -13071,6 +13071,2190 @@
       "in_stock": 0,
       "total": 3,
       "items": []
+    },
+    "blackside-customs": {
+      "label": "Blackside Customs",
+      "maker_slug": "blackside-customs",
+      "retailer": false,
+      "url": "https://blacksidecustoms.com/collections/writing-instruments",
+      "baselined_at": "2026-12-15T00:45:59.213Z",
+      "short": "BLKSD",
+      "short_label": "BLKSD",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 8,
+      "total": 8,
+      "items": [
+        {
+          "name": "Click Tank",
+          "url": "https://blacksidecustoms.com/products/click-tank",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Click Tank",
+          "product_url": "https://blacksidecustoms.com/products/click-tank",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Click Tank - Microbatch Editions",
+          "url": "https://blacksidecustoms.com/products/click-tank-collaborations",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Click Tank - Microbatch Editions",
+          "product_url": "https://blacksidecustoms.com/products/click-tank-collaborations",
+          "variants_in_stock": 2,
+          "variants_total": 2
+        },
+        {
+          "name": "Click Tank - Non-Catalog Mick Strider Collaboration",
+          "url": "https://blacksidecustoms.com/products/click-tank-non-catalog-mick-strider-collaboration",
+          "price": null,
+          "product": "Click Tank - Non-Catalog Mick Strider Collaboration",
+          "product_url": "https://blacksidecustoms.com/products/click-tank-non-catalog-mick-strider-collaboration",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Click Tank - Non-Catalog Starlingear Collaboration - Curby Gear",
+          "url": "https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-curby-gear",
+          "price": null,
+          "product": "Click Tank - Non-Catalog Starlingear Collaboration - Curby Gear",
+          "product_url": "https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-curby-gear",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Click Tank - Non-Catalog Starlingear Collaboration - Hand Carved",
+          "url": "https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-hand-carved",
+          "price": null,
+          "product": "Click Tank - Non-Catalog Starlingear Collaboration - Hand Carved",
+          "product_url": "https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-hand-carved",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Click Tank - Non-Catalog Starlingear Collaboration - SCUD Hunter",
+          "url": "https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-scud-hunter",
+          "price": null,
+          "product": "Click Tank - Non-Catalog Starlingear Collaboration - SCUD Hunter",
+          "product_url": "https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-scud-hunter",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Click Tank - Non-Catalog Starlingear Collaboration - Slickster and Stones",
+          "url": "https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-slickster-and-stones",
+          "price": null,
+          "product": "Click Tank - Non-Catalog Starlingear Collaboration - Slickster and Stones",
+          "product_url": "https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-slickster-and-stones",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Click Tank - Non-Catalog Starlingear Collaboration - Slickster Mokume",
+          "url": "https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-slickster-mokume",
+          "price": null,
+          "product": "Click Tank - Non-Catalog Starlingear Collaboration - Slickster Mokume",
+          "product_url": "https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-slickster-mokume",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        }
+      ]
+    },
+    "aerocrafted": {
+      "label": "Aerocrafted",
+      "maker_slug": "aerocrafted",
+      "retailer": false,
+      "url": "https://aerocrafted.com/collections/edc",
+      "baselined_at": "2026-12-15T00:45:59.442Z",
+      "short": "AERO",
+      "short_label": "AERO",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 3,
+      "total": 3,
+      "items": [
+        {
+          "name": "Contrail Pocket Pen – Titanium/Ultem",
+          "url": "https://aerocrafted.com/products/contrail-pocket-pen",
+          "price": {
+            "amount": 98,
+            "currency": "USD"
+          },
+          "product": "Contrail Pocket Pen",
+          "product_url": "https://aerocrafted.com/products/contrail-pocket-pen"
+        },
+        {
+          "name": "Retract Click Pen – Titanium/Bronze / Large (Parker)",
+          "url": "https://aerocrafted.com/products/retract-click-pen",
+          "price": {
+            "amount": 108,
+            "currency": "USD"
+          },
+          "product": "Retract Click Pen",
+          "product_url": "https://aerocrafted.com/products/retract-click-pen"
+        },
+        {
+          "name": "Retract Click Pen – Titanium/Bronze / Small (G2 Mini)",
+          "url": "https://aerocrafted.com/products/retract-click-pen",
+          "price": {
+            "amount": 98,
+            "currency": "USD"
+          },
+          "product": "Retract Click Pen",
+          "product_url": "https://aerocrafted.com/products/retract-click-pen"
+        }
+      ]
+    },
+    "cwandt": {
+      "label": "CW and T",
+      "maker_slug": "cwandt",
+      "retailer": false,
+      "url": "https://cwandt.com/collections/writing",
+      "baselined_at": "2026-12-15T00:45:59.650Z",
+      "short": "CWT",
+      "short_label": "CWT",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 3,
+      "total": 4,
+      "items": [
+        {
+          "name": "Pen Type-A ®",
+          "url": "https://cwandt.com/products/pen-type-a",
+          "price": {
+            "amount": 197,
+            "currency": "USD"
+          },
+          "product": "Pen Type-A ®",
+          "product_url": "https://cwandt.com/products/pen-type-a",
+          "variants_in_stock": 2,
+          "variants_total": 4
+        },
+        {
+          "name": "Pen Type-C",
+          "url": "https://cwandt.com/products/pen-type-c",
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Pen Type-C",
+          "product_url": "https://cwandt.com/products/pen-type-c",
+          "variants_in_stock": 9,
+          "variants_total": 22
+        },
+        {
+          "name": "Pencil Type-C",
+          "url": "https://cwandt.com/products/pencil-type-c",
+          "price": {
+            "amount": 80,
+            "currency": "USD"
+          },
+          "product": "Pencil Type-C",
+          "product_url": "https://cwandt.com/products/pencil-type-c",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        }
+      ]
+    },
+    "studio-neat": {
+      "label": "Studio Neat",
+      "maker_slug": "studio-neat",
+      "retailer": false,
+      "url": "https://www.studioneat.com/collections/writing-tools",
+      "baselined_at": "2026-12-15T00:45:59.869Z",
+      "short": "SNEAT",
+      "short_label": "SNEAT",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 2,
+      "total": 14,
+      "items": [
+        {
+          "name": "Mark One",
+          "url": "https://www.studioneat.com/products/markone",
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Mark One",
+          "product_url": "https://www.studioneat.com/products/markone",
+          "variants_in_stock": 15,
+          "variants_total": 15
+        },
+        {
+          "name": "Mark Two",
+          "url": "https://www.studioneat.com/products/marktwo",
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "Mark Two",
+          "product_url": "https://www.studioneat.com/products/marktwo",
+          "variants_in_stock": 10,
+          "variants_total": 10
+        }
+      ]
+    },
+    "everyman": {
+      "label": "Everyman",
+      "maker_slug": "everyman",
+      "retailer": false,
+      "url": "https://everyman.co/collections/pen-and-pencil",
+      "baselined_at": "2026-12-15T00:46:00.100Z",
+      "short": "EVM",
+      "short_label": "EVM",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 17,
+      "total": 17,
+      "items": [
+        {
+          "name": "Amber Super Matte Graftons",
+          "url": "https://everyman.co/products/super-matte-amber-grafton",
+          "price": {
+            "amount": 64,
+            "currency": "USD"
+          },
+          "product": "Amber Super Matte Graftons",
+          "product_url": "https://everyman.co/products/super-matte-amber-grafton",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Black Super Matte Graftons",
+          "url": "https://everyman.co/products/super-matte-black-grafton-pen",
+          "price": {
+            "amount": 64,
+            "currency": "USD"
+          },
+          "product": "Black Super Matte Graftons",
+          "product_url": "https://everyman.co/products/super-matte-black-grafton-pen",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Grafton EDC Mechanical Pencils",
+          "url": "https://everyman.co/products/grafton-mechanical-pencil",
+          "price": {
+            "amount": 54,
+            "currency": "USD"
+          },
+          "product": "Grafton EDC Mechanical Pencils",
+          "product_url": "https://everyman.co/products/grafton-mechanical-pencil",
+          "variants_in_stock": 7,
+          "variants_total": 7
+        },
+        {
+          "name": "Limited Edition Crimson Graftons",
+          "url": "https://everyman.co/products/new-limited-edition-crimsons",
+          "price": {
+            "amount": 54,
+            "currency": "USD"
+          },
+          "product": "Limited Edition Crimson Graftons",
+          "product_url": "https://everyman.co/products/new-limited-edition-crimsons",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Limited Edition Taipan Graftons",
+          "url": "https://everyman.co/products/new-limited-edition-taipan",
+          "price": {
+            "amount": 54,
+            "currency": "USD"
+          },
+          "product": "Limited Edition Taipan Graftons",
+          "product_url": "https://everyman.co/products/new-limited-edition-taipan",
+          "variants_in_stock": 2,
+          "variants_total": 2
+        },
+        {
+          "name": "Midnight Super Matte Graftons",
+          "url": "https://everyman.co/products/super-matte-midnight-grafton-pen",
+          "price": {
+            "amount": 64,
+            "currency": "USD"
+          },
+          "product": "Midnight Super Matte Graftons",
+          "product_url": "https://everyman.co/products/super-matte-midnight-grafton-pen",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "New Aegean EDC Duo",
+          "url": "https://everyman.co/products/aegean-bundle",
+          "price": {
+            "amount": 86.4,
+            "currency": "USD"
+          },
+          "product": "New Aegean EDC Duo",
+          "product_url": "https://everyman.co/products/aegean-bundle",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "New Black Super Matte Grafton Duo",
+          "url": "https://everyman.co/products/new-black-super-matte-grafton-duo",
+          "price": {
+            "amount": 102.4,
+            "currency": "USD"
+          },
+          "product": "New Black Super Matte Grafton Duo",
+          "product_url": "https://everyman.co/products/new-black-super-matte-grafton-duo",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "New Crimson EDC Duo",
+          "url": "https://everyman.co/products/crimson-duo",
+          "price": {
+            "amount": 86.4,
+            "currency": "USD"
+          },
+          "product": "New Crimson EDC Duo",
+          "product_url": "https://everyman.co/products/crimson-duo",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "New Midnight Super Matte Grafton Duo",
+          "url": "https://everyman.co/products/new-midnight-super-matte-grafton-duo",
+          "price": {
+            "amount": 102.4,
+            "currency": "USD"
+          },
+          "product": "New Midnight Super Matte Grafton Duo",
+          "product_url": "https://everyman.co/products/new-midnight-super-matte-grafton-duo",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "New Military Super Matte Grafton Duo",
+          "url": "https://everyman.co/products/military-super-matte-grafton-duo",
+          "price": {
+            "amount": 102.4,
+            "currency": "USD"
+          },
+          "product": "New Military Super Matte Grafton Duo",
+          "product_url": "https://everyman.co/products/military-super-matte-grafton-duo",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "New Military Super Matte Graftons",
+          "url": "https://everyman.co/products/super-matte-military-grafton-pen",
+          "price": {
+            "amount": 64,
+            "currency": "USD"
+          },
+          "product": "New Military Super Matte Graftons",
+          "product_url": "https://everyman.co/products/super-matte-military-grafton-pen",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "New Oxblood Super Matte Grafton Duo",
+          "url": "https://everyman.co/products/new-oxblood-super-matte-grafton-duo",
+          "price": {
+            "amount": 102.4,
+            "currency": "USD"
+          },
+          "product": "New Oxblood Super Matte Grafton Duo",
+          "product_url": "https://everyman.co/products/new-oxblood-super-matte-grafton-duo",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "OD Green Grafton EDC Duo",
+          "url": "https://everyman.co/products/od-green-duo",
+          "price": {
+            "amount": 102.4,
+            "currency": "USD"
+          },
+          "product": "OD Green Grafton EDC Duo",
+          "product_url": "https://everyman.co/products/od-green-duo",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "OD Green Super Matte Graftons",
+          "url": "https://everyman.co/products/new-super-matte-od-greens",
+          "price": {
+            "amount": 64,
+            "currency": "USD"
+          },
+          "product": "OD Green Super Matte Graftons",
+          "product_url": "https://everyman.co/products/new-super-matte-od-greens",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Oxblood Super Matte Graftons",
+          "url": "https://everyman.co/products/new-oxblood-super-matte-graftons",
+          "price": {
+            "amount": 64,
+            "currency": "USD"
+          },
+          "product": "Oxblood Super Matte Graftons",
+          "product_url": "https://everyman.co/products/new-oxblood-super-matte-graftons",
+          "variants_in_stock": 2,
+          "variants_total": 2
+        },
+        {
+          "name": "The Original Grafton Pen — Aerospace Aluminum EDC Pen",
+          "url": "https://everyman.co/products/limited-edition-graftons",
+          "price": {
+            "amount": 54,
+            "currency": "USD"
+          },
+          "product": "The Original Grafton Pen — Aerospace Aluminum EDC Pen",
+          "product_url": "https://everyman.co/products/limited-edition-graftons",
+          "variants_in_stock": 8,
+          "variants_total": 8
+        }
+      ]
+    },
+    "baronfig": {
+      "label": "Baronfig",
+      "maker_slug": "baronfig",
+      "retailer": false,
+      "url": "https://baronfig.com/collections/pens-writing",
+      "baselined_at": "2026-12-15T00:46:00.355Z",
+      "short": "BARON",
+      "short_label": "BARON",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 12,
+      "total": 12,
+      "items": [
+        {
+          "name": "Archer Pencil Set",
+          "url": "https://baronfig.com/products/shoparcher",
+          "price": {
+            "amount": 16,
+            "currency": "USD"
+          },
+          "product": "Archer Pencil Set",
+          "product_url": "https://baronfig.com/products/shoparcher",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Atomic Habits Squire Pens",
+          "url": "https://baronfig.com/products/atomic-habits-squire-pens",
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Atomic Habits Squire Pens",
+          "product_url": "https://baronfig.com/products/atomic-habits-squire-pens",
+          "variants_in_stock": 3,
+          "variants_total": 3
+        },
+        {
+          "name": "Draft Writing Squire Pen",
+          "url": "https://baronfig.com/products/draft-writing-squire",
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Draft Writing Squire Pen",
+          "product_url": "https://baronfig.com/products/draft-writing-squire",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Liminal Squire Hex Pen",
+          "url": "https://baronfig.com/products/liminal-squire-hex",
+          "price": {
+            "amount": 95,
+            "currency": "USD"
+          },
+          "product": "Liminal Squire Hex Pen",
+          "product_url": "https://baronfig.com/products/liminal-squire-hex",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Oracle Squire Hex Pen",
+          "url": "https://baronfig.com/products/oracle-squire-pen",
+          "price": {
+            "amount": 95,
+            "currency": "USD"
+          },
+          "product": "Oracle Squire Hex Pen",
+          "product_url": "https://baronfig.com/products/oracle-squire-pen",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Squire Classic Pen",
+          "url": "https://baronfig.com/products/squire",
+          "price": {
+            "amount": 65,
+            "currency": "USD"
+          },
+          "product": "Squire Classic Pen",
+          "product_url": "https://baronfig.com/products/squire",
+          "variants_in_stock": 3,
+          "variants_total": 4
+        },
+        {
+          "name": "Squire Classic Precious Metals Pens",
+          "url": "https://baronfig.com/products/squire-precious-metals",
+          "price": {
+            "amount": 110,
+            "currency": "USD"
+          },
+          "product": "Squire Classic Precious Metals Pens",
+          "product_url": "https://baronfig.com/products/squire-precious-metals",
+          "variants_in_stock": 3,
+          "variants_total": 3
+        },
+        {
+          "name": "Squire Click Ballpoint Pen",
+          "url": "https://baronfig.com/products/squire-click",
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Squire Click Ballpoint Pen",
+          "product_url": "https://baronfig.com/products/squire-click",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Squire Hex Pen",
+          "url": "https://baronfig.com/products/squire-hex-pen",
+          "price": {
+            "amount": 85,
+            "currency": "USD"
+          },
+          "product": "Squire Hex Pen",
+          "product_url": "https://baronfig.com/products/squire-hex-pen",
+          "variants_in_stock": 8,
+          "variants_total": 8
+        },
+        {
+          "name": "Squire Hex Precious Metals Pens",
+          "url": "https://baronfig.com/products/squire-hex-precious-metals-pens",
+          "price": {
+            "amount": 160,
+            "currency": "USD"
+          },
+          "product": "Squire Hex Precious Metals Pens",
+          "product_url": "https://baronfig.com/products/squire-hex-precious-metals-pens",
+          "variants_in_stock": 3,
+          "variants_total": 3
+        },
+        {
+          "name": "Starry Night Squire Hex Pen",
+          "url": "https://baronfig.com/products/starry-night-squire-hex",
+          "price": {
+            "amount": 95,
+            "currency": "USD"
+          },
+          "product": "Starry Night Squire Hex Pen",
+          "product_url": "https://baronfig.com/products/starry-night-squire-hex",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Winnie the Pooh Squire Hex Pen",
+          "url": "https://baronfig.com/products/winnie-the-pooh-squire-hex",
+          "price": {
+            "amount": 95,
+            "currency": "USD"
+          },
+          "product": "Winnie the Pooh Squire Hex Pen",
+          "product_url": "https://baronfig.com/products/winnie-the-pooh-squire-hex",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        }
+      ]
+    },
+    "ajoto": {
+      "label": "AJOTO",
+      "maker_slug": "ajoto",
+      "retailer": false,
+      "url": "https://www.ajoto.com",
+      "baselined_at": "2026-12-15T00:46:00.858Z",
+      "short": "AJOTO",
+      "short_label": "AJOTO",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 4,
+      "total": 61,
+      "items": [
+        {
+          "name": "[SAMPLE SALE] AJOTO 925 Sterling Silver Pen",
+          "url": "https://www.ajoto.com/products/ajoto-925-sterling-silver-pen-sample",
+          "price": {
+            "amount": 975,
+            "currency": "GBP"
+          },
+          "product": "[SAMPLE SALE] AJOTO 925 Sterling Silver Pen",
+          "product_url": "https://www.ajoto.com/products/ajoto-925-sterling-silver-pen-sample",
+          "variants_in_stock": 1,
+          "variants_total": 2
+        },
+        {
+          "name": "AJOTO Pocket Pen",
+          "url": "https://www.ajoto.com/products/pocket-pen",
+          "price": {
+            "amount": 150,
+            "currency": "GBP"
+          },
+          "product": "AJOTO Pocket Pen",
+          "product_url": "https://www.ajoto.com/products/pocket-pen",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Classic Pen - Brass",
+          "url": "https://www.ajoto.com/products/classic-pen-brass",
+          "price": {
+            "amount": 195,
+            "currency": "GBP"
+          },
+          "product": "Classic Pen - Brass",
+          "product_url": "https://www.ajoto.com/products/classic-pen-brass",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Classic Pen - Stainless Steel",
+          "url": "https://www.ajoto.com/products/classic-pen-stainless-steel",
+          "price": {
+            "amount": 195,
+            "currency": "GBP"
+          },
+          "product": "Classic Pen - Stainless Steel",
+          "product_url": "https://www.ajoto.com/products/classic-pen-stainless-steel",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        }
+      ]
+    },
+    "wingback": {
+      "label": "Wingback",
+      "maker_slug": "wingback",
+      "retailer": false,
+      "url": "https://wingback.co.uk/collections/ballpoint-pens",
+      "baselined_at": "2026-12-15T00:46:01.180Z",
+      "short": "WING",
+      "short_label": "WING",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 10,
+      "total": 21,
+      "items": [
+        {
+          "name": "Journeyman Pen - Brass",
+          "url": "https://wingback.co.uk/products/journeyman-pen-brass",
+          "price": {
+            "amount": 310,
+            "currency": "GBP"
+          },
+          "product": "Journeyman Pen - Brass",
+          "product_url": "https://wingback.co.uk/products/journeyman-pen-brass",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Mechanical Pen - Black Steel",
+          "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
+          "price": {
+            "amount": 373,
+            "currency": "GBP"
+          },
+          "product": "Mechanical Pen - Black Steel",
+          "product_url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Mechanical Pen - Brass",
+          "url": "https://wingback.co.uk/products/mechanical-pen-brass",
+          "price": {
+            "amount": 254,
+            "currency": "GBP"
+          },
+          "product": "Mechanical Pen - Brass",
+          "product_url": "https://wingback.co.uk/products/mechanical-pen-brass",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Mechanical Pen - Jet Fuel",
+          "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
+          "price": {
+            "amount": 373,
+            "currency": "GBP"
+          },
+          "product": "Mechanical Pen - Jet Fuel",
+          "product_url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Mechanical Pen - Steel",
+          "url": "https://wingback.co.uk/products/mechanical-pen-steel",
+          "price": {
+            "amount": 254,
+            "currency": "GBP"
+          },
+          "product": "Mechanical Pen - Steel",
+          "product_url": "https://wingback.co.uk/products/mechanical-pen-steel",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Mechanical Pen - Titanium",
+          "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
+          "price": {
+            "amount": 373,
+            "currency": "GBP"
+          },
+          "product": "Mechanical Pen - Titanium",
+          "product_url": "https://wingback.co.uk/products/mechanical-pen-titanium",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Mechanical Pen - World Explorer",
+          "url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
+          "price": {
+            "amount": 326,
+            "currency": "GBP"
+          },
+          "product": "Mechanical Pen - World Explorer",
+          "product_url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
+          "variants_in_stock": 1,
+          "variants_total": 3
+        },
+        {
+          "name": "Pocket Pen - Black Steel",
+          "url": "https://wingback.co.uk/products/pocket-pen-black-steel",
+          "price": {
+            "amount": 278,
+            "currency": "GBP"
+          },
+          "product": "Pocket Pen - Black Steel",
+          "product_url": "https://wingback.co.uk/products/pocket-pen-black-steel",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Pocket Pen - Jet Fuel",
+          "url": "https://wingback.co.uk/products/pocket-pen-jet-fuel",
+          "price": {
+            "amount": 278,
+            "currency": "GBP"
+          },
+          "product": "Pocket Pen - Jet Fuel",
+          "product_url": "https://wingback.co.uk/products/pocket-pen-jet-fuel",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Pocket Pen - Steel",
+          "url": "https://wingback.co.uk/products/pocket-pen-steel",
+          "price": {
+            "amount": 151,
+            "currency": "GBP"
+          },
+          "product": "Pocket Pen - Steel",
+          "product_url": "https://wingback.co.uk/products/pocket-pen-steel",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        }
+      ]
+    },
+    "gravitas": {
+      "label": "Gravitas",
+      "maker_slug": "gravitas",
+      "retailer": false,
+      "url": "https://www.gravitaspens.com/collections/fountain-pen",
+      "baselined_at": "2026-12-15T00:46:01.794Z",
+      "short": "GRAV",
+      "short_label": "GRAV",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 81,
+      "total": 99,
+      "items": [
+        {
+          "name": "Gravitas - Dinkey Aluminium Bronze",
+          "url": "https://www.gravitaspens.com/products/gravitas-dinkey-aluminium-bronze",
+          "price": {
+            "amount": 150,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Dinkey Aluminium Bronze",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-dinkey-aluminium-bronze",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Dinkey Crystallized Titanium",
+          "url": "https://www.gravitaspens.com/products/gravitas-dinkey-crytalized-titanium",
+          "price": {
+            "amount": 220,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Dinkey Crystallized Titanium",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-dinkey-crytalized-titanium",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Dinkey Cupronickel",
+          "url": "https://www.gravitaspens.com/products/gravitas-dinkey-pocket-fountain-pen-cupronickel",
+          "price": {
+            "amount": 90,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Dinkey Cupronickel",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-dinkey-pocket-fountain-pen-cupronickel",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Dinkey Damascus",
+          "url": "https://www.gravitaspens.com/products/gravitas-dinkey-damascus",
+          "price": {
+            "amount": 239,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Dinkey Damascus",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-dinkey-damascus",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Dinkey Mokume Gane",
+          "url": "https://www.gravitaspens.com/products/gravitas-dinkey-mokume-gane",
+          "price": {
+            "amount": 313,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Dinkey Mokume Gane",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-dinkey-mokume-gane",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Dinkey Rainbow Skittle PvD",
+          "url": "https://www.gravitaspens.com/products/gravitas-dinkey-skittle",
+          "price": {
+            "amount": 95,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Dinkey Rainbow Skittle PvD",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-dinkey-skittle",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Dinkey Timascus",
+          "url": "https://www.gravitaspens.com/products/gravitas-dinkey-timascus",
+          "price": {
+            "amount": 277,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Dinkey Timascus",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-dinkey-timascus",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Dinkey Titanium TiSiNx",
+          "url": "https://www.gravitaspens.com/products/gravitas-dinkey-titanium-tisinx-copy",
+          "price": {
+            "amount": 135,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Dinkey Titanium TiSiNx",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-dinkey-titanium-tisinx-copy",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Dinkey Tungsten Machine Finish",
+          "url": "https://www.gravitaspens.com/products/gravitas-dinkey-tungsten-machine-finish",
+          "price": {
+            "amount": 280,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Dinkey Tungsten Machine Finish",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-dinkey-tungsten-machine-finish",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Dinkey Tungsten Polished",
+          "url": "https://www.gravitaspens.com/products/gravitas-dinkey-tungsten-polished",
+          "price": {
+            "amount": 280,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Dinkey Tungsten Polished",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-dinkey-tungsten-polished",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Dinkey Ultem",
+          "url": "https://www.gravitaspens.com/products/gravitas-dinkey-ultem",
+          "price": {
+            "amount": 88,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Dinkey Ultem",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-dinkey-ultem",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry | Raw Brass",
+          "url": "https://www.gravitaspens.com/products/gravitas-new-entry-raw-brass",
+          "price": {
+            "amount": 100,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry | Raw Brass",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-new-entry-raw-brass",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry | Raw Grade 5 Titanium",
+          "url": "https://www.gravitaspens.com/products/gravitas-entry-grade-5-titanium-copy",
+          "price": {
+            "amount": 130,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry | Raw Grade 5 Titanium",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-entry-grade-5-titanium-copy",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry | Raw Stainless Steel",
+          "url": "https://www.gravitaspens.com/products/gravitas-new-entry-raw-stainless-steel",
+          "price": {
+            "amount": 100,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry | Raw Stainless Steel",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-new-entry-raw-stainless-steel",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry | Ultem",
+          "url": "https://www.gravitaspens.com/products/gravitas-entry-ultem",
+          "price": {
+            "amount": 95,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry | Ultem",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-entry-ultem",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry Aluminium | Black",
+          "url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-black",
+          "price": {
+            "amount": 85,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry Aluminium | Black",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-black",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry Aluminium | Blue",
+          "url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-blue",
+          "price": {
+            "amount": 85,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry Aluminium | Blue",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-blue",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry Aluminium | Dark Green",
+          "url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-dark-green",
+          "price": {
+            "amount": 85,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry Aluminium | Dark Green",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-dark-green",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry Aluminium | Pine",
+          "url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-pine",
+          "price": {
+            "amount": 85,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry Aluminium | Pine",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-pine",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry Aluminium | Rainbow Skittle PvD",
+          "url": "https://www.gravitaspens.com/products/gravitas-entry-rainbow-skittles",
+          "price": {
+            "amount": 90,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry Aluminium | Rainbow Skittle PvD",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-entry-rainbow-skittles",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry Aluminium | Red",
+          "url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-red",
+          "price": {
+            "amount": 85,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry Aluminium | Red",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-red",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry Aluminium | Turquoise",
+          "url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-turquoise",
+          "price": {
+            "amount": 85,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry Aluminium | Turquoise",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-turquoise",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Entry Aluminium | Violet",
+          "url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-violet",
+          "price": {
+            "amount": 85,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Entry Aluminium | Violet",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-entry-aluminium-violet",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Flagship | Raw Aluminium Bronze",
+          "url": "https://www.gravitaspens.com/products/gravitas-flagship-aluminium-bronze",
+          "price": {
+            "amount": 180,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship | Raw Aluminium Bronze",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-flagship-aluminium-bronze",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Flagship | Raw Stainless Steel",
+          "url": "https://www.gravitaspens.com/products/gravitas-304-stainless-steel",
+          "price": {
+            "amount": 105,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship | Raw Stainless Steel",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-304-stainless-steel",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Flagship | Stainless steel Black PvD",
+          "url": "https://www.gravitaspens.com/products/gravitas-black-pvd",
+          "price": {
+            "amount": 105,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship | Stainless steel Black PvD",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-black-pvd",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Flagship | Stainless steel Rainbow Skittle PvD",
+          "url": "https://www.gravitaspens.com/products/gravitas-skittles-polished",
+          "price": {
+            "amount": 105,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship | Stainless steel Rainbow Skittle PvD",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-skittles-polished",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Flagship Aluminium Black",
+          "url": "https://www.gravitaspens.com/products/gravitas-flagship-black-new",
+          "price": {
+            "amount": 105,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship Aluminium Black",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-flagship-black-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Flagship Aluminium Blue",
+          "url": "https://www.gravitaspens.com/products/gravitas-flagship-blue-new",
+          "price": {
+            "amount": 105,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship Aluminium Blue",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-flagship-blue-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Flagship Aluminium Dark Olive Grey",
+          "url": "https://www.gravitaspens.com/products/gravitas-flagship-dark-olive-grey-new",
+          "price": {
+            "amount": 105,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship Aluminium Dark Olive Grey",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-flagship-dark-olive-grey-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Flagship Aluminium Pine",
+          "url": "https://www.gravitaspens.com/products/gravitas-flagship-pine-new",
+          "price": {
+            "amount": 105,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship Aluminium Pine",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-flagship-pine-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Flagship Aluminium Pink",
+          "url": "https://www.gravitaspens.com/products/gravitas-flagship-pink-new",
+          "price": {
+            "amount": 105,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship Aluminium Pink",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-flagship-pink-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Flagship Aluminium Red",
+          "url": "https://www.gravitaspens.com/products/gravitas-flagship-red-new",
+          "price": {
+            "amount": 105,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship Aluminium Red",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-flagship-red-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Flagship Aluminium Silver",
+          "url": "https://www.gravitaspens.com/products/gravitas-flagship-silver-new",
+          "price": {
+            "amount": 105,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship Aluminium Silver",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-flagship-silver-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Flagship Aluminium Turquoise",
+          "url": "https://www.gravitaspens.com/products/gravitas-flagship-turquoise-new",
+          "price": {
+            "amount": 105,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Flagship Aluminium Turquoise",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-flagship-turquoise-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Monster Aluminium Black",
+          "url": "https://www.gravitaspens.com/products/gravitas-monster-black",
+          "price": {
+            "amount": 285,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Monster Aluminium Black",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-monster-black",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Monster Aluminium Cherry Velvet",
+          "url": "https://www.gravitaspens.com/products/gravitas-monster-aluminium-cherry-velvet",
+          "price": {
+            "amount": 285,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Monster Aluminium Cherry Velvet",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-monster-aluminium-cherry-velvet",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Monster Aluminium Dark Olive Grey",
+          "url": "https://www.gravitaspens.com/products/gravitas-monster-aluminium-dark-olive-grey",
+          "price": {
+            "amount": 285,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Monster Aluminium Dark Olive Grey",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-monster-aluminium-dark-olive-grey",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Monster Aluminium Festive Green",
+          "url": "https://www.gravitaspens.com/products/gravitas-monster-aluminium-green",
+          "price": {
+            "amount": 285,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Monster Aluminium Festive Green",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-monster-aluminium-green",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Monster Aluminium Festive Red",
+          "url": "https://www.gravitaspens.com/products/gravitas-monster-aluminium-red",
+          "price": {
+            "amount": 285,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Monster Aluminium Festive Red",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-monster-aluminium-red",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Monster Aluminium Orange",
+          "url": "https://www.gravitaspens.com/products/gravitas-monster-aluminium-orange",
+          "price": {
+            "amount": 285,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Monster Aluminium Orange",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-monster-aluminium-orange",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Monster Aluminium Ultem Black",
+          "url": "https://www.gravitaspens.com/products/gravitas-monster-ultem-black-1",
+          "price": {
+            "amount": 315,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Monster Aluminium Ultem Black",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-monster-ultem-black-1",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Monster Aluminium Ultem Red",
+          "url": "https://www.gravitaspens.com/products/gravitas-monster-ultem-red",
+          "price": {
+            "amount": 315,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Monster Aluminium Ultem Red",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-monster-ultem-red",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Monster Grade 5 Titanium Machine Finish",
+          "url": "https://www.gravitaspens.com/products/grade-monster-grade-5-titanium-machine-finish",
+          "price": {
+            "amount": 390,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Monster Grade 5 Titanium Machine Finish",
+          "product_url": "https://www.gravitaspens.com/products/grade-monster-grade-5-titanium-machine-finish",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Monster Grade 5 Titanium Stone Washed",
+          "url": "https://www.gravitaspens.com/products/grade-monster-grade-5-titanium-matte",
+          "price": {
+            "amount": 390,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Monster Grade 5 Titanium Stone Washed",
+          "product_url": "https://www.gravitaspens.com/products/grade-monster-grade-5-titanium-matte",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Monster Grade 5 Titanium TiSiNx",
+          "url": "https://www.gravitaspens.com/products/grade-monster-grade-5-titanium-tisinx",
+          "price": {
+            "amount": 375,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Monster Grade 5 Titanium TiSiNx",
+          "product_url": "https://www.gravitaspens.com/products/grade-monster-grade-5-titanium-tisinx",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Piston Carbon Black",
+          "url": "https://www.gravitaspens.com/products/gravitas-piston-pultruded-carbon-fiber",
+          "price": {
+            "amount": 350,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Piston Carbon Black",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-piston-pultruded-carbon-fiber",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Aluminium Black",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-black-new-copy",
+          "price": {
+            "amount": 110,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Aluminium Black",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-black-new-copy",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Aluminium Blue",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-blue-new",
+          "price": {
+            "amount": 110,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Aluminium Blue",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-blue-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Aluminium Cherry Velvet",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-velvet-new",
+          "price": {
+            "amount": 110,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Aluminium Cherry Velvet",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-velvet-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Aluminium Dark Olive Grey",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-dark-olive-grey-new-copy",
+          "price": {
+            "amount": 110,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Aluminium Dark Olive Grey",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-dark-olive-grey-new-copy",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Aluminium Pine",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-pine-new",
+          "price": {
+            "amount": 110,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Aluminium Pine",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-pine-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Aluminium Purple",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-purple-new",
+          "price": {
+            "amount": 110,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Aluminium Purple",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-purple-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Aluminium Red",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-red-new-copy",
+          "price": {
+            "amount": 110,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Aluminium Red",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-red-new-copy",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Aluminium Spooky Orange",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-aluminium-spooky-orange",
+          "price": {
+            "amount": 85,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Aluminium Spooky Orange",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-aluminium-spooky-orange",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Crystalized Titanium",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-crystalized-titanium",
+          "price": {
+            "amount": 260,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Crystalized Titanium",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-crystalized-titanium",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Full White Delrin",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-fountain-pen-full-white-delrin",
+          "price": {
+            "amount": 85,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Full White Delrin",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-fountain-pen-full-white-delrin",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Grade 5 Titanium Rainbow Skittle PVD",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-grade-5-titanium-rainbow-pvd",
+          "price": {
+            "amount": 135,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Grade 5 Titanium Rainbow Skittle PVD",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-grade-5-titanium-rainbow-pvd",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Pocket Pultruded Carbon Fiber | Eyedropper |",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-pultruded-carbon-fiber-eyedropper",
+          "price": {
+            "amount": 160,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Pultruded Carbon Fiber | Eyedropper |",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-pultruded-carbon-fiber-eyedropper",
+          "variants_in_stock": 2,
+          "variants_total": 3
+        },
+        {
+          "name": "Gravitas - Pocket Raw Brass",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-brass-new",
+          "price": {
+            "amount": 110,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Raw Brass",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-brass-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Raw Copper",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-copper-new",
+          "price": {
+            "amount": 120,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Raw Copper",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-copper-new",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Raw Grade 5 Titanium",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-fountain-pen-grade-5-titanium",
+          "price": {
+            "amount": 125,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Raw Grade 5 Titanium",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-fountain-pen-grade-5-titanium",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Pocket Raw Grade 5 Titanium TiSiNx",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-grade-5-titanium-tisinx-fountain-pen",
+          "price": {
+            "amount": 145,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Raw Grade 5 Titanium TiSiNx",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-grade-5-titanium-tisinx-fountain-pen",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Pocket Raw Stainless Steel",
+          "url": "https://www.gravitaspens.com/products/gravitas-new-stainless-steel-pocket-pen",
+          "price": {
+            "amount": 110,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Raw Stainless Steel",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-new-stainless-steel-pocket-pen",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Pocket Ultem",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-dropper-fountain-pen-ultem",
+          "price": {
+            "amount": 100,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Ultem",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-dropper-fountain-pen-ultem",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Pocket Zirconium Stone Washed",
+          "url": "https://www.gravitaspens.com/products/gravitas-pocket-zirconium-stone-washed",
+          "price": {
+            "amount": 230,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Pocket Zirconium Stone Washed",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-pocket-zirconium-stone-washed",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Quark | Grade 5 Titanium",
+          "url": "https://www.gravitaspens.com/products/gravitas-quark-grade-5-titanium-new",
+          "price": {
+            "amount": 85,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Quark | Grade 5 Titanium",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-quark-grade-5-titanium-new",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Quark | Orange",
+          "url": "https://www.gravitaspens.com/products/gravitas-quark-orange",
+          "price": {
+            "amount": 65,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Quark | Orange",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-quark-orange",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Quark | Shamrock Green",
+          "url": "https://www.gravitaspens.com/products/gravitas-quark-green",
+          "price": {
+            "amount": 65,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Quark | Shamrock Green",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-quark-green",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Quark | Ultem",
+          "url": "https://www.gravitaspens.com/products/gravitas-quark-ultem-new",
+          "price": {
+            "amount": 70,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Quark | Ultem",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-quark-ultem-new",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Quark | Zirconium Stone Washed",
+          "url": "https://www.gravitaspens.com/products/gravitas-quark-pocket-fountain-pen-zirconium-stone-washed",
+          "price": {
+            "amount": 125,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Quark | Zirconium Stone Washed",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-quark-pocket-fountain-pen-zirconium-stone-washed",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Sentry Aluminium Black",
+          "url": "https://www.gravitaspens.com/products/gravitas-sentry-black-aluminium",
+          "price": {
+            "amount": 115,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Sentry Aluminium Black",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-sentry-black-aluminium",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Sentry Raw Brass",
+          "url": "https://www.gravitaspens.com/products/gravitas-sentry-raw-brass",
+          "price": {
+            "amount": 115,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Sentry Raw Brass",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-sentry-raw-brass",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Sentry Raw Grade 5 Titanium",
+          "url": "https://www.gravitaspens.com/products/gravitas-sentry-raw-titanium",
+          "price": {
+            "amount": 140,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Sentry Raw Grade 5 Titanium",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-sentry-raw-titanium",
+          "variants_in_stock": 4,
+          "variants_total": 5
+        },
+        {
+          "name": "Gravitas - Sentry Raw Grade 5 Titanium TiSiNx",
+          "url": "https://www.gravitaspens.com/products/gravitas-sentry-raw-grade-5-titanium-titanium-tisinx",
+          "price": {
+            "amount": 165,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Sentry Raw Grade 5 Titanium TiSiNx",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-sentry-raw-grade-5-titanium-titanium-tisinx",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Sentry Raw Stainless Steel",
+          "url": "https://www.gravitaspens.com/products/gravitas-sentry-raw-stainless-steel",
+          "price": {
+            "amount": 115,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Sentry Raw Stainless Steel",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-sentry-raw-stainless-steel",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Sentry Ultem",
+          "url": "https://www.gravitaspens.com/products/gravitas-sentry-fountain-pen-ultem",
+          "price": {
+            "amount": 100,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Sentry Ultem",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-sentry-fountain-pen-ultem",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Ultemate Vac ULTEM",
+          "url": "https://www.gravitaspens.com/products/gravitas-ultemate-vac",
+          "price": {
+            "amount": 140,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Ultemate Vac ULTEM",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-ultemate-vac",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Vac 2.0 Aluminium Black",
+          "url": "https://www.gravitaspens.com/products/gravitas-vac-2-0-aluminium-black",
+          "price": {
+            "amount": 195,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Vac 2.0 Aluminium Black",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-vac-2-0-aluminium-black",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Vac 2.0 Titanium Machine Finish",
+          "url": "https://www.gravitaspens.com/products/gravitas-vac-2-0-titanium-machined-finish",
+          "price": {
+            "amount": 260,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Vac 2.0 Titanium Machine Finish",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-vac-2-0-titanium-machined-finish",
+          "variants_in_stock": 4,
+          "variants_total": 4
+        },
+        {
+          "name": "Gravitas - Vac 2.0 Titanium Stone Washed",
+          "url": "https://www.gravitaspens.com/products/gravitas-vac-2-0-titanium-stone-washed",
+          "price": {
+            "amount": 260,
+            "currency": "EUR"
+          },
+          "product": "Gravitas - Vac 2.0 Titanium Stone Washed",
+          "product_url": "https://www.gravitaspens.com/products/gravitas-vac-2-0-titanium-stone-washed",
+          "variants_in_stock": 3,
+          "variants_total": 4
+        }
+      ]
+    },
+    "namisu": {
+      "label": "Namisu",
+      "maker_slug": "namisu",
+      "retailer": false,
+      "url": "https://www.namisu.com",
+      "baselined_at": "2026-12-15T00:46:02.366Z",
+      "short": "NAMISU",
+      "short_label": "NAMISU",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 14,
+      "total": 19,
+      "items": [
+        {
+          "name": "Ixion Pocket Aluminium",
+          "url": "https://www.namisu.com/products/ixion-pocket-aluminium",
+          "price": {
+            "amount": 40,
+            "currency": "GBP"
+          },
+          "product": "Ixion Pocket Aluminium",
+          "product_url": "https://www.namisu.com/products/ixion-pocket-aluminium",
+          "variants_in_stock": 11,
+          "variants_total": 12
+        },
+        {
+          "name": "Ixion Pocket Aluminium Ballpoint",
+          "url": "https://www.namisu.com/products/ixion-pocket-aluminium-ballpoint",
+          "price": {
+            "amount": 40,
+            "currency": "GBP"
+          },
+          "product": "Ixion Pocket Aluminium Ballpoint",
+          "product_url": "https://www.namisu.com/products/ixion-pocket-aluminium-ballpoint",
+          "variants_in_stock": 3,
+          "variants_total": 3
+        },
+        {
+          "name": "Ixion Pocket Titanium",
+          "url": "https://www.namisu.com/products/ixion-pocket-titanium",
+          "price": {
+            "amount": 83,
+            "currency": "GBP"
+          },
+          "product": "Ixion Pocket Titanium",
+          "product_url": "https://www.namisu.com/products/ixion-pocket-titanium",
+          "variants_in_stock": 8,
+          "variants_total": 8
+        },
+        {
+          "name": "Ixion Pocket Titanium Ballpoint",
+          "url": "https://www.namisu.com/products/ixion-pocket-titanium-ballpoint",
+          "price": {
+            "amount": 83,
+            "currency": "GBP"
+          },
+          "product": "Ixion Pocket Titanium Ballpoint",
+          "product_url": "https://www.namisu.com/products/ixion-pocket-titanium-ballpoint",
+          "variants_in_stock": 2,
+          "variants_total": 2
+        },
+        {
+          "name": "N2 Al & Steel",
+          "url": "https://www.namisu.com/products/n2-al-steel",
+          "price": {
+            "amount": 66,
+            "currency": "GBP"
+          },
+          "product": "N2 Al & Steel",
+          "product_url": "https://www.namisu.com/products/n2-al-steel",
+          "variants_in_stock": 9,
+          "variants_total": 12
+        },
+        {
+          "name": "N2 Titanium",
+          "url": "https://www.namisu.com/products/n2-ti",
+          "price": {
+            "amount": 84,
+            "currency": "GBP"
+          },
+          "product": "N2 Titanium",
+          "product_url": "https://www.namisu.com/products/n2-ti",
+          "variants_in_stock": 3,
+          "variants_total": 3
+        },
+        {
+          "name": "N2 Titanium - Rollerball",
+          "url": "https://www.namisu.com/products/n2-rollerball",
+          "price": {
+            "amount": 84,
+            "currency": "GBP"
+          },
+          "product": "N2 Titanium - Rollerball",
+          "product_url": "https://www.namisu.com/products/n2-rollerball",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Nova Pocket Titanium",
+          "url": "https://www.namisu.com/products/nova-pocket-fountain-pen",
+          "price": {
+            "amount": 84,
+            "currency": "GBP"
+          },
+          "product": "Nova Pocket Titanium",
+          "product_url": "https://www.namisu.com/products/nova-pocket-fountain-pen",
+          "variants_in_stock": 3,
+          "variants_total": 3
+        },
+        {
+          "name": "Nova Pocket Titanium Ballpoint",
+          "url": "https://www.namisu.com/products/nova-pocket-titanium-ballpoint",
+          "price": {
+            "amount": 84,
+            "currency": "GBP"
+          },
+          "product": "Nova Pocket Titanium Ballpoint",
+          "product_url": "https://www.namisu.com/products/nova-pocket-titanium-ballpoint",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Nova Pocket Ultem",
+          "url": "https://www.namisu.com/products/nova-pocket-ultem",
+          "price": {
+            "amount": 77,
+            "currency": "GBP"
+          },
+          "product": "Nova Pocket Ultem",
+          "product_url": "https://www.namisu.com/products/nova-pocket-ultem",
+          "variants_in_stock": 2,
+          "variants_total": 4
+        },
+        {
+          "name": "Nova Titanium Beadblasted",
+          "url": "https://www.namisu.com/products/nova-titanium-beadblasted",
+          "price": {
+            "amount": 88,
+            "currency": "GBP"
+          },
+          "product": "Nova Titanium Beadblasted",
+          "product_url": "https://www.namisu.com/products/nova-titanium-beadblasted",
+          "variants_in_stock": 3,
+          "variants_total": 3
+        },
+        {
+          "name": "Nova Titanium with Clip",
+          "url": "https://www.namisu.com/products/nova-titanium-with-clip",
+          "price": {
+            "amount": 105,
+            "currency": "GBP"
+          },
+          "product": "Nova Titanium with Clip",
+          "product_url": "https://www.namisu.com/products/nova-titanium-with-clip",
+          "variants_in_stock": 1,
+          "variants_total": 4
+        },
+        {
+          "name": "Pulsar Aluminium",
+          "url": "https://www.namisu.com/products/pulsar-aluminium",
+          "price": {
+            "amount": 59,
+            "currency": "GBP"
+          },
+          "product": "Pulsar Aluminium",
+          "product_url": "https://www.namisu.com/products/pulsar-aluminium",
+          "variants_in_stock": 1,
+          "variants_total": 3
+        },
+        {
+          "name": "Pulsar Polycarbonate",
+          "url": "https://www.namisu.com/products/pulsar-polycarbonate-petrol",
+          "price": {
+            "amount": 64,
+            "currency": "GBP"
+          },
+          "product": "Pulsar Polycarbonate",
+          "product_url": "https://www.namisu.com/products/pulsar-polycarbonate-petrol",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        }
+      ]
+    },
+    "thorn-mill": {
+      "label": "Thorn Mill",
+      "maker_slug": "thorn-mill",
+      "retailer": false,
+      "url": "https://thornmill.com",
+      "baselined_at": "2026-12-15T00:46:02.866Z",
+      "short": "THORN",
+      "short_label": "THORN",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 18,
+      "total": 18,
+      "items": [
+        {
+          "name": "Fecr – Bakır ve Pirinç Tükenmez Kalem",
+          "url": "https://thornmill.com/products/fecr-ballpoint-tkenmez-kalem",
+          "price": {
+            "amount": 7500,
+            "currency": "TRY"
+          },
+          "product": "Fecr – Bakır ve Pirinç Tükenmez Kalem",
+          "product_url": "https://thornmill.com/products/fecr-ballpoint-tkenmez-kalem"
+        },
+        {
+          "name": "RADIN – Alüminyum Tükenmez Kalem",
+          "url": "https://thornmill.com/products/radin-alminyum-gvde-ballpoint-tkenmez-kalem",
+          "price": {
+            "amount": 7500,
+            "currency": "TRY"
+          },
+          "product": "RADIN – Alüminyum Tükenmez Kalem",
+          "product_url": "https://thornmill.com/products/radin-alminyum-gvde-ballpoint-tkenmez-kalem"
+        },
+        {
+          "name": "RADIN – Pirinç Tükenmez Kalem",
+          "url": "https://thornmill.com/products/radin-pirin-gvde-ballpoint-tkenmez-kalem",
+          "price": {
+            "amount": 7500,
+            "currency": "TRY"
+          },
+          "product": "RADIN – Pirinç Tükenmez Kalem",
+          "product_url": "https://thornmill.com/products/radin-pirin-gvde-ballpoint-tkenmez-kalem"
+        },
+        {
+          "name": "RADIN – Titanyum Tükenmez Kalem",
+          "url": "https://thornmill.com/products/radin-titanyum-kalem",
+          "price": {
+            "amount": 10900,
+            "currency": "TRY"
+          },
+          "product": "RADIN – Titanyum Tükenmez Kalem",
+          "product_url": "https://thornmill.com/products/radin-titanyum-kalem"
+        },
+        {
+          "name": "RADIN G2 – Alüminyum Tükenmez Kalem, Parker G2 Uyumlu",
+          "url": "https://thornmill.com/products/radin-g2-aluminyum-tukenmez-kalem",
+          "price": {
+            "amount": 7500,
+            "currency": "TRY"
+          },
+          "product": "RADIN G2 – Alüminyum Tükenmez Kalem, Parker G2 Uyumlu",
+          "product_url": "https://thornmill.com/products/radin-g2-aluminyum-tukenmez-kalem"
+        },
+        {
+          "name": "RADIN G2 – Pirinç Tükenmez Kalem, Parker G2 Uyumlu",
+          "url": "https://thornmill.com/products/radin-brass-g2-tukenmez-kalem",
+          "price": {
+            "amount": 7500,
+            "currency": "TRY"
+          },
+          "product": "RADIN G2 – Pirinç Tükenmez Kalem, Parker G2 Uyumlu",
+          "product_url": "https://thornmill.com/products/radin-brass-g2-tukenmez-kalem"
+        },
+        {
+          "name": "RADIN G2 – Titanyum Tükenmez Kalem, Parker G2 Uyumlu",
+          "url": "https://thornmill.com/products/radin-titanyum-g2-tukenmez-kalem",
+          "price": {
+            "amount": 10900,
+            "currency": "TRY"
+          },
+          "product": "RADIN G2 – Titanyum Tükenmez Kalem, Parker G2 Uyumlu",
+          "product_url": "https://thornmill.com/products/radin-titanyum-g2-tukenmez-kalem"
+        },
+        {
+          "name": "RADIN G2 Çift Pencere – Pirinç Tükenmez Kalem, Bakır Aktüatör",
+          "url": "https://thornmill.com/products/radin-g2-cift-pencere-pirinc-bakir",
+          "price": {
+            "amount": 8500,
+            "currency": "TRY"
+          },
+          "product": "RADIN G2 Çift Pencere – Pirinç Tükenmez Kalem, Bakır Aktüatör",
+          "product_url": "https://thornmill.com/products/radin-g2-cift-pencere-pirinc-bakir"
+        },
+        {
+          "name": "TERN – Anodize Titanyum Cep Dolma Kalemi",
+          "url": "https://thornmill.com/products/tern-anodize-titanyum-cep-tipi-dolma-kalem",
+          "price": {
+            "amount": 16900,
+            "currency": "TRY"
+          },
+          "product": "TERN – Anodize Titanyum Cep Dolma Kalemi",
+          "product_url": "https://thornmill.com/products/tern-anodize-titanyum-cep-tipi-dolma-kalem"
+        },
+        {
+          "name": "TERN – Pirinç Cep Dolma Kalemi",
+          "url": "https://thornmill.com/products/tern-pirinc-cep-dolma-kalemi",
+          "price": {
+            "amount": 8900,
+            "currency": "TRY"
+          },
+          "product": "TERN – Pirinç Cep Dolma Kalemi",
+          "product_url": "https://thornmill.com/products/tern-pirinc-cep-dolma-kalemi"
+        },
+        {
+          "name": "TERN – Titanyum Cep Dolma Kalemi",
+          "url": "https://thornmill.com/products/tern-titanyum-cep-tipi-dolma-kalem",
+          "price": {
+            "amount": 14900,
+            "currency": "TRY"
+          },
+          "product": "TERN – Titanyum Cep Dolma Kalemi",
+          "product_url": "https://thornmill.com/products/tern-titanyum-cep-tipi-dolma-kalem"
+        },
+        {
+          "name": "TERN Hammered – El Dövmesi Pirinç Cep Dolma Kalemi",
+          "url": "https://thornmill.com/products/tern-hammered-pirinc-cep-dolma-kalemi",
+          "price": {
+            "amount": 10400,
+            "currency": "TRY"
+          },
+          "product": "TERN Hammered – El Dövmesi Pirinç Cep Dolma Kalemi",
+          "product_url": "https://thornmill.com/products/tern-hammered-pirinc-cep-dolma-kalemi"
+        },
+        {
+          "name": "Verde – Abanoz ve Pirinç Dolma Kalem",
+          "url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-abanoz-kapak",
+          "price": {
+            "amount": 10900,
+            "currency": "TRY"
+          },
+          "product": "Verde – Abanoz ve Pirinç Dolma Kalem",
+          "product_url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-abanoz-kapak"
+        },
+        {
+          "name": "Verde – Ceviz ve Pirinç Dolma Kalem",
+          "url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-ceviz-kapak",
+          "price": {
+            "amount": 10900,
+            "currency": "TRY"
+          },
+          "product": "Verde – Ceviz ve Pirinç Dolma Kalem",
+          "product_url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-ceviz-kapak"
+        },
+        {
+          "name": "Verde – Gül Ağacı ve Pirinç Dolma Kalem",
+          "url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-gl-aac-kapak",
+          "price": {
+            "amount": 10900,
+            "currency": "TRY"
+          },
+          "product": "Verde – Gül Ağacı ve Pirinç Dolma Kalem",
+          "product_url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-gl-aac-kapak"
+        },
+        {
+          "name": "Verde – Mor Gül Ağacı ve Pirinç Dolma Kalem",
+          "url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-mor-gl-kapak",
+          "price": {
+            "amount": 10900,
+            "currency": "TRY"
+          },
+          "product": "Verde – Mor Gül Ağacı ve Pirinç Dolma Kalem",
+          "product_url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-mor-gl-kapak"
+        },
+        {
+          "name": "Verde – Padauk ve Pirinç Dolma Kalem",
+          "url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-padauk-aac-kapak",
+          "price": {
+            "amount": 10900,
+            "currency": "TRY"
+          },
+          "product": "Verde – Padauk ve Pirinç Dolma Kalem",
+          "product_url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-padauk-aac-kapak"
+        },
+        {
+          "name": "Verde – Yeşil Akçaağaç ve Pirinç Dolma Kalem",
+          "url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-yeil-akaaa-kapak",
+          "price": {
+            "amount": 10900,
+            "currency": "TRY"
+          },
+          "product": "Verde – Yeşil Akçaağaç ve Pirinç Dolma Kalem",
+          "product_url": "https://thornmill.com/products/verde-el-yapm-dolma-kalem-yeil-akaaa-kapak"
+        }
+      ]
+    },
+    "arno-bernard-pens": {
+      "label": "Arno Bernard Pens",
+      "maker_slug": "arno-bernard-pens",
+      "retailer": false,
+      "url": "https://arnobernardpens.com",
+      "baselined_at": "2026-12-15T00:46:03.105Z",
+      "short": "ARNO",
+      "short_label": "ARNO",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 1,
+      "total": 1,
+      "items": [
+        {
+          "name": "Assegai Bolt Action Titanium Pen",
+          "url": "https://arnobernardpens.com/products/assegai-bolt-action-pen",
+          "price": {
+            "amount": 3149,
+            "currency": "ZAR"
+          },
+          "product": "Assegai Bolt Action Titanium Pen",
+          "product_url": "https://arnobernardpens.com/products/assegai-bolt-action-pen",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        }
+      ]
     },
     "monkey-edge": {
       "label": "Monkey Edge",
@@ -27262,6 +29446,675 @@
           "product": "Full-Size Assegai Bolt Action Titanium Pen",
           "product_url": "https://www.africansportingcreations.com/full-size-assegai-bolt-action-titanium-pen.html",
           "maker": "arno-bernard-pens"
+        }
+      ]
+    },
+    "tripleaughtdesign": {
+      "label": "Triple Aught Design",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://tripleaughtdesign.com/collections/writing-instruments",
+      "baselined_at": "2026-12-15T00:47:12.269Z",
+      "short": "TAD",
+      "short_label": "TAD",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 4,
+      "total": 24,
+      "items": [
+        {
+          "name": "NT Pen & Pencil Set Topo TAD Edition – Black",
+          "url": "https://tripleaughtdesign.com/products/nt-pen-pencil-set-topo-tad-edition",
+          "price": {
+            "amount": 795,
+            "currency": "USD"
+          },
+          "product": "NT Pen & Pencil Set Topo TAD Edition",
+          "product_url": "https://tripleaughtdesign.com/products/nt-pen-pencil-set-topo-tad-edition",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "NT Ti Clicker TB360 Topo TAD Edition – Stonewash",
+          "url": "https://tripleaughtdesign.com/products/nt-ti-clicker-tb360-topo-tad-edition",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "NT Ti Clicker TB360 Topo TAD Edition",
+          "product_url": "https://tripleaughtdesign.com/products/nt-ti-clicker-tb360-topo-tad-edition",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiButton Pen RH SL Topo TAD Edition – Midnight Bronze",
+          "url": "https://tripleaughtdesign.com/products/tibutton-pen-rh-sl-topo-tad-edition",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "TiButton Pen RH SL Topo TAD Edition",
+          "product_url": "https://tripleaughtdesign.com/products/tibutton-pen-rh-sl-topo-tad-edition",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "TiClicker Topo TAD Edition – Blue",
+          "url": "https://tripleaughtdesign.com/products/ticlicker-topo-tad-edition",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "TiClicker Topo TAD Edition",
+          "product_url": "https://tripleaughtdesign.com/products/ticlicker-topo-tad-edition",
+          "maker": "nottingham-tactical"
+        }
+      ]
+    },
+    "northwestknives": {
+      "label": "Northwest Knives",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://northwestknives.com/collections/pens-pencils",
+      "baselined_at": "2026-12-15T00:47:12.599Z",
+      "short": "NWK",
+      "short_label": "NWK",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 51,
+      "total": 65,
+      "items": [
+        {
+          "name": "Nottingham Tactical Custom TiButton DarkTi - Double Lock Pen - Right Hand - Parker - Partially Digital - Fully Build",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-darkti-double-lock-pen-right-hand-parker-partially-digital-fully-build",
+          "price": {
+            "amount": 1760,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton DarkTi - Double Lock Pen - Right Hand - Parker - Partially Digital - Fully Build",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-darkti-double-lock-pen-right-hand-parker-partially-digital-fully-build",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - FDE & Black Distressed Cerakote - Marksman",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-fde-black-distressed-cerakote-marksman",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - FDE & Black Distressed Cerakote - Marksman",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-fde-black-distressed-cerakote-marksman",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Green & Black Distressed Cerakote - Full Digital",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-green-black-distressed-cerakote-full-digital",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Green & Black Distressed Cerakote - Full Digital",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-green-black-distressed-cerakote-full-digital",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Honey Badger FDE & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-honey-badger-fde-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Honey Badger FDE & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-honey-badger-fde-black-cerakote",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Flat Dark Earth & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-rip-flat-dark-earth-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Flat Dark Earth & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-rip-flat-dark-earth-black-cerakote",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Green & Black Distressed Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-rip-green-black-distressed-cerakote",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Green & Black Distressed Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-rip-green-black-distressed-cerakote",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Standard Midnight Bronze Cerakote & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-standard-midnight-bronze-cerakote-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Standard Midnight Bronze Cerakote & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-standard-midnight-bronze-cerakote-black-cerakote",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - White & Black Distressed Cerakote - Straight Flute with Dots",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-white-black-distressed-cerakote-straight-flute-with-dots",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - White & Black Distressed Cerakote - Straight Flute with Dots",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-white-black-distressed-cerakote-straight-flute-with-dots",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Copper Patina Cerakote Spiral Flute with Dots 250th Edition",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-copper-patina-cerakote-spiral-flute-with-dots-250th-edition",
+          "price": {
+            "amount": 445,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Copper Patina Cerakote Spiral Flute with Dots 250th Edition",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-copper-patina-cerakote-spiral-flute-with-dots-250th-edition",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Honey Badger FDE & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-fde-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Honey Badger FDE & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-fde-black-cerakote",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Flat Dark Earth & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-rip-flat-dark-earth-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Flat Dark Earth & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-rip-flat-dark-earth-black-cerakote",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Green & Black Distressed Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-rip-green-black-distressed-cerakote",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Green & Black Distressed Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-rip-green-black-distressed-cerakote",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Standard Midnight Bronze & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-standard-midnight-bronze-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Standard Midnight Bronze & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-standard-midnight-bronze-black-cerakote",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - White & Black Distressed Cerakote - Straight Flute with Dots",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-white-black-distressed-cerakote-straight-flute-with-dots",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - White & Black Distressed Cerakote - Straight Flute with Dots",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-white-black-distressed-cerakote-straight-flute-with-dots",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen #655 - Right Hand - Parker - Zirconium - Full Carved Machined Clip - Oil Slick Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-zirconium-full-carved-machined-clip-oil-slick-finish",
+          "price": {
+            "amount": 1085,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen #655 - Right Hand - Parker - Zirconium - Full Carved Machined Clip - Oil Slick Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-zirconium-full-carved-machined-clip-oil-slick-finish",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Leadslinger 7MM - Old School Standard Tumbled Brass",
+          "url": "https://northwestknives.com/products/nottingham-tactical-leadslinger-7mm-old-school-standard-tumbled-brass",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Leadslinger 7MM - Old School Standard Tumbled Brass",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-leadslinger-7mm-old-school-standard-tumbled-brass",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - G2 Full Size - Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-g2-full-size-tumbled",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - G2 Full Size - Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-g2-full-size-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - Parker - Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-parker-tumbled",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - Parker - Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-parker-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TB360 Single Lock Pen - Right Hand - Parker - Tumbled Partially Digital",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tb360-single-lock-pen-right-hand-parker-tumbled-partially-digital",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TB360 Single Lock Pen - Right Hand - Parker - Tumbled Partially Digital",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-single-lock-pen-right-hand-parker-tumbled-partially-digital",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Satin Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-satin-finish",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Satin Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-satin-finish",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Blasted Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-blasted-tumbled",
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Blasted Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-blasted-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-tumbled",
+          "price": {
+            "amount": 270,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Trifecta Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-trifecta-tumbled",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Trifecta Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-trifecta-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Matte Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-matte-finish",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Matte Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-matte-finish",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Full Digital Blasted Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-full-digital-blasted-tumbled",
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Full Digital Blasted Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-full-digital-blasted-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Honey Badger Blackened Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-blackened-tumbled",
+          "price": {
+            "amount": 320,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Honey Badger Blackened Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-blackened-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Partially Digital Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-partially-digital-tumbled",
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Partially Digital Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-partially-digital-tumbled",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Tactile Turn  Switch Short Pen - Titanium Handle / Stainless Steel Clip",
+          "url": "https://northwestknives.com/products/tactile-turn-switch-short-pen-titanium-handle-titanium-clip",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn  Switch Short Pen - Titanium Handle / Stainless Steel Clip",
+          "product_url": "https://northwestknives.com/products/tactile-turn-switch-short-pen-titanium-handle-titanium-clip",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Anso Standard Pen - Brass Handle / Milled Titanium Clip",
+          "url": "https://northwestknives.com/products/tactile-turn-anso-standard-pen-brass-handle-milled-titanium-clip",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Anso Standard Pen - Brass Handle / Milled Titanium Clip",
+          "product_url": "https://northwestknives.com/products/tactile-turn-anso-standard-pen-brass-handle-milled-titanium-clip",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Black)",
+          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-black",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Black)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-black",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Red)",
+          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-red",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Red)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-red",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Yellow)",
+          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-yellow",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Yellow)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-yellow",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen - ALL STAR 2025 Seasonal Release",
+          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-all-star-2025-seasonal-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen - ALL STAR 2025 Seasonal Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-all-star-2025-seasonal-release",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Mini Bolt Action Pen - ALL STAR Seasonal 2025 Release",
+          "url": "https://northwestknives.com/products/tactile-turn-mini-bolt-action-pen-all-star-seasonal-2025-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Mini Bolt Action Pen - ALL STAR Seasonal 2025 Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-mini-bolt-action-pen-all-star-seasonal-2025-release",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Short Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
+          "url": "https://northwestknives.com/products/tactile-turn-short-bolt-action-pen-roswell-seasonal-edition-2026-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Short Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-short-bolt-action-pen-roswell-seasonal-edition-2026-release",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Side Click Standard Pen - Off Grid 2026 Seasonal Release",
+          "url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-off-grid-2026-seasonal-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Standard Pen - Off Grid 2026 Seasonal Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-off-grid-2026-seasonal-release",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Side Click Standard Pen - Stonewashed Titanium Handle / Titanium Clip",
+          "url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-stonewashed-titanium-handle-titanium-clip",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Standard Pen - Stonewashed Titanium Handle / Titanium Clip",
+          "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-stonewashed-titanium-handle-titanium-clip",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Side Click Standard Pen Limited Edition - Camo Grey",
+          "url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-limited-edition-camo-grey",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Standard Pen Limited Edition - Camo Grey",
+          "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-limited-edition-camo-grey",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Black)",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Black)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Blue)",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-blue",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Blue)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-blue",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Red)",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-red",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Red)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-red",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Yellow)",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-yellow",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Yellow)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-yellow",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - ALL STAR Seasonal 2025 Release",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-all-star-seasonal-2025-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - ALL STAR Seasonal 2025 Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-all-star-seasonal-2025-release",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-roswell-seasonal-edition-2026-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-roswell-seasonal-edition-2026-release",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Desert",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-desert",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Desert",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-desert",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Grey",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-grey",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Grey",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-grey",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Space",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-space",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Space",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-space",
+          "maker": "tactile-turn"
+        }
+      ]
+    },
+    "southernblades": {
+      "label": "Southern Blades",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://southernblades.com/collections/blackside-customs",
+      "baselined_at": "2026-12-15T00:47:12.940Z",
+      "short": "SB",
+      "short_label": "SB",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 2,
+      "total": 18,
+      "items": [
+        {
+          "name": "Blackside Customs Pen Titanium Matte Finish",
+          "url": "https://southernblades.com/products/blackside-customs-pen-titanium-matte-finish",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen Titanium Matte Finish",
+          "product_url": "https://southernblades.com/products/blackside-customs-pen-titanium-matte-finish",
+          "maker": "blackside-customs"
+        },
+        {
+          "name": "Blackside Customs Pen Titanium Polished Finish",
+          "url": "https://southernblades.com/products/blackside-customs-pen-titanium-polished-finish",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen Titanium Polished Finish",
+          "product_url": "https://southernblades.com/products/blackside-customs-pen-titanium-polished-finish",
+          "maker": "blackside-customs"
         }
       ]
     }
