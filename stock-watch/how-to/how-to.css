@@ -1,0 +1,201 @@
+/* Stock Watch alerts how-to page.
+   Uses only the site theme variables, so every theme and dark mode works. */
+
+/* Intro paragraph */
+.ht-lead {
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Highlighted callout (the "free, and it'll stay that way" note) */
+.ht-note {
+  max-width: 70ch;
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: var(--chip);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+/* "On this page" pill links */
+.ht-toc ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 0;
+}
+.ht-toc a {
+  display: inline-block;
+  padding: .35em .8em;
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+}
+.ht-toc a:hover {
+  border-color: var(--accent);
+}
+
+/* Sections */
+.ht-section {
+  max-width: 70ch;
+  margin-bottom: 2rem;
+}
+.ht-section h3 {
+  margin: 1.3em 0 .35em;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.ht-section p {
+  margin: .65em 0;
+}
+.ht-section ol,
+.ht-section ul {
+  margin: .65em 0;
+  padding-left: 1.4em;
+}
+.ht-section li {
+  margin: .35em 0;
+}
+
+/* Numbered steps */
+.ht-steps {
+  margin: .8em 0;
+  padding-left: 1.5em;
+}
+.ht-steps li {
+  margin: .55em 0;
+  line-height: 1.55;
+}
+
+/* Figures */
+.ht-fig {
+  margin: 1rem 0;
+}
+.ht-fig img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.ht-fig figcaption {
+  margin-top: .45em;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+/* One-platform card (iPhone / Android / desktop) */
+.ht-device {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.ht-device h3 {
+  margin: 0 0 .3em;
+}
+
+/* Simple table */
+.ht-table {
+  width: 100%;
+  margin: .8em 0;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ht-table th,
+.ht-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.ht-table th {
+  background: var(--chip);
+}
+
+/* Mock phone notification */
+.ht-phone {
+  max-width: 360px;
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.ht-phone-app {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.ht-phone-title {
+  display: block;
+  font-weight: 700;
+}
+.ht-phone-body {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+/* Stats grid */
+.ht-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 1rem 0;
+}
+.ht-stat {
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.ht-stat-n {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.ht-stat-l {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+
+/* FAQ */
+.ht-faq dt {
+  margin-top: 1em;
+  font-weight: 700;
+}
+.ht-faq dd {
+  margin: .3em 0 0;
+}
+
+/* A little more air on wide screens */
+@media (min-width: 720px) {
+  .ht-lead { font-size: 18px; }
+  .ht-steps li { margin: .7em 0; }
+}
+
+/* Print: skip the jump links */
+@media print {
+  .ht-toc { display: none; }
+}
