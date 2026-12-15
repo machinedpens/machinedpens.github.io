@@ -27690,7 +27690,7 @@
     },
     "everyday-karas": {
       "baselined_at": "2026-12-12T03:56:41.454Z",
-      "checked_at": "2026-12-14T21:30:35.045Z",
+      "checked_at": "2026-12-15T14:15:30.754Z",
       "products": {
         "68128746569977": {
           "name": "Difference Engine basik.000 Cerakote Limited Release",
@@ -27931,7 +27931,7 @@
         "67673924010233": {
           "name": "Prospector COMPAKT.002 ballpoint pen",
           "url": "https://everydaykaras.com/products/prospector-compakt-002-ballpoint-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 42,
             "currency": "USD"
@@ -27939,10 +27939,6 @@
           "product": "Prospector COMPAKT.002 ballpoint pen",
           "product_url": "https://everydaykaras.com/products/prospector-compakt-002-ballpoint-pen",
           "listed_at": "2026-11-14T08:25:20-07:00",
-          "qty_checked_at": "2026-12-15T12:02:20.097Z",
-          "qty_ok_at": "2026-12-15T12:02:20.097Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-12T03:56:41.454Z",
           "baseline": true
         },
@@ -28097,8 +28093,8 @@
           "product": "Festive Fuchsia COMPAKT.bxx9 Cerakote release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release-copy",
           "listed_at": "2026-12-14T12:48:35-07:00",
-          "qty_checked_at": "2026-12-15T08:16:53.075Z",
-          "qty_ok_at": "2026-12-15T08:16:53.075Z",
+          "qty_checked_at": "2026-12-15T14:17:01.741Z",
+          "qty_ok_at": "2026-12-15T14:17:01.741Z",
           "qty": 13,
           "qty_variants": 1,
           "first_seen": "2026-12-14T20:00:38.767Z",
@@ -28115,9 +28111,9 @@
           "product": "Festive Fuchsia basik.009 Cerakote release",
           "product_url": "https://everydaykaras.com/products/festive-fuchsia-basik-009-cerakote-release",
           "listed_at": "2026-12-14T12:48:30-07:00",
-          "qty_checked_at": "2026-12-15T08:16:53.075Z",
-          "qty_ok_at": "2026-12-15T08:16:53.075Z",
-          "qty": 5,
+          "qty_checked_at": "2026-12-15T14:17:01.741Z",
+          "qty_ok_at": "2026-12-15T14:17:01.741Z",
+          "qty": 4,
           "qty_variants": 1,
           "first_seen": "2026-12-14T20:00:38.767Z",
           "in_stock_since": "2026-12-14T19:48:30.000Z"
@@ -28885,14 +28881,14 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-15T13:15:31.059Z",
+      "checked_at": "2026-12-15T14:15:31.243Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
           "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-ohto-pg-m05np-needlepoint-refill",
           "available": false,
           "price": {
-            "amount": 217,
+            "amount": 218,
             "currency": "CAD"
           },
           "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -28920,7 +28916,7 @@
           "url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-round-nose-c360-brass-button-uni-ball-zento",
           "available": false,
           "price": {
-            "amount": 210,
+            "amount": 211,
             "currency": "CAD"
           },
           "product": "48 Clipless Click Pen - 6Al-4V Titanium - Round Nose - C360 Brass Button - Uni-Ball Zento",
@@ -29186,7 +29182,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-nickel-aluminum-bronze-round-nose-schmidt-short-rollerball-p8126-refill-copy",
           "available": false,
           "price": {
-            "amount": 164,
+            "amount": 165,
             "currency": "CAD"
           },
           "product": "38 Clipless Click Pen - C63000 Nickel Aluminum Bronze Body And Mechanism - 6Al-4V Titanium Button - Round Nose - Schmidt Short Rollerball P8126 Refill",
@@ -29200,7 +29196,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-c63000-nickel-aluminum-bronze-round-nose-schmidt-p8126",
           "available": false,
           "price": {
-            "amount": 164,
+            "amount": 165,
             "currency": "CAD"
           },
           "product": "38 Clipless Click Pen - C63000 Nickel Aluminum Bronze - Round Nose - Schmidt Short Rollerball P8126 Refill",
@@ -29256,7 +29252,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-c63000-bronze-mechanism-pentel-energel-copy",
           "available": false,
           "price": {
-            "amount": 152,
+            "amount": 153,
             "currency": "CAD"
           },
           "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Round Nose Grip Lines - C63000 Bronze Mechanism - Uni-Ball Signo UMR-83",
@@ -29270,7 +29266,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-c63000-bronze-round-nose-grip-lines-iso-g2-parker",
           "available": false,
           "price": {
-            "amount": 152,
+            "amount": 153,
             "currency": "CAD"
           },
           "product": "45 Clipless Click Pen - C63000 Bronze  - Round Nose Grip Lines - ISO G2 (Parker)",
@@ -29326,7 +29322,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-6al-4v-titanium-conical-nose-c63000-bronze-mechanism-pentel-energel",
           "available": false,
           "price": {
-            "amount": 140,
+            "amount": 141,
             "currency": "CAD"
           },
           "product": "45 Clipless Click Pen - 6Al-4V Titanium  - Conical Nose - C63000 Bronze Mechanism - Pentel EnerGel",
@@ -29424,7 +29420,7 @@
           "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-step-nose-pentel-energel",
           "available": false,
           "price": {
-            "amount": 164,
+            "amount": 165,
             "currency": "CAD"
           },
           "product": "40 Click Clipped Pen - 6Al-4V Titanium - Step Nose -  Pentel EnerGel",
@@ -29480,7 +29476,7 @@
           "url": "https://www.autmog.com/products/36-click-clipped-pen-6al-4v-titanium-round-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 140,
+            "amount": 141,
             "currency": "CAD"
           },
           "product": "36 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pilot G2",
@@ -29606,7 +29602,7 @@
           "url": "https://www.autmog.com/products/40-clipless-click-pen-6al-4v-titanium-6061-aluminum-mechanism-round-nose-grip-lines-pilot-g2",
           "available": false,
           "price": {
-            "amount": 111,
+            "amount": 112,
             "currency": "CAD"
           },
           "product": "40 Clipless Click Pen - 6Al-4V Titanium - 6061 Aluminum Mechanism - Round Nose - Grip Lines - Pilot G2",
@@ -30208,7 +30204,7 @@
           "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-pentel-energel-needle-nose-0-7mm",
           "available": false,
           "price": {
-            "amount": 111,
+            "amount": 112,
             "currency": "CAD"
           },
           "product": "40 Click Pen - 6Al-4V Titanium - Stepped Nose - Pentel EnerGel Needle Nose 0.7mm",
@@ -30866,7 +30862,7 @@
           "url": "https://www.autmog.com/products/38-copper-ballpoint-iso-g2-parker-smooth-body-brass-clip",
           "available": false,
           "price": {
-            "amount": 41,
+            "amount": 42,
             "currency": "CAD"
           },
           "product": "38 Copper - Ballpoint ISO G2 (Parker) Smooth Body - Brass Clip",
@@ -39132,7 +39128,7 @@
     },
     "big-idea-design": {
       "baselined_at": "2026-12-15T01:30:46.588Z",
-      "checked_at": "2026-12-15T13:15:45.144Z",
+      "checked_at": "2026-12-15T14:15:45.071Z",
       "products": {
         "p:10322752209210": {
           "name": "USA Bolt Action Pen",
@@ -39209,10 +39205,10 @@
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
           "listed_at": "2024-09-09T16:58:53-04:00",
-          "variants_in_stock": 3,
+          "variants_in_stock": 4,
           "variants_total": 5,
-          "qty": 150,
-          "qty_variants": 3,
+          "qty": 151,
+          "qty_variants": 4,
           "first_seen": "2026-12-15T01:30:46.588Z",
           "baseline": true
         },
@@ -42212,7 +42208,7 @@
     },
     "mig-shed": {
       "baselined_at": "2026-12-12T06:49:01.318Z",
-      "checked_at": "2026-12-15T13:15:51.591Z",
+      "checked_at": "2026-12-15T14:15:52.378Z",
       "products": {
         "29607965491244": {
           "name": "+61 MIG Bolt Pen (Stainless Steel - Polish with black grooves)",
@@ -42429,7 +42425,7 @@
           "url": "https://migshed.com.au/products/mig-bfp-basic-fountain-pen-in-titanium",
           "available": false,
           "price": {
-            "amount": 116,
+            "amount": 115,
             "currency": "AUD"
           },
           "product": "MIG BFP (Basic Fountain Pen) in Titanium",
@@ -80855,7 +80851,7 @@
     },
     "wingback": {
       "baselined_at": "2026-12-15T00:46:01.180Z",
-      "checked_at": "2026-12-15T13:15:58.624Z",
+      "checked_at": "2026-12-15T14:15:58.520Z",
       "products": {
         "p:4114774360144": {
           "name": "Mechanical Pen - Brass",
@@ -80894,7 +80890,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
           "available": true,
           "price": {
-            "amount": 373,
+            "amount": 372,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Black Steel",
@@ -80942,7 +80938,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "available": true,
           "price": {
-            "amount": 373,
+            "amount": 372,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -80958,7 +80954,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-matte-titanium",
           "available": false,
           "price": {
-            "amount": 373,
+            "amount": 372,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Matte Titanium",
@@ -80974,7 +80970,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
           "available": true,
           "price": {
-            "amount": 373,
+            "amount": 372,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Titanium",
@@ -81134,7 +81130,7 @@
           "url": "https://wingback.co.uk/products/pocket-pen-black-steel",
           "available": true,
           "price": {
-            "amount": 278,
+            "amount": 277,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Black Steel",
@@ -81182,7 +81178,7 @@
           "url": "https://wingback.co.uk/products/pocket-pen-jet-fuel",
           "available": true,
           "price": {
-            "amount": 278,
+            "amount": 277,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Jet Fuel",
