@@ -3278,7 +3278,7 @@
           },
           "product": "THE BOLT ACTION WITH LEGENDS",
           "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends",
-          "qty": 37,
+          "qty": 34,
           "qty_variants": 1
         },
         {
@@ -3410,7 +3410,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 18,
+          "qty": 17,
           "qty_variants": 1
         },
         {
@@ -3422,7 +3422,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 18,
+          "qty": 17,
           "qty_variants": 1
         },
         {
@@ -3434,7 +3434,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 18,
+          "qty": 17,
           "qty_variants": 1
         },
         {
@@ -8325,7 +8325,7 @@
       "baselined_at": "2026-12-15T00:46:00.355Z",
       "short": "BARON",
       "short_label": "BARON",
-      "changed_at": "2026-12-15T00:47:13.092Z",
+      "changed_at": "2026-12-15T10:17:15.778Z",
       "in_stock": 12,
       "total": 12,
       "items": [
@@ -8398,7 +8398,7 @@
           },
           "product": "Squire Classic Pen",
           "product_url": "https://baronfig.com/products/squire",
-          "variants_in_stock": 3,
+          "variants_in_stock": 4,
           "variants_total": 4
         },
         {
@@ -8434,7 +8434,7 @@
           },
           "product": "Squire Hex Pen",
           "product_url": "https://baronfig.com/products/squire-hex-pen",
-          "variants_in_stock": 8,
+          "variants_in_stock": 7,
           "variants_total": 8
         },
         {
@@ -8545,7 +8545,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-15T07:16:59.772Z",
+      "changed_at": "2026-12-15T10:17:15.778Z",
       "in_stock": 10,
       "total": 21,
       "items": [
@@ -8553,7 +8553,7 @@
           "name": "Journeyman Pen - Brass",
           "url": "https://wingback.co.uk/products/journeyman-pen-brass",
           "price": {
-            "amount": 309,
+            "amount": 310,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Brass",
