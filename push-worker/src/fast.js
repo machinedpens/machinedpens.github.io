@@ -1,4 +1,5 @@
 import { DEFAULT_CONFIG, validateConfig, isLive } from "./tiers.js";
+import { signRequest } from "./wba.mjs";
 
 export const FAST_USER_AGENT = "MachinedPensStockWatch/1.0 (+https://machinedpens.github.io/stock-watch/; stock-availability notifier)";
 
@@ -563,6 +564,24 @@ function timeoutSignal() {
   }
 }
 
+async function signedRequestHeaders(signer, url, nowSec, state) {
+  if (!signer) return null;
+  let signed;
+  try {
+    signed = await signRequest(signer, { method: "GET", url, now: nowSec });
+  } catch {
+    addEvent(state, nowSec, "sign_error");
+    return null;
+  }
+  if (!signed || typeof signed !== "object") return null;
+  if (typeof signed.get === "function" && typeof signed.forEach === "function") {
+    const out = {};
+    signed.forEach((value, key) => { out[key] = value; });
+    return out;
+  }
+  return { ...signed };
+}
+
 export async function fastTick(env, now, deps = {}) {
   const safeDeps = deps || {};
   const nowSec = Number.isFinite(Number(now)) ? Math.floor(Number(now)) : Math.floor(Date.now() / 1000);
@@ -603,8 +622,12 @@ export async function fastTick(env, now, deps = {}) {
       if (nowSec - state.robots.checked >= 86400) {
         let robotsResp;
         try {
-          robotsResp = await fetchImpl(`${watch.origin}/robots.txt`, {
-            headers: { "User-Agent": FAST_USER_AGENT, Accept: "text/plain" },
+          const robotsUrl = `${watch.origin}/robots.txt`;
+          const robotsHeaders = { "User-Agent": FAST_USER_AGENT, Accept: "text/plain" };
+          const robotsSign = await signedRequestHeaders(safeDeps.signer, robotsUrl, nowSec, state);
+          if (robotsSign) Object.assign(robotsHeaders, robotsSign);
+          robotsResp = await fetchImpl(robotsUrl, {
+            headers: robotsHeaders,
             signal: timeoutSignal(),
           });
         } catch {
@@ -644,6 +667,8 @@ export async function fastTick(env, now, deps = {}) {
         const headers = { "User-Agent": FAST_USER_AGENT, Accept: "application/json" };
         const etag = etagMap.get(id);
         if (etag) headers["If-None-Match"] = etag;
+        const feedSign = await signedRequestHeaders(safeDeps.signer, watch.feed, nowSec, state);
+        if (feedSign) Object.assign(headers, feedSign);
         resp = await fetchImpl(watch.feed, { headers, signal: timeoutSignal() });
       } catch {
         state.pause.until = nowSec + 120;

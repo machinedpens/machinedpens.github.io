@@ -14,6 +14,7 @@ import {
   sendFastAlert,
 } from "../push-worker/src/fast.js";
 import worker from "../push-worker/src/index.js";
+import { loadSigner } from "../push-worker/src/wba.mjs";
 import { createKv } from "./test-harness.mjs";
 
 test("FAST_USER_AGENT and FAST_REGISTRY", () => {
@@ -935,4 +936,160 @@ test("POST /admin/fast/resume validates the id and resumes a known watch with 1 
   assert.equal(state.robots.checked, 0);
   assert.ok(Array.isArray(state.events));
   assert.equal(state.events[state.events.length - 1].kind, "resume");
+});
+
+async function makeWbaSecret() {
+  const pair = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
+  const jwk = await crypto.subtle.exportKey("jwk", pair.privateKey);
+  const secretJson = JSON.stringify({ kty: jwk.kty, crv: jwk.crv, d: jwk.d, x: jwk.x });
+  const publicKey = await crypto.subtle.importKey(
+    "raw",
+    await crypto.subtle.exportKey("raw", pair.publicKey),
+    { name: "Ed25519" },
+    true,
+    ["verify"]
+  );
+  return { secretJson, publicKey, d: jwk.d };
+}
+
+function decodeB64(str) {
+  const clean = String(str).replace(/-/g, "+").replace(/_/g, "/").replace(/\s/g, "");
+  return new Uint8Array(Buffer.from(clean + "=".repeat((4 - (clean.length % 4)) % 4), "base64"));
+}
+
+async function verifyWbaSignature(headers, publicKey, url) {
+  const sigInput = String(headers["Signature-Input"]);
+  const params = sigInput.slice(sigInput.indexOf("=") + 1);
+  const directoryUrl = String(headers["Signature-Agent"]).replace(/^sig1=/, "").replace(/^"|"$/g, "");
+  const base = `"@authority": ${new URL(url).host}\n"signature-agent": "${directoryUrl}"\n"@signature-params": ${params}`;
+  const sig = String(headers["Signature"]).replace(/^sig1=:/, "").replace(/:$/, "");
+  return crypto.subtle.verify({ name: "Ed25519" }, publicKey, decodeB64(sig), new TextEncoder().encode(base));
+}
+
+test("fastTick with a signer signs robots and feed requests and the signature verifies", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"], robots: { checked: 0, ok: true } }));
+  const { secretJson, publicKey } = await makeWbaSecret();
+  const signer = await loadSigner(secretJson);
+  assert.ok(signer);
+  const { fetchImpl, calls } = stubFetch((url) => {
+    if (url.endsWith("/robots.txt")) return new Response("User-agent: *\nAllow: /\n", { status: 200 });
+    return new Response(feedBody([1001]), { status: 200 });
+  });
+  await fastTick({ SUBS: kv }, NOW, { fetch: fetchImpl, signer });
+  assert.equal(calls.length, 2);
+  for (const call of calls) {
+    const headers = call.opts.headers;
+    assert.equal(headers["User-Agent"], FAST_USER_AGENT);
+    assert.equal(typeof headers["Signature-Agent"], "string");
+    assert.equal(typeof headers["Signature-Input"], "string");
+    assert.equal(typeof headers["Signature"], "string");
+  }
+  assert.notEqual(calls[0].opts.headers["Signature-Input"], calls[1].opts.headers["Signature-Input"]);
+  assert.equal(await verifyWbaSignature(calls[0].opts.headers, publicKey, calls[0].url), true);
+  assert.equal(await verifyWbaSignature(calls[1].opts.headers, publicKey, calls[1].url), true);
+});
+
+test("fastTick without a signer sends no signature headers", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"], robots: { checked: 0, ok: true } }));
+  const { fetchImpl, calls } = stubFetch((url) => {
+    if (url.endsWith("/robots.txt")) return new Response("User-agent: *\nAllow: /\n", { status: 200 });
+    return new Response(feedBody([1001]), { status: 200 });
+  });
+  await fastTick({ SUBS: kv }, NOW, { fetch: fetchImpl });
+  assert.equal(calls.length, 2);
+  for (const call of calls) {
+    const headers = call.opts.headers;
+    assert.equal(headers["Signature-Agent"], undefined);
+    assert.equal(headers["Signature-Input"], undefined);
+    assert.equal(headers["Signature"], undefined);
+  }
+});
+
+test("fastTick 403 with signing still backs off identically", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"] }));
+  const { secretJson } = await makeWbaSecret();
+  const signer = await loadSigner(secretJson);
+  const { fetchImpl, calls } = stubFetch(() => new Response("forbidden", { status: 403 }));
+  await fastTick({ SUBS: kv }, NOW, { fetch: fetchImpl, signer });
+  assert.equal(typeof calls[0].opts.headers["Signature-Input"], "string");
+  const state = await readState(kv);
+  assert.equal(state.pause.n, 1);
+  assert.equal(state.pause.until, NOW + 900);
+  const putsBefore = kv.puts;
+  const callsBefore = calls.length;
+  const res = await fastTick({ SUBS: kv }, NOW + 60, { fetch: fetchImpl, signer });
+  assert.equal(calls.length, callsBefore);
+  assert.equal(kv.puts, putsBefore);
+  assert.equal(res.results[0].skipped, "paused");
+});
+
+test("fastTick signing failure falls back to an unsigned request and records sign_error", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"] }));
+  const badSigner = { keyid: "bad", sign: async () => { throw new Error("boom"); } };
+  const { fetchImpl, calls } = stubFetch(() => new Response("forbidden", { status: 403 }));
+  await fastTick({ SUBS: kv }, NOW, { fetch: fetchImpl, signer: badSigner });
+  const headers = calls[0].opts.headers;
+  assert.equal(headers["Signature-Agent"], undefined);
+  assert.equal(headers["Signature-Input"], undefined);
+  assert.equal(headers["Signature"], undefined);
+  const state = await readState(kv);
+  assert.ok(state.events.some((e) => e && e.kind === "sign_error"));
+  assert.equal(state.pause.n, 1);
+  assert.equal(state.pause.until, NOW + 900);
+});
+
+test("scheduled signs the feed request when WEB_BOT_AUTH_PRIVATE_KEY is set", async () => {
+  etagMap.clear();
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ avail: ["1001"], robots: { checked: Math.floor(Date.now() / 1000), ok: true } }));
+  const { secretJson, publicKey } = await makeWbaSecret();
+  const original = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, opts) => {
+    calls.push({ url: String(url), opts });
+    return new Response(feedBody([1001]), { status: 200 });
+  };
+  try {
+    const waited = [];
+    await worker.scheduled({ cron: "* * * * *" }, { SUBS: kv, WEB_BOT_AUTH_PRIVATE_KEY: secretJson }, { waitUntil: (p) => waited.push(p) });
+    assert.equal(waited.length, 1);
+    await waited[0];
+    assert.equal(calls.length, 1);
+    assert.equal(typeof calls[0].opts.headers["Signature-Input"], "string");
+    assert.equal(await verifyWbaSignature(calls[0].opts.headers, publicKey, calls[0].url), true);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test("GET /admin/fast reports sign.enabled and never echoes the secret", async () => {
+  const kv = createKv();
+  await seedConfig(kv, true);
+  const { secretJson, d } = await makeWbaSecret();
+  await seedFast(kv, baseState({ events: [{ t: NOW, kind: "sign_error" }] }));
+  const env = { ...adminEnv(kv), WEB_BOT_AUTH_PRIVATE_KEY: secretJson };
+  const res = await adminFetch(env, "/admin/fast");
+  assert.equal(res.status, 200);
+  const text = await res.text();
+  assert.equal(text.includes(secretJson), false);
+  assert.equal(text.includes(d), false);
+  const json = JSON.parse(text);
+  assert.equal(json.sign.enabled, true);
+  const state = await readState(kv);
+  assert.equal(JSON.stringify(state).includes(secretJson), false);
+  const unset = await adminFetch(adminEnv(kv), "/admin/fast");
+  assert.equal((await unset.json()).sign.enabled, false);
 });

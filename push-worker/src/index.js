@@ -20,6 +20,7 @@
 import { buildPushPayload } from "@block65/webcrypto-web-push";
 import { DEFAULT_CONFIG, TIER_NAMES, validateConfig, buildAccess, canonKey, generateKey, validateKeyInput, keyHash, generateSalt, keyState, tierLetter, isLive } from "./tiers.js";
 import { fastTick, FAST_REGISTRY } from "./fast.js";
+import { loadSigner } from "./wba.mjs";
 
 const ALLOWED_PUSH_HOSTS = [
   "fcm.googleapis.com",
@@ -1092,8 +1093,12 @@ export default {
             }
             watches.push({ id, known, state });
           }
-          // Web Bot Auth (Part D) is not wired up yet, so signing is never enabled.
-          const signEnabled = false;
+          let signEnabled = false;
+          try {
+            signEnabled = (await loadSigner(env.WEB_BOT_AUTH_PRIVATE_KEY)) !== null;
+          } catch {
+            signEnabled = false;
+          }
           return json({
             ok: true,
             config: { enabled: config.fast.enabled, watches: config.fast.watches },
@@ -1157,8 +1162,12 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    // Web Bot Auth signing (Part D) is not wired up yet; the tick sends unsigned requests until it is.
-    const signer = null;
+    let signer = null;
+    try {
+      signer = await loadSigner(env.WEB_BOT_AUTH_PRIVATE_KEY);
+    } catch {
+      signer = null;
+    }
     ctx.waitUntil(fastTick(env, nowSec(), { fetch, signer }));
   }
 };
