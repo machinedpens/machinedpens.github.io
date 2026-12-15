@@ -291,6 +291,16 @@ async function main() {
 
     const tag = `maker-${maker}`;
     const eventIds = events.map(e => e.id);
+    const variantRe = new RegExp(`^(?:new|restock)-${maker}-(\\d{1,20})-`);
+    const variants = [];
+    const seenVariants = new Set();
+    for (const e of events) {
+      const match = variantRe.exec(String(e.id || ''));
+      if (match && !seenVariants.has(match[1])) {
+        seenVariants.add(match[1]);
+        variants.push(match[1]);
+      }
+    }
 
     batches.push({
       key,
@@ -302,7 +312,8 @@ async function main() {
       body,
       url,
       tag,
-      event_ids: eventIds
+      event_ids: eventIds,
+      ...(variants.length ? { variants: variants.slice(0, 100) } : {})
     });
   }
 

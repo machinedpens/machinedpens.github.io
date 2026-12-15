@@ -1,0 +1,818 @@
+import { DEFAULT_CONFIG, validateConfig, isLive } from "./tiers.js";
+import { signRequest } from "./wba.mjs";
+
+export const FAST_USER_AGENT = "MachinedPensStockWatch/1.0 (+https://machinedpens.github.io/stock-watch/; stock-availability notifier)";
+
+export const FAST_REGISTRY = {
+  autmog: {
+    maker: "autmog",
+    feed: "https://www.autmog.com/collections/currently-available/products.json?limit=250",
+    origin: "https://www.autmog.com",
+    pageUrlBase: "https://www.autmog.com",
+    exclude: ["pen tray", "pen clips"],
+  },
+};
+
+export function parseFeed(text) {
+  if (typeof text !== "string" || text.trim() === "") return null;
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  if (!Array.isArray(data.products)) return null;
+  const products = [];
+  for (const p of data.products) {
+    if (!p || typeof p !== "object" || Array.isArray(p)) return null;
+    if (p.id === null || p.id === undefined || p.id === "") return null;
+    if (!Array.isArray(p.variants)) return null;
+    const variants = [];
+    for (const v of p.variants) {
+      if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+      if (v.id === null || v.id === undefined || v.id === "") return null;
+      variants.push({
+        id: v.id,
+        title: typeof v.title === "string" ? v.title : "",
+        available: v.available === true,
+      });
+    }
+    products.push({
+      id: p.id,
+      handle: typeof p.handle === "string" ? p.handle : "",
+      title: typeof p.title === "string" ? p.title : "",
+      variants,
+    });
+  }
+  return { products };
+}
+
+export function availableSet(products, exclude) {
+  const ex = (Array.isArray(exclude) ? exclude : [])
+    .map((s) => String(s).toLowerCase())
+    .filter(Boolean);
+  const out = [];
+  const seen = new Set();
+  if (!Array.isArray(products)) return out;
+  for (const p of products) {
+    if (!p || typeof p !== "object") continue;
+    const title = String(p.title || "").toLowerCase();
+    if (ex.some((x) => title.includes(x))) continue;
+    const variants = Array.isArray(p.variants) ? p.variants : [];
+    for (const v of variants) {
+      if (!v || v.available !== true) continue;
+      if (v.id === null || v.id === undefined || v.id === "") continue;
+      const id = String(v.id);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      out.push(id);
+    }
+  }
+  out.sort();
+  return out;
+}
+
+export function diffRestocks(prevAvail, nowAvail) {
+  const prev = new Set((Array.isArray(prevAvail) ? prevAvail : []).map((x) => String(x)));
+  const out = [];
+  const seen = new Set();
+  for (const x of Array.isArray(nowAvail) ? nowAvail : []) {
+    const id = String(x);
+    if (prev.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+  }
+  return out;
+}
+
+export function parseRobots(text, uaToken) {
+  const groups = [];
+  let current = null;
+  let currentHasRules = false;
+  const ensureGroup = () => {
+    if (!current) {
+      current = { agents: [], disallow: [], allow: [], crawlDelay: null };
+      groups.push(current);
+      currentHasRules = false;
+    }
+    return current;
+  };
+  const lines = typeof text === "string" ? text.split(/\r?\n/) : [];
+  for (const rawLine of lines) {
+    const line = rawLine.split("#")[0].trim();
+    if (!line) continue;
+    const m = /^([^:]+):\s*(.*)$/.exec(line);
+    if (!m) continue;
+    const field = m[1].trim().toLowerCase();
+    const value = m[2].trim();
+    if (field === "user-agent") {
+      if (!current || currentHasRules) {
+        current = { agents: [], disallow: [], allow: [], crawlDelay: null };
+        groups.push(current);
+        currentHasRules = false;
+      }
+      if (value) current.agents.push(value.toLowerCase());
+    } else if (field === "disallow" || field === "allow" || field === "crawl-delay") {
+      ensureGroup();
+      currentHasRules = true;
+      if (field === "disallow") {
+        if (value) current.disallow.push(value);
+      } else if (field === "allow") {
+        if (value) current.allow.push(value);
+      } else {
+        const n = Number(value);
+        if (Number.isFinite(n) && current.crawlDelay === null) current.crawlDelay = n;
+      }
+    }
+  }
+  let token = "*";
+  if (typeof uaToken === "string" && uaToken.trim() !== "") {
+    token = uaToken.trim().toLowerCase();
+    if (token !== "*") token = token.split(/[\s\/;]/)[0];
+  }
+  const pick = (wanted) => groups.filter((g) => g.agents.includes(wanted));
+  let chosen = token === "*" ? pick("*") : pick(token);
+  if (chosen.length === 0 && token !== "*") chosen = pick("*");
+  const merged = { disallow: [], allow: [], crawlDelay: null };
+  for (const g of chosen) {
+    merged.disallow.push(...g.disallow);
+    merged.allow.push(...g.allow);
+    if (merged.crawlDelay === null && g.crawlDelay !== null) merged.crawlDelay = g.crawlDelay;
+  }
+  return merged;
+}
+
+export function robotsAllows(parsed, path) {
+  if (!parsed || typeof parsed !== "object") return true;
+  let p = typeof path === "string" ? path : String(path || "");
+  if (p.includes("://")) {
+    try {
+      const u = new URL(p);
+      p = u.pathname + u.search;
+    } catch {}
+  }
+  if (!p) return true;
+  const longest = (rules) => {
+    let best = -1;
+    if (!Array.isArray(rules)) return best;
+    for (const rule of rules) {
+      const r = String(rule || "");
+      if (!r) continue;
+      if (p.startsWith(r) && r.length > best) best = r.length;
+    }
+    return best;
+  };
+  const allowLen = longest(parsed.allow);
+  const disallowLen = longest(parsed.disallow);
+  if (allowLen >= 0 && allowLen >= disallowLen) return true;
+  if (disallowLen >= 0) return false;
+  return true;
+}
+
+export function backoffSeconds(n) {
+  const count = Number.isFinite(Number(n)) ? Math.floor(Number(n)) : 1;
+  const exp = Math.max(0, count - 1);
+  return Math.min(21600, 900 * 2 ** exp);
+}
+
+export const etagMap = new Map();
+export const FAST_ETAGS = etagMap;
+
+export async function loadConfig(env) {
+  try {
+    const raw = await env?.SUBS?.get("cfg");
+    if (!raw) return { config: DEFAULT_CONFIG, source: "default" };
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    const result = validateConfig(parsed);
+    if (!result || result.error) return { config: DEFAULT_CONFIG, source: "default" };
+    return { config: result.config, source: "kv" };
+  } catch {
+    return { config: DEFAULT_CONFIG, source: "default" };
+  }
+}
+
+function pruneAlerted(state, now) {
+  if (!state.alerted || typeof state.alerted !== "object" || Array.isArray(state.alerted)) state.alerted = {};
+  for (const [k, t] of Object.entries(state.alerted)) {
+    if (!Number.isFinite(Number(t)) || now - Number(t) > 86400) delete state.alerted[k];
+  }
+}
+
+function parseIndexEntryLocal(entry) {
+  if (Array.isArray(entry)) return { id: entry[0], r: entry[1] === 1, t: entry[2] || "p" };
+  if (entry && typeof entry === "object") return { id: entry.id, r: entry.r === 1 || entry.r === true, t: entry.t || "p" };
+  return { id: null, r: false, t: "p" };
+}
+
+async function readIndexLocal(env, maker) {
+  const val = await env.SUBS.get(`idx:${maker}`);
+  if (!val) return [];
+  try {
+    const parsed = JSON.parse(val);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function readSubLocal(env, id) {
+  const val = await env.SUBS.get(`sub:${id}`);
+  if (!val) return null;
+  try {
+    return JSON.parse(val);
+  } catch {
+    return null;
+  }
+}
+
+async function loadKeysLocal(env) {
+  try {
+    const raw = await env.SUBS.get("keys");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || parsed.v !== 1 || !parsed.tiers || typeof parsed.tiers !== "object") return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function normalizeVariants(input) {
+  const arr = Array.isArray(input) ? input : input == null ? [] : [input];
+  const out = [];
+  for (const item of arr) {
+    if (typeof item === "string" || typeof item === "number") {
+      out.push({ id: String(item), handle: "", productTitle: "", variantTitle: "", title: "", name: "", raw: item });
+    } else if (item && typeof item === "object") {
+      const id = item.id ?? item.variantId ?? item.variant_id ?? item.variantID ?? "";
+      if (id === "" || id === null || id === undefined) continue;
+      out.push({
+        id: String(id),
+        handle: typeof item.handle === "string" ? item.handle : typeof item.productHandle === "string" ? item.productHandle : "",
+        productTitle: typeof item.productTitle === "string" ? item.productTitle : typeof item.product_title === "string" ? item.product_title : "",
+        variantTitle: typeof item.variantTitle === "string" ? item.variantTitle : typeof item.variant_title === "string" ? item.variant_title : "",
+        title: typeof item.title === "string" ? item.title : "",
+        name: typeof item.name === "string" ? item.name : "",
+        raw: item,
+      });
+    }
+  }
+  return out;
+}
+
+function variantName(v) {
+  if (v.name) return v.name;
+  if (v.productTitle && v.variantTitle) return `${v.productTitle} – ${v.variantTitle}`;
+  if (v.productTitle) return v.productTitle;
+  if (v.title) return v.title;
+  return v.id;
+}
+
+function buildFastPayload(watch, norm) {
+  const first = norm[0] || { id: "" };
+  const rawFirst = first.raw && typeof first.raw === "object" ? first.raw : {};
+  let title = variantName(first);
+  if (typeof rawFirst.payloadTitle === "string") title = rawFirst.payloadTitle;
+  let bodyText;
+  if (typeof rawFirst.body === "string" && norm.length === 1) bodyText = rawFirst.body;
+  else if (norm.length === 1) bodyText = `${variantName(first)} is back in stock`;
+  else bodyText = `${norm.map(variantName).join(", ")} back in stock`;
+  let url;
+  if (typeof rawFirst.url === "string" && rawFirst.url) url = rawFirst.url;
+  else if (first.handle) {
+    const base = String((watch && (watch.pageUrlBase || watch.origin)) || "").replace(/\/$/, "");
+    url = base ? `${base}/${String(first.handle).replace(/^\//, "")}` : `/${first.handle}`;
+  } else url = String((watch && (watch.pageUrlBase || watch.origin)) || "/");
+  const tag = typeof rawFirst.tag === "string" && rawFirst.tag ? rawFirst.tag : `fast-${(watch && watch.maker) || "stock"}`;
+  return {
+    title: String(title || "Back in stock").slice(0, 120),
+    body: String(bodyText).slice(0, 300),
+    tag: String(tag).slice(0, 80),
+    url: String(url).slice(0, 500),
+  };
+}
+
+export async function sendFastAlert(env, watch, restockVariants, now, state, deps) {
+  const safeDeps = deps || {};
+  const nowSec = Number.isFinite(Number(now)) ? Math.floor(Number(now)) : Math.floor(Date.now() / 1000);
+  const st = state && typeof state === "object" ? state : defaultFastState();
+  if (!st.alerted || typeof st.alerted !== "object" || Array.isArray(st.alerted)) st.alerted = {};
+  pruneAlerted(st, nowSec);
+  let isContinuation = false;
+  let pendingAttempts = 0;
+  let pendingFailed = false;
+  let cursor = null;
+  let rawInput = restockVariants;
+  if (st.pending && Array.isArray(st.pending.variants) && st.pending.variants.length > 0) {
+    isContinuation = true;
+    rawInput = st.pending.variants;
+    cursor = typeof st.pending.cursor === "string" ? st.pending.cursor : null;
+    pendingAttempts = Number.isFinite(Number(st.pending.attempts)) ? Math.floor(Number(st.pending.attempts)) : 0;
+    pendingFailed = st.pending.failed === true;
+  }
+  const normalizedAll = normalizeVariants(rawInput);
+  const seen = new Set();
+  const deduped = [];
+  for (const v of normalizedAll) {
+    if (seen.has(v.id)) continue;
+    seen.add(v.id);
+    deduped.push(v);
+  }
+  const toAlert = [];
+  for (const v of deduped) {
+    const t = st.alerted[v.id];
+    if (typeof t === "number" && nowSec >= t && nowSec - t < 21600) continue;
+    toAlert.push(v);
+  }
+  if (toAlert.length === 0) {
+    if (isContinuation) delete st.pending;
+    return { sent: 0, failed: 0, skipped: 0, dead: 0, pruned: 0, remaining: 0, pending: null, dropped: false, deduped: true, total: 0, variants: [] };
+  }
+  let indexEntries = [];
+  try {
+    indexEntries = typeof safeDeps.readIndex === "function" ? await safeDeps.readIndex(env, watch.maker) : await readIndexLocal(env, watch.maker);
+  } catch {
+    indexEntries = [];
+  }
+  if (!Array.isArray(indexEntries)) indexEntries = [];
+  const recipientIds = [];
+  for (const entry of indexEntries) {
+    const parsed = parseIndexEntryLocal(entry);
+    if (!parsed.id) continue;
+    if (parsed.t === "f" || parsed.t === "a") recipientIds.push(String(parsed.id));
+  }
+  recipientIds.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  const uniqRecipients = [...new Set(recipientIds)];
+  let keys = null;
+  try {
+    keys = typeof safeDeps.loadKeys === "function" ? await safeDeps.loadKeys(env) : await loadKeysLocal(env);
+  } catch {
+    keys = null;
+  }
+  let chunkSize = parseInt((env && env.CHUNK_SIZE) || "30", 10);
+  if (!Number.isFinite(chunkSize)) chunkSize = 30;
+  chunkSize = Math.min(Math.max(chunkSize, 1), 40);
+  let limit = Math.min(chunkSize, 19);
+  if (Number.isFinite(Number(safeDeps.chunkSize))) limit = Math.min(Math.max(Math.floor(Number(safeDeps.chunkSize)), 1), 19);
+  if (Number.isFinite(Number(safeDeps.limit))) limit = Math.min(Math.max(Math.floor(Number(safeDeps.limit)), 1), 19);
+  let startIdx = 0;
+  if (cursor) {
+    startIdx = uniqRecipients.length;
+    for (let i = 0; i < uniqRecipients.length; i++) {
+      if (uniqRecipients[i] > cursor) { startIdx = i; break; }
+    }
+  }
+  const chunkIds = uniqRecipients.slice(startIdx, startIdx + limit);
+  const remainingAfter = uniqRecipients.length - startIdx - chunkIds.length;
+  let sender = safeDeps.sendOne || safeDeps.sendPush || safeDeps.sender || safeDeps.send || null;
+  const fetchImpl = safeDeps.fetch || null;
+  let senderIsImported = false;
+  if (!sender) {
+    try {
+      const mod = await import("./index.js");
+      if (mod && typeof mod.sendOne === "function") { sender = mod.sendOne; senderIsImported = true; }
+    } catch {}
+  }
+  if (!sender) {
+    sender = async (env2, record, payload, budget) => {
+      if (budget && budget.used >= budget.max) return "failed";
+      if (budget) budget.used += 1;
+      const f = fetchImpl || globalThis.fetch;
+      const resp = await f(record.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (resp && resp.status >= 200 && resp.status < 300) return "sent";
+      if (resp && (resp.status === 404 || resp.status === 410)) return "dead";
+      return "failed";
+    };
+  }
+  const payload = buildFastPayload(watch || {}, toAlert);
+  const budget = { used: 0, max: Math.max(chunkIds.length, 45 - 6 - chunkIds.length) };
+  let sent = 0;
+  let failed = 0;
+  let skipped = 0;
+  let dead = 0;
+  let failedThisTick = false;
+  let lastProcessedId = cursor;
+  for (const id of chunkIds) {
+    lastProcessedId = id;
+    let record = null;
+    try {
+      record = typeof safeDeps.readSub === "function" ? await safeDeps.readSub(env, id) : await readSubLocal(env, id);
+    } catch {
+      record = null;
+    }
+    if (!record) { skipped++; continue; }
+    if (watch && watch.source === "retailer" && record.retailers !== true) { skipped++; continue; }
+    if (!isLive(record, keys, nowSec)) { skipped++; continue; }
+    let result;
+    try {
+      result = await sender(env, record, payload, budget, fetchImpl);
+    } catch {
+      result = "failed";
+    }
+    if (result === "sent") sent++;
+    else if (result === "dead") dead++;
+    else { failed++; failedThisTick = true; }
+  }
+  const attempts = pendingAttempts + 1;
+  const accumulatedFailed = pendingFailed || failedThisTick;
+  let pendingOut = null;
+  let dropped = false;
+  if (remainingAfter > 0) {
+    if (attempts >= 3) {
+      dropped = true;
+      delete st.pending;
+    } else {
+      pendingOut = { variants: toAlert.map((v) => v.raw), cursor: lastProcessedId, attempts, failed: accumulatedFailed };
+      st.pending = pendingOut;
+    }
+  } else {
+    delete st.pending;
+    if (!accumulatedFailed) {
+      for (const v of toAlert) st.alerted[v.id] = nowSec;
+    }
+  }
+  pruneAlerted(st, nowSec);
+  return { sent, failed, skipped, dead, pruned: 0, remaining: remainingAfter, pending: pendingOut, dropped, total: uniqRecipients.length, recipients: chunkIds.length, variants: toAlert.map((v) => v.id), cursor: lastProcessedId };
+}
+
+function defaultFastState() {
+  return {
+    rev: 0,
+    avail: [],
+    lastOk: 0,
+    lastHeartbeat: 0,
+    pause: { until: 0, n: 0 },
+    robots: { checked: 0, ok: true },
+    disabled: false,
+    alerted: {},
+    events: [],
+  };
+}
+
+function normalizeState(raw) {
+  const state = defaultFastState();
+  let obj = raw;
+  if (typeof raw === "string") {
+    if (!raw.trim()) return state;
+    try {
+      obj = JSON.parse(raw);
+    } catch {
+      return state;
+    }
+  }
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return state;
+  for (const [k, v] of Object.entries(obj)) state[k] = v;
+  state.rev = Number.isFinite(Number(obj.rev)) ? Math.floor(Number(obj.rev)) : 0;
+  state.avail = Array.isArray(obj.avail) ? obj.avail.map((x) => String(x)) : [];
+  state.lastOk = Number.isFinite(Number(obj.lastOk)) ? Number(obj.lastOk) : 0;
+  state.lastHeartbeat = Number.isFinite(Number(obj.lastHeartbeat)) ? Number(obj.lastHeartbeat) : 0;
+  const pause = obj.pause && typeof obj.pause === "object" ? obj.pause : {};
+  state.pause = {
+    until: Number.isFinite(Number(pause.until)) ? Number(pause.until) : 0,
+    n: Number.isFinite(Number(pause.n)) ? Math.floor(Number(pause.n)) : 0,
+  };
+  const robots = obj.robots && typeof obj.robots === "object" ? obj.robots : {};
+  state.robots = {
+    checked: Number.isFinite(Number(robots.checked)) ? Number(robots.checked) : 0,
+    ok: robots.ok !== false,
+  };
+  state.disabled = obj.disabled === true;
+  state.alerted =
+    obj.alerted && typeof obj.alerted === "object" && !Array.isArray(obj.alerted) ? obj.alerted : {};
+  state.events = Array.isArray(obj.events)
+    ? obj.events
+        .filter((e) => e && typeof e === "object")
+        .map((e) => ({
+          t: Number.isFinite(Number(e.t)) ? Number(e.t) : 0,
+          kind: String(e.kind || "error"),
+        }))
+        .slice(-10)
+    : [];
+  if (obj.pending && typeof obj.pending === "object" && !Array.isArray(obj.pending) && Array.isArray(obj.pending.variants)) {
+    state.pending = {
+      variants: obj.pending.variants,
+      cursor: typeof obj.pending.cursor === "string" ? obj.pending.cursor : null,
+      attempts: Number.isFinite(Number(obj.pending.attempts)) ? Math.floor(Number(obj.pending.attempts)) : 0,
+      failed: obj.pending.failed === true,
+    };
+  } else {
+    delete state.pending;
+  }
+  return state;
+}
+
+function addEvent(state, now, kind) {
+  if (!Array.isArray(state.events)) state.events = [];
+  state.events.push({ t: now, kind });
+  if (state.events.length > 10) state.events = state.events.slice(-10);
+}
+
+async function writeState(env, id, state, now) {
+  state.rev = (Number.isFinite(state.rev) ? state.rev : 0) + 1;
+  state.events = Array.isArray(state.events) ? state.events.slice(-10) : [];
+  const pruneNow = Number.isFinite(Number(now)) ? Number(now) : Number.isFinite(Number(state.lastOk)) ? Number(state.lastOk) : 0;
+  if (pruneNow) pruneAlerted(state, pruneNow);
+  if (state.pending && !(Array.isArray(state.pending.variants) && state.pending.variants.length > 0)) delete state.pending;
+  await env.SUBS.put(`fast:${id}`, JSON.stringify(state));
+}
+
+function getHeader(resp, name) {
+  const headers = resp && resp.headers;
+  if (!headers) return null;
+  if (typeof headers.get === "function") {
+    try {
+      return headers.get(name);
+    } catch {
+      return null;
+    }
+  }
+  const wanted = name.toLowerCase();
+  for (const key of Object.keys(headers)) {
+    if (key.toLowerCase() === wanted) return headers[key];
+  }
+  return null;
+}
+
+function parseRetryAfter(resp, now) {
+  const raw = getHeader(resp, "retry-after");
+  if (raw === null || raw === undefined || raw === "") return 0;
+  const secs = Number(raw);
+  if (Number.isFinite(secs)) return Math.max(0, Math.floor(secs));
+  const when = Date.parse(String(raw));
+  if (Number.isFinite(when)) return Math.max(0, Math.floor(when / 1000) - now);
+  return 0;
+}
+
+function arraysEqual(a, b) {
+  return a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
+function lastTransientErrorAt(state) {
+  const events = Array.isArray(state.events) ? state.events : [];
+  for (let i = events.length - 1; i >= 0; i--) {
+    if (events[i].kind === "fetch_error" || events[i].kind === "transient_error") return events[i].t;
+  }
+  return null;
+}
+
+function timeoutSignal() {
+  try {
+    return AbortSignal.timeout(5000);
+  } catch {
+    return undefined;
+  }
+}
+
+async function signedRequestHeaders(signer, url, nowSec, state) {
+  if (!signer) return null;
+  let signed;
+  try {
+    signed = await signRequest(signer, { method: "GET", url, now: nowSec });
+  } catch {
+    addEvent(state, nowSec, "sign_error");
+    return null;
+  }
+  if (!signed || typeof signed !== "object") return null;
+  if (typeof signed.get === "function" && typeof signed.forEach === "function") {
+    const out = {};
+    signed.forEach((value, key) => { out[key] = value; });
+    return out;
+  }
+  return { ...signed };
+}
+
+export async function fastTick(env, now, deps = {}) {
+  const safeDeps = deps || {};
+  const nowSec = Number.isFinite(Number(now)) ? Math.floor(Number(now)) : Math.floor(Date.now() / 1000);
+  const fetchImpl = safeDeps.fetch || globalThis.fetch;
+  let config;
+  try {
+    config = (await loadConfig(env)).config;
+  } catch {
+    config = DEFAULT_CONFIG;
+  }
+  if (!config || !config.fast || !config.fast.enabled) return { skipped: "disabled" };
+  const watches = Array.isArray(config.fast.watches) ? config.fast.watches : [];
+  const results = [];
+  for (const id of watches) {
+    const watch = FAST_REGISTRY[id];
+    if (!watch) {
+      results.push({ id, skipped: "unknown_watch" });
+      continue;
+    }
+    let state = null;
+    try {
+      const raw = await env.SUBS.get(`fast:${id}`);
+      state = normalizeState(raw);
+      const prevRev = state.rev;
+      const prevAvail = [...state.avail];
+      const prevLastOk = state.lastOk;
+      const prevPauseN = state.pause ? state.pause.n : 0;
+      const prevPauseUntil = state.pause ? state.pause.until : 0;
+      if (state.disabled) {
+        results.push({ id, skipped: "disabled" });
+        continue;
+      }
+      if (nowSec < state.pause.until) {
+        results.push({ id, skipped: "paused" });
+        continue;
+      }
+      let dirty = false;
+      if (nowSec - state.robots.checked >= 86400) {
+        let robotsResp;
+        try {
+          const robotsUrl = `${watch.origin}/robots.txt`;
+          const robotsHeaders = { "User-Agent": FAST_USER_AGENT, Accept: "text/plain" };
+          const robotsSign = await signedRequestHeaders(safeDeps.signer, robotsUrl, nowSec, state);
+          if (robotsSign) Object.assign(robotsHeaders, robotsSign);
+          robotsResp = await fetchImpl(robotsUrl, {
+            headers: robotsHeaders,
+            signal: timeoutSignal(),
+          });
+        } catch {
+          addEvent(state, nowSec, "robots_error");
+          await writeState(env, id, state);
+          results.push({ id, skipped: "robots_error" });
+          continue;
+        }
+        let robotsText = "";
+        try {
+          robotsText =
+            robotsResp && typeof robotsResp.text === "function" ? await robotsResp.text() : "";
+        } catch {
+          robotsText = "";
+        }
+        const parsedRobots = parseRobots(robotsText, "MachinedPensStockWatch");
+        let feedPath = "/collections/currently-available/products.json";
+        try {
+          const u = new URL(watch.feed);
+          feedPath = u.pathname + u.search;
+        } catch {}
+        const disallowed = !robotsAllows(parsedRobots, feedPath);
+        const crawlTooHigh = parsedRobots.crawlDelay !== null && parsedRobots.crawlDelay > 60;
+        state.robots.checked = nowSec;
+        state.robots.ok = !disallowed && !crawlTooHigh;
+        dirty = true;
+        if (disallowed || crawlTooHigh) {
+          state.disabled = true;
+          addEvent(state, nowSec, "robots_disabled");
+          await writeState(env, id, state);
+          results.push({ id, skipped: "robots_disabled", disabled: true });
+          continue;
+        }
+      }
+      let resp;
+      try {
+        const headers = { "User-Agent": FAST_USER_AGENT, Accept: "application/json" };
+        const etag = etagMap.get(id);
+        if (etag) headers["If-None-Match"] = etag;
+        const feedSign = await signedRequestHeaders(safeDeps.signer, watch.feed, nowSec, state);
+        if (feedSign) Object.assign(headers, feedSign);
+        resp = await fetchImpl(watch.feed, { headers, signal: timeoutSignal() });
+      } catch {
+        state.pause.until = nowSec + 120;
+        const lastErr = lastTransientErrorAt(state);
+        const shouldWrite = dirty || lastErr === null || nowSec - lastErr >= 600;
+        addEvent(state, nowSec, "fetch_error");
+        if (shouldWrite) await writeState(env, id, state);
+        results.push({ id, skipped: "fetch_error" });
+        continue;
+      }
+      const status = resp && Number.isFinite(Number(resp.status)) ? Number(resp.status) : 0;
+      const cfMitigated = getHeader(resp, "cf-mitigated") !== null;
+      if (status === 304) {
+        const etag304 = getHeader(resp, "etag");
+        if (etag304) etagMap.set(id, etag304);
+        const heartbeatDue = nowSec - state.lastHeartbeat >= 3600;
+        const needsReset = state.pause.n !== 0;
+        if (state.pending && Array.isArray(state.pending.variants) && state.pending.variants.length > 0) {
+          try {
+            const sender304 = safeDeps.sendFastAlert || sendFastAlert;
+            await sender304(env, watch, state.pending.variants, nowSec, state, safeDeps);
+          } catch {
+            addEvent(state, nowSec, "alert_error");
+          }
+          state.pause.n = 0;
+          state.lastOk = nowSec;
+          if (heartbeatDue) state.lastHeartbeat = nowSec;
+          await writeState(env, id, state, nowSec);
+        } else if (dirty || heartbeatDue || needsReset) {
+          state.pause.n = 0;
+          state.lastOk = nowSec;
+          if (heartbeatDue) state.lastHeartbeat = nowSec;
+          await writeState(env, id, state, nowSec);
+        }
+        results.push({ id, status: 304, restocks: [] });
+        continue;
+      }
+      let parsedFeed = null;
+      if (status === 200) {
+        let feedText = null;
+        try {
+          feedText = resp && typeof resp.text === "function" ? await resp.text() : null;
+        } catch {
+          feedText = null;
+        }
+        parsedFeed = feedText ? parseFeed(feedText) : null;
+      }
+      const isRefusal =
+        status === 401 || status === 403 || status === 429 || cfMitigated || (status === 200 && !parsedFeed);
+      if (isRefusal) {
+        state.pause.n = (state.pause.n || 0) + 1;
+        const backoff = backoffSeconds(state.pause.n);
+        const retryAfter = parseRetryAfter(resp, nowSec);
+        state.pause.until = nowSec + Math.max(retryAfter, backoff);
+        if (state.pause.n >= 5) state.disabled = true;
+        addEvent(state, nowSec, "refusal");
+        await writeState(env, id, state);
+        results.push({ id, status, refused: true, pauseUntil: state.pause.until, disabled: state.disabled });
+        continue;
+      }
+      if (status !== 200) {
+        state.pause.until = nowSec + 120;
+        const lastErr = lastTransientErrorAt(state);
+        const shouldWrite = dirty || lastErr === null || nowSec - lastErr >= 600;
+        addEvent(state, nowSec, "transient_error");
+        if (shouldWrite) await writeState(env, id, state);
+        results.push({ id, status, skipped: "transient_error" });
+        continue;
+      }
+      const etag = getHeader(resp, "etag");
+      if (etag) etagMap.set(id, etag);
+      const nowAvail = availableSet(parsedFeed.products, watch.exclude);
+      const rawRestocks = diffRestocks(prevAvail, nowAvail);
+      const wasPaused = prevPauseN !== 0 || (prevPauseUntil > 0 && prevPauseUntil <= nowSec && prevPauseUntil > prevLastOk);
+      const longGap = prevLastOk > 0 && nowSec - prevLastOk > 3600;
+      const isBaseline = prevRev === 0 || longGap || wasPaused;
+      const restocks = isBaseline ? [] : rawRestocks;
+      const availChanged = !arraysEqual(prevAvail, nowAvail);
+      const heartbeatDue = nowSec - state.lastHeartbeat >= 3600;
+      const needsReset = state.pause.n !== 0;
+      const prevPending = state.pending && Array.isArray(state.pending.variants) && state.pending.variants.length > 0 ? state.pending : null;
+      state.avail = nowAvail;
+      state.lastOk = nowSec;
+      state.pause.n = 0;
+      pruneAlerted(state, nowSec);
+      const sender = safeDeps.sendFastAlert || sendFastAlert;
+      const alertVariantsFor = (ids) => {
+        if (typeof safeDeps.sendFastAlert === "function") return ids;
+        const byId = new Map();
+        for (const prod of parsedFeed.products || []) {
+          for (const v of prod.variants || []) {
+            byId.set(String(v.id), {
+              id: String(v.id),
+              handle: prod.handle || "",
+              productTitle: prod.title || "",
+              variantTitle: prod.variants && prod.variants.length > 1 ? v.title || "" : "",
+              title: prod.title || "",
+            });
+          }
+        }
+        return ids.map((vid) => byId.get(String(vid)) || String(vid));
+      };
+      if (prevPending) {
+        try {
+          await sender(env, watch, prevPending.variants, nowSec, state, safeDeps);
+        } catch {
+          addEvent(state, nowSec, "alert_error");
+        }
+        if (restocks.length > 0) {
+          const newVariants = alertVariantsFor(restocks);
+          if (state.pending && Array.isArray(state.pending.variants)) {
+            const existingIds = new Set(state.pending.variants.map((x) => String(x && typeof x === "object" ? x.id : x)));
+            for (const nv of newVariants) {
+              const nid = String(nv && typeof nv === "object" ? nv.id : nv);
+              if (!existingIds.has(nid)) state.pending.variants.push(nv);
+            }
+          } else {
+            state.pending = { variants: newVariants, cursor: null, attempts: 0, failed: false };
+          }
+        }
+        if (heartbeatDue) state.lastHeartbeat = nowSec;
+        await writeState(env, id, state, nowSec);
+      } else if (restocks.length > 0) {
+        try {
+          await sender(env, watch, alertVariantsFor(restocks), nowSec, state, safeDeps);
+        } catch {
+          addEvent(state, nowSec, "alert_error");
+        }
+        if (heartbeatDue) state.lastHeartbeat = nowSec;
+        await writeState(env, id, state, nowSec);
+      } else if (availChanged || heartbeatDue || dirty || needsReset) {
+        if (heartbeatDue) state.lastHeartbeat = nowSec;
+        await writeState(env, id, state, nowSec);
+      }
+      results.push({ id, status: 200, restocks, avail: nowAvail, baseline: isBaseline });
+    } catch {
+      try {
+        if (state && env && env.SUBS && typeof env.SUBS.put === "function") {
+          addEvent(state, nowSec, "error");
+          await writeState(env, id, state);
+        }
+      } catch {}
+      results.push({ id, error: true });
+    }
+  }
+  return { results };
+}

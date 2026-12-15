@@ -18,6 +18,9 @@
  */
 
 import { buildPushPayload } from "@block65/webcrypto-web-push";
+import { DEFAULT_CONFIG, TIER_NAMES, validateConfig, buildAccess, canonKey, generateKey, validateKeyInput, keyHash, generateSalt, keyState, tierLetter, isLive } from "./tiers.js";
+import { fastTick, FAST_REGISTRY } from "./fast.js";
+import { loadSigner } from "./wba.mjs";
 
 const ALLOWED_PUSH_HOSTS = [
   "fcm.googleapis.com",
@@ -86,7 +89,11 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function sendOne(env, record, data, budget) {
+function nowSec() {
+  return Math.floor(Date.now() / 1000);
+}
+
+export async function sendOne(env, record, data, budget, fetchImpl) {
   let payload;
   try {
     payload = await buildPushPayload(
@@ -101,7 +108,7 @@ async function sendOne(env, record, data, budget) {
     if (budget && budget.used >= budget.max) return "failed";
     if (budget) budget.used += 1;
     try {
-      const resp = await fetch(record.endpoint, payload);
+      const resp = await (fetchImpl || fetch)(record.endpoint, payload);
       if (resp.status >= 200 && resp.status < 300) return "sent";
       if (resp.status === 404 || resp.status === 410) return "dead";
       if (resp.status !== 429 && resp.status < 500) return "failed";
@@ -175,6 +182,154 @@ function validateSubscriptionBody(body) {
 
 function accessCodeConfigured(env) {
   return typeof env.ACCESS_CODE === "string" && env.ACCESS_CODE.length > 0;
+}
+
+async function loadConfig(env) {
+  const raw = await env.SUBS.get("cfg");
+  if (!raw) return { config: DEFAULT_CONFIG, source: "default" };
+  try {
+    const parsed = JSON.parse(raw);
+    const result = validateConfig(parsed);
+    if (result.error) return { config: DEFAULT_CONFIG, source: "default" };
+    return { config: result.config, source: "kv" };
+  } catch {
+    return { config: DEFAULT_CONFIG, source: "default" };
+  }
+}
+
+async function readKeys(env) {
+  const raw = await env.SUBS.get("keys");
+  if (raw === null || raw === undefined) return { keys: null, raw: null };
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return { keys: false, raw };
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || parsed.v !== 1) {
+    return { keys: false, raw };
+  }
+  if (!parsed.tiers || typeof parsed.tiers !== "object" || Array.isArray(parsed.tiers)) {
+    return { keys: false, raw };
+  }
+  for (const tier of TIER_NAMES) {
+    const t = parsed.tiers[tier];
+    if (t === null) continue;
+    if (!t || typeof t !== "object" || Array.isArray(t)) return { keys: false, raw };
+    if (!Number.isInteger(t.version) || !Number.isInteger(t.expires)) return { keys: false, raw };
+    if (t.src !== "env" && t.src !== "kv") return { keys: false, raw };
+  }
+  return { keys: parsed, raw };
+}
+
+export async function loadKeys(env) {
+  const { keys } = await readKeys(env);
+  return keys === false || keys === null ? null : keys;
+}
+
+async function ensureKeys(env, config, now, preReadKeys) {
+  const { keys } = preReadKeys !== undefined ? { keys: preReadKeys } : await readKeys(env);
+  if (keys === false) return false;
+  if (keys !== null) return keys;
+  const ttl = config.keyTtlDays.public;
+  const bootstrap = {
+    v: 1,
+    tiers: {
+      public: { src: "env", version: 1, setAt: now, expires: ttl === 0 ? 0 : now + ttl * 86400 },
+      friend: null,
+      admin: null
+    }
+  };
+  await env.SUBS.put("keys", JSON.stringify(bootstrap));
+  return bootstrap;
+}
+
+function noKeyUsable(env, keys) {
+  if (accessCodeConfigured(env)) return false;
+  if (!keys || keys === false) return true;
+  for (const tier of TIER_NAMES) {
+    const t = keys.tiers ? keys.tiers[tier] : null;
+    if (t && t.src === "kv") return false;
+  }
+  return true;
+}
+
+async function resolveTier(env, keys, provided, now) {
+  if (provided === "") return null;
+  if (!keys || keys === false) return null;
+  const c = canonKey(provided);
+  let matchedTier = null;
+  let matchedRecord = null;
+  for (const tier of ["admin", "friend", "public"]) {
+    const t = keys.tiers ? keys.tiers[tier] : null;
+    if (!t) continue;
+    let matched = false;
+    if (t.src === "env") {
+      matched = accessCodeConfigured(env) && await constantTimeEquals(provided, env.ACCESS_CODE);
+    } else if (t.src === "kv") {
+      if (typeof t.salt === "string" && typeof t.hash === "string") {
+        matched = await constantTimeEquals(await keyHash(tier, t.salt, c), t.hash);
+      }
+    }
+    if (matched && !matchedTier) {
+      matchedTier = tier;
+      matchedRecord = t;
+    }
+  }
+  if (!matchedTier) return null;
+  if (matchedRecord.expires > 0 && matchedRecord.expires <= now) return null;
+  return { tier: matchedTier, version: matchedRecord.version, expires: matchedRecord.expires };
+}
+
+function keyInfo(t, now) {
+  if (!t) return { set: false, state: "unset", version: null, source: null, setAt: null, expires: null };
+  return {
+    set: true,
+    state: keyState(t, now),
+    version: t.version,
+    source: t.src,
+    setAt: Number.isInteger(t.setAt) ? t.setAt : null,
+    expires: t.expires
+  };
+}
+
+async function keyInUse(env, keys, excludeTier, canon, rawKey) {
+  let inUse = false;
+  for (const other of TIER_NAMES) {
+    if (other === excludeTier) continue;
+    const t = keys.tiers[other];
+    if (!t) continue;
+    if (t.src === "kv") {
+      if (typeof t.salt !== "string" || typeof t.hash !== "string") continue;
+      const h = await keyHash(other, t.salt, canon);
+      if (await constantTimeEquals(h, t.hash)) inUse = true;
+    } else if (t.src === "env" && other === "public" && accessCodeConfigured(env)) {
+      if (await constantTimeEquals(rawKey, env.ACCESS_CODE)) inUse = true;
+      if (await constantTimeEquals(canon, env.ACCESS_CODE)) inUse = true;
+      if (await constantTimeEquals(canon, canonKey(env.ACCESS_CODE))) inUse = true;
+    }
+  }
+  return inUse;
+}
+
+function expiryFor(config, tier, days, now) {
+  const d = days === undefined ? config.keyTtlDays[tier] : days;
+  return d === 0 ? 0 : now + d * 86400;
+}
+
+async function requireAdmin(request, env) {
+  if (typeof env.ADMIN_SECRET !== "string" || env.ADMIN_SECRET.length < 32) {
+    return json({ error: "not configured" }, 503);
+  }
+  const authHeader = request.headers.get("Authorization");
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return json({ error: "unauthorized" }, 401);
+  }
+  const provided = authHeader.slice(7);
+  if (!(await constantTimeEquals(provided, env.ADMIN_SECRET))) {
+    return json({ error: "unauthorized" }, 401);
+  }
+  return null;
 }
 
 function clientIp(request) {
@@ -255,12 +410,53 @@ function validateNotifyBody(body) {
     if (trimmedBody.length === 0) return { error: "body must not be empty" };
     if (typeof url !== "string" || !(url.startsWith("/") || url.startsWith("https://")) || url.length > MAX_URL_LEN) return { error: "invalid url" };
     if (typeof tag !== "string" || tag.length > MAX_TAG_LEN) return { error: "invalid tag" };
+    if (batch.variants !== undefined) {
+      if (!Array.isArray(batch.variants) || batch.variants.length > 100) return { error: "invalid variants" };
+      for (const variant of batch.variants) {
+        if (typeof variant !== "string" || !/^\d{1,20}$/.test(variant)) return { error: "invalid variants" };
+      }
+    }
   }
   if (cursor !== null && cursor !== undefined && typeof cursor !== "string") return { error: "invalid cursor" };
   return { batches, cursor: cursor || "" };
 }
 
-async function readSub(env, id) {
+function pendingVariantIds(state) {
+  const ids = new Set();
+  const pending = state && typeof state === "object" ? state.pending : null;
+  if (!pending || typeof pending !== "object") return ids;
+  const lists = [pending.variants, pending.variantIds, pending.ids];
+  for (const list of lists) {
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      if (typeof item === "string" || typeof item === "number") ids.add(String(item));
+      else if (item && typeof item === "object" && item.id !== undefined) ids.add(String(item.id));
+    }
+  }
+  if (typeof pending.variantId === "string" || typeof pending.variantId === "number") ids.add(String(pending.variantId));
+  if (typeof pending.id === "string" || typeof pending.id === "number") ids.add(String(pending.id));
+  return ids;
+}
+
+function variantsAllAlerted(variants, state, now) {
+  if (!Array.isArray(variants) || variants.length === 0) return false;
+  if (!state || typeof state !== "object") return false;
+  const pendingIds = pendingVariantIds(state);
+  const alerted = state.alerted;
+  return variants.every(function (variantId) {
+    const id = String(variantId);
+    if (pendingIds.has(id)) return true;
+    if (Array.isArray(alerted) && alerted.includes(id)) return true;
+    if (alerted && typeof alerted === "object") {
+      const ts = alerted[id];
+      if (ts === true) return true;
+      if (typeof ts === "number" && ts > now - 21600) return true;
+    }
+    return false;
+  });
+}
+
+export async function readSub(env, id) {
   const val = await env.SUBS.get(`sub:${id}`);
   return val ? JSON.parse(val) : null;
 }
@@ -273,7 +469,7 @@ async function deleteSub(env, id) {
   await env.SUBS.delete(`sub:${id}`);
 }
 
-async function readIndex(env, maker) {
+export async function readIndex(env, maker) {
   const val = await env.SUBS.get(`idx:${maker}`);
   return val ? JSON.parse(val) : [];
 }
@@ -286,19 +482,19 @@ async function writeIndex(env, maker, arr) {
   }
 }
 
-function parseIndexEntry(entry) {
-  const [id, r] = entry;
-  return { id, r: r === 1 };
+export function parseIndexEntry(entry) {
+  const [id, r, t] = entry;
+  return { id, r: r === 1, t: t || "p" };
 }
 
-function makeIndexEntry(id, r) {
-  return [id, r ? 1 : 0];
+function makeIndexEntry(id, r, t) {
+  return [id, r ? 1 : 0, t || "p"];
 }
 
-async function addToIndex(env, maker, id, r) {
+async function addToIndex(env, maker, id, r, t) {
   const arr = await readIndex(env, maker);
   const filtered = arr.filter(e => e[0] !== id);
-  filtered.push(makeIndexEntry(id, r));
+  filtered.push(makeIndexEntry(id, r, t));
   await writeIndex(env, maker, filtered);
 }
 
@@ -352,8 +548,12 @@ export default {
         if (!body || typeof body !== "object" || Array.isArray(body)) {
           return json({ error: "invalid body" }, 400, cors);
         }
-        // Fail closed: a missing secret must not leave sign-ups open.
-        if (!accessCodeConfigured(env)) {
+        const now = Math.floor(Date.now() / 1000);
+        const { keys: initialKeys } = await readKeys(env);
+        if (initialKeys === false) {
+          return json({ error: "keys_unavailable" }, 503, cors);
+        }
+        if (noKeyUsable(env, initialKeys)) {
           return json({ error: "access_code_not_configured" }, 503, cors);
         }
         const failures = await readAccessFailures(env, clientIp(request));
@@ -361,17 +561,31 @@ export default {
           return json({ error: "too_many_attempts" }, 429, cors);
         }
         const provided = typeof body.accessCode === "string" ? body.accessCode : "";
-        if (!(await constantTimeEquals(provided, env.ACCESS_CODE))) {
+        const { config } = await loadConfig(env);
+        const tierKeys = await ensureKeys(env, config, now, initialKeys);
+        if (tierKeys === false) {
+          return json({ error: "keys_unavailable" }, 503, cors);
+        }
+        const resolved = await resolveTier(env, tierKeys, provided, now);
+        if (!resolved) {
           await recordAccessFailure(env, failures);
           return json({ error: "bad_access_code" }, 403, cors);
         }
+        const { tier, version, expires } = resolved;
+        const access = buildAccess(config, tier, expires);
         const validated = validateSubscriptionBody(body);
         if (validated.error) return json({ error: validated.error }, 400, cors);
         const { endpoint, keys, makers, retailers } = validated;
 
         const id = (await sha256Base64Url(endpoint)).slice(0, 22);
-        const now = Math.floor(Date.now() / 1000);
         const existing = await readSub(env, id);
+
+        if (makers.length > config.tiers[tier].maxMakers) {
+          const canKeep = !!existing && Array.isArray(existing.makers) && makers.every((m) => existing.makers.includes(m));
+          if (!canKeep) {
+            return json({ error: "too_many_makers", access }, 403, cors);
+          }
+        }
 
         const newRecord = {
           id,
@@ -379,24 +593,32 @@ export default {
           keys,
           makers,
           retailers,
+          tier,
+          kver: version,
           created: existing?.created ?? now,
           updated: now,
           last_test: existing?.last_test ?? 0
         };
 
         if (existing &&
+            existing.tier !== undefined &&
+            existing.kver !== undefined &&
+            (existing.tier || "public") === tier &&
+            (existing.kver || 1) === version &&
             existing.endpoint === endpoint &&
-            existing.keys.p256dh === keys.p256dh &&
-            existing.keys.auth === keys.auth &&
+            existing.keys?.p256dh === keys.p256dh &&
+            existing.keys?.auth === keys.auth &&
             JSON.stringify(existing.makers) === JSON.stringify(makers) &&
             existing.retailers === retailers) {
-          return json({ ok: true, id, changed: false }, 200, cors);
+          return json({ ok: true, id, changed: false, access }, 200, cors);
         }
 
         // Update indexes for maker changes
         const oldMakers = new Set(existing?.makers ?? []);
         const newMakers = new Set(makers);
         const allMakers = new Set([...oldMakers, ...newMakers]);
+        const oldTier = existing ? (existing.tier || "public") : null;
+        const letter = tierLetter(tier);
 
         for (const maker of allMakers) {
           const wasInOld = oldMakers.has(maker);
@@ -405,16 +627,16 @@ export default {
           const newR = retailers;
 
           if (!wasInOld && isInNew) {
-            await addToIndex(env, maker, id, newR);
+            await addToIndex(env, maker, id, newR, letter);
           } else if (wasInOld && !isInNew) {
             await removeFromIndex(env, maker, id);
-          } else if (wasInOld && isInNew && oldR !== newR) {
-            await addToIndex(env, maker, id, newR);
+          } else if (wasInOld && isInNew && (oldR !== newR || oldTier !== tier)) {
+            await addToIndex(env, maker, id, newR, letter);
           }
         }
 
         await writeSub(env, id, newRecord);
-        return json({ ok: true, id, changed: true }, 200, cors);
+        return json({ ok: true, id, changed: true, access }, 200, cors);
       }
 
       if (method === "POST" && path === "/unsubscribe") {
@@ -504,10 +726,10 @@ export default {
             indexCache.set(maker, idx);
           }
           for (const entry of idx) {
-            const { id, r } = parseIndexEntry(entry);
+            const { id, r, t } = parseIndexEntry(entry);
             const matches = source === "direct" || (source === "retailer" && (r || !has_direct_shop));
             if (matches) {
-              deliveries.push({ batchIndex, id });
+              deliveries.push({ batchIndex, id, t });
             }
           }
         }
@@ -536,11 +758,57 @@ export default {
 
         const chunk = deduped.slice(startIdx, startIdx + chunkSize);
         const budget = { used: 0, max: MAX_NOTIFY_FETCHES };
+        const keys = await loadKeys(env);
+        const nowS = Math.floor(Date.now() / 1000);
+
+        const batchFastDeduped = new Map();
+        if (batches.some(function (b) { return Array.isArray(b.variants) && b.variants.length > 0; })) {
+          const fastCfg = await loadConfig(env);
+          const fastCache = new Map();
+          for (let batchIndex = 0; batchIndex < batches.length; batchIndex++) {
+            const batch = batches[batchIndex];
+            if (!Array.isArray(batch.variants) || batch.variants.length === 0) continue;
+            if (batch.source !== "direct") continue;
+            const maker = batch.maker;
+            if (!fastCache.has(maker)) {
+              let watchIds;
+              if (fastCfg.source === "kv") {
+                const fast = fastCfg.config && fastCfg.config.fast;
+                watchIds = fast && fast.enabled && Array.isArray(fast.watches) && fast.watches.includes(maker) ? [maker] : [];
+              } else {
+                watchIds = [maker];
+              }
+              let fastState = null;
+              for (const watchId of watchIds) {
+                try {
+                  const rawFast = await env.SUBS.get(`fast:${watchId}`);
+                  if (rawFast) fastState = JSON.parse(rawFast);
+                } catch {
+                  fastState = null;
+                }
+                if (fastState) break;
+              }
+              fastCache.set(maker, fastState);
+            }
+            const fastState = fastCache.get(maker);
+            if (fastState && variantsAllAlerted(batch.variants, fastState, nowS)) {
+              batchFastDeduped.set(batchIndex, true);
+            }
+          }
+        }
 
         const results = await Promise.all(chunk.map(async function (delivery) {
           const record = await readSub(env, delivery.id);
           if (!record) return { id: delivery.id, result: "skipped" };
+          if (!isLive(record, keys, nowS)) return { id: delivery.id, result: "skippedLive" };
           const batch = batches[delivery.batchIndex];
+          if (batchFastDeduped.get(delivery.batchIndex)) {
+            const indexTier = delivery.t === "f" ? "friend" : delivery.t === "a" ? "admin" : "public";
+            const effectiveTier = record.tier || indexTier;
+            if (effectiveTier === "friend" || effectiveTier === "admin") {
+              return { id: delivery.id, result: "skippedFast" };
+            }
+          }
           const result = await sendOne(env, record, {
             title: batch.title.slice(0, 120),
             body: batch.body.slice(0, 300),
@@ -552,10 +820,12 @@ export default {
 
         let sent = 0;
         let failed = 0;
+        let skipped = 0;
         const prunedIds = new Set();
         for (const r of results) {
           if (r.result === "sent") sent++;
           else if (r.result === "failed") failed++;
+          else if (r.result === "skippedLive" || r.result === "skippedFast") skipped++;
           else if (r.result === "dead") prunedIds.add(r.id);
         }
 
@@ -579,6 +849,7 @@ export default {
           ok: true,
           sent,
           failed,
+          skipped,
           pruned,
           remaining,
           next_cursor: nextCursor,
@@ -586,10 +857,349 @@ export default {
         });
       }
 
+      if (path.startsWith("/admin/")) {
+        const adminError = await requireAdmin(request, env);
+        if (adminError) return adminError;
+        if (method === "GET" && path === "/admin/config") {
+          const { config, source } = await loadConfig(env);
+          return json({ ok: true, config, source });
+        }
+        if (method === "POST" && path === "/admin/config") {
+          const text = await request.text();
+          if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413);
+          let body;
+          try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+          const result = validateConfig(body);
+          if (result.error) return json({ error: "invalid config" }, 400);
+          await env.SUBS.put("cfg", JSON.stringify(result.config));
+          return json({ ok: true, config: result.config });
+        }
+        if (method === "GET" && path === "/admin/keys") {
+          const now = Math.floor(Date.now() / 1000);
+          const { config } = await loadConfig(env);
+          const keys = await ensureKeys(env, config, now);
+          if (keys === false) return json({ error: "keys corrupt" }, 500);
+          return json({
+            ok: true,
+            tiers: {
+              public: keyInfo(keys.tiers.public, now),
+              friend: keyInfo(keys.tiers.friend, now),
+              admin: keyInfo(keys.tiers.admin, now)
+            }
+          });
+        }
+        if (method === "POST" && path === "/admin/keys/rotate") {
+          const text = await request.text();
+          if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413);
+          let body;
+          try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+          if (!body || typeof body !== "object" || Array.isArray(body)) {
+            return json({ error: "invalid tier" }, 400);
+          }
+          const tier = body.tier;
+          if (!TIER_NAMES.includes(tier)) return json({ error: "invalid tier" }, 400);
+          const days = body.days;
+          if (days !== undefined && (!Number.isInteger(days) || days < 0 || days > 365)) {
+            return json({ error: "invalid days" }, 400);
+          }
+          const now = Math.floor(Date.now() / 1000);
+          const { config } = await loadConfig(env);
+          const keys = await ensureKeys(env, config, now);
+          if (keys === false) return json({ error: "keys corrupt" }, 500);
+          let generated = null;
+          let canon = null;
+          for (let attempt = 0; attempt < 3; attempt++) {
+            generated = generateKey();
+            canon = canonKey(generated);
+            if (!(await keyInUse(env, keys, tier, canon, generated))) break;
+          }
+          const salt = generateSalt();
+          const hash = await keyHash(tier, salt, canon);
+          const prev = keys.tiers[tier];
+          const version = (prev && Number.isInteger(prev.version) ? prev.version : 0) + 1;
+          const expires = expiryFor(config, tier, days, now);
+          const next = JSON.parse(JSON.stringify(keys));
+          next.tiers[tier] = { src: "kv", hash, salt, version, setAt: now, expires };
+          await env.SUBS.put("keys", JSON.stringify(next));
+          return json({ ok: true, tier, key: generated, version, expires });
+        }
+        if (method === "POST" && path === "/admin/keys/set") {
+          const text = await request.text();
+          if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413);
+          let body;
+          try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+          if (!body || typeof body !== "object" || Array.isArray(body)) {
+            return json({ error: "invalid tier" }, 400);
+          }
+          const tier = body.tier;
+          if (!TIER_NAMES.includes(tier)) return json({ error: "invalid tier" }, 400);
+          const days = body.days;
+          if (days !== undefined && (!Number.isInteger(days) || days < 0 || days > 365)) {
+            return json({ error: "invalid days" }, 400);
+          }
+          const key = body.key;
+          if (typeof key !== "string" || !validateKeyInput(key)) {
+            return json({ error: "invalid key" }, 400);
+          }
+          const now = Math.floor(Date.now() / 1000);
+          const { config } = await loadConfig(env);
+          const keys = await ensureKeys(env, config, now);
+          if (keys === false) return json({ error: "keys corrupt" }, 500);
+          const canon = canonKey(key);
+          if (await keyInUse(env, keys, tier, canon, key)) {
+            return json({ error: "key in use" }, 409);
+          }
+          const salt = generateSalt();
+          const hash = await keyHash(tier, salt, canon);
+          const prev = keys.tiers[tier];
+          const version = (prev && Number.isInteger(prev.version) ? prev.version : 0) + 1;
+          const expires = expiryFor(config, tier, days, now);
+          const next = JSON.parse(JSON.stringify(keys));
+          next.tiers[tier] = { src: "kv", hash, salt, version, setAt: now, expires };
+          await env.SUBS.put("keys", JSON.stringify(next));
+          return json({ ok: true, tier, version, expires });
+        }
+        if (method === "GET" && path === "/admin/stats") {
+          const cursorParam = url.searchParams.get("cursor");
+          let totalSubscriptions = null;
+          if (!cursorParam) {
+            totalSubscriptions = 0;
+            let subCursor;
+            for (;;) {
+              const subPage = await env.SUBS.list({ prefix: "sub:", limit: 1000, cursor: subCursor });
+              totalSubscriptions += subPage.keys.length;
+              if (subPage.list_complete) break;
+              subCursor = subPage.cursor;
+              if (!subCursor) break;
+            }
+          }
+          const idxPage = await env.SUBS.list({ prefix: "idx:", limit: 40, cursor: cursorParam || undefined });
+          const makers = [];
+          for (const keyObj of idxPage.keys) {
+            const maker = keyObj.name.slice(4);
+            const arr = await readIndex(env, maker);
+            const byTier = { public: 0, friend: 0, admin: 0 };
+            let retailers = 0;
+            for (const entry of arr) {
+              const parsed = parseIndexEntry(entry);
+              if (parsed.r) retailers++;
+              if (parsed.t === "f") byTier.friend++;
+              else if (parsed.t === "a") byTier.admin++;
+              else byTier.public++;
+            }
+            makers.push({ maker, subscribers: arr.length, retailers, byTier });
+          }
+          return json({
+            ok: true,
+            makers,
+            next_cursor: idxPage.list_complete ? null : idxPage.cursor,
+            total_subscriptions: totalSubscriptions
+          });
+        }
+        if (method === "POST" && path === "/admin/test-push") {
+          const text = await request.text();
+          if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413);
+          let body;
+          try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+          if (!body || typeof body !== "object" || Array.isArray(body)) {
+            return json({ error: "invalid maker" }, 400);
+          }
+          const maker = body.maker;
+          if (typeof maker !== "string" || !MAKER_SLUG_RE.test(maker)) {
+            return json({ error: "invalid maker" }, 400);
+          }
+          if (body.title !== undefined && (typeof body.title !== "string" || body.title.length > 100)) {
+            return json({ error: "invalid message" }, 400);
+          }
+          if (body.body !== undefined && (typeof body.body !== "string" || body.body.length > 300)) {
+            return json({ error: "invalid message" }, 400);
+          }
+          if (body.dryRun !== undefined && typeof body.dryRun !== "boolean") {
+            return json({ error: "invalid dryRun" }, 400);
+          }
+          let cursor = null;
+          if (body.cursor !== undefined && body.cursor !== null) {
+            if (typeof body.cursor !== "string" || body.cursor.length < 1 || body.cursor.length > 64) {
+              return json({ error: "invalid cursor" }, 400);
+            }
+            cursor = body.cursor;
+          }
+          const chunkSize = Math.min(Math.max(parseInt(env.CHUNK_SIZE || String(DEFAULT_CHUNK_SIZE), 10), MIN_CHUNK_SIZE), MAX_CHUNK_SIZE);
+          const entries = await readIndex(env, maker);
+          const ids = entries.map(function (e) { return parseIndexEntry(e).id; });
+          ids.sort(function (a, b) { return a < b ? -1 : a > b ? 1 : 0; });
+          let startIdx = 0;
+          if (cursor) {
+            startIdx = ids.length;
+            for (let i = 0; i < ids.length; i++) {
+              if (ids[i] > cursor) { startIdx = i; break; }
+            }
+          }
+          const chunk = ids.slice(startIdx, startIdx + chunkSize);
+          const keys = await loadKeys(env);
+          const nowS = Math.floor(Date.now() / 1000);
+          let recipients = 0;
+          let skipped = 0;
+          const liveRecords = [];
+          for (const id of chunk) {
+            const record = await readSub(env, id);
+            if (!record) continue;
+            if (!isLive(record, keys, nowS)) {
+              skipped++;
+              continue;
+            }
+            recipients++;
+            liveRecords.push({ id: id, record: record });
+          }
+          const remaining = ids.length - startIdx - chunk.length;
+          const nextCursor = chunk.length > 0 ? chunk[chunk.length - 1] : null;
+          if (body.dryRun !== true) {
+            const budget = { used: 0, max: MAX_NOTIFY_FETCHES };
+            const title = body.title !== undefined ? body.title : "Stock Watch test";
+            const msg = body.body !== undefined ? body.body : "Admin test push";
+            const results = await Promise.all(liveRecords.map(function (entry) {
+              return sendOne(env, entry.record, { title: title, body: msg, tag: "admin-test", url: "/" }, budget).then(function (result) {
+                return { id: entry.id, record: entry.record, result: result };
+              });
+            }));
+            let sent = 0;
+            let failed = 0;
+            let pruned = 0;
+            for (const r of results) {
+              if (r.result === "sent") sent++;
+              else if (r.result === "failed") failed++;
+              else if (r.result === "dead") {
+                await removeFromAllIndexes(env, r.record);
+                await deleteSub(env, r.id);
+                pruned++;
+              }
+            }
+            return json({
+              ok: true,
+              dryRun: false,
+              sent,
+              failed,
+              pruned,
+              skipped,
+              remaining,
+              next_cursor: nextCursor,
+              total: ids.length
+            });
+          }
+          return json({
+            ok: true,
+            dryRun: true,
+            recipients,
+            skipped,
+            remaining,
+            next_cursor: nextCursor,
+            total: ids.length
+          });
+        }
+        if (method === "GET" && path === "/admin/fast") {
+          const { config } = await loadConfig(env);
+          const watches = [];
+          for (const id of config.fast.watches) {
+            const known = Object.prototype.hasOwnProperty.call(FAST_REGISTRY, id);
+            let state = null;
+            if (known) {
+              const raw = await env.SUBS.get(`fast:${id}`);
+              if (raw) {
+                try {
+                  const parsed = JSON.parse(raw);
+                  if (parsed && typeof parsed === "object") {
+                    state = {
+                      rev: parsed.rev,
+                      availCount: Array.isArray(parsed.avail) ? parsed.avail.length : 0,
+                      lastOk: parsed.lastOk,
+                      pause: parsed.pause,
+                      robots: parsed.robots,
+                      disabled: parsed.disabled,
+                      recentEvents: Array.isArray(parsed.events) ? parsed.events.slice(-10) : []
+                    };
+                  }
+                } catch {
+                  state = null;
+                }
+              }
+            }
+            watches.push({ id, known, state });
+          }
+          let signEnabled = false;
+          try {
+            signEnabled = (await loadSigner(env.WEB_BOT_AUTH_PRIVATE_KEY)) !== null;
+          } catch {
+            signEnabled = false;
+          }
+          return json({
+            ok: true,
+            config: { enabled: config.fast.enabled, watches: config.fast.watches },
+            sign: { enabled: signEnabled },
+            watches
+          });
+        }
+        if (method === "POST" && path === "/admin/fast/resume") {
+          const text = await request.text();
+          if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413);
+          let body;
+          try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+          if (!body || typeof body !== "object" || Array.isArray(body)) {
+            return json({ error: "invalid id" }, 400);
+          }
+          const id = body.id;
+          if (typeof id !== "string" || !/^[a-z0-9-]{1,40}$/.test(id)) {
+            return json({ error: "invalid id" }, 400);
+          }
+          if (!Object.prototype.hasOwnProperty.call(FAST_REGISTRY, id)) {
+            return json({ error: "unknown watch" }, 404);
+          }
+          const raw = await env.SUBS.get(`fast:${id}`);
+          let state = null;
+          if (raw) {
+            try { state = JSON.parse(raw); } catch { state = null; }
+          }
+          if (!state || typeof state !== "object") {
+            state = {
+              rev: 0,
+              avail: [],
+              lastOk: 0,
+              lastHeartbeat: 0,
+              pause: { until: 0, n: 0 },
+              robots: { checked: 0, ok: true },
+              disabled: false,
+              alerted: {},
+              events: []
+            };
+          }
+          state.disabled = false;
+          state.pause = { until: 0, n: 0 };
+          if (!state.robots || typeof state.robots !== "object") {
+            state.robots = { checked: 0, ok: true };
+          }
+          state.robots.checked = 0;
+          const events = Array.isArray(state.events) ? state.events.slice(-10) : [];
+          events.push({ t: nowSec(), kind: "resume" });
+          state.events = events.slice(-10);
+          await env.SUBS.put(`fast:${id}`, JSON.stringify(state));
+          return json({ ok: true, id });
+        }
+        return json({ error: "not found" }, 404);
+      }
+
       return json({ error: "not found" }, 404, cors);
     } catch (e) {
       // Never leak secrets in error messages
       return json({ error: "internal error" }, 500, cors);
     }
+  },
+
+  async scheduled(event, env, ctx) {
+    let signer = null;
+    try {
+      signer = await loadSigner(env.WEB_BOT_AUTH_PRIVATE_KEY);
+    } catch {
+      signer = null;
+    }
+    ctx.waitUntil(fastTick(env, nowSec(), { fetch, signer }));
   }
 };
