@@ -11320,7 +11320,7 @@
     },
     "karas-pen-co": {
       "baselined_at": "2026-12-10T15:51:45.561Z",
-      "checked_at": "2026-12-15T17:00:36.783Z",
+      "checked_at": "2026-12-15T17:15:27.696Z",
       "products": {
         "69274951319652": {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -12471,13 +12471,13 @@
           "product": "Prospector Modal Pen Special Release",
           "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
           "listed_at": "2026-12-15T09:51:46-07:00",
-          "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-15T17:00:36.783Z",
           "qty_checked_at": "2026-12-15T17:02:22.308Z",
           "qty_ok_at": "2026-12-15T17:02:22.308Z",
           "qty": 3,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-10T15:51:45.561Z",
+          "baseline": true,
+          "in_stock_since": "2026-12-15T17:00:36.783Z"
         },
         "67695495970916": {
           "name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Schmidt EasyFlow 9000 - Black",
@@ -12529,13 +12529,13 @@
           "product": "Prospector Modal Pen Special Release",
           "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
           "listed_at": "2026-12-15T09:51:46-07:00",
-          "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-15T17:00:36.783Z",
           "qty_checked_at": "2026-12-15T17:02:22.308Z",
           "qty_ok_at": "2026-12-15T17:02:22.308Z",
           "qty": 2,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-10T15:51:45.561Z",
+          "baseline": true,
+          "in_stock_since": "2026-12-15T17:00:36.783Z"
         },
         "67695496101988": {
           "name": "Prospector Modal Pen Special Release – Fluted - Blue / Schmidt EasyFlow 9000 - Black",
@@ -12587,13 +12587,13 @@
           "product": "Prospector Modal Pen Special Release",
           "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
           "listed_at": "2026-12-15T09:51:46-07:00",
-          "first_seen": "2026-12-10T15:51:45.561Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-15T17:00:36.783Z",
           "qty_checked_at": "2026-12-15T17:02:22.308Z",
           "qty_ok_at": "2026-12-15T17:02:22.308Z",
           "qty": 9,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-10T15:51:45.561Z",
+          "baseline": true,
+          "in_stock_since": "2026-12-15T17:00:36.783Z"
         },
         "67695496233060": {
           "name": "Prospector Modal Pen Special Release – Smooth - Blue / Schmidt EasyFlow 9000 - Black",
@@ -14116,7 +14116,7 @@
     },
     "machine-era": {
       "baselined_at": "2026-12-10T15:51:45.757Z",
-      "checked_at": "2026-12-15T16:45:30.820Z",
+      "checked_at": "2026-12-15T17:15:27.894Z",
       "products": {
         "2082024260": {
           "name": "Machine Era Pen | Original Brass – Brass",
@@ -14613,7 +14613,7 @@
           "product": "Machine Era Pen | Stainless Steel",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
           "listed_at": "2016-03-10T18:16:00-05:00",
-          "qty": 11,
+          "qty": 13,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.757Z",
           "baseline": true
@@ -28901,7 +28901,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-15T16:45:36.912Z",
+      "checked_at": "2026-12-15T17:15:32.230Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -29132,7 +29132,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-6061-aluminum-conical-nose-pentel-energel-0-7mm-metal-nose-refill",
           "available": false,
           "price": {
-            "amount": 144,
+            "amount": 143,
             "currency": "CAD"
           },
           "product": "38 Clipless Click Pen - 6061 Aluminum - Conical Nose - Pentel EnerGel 0.7mm Metal Nose Refill",
@@ -30238,7 +30238,7 @@
           "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-iso-g2-schmidt-9000-m-round-nose-6al-4v-titanium-clip",
           "available": false,
           "price": {
-            "amount": 110,
+            "amount": 109,
             "currency": "CAD"
           },
           "product": "40 Click Pen - 6Al-4V Titanium - ISO G2 Schmidt 9000 M - Round Nose - 6Al-4V Titanium Clip",
