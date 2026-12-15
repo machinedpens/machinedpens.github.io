@@ -404,9 +404,50 @@ function validateNotifyBody(body) {
     if (trimmedBody.length === 0) return { error: "body must not be empty" };
     if (typeof url !== "string" || !(url.startsWith("/") || url.startsWith("https://")) || url.length > MAX_URL_LEN) return { error: "invalid url" };
     if (typeof tag !== "string" || tag.length > MAX_TAG_LEN) return { error: "invalid tag" };
+    if (batch.variants !== undefined) {
+      if (!Array.isArray(batch.variants) || batch.variants.length > 100) return { error: "invalid variants" };
+      for (const variant of batch.variants) {
+        if (typeof variant !== "string" || !/^\d{1,20}$/.test(variant)) return { error: "invalid variants" };
+      }
+    }
   }
   if (cursor !== null && cursor !== undefined && typeof cursor !== "string") return { error: "invalid cursor" };
   return { batches, cursor: cursor || "" };
+}
+
+function pendingVariantIds(state) {
+  const ids = new Set();
+  const pending = state && typeof state === "object" ? state.pending : null;
+  if (!pending || typeof pending !== "object") return ids;
+  const lists = [pending.variants, pending.variantIds, pending.ids];
+  for (const list of lists) {
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      if (typeof item === "string" || typeof item === "number") ids.add(String(item));
+      else if (item && typeof item === "object" && item.id !== undefined) ids.add(String(item.id));
+    }
+  }
+  if (typeof pending.variantId === "string" || typeof pending.variantId === "number") ids.add(String(pending.variantId));
+  if (typeof pending.id === "string" || typeof pending.id === "number") ids.add(String(pending.id));
+  return ids;
+}
+
+function variantsAllAlerted(variants, state, now) {
+  if (!Array.isArray(variants) || variants.length === 0) return false;
+  if (!state || typeof state !== "object") return false;
+  const pendingIds = pendingVariantIds(state);
+  const alerted = state.alerted;
+  return variants.every(function (variantId) {
+    const id = String(variantId);
+    if (pendingIds.has(id)) return true;
+    if (Array.isArray(alerted) && alerted.includes(id)) return true;
+    if (alerted && typeof alerted === "object") {
+      const ts = alerted[id];
+      if (ts === true) return true;
+      if (typeof ts === "number" && ts > now - 21600) return true;
+    }
+    return false;
+  });
 }
 
 export async function readSub(env, id) {
@@ -679,10 +720,10 @@ export default {
             indexCache.set(maker, idx);
           }
           for (const entry of idx) {
-            const { id, r } = parseIndexEntry(entry);
+            const { id, r, t } = parseIndexEntry(entry);
             const matches = source === "direct" || (source === "retailer" && (r || !has_direct_shop));
             if (matches) {
-              deliveries.push({ batchIndex, id });
+              deliveries.push({ batchIndex, id, t });
             }
           }
         }
@@ -714,11 +755,54 @@ export default {
         const keys = await loadKeys(env);
         const nowS = Math.floor(Date.now() / 1000);
 
+        const batchFastDeduped = new Map();
+        if (batches.some(function (b) { return Array.isArray(b.variants) && b.variants.length > 0; })) {
+          const fastCfg = await loadConfig(env);
+          const fastCache = new Map();
+          for (let batchIndex = 0; batchIndex < batches.length; batchIndex++) {
+            const batch = batches[batchIndex];
+            if (!Array.isArray(batch.variants) || batch.variants.length === 0) continue;
+            if (batch.source !== "direct") continue;
+            const maker = batch.maker;
+            if (!fastCache.has(maker)) {
+              let watchIds;
+              if (fastCfg.source === "kv") {
+                const fast = fastCfg.config && fastCfg.config.fast;
+                watchIds = fast && fast.enabled && Array.isArray(fast.watches) && fast.watches.includes(maker) ? [maker] : [];
+              } else {
+                watchIds = [maker];
+              }
+              let fastState = null;
+              for (const watchId of watchIds) {
+                try {
+                  const rawFast = await env.SUBS.get(`fast:${watchId}`);
+                  if (rawFast) fastState = JSON.parse(rawFast);
+                } catch {
+                  fastState = null;
+                }
+                if (fastState) break;
+              }
+              fastCache.set(maker, fastState);
+            }
+            const fastState = fastCache.get(maker);
+            if (fastState && variantsAllAlerted(batch.variants, fastState, nowS)) {
+              batchFastDeduped.set(batchIndex, true);
+            }
+          }
+        }
+
         const results = await Promise.all(chunk.map(async function (delivery) {
           const record = await readSub(env, delivery.id);
           if (!record) return { id: delivery.id, result: "skipped" };
           if (!isLive(record, keys, nowS)) return { id: delivery.id, result: "skippedLive" };
           const batch = batches[delivery.batchIndex];
+          if (batchFastDeduped.get(delivery.batchIndex)) {
+            const indexTier = delivery.t === "f" ? "friend" : delivery.t === "a" ? "admin" : "public";
+            const effectiveTier = record.tier || indexTier;
+            if (effectiveTier === "friend" || effectiveTier === "admin") {
+              return { id: delivery.id, result: "skippedFast" };
+            }
+          }
           const result = await sendOne(env, record, {
             title: batch.title.slice(0, 120),
             body: batch.body.slice(0, 300),
@@ -735,7 +819,7 @@ export default {
         for (const r of results) {
           if (r.result === "sent") sent++;
           else if (r.result === "failed") failed++;
-          else if (r.result === "skippedLive") skipped++;
+          else if (r.result === "skippedLive" || r.result === "skippedFast") skipped++;
           else if (r.result === "dead") prunedIds.add(r.id);
         }
 

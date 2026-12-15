@@ -13,6 +13,7 @@ import {
   etagMap,
   sendFastAlert,
 } from "../push-worker/src/fast.js";
+import worker from "../push-worker/src/index.js";
 import { createKv } from "./test-harness.mjs";
 
 test("FAST_USER_AGENT and FAST_REGISTRY", () => {
@@ -661,4 +662,183 @@ test("fastTick long gap and after-pause runs are silent baselines", async () => 
   await fastTick({ SUBS: kv2, CHUNK_SIZE: "15" }, NOW, { fetch: stub2.fetchImpl, sendOne: async () => { push2.push(1); return "sent"; } });
   assert.equal(push2.length, 0);
   assert.deepEqual((await readState(kv2)).avail, ["1001", "1002"]);
+});
+
+function b64url(bytes) {
+  return Buffer.from(bytes).toString("base64url");
+}
+
+async function makeNotifyEnv(kv) {
+  const vapid = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const vapidPub = b64url(await crypto.subtle.exportKey("raw", vapid.publicKey));
+  const vapidPrivJwk = await crypto.subtle.exportKey("jwk", vapid.privateKey);
+  const sub = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const subPub = b64url(await crypto.subtle.exportKey("raw", sub.publicKey));
+  const auth = b64url(crypto.getRandomValues(new Uint8Array(16)));
+  const env = {
+    SUBS: kv,
+    VAPID_PUBLIC: vapidPub,
+    VAPID_PRIVATE: vapidPrivJwk.d,
+    VAPID_SUBJECT: "mailto:test@example.com",
+    NOTIFY_SECRET: "test-notify-secret",
+    ACCESS_CODE: "test-access-code",
+    ADMIN_SECRET: "test-admin-secret-0123456789abcdef",
+    CHUNK_SIZE: "30",
+  };
+  return { env, keys: { p256dh: subPub, auth } };
+}
+
+async function notifyRequest(env, body) {
+  return worker.fetch(new Request("http://127.0.0.1/notify", {
+    method: "POST",
+    headers: { Authorization: "Bearer test-notify-secret", "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  }), env, {});
+}
+
+function notifyBatch(overrides = {}) {
+  return {
+    key: "autmog|direct",
+    maker: "autmog",
+    source: "direct",
+    has_direct_shop: true,
+    title: "Autmog: new pen in stock",
+    body: "Pen A",
+    url: "/stock-watch/#landed",
+    tag: "maker-autmog",
+    ...overrides,
+  };
+}
+
+async function withFetchStub(fn) {
+  const original = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, opts) => {
+    calls.push({ url: String(url), opts });
+    return new Response(null, { status: 201 });
+  };
+  try {
+    return await fn(calls);
+  } finally {
+    globalThis.fetch = original;
+  }
+}
+
+async function seedNotifySubs(kv, keys) {
+  await seedIndex(kv, [["pub1", 1, "p"], ["friend1", 1, "f"], ["admin1", 1, "a"]]);
+  await seedSub(kv, "pub1", { tier: "public", kver: 1, keys });
+  await seedSub(kv, "friend1", { tier: "friend", kver: 1, keys });
+  await seedSub(kv, "admin1", { tier: "admin", kver: 1, keys });
+}
+
+test("notify variants already alerted skips friend/admin but sends to public", async () => {
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ alerted: { "1002": Math.floor(Date.now() / 1000) } }));
+  await seedKeys(kv, liveTiers());
+  const { env, keys } = await makeNotifyEnv(kv);
+  await seedNotifySubs(kv, keys);
+  await withFetchStub(async (calls) => {
+    const res = await notifyRequest(env, { batches: [notifyBatch({ variants: ["1002"] })], cursor: null });
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.skipped, 2);
+    assert.equal(json.sent + json.pruned, 1);
+    assert.equal(calls.length, json.sent);
+    if (json.sent === 1) assert.ok(calls[0].url.includes("pub1"));
+  });
+});
+
+test("notify invalid variants gives 400 invalid variants", async () => {
+  const kv = createKv();
+  const { env } = await makeNotifyEnv(kv);
+  await withFetchStub(async (calls) => {
+    for (const variants of [["abc"], [123], "1002", Array.from({ length: 101 }, (_, i) => String(i + 1))]) {
+      const res = await notifyRequest(env, { batches: [notifyBatch({ variants })], cursor: null });
+      assert.equal(res.status, 400);
+      assert.deepEqual(await res.json(), { error: "invalid variants" });
+    }
+    assert.equal(calls.length, 0);
+  });
+});
+
+test("notify without variants behaves as before", async () => {
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ alerted: { "1002": Math.floor(Date.now() / 1000) } }));
+  await seedKeys(kv, liveTiers());
+  const { env, keys } = await makeNotifyEnv(kv);
+  await seedNotifySubs(kv, keys);
+  await withFetchStub(async (calls) => {
+    const res = await notifyRequest(env, { batches: [notifyBatch()], cursor: null });
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.skipped, 0);
+    assert.equal(json.sent + json.pruned, 3);
+    assert.equal(calls.length, json.sent);
+  });
+});
+
+test("notify variants alerted more than 6h ago still sends to friend/admin", async () => {
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ alerted: { "1002": Math.floor(Date.now() / 1000) - 21601 } }));
+  await seedKeys(kv, liveTiers());
+  const { env, keys } = await makeNotifyEnv(kv);
+  await seedNotifySubs(kv, keys);
+  await withFetchStub(async (calls) => {
+    const res = await notifyRequest(env, { batches: [notifyBatch({ variants: ["1002"] })], cursor: null });
+    const json = await res.json();
+    assert.equal(json.skipped, 0);
+    assert.equal(json.sent + json.pruned, 3);
+    assert.equal(calls.length, json.sent);
+  });
+});
+
+test("notify pending variants count as alerted for friend/admin", async () => {
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ alerted: {}, pending: { variants: ["1002"], cursor: "friend1" } }));
+  await seedKeys(kv, liveTiers());
+  const { env, keys } = await makeNotifyEnv(kv);
+  await seedNotifySubs(kv, keys);
+  await withFetchStub(async (calls) => {
+    const res = await notifyRequest(env, { batches: [notifyBatch({ variants: ["1002"] })], cursor: null });
+    const json = await res.json();
+    assert.equal(json.skipped, 2);
+    assert.equal(json.sent + json.pruned, 1);
+    assert.equal(calls.length, json.sent);
+  });
+});
+
+test("notify retailer batch is unaffected by variant dedupe", async () => {
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ alerted: { "1002": Math.floor(Date.now() / 1000) } }));
+  await seedKeys(kv, liveTiers());
+  const { env, keys } = await makeNotifyEnv(kv);
+  await seedNotifySubs(kv, keys);
+  await withFetchStub(async (calls) => {
+    const res = await notifyRequest(env, { batches: [notifyBatch({ source: "retailer", key: "autmog|retailer", variants: ["1002"] })], cursor: null });
+    const json = await res.json();
+    assert.equal(json.skipped, 0);
+    assert.equal(json.sent + json.pruned, 3);
+    assert.equal(calls.length, json.sent);
+  });
+});
+
+test("notify partially alerted variants still sends to friend/admin", async () => {
+  const kv = createKv();
+  await seedConfig(kv, true);
+  await seedFast(kv, baseState({ alerted: { "1002": Math.floor(Date.now() / 1000) } }));
+  await seedKeys(kv, liveTiers());
+  const { env, keys } = await makeNotifyEnv(kv);
+  await seedNotifySubs(kv, keys);
+  await withFetchStub(async (calls) => {
+    const res = await notifyRequest(env, { batches: [notifyBatch({ variants: ["1001", "1002"] })], cursor: null });
+    const json = await res.json();
+    assert.equal(json.skipped, 0);
+    assert.equal(json.sent + json.pruned, 3);
+    assert.equal(calls.length, json.sent);
+  });
 });
