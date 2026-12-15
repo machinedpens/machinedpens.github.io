@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { loadAliases, resolveMaker } from './brand-match.mjs';
 import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
+import { loadSigner, signRequest } from '../push-worker/src/wba.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -19,6 +20,14 @@ const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 const FETCH_TIMEOUT = 20000;
 const RETENTION_DAYS = 14;
 const BC_USER_AGENT = 'Mozilla/5.0 (compatible; MachinedPensStockWatch/1.0)';
+
+// Web Bot Auth (RFC 9421): sign requests to hosts whose agents.md ask for it.
+// Signed requests carry an honest User-Agent; signing identifies the bot and
+// never works around a block. Any failure to sign falls back to the unsigned
+// request with the existing User-Agent.
+const WBA_HOSTS = ['www.autmog.com', 'autmog.com', 'www.urbanedc.com', 'urbanedc.com'];
+const WBA_USER_AGENT = 'MachinedPensStockWatch/1.0 (+https://machinedpens.github.io/stock-watch/; stock-availability notifier)';
+let wbaSignerPromise = null;
 
 function makerFields(aliases, product, stats, watch) {
   let result = resolveMaker(aliases, product.brand, product.name);
@@ -147,16 +156,40 @@ function soldOutDuration(savedProduct, detectedAt) {
   return { in_stock_since: savedProduct.in_stock_since, sold_out_in_ms: at - since };
 }
 
+// Headers for one request: the caller's headers unchanged, or signed with an
+// honest bot User-Agent when the host asks for Web Bot Auth and a key is set.
+async function wbaHeaders(url, options, baseHeaders) {
+  const secret = process.env.WEB_BOT_AUTH_PRIVATE_KEY;
+  if (!secret) return baseHeaders;
+  let host;
+  try {
+    host = new URL(url).host;
+  } catch {
+    return baseHeaders;
+  }
+  if (!WBA_HOSTS.includes(host)) return baseHeaders;
+  try {
+    if (!wbaSignerPromise) wbaSignerPromise = loadSigner(secret).catch(() => null);
+    const signer = await wbaSignerPromise;
+    if (!signer) return baseHeaders;
+    const signed = await signRequest(signer, { method: options?.method || 'GET', url });
+    return { ...baseHeaders, ...signed, 'User-Agent': WBA_USER_AGENT };
+  } catch {
+    return baseHeaders;
+  }
+}
+
 async function fetchWithTimeout(url, options = {}) {
+  const headers = await wbaHeaders(url, options, {
+    'User-Agent': USER_AGENT,
+    'Accept': 'application/json',
+    ...options.headers
+  });
   const controller = AbortSignal.timeout(FETCH_TIMEOUT);
   const response = await fetch(url, {
     ...options,
     signal: controller,
-    headers: {
-      'User-Agent': USER_AGENT,
-      'Accept': 'application/json',
-      ...options.headers
-    }
+    headers
   });
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} ${response.statusText}`);
@@ -165,15 +198,16 @@ async function fetchWithTimeout(url, options = {}) {
 }
 
 async function fetchTextWithTimeout(url, options = {}) {
+  const headers = await wbaHeaders(url, options, {
+    'User-Agent': BC_USER_AGENT,
+    'Accept': 'text/html,application/xhtml+xml',
+    ...options.headers
+  });
   const controller = AbortSignal.timeout(FETCH_TIMEOUT);
   const response = await fetch(url, {
     ...options,
     signal: controller,
-    headers: {
-      'User-Agent': BC_USER_AGENT,
-      'Accept': 'text/html,application/xhtml+xml',
-      ...options.headers
-    }
+    headers
   });
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} ${response.statusText}`);
