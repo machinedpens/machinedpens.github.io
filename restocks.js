@@ -120,6 +120,7 @@
       qtyHtml = '<span class="' + cls + '"' + titleAttr + '>' + escapeHtml(qtyText) + '</span>';
     }
     var optsHtml = (g.count > 1 ? '<span class="sw-opts">' + g.count + ' options</span>' : '');
+    if (g.modelListings > 1) optsHtml = '<span class="sw-opts">' + g.modelListings + ' listings</span>';
     return '<li class="restock-item"><a class="restock-link" href="' + escapeHtml(g.url) + '" rel="noopener" title="' + escapeHtml(g.product) + '" data-shop="' + escapeHtml(shop || '') + '" data-product="' + escapeHtml(g.product) + '"><span class="sw-t">' + escapeHtml(shortTitle) + '</span></a>' +
       (price ? '<span class="restock-price">' + escapeHtml(price) + '</span>' : '') +
       optsHtml + qtyHtml + '</li>';
@@ -171,6 +172,80 @@
   }
 
   // Retained helpers
+  var MODEL_GROUP_MAKERS = { 'tactile-turn': true, 'big-idea-design': true };
+  var MODEL_STRIP_WORDS = { tactile: 1, turn: 1, big: 1, idea: 1, design: 1, bigidea: 1, bigidesign: 1, pen: 1, pens: 1, size: 1, w: 1, with: 1, the: 1, mini: 1, short: 1, standard: 1, titanium: 1, black: 1, dlc: 1, stonewashed: 1, stonewash: 1, machined: 1, raw: 1, brass: 1, copper: 1, bronze: 1, zirconium: 1, stainless: 1, steel: 1, aluminum: 1, aluminium: 1, blue: 1, red: 1, yellow: 1, green: 1, orange: 1, grey: 1, gray: 1, purple: 1, white: 1, silver: 1, gold: 1, polished: 1, cerakote: 1, cerakoted: 1, anodized: 1, splatter: 1, accent: 1, accents: 1, tone: 1, schmidt: 1, easyflow: 1, g2: 1, '9000': 1, parker: 1, d1: 1, refill: 1, top: 1, back: 1, piece: 1, body: 1, custom: 1, handle: 1, consignment: 1 };
+
+  // Model key for retailer listings: drops brand, size, finish, colour and material words; keeps mechanism and edition/collab words.
+  function retailerModelKey(title, maker) {
+    var raw = String(title || '').toLowerCase();
+    var keepClip = raw.indexOf('clip action') !== -1 || raw.indexOf('clip-action') !== -1;
+    var s = raw.replace(/\b\d+-[a-z0-9-]+\b/g, ' ').replace(/\btt-[a-z0-9-]+\b/g, ' ');
+    s = s.replace(/\b\d+(?:\.\d+)?\s*(?:"|”|″|inch(?:es)?\b)/g, ' ');
+    s = s.replace(/[^a-z0-9\u00c0-\u024f]+/g, ' ');
+    var words = s.split(/\s+/).filter(function (w) {
+      if (!w) return false;
+      if (/^20\d\d$/.test(w)) return false;
+      if (/^\d+-[a-z0-9-]+$/.test(w) || /^tt-[a-z0-9-]+$/.test(w)) return false;
+      if (w === 'clip' && !keepClip) return false;
+      if (maker === 'big-idea-design' && w === 'mini') return true;
+      return !MODEL_STRIP_WORDS[w];
+    });
+    return words.join(' ');
+  }
+
+  function retailerDisplayTitle(title) {
+    var s = String(title || '');
+    for (var i = 0; i < 3; i++) {
+      var before = s;
+      s = s.replace(/^\s*\*?\s*(tactile turn|big idea design|big i design|big design)\s*/i, '');
+      s = s.replace(/^\s*\*?\s*consignment\*?\s*/i, '');
+      s = s.replace(/^[\s\-\u2013\/:,]+/, '');
+      if (s === before) break;
+    }
+    s = s.replace(/[\s\-\u2013\/:,]+$/, '');
+    return s;
+  }
+
+  // groups: array from groupByProduct. Only for retailer watches, merges groups whose maker is tactile-turn or big-idea-design
+  // and that share the same model key, within this one retailer. Other groups are returned unchanged, in order.
+  function groupRetailerModels(groups, isRetailer) {
+    if (!isRetailer) return groups;
+    var out = [];
+    var index = {};
+    groups.forEach(function (g) {
+      var mk = g.maker || '';
+      var key = MODEL_GROUP_MAKERS[mk] ? retailerModelKey(g.product, mk) : '';
+      if (!key) { out.push(g); return; }
+      var id = mk + '|' + key;
+      if (!Object.prototype.hasOwnProperty.call(index, id)) {
+        var copy = {};
+        for (var k in g) if (Object.prototype.hasOwnProperty.call(g, k)) copy[k] = g[k];
+        copy.modelListings = 1;
+        copy.modelKeyText = key;
+        copy.displayTitle = retailerDisplayTitle(g.product);
+        index[id] = out.length;
+        out.push(copy);
+      } else {
+        var t = out[index[id]];
+        t.modelListings++;
+        var display = retailerDisplayTitle(g.product);
+        if (display && (!t.displayTitle || display.length < t.displayTitle.length)) t.displayTitle = display;
+        t.count += g.count;
+        if (g.min !== null && (t.min === null || g.min < t.min)) t.min = g.min;
+        if (g.max !== null && (t.max === null || g.max > t.max)) t.max = g.max;
+        if (typeof g.qty === 'number') { t.qty += g.qty; }
+        if (g.qtyMissing) t.qtyMissing = true;
+      }
+    });
+    out.forEach(function (g) {
+      if (g.modelListings > 1) {
+        g.product = g.displayTitle || g.product;
+      }
+      delete g.displayTitle;
+    });
+    return out;
+  }
+
   function groupByProduct(items) {
     var groups = [];
     var seen = {};
@@ -240,6 +315,7 @@
       }
       var shownItems = items.length;
       var allGroups = groupByProduct(items);
+      allGroups = groupRetailerModels(allGroups, isRetailer);
       var groups = allGroups;
       if (searching) {
         groups = allGroups.filter(function (g) {

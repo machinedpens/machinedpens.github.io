@@ -11,9 +11,9 @@
  * See specs/upcoming-drops.md (Phase 2).
  */
 import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadAliases, validateAliasSlugs } from "./brand-match.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -325,6 +325,71 @@ function moneyText(amount, currency) {
   return "$" + amount.toFixed(2).replace(/\.00$/, "");
 }
 
+const MODEL_GROUP_MAKERS = new Set(["tactile-turn", "big-idea-design"]);
+const MODEL_STRIP_WORDS = new Set(["tactile","turn","big","idea","design","bigidea","bigidesign","pen","pens","size","w","with","the","mini","short","standard","titanium","black","dlc","stonewashed","stonewash","machined","raw","brass","copper","bronze","zirconium","stainless","steel","aluminum","aluminium","blue","red","yellow","green","orange","grey","gray","purple","white","silver","gold","polished","cerakote","cerakoted","anodized","splatter","accent","accents","tone","schmidt","easyflow","g2","9000","parker","d1","refill","top","back","piece","body","custom","handle","consignment"]);
+
+// Model key for retailer listings: drops brand, size, finish, colour and material words; keeps mechanism and edition/collab words.
+export function retailerModelKey(title, maker) {
+  const raw = String(title || "").toLowerCase();
+  const keepClip = raw.includes("clip action") || raw.includes("clip-action");
+  let s = raw.replace(/\b\d+-[a-z0-9-]+\b/g, " ").replace(/\btt-[a-z0-9-]+\b/g, " ");
+  s = s.replace(/\b\d+(?:\.\d+)?\s*(?:"|”|″|inch(?:es)?\b)/g, " ");
+  s = s.replace(/[^a-z0-9\u00c0-\u024f]+/g, " ");
+  return s.split(/\s+/).filter((w) => {
+    if (!w) return false;
+    if (/^20\d\d$/.test(w)) return false;
+    if (/^\d+-[a-z0-9-]+$/.test(w) || /^tt-[a-z0-9-]+$/.test(w)) return false;
+    if (w === "clip" && !keepClip) return false;
+    if (maker === "big-idea-design" && w === "mini") return true;
+    return !MODEL_STRIP_WORDS.has(w);
+  }).join(" ");
+}
+
+function retailerDisplayTitle(title) {
+  let s = String(title || "");
+  for (let i = 0; i < 3; i++) {
+    const before = s;
+    s = s.replace(/^\s*\*?\s*(tactile turn|big idea design|big i design|big design)\s*/i, "");
+    s = s.replace(/^\s*\*?\s*consignment\*?\s*/i, "");
+    s = s.replace(/^[\s\-\u2013\/:,]+/, "");
+    if (s === before) break;
+  }
+  s = s.replace(/[\s\-\u2013\/:,]+$/, "");
+  return s;
+}
+
+// items: retailer stock items of ONE retailer for maker slug m.slug. For tactile-turn and big-idea-design maker pages, merges items
+// that share the same model key into one entry { name, url, price (lowest), currency, listings }. Other makers: one entry per item, unchanged.
+export function groupRetailerModelItems(items, makerSlug) {
+  if (!MODEL_GROUP_MAKERS.has(makerSlug)) {
+    return items.map((item) => ({ name: item.name || "", url: item.product_url || item.url || "#", price: item.price, listings: 1, grouped: false }));
+  }
+  const out = [];
+  const index = new Map();
+  for (const item of items) {
+    const title = item.product || item.name || "";
+    const key = retailerModelKey(title, makerSlug);
+    const entry = { name: item.name || "", url: item.product_url || item.url || "#", price: item.price, listings: 1, grouped: false, key, displayTitle: retailerDisplayTitle(title) };
+    if (!key) { out.push(entry); continue; }
+    if (!index.has(key)) { index.set(key, out.length); out.push(entry); continue; }
+    const t = out[index.get(key)];
+    t.listings++;
+    if (entry.displayTitle && (!t.displayTitle || entry.displayTitle.length < t.displayTitle.length)) t.displayTitle = entry.displayTitle;
+    const a = item.price && item.price.amount != null ? Number(item.price.amount) : null;
+    const b = t.price && t.price.amount != null ? Number(t.price.amount) : null;
+    if (a != null && (b == null || a < b)) t.price = item.price;
+    t.maxAmount = Math.max(t.maxAmount ?? (b ?? a ?? 0), a ?? 0) || t.maxAmount;
+  }
+  for (const t of out) {
+    if (t.listings > 1) {
+      t.grouped = true;
+      t.name = t.displayTitle || t.name;
+    }
+    delete t.displayTitle;
+  }
+  return out;
+}
+
 function groupPrice(g) {
   if (g.min === null) return "";
   if (g.min === g.max) return moneyText(g.min, g.currency);
@@ -555,13 +620,14 @@ ${itemsHtml}
         const pricePart = priceRange ? ` \u00b7 ${priceRange}` : '';
         retailerHtml += `\n        <h3 class="maker-retailer-name"><a href="/retailers/${esc(g.watch_id)}/">${esc(g.label)}</a> \u00b7 ${g.items.length}${pricePart}</h3>`;
         // Sort items by name
-        const sortedItems = [...g.items].sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+        const sortedItems = groupRetailerModelItems([...g.items].sort((a, b) => (a.name || '').localeCompare(b.name || '')), m.slug);
         retailerHtml += `\n        <ul class="maker-stock-list">`;
         for (const item of sortedItems) {
-          const displayTitle = stripBrandPrefix(item.name || '', aliasList);
-          const url = item.product_url || item.url || '#';
+          const displayTitle = item.grouped ? item.name : stripBrandPrefix(item.name || '', aliasList);
+          const url = item.url || '#';
           const priceStr = item.price && item.price.amount != null ? Number(item.price.amount) : null;
-          const priceHtml = priceStr != null ? ` <span class="mute">\u00b7 ${moneyText(priceStr, item.price && item.price.currency)}</span>` : '';
+          const listPart = item.listings > 1 ? `${item.listings} listings` : '';
+          const priceHtml = priceStr != null ? ` <span class="mute">\u00b7 ${listPart ? listPart + ' \u00b7 ' : ''}${item.listings > 1 ? 'from ' : ''}${moneyText(priceStr, item.price && item.price.currency)}</span>` : (listPart ? ` <span class="mute">\u00b7 ${listPart}</span>` : '');
           retailerHtml += `\n          <li><a href="${esc(url)}" rel="noopener">${esc(displayTitle)}</a>${priceHtml}</li>`;
         }
         retailerHtml += `\n        </ul>`;
@@ -931,4 +997,16 @@ async function main() {
   console.log(`build-maker-pages: wrote ${makers.length} maker page(s), ${retailers.length} retailer page(s), and sitemap.xml`);
 }
 
-main().catch((e) => { console.error("build-maker-pages:", e); process.exit(1); });
+function isDirectRun() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(entry)).href;
+  } catch {
+    return false;
+  }
+}
+
+if (isDirectRun()) {
+  main().catch((e) => { console.error("build-maker-pages:", e); process.exit(1); });
+}

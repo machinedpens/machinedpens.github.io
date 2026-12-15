@@ -90,7 +90,8 @@
         "gift card",
         "flashlight",
         "pencil"
-      ]
+      ],
+      "collapse_variants": true
     },
     {
       "id": "karas-pen-co",
@@ -504,7 +505,8 @@
       "short_label": "NT",
       "exclude": [
         "laser engraving"
-      ]
+      ],
+      "collapse_variants": true
     },
     {
       "id": "q3d",
@@ -564,7 +566,8 @@
         "gift card",
         "pen cleaning tool"
       ],
-      "shopify_qty": true
+      "shopify_qty": true,
+      "collapse_variants": true
     },
     {
       "id": "big-idea-design",
@@ -582,9 +585,11 @@
       "exclude": [
         "clip",
         "sleeve",
-        "pencil"
+        "pencil",
+        "refill pack"
       ],
-      "shopify_qty": true
+      "shopify_qty": true,
+      "collapse_variants": true
     },
     {
       "id": "spoke-design",

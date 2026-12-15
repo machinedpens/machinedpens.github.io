@@ -82,10 +82,23 @@ export function collapseVariantRecords(products) {
     for (const p of pool) if (!price || p.amount < price.amount) price = p;
     const title = first.product || first.name;
     const rec = { name: title, url: first.url, available: avail.length > 0, price, product: title, product_url: first.product_url || first.url, listed_at: first.listed_at ?? null, variants_in_stock: avail.length, variants_total: recs.length };
+    const qtyRecs = avail.filter(r => typeof r.qty === 'number' && Number.isFinite(r.qty));
+    if (qtyRecs.length > 0) {
+      rec.qty = qtyRecs.reduce((sum, r) => sum + r.qty, 0);
+      rec.qty_variants = qtyRecs.length;
+    }
     if (first.brand) rec.brand = first.brand;
     out['p:' + pid] = rec;
   }
   return out;
+}
+
+export function needsCollapseRebaseline(watch, savedWatch) {
+  // A watch switched to collapse_variants whose saved state still uses per-variant keys (not 'p:' keys)
+  // must be re-baselined silently, like a new watch, so the key change fires no restock/sold-out events.
+  if (!watch || watch.collapse_variants !== true) return false;
+  if (!savedWatch || !savedWatch.products) return false;
+  return Object.keys(savedWatch.products).some(k => !String(k).startsWith('p:'));
 }
 
 function todayISO() {
@@ -1071,6 +1084,20 @@ async function main() {
         }
       }
       inStockNow[watchId] = inStockCount;
+    }
+
+    if (needsCollapseRebaseline(watch, savedWatch)) {
+      for (const p of Object.values(products)) {
+        p.first_seen = checkedAt;
+        p.baseline = true;
+      }
+      state[watchId] = {
+        baselined_at: checkedAt,
+        checked_at: checkedAt,
+        products
+      };
+      baselined.push(watchId);
+      continue;
     }
 
     // Wrong market or a truncated page: do not mark the missing variants sold.
