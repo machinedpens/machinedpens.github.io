@@ -390,6 +390,16 @@ The scheduled restock check can also post Discord alerts: each new product ("ðŸ†
 
 To turn it on: in Discord, open Channel settings > Integrations > Webhooks > New Webhook > Copy URL, then in GitHub open the repo's Settings > Secrets and variables > Actions > New repository secret, name it `DISCORD_WEBHOOK_URL`, and paste the URL.
 
+### Stock Watch push alerts
+
+The bell on `/stock-watch/` turns on Web Push for the makers you pick. The visitor guide is [`/stock-watch/how-to/`](stock-watch/how-to/index.html). It says alerts stay free (no ads, no paywall, no selling of data), it lists what is stored, and it does not describe operator checks or key-gated sources.
+
+The sheet label is **Access key**. The newsletter key follows up to 5 makers. After a key is accepted, a Tier line shows that limit and either an expiry date or "no expiry", with a **Change key** link beside it. Change key opens an empty field. Save keeps the same browser subscription and the makers already picked. A refused new key leaves the saved key in place.
+
+Shared keys and the default maker limits, from `push-worker/src/tiers.js`: public 5, friend 10, admin 70. Key state is `GET /admin/keys`. Rotate a tier with `POST /admin/keys/rotate` and set one with `POST /admin/keys/set` (`Authorization: Bearer` the `ADMIN_SECRET`). Operator notes are in [`docs/push-notifications.md`](docs/push-notifications.md), [`push-worker/README.md`](push-worker/README.md) and [`tools/fast-checker/README.md`](tools/fast-checker/README.md).
+
+Some retailer sources are stored only in the push Worker's KV and shown only to a key whose tier that source lists. Do not name those sources, their URLs, or their platforms anywhere in this repo. The alert picker labels that group "Restricted retailers (your key only)". Matching rows in In stock now, Just landed and Just sold out are labeled "Restricted retailer" and are not sent to analytics. Following one does not count toward the maker limit.
+
 ## Changelog page
 
 - The public "What's new" page lives at /changelog/ (changelog/index.html, changelog.js, changelog.css).
