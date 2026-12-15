@@ -1303,7 +1303,7 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-15T18:47:03.436Z",
+      "changed_at": "2026-12-15T19:02:38.998Z",
       "in_stock": 5,
       "total": 29,
       "items": [
@@ -1352,14 +1352,14 @@
           },
           "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-          "qty": 17,
+          "qty": 15,
           "qty_variants": 1
         },
         {
           "name": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
           "url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-thunderstorm-titanium-stepped-nose",
           "price": {
-            "amount": 170,
+            "amount": 180,
             "currency": "USD"
           },
           "product": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
@@ -1869,7 +1869,7 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-15T17:02:29.559Z",
+      "changed_at": "2026-12-15T19:02:38.998Z",
       "in_stock": 80,
       "total": 174,
       "items": [
@@ -2657,7 +2657,7 @@
           "name": "Tumbled Brass EDK – Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
           "price": {
-            "amount": 50,
+            "amount": 65,
             "currency": "USD"
           },
           "product": "Tumbled Brass EDK",
