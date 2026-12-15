@@ -2578,7 +2578,7 @@
           },
           "product": "Ranger Galaxie XL Cerakote Release",
           "product_url": "https://karaskustoms.com/products/ranger-galaxie-xl-cerakote-release",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -3194,7 +3194,7 @@
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
-          "qty": 324,
+          "qty": 318,
           "qty_variants": 1
         },
         {
@@ -3206,7 +3206,7 @@
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
-          "qty": 324,
+          "qty": 318,
           "qty_variants": 1
         },
         {
@@ -3242,7 +3242,7 @@
           },
           "product": "Fountain Pen",
           "product_url": "https://modernfuel.com/products/fountain-pen",
-          "qty": 13,
+          "qty": 11,
           "qty_variants": 1
         },
         {
@@ -3254,7 +3254,7 @@
           },
           "product": "Fountain Pen",
           "product_url": "https://modernfuel.com/products/fountain-pen",
-          "qty": 146,
+          "qty": 144,
           "qty_variants": 1
         },
         {
@@ -3266,7 +3266,7 @@
           },
           "product": "Fountain Pen",
           "product_url": "https://modernfuel.com/products/fountain-pen",
-          "qty": 93,
+          "qty": 92,
           "qty_variants": 1
         },
         {
@@ -3278,7 +3278,7 @@
           },
           "product": "Modern Fuel Fountain Pen",
           "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
-          "qty": 13,
+          "qty": 11,
           "qty_variants": 1
         },
         {
@@ -3290,7 +3290,7 @@
           },
           "product": "Modern Fuel Fountain Pen",
           "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
-          "qty": 146,
+          "qty": 144,
           "qty_variants": 1
         },
         {
@@ -3302,7 +3302,7 @@
           },
           "product": "Modern Fuel Fountain Pen",
           "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
-          "qty": 93,
+          "qty": 92,
           "qty_variants": 1
         },
         {
@@ -3386,7 +3386,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 324,
+          "qty": 318,
           "qty_variants": 1
         },
         {
@@ -3398,7 +3398,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 324,
+          "qty": 318,
           "qty_variants": 1
         },
         {
@@ -3410,7 +3410,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 13,
+          "qty": 11,
           "qty_variants": 1
         },
         {
@@ -3422,7 +3422,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 146,
+          "qty": 144,
           "qty_variants": 1
         },
         {
@@ -3434,7 +3434,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 93,
+          "qty": 92,
           "qty_variants": 1
         },
         {
@@ -4736,7 +4736,9 @@
             "currency": "USD"
           },
           "product": "basik.001+COMPAKT.bxx1 Bundle",
-          "product_url": "https://everydaykaras.com/products/xx1-bundle"
+          "product_url": "https://everydaykaras.com/products/xx1-bundle",
+          "qty": 25,
+          "qty_variants": 1
         },
         {
           "name": "basik.003 rollerball pen",
@@ -4770,7 +4772,9 @@
             "currency": "USD"
           },
           "product": "basik.009+COMPAKT.bxx9 Bundle",
-          "product_url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle"
+          "product_url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle",
+          "qty": 25,
+          "qty_variants": 1
         },
         {
           "name": "Boy Wonder COMPAKT.002 ballpoint pen",
@@ -4853,7 +4857,7 @@
           },
           "product": "COMPAKT.bxx1 limited release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx1-limited-release",
-          "qty": 65,
+          "qty": 40,
           "qty_variants": 1
         },
         {
@@ -4865,7 +4869,7 @@
           },
           "product": "COMPAKT.bxx9 limited release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release",
-          "qty": 67,
+          "qty": 40,
           "qty_variants": 1
         },
         {
@@ -6867,7 +6871,7 @@
           },
           "product": "Fountain EDC Pen",
           "product_url": "https://bigidesign.com/products/fountain-edc",
-          "qty": 275,
+          "qty": 274,
           "qty_variants": 6,
           "variants_in_stock": 6,
           "variants_total": 6
@@ -8616,7 +8620,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-15T18:17:14.827Z",
+      "changed_at": "2026-12-15T22:10:35.177Z",
       "in_stock": 10,
       "total": 21,
       "items": [
@@ -8696,7 +8700,7 @@
           "name": "Mechanical Pen - World Explorer",
           "url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
           "price": {
-            "amount": 326,
+            "amount": 325,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - World Explorer",
