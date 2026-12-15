@@ -2857,8 +2857,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-14T21:32:33.154Z",
-      "in_stock": 50,
+      "changed_at": "2026-12-15T03:32:20.437Z",
+      "in_stock": 49,
       "total": 173,
       "items": [
         {
@@ -3378,18 +3378,6 @@
           "qty_variants": 1
         },
         {
-          "name": "Titanium Wallet – 12-card",
-          "url": "https://modernfuel.com/products/titanium-wallet",
-          "price": {
-            "amount": 199,
-            "currency": "USD"
-          },
-          "product": "Titanium Wallet",
-          "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
           "name": "Titanium Wallet – 5-card",
           "url": "https://modernfuel.com/products/titanium-wallet",
           "price": {
@@ -3398,7 +3386,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 19,
+          "qty": 17,
           "qty_variants": 1
         },
         {
@@ -10873,7 +10861,7 @@
           "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Spiral Fluted",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-spiral-fluted/",
           "maker": "fellhoelter",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -24910,6 +24898,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-modern-fuel-56363412914467-20261215T033029",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Titanium Wallet – 12-card",
+      "product_url": "https://modernfuel.com/products/titanium-wallet",
+      "detected_at": "2026-12-15T03:30:29.318Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Titanium Wallet",
+      "in_stock_since": "2026-12-14T16:45:26.892Z",
+      "sold_out_in_ms": 38702426
+    },
     {
       "id": "soldout-edclifestyle-9676-20261215T024138",
       "type": "sold_out",
