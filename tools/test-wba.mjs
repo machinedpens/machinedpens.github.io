@@ -1,6 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { loadSigner, publicJwks, signRequest, DIRECTORY_URL, WBA_DIRECTORY_CONTENT_TYPE } from "../push-worker/src/wba.mjs";
+import { run } from "./wba-keys.mjs";
 
 async function makeKey() {
   const pair = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
@@ -123,4 +127,89 @@ test("publicJwks contains no d", async () => {
   assert.ok(!("d" in k));
   assert.ok(!JSON.stringify(jwks).includes('"d"'));
   assert.ok(!JSON.stringify(jwks).includes(secret.d));
+});
+
+function makeIo() {
+  const out = [];
+  const err = [];
+  return {
+    io: { stdout: (s) => out.push(s), stderr: (s) => err.push(s) },
+    out,
+    err,
+  };
+}
+
+test("wba-keys generate outputs a private JWK and writes no file", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wba-keys-"));
+  const cwd = process.cwd();
+  process.chdir(dir);
+  try {
+    const { io, out, err } = makeIo();
+    const code = await run(["generate"], {}, io);
+    assert.equal(code, 0);
+    const jwk = JSON.parse(out.join(""));
+    assert.equal(jwk.kty, "OKP");
+    assert.equal(jwk.crv, "Ed25519");
+    assert.ok(typeof jwk.d === "string" && jwk.d.length > 0);
+    assert.ok(typeof jwk.x === "string" && jwk.x.length > 0);
+    assert.ok(err.join("").includes("wrangler secret put WEB_BOT_AUTH_PRIVATE_KEY"));
+    assert.deepEqual(fs.readdirSync(dir), []);
+  } finally {
+    process.chdir(cwd);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("wba-keys generate --public also prints the public JWKS", async () => {
+  const { io, out, err } = makeIo();
+  const code = await run(["generate", "--public"], {}, io);
+  assert.equal(code, 0);
+  const lines = out.join("").trim().split("\n");
+  assert.equal(lines.length, 2);
+  const jwk = JSON.parse(lines[0]);
+  assert.equal(jwk.kty, "OKP");
+  assert.equal(jwk.crv, "Ed25519");
+  const jwks = JSON.parse(lines[1]);
+  assert.equal(jwks.keys.length, 1);
+  assert.ok(!("d" in jwks.keys[0]));
+});
+
+test("wba-keys directory outputs public JWKS only", async () => {
+  const { secretJson } = await makeKey();
+  const { io, out, err } = makeIo();
+  const code = await run(["directory"], { WEB_BOT_AUTH_PRIVATE_KEY: secretJson }, io);
+  assert.equal(code, 0);
+  const text = out.join("");
+  assert.ok(!text.includes(secretJson));
+  const jwks = JSON.parse(text);
+  assert.ok(Array.isArray(jwks.keys));
+  assert.equal(jwks.keys.length, 1);
+  const k = jwks.keys[0];
+  assert.equal(k.kty, "OKP");
+  assert.equal(k.crv, "Ed25519");
+  assert.ok(k.x);
+  assert.ok(k.kid);
+  assert.ok(!("d" in k));
+  assert.equal(k.kid, await expectedThumbprint(k.x));
+});
+
+test("wba-keys directory --out writes the public JWKS file", async () => {
+  const { secretJson } = await makeKey();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wba-keys-out-"));
+  const file = path.join(dir, "jwks.json");
+  const { io, out, err } = makeIo();
+  const code = await run(["directory", "--out", file], { WEB_BOT_AUTH_PRIVATE_KEY: secretJson }, io);
+  assert.equal(code, 0);
+  assert.equal(out.join(""), "");
+  const jwks = JSON.parse(fs.readFileSync(file, "utf8"));
+  assert.equal(jwks.keys.length, 1);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("wba-keys directory fails clearly when env var missing", async () => {
+  const { io, out, err } = makeIo();
+  const code = await run(["directory"], {}, io);
+  assert.equal(code, 1);
+  assert.ok(err.join("").includes("WEB_BOT_AUTH_PRIVATE_KEY"));
+  assert.equal(out.join(""), "");
 });
