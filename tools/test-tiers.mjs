@@ -977,10 +977,10 @@ async function notifyRequest(env) {
   }), env, {});
 }
 
-async function withPushStub(fn) {
+async function withPushStub(fn, status = 201) {
   const calls = [];
   const originalFetch = globalThis.fetch;
-  globalThis.fetch = async (url) => { calls.push(String(url)); return { status: 201 }; };
+  globalThis.fetch = async (url) => { calls.push(String(url)); return { status }; };
   try {
     return await fn(calls);
   } finally {
@@ -1295,5 +1295,94 @@ test('admin test-push dryRun leaves skipped records in KV', async () => {
     });
     assert.ok(await kv.get(`sub:${id}`));
     assert.deepEqual(JSON.parse(await kv.get('idx:test-maker')), [[id, 0, 'p']]);
+  });
+});
+
+test('admin test-push sends to live recipients across tiers and skips non-live', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await kv.put('keys', JSON.stringify({
+      v: 1,
+      tiers: {
+        public: { src: 'env', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 },
+        friend: { src: 'kv', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 },
+        admin: { src: 'kv', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 },
+      },
+    }));
+    const pub = await seedNotifySub(kv, { label: 'tp-send-public', tier: 'public', kver: 1 });
+    const friend = await seedNotifySub(kv, { label: 'tp-send-friend', tier: 'friend', kver: 1 });
+    const adminSub = await seedNotifySub(kv, { label: 'tp-send-admin', tier: 'admin', kver: 1 });
+    const dead = await seedNotifySub(kv, { label: 'tp-send-dead', tier: 'friend', kver: 2 });
+    await kv.put('idx:test-maker', JSON.stringify([
+      [pub.id, 0, 'p'],
+      [friend.id, 0, 'f'],
+      [adminSub.id, 0, 'a'],
+      [dead.id, 0, 'f'],
+    ]));
+    await withPushStub(async (calls) => {
+      const dry = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: true } });
+      assert.equal(dry.status, 200);
+      assert.equal((await dry.json()).recipients, 3);
+      assert.equal(calls.length, 0);
+      const res = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker', dryRun: false } });
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(body.ok, true);
+      assert.equal(body.dryRun, false);
+      assert.equal(body.sent, 3);
+      assert.equal(body.skipped, 1);
+      assert.equal(body.failed, 0);
+      assert.equal(body.pruned, 0);
+      assert.equal(calls.length, 3);
+      assert.deepEqual([...calls].sort(), [pub.endpoint, friend.endpoint, adminSub.endpoint].sort());
+    });
+    assert.ok(await kv.get(`sub:${dead.id}`));
+  });
+});
+
+test('admin test-push sends with custom title and body', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await kv.put('keys', JSON.stringify({ v: 1, tiers: { public: { src: 'env', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 }, friend: null, admin: null } }));
+    const sub = await seedNotifySub(kv, { label: 'tp-send-custom', tier: 'public', kver: 1 });
+    await kv.put('idx:test-maker', JSON.stringify([[sub.id, 0, 'p']]));
+    await withPushStub(async (calls) => {
+      const res = await adminRequest(env, '/admin/test-push', {
+        method: 'POST',
+        body: { maker: 'test-maker', title: 'Custom title', body: 'Custom body' },
+      });
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(body.ok, true);
+      assert.equal(body.sent, 1);
+      assert.equal(body.skipped, 0);
+      assert.equal(calls.length, 1);
+      assert.deepEqual(calls, [sub.endpoint]);
+    });
+  });
+});
+
+test('admin test-push prunes a dead endpoint on 410', async () => {
+  await ensureNotifyCrypto();
+  await withClock(1700000000, async () => {
+    const kv = createKv();
+    const env = makeEnv(kv);
+    await kv.put('keys', JSON.stringify({ v: 1, tiers: { public: { src: 'env', version: 1, setAt: 1700000000, expires: 1700000000 + 2592000 }, friend: null, admin: null } }));
+    const { id, endpoint } = await seedNotifySub(kv, { label: 'tp-send-gone', tier: 'public', kver: 1 });
+    await kv.put('idx:test-maker', JSON.stringify([[id, 0, 'p']]));
+    await withPushStub(async (calls) => {
+      const res = await adminRequest(env, '/admin/test-push', { method: 'POST', body: { maker: 'test-maker' } });
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(body.sent, 0);
+      assert.equal(body.skipped, 0);
+      assert.equal(body.pruned, 1);
+      assert.deepEqual(calls, [endpoint]);
+    }, 410);
+    assert.equal(await kv.get(`sub:${id}`), null);
   });
 });
