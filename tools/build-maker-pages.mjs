@@ -282,10 +282,11 @@ function groupStockByProduct(items) {
     const url = item.product_url || item.url;
     const price = item.price && item.price.amount != null ? Number(item.price.amount) : null;
     if (!seen.has(product)) {
-      seen.set(product, { product, url, count: 0, min: null, max: null });
+      seen.set(product, { product, url, count: 0, min: null, max: null, currency: null });
     }
     const g = seen.get(product);
     g.count++;
+    if (!g.currency && item.price && item.price.currency) g.currency = item.price.currency;
     if (price != null) {
       if (g.min === null || price < g.min) g.min = price;
       if (g.max === null || price > g.max) g.max = price;
@@ -312,15 +313,22 @@ function stripBrandPrefix(title, aliasList) {
   return title;
 }
 
+function moneyText(amount, currency) {
+  const cur = currency || "USD";
+  if (cur !== "USD") {
+    try {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: cur, maximumFractionDigits: amount % 1 ? 2 : 0 }).format(amount);
+    } catch (e) {
+      return amount + " " + cur;
+    }
+  }
+  return "$" + amount.toFixed(2).replace(/\.00$/, "");
+}
+
 function groupPrice(g) {
   if (g.min === null) return "";
-  if (g.min === g.max) {
-    const s = g.min.toFixed(2).replace(/\.00$/, "");
-    return `$${s}`;
-  }
-  const minS = g.min.toFixed(2).replace(/\.00$/, "");
-  const maxS = g.max.toFixed(2).replace(/\.00$/, "");
-  return `$${minS}–$${maxS}`;
+  if (g.min === g.max) return moneyText(g.min, g.currency);
+  return moneyText(g.min, g.currency) + "–" + moneyText(g.max, g.currency);
 }
 
 function titleCaseSlug(slug) {
@@ -542,7 +550,8 @@ ${itemsHtml}
             if (maxPrice === null || amt > maxPrice) maxPrice = amt;
           }
         }
-        const priceRange = groupPrice({ min: minPrice, max: maxPrice });
+        const groupCurrency = (g.items.find((item) => item.price && item.price.currency) || {}).price?.currency;
+        const priceRange = groupPrice({ min: minPrice, max: maxPrice, currency: groupCurrency });
         const pricePart = priceRange ? ` \u00b7 ${priceRange}` : '';
         retailerHtml += `\n        <h3 class="maker-retailer-name"><a href="/retailers/${esc(g.watch_id)}/">${esc(g.label)}</a> \u00b7 ${g.items.length}${pricePart}</h3>`;
         // Sort items by name
@@ -552,7 +561,7 @@ ${itemsHtml}
           const displayTitle = stripBrandPrefix(item.name || '', aliasList);
           const url = item.product_url || item.url || '#';
           const priceStr = item.price && item.price.amount != null ? Number(item.price.amount) : null;
-          const priceHtml = priceStr != null ? ` <span class="mute">\u00b7 $${priceStr.toFixed(2).replace(/\.00$/, '')}</span>` : '';
+          const priceHtml = priceStr != null ? ` <span class="mute">\u00b7 ${moneyText(priceStr, item.price && item.price.currency)}</span>` : '';
           retailerHtml += `\n          <li><a href="${esc(url)}" rel="noopener">${esc(displayTitle)}</a>${priceHtml}</li>`;
         }
         retailerHtml += `\n        </ul>`;
