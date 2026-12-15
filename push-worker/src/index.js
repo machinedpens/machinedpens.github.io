@@ -2,7 +2,8 @@
  * Cloudflare Worker for Web Push notifications (Maker Map Stock Watch)
  *
  * KV DATA MODEL:
- * - "sub:<id>" -> JSON {endpoint, keys:{p256dh,auth}, makers:[slug...], retailers:boolean, created:number, updated:number, last_test:number}
+ * - "sub:<id>" -> JSON {endpoint, keys:{p256dh,auth}, makers:[slug...], retailers:boolean, retailerSources?:[slug...], created:number, updated:number, last_test:number}
+ *   retailerSources = key-scoped private retailers (list in KV "psrc:list"); each is indexed under idx:<slug> like a maker.
  *   id = first 22 chars of base64url(SHA-256(endpoint))
  * - "idx:<maker>" -> JSON array of [id, r] where r=1 if subscriber wants retailer drops, else 0
  * - "fail:<hash>" -> JSON {count, exp} failed access-code attempts for one IP. TTL is the rest of that hour.
@@ -14,6 +15,8 @@
  * POST /test                      -> {ok,status} or 410 {error}
  * POST /notify (server-to-server) -> {ok,sent,failed,pruned,remaining,next_cursor,total}
  * POST /fast/ingest (server-to-server, Bearer FAST_INGEST_SECRET) -> probe or feed report from the fast checker VM
+ * POST /fast/private/due, /fast/private/ingest (Bearer FAST_INGEST_SECRET) -> key-scoped private sources (list lives in KV only)
+ * POST /private/sources          -> {ok, sources:[...]} rows for sources the posted access key unlocks; empty otherwise
  *
  * ENV: SUBS (KV), VAPID_PUBLIC, VAPID_PRIVATE, VAPID_SUBJECT, NOTIFY_SECRET, ACCESS_CODE, ALLOWED_ORIGINS, CHUNK_SIZE
  */
@@ -22,6 +25,7 @@ import { buildPushPayload } from "@block65/webcrypto-web-push";
 import { DEFAULT_CONFIG, TIER_NAMES, validateConfig, buildAccess, canonKey, generateKey, validateKeyInput, keyHash, generateSalt, keyState, tierLetter, isLive } from "./tiers.js";
 import { fastTick, FAST_REGISTRY, fastProbe, remoteFetchFromReport } from "./fast.js";
 import { loadSigner } from "./wba.mjs";
+import { loadSources, sourcesForTier, validateSources, PSRC_LIST_KEY, dueSources, ingestPrivate, rowsForTier, adminStatus, resumeSource } from "./private.js";
 
 const ALLOWED_PUSH_HOSTS = [
   "fcm.googleapis.com",
@@ -150,8 +154,8 @@ function validEndpoint(urlStr) {
   }
 }
 
-function validateMakers(makers) {
-  if (!Array.isArray(makers) || makers.length === 0 || makers.length > MAX_MAKERS) return false;
+function validateMakers(makers, allowEmpty) {
+  if (!Array.isArray(makers) || (makers.length === 0 && !allowEmpty) || makers.length > MAX_MAKERS) return false;
   const seen = new Set();
   for (const m of makers) {
     if (typeof m !== "string" || !MAKER_SLUG_RE.test(m)) return false;
@@ -176,9 +180,11 @@ function validateSubscriptionBody(body) {
   const { endpoint, keys } = subscription;
   if (typeof endpoint !== "string" || !validEndpoint(endpoint)) return { error: "invalid endpoint" };
   if (!validateKeys(keys)) return { error: "invalid keys" };
-  if (!validateMakers(makers)) return { error: "invalid makers" };
+  const retailerSources = body.retailerSources === undefined ? [] : body.retailerSources;
+  if (!validateMakers(retailerSources, true) || retailerSources.length > 20) return { error: "invalid makers" };
+  if (!validateMakers(makers, retailerSources.length > 0)) return { error: "invalid makers" };
   if (typeof retailers !== "boolean") return { error: "retailers must be boolean" };
-  return { endpoint, keys, makers, retailers };
+  return { endpoint, keys, makers, retailers, retailerSources };
 }
 
 function accessCodeConfigured(env) {
@@ -506,7 +512,7 @@ async function removeFromIndex(env, maker, id) {
 }
 
 async function removeFromAllIndexes(env, record) {
-  for (const maker of record.makers) {
+  for (const maker of [...(record.makers || []), ...(Array.isArray(record.retailerSources) ? record.retailerSources : [])]) {
     await removeFromIndex(env, maker, record.id);
   }
 }
@@ -518,7 +524,7 @@ export default {
     const method = request.method;
 
     // CORS preflight for browser endpoints
-    const browserEndpoints = ["/vapid-public-key", "/subscribe", "/unsubscribe", "/test"];
+    const browserEndpoints = ["/vapid-public-key", "/subscribe", "/unsubscribe", "/test", "/private/sources"];
     const isBrowserEndpoint = browserEndpoints.includes(path);
     const cors = corsHeaders(request, env);
 
@@ -576,13 +582,21 @@ export default {
         const access = buildAccess(config, tier, expires);
         const validated = validateSubscriptionBody(body);
         if (validated.error) return json({ error: validated.error }, 400, cors);
-        const { endpoint, keys, makers, retailers } = validated;
+        const { endpoint, keys, retailers } = validated;
+        const privSources = await loadSources(env);
+        const privAll = new Set(privSources.map((s) => s.slug));
+        const privOk = new Set(sourcesForTier(privSources, tier).map((s) => s.slug));
+        // Private sources are never counted as makers; ones this key can't see are dropped.
+        const makers = validated.makers.filter((m) => !privAll.has(m));
+        const retailerSources = validated.retailerSources.filter((m) => privOk.has(m));
+        if (makers.length === 0 && retailerSources.length === 0) return json({ error: "invalid makers" }, 400, cors);
+        const countable = makers;
 
         const id = (await sha256Base64Url(endpoint)).slice(0, 22);
         const existing = await readSub(env, id);
 
-        if (makers.length > config.tiers[tier].maxMakers) {
-          const canKeep = !!existing && Array.isArray(existing.makers) && makers.every((m) => existing.makers.includes(m));
+        if (countable.length > config.tiers[tier].maxMakers) {
+          const canKeep = !!existing && Array.isArray(existing.makers) && countable.every((m) => existing.makers.includes(m));
           if (!canKeep) {
             return json({ error: "too_many_makers", access }, 403, cors);
           }
@@ -594,6 +608,7 @@ export default {
           keys,
           makers,
           retailers,
+          ...(retailerSources.length ? { retailerSources } : {}),
           tier,
           kver: version,
           created: existing?.created ?? now,
@@ -610,13 +625,14 @@ export default {
             existing.keys?.p256dh === keys.p256dh &&
             existing.keys?.auth === keys.auth &&
             JSON.stringify(existing.makers) === JSON.stringify(makers) &&
+            JSON.stringify(existing.retailerSources || []) === JSON.stringify(retailerSources) &&
             existing.retailers === retailers) {
           return json({ ok: true, id, changed: false, access }, 200, cors);
         }
 
         // Update indexes for maker changes
-        const oldMakers = new Set(existing?.makers ?? []);
-        const newMakers = new Set(makers);
+        const oldMakers = new Set([...(existing?.makers ?? []), ...(Array.isArray(existing?.retailerSources) ? existing.retailerSources : [])]);
+        const newMakers = new Set([...makers, ...retailerSources]);
         const allMakers = new Set([...oldMakers, ...newMakers]);
         const oldTier = existing ? (existing.tier || "public") : null;
         const letter = tierLetter(tier);
@@ -694,6 +710,43 @@ export default {
           return json({ error: "push service error" }, 502, cors);
         }
         return json({ ok: true }, 200, cors);
+      }
+
+      if (method === "POST" && path === "/private/sources") {
+        const text = await request.text();
+        if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413, cors);
+        let body;
+        try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400, cors); }
+        const provided = body && typeof body.accessCode === "string" ? body.accessCode.trim() : "";
+        const empty = json({ ok: true, sources: [] }, 200, cors);
+        if (!provided) return empty;
+        const failures = await readAccessFailures(env, clientIp(request));
+        if (failures.count >= ACCESS_FAIL_MAX) return empty;
+        const now = nowSec();
+        const { keys: initialKeys } = await readKeys(env);
+        if (!initialKeys) return empty;
+        const { config } = await loadConfig(env);
+        const tierKeys = await ensureKeys(env, config, now, initialKeys);
+        if (!tierKeys) return empty;
+        const resolved = await resolveTier(env, tierKeys, provided, now);
+        if (!resolved) return empty; // no failure recorded: devices call this on page load with their saved key
+        return json({ ok: true, sources: await rowsForTier(env, resolved.tier) }, 200, cors);
+      }
+
+      if (method === "POST" && (path === "/fast/private/due" || path === "/fast/private/ingest")) {
+        const authHeader = request.headers.get("Authorization");
+        if (!env.FAST_INGEST_SECRET) return json({ error: "not configured" }, 503);
+        if (!authHeader || !authHeader.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401);
+        if (!(await constantTimeEquals(authHeader.slice(7), env.FAST_INGEST_SECRET))) return json({ error: "unauthorized" }, 401);
+        const now = nowSec();
+        if (path === "/fast/private/due") return json({ ok: true, sources: await dueSources(env, now) });
+        const text = await request.text();
+        if (text.length > 1000000) return json({ error: "body too large" }, 413);
+        let body;
+        try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+        if (!body || typeof body !== "object" || typeof body.slug !== "string") return json({ error: "invalid body" }, 400);
+        const result = await ingestPrivate(env, body, now);
+        return json({ ok: !result.error, result }, result.error ? 400 : 200);
       }
 
       if (method === "POST" && path === "/fast/ingest") {
@@ -1159,6 +1212,27 @@ export default {
             sign: { enabled: signEnabled },
             watches
           });
+        }
+        if (path === "/admin/private-sources") {
+          if (method === "GET") return json({ ok: true, sources: await adminStatus(env) });
+          if (method === "PUT" || method === "POST") {
+            const text = await request.text();
+            if (text.length > 50000) return json({ error: "body too large" }, 413);
+            let body;
+            try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+            const v = validateSources(body);
+            if (v.error) return json({ error: v.error }, 400);
+            await env.SUBS.put(PSRC_LIST_KEY, JSON.stringify({ v: 1, sources: v.sources }));
+            return json({ ok: true, sources: v.sources.length });
+          }
+        }
+        if (method === "POST" && path === "/admin/private-sources/resume") {
+          let body;
+          try { body = JSON.parse(await request.text()); } catch { return json({ error: "invalid json" }, 400); }
+          const slug = body && typeof body.slug === "string" ? body.slug : "";
+          if (!(await loadSources(env)).some((s) => s.slug === slug)) return json({ error: "unknown source" }, 404);
+          await resumeSource(env, slug);
+          return json({ ok: true, slug });
         }
         if (method === "POST" && path === "/admin/fast/resume") {
           const text = await request.text();

@@ -103,8 +103,111 @@ async function tick() {
   }
 }
 
+// ---------- Key-scoped private sources ----------
+// The list (URLs included) comes from the Worker at runtime and is never stored
+// in this repo or written to logs; log lines carry only a short hash of the slug.
+// The Worker decides what is due (its interval is at least 2 minutes), handles
+// robots.txt, backoff on 429/403 and stops a source after repeated refusals.
+function decodeEntities(t) {
+  return String(t || "").replace(/&amp;/g, "&").replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
+}
+
+// Storefront item-grid HTML (items-grid_* markup; newest items first, first page only).
+export function parseItemGrid(html, pageUrl) {
+  if (typeof html !== "string" || !html.includes("items-grid_itemListLI")) return null;
+  const items = [];
+  const parts = html.split(/<li class="items-grid_itemListLI_[a-z0-9]+"/).slice(1);
+  for (const chunk of parts) {
+    const block = chunk.split("</li>")[0];
+    const href = /href="([^"]*\/items\/(\d+))"/.exec(block);
+    if (!href) continue;
+    const title = /items-grid_itemTitleText_[a-z0-9]+">([^<]*)/.exec(block);
+    const price = /items-grid_price_[a-z0-9]+">([^<]*)/.exec(block);
+    const img = /<img[^>]+src="([^"]+)"/.exec(block);
+    const labels = block.match(/items-grid_status_[a-z0-9]+[^"]*">[^<]*/g) || [];
+    const unavailable = labels.some((l) => /soldOut|sold ?out|coming ?soon/i.test(l));
+    let url;
+    try { url = new URL(decodeEntities(href[1]), pageUrl).href; } catch { continue; }
+    let image = "";
+    try { image = img ? new URL(decodeEntities(img[1]), pageUrl).href : ""; } catch {}
+    items.push({ id: href[2], title: decodeEntities(title && title[1]), price: decodeEntities(price && price[1]), url, image, available: !unavailable });
+  }
+  return items;
+}
+
+function shopifyItems(data, pageUrl) {
+  if (!data || !Array.isArray(data.products)) return null;
+  const out = [];
+  for (const p of data.products) {
+    const vs = Array.isArray(p.variants) ? p.variants : [];
+    const price = vs[0] && vs[0].price ? String(vs[0].price) : "";
+    const image = p.images && p.images[0] && p.images[0].src ? p.images[0].src : "";
+    let url = "";
+    try { url = new URL("/products/" + (p.handle || ""), pageUrl).href; } catch {}
+    out.push({ id: String(p.id), title: p.title || "", price, url, image, available: vs.some((v) => v.available === true) });
+  }
+  return out;
+}
+
+function shortId(slug) {
+  let h = 0;
+  for (const c of String(slug)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return "p" + h.toString(36).slice(0, 5);
+}
+
+async function workerPost(path, body) {
+  const r = await fetch(WORKER + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + secret, "User-Agent": UA },
+    body: JSON.stringify(body || {}),
+    signal: AbortSignal.timeout(25000),
+  });
+  const text = await r.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch {}
+  if (!r.ok && r.status !== 400) throw new Error("worker " + r.status);
+  return data;
+}
+
+async function privateTick() {
+  if (DRY || process.env.PRIVATE_SOURCES === "off") return;
+  const due = await workerPost("/fast/private/due", {});
+  const list = due && Array.isArray(due.sources) ? due.sources : [];
+  for (const src of list) {
+    const report = { slug: src.slug };
+    if (src.robots && src.robotsUrl) {
+      try {
+        const rr = await signedGet(src.robotsUrl, "text/plain");
+        report.robots = rr.status === 200 ? await rr.text() : "";
+      } catch { /* retry next time */ }
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+    let status = 0;
+    try {
+      const html = src.format !== "shopify";
+      const resp = await signedGet(src.feed, html ? "text/html" : "application/json");
+      status = resp.status;
+      report.cfMitigated = resp.headers.get("cf-mitigated") !== null;
+      report.retryAfter = resp.headers.get("retry-after");
+      if (status === 200) {
+        const text = await resp.text();
+        if (html) report.items = parseItemGrid(text, src.feed);
+        else { try { report.items = shopifyItems(JSON.parse(text), src.feed); } catch { report.items = null; } }
+      } else {
+        await resp.arrayBuffer().catch(() => {});
+      }
+    } catch { status = 0; }
+    report.status = status;
+    if (status === 0) { log({ private: shortId(src.slug), note: "fetch failed (network/timeout); not reported" }); continue; }
+    const res = await workerPost("/fast/private/ingest", report);
+    const r = res && res.result ? res.result : {};
+    log({ private: shortId(src.slug), status, items: Array.isArray(report.items) ? report.items.length : null, worker: { status: r.status, available: r.available, restocks: r.restocks, sent: r.sent, refusals: r.refusals, disabled: r.disabled } });
+  }
+}
+
 async function safeTick() {
   try { await tick(); } catch (e) { log({ error: String(e && e.message || e) }); }
+  try { await privateTick(); } catch (e) { log({ privateError: String(e && e.message || e).slice(0, 200) }); }
 }
 
 if (ONCE) { await safeTick(); process.exit(0); }

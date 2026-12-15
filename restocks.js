@@ -385,7 +385,7 @@
       }
 
       if (r.isRetailer) {
-        html += '<p class="dr-see-all"><a href="/retailers/' + escapeHtml(w.id) + '/">All about ' + escapeHtml(w.label) + ' \u2192</a></p>';
+        if (!w.private) html += '<p class="dr-see-all"><a href="/retailers/' + escapeHtml(w.id) + '/">All about ' + escapeHtml(w.label) + ' \u2192</a></p>';
       } else {
         html += '<p class="dr-see-all"><a href="/makers/' + escapeHtml(w.maker_slug) + '/">All about ' + escapeHtml(makersMap[w.maker_slug] || w.maker_slug) + ' \u2192</a></p>';
       }
@@ -967,7 +967,7 @@
     if (!opts.hideMaker && mk) {
       labelHtml = '<a class="sw-maker-label" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(mk)) + '</a>';
     } else if (!opts.hideMaker && rw) {
-      labelHtml = '<a class="sw-maker-label" href="/retailers/' + escapeHtml(rw.id) + '/">' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">Retailer</span>';
+      labelHtml = '<a class="sw-maker-label" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>';
     }
     var parts = [];
 
@@ -999,7 +999,7 @@
     }
 
     if (rw && mk) {
-      parts.push('<a class="sw-at" href="/retailers/' + escapeHtml(rw.id) + '/">@ ' + escapeHtml(rw.label) + '</a>');
+      parts.push('<a class="sw-at" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '">@ ' + escapeHtml(rw.label) + '</a>');
     }
 
     // Fast sold out: add "Listed ... · gone by next check" before time
@@ -1184,7 +1184,58 @@
   var makerRecent = document.getElementById('maker-stock-recent');
 
   var data = null;
+  var rawData = null;
   var makersMap = {};
+
+  // ---------- Restricted retailers (key-gated) ----------
+  // push-ui.js fetches these from the push Worker only when the saved access key
+  // unlocks them, then fires "mp:private-sources". They are merged into a copy of
+  // the public data as retailer watches so In stock now, Just landed and Just
+  // sold out show them like any other retailer. Nothing is stored or tracked.
+  function privPrice(str) {
+    var s = String(str || '');
+    var m = /USD\s*([\d,]+(?:\.\d+)?)/.exec(s);
+    if (m) return { amount: Number(m[1].replace(/,/g, '')), currency: 'USD' };
+    m = /([A-Z]{3})\s*([\d,]+(?:\.\d+)?)/.exec(s);
+    if (m) return { amount: Number(m[2].replace(/,/g, '')), currency: m[1] };
+    return null;
+  }
+  function mergePrivate(json) {
+    var srcs = window.MPPrivateSources;
+    if (!json || !Array.isArray(srcs) || !srcs.length) return json;
+    var d = Object.assign({}, json);
+    d.watch = (Array.isArray(json.watch) ? json.watch : []).slice();
+    d.stock_now = Object.assign({}, json.stock_now || {});
+    d.restocks = (Array.isArray(json.restocks) ? json.restocks : []).slice();
+    srcs.forEach(function (src) {
+      if (!src || typeof src.slug !== 'string') return;
+      var id = 'private-' + src.slug;
+      var label = String(src.name || src.slug);
+      d.watch.push({ id: id, maker_slug: null, retailer: true, private: true, label: label, url: src.url, short: label.slice(0, 2).toUpperCase(), short_label: label });
+      var items = Array.isArray(src.items) ? src.items : [];
+      var avail = items.filter(function (it) { return it && it.available; });
+      d.stock_now[id] = {
+        label: label, maker_slug: null, retailer: true, private: true, url: src.url,
+        in_stock: avail.length, total: items.length,
+        changed_at: src.checkedAt ? new Date(src.checkedAt * 1000).toISOString() : null,
+        items: avail.map(function (it) { return { name: it.title, url: it.url, product: it.title, product_url: it.url, price: privPrice(it.price) }; })
+      };
+      (Array.isArray(src.recent) ? src.recent : []).forEach(function (e) {
+        if (!e || !e.type || !e.t) return;
+        d.restocks.push({
+          id: id + '-' + e.type + '-' + e.id + '-' + e.t, type: e.type, maker_slug: null, watch_id: id,
+          product_name: e.title, product: e.title, product_url: e.url, source_url: src.url,
+          detected_at: new Date(e.t * 1000).toISOString(), price: privPrice(e.price)
+        });
+      });
+    });
+    return d;
+  }
+  window.addEventListener('mp:private-sources', function () {
+    if (!rawData) return;
+    data = mergePrivate(rawData);
+    render();
+  });
   var loaded = false;
   var lastCheckedIso = null;
   var lastCheckedDone = false;
@@ -1212,7 +1263,8 @@
         return res.json();
       })
       .then(function (json) {
-        data = json;
+        rawData = json;
+        data = mergePrivate(json);
         lastFetchTime = Date.now();
         loaded = true;
         render();
@@ -1546,7 +1598,25 @@
     // If none of the above, we still have data loaded for API (forMaker, etc.)
   }
 
+  // Pages without the alerts bell (push-ui.js) load restricted retailers themselves.
+  function loadPrivateIfNoBell() {
+    if (document.getElementById('alerts-toggle')) return;
+    var code = '';
+    try { code = localStorage.getItem('machinedpens-push-access-code') || ''; } catch (e) {}
+    if (!code) return;
+    fetch('https://stock-watch-push.machinedpens.workers.dev/private/sources', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+      body: JSON.stringify({ accessCode: code })
+    }).then(function (res) { return res.ok ? res.json() : null; }).then(function (j) {
+      var list = j && Array.isArray(j.sources) ? j.sources : [];
+      if (!list.length) return;
+      window.MPPrivateSources = list;
+      try { window.dispatchEvent(new CustomEvent('mp:private-sources', { detail: list })); } catch (e) {}
+    }).catch(function () {});
+  }
+
   function init() {
+    loadPrivateIfNoBell();
     // Determine mode
     var isPageMode = !!(swLanded && swSold && swStock && swNote);
     var isHomepageMode = !!(toggle && isCompact);
@@ -1571,7 +1641,8 @@
     })
     .then(function (res) { return res.json(); })
     .then(function (restocksData) {
-      data = restocksData;
+      rawData = restocksData;
+      data = mergePrivate(restocksData);
       loaded = true;
       lastFetchTime = Date.now();
       scrollToHashSoon();
@@ -1608,6 +1679,7 @@
       var a = e.target.closest('a.restock-link[data-shop], a.sw-name[data-shop]');
       if (!a) return;
       var product = a.getAttribute('data-product') || a.textContent || '';
+      if (/^private-/.test(a.getAttribute('data-shop') || '')) return; // restricted retailers are never sent to analytics
       mpTrack('out/' + (a.getAttribute('data-shop') || 'unknown') + '/' + mpSlug(product), product.trim());
     }
     document.addEventListener('click', onOutClick);

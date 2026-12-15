@@ -107,6 +107,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
   }
 
   function savePrefs(prefs) {
+    if (prefs && typeof prefs === "object") prefs.retailerSources = selectedRetailerSources.slice();
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
     } catch (e) {
@@ -206,6 +207,37 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     } catch (e) {
       // ignore
     }
+    loadPrivateSources(code);
+  }
+
+  // ---------- KEY-SCOPED PRIVATE RETAILERS ----------
+  // Nothing about these is in the site files: the Worker returns them only for a
+  // key that unlocks them. Other scripts (restocks.js) listen for the
+  // "mp:private-sources" event to show the restricted rows.
+  var privateSources = [];
+  var privateLoaded = false;
+  var selectedRetailerSources = (function () {
+    try {
+      var raw = localStorage.getItem(PREFS_KEY);
+      var p = raw ? JSON.parse(raw) : null;
+      return p && Array.isArray(p.retailerSources) ? p.retailerSources.filter(function (x) { return typeof x === "string"; }) : [];
+    } catch (e) { return []; }
+  })();
+  function privateSlugs() { return privateSources.map(function (s) { return s.slug; }); }
+  function loadPrivateSources(code) {
+    if (!PUSH_WORKER_URL || !code) return;
+    fetch(PUSH_WORKER_URL + "/private/sources", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ accessCode: code }),
+      cache: "no-store"
+    }).then(function (res) { return res.ok ? res.json() : null; }).then(function (data) {
+      var list = data && Array.isArray(data.sources) ? data.sources : [];
+      privateSources = list;
+      privateLoaded = true;
+      window.MPPrivateSources = list;
+      try { window.dispatchEvent(new CustomEvent("mp:private-sources", { detail: list })); } catch (e) {}
+    }).catch(function () {});
   }
 
   function clearAccessCode() {
@@ -232,6 +264,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         subscription: payload,
         makers: makers,
         retailers: retailers,
+        retailerSources: selectedRetailerSources.filter(function (s) { return privateSlugs().indexOf(s) !== -1 || !privateLoaded; }),
         accessCode: accessCode
       })
     }).then(function (res) {
@@ -663,6 +696,37 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     optLabel.appendChild(optNote);
     body.appendChild(optLabel);
 
+    if (privateSources.length) {
+      var privWrap = document.createElement("div");
+      privWrap.className = "alerts-private";
+      var privHead = document.createElement("p");
+      privHead.className = "alerts-note";
+      privHead.textContent = "Restricted retailers (your key only):";
+      privWrap.appendChild(privHead);
+      privateSources.forEach(function (src) {
+        var l = document.createElement("label");
+        l.className = "alerts-opt";
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = src.slug;
+        cb.checked = selectedRetailerSources.indexOf(src.slug) !== -1;
+        cb.addEventListener("change", function () {
+          var i = selectedRetailerSources.indexOf(src.slug);
+          if (cb.checked && i === -1) selectedRetailerSources.push(src.slug);
+          if (!cb.checked && i !== -1) selectedRetailerSources.splice(i, 1);
+          updateActions();
+        });
+        l.appendChild(cb);
+        l.appendChild(document.createTextNode(" " + src.name));
+        var hint = document.createElement("span");
+        hint.className = "alerts-hint";
+        hint.textContent = "restricted";
+        l.appendChild(hint);
+        privWrap.appendChild(l);
+      });
+      body.appendChild(privWrap);
+    }
+
     // Shown until a code has been accepted. A saved code is reused for later maker changes.
     accessCodeInput = null;
     formErrorEl = null;
@@ -774,7 +838,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
     function updateActions() {
       actions.innerHTML = "";
-      var canAct = selectedMakers.length > 0;
+      var canAct = selectedMakers.length > 0 || selectedRetailerSources.length > 0;
       var codeReady = !accessCodeInput || String(accessCodeInput.value || "").trim().length > 0;
       if (isSubscribed) {
         // Save button
@@ -1234,6 +1298,9 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     // Detect existing subscription (runs regardless of PUSH_WORKER_URL or prefs age)
     detectPromise = detectSubscription();
     prefetchPushSetup();
+
+    var savedCode = loadAccessCode();
+    if (savedCode) loadPrivateSources(savedCode);
 
     // Load makers first
     fetchMakers()
