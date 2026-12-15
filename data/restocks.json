@@ -1303,9 +1303,9 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-12T17:15:57.214Z",
-      "in_stock": 3,
-      "total": 28,
+      "changed_at": "2026-12-15T18:02:07.741Z",
+      "in_stock": 5,
+      "total": 29,
       "items": [
         {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -1341,6 +1341,30 @@
           "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
           "qty": 7,
+          "qty_variants": 1
+        },
+        {
+          "name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
+          "qty": 20,
+          "qty_variants": 1
+        },
+        {
+          "name": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
+          "url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-thunderstorm-titanium-stepped-nose",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-thunderstorm-titanium-stepped-nose",
+          "qty": 17,
           "qty_variants": 1
         }
       ]
@@ -24881,6 +24905,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-billetspin-fusion-6a8da74a0a85fb63b4129347-20261215T180032",
+      "type": "restock",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
+      "detected_at": "2026-12-15T18:00:32.209Z",
+      "price": {
+        "amount": 180,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose"
+    },
+    {
+      "id": "new-billetspin-fusion-6b217d8f9ec3e4700e6fb4c9-20261215T180032",
+      "type": "new",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-thunderstorm-titanium-stepped-nose",
+      "detected_at": "2026-12-15T18:00:32.209Z",
+      "price": {
+        "amount": 170,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose"
+    },
     {
       "id": "soldout-urbanedc-44965570084957-20261215T174655",
       "type": "sold_out",
