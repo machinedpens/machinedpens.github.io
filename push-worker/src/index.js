@@ -827,7 +827,7 @@ export default {
           if (batchFastDeduped.get(delivery.batchIndex)) {
             const indexTier = delivery.t === "f" ? "friend" : delivery.t === "a" ? "admin" : "public";
             const effectiveTier = record.tier || indexTier;
-            if (effectiveTier === "friend" || effectiveTier === "admin") {
+            if (effectiveTier) {
               return { id: delivery.id, result: "skippedFast" };
             }
           }
