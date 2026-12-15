@@ -851,7 +851,7 @@
         "url": "https://www.namisu.com/products.json?limit=250",
         "product_base": "https://www.namisu.com"
       },
-      "how": "Checks the Namisu whole catalog for fountain pens, rollerballs and mechanical pencils while excluding bracketed listings.",
+      "how": "Checks the Namisu whole catalog for fountain pens, rollerballs and mechanical pencils while excluding bracketed duplicate listings and conversion kits.",
       "short": "NAMISU",
       "short_label": "NAMISU",
       "include_types": [
@@ -860,7 +860,8 @@
         "mechanical pencil"
       ],
       "exclude": [
-        "[ "
+        "[ ",
+        "kit"
       ]
     },
     {
