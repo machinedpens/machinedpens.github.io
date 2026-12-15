@@ -3128,7 +3128,7 @@
           },
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
-          "qty": 300,
+          "qty": 298,
           "qty_variants": 1
         },
         {
@@ -25402,8 +25402,8 @@
       "baselined_at": "2026-12-13T04:42:28.700Z",
       "short": "PEN",
       "short_label": "PEN",
-      "changed_at": "2026-12-13T04:42:38.114Z",
-      "in_stock": 42,
+      "changed_at": "2026-12-15T00:17:11.328Z",
+      "in_stock": 41,
       "total": 179,
       "items": [
         {
@@ -25471,17 +25471,6 @@
           "product": "Big Idea Design EDC Slim Click Ballpoint Pen",
           "product_url": "https://www.penchetta.com/products/big-idea-design-edc-slim-click-ballpoint-pen",
           "maker": "big-idea-design"
-        },
-        {
-          "name": "MachineWise ROTA Titanium Ballpoint Pen – Click - Rose Pink Fluted - 381",
-          "url": "https://www.penchetta.com/products/machinewise-rota-click-titanium-ballpoint-pen",
-          "price": {
-            "amount": 350,
-            "currency": "USD"
-          },
-          "product": "MachineWise ROTA Titanium Ballpoint Pen",
-          "product_url": "https://www.penchetta.com/products/machinewise-rota-click-titanium-ballpoint-pen",
-          "maker": "machinewise"
         },
         {
           "name": "Magnus ClickShift Titanium \"Small Worm\" Ballpoint Pen",
@@ -26987,6 +26976,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-penchetta-52944611606817-20261215T001650",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "machinewise",
+      "watch_id": "penchetta",
+      "product_name": "MachineWise ROTA Titanium Ballpoint Pen – Click - Rose Pink Fluted - 381",
+      "product_url": "https://www.penchetta.com/products/machinewise-rota-click-titanium-ballpoint-pen",
+      "detected_at": "2026-12-15T00:16:50.746Z",
+      "price": {
+        "amount": 350,
+        "currency": "USD"
+      },
+      "source_url": "https://www.penchetta.com/collections/writing-all",
+      "product": "MachineWise ROTA Titanium Ballpoint Pen"
+    },
     {
       "id": "soldout-monkey-edge-58189-20261215T000107",
       "type": "sold_out",
