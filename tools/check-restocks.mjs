@@ -1362,7 +1362,7 @@ async function main() {
     const finalProducts = state[watchId]?.products || {};
     const inStockEntries = Object.entries(finalProducts).filter(([, p]) => p.available === true);
     const inStockItems = inStockEntries
-      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}), ...(typeof p.qty === 'number' ? { qty: p.qty } : {}), ...(typeof p.qty_variants === 'number' ? { qty_variants: p.qty_variants } : {}) }))
+      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}), ...(typeof p.qty === 'number' ? { qty: p.qty } : {}), ...(typeof p.qty_variants === 'number' ? { qty_variants: p.qty_variants } : {}), ...(typeof p.variants_in_stock === 'number' ? { variants_in_stock: p.variants_in_stock } : {}), ...(typeof p.variants_total === 'number' ? { variants_total: p.variants_total } : {}) }))
       .sort((a, b) => a.name.localeCompare(b.name));
       
     const prevSnapshot = previousStockNow[watchId];
