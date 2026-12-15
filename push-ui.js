@@ -237,6 +237,11 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       privateLoaded = true;
       window.MPPrivateSources = list;
       try { window.dispatchEvent(new CustomEvent("mp:private-sources", { detail: list })); } catch (e) {}
+      var typing = accessCodeInput && accessCodeInput.isConnected && accessCodeInput.value;
+      if (sheet && lastStatusP && currentState === "picker" && !typing) {
+        var b = sheet.querySelector(".alerts-body");
+        if (b) decideAndRender(lastStatusP, b);
+      }
     }).catch(function () {});
   }
 
@@ -308,7 +313,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
   }
 
   function promptForAccessCode(statusP, message, typedCode) {
-    clearAccessCode();
+    if (!changingKey) clearAccessCode(); // a refused new key keeps the saved one
     formError = message;
     rejectedCode = typedCode || "";
     if (sheet) {
@@ -428,6 +433,8 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
   var accessCodeInput = null;
   var formError = "";        // message shown in the inline error
   var formErrorEl = null;    // current <p class="alerts-form-error">
+  var changingKey = false;  // "Change key" shows the key field even when a key is saved
+  var lastStatusP = null;
   var rejectedCode = "";     // last refused code, to prefill the field
   var makersList = [];
   var selectionReady = false;
@@ -474,7 +481,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
   function closeSheet() {
     if (!sheet) return;
-    formError = ""; rejectedCode = ""; formErrorEl = null;
+    formError = ""; rejectedCode = ""; formErrorEl = null; changingKey = false;
     document.documentElement.classList.remove("alerts-open");
     document.removeEventListener("keydown", trapFocus);
     if (sheet._closeOnEscape) {
@@ -551,6 +558,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
   }
 
   function decideAndRender(statusP, body) {
+    lastStatusP = statusP;
     // Clear body
     body.innerHTML = "";
 
@@ -664,7 +672,21 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     if (access) {
       var tierP = document.createElement("p");
       tierP.className = "alerts-note";
-      tierP.textContent = tierLine(access);
+      tierP.textContent = tierLine(access) + " ";
+      if (!changingKey) {
+        var changeBtn = document.createElement("button");
+        changeBtn.type = "button";
+        changeBtn.className = "alerts-change-key";
+        changeBtn.textContent = "Change key";
+        changeBtn.style.cssText = "background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit";
+        changeBtn.addEventListener("click", function () {
+          changingKey = true;
+          var b = sheet && sheet.querySelector(".alerts-body");
+          if (b) decideAndRender(lastStatusP || statusP, b);
+          if (accessCodeInput) { accessCodeInput.value = ""; accessCodeInput.focus(); }
+        });
+        tierP.appendChild(changeBtn);
+      }
       body.appendChild(tierP);
     }
 
@@ -730,7 +752,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     // Shown until a code has been accepted. A saved code is reused for later maker changes.
     accessCodeInput = null;
     formErrorEl = null;
-    if (!loadAccessCode()) {
+    if (!loadAccessCode() || changingKey) {
       var codeLabel = document.createElement("label");
       codeLabel.className = "alerts-code";
       var codeName = document.createElement("span");
@@ -1025,6 +1047,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         // Re-render as subscribed first, then set status. The saved code hides the field.
         formError = "";
         rejectedCode = "";
+        changingKey = false;
         if (sheet) {
           var body = sheet.querySelector(".alerts-body");
           if (body) {
@@ -1125,6 +1148,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         syncFavorites(selectedMakers);
         formError = "";
         rejectedCode = "";
+        changingKey = false;
         if (fieldWasShowing && sheet) {
           var body = sheet.querySelector(".alerts-body");
           if (body) decideAndRender(statusP, body);
