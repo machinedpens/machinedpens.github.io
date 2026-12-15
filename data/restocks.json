@@ -22142,10 +22142,21 @@
       "baselined_at": "2026-12-13T04:43:59.097Z",
       "short": "ACK",
       "short_label": "ACK",
-      "changed_at": "2026-12-14T21:02:23.635Z",
-      "in_stock": 48,
-      "total": 49,
+      "changed_at": "2026-12-15T20:32:17.648Z",
+      "in_stock": 52,
+      "total": 53,
       "items": [
+        {
+          "name": "9TiBolt Prototype (Slender)",
+          "url": "https://www.arizonacustomknives.com/products/1160994/",
+          "price": {
+            "amount": 265,
+            "currency": "USD"
+          },
+          "product": "9TiBolt Prototype (Slender)",
+          "product_url": "https://www.arizonacustomknives.com/products/1160994/",
+          "maker": "fellhoelter"
+        },
         {
           "name": "Blue Aluminu Pen",
           "url": "https://www.arizonacustomknives.com/products/1123027/",
@@ -22268,6 +22279,17 @@
           "maker": "fellhoelter"
         },
         {
+          "name": "Captain Axel Wilson Tibolt - Red Wilson Face & Monochrome Zircuti Clip",
+          "url": "https://www.arizonacustomknives.com/products/1160996/",
+          "price": {
+            "amount": 500,
+            "currency": "USD"
+          },
+          "product": "Captain Axel Wilson Tibolt - Red Wilson Face & Monochrome Zircuti Clip",
+          "product_url": "https://www.arizonacustomknives.com/products/1160996/",
+          "maker": "fellhoelter"
+        },
+        {
           "name": "Click Pen",
           "url": "https://www.arizonacustomknives.com/products/1114859/",
           "price": {
@@ -22321,6 +22343,17 @@
           "product": "Engraved Clip Pen",
           "product_url": "https://www.arizonacustomknives.com/products/1061657/",
           "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Full ZircuTi Fluted TiBolt G2",
+          "url": "https://www.arizonacustomknives.com/products/1161004/",
+          "price": {
+            "amount": 1800,
+            "currency": "USD"
+          },
+          "product": "Full ZircuTi Fluted TiBolt G2",
+          "product_url": "https://www.arizonacustomknives.com/products/1161004/",
+          "maker": "fellhoelter"
         },
         {
           "name": "G2 TiCkler Click Pen - Plain",
@@ -22617,6 +22650,17 @@
           },
           "product": "TiBolt Pen - Engraved Circles",
           "product_url": "https://www.arizonacustomknives.com/products/1140994/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt Pen - Fellhoelter x Strider FWP",
+          "url": "https://www.arizonacustomknives.com/products/1161002/",
+          "price": {
+            "amount": 450,
+            "currency": "USD"
+          },
+          "product": "TiBolt Pen - Fellhoelter x Strider FWP",
+          "product_url": "https://www.arizonacustomknives.com/products/1161002/",
           "maker": "fellhoelter"
         },
         {
@@ -24916,6 +24960,70 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-arizona-custom-knives-1161004-20261215T203133",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "arizona-custom-knives",
+      "product_name": "Full ZircuTi Fluted TiBolt G2",
+      "product_url": "https://www.arizonacustomknives.com/products/1161004/",
+      "detected_at": "2026-12-15T20:31:33.903Z",
+      "price": {
+        "amount": 1800,
+        "currency": "USD"
+      },
+      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
+      "product": "Full ZircuTi Fluted TiBolt G2"
+    },
+    {
+      "id": "new-arizona-custom-knives-1161002-20261215T203133",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "arizona-custom-knives",
+      "product_name": "TiBolt Pen - Fellhoelter x Strider FWP",
+      "product_url": "https://www.arizonacustomknives.com/products/1161002/",
+      "detected_at": "2026-12-15T20:31:33.903Z",
+      "price": {
+        "amount": 450,
+        "currency": "USD"
+      },
+      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
+      "product": "TiBolt Pen - Fellhoelter x Strider FWP"
+    },
+    {
+      "id": "new-arizona-custom-knives-1160996-20261215T203133",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "arizona-custom-knives",
+      "product_name": "Captain Axel Wilson Tibolt - Red Wilson Face & Monochrome Zircuti Clip",
+      "product_url": "https://www.arizonacustomknives.com/products/1160996/",
+      "detected_at": "2026-12-15T20:31:33.903Z",
+      "price": {
+        "amount": 500,
+        "currency": "USD"
+      },
+      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
+      "product": "Captain Axel Wilson Tibolt - Red Wilson Face & Monochrome Zircuti Clip"
+    },
+    {
+      "id": "new-arizona-custom-knives-1160994-20261215T203133",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "arizona-custom-knives",
+      "product_name": "9TiBolt Prototype (Slender)",
+      "product_url": "https://www.arizonacustomknives.com/products/1160994/",
+      "detected_at": "2026-12-15T20:31:33.903Z",
+      "price": {
+        "amount": 265,
+        "currency": "USD"
+      },
+      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
+      "product": "9TiBolt Prototype (Slender)"
+    },
     {
       "id": "soldout-monkey-edge-54394-20261215T191611",
       "type": "sold_out",
