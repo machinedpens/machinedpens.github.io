@@ -8545,7 +8545,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-15T04:17:13.949Z",
+      "changed_at": "2026-12-15T06:16:59.091Z",
       "in_stock": 10,
       "total": 21,
       "items": [
@@ -8625,7 +8625,7 @@
           "name": "Mechanical Pen - World Explorer",
           "url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
           "price": {
-            "amount": 325,
+            "amount": 326,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - World Explorer",
@@ -23120,10 +23120,21 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-14T23:02:29.324Z",
-      "in_stock": 8,
-      "total": 79,
+      "changed_at": "2026-12-15T06:16:59.091Z",
+      "in_stock": 9,
+      "total": 80,
       "items": [
+        {
+          "name": "Drop Date (12/23): URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
+          "url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
+          "price": {
+            "amount": 249,
+            "currency": "USD"
+          },
+          "product": "Drop Date (12/23): URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
+          "maker": "magnus-pens"
+        },
         {
           "name": "Drop Date (12/30): URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Blue Ti Chaos Seigaiha™",
           "url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-blue-ti-chaos-seigaiha",
@@ -24898,6 +24909,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-urbanedc-67926864986205-20261215T061638",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "magnus-pens",
+      "watch_id": "urbanedc",
+      "product_name": "Drop Date (12/23): URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
+      "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
+      "detected_at": "2026-12-15T06:16:38.966Z",
+      "price": {
+        "amount": 249,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "Drop Date (12/23): URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™"
+    },
     {
       "id": "soldout-modern-fuel-56363412914467-20261215T033029",
       "type": "sold_out",
