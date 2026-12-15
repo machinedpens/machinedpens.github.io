@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://machinedpens.github.io/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://machinedpens.github.io/changelog/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://machinedpens.github.io/stock-watch/how-to/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://machinedpens.github.io/makers/aerocrafted/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://machinedpens.github.io/makers/ajoto/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://machinedpens.github.io/makers/araki-f-machine/</loc><lastmod>2026-12-04</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
