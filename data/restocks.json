@@ -3458,7 +3458,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 126,
+          "qty": 123,
           "qty_variants": 1
         },
         {
@@ -4700,7 +4700,7 @@
       "baselined_at": "2026-12-12T03:56:41.454Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-15T18:32:19.587Z",
+      "changed_at": "2026-12-15T22:02:17.444Z",
       "in_stock": 20,
       "total": 28,
       "items": [
@@ -4731,7 +4731,10 @@
         {
           "name": "basik.001+COMPAKT.bxx1 Bundle",
           "url": "https://everydaykaras.com/products/xx1-bundle",
-          "price": null,
+          "price": {
+            "amount": 52.2,
+            "currency": "USD"
+          },
           "product": "basik.001+COMPAKT.bxx1 Bundle",
           "product_url": "https://everydaykaras.com/products/xx1-bundle"
         },
@@ -4762,7 +4765,10 @@
         {
           "name": "basik.009+COMPAKT.bxx9 Bundle",
           "url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle",
-          "price": null,
+          "price": {
+            "amount": 52.2,
+            "currency": "USD"
+          },
           "product": "basik.009+COMPAKT.bxx9 Bundle",
           "product_url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle"
         },
@@ -6959,7 +6965,7 @@
           },
           "product": "The Lil Sancho Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
-          "qty": 47,
+          "qty": 46,
           "qty_variants": 2,
           "variants_in_stock": 2,
           "variants_total": 5
@@ -10132,8 +10138,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-15T19:17:25.883Z",
-      "in_stock": 198,
+      "changed_at": "2026-12-15T22:02:17.444Z",
+      "in_stock": 197,
       "total": 202,
       "items": [
         {
@@ -10769,19 +10775,6 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen - Zirconium Kryptek w/Damasteel Bolt - Cptn Axel Collab",
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-zirconium-kryptek-w-damasteel-bolt-cptn-axel-collab/",
-          "maker": "fellhoelter",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
-          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/",
-          "price": {
-            "amount": 220,
-            "currency": "USD"
-          },
-          "product": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
-          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/",
           "maker": "fellhoelter",
           "qty": 1,
           "qty_variants": 1
@@ -24961,6 +24954,24 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-monkey-edge-51381-20261215T220115",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
+      "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/",
+      "detected_at": "2026-12-15T22:01:15.279Z",
+      "price": {
+        "amount": 220,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
+      "in_stock_since": "2026-12-13T20:45:58.195Z",
+      "sold_out_in_ms": 177317084
+    },
     {
       "id": "new-grimsmo-68105892200536-20261215T211537",
       "type": "new",

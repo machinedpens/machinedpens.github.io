@@ -17149,8 +17149,8 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-15T15:47:05.865Z",
-          "qty_ok_at": "2026-12-15T15:47:05.865Z",
+          "qty_checked_at": "2026-12-15T22:02:14.078Z",
+          "qty_ok_at": "2026-12-15T22:02:14.078Z",
           "qty": 17,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
@@ -17166,9 +17166,9 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-15T15:47:05.865Z",
-          "qty_ok_at": "2026-12-15T15:47:05.865Z",
-          "qty": 126,
+          "qty_checked_at": "2026-12-15T22:02:14.078Z",
+          "qty_ok_at": "2026-12-15T22:02:14.078Z",
+          "qty": 123,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
         },
@@ -27728,7 +27728,7 @@
     },
     "everyday-karas": {
       "baselined_at": "2026-12-12T03:56:41.454Z",
-      "checked_at": "2026-12-15T18:45:30.654Z",
+      "checked_at": "2026-12-15T22:00:43.747Z",
       "products": {
         "68128746569977": {
           "name": "Difference Engine basik.000 Cerakote Limited Release",
@@ -27748,7 +27748,10 @@
           "name": "basik.009+COMPAKT.bxx9 Bundle",
           "url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle",
           "available": true,
-          "price": null,
+          "price": {
+            "amount": 52.2,
+            "currency": "USD"
+          },
           "product": "basik.009+COMPAKT.bxx9 Bundle",
           "product_url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle",
           "listed_at": "2026-12-10T13:51:13-07:00",
@@ -27761,7 +27764,10 @@
           "name": "basik.001+COMPAKT.bxx1 Bundle",
           "url": "https://everydaykaras.com/products/xx1-bundle",
           "available": true,
-          "price": null,
+          "price": {
+            "amount": 52.2,
+            "currency": "USD"
+          },
           "product": "basik.001+COMPAKT.bxx1 Bundle",
           "product_url": "https://everydaykaras.com/products/xx1-bundle",
           "listed_at": "2026-12-10T13:45:53-07:00",
@@ -39217,7 +39223,7 @@
     },
     "big-idea-design": {
       "baselined_at": "2026-12-15T01:30:46.588Z",
-      "checked_at": "2026-12-15T21:30:52.602Z",
+      "checked_at": "2026-12-15T22:00:57.727Z",
       "products": {
         "p:10322752209210": {
           "name": "USA Bolt Action Pen",
@@ -39662,7 +39668,7 @@
           "listed_at": "2026-08-17T09:34:44-04:00",
           "variants_in_stock": 2,
           "variants_total": 5,
-          "qty": 47,
+          "qty": 46,
           "qty_variants": 2,
           "first_seen": "2026-12-15T01:30:46.588Z",
           "baseline": true
@@ -43281,7 +43287,7 @@
     },
     "monkey-edge": {
       "baselined_at": "2026-12-12T13:42:17.351Z",
-      "checked_at": "2026-12-15T19:16:11.612Z",
+      "checked_at": "2026-12-15T22:01:15.279Z",
       "products": {
         "48791": {
           "name": "Blackside Customs Pen - Titanium Matte Blue Blasted/Tumbled",
@@ -44462,7 +44468,7 @@
         "51381": {
           "name": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
           "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-brass-tumbled-iso/",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 220,
             "currency": "USD"
@@ -44473,11 +44479,8 @@
           "brand": "Fellhoelter ToolWerks",
           "qty_checked_at": "2026-12-15T21:47:05.520Z",
           "qty_ok_at": "2026-12-15T21:47:05.520Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-13T20:45:58.195Z"
+          "baseline": true
         },
         "51391": {
           "name": "Fellhoelter TiBolt G2 Pen - Titanium Two Tone Tumbled Dots",
@@ -46772,8 +46775,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-standard-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-15T10:02:13.115Z",
-          "qty_ok_at": "2026-12-15T10:02:13.115Z",
+          "qty_checked_at": "2026-12-15T22:02:14.078Z",
+          "qty_ok_at": "2026-12-15T22:02:14.078Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -46791,8 +46794,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-digital-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-15T10:02:13.115Z",
-          "qty_ok_at": "2026-12-15T10:02:13.115Z",
+          "qty_checked_at": "2026-12-15T22:02:14.078Z",
+          "qty_ok_at": "2026-12-15T22:02:14.078Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -46810,8 +46813,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-standard-pen-copper-tumbled-standard-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-15T10:02:13.115Z",
-          "qty_ok_at": "2026-12-15T10:02:13.115Z",
+          "qty_checked_at": "2026-12-15T22:02:14.078Z",
+          "qty_ok_at": "2026-12-15T22:02:14.078Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -46829,8 +46832,8 @@
           "product_url": "https://monkeyedge.com/tuff-writer-precision-press-series-netrunner-v-spec/",
           "listed_at": null,
           "brand": "Tuff Writer Pens",
-          "qty_checked_at": "2026-12-15T10:02:13.115Z",
-          "qty_ok_at": "2026-12-15T10:02:13.115Z",
+          "qty_checked_at": "2026-12-15T22:02:14.078Z",
+          "qty_ok_at": "2026-12-15T22:02:14.078Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
