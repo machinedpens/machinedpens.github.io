@@ -1352,7 +1352,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -17451,7 +17451,7 @@
           "product": "Fellhoelter TiBolt Pen - Full Size - Laserwork Captain Axel Custom - 006",
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-laserwork-captain-axel-custom-006-618",
           "maker": "fellhoelter",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -20313,8 +20313,8 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-15T06:32:14.285Z",
-      "in_stock": 160,
+      "changed_at": "2026-12-15T23:32:18.966Z",
+      "in_stock": 168,
       "total": 170,
       "items": [
         {
@@ -20629,6 +20629,54 @@
           "brand": "CIVIVI"
         },
         {
+          "name": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
+          "url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-ball-titanium-5-5-schmidt-parker-g2/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
+          "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-ball-titanium-5-5-schmidt-parker-g2/",
+          "maker": null,
+          "brand": "Demko Knives"
+        },
+        {
+          "name": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
+          "url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-ball-titanium-5-5-schmidt-parker-g2-b9ec/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
+          "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-ball-titanium-5-5-schmidt-parker-g2-b9ec/",
+          "maker": null,
+          "brand": "Demko Knives"
+        },
+        {
+          "name": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
+          "url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
+          "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2/",
+          "maker": null,
+          "brand": "Demko Knives"
+        },
+        {
+          "name": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
+          "url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2-tluo/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
+          "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2-tluo/",
+          "maker": null,
+          "brand": "Demko Knives"
+        },
+        {
           "name": "Hypercut Knives Nakht Bolt Action Pen Blue/Bronze Titanium 5.5\" Pilot G2",
           "url": "https://eknives.com/hypercut-knives-nakht-bolt-action-pen-blue-bronze-titanium-5-5-pilot-g2/",
           "price": {
@@ -20731,6 +20779,54 @@
           },
           "product": "Microtech Marfione Custom Siphon II 5.8\" Antique Green Titanium/Bronze Accents 401-AGTIBZCP",
           "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-green-titanium-bronze-accents-401-agtibzcp/",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Gold Titanium 401-GOTIBR",
+          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-gold-titanium-401-gotibr/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Gold Titanium 401-GOTIBR",
+          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-gold-titanium-401-gotibr/",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Frag Titanium 401-GGFRTIBR",
+          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-frag-titanium-401-ggfrtibr/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Frag Titanium 401-GGFRTIBR",
+          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-frag-titanium-401-ggfrtibr/",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Titanium 401-GGTIBR",
+          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-titanium-401-ggtibr/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Titanium 401-GGTIBR",
+          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-titanium-401-ggtibr/",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Purple Titanium 401-GPTIBR",
+          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-purple-titanium-401-gptibr/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Purple Titanium 401-GPTIBR",
+          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-purple-titanium-401-gptibr/",
           "maker": null,
           "brand": "Marfione Custom Knives"
         },
@@ -24911,6 +25007,142 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-eknives-40543-20261215T233133",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Marfione Custom Knives",
+      "watch_id": "eknives",
+      "product_name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Purple Titanium 401-GPTIBR",
+      "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-purple-titanium-401-gptibr/",
+      "detected_at": "2026-12-15T23:31:33.030Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Purple Titanium 401-GPTIBR"
+    },
+    {
+      "id": "restock-eknives-40542-20261215T233133",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Marfione Custom Knives",
+      "watch_id": "eknives",
+      "product_name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Gold Titanium 401-GOTIBR",
+      "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-gold-titanium-401-gotibr/",
+      "detected_at": "2026-12-15T23:31:33.030Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Gold Titanium 401-GOTIBR"
+    },
+    {
+      "id": "restock-eknives-40541-20261215T233133",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Marfione Custom Knives",
+      "watch_id": "eknives",
+      "product_name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Titanium 401-GGTIBR",
+      "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-titanium-401-ggtibr/",
+      "detected_at": "2026-12-15T23:31:33.030Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Titanium 401-GGTIBR"
+    },
+    {
+      "id": "restock-eknives-40540-20261215T233133",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Marfione Custom Knives",
+      "watch_id": "eknives",
+      "product_name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Frag Titanium 401-GGFRTIBR",
+      "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-frag-titanium-401-ggfrtibr/",
+      "detected_at": "2026-12-15T23:31:33.030Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Frag Titanium 401-GGFRTIBR"
+    },
+    {
+      "id": "restock-eknives-40515-20261215T233133",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "eknives",
+      "product_name": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
+      "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-ball-titanium-5-5-schmidt-parker-g2-b9ec/",
+      "detected_at": "2026-12-15T23:31:33.030Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2"
+    },
+    {
+      "id": "restock-eknives-40514-20261215T233133",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "eknives",
+      "product_name": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
+      "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-ball-titanium-5-5-schmidt-parker-g2/",
+      "detected_at": "2026-12-15T23:31:33.030Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2"
+    },
+    {
+      "id": "restock-eknives-40513-20261215T233133",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "eknives",
+      "product_name": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
+      "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2-tluo/",
+      "detected_at": "2026-12-15T23:31:33.030Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2"
+    },
+    {
+      "id": "restock-eknives-40512-20261215T233133",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "eknives",
+      "product_name": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
+      "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2/",
+      "detected_at": "2026-12-15T23:31:33.030Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2"
+    },
     {
       "id": "soldout-ncblade-49004483215588-20261215T223114",
       "type": "sold_out",
