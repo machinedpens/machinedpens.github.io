@@ -27728,7 +27728,7 @@
     },
     "everyday-karas": {
       "baselined_at": "2026-12-12T03:56:41.454Z",
-      "checked_at": "2026-12-15T22:00:43.747Z",
+      "checked_at": "2026-12-15T22:15:29.397Z",
       "products": {
         "68128746569977": {
           "name": "Difference Engine basik.000 Cerakote Limited Release",
@@ -27757,10 +27757,10 @@
           "listed_at": "2026-12-10T13:51:13-07:00",
           "qty_checked_at": "2026-12-15T22:10:30.372Z",
           "qty_ok_at": "2026-12-15T22:10:30.372Z",
-          "first_seen": "2026-12-12T03:56:41.454Z",
-          "baseline": true,
           "qty": 25,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
         },
         "49066886365433": {
           "name": "basik.001+COMPAKT.bxx1 Bundle",
@@ -27775,10 +27775,10 @@
           "listed_at": "2026-12-10T13:45:53-07:00",
           "qty_checked_at": "2026-12-15T22:10:30.372Z",
           "qty_ok_at": "2026-12-15T22:10:30.372Z",
-          "first_seen": "2026-12-12T03:56:41.454Z",
-          "baseline": true,
           "qty": 25,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-12T03:56:41.454Z",
+          "baseline": true
         },
         "68105711223033": {
           "name": "COMPAKT.bxx1 limited release",
@@ -79371,7 +79371,7 @@
     },
     "cwandt": {
       "baselined_at": "2026-12-15T00:45:59.650Z",
-      "checked_at": "2026-12-15T16:46:09.288Z",
+      "checked_at": "2026-12-15T22:15:54.867Z",
       "products": {
         "p:48527172": {
           "name": "Pen Type-A ®",
@@ -79410,13 +79410,13 @@
           "url": "https://cwandt.com/products/pen-type-c",
           "available": true,
           "price": {
-            "amount": 60,
+            "amount": 70,
             "currency": "USD"
           },
           "product": "Pen Type-C",
           "product_url": "https://cwandt.com/products/pen-type-c",
           "listed_at": "2019-06-18T08:05:40-04:00",
-          "variants_in_stock": 9,
+          "variants_in_stock": 8,
           "variants_total": 22,
           "first_seen": "2026-12-15T00:45:59.650Z",
           "baseline": true

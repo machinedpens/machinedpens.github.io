@@ -8094,7 +8094,7 @@
       "baselined_at": "2026-12-15T00:45:59.650Z",
       "short": "CWT",
       "short_label": "CWT",
-      "changed_at": "2026-12-15T16:47:32.667Z",
+      "changed_at": "2026-12-15T22:16:59.689Z",
       "in_stock": 3,
       "total": 4,
       "items": [
@@ -8114,12 +8114,12 @@
           "name": "Pen Type-C",
           "url": "https://cwandt.com/products/pen-type-c",
           "price": {
-            "amount": 60,
+            "amount": 70,
             "currency": "USD"
           },
           "product": "Pen Type-C",
           "product_url": "https://cwandt.com/products/pen-type-c",
-          "variants_in_stock": 9,
+          "variants_in_stock": 8,
           "variants_total": 22
         },
         {
