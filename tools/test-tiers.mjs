@@ -107,8 +107,9 @@ test('formatKey and generateKey', () => {
 });
 
 test('validateKeyInput', () => {
-  assert.equal(validateKeyInput('abcdefghijkl'), true);
-  assert.equal(validateKeyInput('abcdefghijk'), false);
+  assert.equal(validateKeyInput('abcdefgh'), true);
+  assert.equal(validateKeyInput('abcdefg'), false);
+  assert.equal(validateKeyInput('abcdefghi'), true);
   assert.equal(validateKeyInput('a'.repeat(65)), false);
   assert.equal(validateKeyInput('abcd efghijkl'), false);
   assert.equal(validateKeyInput('aaaaaaaaaaaa'), false);
@@ -380,7 +381,7 @@ test('set admin stores hash, returns no key, rejects bad keys', async () => {
     assert.equal(stored.tiers.admin.src, 'kv');
     const dumpText = JSON.stringify(Array.from(kv.dump().entries()));
     assert.ok(!dumpText.includes('AdminChosenKey99!'));
-    for (const bad of ['abcdefghijk', 'abcd efghijkl', 'aaaaaaaaaaaa']) {
+    for (const bad of ['abcdefg', 'abcd efghijkl', 'aaaaaaaaaaaa']) {
       const badRes = await adminRequest(env, '/admin/keys/set', { method: 'POST', body: { tier: 'admin', key: bad } });
       assert.equal(badRes.status, 400);
       assert.deepEqual(await badRes.json(), { error: 'invalid key' });

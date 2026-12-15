@@ -90,7 +90,7 @@ export function generateKey() {
 
 export function validateKeyInput(str) {
   if (typeof str !== "string") return false;
-  if (!/^[\x21-\x7e]{12,64}$/.test(str)) return false;
+  if (!/^[\x21-\x7e]{8,64}$/.test(str)) return false;
   return new Set(str).size >= 6;
 }
 
