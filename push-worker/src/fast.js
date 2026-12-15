@@ -340,7 +340,7 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
   for (const entry of indexEntries) {
     const parsed = parseIndexEntryLocal(entry);
     if (!parsed.id) continue;
-    if (parsed.t === "f" || parsed.t === "a") recipientIds.push(String(parsed.id));
+    recipientIds.push(String(parsed.id));
   }
   recipientIds.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   const uniqRecipients = [...new Set(recipientIds)];
