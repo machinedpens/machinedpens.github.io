@@ -4,7 +4,7 @@ compatibility_date = "2026-06-01"
 workers_dev = true
 [vars]
 ALLOWED_ORIGINS = "https://machinedpens.github.io"
-CHUNK_SIZE = "30"
+CHUNK_SIZE = "15"
 [[kv_namespaces]]
 binding = "SUBS"
 id = "c9d7eb7c148346cf9459cb19c375c86e"
