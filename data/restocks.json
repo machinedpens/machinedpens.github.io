@@ -5381,8 +5381,8 @@
       "baselined_at": "2026-12-12T06:36:07.113Z",
       "short": "MW",
       "short_label": "MW",
-      "changed_at": "2026-12-13T03:01:25.650Z",
-      "in_stock": 2,
+      "changed_at": "2026-12-15T15:17:18.179Z",
+      "in_stock": 1,
       "total": 5,
       "items": [
         {
@@ -5394,16 +5394,6 @@
           },
           "product": "ROTA 0484 - Pencil",
           "product_url": "https://machinewise.com/products/rota-0484-pencil"
-        },
-        {
-          "name": "ROTA 0532 - Twist",
-          "url": "https://machinewise.com/products/rota-0532-twist",
-          "price": {
-            "amount": 300,
-            "currency": "USD"
-          },
-          "product": "ROTA 0532 - Twist",
-          "product_url": "https://machinewise.com/products/rota-0532-twist"
         }
       ]
     },
@@ -8534,7 +8524,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-15T14:17:02.989Z",
+      "changed_at": "2026-12-15T15:17:18.179Z",
       "in_stock": 10,
       "total": 21,
       "items": [
@@ -8554,7 +8544,7 @@
           "name": "Mechanical Pen - Black Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
           "price": {
-            "amount": 372,
+            "amount": 373,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Black Steel",
@@ -8578,7 +8568,7 @@
           "name": "Mechanical Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "price": {
-            "amount": 372,
+            "amount": 373,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -8602,7 +8592,7 @@
           "name": "Mechanical Pen - Titanium",
           "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
           "price": {
-            "amount": 372,
+            "amount": 373,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Titanium",
@@ -8626,7 +8616,7 @@
           "name": "Pocket Pen - Black Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-black-steel",
           "price": {
-            "amount": 277,
+            "amount": 278,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Black Steel",
@@ -8638,7 +8628,7 @@
           "name": "Pocket Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/pocket-pen-jet-fuel",
           "price": {
-            "amount": 277,
+            "amount": 278,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Jet Fuel",
@@ -24876,6 +24866,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-machinewise-45669340839995-20261215T151541",
+      "type": "sold_out",
+      "maker_slug": "machinewise",
+      "watch_id": "machinewise",
+      "product_name": "ROTA 0532 - Twist",
+      "product_url": "https://machinewise.com/products/rota-0532-twist",
+      "detected_at": "2026-12-15T15:15:41.738Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://machinewise.com/collections/pen-inventory",
+      "product": "ROTA 0532 - Twist",
+      "in_stock_since": "2026-12-12T19:00:03.000Z",
+      "sold_out_in_ms": 245738738
+    },
     {
       "id": "soldout-nottingham-tactical-p:9777623695648-20261215T150051",
       "type": "sold_out",
