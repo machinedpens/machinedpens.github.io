@@ -18,6 +18,10 @@ const COLLAPSE_IDS = [
   'wingback',
   'arno-bernard-pens',
   'blackside-customs',
+  'tactile-turn',
+  'big-idea-design',
+  'nottingham-tactical',
+  'schon-dsgn',
 ];
 
 const EXPECTED_CURRENCY = {

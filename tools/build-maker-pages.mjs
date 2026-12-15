@@ -11,9 +11,9 @@
  * See specs/upcoming-drops.md (Phase 2).
  */
 import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadAliases, validateAliasSlugs } from "./brand-match.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -997,4 +997,16 @@ async function main() {
   console.log(`build-maker-pages: wrote ${makers.length} maker page(s), ${retailers.length} retailer page(s), and sitemap.xml`);
 }
 
-main().catch((e) => { console.error("build-maker-pages:", e); process.exit(1); });
+function isDirectRun() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(entry)).href;
+  } catch {
+    return false;
+  }
+}
+
+if (isDirectRun()) {
+  main().catch((e) => { console.error("build-maker-pages:", e); process.exit(1); });
+}

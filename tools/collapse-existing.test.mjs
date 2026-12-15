@@ -192,3 +192,38 @@ test('groupRetailerModelItems does not group for magnus-pens', () => {
   const out = groupRetailerModelItems(makeAbstractItems(), 'magnus-pens');
   assert.equal(out.length, 3);
 });
+
+test('retailerModelKey keeps Slim separate', () => {
+  const slim = retailerModelKey('Tactile Turn Slim Bolt Action Pen, Machined Titanium, Short Size 5.1"', 'tactile-turn');
+  const plain = retailerModelKey('Tactile Turn Bolt Action Pen, Stonewashed Titanium, Short Size 5.1"', 'tactile-turn');
+  assert.notEqual(slim, plain);
+});
+
+test('retailerModelKey ignores refill type', () => {
+  const easyFlow = retailerModelKey('Tactile Turn Abstract Titanium Pen Short 5.1" White/Black Splatter Blue Accents EasyFlow', 'tactile-turn');
+  const g2 = retailerModelKey('Tactile Turn Abstract Titanium Pen Standard 5.6" White/Black Splatter Red Accents G2', 'tactile-turn');
+  assert.equal(easyFlow, g2);
+});
+
+test('retailerModelKey keeps BID Mini models', () => {
+  const mini = retailerModelKey('Big Idea Design Mini Click Pen Titanium 3.87" Black', 'big-idea-design');
+  const clickEdc = retailerModelKey('Big Idea Design Click EDC Pen Titanium 5" Midnight Black', 'big-idea-design');
+  assert.notEqual(mini, clickEdc);
+});
+
+test('groupRetailerModelItems merged name', () => {
+  const items = [
+    'Tactile Turn Clip Action Pen Short - DLC Titanium',
+    'Tactile Turn Clip Action Pen Standard - Stonewash Titanium',
+  ].map((title, i) => ({
+    name: title,
+    product: title,
+    product_url: `https://x/products/clip-${i}`,
+    url: `https://x/products/clip-${i}`,
+    price: { amount: 100, currency: 'USD' },
+  }));
+  const out = groupRetailerModelItems(items, 'tactile-turn');
+  assert.equal(out.length, 1);
+  assert.equal(out[0].name, 'Clip Action Pen Short - DLC Titanium');
+  assert.equal(out[0].listings, 2);
+});
