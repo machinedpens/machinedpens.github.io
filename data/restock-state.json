@@ -14085,9 +14085,9 @@
           "product": "Festive Fuchsia Cerakote Series",
           "product_url": "https://karaskustoms.com/products/festive-fuchsia-cerakote-series",
           "listed_at": "2026-12-14T12:10:24-07:00",
-          "qty_checked_at": "2026-12-15T07:32:00.767Z",
-          "qty_ok_at": "2026-12-15T07:32:00.767Z",
-          "qty": 13,
+          "qty_checked_at": "2026-12-15T13:32:11.916Z",
+          "qty_ok_at": "2026-12-15T13:32:11.916Z",
+          "qty": 12,
           "qty_variants": 1,
           "first_seen": "2026-12-14T19:15:28.043Z",
           "in_stock_since": "2026-12-14T19:10:24.000Z"
@@ -83377,7 +83377,7 @@
     },
     "tripleaughtdesign": {
       "baselined_at": "2026-12-15T00:47:12.269Z",
-      "checked_at": "2026-12-15T00:47:12.269Z",
+      "checked_at": "2026-12-15T13:32:11.421Z",
       "products": {
         "57230921204084": {
           "name": "Fellhoelter CPTN Axel Tuxedo TiBolt TAD Edition – Brass/Zirconium",
@@ -83438,7 +83438,7 @@
         "57211206861172": {
           "name": "TiClicker Topo TAD Edition – Blue",
           "url": "https://tripleaughtdesign.com/products/ticlicker-topo-tad-edition",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 325,
             "currency": "USD"
