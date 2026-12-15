@@ -17111,9 +17111,9 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-15T09:46:52.342Z",
-          "qty_ok_at": "2026-12-15T09:46:52.342Z",
-          "qty": 18,
+          "qty_checked_at": "2026-12-15T15:47:05.865Z",
+          "qty_ok_at": "2026-12-15T15:47:05.865Z",
+          "qty": 17,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
         },
@@ -17128,9 +17128,9 @@
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
           "listed_at": "2026-12-11T13:39:21-06:00",
-          "qty_checked_at": "2026-12-15T09:46:52.342Z",
-          "qty_ok_at": "2026-12-15T09:46:52.342Z",
-          "qty": 128,
+          "qty_checked_at": "2026-12-15T15:47:05.865Z",
+          "qty_ok_at": "2026-12-15T15:47:05.865Z",
+          "qty": 126,
           "qty_variants": 1,
           "first_seen": "2026-12-11T19:45:26.048Z"
         },
@@ -39127,7 +39127,7 @@
     },
     "big-idea-design": {
       "baselined_at": "2026-12-15T01:30:46.588Z",
-      "checked_at": "2026-12-15T14:15:45.071Z",
+      "checked_at": "2026-12-15T15:45:46.037Z",
       "products": {
         "p:10322752209210": {
           "name": "USA Bolt Action Pen",
@@ -39332,7 +39332,7 @@
           "listed_at": "2020-02-24T12:08:03-05:00",
           "variants_in_stock": 3,
           "variants_total": 5,
-          "qty": 35,
+          "qty": 30,
           "qty_variants": 3,
           "first_seen": "2026-12-15T01:30:46.588Z",
           "baseline": true
@@ -82782,7 +82782,7 @@
     },
     "namisu": {
       "baselined_at": "2026-12-15T00:46:02.366Z",
-      "checked_at": "2026-12-15T11:16:04.133Z",
+      "checked_at": "2026-12-15T15:46:01.030Z",
       "products": {
         "p:15417035096447": {
           "name": "Ixion Pocket Aluminium Ballpoint",
@@ -83083,7 +83083,7 @@
           "product": "N2 Titanium",
           "product_url": "https://www.namisu.com/products/n2-ti",
           "listed_at": "2022-11-18T23:30:23+00:00",
-          "variants_in_stock": 3,
+          "variants_in_stock": 2,
           "variants_total": 3,
           "first_seen": "2026-12-15T00:46:02.366Z",
           "baseline": true
