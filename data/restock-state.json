@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-15T19:00:35.363Z",
+      "checked_at": "2026-12-15T19:30:31.136Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -96,7 +96,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
@@ -306,7 +306,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-          "qty": 15,
+          "qty": 13,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true,
@@ -14123,9 +14123,9 @@
           "product": "Festive Fuchsia Cerakote Series",
           "product_url": "https://karaskustoms.com/products/festive-fuchsia-cerakote-series",
           "listed_at": "2026-12-14T12:10:24-07:00",
-          "qty_checked_at": "2026-12-15T13:32:11.916Z",
-          "qty_ok_at": "2026-12-15T13:32:11.916Z",
-          "qty": 12,
+          "qty_checked_at": "2026-12-15T19:32:12.337Z",
+          "qty_ok_at": "2026-12-15T19:32:12.337Z",
+          "qty": 11,
           "qty_variants": 1,
           "first_seen": "2026-12-14T19:15:28.043Z",
           "in_stock_since": "2026-12-14T19:10:24.000Z"
@@ -39201,7 +39201,7 @@
     },
     "big-idea-design": {
       "baselined_at": "2026-12-15T01:30:46.588Z",
-      "checked_at": "2026-12-15T16:45:53.782Z",
+      "checked_at": "2026-12-15T19:30:51.683Z",
       "products": {
         "p:10322752209210": {
           "name": "USA Bolt Action Pen",
@@ -39316,7 +39316,7 @@
           "listed_at": "2022-05-05T14:01:54-04:00",
           "variants_in_stock": 6,
           "variants_total": 6,
-          "qty": 273,
+          "qty": 272,
           "qty_variants": 6,
           "first_seen": "2026-12-15T01:30:46.588Z",
           "baseline": true
@@ -39646,7 +39646,7 @@
           "listed_at": "2026-08-17T09:34:44-04:00",
           "variants_in_stock": 2,
           "variants_total": 5,
-          "qty": 50,
+          "qty": 49,
           "qty_variants": 2,
           "first_seen": "2026-12-15T01:30:46.588Z",
           "baseline": true
