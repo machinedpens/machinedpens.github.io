@@ -3266,7 +3266,7 @@
           },
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
-          "qty": 49,
+          "qty": 44,
           "qty_variants": 1
         },
         {
@@ -6922,7 +6922,7 @@
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
           "product_url": "https://bigidesign.com/products/ti-mini-pen",
-          "qty": 38,
+          "qty": 37,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -20311,8 +20311,8 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-14T11:32:04.371Z",
-      "in_stock": 161,
+      "changed_at": "2026-12-15T06:32:14.285Z",
+      "in_stock": 160,
       "total": 170,
       "items": [
         {
@@ -20568,17 +20568,6 @@
           },
           "product": "Blackside Customs Click Pen Copper 314",
           "product_url": "https://eknives.com/blackside-customs-click-pen-copper-314/",
-          "maker": "blackside-customs"
-        },
-        {
-          "name": "Blackside Customs Click Tank Pen Brass Body Titanium Clip",
-          "url": "https://eknives.com/blackside-customs-click-tank-pen-brass-body-titanium-clip/",
-          "price": {
-            "amount": 280,
-            "currency": "USD"
-          },
-          "product": "Blackside Customs Click Tank Pen Brass Body Titanium Clip",
-          "product_url": "https://eknives.com/blackside-customs-click-tank-pen-brass-body-titanium-clip/",
           "maker": "blackside-customs"
         },
         {
@@ -24909,6 +24898,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-eknives-33789-20261215T063124",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "blackside-customs",
+      "watch_id": "eknives",
+      "product_name": "Blackside Customs Click Tank Pen Brass Body Titanium Clip",
+      "product_url": "https://eknives.com/blackside-customs-click-tank-pen-brass-body-titanium-clip/",
+      "detected_at": "2026-12-15T06:31:24.442Z",
+      "price": null,
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Blackside Customs Click Tank Pen Brass Body Titanium Clip",
+      "in_stock_since": "2026-12-13T06:46:17.279Z",
+      "sold_out_in_ms": 171907163
+    },
     {
       "id": "new-urbanedc-67926864986205-20261215T061638",
       "type": "new",
