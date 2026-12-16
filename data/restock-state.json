@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-16T05:45:23.735Z",
+      "checked_at": "2026-12-16T08:15:27.988Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -96,7 +96,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
@@ -28953,7 +28953,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-16T06:15:31.093Z",
+      "checked_at": "2026-12-16T08:15:33.608Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -30794,7 +30794,7 @@
           "url": "https://www.autmog.com/products/38-464-brass-no-rings-pilot-g2-rollerball-brass-clip",
           "available": false,
           "price": {
-            "amount": 49,
+            "amount": 48,
             "currency": "CAD"
           },
           "product": "38 464 Brass - No Rings - Pilot G2 (Rollerball) - Brass Clip",
@@ -30808,7 +30808,7 @@
           "url": "https://www.autmog.com/products/38-aluminum-smooth-body-rollerball-pilot-g2",
           "available": false,
           "price": {
-            "amount": 25,
+            "amount": 24,
             "currency": "CAD"
           },
           "product": "38 Aluminum Smooth Body - Rollerball (Pilot G2)",
@@ -30878,7 +30878,7 @@
           "url": "https://www.autmog.com/products/38-copper-top-brass-body-rollerball-pilot-g2",
           "available": false,
           "price": {
-            "amount": 37,
+            "amount": 36,
             "currency": "CAD"
           },
           "product": "38 Copper Top - Brass Body - Rollerball Pilot G2",
@@ -30906,7 +30906,7 @@
           "url": "https://www.autmog.com/products/38-copper-ballpoint-iso-g2-parker-round-nose",
           "available": false,
           "price": {
-            "amount": 37,
+            "amount": 36,
             "currency": "CAD"
           },
           "product": "38 Copper - Ballpoint ISO G2 (Parker) - Round Nose",
@@ -44768,8 +44768,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0618/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-15T19:17:17.903Z",
-          "qty_ok_at": "2026-12-15T19:17:17.903Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44787,8 +44787,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-spooky-titanium-damask-engraved-dsp0635/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-15T19:17:17.903Z",
-          "qty_ok_at": "2026-12-15T19:17:17.903Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44806,8 +44806,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-ace-titanium-matte-bronze-dsp0633/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-15T19:17:17.903Z",
-          "qty_ok_at": "2026-12-15T19:17:17.903Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44825,8 +44825,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-od-green-g10-w-drip-tip/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-15T19:47:10.768Z",
-          "qty_ok_at": "2026-12-15T19:47:10.768Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44844,8 +44844,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-od-green-g10-w-drip-tip/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-15T19:47:10.768Z",
-          "qty_ok_at": "2026-12-15T19:47:10.768Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44901,8 +44901,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-carbon-fiber-w-drip-tip/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-15T19:47:10.768Z",
-          "qty_ok_at": "2026-12-15T19:47:10.768Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44939,8 +44939,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0410/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-15T20:02:21.344Z",
-          "qty_ok_at": "2026-12-15T20:02:21.344Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44958,8 +44958,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0412/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-15T20:02:21.344Z",
-          "qty_ok_at": "2026-12-15T20:02:21.344Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -65846,8 +65846,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-57",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T19:17:17.903Z",
-          "qty_ok_at": "2026-12-15T19:17:17.903Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65865,8 +65865,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-59",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T19:17:17.903Z",
-          "qty_ok_at": "2026-12-15T19:17:17.903Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65884,8 +65884,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-60",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T19:17:17.903Z",
-          "qty_ok_at": "2026-12-15T19:17:17.903Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65903,8 +65903,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-15",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T19:17:17.903Z",
-          "qty_ok_at": "2026-12-15T19:17:17.903Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65922,8 +65922,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-19",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T19:17:17.903Z",
-          "qty_ok_at": "2026-12-15T19:17:17.903Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65941,8 +65941,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-20",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T19:17:17.903Z",
-          "qty_ok_at": "2026-12-15T19:17:17.903Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65960,8 +65960,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-22",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T19:47:10.768Z",
-          "qty_ok_at": "2026-12-15T19:47:10.768Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -65979,8 +65979,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-23",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-15T19:47:10.768Z",
-          "qty_ok_at": "2026-12-15T19:47:10.768Z",
+          "qty_checked_at": "2026-12-16T08:16:48.887Z",
+          "qty_ok_at": "2026-12-16T08:16:48.887Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -81015,14 +81015,14 @@
     },
     "wingback": {
       "baselined_at": "2026-12-15T00:46:01.180Z",
-      "checked_at": "2026-12-16T07:15:55.365Z",
+      "checked_at": "2026-12-16T08:15:58.067Z",
       "products": {
         "p:4114774360144": {
           "name": "Mechanical Pen - Brass",
           "url": "https://wingback.co.uk/products/mechanical-pen-brass",
           "available": true,
           "price": {
-            "amount": 254,
+            "amount": 253,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Brass",
@@ -81038,7 +81038,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-steel",
           "available": true,
           "price": {
-            "amount": 254,
+            "amount": 253,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Steel",
@@ -81054,7 +81054,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
           "available": true,
           "price": {
-            "amount": 372,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Black Steel",
@@ -81070,7 +81070,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
           "available": true,
           "price": {
-            "amount": 325,
+            "amount": 324,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - World Explorer",
@@ -81086,7 +81086,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-british-racing-green",
           "available": false,
           "price": {
-            "amount": 325,
+            "amount": 324,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - British Racing Green",
@@ -81102,7 +81102,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "available": true,
           "price": {
-            "amount": 372,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -81118,7 +81118,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-matte-titanium",
           "available": false,
           "price": {
-            "amount": 372,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Matte Titanium",
@@ -81134,7 +81134,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
           "available": true,
           "price": {
-            "amount": 372,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Titanium",
@@ -81150,7 +81150,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-steel",
           "available": false,
           "price": {
-            "amount": 309,
+            "amount": 308,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Steel",
@@ -81166,7 +81166,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-brass",
           "available": true,
           "price": {
-            "amount": 309,
+            "amount": 308,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Brass",
@@ -81182,7 +81182,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-black-steel",
           "available": false,
           "price": {
-            "amount": 427,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Black Steel",
@@ -81198,7 +81198,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-british-racing-green",
           "available": false,
           "price": {
-            "amount": 427,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - British Racing Green",
@@ -81214,7 +81214,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-jet-fuel",
           "available": false,
           "price": {
-            "amount": 427,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Jet Fuel",
@@ -81230,7 +81230,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-matte-titanium",
           "available": false,
           "price": {
-            "amount": 427,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Matte Titanium",
@@ -81246,7 +81246,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
           "available": false,
           "price": {
-            "amount": 427,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Titanium",
@@ -81262,7 +81262,7 @@
           "url": "https://wingback.co.uk/products/pocket-pen-steel",
           "available": true,
           "price": {
-            "amount": 151,
+            "amount": 150,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Steel",
@@ -81278,7 +81278,7 @@
           "url": "https://wingback.co.uk/products/pocket-pen-brass",
           "available": false,
           "price": {
-            "amount": 151,
+            "amount": 150,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Brass",
@@ -81310,7 +81310,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-oxford-blue",
           "available": false,
           "price": {
-            "amount": 263,
+            "amount": 262,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Oxford Blue",
@@ -81326,7 +81326,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-oxford-blue",
           "available": false,
           "price": {
-            "amount": 427,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Oxford Blue",
@@ -82947,7 +82947,7 @@
     },
     "namisu": {
       "baselined_at": "2026-12-15T00:46:02.366Z",
-      "checked_at": "2026-12-16T03:16:01.382Z",
+      "checked_at": "2026-12-16T08:15:58.553Z",
       "products": {
         "p:15417035096447": {
           "name": "Ixion Pocket Aluminium Ballpoint",
@@ -83194,7 +83194,7 @@
           "url": "https://www.namisu.com/products/horizon-titanium-beadblasted",
           "available": false,
           "price": {
-            "amount": 126,
+            "amount": 125,
             "currency": "GBP"
           },
           "product": "Horizon Titanium Beadblasted",
