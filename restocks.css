@@ -227,3 +227,14 @@ html.alerts-open { overflow: hidden; }
 .sw-checked.refreshing { opacity: 0.7; font-style: italic; }
 .sw-hist { display:block; font-size:12px; opacity:.7; margin-top:2px; }
 
+.sw-checked-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sw-checked-row .sw-checked { margin: 0; }
+.sw-refresh { min-height: 34px; }
+.sw-headline { margin: 6px 0 0; font-size: 13px; }
+.sw-headline a { color: inherit; }
+.sw-headline[hidden] { display: none; }
+.sw-feed-chips { display: flex; gap: 6px; margin: 14px 0 0; }
+.sw-feed-chips .sw-chip { min-height: 40px; padding: 4px 16px; }
+.sw-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.sw-filter-hidden { display: none !important; }
+

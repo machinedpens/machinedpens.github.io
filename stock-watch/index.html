@@ -277,7 +277,7 @@
     })();
   </script>
   <link rel="stylesheet" href="/style.css?v=20261209b">
-  <link rel="stylesheet" href="/restocks.css?v=20261214e">
+  <link rel="stylesheet" href="/restocks.css?v=20261216r">
 </head>
 <body class="maker-page">
 <header class="site-header maker-header">
@@ -316,8 +316,12 @@
   <main class="maker-wrap dr-wrap" id="main">
     <a class="maker-back" href="/"><span aria-hidden="true">←</span> Maker Map</a>
     <h1 class="maker-name">Stock Watch</h1>
-    <p class="restocks-empty sw-checked" data-sw-checked>Checked every 15 minutes</p>
+    <div class="sw-checked-row">
+      <p class="restocks-empty sw-checked" data-sw-checked>Checked every 15 minutes</p>
+      <button type="button" class="sw-linkbtn sw-refresh" data-sw-refresh>Refresh</button>
+    </div>
     <p class="restocks-empty sw-howto"><a href="/stock-watch/how-to/">How to get alerts →</a></p>
+    <p class="restocks-empty sw-headline" id="sw-headline" hidden></p>
     <p class="restocks-empty sw-drops-none" id="sw-drops-none" hidden>Drops: none scheduled</p>
     <div class="sw-toolbar" id="sw-toolbar">
       <input type="search" id="sw-q" class="sw-search" placeholder="Search pens, makers, shops, finishes…" autocomplete="off" enterkeyhint="search" aria-label="Search stock">
@@ -331,14 +335,15 @@
         <button type="button" class="sw-linkbtn" id="sw-toggle-all">Expand all</button>
       </div>
       <nav class="sw-chips" id="sw-chips" aria-label="Stock Watch sections">
-        <a class="sw-chip" href="#landed">Landed <span class="sw-chip-n" data-sw-count="landed"></span></a>
-        <a class="sw-chip" href="#sold">Sold out <span class="sw-chip-n" data-sw-count="sold"></span></a>
         <a class="sw-chip" href="#in-stock">In stock <span class="sw-chip-n" data-sw-count="stock"></span></a>
         <button type="button" class="sw-chip sw-chip-fav" id="sw-fav-toggle" aria-pressed="false" hidden>&#9733; Favorites</button>
+        <a class="sw-chip sw-chip-stats" href="/stock-watch/stats/">Stats</a>
       </nav>
       <p class="restocks-empty sw-result" id="sw-result" aria-live="polite"></p>
     </div>
     <p class="restocks-empty sw-fav-hint" id="sw-fav-hint" hidden></p>
+
+    <div class="sw-feed-chips" id="sw-feed-chips" role="group" aria-label="Filter the feed"><button type="button" class="sw-chip" data-sw-filter="all" aria-pressed="true">All</button><button type="button" class="sw-chip" data-sw-filter="new" aria-pressed="false">New</button><button type="button" class="sw-chip" data-sw-filter="sold" aria-pressed="false">Sold</button></div>
 
     <section class="maker-section dr-drops" id="drops" aria-labelledby="drops-h">
       <h2 class="maker-kicker" id="drops-h">Drops</h2>
@@ -346,18 +351,7 @@
       <p class="restocks-empty" id="drops-none" hidden>No upcoming drops right now.</p>
     </section>
 
-    <div class="sw-two-col">
-      <section class="maker-section sw-section" id="landed" aria-labelledby="landed-h">
-        <h2 class="maker-kicker" id="landed-h">Just landed · last 3 days</h2>
-        <p class="restocks-empty" id="sw-note" hidden></p>
-        <div id="sw-landed"></div>
-      </section>
-
-      <section class="maker-section sw-section" id="sold" aria-labelledby="sold-h">
-        <h2 class="maker-kicker" id="sold-h">Just sold out · last 3 days</h2>
-        <div id="sw-sold"></div>
-      </section>
-    </div>
+    <section class="maker-section sw-section" id="latest" aria-labelledby="latest-h"><span id="landed"></span><span id="sold"></span><h2 class="maker-kicker" id="latest-h">Latest · last 3 days</h2><p class="restocks-empty" id="sw-note" hidden></p><div id="sw-feed"></div></section>
 
     <section class="maker-section sw-section" id="in-stock" aria-labelledby="stock-h">
       <h2 class="maker-kicker" id="stock-h">In stock now</h2>
@@ -369,7 +363,7 @@
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   <script src="/drops-restocks.js?v=20261213a" defer></script>
-  <script src="/restocks.js?v=20261215k" defer></script>
+  <script src="/restocks.js?v=20261216r" defer></script>
   <script src="/push-ui.js?v=20261215m" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
   <script>

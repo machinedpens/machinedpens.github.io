@@ -987,6 +987,33 @@
 
   function recentGroups() { return computeRecentGroups(data, Date.now()); }
 
+  function renderHeadline(sold) {
+    var el = document.getElementById('sw-headline');
+    if (!el) return;
+    var startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    var startMs = startOfToday.getTime();
+    var best = null;
+    var bestMs = null;
+    for (var i = 0; i < sold.length; i++) {
+      var g = sold[i];
+      var t = Date.parse(g.detected_at);
+      if (isNaN(t) || t < startMs) continue;
+      var soldOutMs = g.sold_out_in_ms;
+      if (typeof soldOutMs !== 'number' || !isFinite(soldOutMs) || soldOutMs < 0) continue;
+      if (best === null || soldOutMs < bestMs) {
+        best = g;
+        bestMs = soldOutMs;
+      }
+    }
+    if (!best) {
+      el.hidden = true;
+      return;
+    }
+    el.innerHTML = '<a href="/stock-watch/stats/">Fastest sell-out today: ' + escapeHtml(best.title) + ' \u00b7 sold out in ' + escapeHtml(formatDuration(best.sold_out_in_ms)) + '</a>';
+    el.hidden = false;
+  }
+
   function tagHtml(g, preorder) {
     if (g.kind === 'new') {
       return '<span class="sw-tag sw-tag-new">' + escapeHtml('\u2726 New' + (preorder ? ' on preorder' : '')) + '</span>';
@@ -1244,10 +1271,10 @@
   var isCompact = list && list.getAttribute('data-view') === 'compact';
 
   // Page mode elements
-  var swLanded = document.getElementById('sw-landed');
-  var swSold = document.getElementById('sw-sold');
+  var swFeed = document.getElementById('sw-feed');
   var swStock = document.getElementById('sw-stock');
   var swNote = document.getElementById('sw-note');
+  var feedFilter = 'all';
 
   // Maker mode element
   var makerRecent = document.getElementById('maker-stock-recent');
@@ -1470,38 +1497,31 @@
       swNote.hidden = !note;
     }
 
-    // Landed
-    if (swLanded) {
-      if (landed.length > 0) {
-        swLanded.innerHTML = groupedListHtml(landed, SHOW_CAP);
+    // Merged feed
+    var feed = (feedFilter === 'sold' ? [] : landed).concat(feedFilter === 'new' ? [] : sold);
+    feed.sort(function (a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); });
+    if (swFeed) {
+      if (feed.length > 0) {
+        swFeed.innerHTML = groupedListHtml(feed, SHOW_CAP);
       } else {
-        var msg = favOnly && hasFavs
-          ? 'No activity from your favorite makers in the last 3 days.'
-          : 'Nothing new in the last 3 days. Checked every 15 minutes.';
-        if (tokens.length) msg = 'No matches in this section.';
-        swLanded.innerHTML = '<p class="restocks-empty">' + escapeHtml(msg) + '</p>';
+        var msg;
+        if (tokens.length) {
+          msg = 'No matches in this section.';
+        } else if (favOnly && hasFavs) {
+          msg = 'No activity from your favorite makers in the last 3 days.';
+        } else if (feedFilter === 'sold') {
+          msg = 'No sell-outs in the last 3 days.';
+        } else {
+          msg = 'Nothing new in the last 3 days. Checked every 15 minutes.';
+        }
+        swFeed.innerHTML = '<p class="restocks-empty">' + escapeHtml(msg) + '</p>';
       }
     }
-
-    // Sold
-    if (swSold) {
-      if (sold.length > 0) {
-        swSold.innerHTML = groupedListHtml(sold, SHOW_CAP);
-      } else {
-        var msg = favOnly && hasFavs
-          ? 'No activity from your favorite makers in the last 3 days.'
-          : 'No sell-outs in the last 3 days.';
-        if (tokens.length) msg = 'No matches in this section.';
-        swSold.innerHTML = '<p class="restocks-empty">' + escapeHtml(msg) + '</p>';
-      }
-    }
+    var dropsSec = document.getElementById('drops');
+    if (dropsSec) dropsSec.classList.toggle('sw-filter-hidden', feedFilter === 'sold');
 
     // Chip counts
-    var landedCountEl = document.querySelector('[data-sw-count="landed"]');
-    var soldCountEl = document.querySelector('[data-sw-count="sold"]');
     var stockCountEl = document.querySelector('[data-sw-count="stock"]');
-    if (landedCountEl) landedCountEl.textContent = String(landed.length);
-    if (soldCountEl) soldCountEl.textContent = String(sold.length);
 
     // Stock summary per shop
     if (swStock && data) {
@@ -1550,6 +1570,7 @@
       }
       updateToggleAllLabel();
     }
+    renderHeadline(groups.sold);
   }
 
   function renderHomepageMode(groups) {
@@ -1657,7 +1678,7 @@
     var groups = recentGroups();
 
     // Decide mode
-    if (swLanded && swSold && swStock && swNote) {
+    if (swFeed && swStock && swNote) {
       renderPageMode(groups);
     } else if (toggle && isCompact) {
       renderHomepageMode(groups);
@@ -1687,7 +1708,7 @@
   function init() {
     loadPrivateIfNoBell();
     // Determine mode
-    var isPageMode = !!(swLanded && swSold && swStock && swNote);
+    var isPageMode = !!(swFeed && swStock && swNote);
     var isHomepageMode = !!(toggle && isCompact);
     var isMakerMode = !!makerRecent;
 
@@ -1736,11 +1757,26 @@
       if (!e.target.closest) return;
       var target = e.target.closest('[data-sw-checked]');
       if (target) { mpTrack('stock-refresh', 'Tap to refresh'); fetchStockData(true); }
+      var refreshBtn = e.target.closest('[data-sw-refresh]');
+      if (refreshBtn) { mpTrack('stock-refresh', 'Refresh button'); fetchStockData(true); }
     });
     document.addEventListener('keydown', function (e) {
       if (!e.target.closest) return;
       if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-sw-checked]')) {
         e.preventDefault(); mpTrack('stock-refresh', 'Tap to refresh'); fetchStockData(true);
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var fb = e.target.closest('[data-sw-filter]');
+      if (fb) {
+        feedFilter = fb.getAttribute('data-sw-filter');
+        var chips = document.querySelectorAll('[data-sw-filter]');
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].setAttribute('aria-pressed', chips[i] === fb ? 'true' : 'false');
+        }
+        render();
       }
     });
     function onOutClick(e) {
