@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -1869,8 +1869,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-15T19:02:38.998Z",
-      "in_stock": 80,
+      "changed_at": "2026-12-16T00:32:31.934Z",
+      "in_stock": 79,
       "total": 174,
       "items": [
         {
@@ -2158,7 +2158,7 @@
           },
           "product": "Black Widow Pocket Modal Special Release",
           "product_url": "https://karaskustoms.com/products/black-widow-pocket-modal-special-release",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -2254,7 +2254,7 @@
           },
           "product": "Cerakote & Copper Retrakt Limited Releases",
           "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -2543,18 +2543,6 @@
           "product": "Prospector Modal Pen Special Release",
           "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Pilot G2 Refill",
-          "url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-          "price": {
-            "amount": 65,
-            "currency": "USD"
-          },
-          "product": "Prospector Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -4761,7 +4749,7 @@
           },
           "product": "Brass basik.001+COMPAKT.bxx1 Limited Bundle",
           "product_url": "https://everydaykaras.com/products/brass-basik-001-compakt-bxx1-limited-bundle",
-          "qty": 45,
+          "qty": 39,
           "qty_variants": 1
         },
         {
@@ -4773,7 +4761,7 @@
           },
           "product": "Brass basik.009+COMPAKT.bxx9 Limited Bundle",
           "product_url": "https://everydaykaras.com/products/brass-basik-009-compakt-bxx9-limited-bundle",
-          "qty": 45,
+          "qty": 39,
           "qty_variants": 1
         },
         {
@@ -25007,6 +24995,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-67695558819940-20261216T003029",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Pilot G2 Refill",
+      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
+      "detected_at": "2026-12-16T00:30:29.270Z",
+      "price": {
+        "amount": 65,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Prospector Modal Pen Special Release",
+      "in_stock_since": "2026-12-15T17:00:36.783Z",
+      "sold_out_in_ms": 26992487
+    },
     {
       "id": "restock-eknives-40543-20261215T233133",
       "type": "restock",
