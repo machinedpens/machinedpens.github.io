@@ -3674,7 +3674,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 11,
+          "qty": 10,
           "qty_variants": 1
         },
         {
@@ -3686,7 +3686,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 11,
+          "qty": 10,
           "qty_variants": 1
         },
         {
@@ -3698,7 +3698,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 11,
+          "qty": 10,
           "qty_variants": 1
         },
         {
@@ -3710,7 +3710,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         }
       ]
@@ -7126,7 +7126,7 @@
           },
           "product": "The Lil Sancho Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
-          "qty": 37,
+          "qty": 36,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 5
@@ -16285,8 +16285,8 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-14T00:01:53.973Z",
-      "in_stock": 76,
+      "changed_at": "2026-12-16T23:47:10.710Z",
+      "in_stock": 75,
       "total": 306,
       "items": [
         {
@@ -17035,17 +17035,6 @@
           },
           "product": "Tactile Turn KnifeJoy Exclusive Standard Side Click Pen with M81 Camo Cerakote",
           "product_url": "https://www.knifejoy.com/products/tactile-turn-knifejoy-exclusive-standard-side-click-pen-with-m81-camo-cerakote",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn SHORT Copper Bolt Action Pen / Short Bolt",
-          "url": "https://www.knifejoy.com/products/tactile-turn-short-copper-bolt-action-pen-standard-bolt",
-          "price": {
-            "amount": 99,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn SHORT Copper Bolt Action Pen / Short Bolt",
-          "product_url": "https://www.knifejoy.com/products/tactile-turn-short-copper-bolt-action-pen-standard-bolt",
           "maker": "tactile-turn"
         },
         {
@@ -25457,6 +25446,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-knifejoy-40158930534571-20261216T234615",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "knifejoy",
+      "product_name": "Tactile Turn SHORT Copper Bolt Action Pen / Short Bolt",
+      "product_url": "https://www.knifejoy.com/products/tactile-turn-short-copper-bolt-action-pen-standard-bolt",
+      "detected_at": "2026-12-16T23:46:15.778Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.knifejoy.com/collections/pens",
+      "product": "Tactile Turn SHORT Copper Bolt Action Pen / Short Bolt"
+    },
     {
       "id": "new-dlttrading-183474-20261216T220134",
       "type": "new",
