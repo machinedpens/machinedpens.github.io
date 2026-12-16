@@ -23612,8 +23612,8 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-16T20:32:19.208Z",
-      "in_stock": 11,
+      "changed_at": "2026-12-16T20:47:14.599Z",
+      "in_stock": 10,
       "total": 80,
       "items": [
         {
@@ -23695,17 +23695,6 @@
           "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
           "maker": null,
           "brand": "Blank Forces"
-        },
-        {
-          "name": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
-          "url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-dark-matter-titanium-w-rainbow-ti-chaos-seigaiha",
-          "price": {
-            "amount": 299,
-            "currency": "USD"
-          },
-          "product": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
-          "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-dark-matter-titanium-w-rainbow-ti-chaos-seigaiha",
-          "maker": "magnus-pens"
         },
         {
           "name": "URBAN x Magnus Titanium ClickShift™ Pen - Full Dark Matter Titanium w/ Chaos Seigaiha™ (Limited Edition)",
@@ -25424,6 +25413,24 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-urbanedc-48900469129309-20261216T204654",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "magnus-pens",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
+      "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-dark-matter-titanium-w-rainbow-ti-chaos-seigaiha",
+      "detected_at": "2026-12-16T20:46:54.675Z",
+      "price": {
+        "amount": 299,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
+      "in_stock_since": "2026-12-16T20:17:00.336Z",
+      "sold_out_in_ms": 1794339
+    },
     {
       "id": "restock-urbanedc-42949550538845-20261216T203159",
       "type": "restock",
