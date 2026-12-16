@@ -12,11 +12,59 @@
   var LAST_CHECKED_TTL = 180000; // 3 minutes
   var GITHUB_RUNS_URL = 'https://api.github.com/repos/machinedpens/machinedpens.github.io/actions/workflows/restocks.yml/runs?per_page=1&status=completed';
   var FAV_KEY = 'machinedpens-maker-map-favorites';
+  var QTY_HISTORY_URL = '/data/qty-history.json';
 
   function mpTrack(path, title) { try { if (window.MPTrack && window.MPTrack.track) window.MPTrack.track(path, title); } catch (e) {} }
   function mpSlug(text) { try { if (window.MPTrack && window.MPTrack.slug) return window.MPTrack.slug(text); } catch (e) {} return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'item'; }
 
   var favOnly = false;
+  var qtyHistory = null;
+
+  function loadQtyHistory() {
+    if (qtyHistory !== null) return Promise.resolve(qtyHistory);
+    return fetch(QTY_HISTORY_URL, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        qtyHistory = data || {};
+        if (loaded) render();
+        return qtyHistory;
+      })
+      .catch(function () {
+        qtyHistory = {};
+        return qtyHistory;
+      });
+  }
+
+  function qtyHistoryLine(points) {
+    if (!points || !points.length) return '';
+    var collapsed = [];
+    for (var i = 0; i < points.length; i++) {
+      var q = points[i][1];
+      if (collapsed.length === 0 || collapsed[collapsed.length - 1][1] !== q) {
+        collapsed.push(points[i]);
+      }
+    }
+    var last4 = collapsed.slice(-4);
+    if (last4.length < 2) return '';
+    var now = new Date();
+    var todayStr = now.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
+    var parts = [];
+    for (var j = 0; j < last4.length; j++) {
+      var unixMin = last4[j][0];
+      var qty = last4[j][1];
+      var date = new Date(unixMin * 60000);
+      var dayStr = date.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
+      if (j === last4.length - 1 && dayStr === todayStr) {
+        parts.push(qty + ' today');
+      } else {
+        parts.push(qty + ' on ' + dayStr);
+      }
+    }
+    return 'was ' + parts.join(', ');
+  }
 
   // ---- Stock Watch revamp: state, search, sort, grouping (page mode) ----
   var SORT_KEY = 'sw-sort';
@@ -106,7 +154,7 @@
     });
     return list;
   }
-  function modelRowHtml(g, stripName, hideQty, shop) {
+  function modelRowHtml(g, stripName, hideQty, shop, watchId) {
     var shortTitle = stripName ? stripPrefix(g.product, stripName) : g.product;
     var price = groupPriceText(g);
     var qtyHtml = '';
@@ -116,17 +164,32 @@
         qtyText += ' \u00b7 ' + g.qtyVariants + ' options';
       }
       var cls = 'sw-qty' + (g.qty <= 2 ? ' sw-qty--low' : '');
-      var titleAttr = g.qtyVariants > 1 ? ' title="Summed across in-stock options"' : '';
+      var titleAttr = '';
+      if (g.qtyVariants > 1) {
+        titleAttr = ' title="Summed across in-stock options"';
+      }
+      if (g.qtySource === 'cart' && g.qtyAt) {
+        var cartDate = new Date(g.qtyAt);
+        if (!isNaN(cartDate.getTime())) {
+          var cartStr = cartDate.toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
+          titleAttr = ' title="Counted via cart, ' + escapeHtml(cartStr) + '"';
+        }
+      }
       qtyHtml = '<span class="' + cls + '"' + titleAttr + '>' + escapeHtml(qtyText) + '</span>';
     }
     var optsHtml = (g.count > 1 ? '<span class="sw-opts">' + g.count + ' options</span>' : '');
     if (g.modelListings > 1) optsHtml = '<span class="sw-opts">' + g.modelListings + ' listings</span>';
+    var histHtml = '';
+    if (typeof hideQty === 'boolean' && !hideQty && qtyHistory && watchId && qtyHistory[watchId] && qtyHistory[watchId][g.product]) {
+      var line = qtyHistoryLine(qtyHistory[watchId][g.product]);
+      if (line) histHtml = '<span class="sw-hist">' + escapeHtml(line) + '</span>';
+    }
     return '<li class="restock-item"><a class="restock-link" href="' + escapeHtml(g.url) + '" rel="noopener" title="' + escapeHtml(g.product) + '" data-shop="' + escapeHtml(shop || '') + '" data-product="' + escapeHtml(g.product) + '"><span class="sw-t">' + escapeHtml(shortTitle) + '</span></a>' +
       (price ? '<span class="restock-price">' + escapeHtml(price) + '</span>' : '') +
-      optsHtml + qtyHtml + '</li>';
+      optsHtml + qtyHtml + histHtml + '</li>';
   }
   // Rows for a list of models. stripName strips the maker prefix. In "Other brands" (isOther) rows are ordered by brand and each brand run gets a sw-brand-label line.
-  function modelRowsHtml(groups, stripName, isOther, hideQty, shop) {
+  function modelRowsHtml(groups, stripName, isOther, hideQty, shop, watchId) {
     var list = groups;
     var anyBrand = !!isOther && groups.some(function (g) { return g.brand; });
     if (anyBrand) {
@@ -140,7 +203,7 @@
         last = g.brand;
         html += '<li class="sw-brand-label">' + escapeHtml(g.brand || 'Other') + '</li>';
       }
-      html += modelRowHtml(g, stripName, hideQty, shop);
+      html += modelRowHtml(g, stripName, hideQty, shop, watchId);
     });
     return html;
   }
@@ -263,7 +326,9 @@
           brand: item.brand || '',
           qty: 0,
           qtyMissing: false,
-          qtyVariants: 0
+          qtyVariants: 0,
+          qtySource: null,
+          qtyAt: null
         };
         groups.push(seen[key]);
       }
@@ -280,6 +345,10 @@
         g.qtyVariants += (typeof item.qty_variants === 'number' ? item.qty_variants : 1);
       } else {
         g.qtyMissing = true;
+      }
+      if (item.qty_source === 'cart' && !g.qtySource) {
+        g.qtySource = 'cart';
+        g.qtyAt = item.qty_at;
       }
     });
     return groups;
@@ -372,13 +441,13 @@
             var nText = searching ? b.groups.length + ' of ' + total : String(b.groups.length);
             html += '<details class="sw-maker-group" data-key="' + escapeHtml(gkey) + '" data-maker="' + escapeHtml(bk) + '"' + (gOpen ? ' open' : '') + '>';
             html += '<summary><span class="sw-mg-name">' + escapeHtml(b.name) + '</span><span class="sw-mg-n">' + nText + '</span></summary>';
-            html += '<ul class="restock-items">' + modelRowsHtml(sortModels(b.groups, swState.sort), b.slug ? b.name : '', !b.slug, hideQty, (w.retailer || !w.maker_slug) ? w.id : w.maker_slug) + '</ul>';
+            html += '<ul class="restock-items">' + modelRowsHtml(sortModels(b.groups, swState.sort), b.slug ? b.name : '', !b.slug, hideQty, (w.retailer || !w.maker_slug) ? w.id : w.maker_slug, w.id) + '</ul>';
             html += '</details>';
           });
         } else if (buckets.length === 1) {
-          html += '<ul class="restock-items">' + modelRowsHtml(sortModels(buckets[0].groups, swState.sort), buckets[0].slug ? buckets[0].name : '', !buckets[0].slug, hideQty, (w.retailer || !w.maker_slug) ? w.id : w.maker_slug) + '</ul>';
+          html += '<ul class="restock-items">' + modelRowsHtml(sortModels(buckets[0].groups, swState.sort), buckets[0].slug ? buckets[0].name : '', !buckets[0].slug, hideQty, (w.retailer || !w.maker_slug) ? w.id : w.maker_slug, w.id) + '</ul>';
         } else {
-          html += '<ul class="restock-items">' + modelRowsHtml(sortModels(r.groups, swState.sort), '', false, hideQty, (w.retailer || !w.maker_slug) ? w.id : w.maker_slug) + '</ul>';
+          html += '<ul class="restock-items">' + modelRowsHtml(sortModels(r.groups, swState.sort), '', false, hideQty, (w.retailer || !w.maker_slug) ? w.id : w.maker_slug, w.id) + '</ul>';
         }
       } else {
         html += '<p class="restocks-empty">' + (preorder ? 'Nothing on preorder right now.' : 'Nothing in stock right now.') + '</p>';
@@ -1637,6 +1706,7 @@
     promise.then(function () {
       lastFetchTime = Date.now();
       initialLoadStarted = true;
+      loadQtyHistory();
       return fetch(RESTOCKS_URL);
     })
     .then(function (res) { return res.json(); })

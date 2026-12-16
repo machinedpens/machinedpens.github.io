@@ -15,6 +15,10 @@ import { existsSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadAliases, validateAliasSlugs } from "./brand-match.mjs";
+import { historyLine } from "./cart-qty.mjs";
+
+// Quantity history (data/qty-history.json), loaded in main(). Shape: watchId -> productKey -> [[unixMinutes, qty, src], ...]
+let QTY_HISTORY = {};
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
@@ -281,8 +285,11 @@ function groupStockByProduct(items) {
     const product = item.product || item.name;
     const url = item.product_url || item.url;
     const price = item.price && item.price.amount != null ? Number(item.price.amount) : null;
+    const qty = typeof item.qty === 'number' && item.qty > 0 ? item.qty : null;
+    const qtySource = item.qty_source;
+    const qtyAt = item.qty_at;
     if (!seen.has(product)) {
-      seen.set(product, { product, url, count: 0, min: null, max: null, currency: null });
+      seen.set(product, { product, url, count: 0, min: null, max: null, currency: null, qty: 0, qtyCart: false, qtyAt: null, allHaveQty: true });
     }
     const g = seen.get(product);
     g.count++;
@@ -291,8 +298,22 @@ function groupStockByProduct(items) {
       if (g.min === null || price < g.min) g.min = price;
       if (g.max === null || price > g.max) g.max = price;
     }
+    if (qty != null) {
+      g.qty += qty;
+    } else {
+      g.allHaveQty = false;
+    }
+    if (qtySource === 'cart') {
+      g.qtyCart = true;
+      if (qtyAt && !g.qtyAt) g.qtyAt = qtyAt;
+    }
   }
-  return Array.from(seen.values());
+  const out = Array.from(seen.values());
+  for (const g of out) {
+    if (!g.allHaveQty) g.qty = null;
+    delete g.allHaveQty;
+  }
+  return out;
 }
 
 function stripBrandPrefix(title, aliasList) {
@@ -443,16 +464,28 @@ function groupStockByMaker(items, makerNames) {
   return out;
 }
 
-function renderStockRow(g, stripName) {
+function renderStockRow(g, stripName, productHistory = []) {
   const shortTitle = stripName ? stripPrefix(g.product, stripName) : g.product;
   const priceStr = groupPrice(g);
   const priceHtml = priceStr ? '<span class="restock-price">' + esc(priceStr) + "</span>" : "";
   const optsHtml = g.count > 1 ? '<span class="sw-opts">' + g.count + " options</span>" : "";
-  return '<li class="restock-item"><a class="restock-link" href="' + esc(g.url) + '" rel="noopener" title="' + esc(g.product) + '"><span class="sw-t">' + esc(shortTitle) + "</span></a>" + priceHtml + optsHtml + "</li>";
+  let qtyHtml = "";
+  if (typeof g.qty === 'number' && g.qty > 0) {
+    const cls = g.qty <= 2 ? "sw-qty sw-qty--low" : "sw-qty";
+    const title = g.qtyCart ? ' title="Counted via cart"' : "";
+    const text = g.qty > 20 ? "20+ left" : `${g.qty} left`;
+    qtyHtml = ` <span class="${cls}"${title}>${esc(text)}</span>`;
+  }
+  let histHtml = "";
+  const hist = historyLine(productHistory, Date.now());
+  if (hist) {
+    histHtml = ` <span class="sw-hist">${esc(hist)}</span>`;
+  }
+  return '<li class="restock-item"><a class="restock-link" href="' + esc(g.url) + '" rel="noopener" title="' + esc(g.product) + '"><span class="sw-t">' + esc(shortTitle) + "</span></a>" + priceHtml + optsHtml + qtyHtml + histHtml + "</li>";
 }
 
 // Rows for one bucket. In the "Other brands" bucket rows are ordered by brand and each brand run gets a sw-brand-label line.
-function renderStockRows(bucket) {
+function renderStockRows(bucket, watchHistory = {}, hideQty = false) {
   const isOther = !bucket.slug;
   const stripName = isOther ? "" : bucket.name;
   let groups = bucket.groups;
@@ -467,7 +500,8 @@ function renderStockRows(bucket) {
       lastBrand = g.brand;
       html += '<li class="sw-brand-label">' + esc(g.brand || "Other") + "</li>";
     }
-    html += renderStockRow(g, stripName);
+    const productHistory = watchHistory[g.product] || [];
+    html += renderStockRow(hideQty ? { ...g, qty: null } : g, stripName, productHistory);
   }
   return html;
 }
@@ -485,6 +519,11 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
 
   // Get stock_now snapshots for this maker
   const stockSnapshots = stockNowByMaker.get(m.slug) || [];
+
+  // Attach qtyHistory to each snapshot for the renderer
+  for (const snap of stockSnapshots) {
+    snap.qtyHistory = QTY_HISTORY[snap.watch_id] || {};
+  }
 
   const loc = locationLine(m);
   const description = `${m.name} in ${loc || "an unknown location"} — a machined pen maker on the Maker Map.` +
@@ -575,7 +614,19 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
             const countPart = g.count > 1 ? `${g.count} options · ` : "";
             const pricePart = priceStr ? `${countPart}${priceStr}` : "";
             const mute = pricePart ? ` <span class="mute">· ${esc(pricePart)}</span>` : "";
-            return `        <li><a href="${esc(g.url)}" rel="noopener">${esc(g.product)}</a>${mute}</li>`;
+            let qtyHtml = "";
+            if (!snap.hide_qty && typeof g.qty === 'number' && g.qty > 0) {
+              const cls = g.qty <= 2 ? "sw-qty sw-qty--low" : "sw-qty";
+              const title = g.qtyCart ? ' title="Counted via cart"' : "";
+              const text = g.qty > 20 ? "20+ left" : `${g.qty} left`;
+              qtyHtml = ` <span class="${cls}"${title}>${esc(text)}</span>`;
+            }
+            let histHtml = "";
+            const hist = snap.hide_qty ? "" : historyLine(snap.qtyHistory?.[g.product] || [], Date.now());
+            if (hist) {
+              histHtml = ` <span class="sw-hist">${esc(hist)}</span>`;
+            }
+            return `        <li><a href="${esc(g.url)}" rel="noopener">${esc(g.product)}</a>${mute}${qtyHtml}${histHtml}</li>`;
           }).join("\n")}\n      </ul>`;
         } else {
           if (isPreorder) {
@@ -712,7 +763,7 @@ ${about}
 `;
 }
 
-function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerNames = new Map()) {
+function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerNames = new Map(), qtyHistory = {}) {
   const now = Date.now();
   const label = w.label || w.id;
   const description = `${label} is a pen retailer tracked on Machined Pens Stock Watch.`;
@@ -732,10 +783,10 @@ function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerName
         itemsHtml = buckets.map(b => {
           const openAttr = (N <= 40 || b.count <= 8) ? " open" : "";
           const dataMaker = b.slug ? esc(b.slug) : "other";
-          return `      <details class="sw-maker-group" data-maker="${dataMaker}"${openAttr}>\n        <summary><span class="sw-mg-name">${esc(b.name)}</span><span class="sw-mg-n">${b.count}</span></summary>\n        <ul class="restock-items">\n${renderStockRows(b)}\n        </ul>\n      </details>`;
+          return `      <details class="sw-maker-group" data-maker="${dataMaker}"${openAttr}>\n        <summary><span class="sw-mg-name">${esc(b.name)}</span><span class="sw-mg-n">${b.count}</span></summary>\n        <ul class="restock-items">\n${renderStockRows(b, snapshot.hide_qty ? {} : qtyHistory[w.id] || {}, snapshot.hide_qty === true)}\n        </ul>\n      </details>`;
         }).join("\n");
       } else {
-        itemsHtml = '      <ul class="restock-items">\n' + renderStockRows(buckets[0]) + '\n      </ul>';
+        itemsHtml = '      <ul class="restock-items">\n' + renderStockRows(buckets[0], snapshot.hide_qty ? {} : qtyHistory[w.id] || {}, snapshot.hide_qty === true) + '\n      </ul>';
       }
     } else {
       itemsHtml = `      <p class="maker-empty">Nothing in stock right now.</p>`;
@@ -881,6 +932,18 @@ async function main() {
       // ignore malformed file
     }
   }
+
+  // Read qty-history.json
+  let qtyHistory = {};
+  const qtyHistoryPath = join(ROOT, "data", "qty-history.json");
+  if (existsSync(qtyHistoryPath)) {
+    try {
+      qtyHistory = JSON.parse(await readFile(qtyHistoryPath, "utf8")) || {};
+    } catch {
+      // ignore malformed file
+    }
+  }
+
   const watchSet = new Set((restocksData.watch || []).filter((w) => w.maker_slug).map((w) => w.maker_slug));
   const allRestocks = restocksData.restocks || [];
 
@@ -954,6 +1017,10 @@ async function main() {
     restocksBySlug.get(r.maker_slug).push(r);
   }
 
+  // Make qtyHistory available to renderPage
+  QTY_HISTORY = qtyHistory;
+  const qtyHistoryByWatch = qtyHistory;
+
   const makersDir = join(ROOT, "makers");
   await mkdir(makersDir, { recursive: true });
   for (const m of makers) {
@@ -980,7 +1047,7 @@ async function main() {
     const dir = join(retailersDir, w.id);
     await mkdir(dir, { recursive: true });
     const snapshot = (restocksData.stock_now || {})[w.id] || { items: [] };
-    await writeFile(join(dir, "index.html"), renderRetailerPage(w, snapshot, themeScriptAbs, favicon, header, makerNames), "utf8");
+    await writeFile(join(dir, "index.html"), renderRetailerPage(w, snapshot, themeScriptAbs, favicon, header, makerNames, qtyHistoryByWatch), "utf8");
   }
   // Clean up old retailer directories
   const onDiskRetailers = await readdir(retailersDir).catch(() => []);
