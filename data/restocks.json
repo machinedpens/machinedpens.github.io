@@ -6883,7 +6883,7 @@
           },
           "product": "Slim Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/slim-bolt-action-pen",
-          "qty": 272,
+          "qty": 271,
           "qty_variants": 6,
           "variants_in_stock": 6,
           "variants_total": 6
@@ -10084,8 +10084,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-15T22:02:17.444Z",
-      "in_stock": 197,
+      "changed_at": "2026-12-16T09:32:16.889Z",
+      "in_stock": 196,
       "total": 202,
       "items": [
         {
@@ -12001,17 +12001,6 @@
           },
           "product": "Nottingham Tactical Pen: Standard - Titanium - RIP",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-rip/",
-          "maker": "nottingham-tactical"
-        },
-        {
-          "name": "Nottingham Tactical Pen: Standard - Titanium - Smoothie",
-          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-smoothie/",
-          "price": {
-            "amount": 150,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Pen: Standard - Titanium - Smoothie",
-          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-smoothie/",
           "maker": "nottingham-tactical"
         },
         {
@@ -20291,8 +20280,8 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-16T03:17:06.405Z",
-      "in_stock": 167,
+      "changed_at": "2026-12-16T09:32:16.889Z",
+      "in_stock": 166,
       "total": 170,
       "items": [
         {
@@ -21348,17 +21337,6 @@
           },
           "product": "Sergey Rogovets Custom Bolt Action Pen Timascus 5.5\" Parker",
           "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-timascus-5-5-parker-rjrs/",
-          "maker": "sergey-rogovets"
-        },
-        {
-          "name": "Sergey Rogovets Custom Bolt Action Pen Timascus 5.5\" Parker",
-          "url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-timascus-5-5-parker-bhbs/",
-          "price": {
-            "amount": 895,
-            "currency": "USD"
-          },
-          "product": "Sergey Rogovets Custom Bolt Action Pen Timascus 5.5\" Parker",
-          "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-timascus-5-5-parker-bhbs/",
           "maker": "sergey-rogovets"
         },
         {
@@ -24962,6 +24940,35 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-eknives-40049-20261216T093122",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "sergey-rogovets",
+      "watch_id": "eknives",
+      "product_name": "Sergey Rogovets Custom Bolt Action Pen Timascus 5.5\" Parker",
+      "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-timascus-5-5-parker-bhbs/",
+      "detected_at": "2026-12-16T09:31:22.916Z",
+      "price": null,
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Sergey Rogovets Custom Bolt Action Pen Timascus 5.5\" Parker"
+    },
+    {
+      "id": "soldout-monkey-edge-57203-20261216T093103",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "monkey-edge",
+      "product_name": "Nottingham Tactical Pen: Standard - Titanium - Smoothie",
+      "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-smoothie/",
+      "detected_at": "2026-12-16T09:31:03.768Z",
+      "price": {
+        "amount": 150,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Nottingham Tactical Pen: Standard - Titanium - Smoothie"
+    },
     {
       "id": "soldout-grimsmo-68236171706456-20261216T073042",
       "type": "sold_out",
