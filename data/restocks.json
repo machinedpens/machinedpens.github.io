@@ -5282,7 +5282,7 @@
           },
           "product": "BOLT Retractable Nib Fountain Pen - Black Aluminum",
           "product_url": "https://www.ensso.com/products/preorder-bolt-retractable-nib-fountain-pen-black-aluminum",
-          "qty": 5,
+          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -17135,9 +17135,9 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-14T06:02:09.655Z",
-      "in_stock": 282,
-      "total": 516,
+      "changed_at": "2026-12-16T22:02:31.128Z",
+      "in_stock": 286,
+      "total": 520,
       "items": [
         {
           "name": "Bestechman Scribe - Blue Titanium with Glass Breaker & Carabiner",
@@ -17612,6 +17612,62 @@
           "maker": null,
           "brand": "Civivi Knives",
           "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker",
+          "url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker-1216",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker",
+          "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker-1216",
+          "maker": null,
+          "brand": "Demko Knives",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Spike Glass Breaker",
+          "url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker-1216",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Spike Glass Breaker",
+          "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker-1216",
+          "maker": null,
+          "brand": "Demko Knives",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker",
+          "url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-ball-glass-breaker-1216",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker",
+          "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-ball-glass-breaker-1216",
+          "maker": null,
+          "brand": "Demko Knives",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Spike Glass Breaker",
+          "url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-spike-glass-breaker-1216",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Spike Glass Breaker",
+          "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-spike-glass-breaker-1216",
+          "maker": null,
+          "brand": "Demko Knives",
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -25401,6 +25457,74 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-dlttrading-183474-20261216T220134",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "dlttrading",
+      "product_name": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Spike Glass Breaker",
+      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-spike-glass-breaker-1216",
+      "detected_at": "2026-12-16T22:01:34.851Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Spike Glass Breaker"
+    },
+    {
+      "id": "new-dlttrading-183473-20261216T220134",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "dlttrading",
+      "product_name": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker",
+      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-ball-glass-breaker-1216",
+      "detected_at": "2026-12-16T22:01:34.851Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker"
+    },
+    {
+      "id": "new-dlttrading-183472-20261216T220134",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "dlttrading",
+      "product_name": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Spike Glass Breaker",
+      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker-1216",
+      "detected_at": "2026-12-16T22:01:34.851Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Spike Glass Breaker"
+    },
+    {
+      "id": "new-dlttrading-183471-20261216T220134",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "dlttrading",
+      "product_name": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker",
+      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker-1216",
+      "detected_at": "2026-12-16T22:01:34.851Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker"
+    },
     {
       "id": "soldout-matthew-martin-makes-6b00b9424b5ce648fa660372-20261216T213039",
       "type": "sold_out",
