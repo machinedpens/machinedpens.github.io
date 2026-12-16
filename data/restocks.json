@@ -1328,7 +1328,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -7166,7 +7166,7 @@
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
           "product_url": "https://bigidesign.com/products/ti-mini-pen",
-          "qty": 27,
+          "qty": 26,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -8253,7 +8253,7 @@
           },
           "product": "Sunderland mk1 - Raspberry Anodized",
           "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-raspberry-anodized",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -23612,10 +23612,32 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-16T20:17:20.639Z",
-      "in_stock": 9,
+      "changed_at": "2026-12-16T20:32:19.208Z",
+      "in_stock": 11,
       "total": 80,
       "items": [
+        {
+          "name": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "price": {
+            "amount": 395,
+            "currency": "USD"
+          },
+          "product": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "price": {
+            "amount": 395,
+            "currency": "USD"
+          },
+          "product": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+          "maker": "nottingham-tactical"
+        },
         {
           "name": "Drop Date (12/23): URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
           "url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
@@ -25402,6 +25424,38 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-urbanedc-42949550538845-20261216T203159",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "urbanedc",
+      "product_name": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+      "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+      "detected_at": "2026-12-16T20:31:59.096Z",
+      "price": {
+        "amount": 395,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip"
+    },
+    {
+      "id": "restock-urbanedc-42949550506077-20261216T203159",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "urbanedc",
+      "product_name": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+      "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+      "detected_at": "2026-12-16T20:31:59.096Z",
+      "price": {
+        "amount": 395,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip"
+    },
     {
       "id": "restock-urbanedc-48900469129309-20261216T201700",
       "type": "restock",

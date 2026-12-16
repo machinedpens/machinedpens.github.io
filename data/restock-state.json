@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-16T19:42:49.520Z",
+      "checked_at": "2026-12-16T20:30:30.160Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -29,7 +29,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
@@ -39297,7 +39297,7 @@
     },
     "big-idea-design": {
       "baselined_at": "2026-12-15T01:30:46.588Z",
-      "checked_at": "2026-12-16T18:01:01.164Z",
+      "checked_at": "2026-12-16T20:30:50.799Z",
       "products": {
         "p:10322752209210": {
           "name": "USA Bolt Action Pen",
@@ -39502,7 +39502,7 @@
           "listed_at": "2020-02-24T12:08:03-05:00",
           "variants_in_stock": 3,
           "variants_total": 5,
-          "qty": 27,
+          "qty": 26,
           "qty_variants": 3,
           "first_seen": "2026-12-15T01:30:46.588Z",
           "baseline": true
@@ -42879,7 +42879,7 @@
     },
     "sunderland-machine-works": {
       "baselined_at": "2026-12-12T06:49:01.493Z",
-      "checked_at": "2026-12-16T03:15:54.391Z",
+      "checked_at": "2026-12-16T20:30:57.887Z",
       "products": {
         "41872671965227": {
           "name": "Sunderland mk1 - Raspberry Anodized – 17-4 Stainless Steel Clip",
@@ -42908,7 +42908,7 @@
           "product": "Sunderland mk1 - Raspberry Anodized",
           "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-raspberry-anodized",
           "listed_at": "2025-07-03T09:32:22-04:00",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T06:49:01.493Z",
           "baseline": true
@@ -45082,8 +45082,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-double-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-16T08:32:02.214Z",
-          "qty_ok_at": "2026-12-16T08:32:02.214Z",
+          "qty_checked_at": "2026-12-16T20:32:11.780Z",
+          "qty_ok_at": "2026-12-16T20:32:11.780Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -45101,8 +45101,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-tumbled-od-green-black-spiral-fluted-w-stars-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-16T08:32:02.214Z",
-          "qty_ok_at": "2026-12-16T08:32:02.214Z",
+          "qty_checked_at": "2026-12-16T20:32:11.780Z",
+          "qty_ok_at": "2026-12-16T20:32:11.780Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -45120,8 +45120,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0420/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-16T08:32:02.214Z",
-          "qty_ok_at": "2026-12-16T08:32:02.214Z",
+          "qty_checked_at": "2026-12-16T20:32:11.780Z",
+          "qty_ok_at": "2026-12-16T20:32:11.780Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -45139,8 +45139,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-marksman-single-lock-nht0424/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-16T08:32:02.214Z",
-          "qty_ok_at": "2026-12-16T08:32:02.214Z",
+          "qty_checked_at": "2026-12-16T20:32:11.780Z",
+          "qty_ok_at": "2026-12-16T20:32:11.780Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -45158,8 +45158,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-stalker-tip-trifecta-single-lock-nht0431/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-16T08:32:02.214Z",
-          "qty_ok_at": "2026-12-16T08:32:02.214Z",
+          "qty_checked_at": "2026-12-16T20:32:11.780Z",
+          "qty_ok_at": "2026-12-16T20:32:11.780Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -45177,8 +45177,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-carved-grip-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-16T08:32:02.214Z",
-          "qty_ok_at": "2026-12-16T08:32:02.214Z",
+          "qty_checked_at": "2026-12-16T20:32:11.780Z",
+          "qty_ok_at": "2026-12-16T20:32:11.780Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -45196,8 +45196,8 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-honey-badger-single-lock/",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-16T08:32:02.214Z",
-          "qty_ok_at": "2026-12-16T08:32:02.214Z",
+          "qty_checked_at": "2026-12-16T20:32:11.780Z",
+          "qty_ok_at": "2026-12-16T20:32:11.780Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -45215,8 +45215,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-alien-hand-engraved-dsp0708/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-16T08:32:02.214Z",
-          "qty_ok_at": "2026-12-16T08:32:02.214Z",
+          "qty_checked_at": "2026-12-16T20:32:11.780Z",
+          "qty_ok_at": "2026-12-16T20:32:11.780Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -76797,7 +76797,7 @@
     },
     "urbanedc": {
       "baselined_at": "2026-12-14T19:32:01.560Z",
-      "checked_at": "2026-12-16T20:17:00.336Z",
+      "checked_at": "2026-12-16T20:31:59.096Z",
       "products": {
         "48900485578845": {
           "name": "URBAN x Magnus Titanium ClickShift™ Pen - Full Dark Matter Titanium w/ Chaos Seigaiha™ (Limited Edition)",
@@ -77629,7 +77629,7 @@
         "42949550506077": {
           "name": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
           "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 395,
             "currency": "USD"
@@ -77639,12 +77639,13 @@
           "listed_at": "2025-06-23T20:14:48-07:00",
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-14T19:32:01.560Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-16T20:31:59.096Z"
         },
         "42949550538845": {
           "name": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
           "url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 395,
             "currency": "USD"
@@ -77654,7 +77655,8 @@
           "listed_at": "2025-06-23T20:14:48-07:00",
           "brand": "Nottingham Tactical",
           "first_seen": "2026-12-14T19:32:01.560Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-16T20:31:59.096Z"
         },
         "42833253957725": {
           "name": "URBAN x Blank Forces CHROMA Titanium EDC Ink Keychain Pen - Bronze PVD Ti Seigaiha",
