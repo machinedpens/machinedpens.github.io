@@ -10109,7 +10109,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-16T16:16:58.875Z",
+      "changed_at": "2026-12-16T20:17:20.639Z",
       "in_stock": 14,
       "total": 19,
       "items": [
@@ -10117,7 +10117,7 @@
           "name": "Ixion Pocket Aluminium",
           "url": "https://www.namisu.com/products/ixion-pocket-aluminium",
           "price": {
-            "amount": 39,
+            "amount": 40,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Aluminium",
@@ -10129,7 +10129,7 @@
           "name": "Ixion Pocket Aluminium Ballpoint",
           "url": "https://www.namisu.com/products/ixion-pocket-aluminium-ballpoint",
           "price": {
-            "amount": 39,
+            "amount": 40,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Aluminium Ballpoint",
@@ -10165,7 +10165,7 @@
           "name": "N2 Al & Steel",
           "url": "https://www.namisu.com/products/n2-al-steel",
           "price": {
-            "amount": 65,
+            "amount": 66,
             "currency": "GBP"
           },
           "product": "N2 Al & Steel",
@@ -10249,7 +10249,7 @@
           "name": "Nova Titanium with Clip",
           "url": "https://www.namisu.com/products/nova-titanium-with-clip",
           "price": {
-            "amount": 104,
+            "amount": 105,
             "currency": "GBP"
           },
           "product": "Nova Titanium with Clip",
@@ -23612,8 +23612,8 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-16T03:17:06.405Z",
-      "in_stock": 8,
+      "changed_at": "2026-12-16T20:17:20.639Z",
+      "in_stock": 9,
       "total": 80,
       "items": [
         {
@@ -23673,6 +23673,17 @@
           "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
           "maker": null,
           "brand": "Blank Forces"
+        },
+        {
+          "name": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
+          "url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-dark-matter-titanium-w-rainbow-ti-chaos-seigaiha",
+          "price": {
+            "amount": 299,
+            "currency": "USD"
+          },
+          "product": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
+          "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-dark-matter-titanium-w-rainbow-ti-chaos-seigaiha",
+          "maker": "magnus-pens"
         },
         {
           "name": "URBAN x Magnus Titanium ClickShift™ Pen - Full Dark Matter Titanium w/ Chaos Seigaiha™ (Limited Edition)",
@@ -25391,6 +25402,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-urbanedc-48900469129309-20261216T201700",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "magnus-pens",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
+      "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-dark-matter-titanium-w-rainbow-ti-chaos-seigaiha",
+      "detected_at": "2026-12-16T20:17:00.336Z",
+      "price": {
+        "amount": 299,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)"
+    },
     {
       "id": "new-pvk-26600-20261216T200239",
       "type": "new",
