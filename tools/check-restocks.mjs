@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { loadAliases, resolveMaker } from './brand-match.mjs';
 import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
+import { runCartPass, appendQtyHistory, HEARTBEAT_MS } from './cart-qty.mjs';
 import { loadSigner, signRequest } from '../push-worker/src/wba.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -13,6 +14,7 @@ const REPO_ROOT = resolve(__dirname, '..');
 const DATA_DIR = resolve(REPO_ROOT, 'data');
 const RESTOCKS_FILE = resolve(DATA_DIR, 'restocks.json');
 const STATE_FILE = resolve(DATA_DIR, 'restock-state.json');
+const HISTORY_FILE = resolve(DATA_DIR, 'qty-history.json');
 const ALIASES_FILE = resolve(DATA_DIR, 'retailer-brand-aliases.json');
 
 const DRY_RUN = process.argv.includes('--dry');
@@ -1232,6 +1234,9 @@ async function main() {
         delete updatedProducts[pid].in_stock_since;
         delete updatedProducts[pid].qty;
         delete updatedProducts[pid].qty_variants;
+        delete updatedProducts[pid].qty_cart;
+        delete updatedProducts[pid].qty_cart_status;
+        delete updatedProducts[pid].cart_pending;
       }
     }
 
@@ -1374,6 +1379,10 @@ async function main() {
           if (savedProduct.in_stock_since) product.in_stock_since = savedProduct.in_stock_since;
         }
       }
+      if (savedProduct && savedProduct.qty_cart_at) product.qty_cart_at = savedProduct.qty_cart_at; // kept after sell-out for the 6h first-count dedupe
+      if (savedProduct && wasAvailable && isAvailable) {
+        for (const k of ['qty_cart', 'qty_cart_status', 'cart_pending']) if (savedProduct[k] !== undefined) product[k] = savedProduct[k];
+      }
       // Preserve fast_emitted flag across polls
       if (savedProduct && savedProduct.fast_emitted) {
         product.fast_emitted = true;
@@ -1404,6 +1413,17 @@ async function main() {
     else delete state[job.watchId].qty_meta;
   }
 
+  // Cart-based stock counts (opt-in per shop via watch.cart_qty; every shop is disabled by default).
+  // First count only on restock/new events, then a re-count every run while in stock. Never blocks alerts.
+  let cartStats = null;
+  if (!DRY_RUN) {
+    try {
+      cartStats = await runCartPass({ watches, state, events: newRestocks, log: (m) => console.error(m) });
+    } catch (e) {
+      console.error('cart pass failed: ' + e.message);
+    }
+  }
+
   // Write state file unless nothing changed (keeps scheduled runs from committing every time)
   const stateOut = JSON.stringify({ watches: state }, null, 2) + '\n';
   const statePrev = await readFile(STATE_FILE, 'utf8').catch(() => null);
@@ -1423,7 +1443,7 @@ async function main() {
     const finalProducts = state[watchId]?.products || {};
     const inStockEntries = Object.entries(finalProducts).filter(([, p]) => p.available === true);
     const inStockItems = inStockEntries
-      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}), ...(typeof p.qty === 'number' ? { qty: p.qty } : {}), ...(typeof p.qty_variants === 'number' ? { qty_variants: p.qty_variants } : {}), ...(typeof p.variants_in_stock === 'number' ? { variants_in_stock: p.variants_in_stock } : {}), ...(typeof p.variants_total === 'number' ? { variants_total: p.variants_total } : {}) }))
+      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}), ...(typeof p.qty === 'number' ? { qty: p.qty } : {}), ...(typeof p.qty_variants === 'number' ? { qty_variants: p.qty_variants } : {}), ...(typeof p.variants_in_stock === 'number' ? { variants_in_stock: p.variants_in_stock } : {}), ...(typeof p.variants_total === 'number' ? { variants_total: p.variants_total } : {}), ...(typeof p.qty !== 'number' && typeof p.qty_cart === 'number' ? { qty: p.qty_cart, qty_variants: 1, qty_source: 'cart', qty_at: p.qty_cart_at } : {}) }))
       .sort((a, b) => a.name.localeCompare(b.name));
       
     const prevSnapshot = previousStockNow[watchId];
@@ -1458,6 +1478,37 @@ async function main() {
   for (const [watchId, prevSnapshot] of Object.entries(previousStockNow)) {
     if (!(watchId in stockNow)) {
       stockNow[watchId] = prevSnapshot;
+    }
+  }
+  
+  // Append quantity points to data/qty-history.json on change or heartbeat (read-only sources and cart counts).
+  if (!DRY_RUN) {
+    try {
+      const history = await readJSON(HISTORY_FILE, {});
+      let historyChanged = false;
+      const nowMs = Date.now();
+      for (const watch of watches) {
+        if (!state[watch.id]) continue;
+        const snap = stockNow[watch.id];
+        if (!snap) continue;
+        const byProduct = new Map();
+        for (const item of snap.items) {
+          const key = item.product || item.name;
+          const g = byProduct.get(key) || { qty: 0, missing: false, cart: false };
+          if (typeof item.qty === 'number' && item.qty > 0) g.qty += item.qty; else g.missing = true;
+          if (item.qty_source === 'cart') g.cart = true;
+          byProduct.set(key, g);
+        }
+        const method = watch.check?.method;
+        for (const [key, g] of byProduct) {
+          if (g.missing) continue;
+          const src = g.cart ? 'c' : method === 'squarespace-collection-json' ? 'f' : watch.qty_source ? 'h' : 'j';
+          if (appendQtyHistory(history, watch.id, key, g.qty, src, nowMs, HEARTBEAT_MS[src])) historyChanged = true;
+        }
+      }
+      if (historyChanged) await writeFile(HISTORY_FILE, JSON.stringify(history) + '\n');
+    } catch (e) {
+      console.error('qty history failed: ' + e.message);
     }
   }
   
@@ -1520,7 +1571,8 @@ async function main() {
     })),
     in_stock_now: inStockNow,
     errors,
-    qty_pass: qtyStats
+    qty_pass: qtyStats,
+    cart_pass: cartStats
   };
 
   console.log(JSON.stringify(output));
