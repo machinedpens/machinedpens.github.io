@@ -6007,23 +6007,10 @@
       "baselined_at": "2026-12-12T06:48:59.579Z",
       "short": "GRI",
       "short_label": "GRI",
-      "changed_at": "2026-12-16T07:32:11.232Z",
-      "in_stock": 1,
+      "changed_at": "2026-12-16T16:47:19.026Z",
+      "in_stock": 0,
       "total": 2,
-      "items": [
-        {
-          "name": "Saga #9496",
-          "url": "https://grimsmoknives.com/products/saga-9496",
-          "price": {
-            "amount": 330,
-            "currency": "USD"
-          },
-          "product": "Saga #9496",
-          "product_url": "https://grimsmoknives.com/products/saga-9496",
-          "qty": 1,
-          "qty_variants": 1
-        }
-      ]
+      "items": []
     },
     "confounded-machine": {
       "label": "Confounded Machine",
@@ -20304,7 +20291,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-16T09:32:16.889Z",
+      "changed_at": "2026-12-16T16:47:19.026Z",
       "in_stock": 166,
       "total": 170,
       "items": [
@@ -20774,42 +20761,6 @@
           "brand": "Marfione Custom Knives"
         },
         {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Gold Titanium 401-GOTIBR",
-          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-gold-titanium-401-gotibr/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Gold Titanium 401-GOTIBR",
-          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-gold-titanium-401-gotibr/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Frag Titanium 401-GGFRTIBR",
-          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-frag-titanium-401-ggfrtibr/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Frag Titanium 401-GGFRTIBR",
-          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-frag-titanium-401-ggfrtibr/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Titanium 401-GGTIBR",
-          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-titanium-401-ggtibr/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Titanium 401-GGTIBR",
-          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-titanium-401-ggtibr/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
           "name": "Microtech Marfione Custom Siphon II 5.8\" Ice Blue Frag Titanium 401-IBFRTIBLVB",
           "url": "https://eknives.com/marfione-custom-siphon-ii-5-8-ice-blue-frag-titanium-401-ibfrtiblvb/",
           "price": {
@@ -20854,6 +20805,42 @@
           },
           "product": "Microtech Marfione Custom Siphon II 5.8\" Royal Purple Slab Titanium/Bronze Accents 401-RPTIBZSW",
           "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-royal-purple-slab-titanium-bronze-accents-401-rptibzsw/",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Microtech Marfione Custom Siphon II Galactic Gold Titanium 5.8\" Fisher 401-GOTIBR",
+          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-gold-titanium-5-8-fisher-401-gotibr/",
+          "price": {
+            "amount": 430,
+            "currency": "USD"
+          },
+          "product": "Microtech Marfione Custom Siphon II Galactic Gold Titanium 5.8\" Fisher 401-GOTIBR",
+          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-gold-titanium-5-8-fisher-401-gotibr/",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Microtech Marfione Custom Siphon II Galactic Green Frag Titanium 5.8\" Fisher 401-GGFRTIBR",
+          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-green-frag-titanium-5-8-fisher-401-ggfrtibr/",
+          "price": {
+            "amount": 430,
+            "currency": "USD"
+          },
+          "product": "Microtech Marfione Custom Siphon II Galactic Green Frag Titanium 5.8\" Fisher 401-GGFRTIBR",
+          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-green-frag-titanium-5-8-fisher-401-ggfrtibr/",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Microtech Marfione Custom Siphon II Galactic Green Titanium 5.8\" Fisher 401-GGTIBR",
+          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-green-titanium-5-8-fisher-401-ggtibr/",
+          "price": {
+            "amount": 430,
+            "currency": "USD"
+          },
+          "product": "Microtech Marfione Custom Siphon II Galactic Green Titanium 5.8\" Fisher 401-GGTIBR",
+          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-green-titanium-5-8-fisher-401-ggtibr/",
           "maker": null,
           "brand": "Marfione Custom Knives"
         },
@@ -24964,6 +24951,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-grimsmo-68105892200536-20261216T164542",
+      "type": "sold_out",
+      "maker_slug": "grimsmo",
+      "watch_id": "grimsmo",
+      "product_name": "Saga #9496",
+      "product_url": "https://grimsmoknives.com/products/saga-9496",
+      "detected_at": "2026-12-16T16:45:42.073Z",
+      "price": {
+        "amount": 330,
+        "currency": "USD"
+      },
+      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
+      "product": "Saga #9496",
+      "in_stock_since": "2026-12-15T21:15:37.766Z",
+      "sold_out_in_ms": 70204307
+    },
     {
       "id": "new-billetspin-fusion-6b22a1c3527b1e00345649a7-20261216T144539",
       "type": "new",
