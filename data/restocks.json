@@ -1352,7 +1352,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-          "qty": 5,
+          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -1881,8 +1881,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-16T17:02:49.504Z",
-      "in_stock": 99,
+      "changed_at": "2026-12-16T19:44:29.046Z",
+      "in_stock": 98,
       "total": 174,
       "items": [
         {
@@ -2159,18 +2159,6 @@
           "product": "Black Modal Pen",
           "product_url": "https://karaskustoms.com/products/black-modal-pen",
           "qty": 12,
-          "qty_variants": 1
-        },
-        {
-          "name": "Black Widow Pocket Modal Special Release",
-          "url": "https://karaskustoms.com/products/black-widow-pocket-modal-special-release",
-          "price": {
-            "amount": 80,
-            "currency": "USD"
-          },
-          "product": "Black Widow Pocket Modal Special Release",
-          "product_url": "https://karaskustoms.com/products/black-widow-pocket-modal-special-release",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -25191,6 +25179,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-67903168217188-20261216T194251",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Black Widow Pocket Modal Special Release",
+      "product_url": "https://karaskustoms.com/products/black-widow-pocket-modal-special-release",
+      "detected_at": "2026-12-16T19:42:51.259Z",
+      "price": {
+        "amount": 80,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Black Widow Pocket Modal Special Release"
+    },
     {
       "id": "new-ncblade-69015309549796-20261216T171611",
       "type": "new",
