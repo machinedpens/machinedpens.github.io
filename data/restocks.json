@@ -1388,7 +1388,7 @@
           },
           "product": "BilletSPIN Fusion - Zirc Uniball - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-stepped-nose-2",
-          "qty": 18,
+          "qty": 17,
           "qty_variants": 1
         }
       ]
@@ -6942,7 +6942,7 @@
           },
           "product": "The Original Classic Machined Pen",
           "product_url": "https://www.schondsgn.com/products/original-classic-machined-pen",
-          "qty": 164,
+          "qty": 163,
           "qty_variants": 11,
           "variants_in_stock": 11,
           "variants_total": 13
@@ -14002,9 +14002,9 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-15T22:32:30.118Z",
-      "in_stock": 90,
-      "total": 304,
+      "changed_at": "2026-12-16T17:17:21.198Z",
+      "in_stock": 91,
+      "total": 305,
       "items": [
         {
           "name": "Blackside Customs Starlingear Click Tank Pen",
@@ -14326,6 +14326,18 @@
           },
           "product": "Marfione Custom Siphon Pen II Titanium Antique Blue Slab Side w/ Blue Accents",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-antique-blue-slab-side-w-blue-accents",
+          "maker": null,
+          "brand": "Marfione Custom Knives"
+        },
+        {
+          "name": "Marfione Custom Siphon Pen II Titanium Galactic Gold Slab Side w/ Brass Cartridge Tube & Blue Accents",
+          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-galactic-gold-slab-side-w-brass-cartridge-tube-blue-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Marfione Custom Siphon Pen II Titanium Galactic Gold Slab Side w/ Brass Cartridge Tube & Blue Accents",
+          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-galactic-gold-slab-side-w-brass-cartridge-tube-blue-accents",
           "maker": null,
           "brand": "Marfione Custom Knives"
         },
@@ -25179,6 +25191,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-ncblade-69015309549796-20261216T171611",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Marfione Custom Knives",
+      "watch_id": "ncblade",
+      "product_name": "Marfione Custom Siphon Pen II Titanium Galactic Gold Slab Side w/ Brass Cartridge Tube & Blue Accents",
+      "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-galactic-gold-slab-side-w-brass-cartridge-tube-blue-accents",
+      "detected_at": "2026-12-16T17:16:11.050Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://ncblade.com/collections/pens",
+      "product": "Marfione Custom Siphon Pen II Titanium Galactic Gold Slab Side w/ Brass Cartridge Tube & Blue Accents"
+    },
     {
       "id": "restock-karas-pen-co-67694823276644-20261216T170040",
       "type": "restock",
