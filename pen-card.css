@@ -29,4 +29,6 @@
 .pen-card .sw-qty--low { color: var(--accent); font-weight: 600; }
 :root[data-mode="dark"] .pen-card .sw-qty--low { color: #fb923c; }
 .pen-cards .sw-more-li { margin: -2px 0 2px; }
-.pen-card .sw-sellfast, .pen-card-meta time { white-space: nowrap; }
+.pen-card .sw-sellfast, .pen-card-meta time, .pen-card-dur { white-space: nowrap; }
+/* Sell-out duration on cards: plain muted text like the maker and time, never red. */
+.pen-card .pen-card-meta .sw-sellfast { color: inherit; font-weight: inherit; }
