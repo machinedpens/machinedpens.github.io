@@ -16361,10 +16361,58 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-16T23:47:10.710Z",
-      "in_stock": 75,
-      "total": 306,
+      "changed_at": "2026-12-17T20:32:28.891Z",
+      "in_stock": 79,
+      "total": 310,
       "items": [
+        {
+          "name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Ball Glass Breaker",
+          "url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-ball-glass-breaker",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Ball Glass Breaker",
+          "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-ball-glass-breaker",
+          "maker": null,
+          "brand": "Demko Knives"
+        },
+        {
+          "name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Spike Glass Breaker",
+          "url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-spike-glass-breaker",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Spike Glass Breaker",
+          "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-spike-glass-breaker",
+          "maker": null,
+          "brand": "Demko Knives"
+        },
+        {
+          "name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Ball Glass Breaker",
+          "url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-ball-glass-breaker",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Ball Glass Breaker",
+          "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-ball-glass-breaker",
+          "maker": null,
+          "brand": "Demko Knives"
+        },
+        {
+          "name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Spike Glass Breaker",
+          "url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-spike-glass-breaker",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Spike Glass Breaker",
+          "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-spike-glass-breaker",
+          "maker": null,
+          "brand": "Demko Knives"
+        },
         {
           "name": "Fellhoelter Tibolt 2 Tone Anarchy Engraved Titanium Pen",
           "url": "https://www.knifejoy.com/products/fellhoelter-tibolt-2-tone-anarchy-engraved-titanium-pen",
@@ -25522,6 +25570,74 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-knifejoy-54941941006699-20261217T203133",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "knifejoy",
+      "product_name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Ball Glass Breaker",
+      "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-ball-glass-breaker",
+      "detected_at": "2026-12-17T20:31:33.126Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://www.knifejoy.com/collections/pens",
+      "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Ball Glass Breaker"
+    },
+    {
+      "id": "new-knifejoy-54941975773547-20261217T203133",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "knifejoy",
+      "product_name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Spike Glass Breaker",
+      "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-spike-glass-breaker",
+      "detected_at": "2026-12-17T20:31:33.126Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://www.knifejoy.com/collections/pens",
+      "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Spike Glass Breaker"
+    },
+    {
+      "id": "new-knifejoy-54941981245803-20261217T203133",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "knifejoy",
+      "product_name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Spike Glass Breaker",
+      "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-spike-glass-breaker",
+      "detected_at": "2026-12-17T20:31:33.126Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://www.knifejoy.com/collections/pens",
+      "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Spike Glass Breaker"
+    },
+    {
+      "id": "new-knifejoy-54942007263595-20261217T203133",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "knifejoy",
+      "product_name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Ball Glass Breaker",
+      "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-ball-glass-breaker",
+      "detected_at": "2026-12-17T20:31:33.126Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://www.knifejoy.com/collections/pens",
+      "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Ball Glass Breaker"
+    },
     {
       "id": "soldout-nottingham-tactical-p:10549074166048-20261217T194536",
       "type": "sold_out",
