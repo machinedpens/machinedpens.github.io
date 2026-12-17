@@ -1703,7 +1703,7 @@
       "baselined_at": "2026-12-15T01:30:27.652Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-17T15:17:25.312Z",
+      "changed_at": "2026-12-17T20:17:16.272Z",
       "in_stock": 19,
       "total": 199,
       "items": [
@@ -1836,7 +1836,7 @@
           },
           "product": "Copper Slim Bolt Action Pen",
           "product_url": "https://tactileturn.com/products/copper-slim-bolt-action-pen",
-          "variants_in_stock": 1,
+          "variants_in_stock": 2,
           "variants_total": 3
         },
         {
@@ -9041,7 +9041,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-17T17:17:16.946Z",
+      "changed_at": "2026-12-17T20:17:16.272Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9061,7 +9061,7 @@
           "name": "Journeyman Pen - Titanium",
           "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
           "price": {
-            "amount": 426,
+            "amount": 427,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Titanium",
@@ -9073,7 +9073,7 @@
           "name": "Mechanical Pen - Black Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
           "price": {
-            "amount": 371,
+            "amount": 372,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Black Steel",
@@ -9097,7 +9097,7 @@
           "name": "Mechanical Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "price": {
-            "amount": 371,
+            "amount": 372,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -9121,7 +9121,7 @@
           "name": "Mechanical Pen - Titanium",
           "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
           "price": {
-            "amount": 371,
+            "amount": 372,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Titanium",
@@ -9145,7 +9145,7 @@
           "name": "Pocket Pen - Black Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-black-steel",
           "price": {
-            "amount": 276,
+            "amount": 277,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Black Steel",
@@ -9157,7 +9157,7 @@
           "name": "Pocket Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/pocket-pen-jet-fuel",
           "price": {
-            "amount": 276,
+            "amount": 277,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Jet Fuel",
@@ -10173,7 +10173,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-17T19:11:48.594Z",
+      "changed_at": "2026-12-17T20:17:16.272Z",
       "in_stock": 14,
       "total": 19,
       "items": [
@@ -10337,7 +10337,7 @@
           "name": "Pulsar Polycarbonate",
           "url": "https://www.namisu.com/products/pulsar-polycarbonate-petrol",
           "price": {
-            "amount": 63,
+            "amount": 64,
             "currency": "GBP"
           },
           "product": "Pulsar Polycarbonate",
