@@ -601,3 +601,40 @@ test('Issue 6 fixture: model-key groups only involve magnus-pens and machinewise
   checkDistinct('tactile-turn', 'Roswell');
   checkDistinct('nottingham-tactical', 'TiButton');
 });
+
+// Maker filter: hide pens whose maker is not on the Maker Map (shared maker-filter.js).
+const MF = createRequire(import.meta.url)('../maker-filter.js');
+const mfMakers = { makers: [{ slug: 'tactile-turn', name: 'Tactile Turn' }, { slug: 'big-idea-design', name: 'Big Idea Design' }] };
+const mfAliases = { aliases: { 'marfione custom knives': null, tactile: 'tactile-turn' } };
+test('Maker filter: retailer listings kept only for on-map makers; unknown maker hidden', function () {
+  const f = MF.create(mfMakers, mfAliases);
+  const d = {
+    watch: [{ id: 'tactile-turn', maker_slug: 'tactile-turn' }, { id: 'dlt', retailer: true, maker_slug: null }],
+    stock_now: {
+      'tactile-turn': { maker_slug: 'tactile-turn', items: [{ name: 'Tactile Turn Bolt' }] },
+      dlt: { retailer: true, maker_slug: null, items: [
+        { name: 'Tactile Turn Side Click', maker: 'tactile-turn' },
+        { name: 'Marfione Siphon', brand: 'Marfione Custom Knives' },
+        { name: 'Marfione Custom Siphon II Titanium' },
+        { name: 'Mystery Pen' }
+      ] }
+    },
+    restocks: [
+      { type: 'new', maker_slug: 'tactile-turn', watch_id: 'tactile-turn' },
+      { type: 'sold_out', maker_slug: null, maker: 'tactile-turn', watch_id: 'dlt' },
+      { type: 'new', maker_slug: null, maker: null, brand: 'Marfione Custom Knives', watch_id: 'dlt' }
+    ]
+  };
+  const out = f.filterData(d);
+  assert.equal(out.stock_now['tactile-turn'].items.length, 1);
+  assert.deepEqual(out.stock_now.dlt.items.map(function (i) { return i.name; }), ['Tactile Turn Side Click']);
+  assert.equal(out.restocks.length, 2);
+  assert.equal(f.resolve({ name: 'Mystery Pen' }, d.watch[1]).status, 'unknown');
+  assert.deepEqual(f.filterDrops([{ maker_slug: 'big-idea-design' }, { maker_slug: 'someone-else' }]), [{ maker_slug: 'big-idea-design' }]);
+});
+
+test('Maker filter: missing makers.json leaves data unchanged', function () {
+  const f = MF.create(null, null);
+  const d = { watch: [], stock_now: {}, restocks: [{ maker_slug: 'x' }] };
+  assert.equal(f.filterData(d), d);
+});

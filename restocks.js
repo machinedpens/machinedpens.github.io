@@ -19,6 +19,7 @@
 
   var favOnly = false;
   var qtyHistory = null;
+  var makerFilter = null;
 
   function loadQtyHistory() {
     if (qtyHistory !== null) return Promise.resolve(qtyHistory);
@@ -1447,6 +1448,7 @@
   window.addEventListener('mp:private-sources', function () {
     if (!rawData) return;
     data = mergePrivate(rawData);
+    if (makerFilter) data = makerFilter.filterData(data);
     render();
   });
   var loaded = false;
@@ -1876,12 +1878,23 @@
       lastFetchTime = Date.now();
       initialLoadStarted = true;
       loadQtyHistory();
-      return fetch(RESTOCKS_URL);
+      var filterPromise = Promise.resolve(null);
+      if (window.MakerFilter && location.pathname.indexOf('/stock-watch') === 0) {
+        filterPromise = MakerFilter.load();
+      }
+      return Promise.all([fetch(RESTOCKS_URL), filterPromise]);
     })
-    .then(function (res) { return res.json(); })
-    .then(function (restocksData) {
+    .then(function (res) {
+      var filter = res[1];
+      return res[0].json().then(function (restocksData) { return [restocksData, filter]; });
+    })
+    .then(function (res) {
+      var restocksData = res[0];
+      var filter = res[1];
+      if (filter) makerFilter = filter;
       rawData = restocksData;
       data = mergePrivate(restocksData);
+      if (makerFilter) data = makerFilter.filterData(data);
       loaded = true;
       lastFetchTime = Date.now();
       if (swFeed && swStock && document.getElementById('sw-tabs')) { swTab = tabFromHash() || 'latest'; setTab(swTab, false); }

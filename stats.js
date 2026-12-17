@@ -232,15 +232,21 @@
   }
 
   function init() {
-    fetch('/data/restocks.json', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        dataCache = d;
-        render(currentPeriod);
-      })
-      .catch(function () {
-        grid.innerHTML = '<p class="restocks-empty">Could not load stats.</p>';
-      });
+    var filterPromise = Promise.resolve(null);
+    if (window.MakerFilter) filterPromise = MakerFilter.load();
+    Promise.all([
+      fetch('/data/restocks.json', { cache: 'no-store' }).then(function (r) { return r.json(); }),
+      filterPromise
+    ])
+    .then(function (res) {
+      var d = res[0];
+      var filter = res[1];
+      dataCache = filter ? filter.filterData(d) : d;
+      render(currentPeriod);
+    })
+    .catch(function () {
+      grid.innerHTML = '<p class="restocks-empty">Could not load stats.</p>';
+    });
 
     periodBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {

@@ -169,9 +169,15 @@
 
   Promise.all([
     getJson('/data/drops.json?v=20261209d').catch(function () { return { drops: [] }; }),
-    getJson('/makers.json?v=20261209d').catch(function () { return { makers: [] }; })
+    getJson('/makers.json?v=20261209d').catch(function () { return { makers: [] }; }),
+    getJson('/data/retailer-brand-aliases.json?v=20261216t').catch(function () { return null; })
   ]).then(function (res) {
     makers = (res[1] && res[1].makers) || [];
-    render((res[0] && res[0].drops) || []);
+    var drops = (res[0] && res[0].drops) || [];
+    if (window.MakerFilter) {
+      var filter = MakerFilter.create(res[1], res[2]);
+      drops = filter.filterDrops(drops);
+    }
+    render(drops);
   });
 })();
