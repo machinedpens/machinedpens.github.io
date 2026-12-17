@@ -43026,7 +43026,7 @@
     },
     "mig-shed": {
       "baselined_at": "2026-12-12T06:49:01.318Z",
-      "checked_at": "2026-12-17T20:15:56.181Z",
+      "checked_at": "2026-12-17T23:15:48.697Z",
       "products": {
         "29607965491244": {
           "name": "+61 MIG Bolt Pen (Stainless Steel - Polish with black grooves)",
@@ -43271,7 +43271,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus-gold-plated-hardware-1",
           "available": false,
           "price": {
-            "amount": 264,
+            "amount": 263,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -43285,7 +43285,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus-gold-plated-hardware",
           "available": false,
           "price": {
-            "amount": 264,
+            "amount": 263,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -43299,7 +43299,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus",
           "available": false,
           "price": {
-            "amount": 264,
+            "amount": 263,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -58073,7 +58073,7 @@
     },
     "knifejoy": {
       "baselined_at": "2026-12-12T15:48:48.899Z",
-      "checked_at": "2026-12-17T20:31:33.126Z",
+      "checked_at": "2026-12-17T23:16:17.951Z",
       "products": {
         "41926119129259": {
           "name": "Tactile Turn KnifeJoy Exclusive Standard Side Click Pen Grinch Green Cerakote",
@@ -60193,7 +60193,7 @@
         "51644472885611": {
           "name": "Fellhoelter Tibolt Full Size Engraved Standard Broken Heart Titanium Pen",
           "url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-engraved-standard-broken-heart-titanium-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 220,
             "currency": "USD"
@@ -67904,8 +67904,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-bolt-action-marker-dlc-black-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-17T11:16:55.683Z",
-          "qty_ok_at": "2026-12-17T11:16:55.683Z",
+          "qty_checked_at": "2026-12-17T23:17:07.291Z",
+          "qty_ok_at": "2026-12-17T23:17:07.291Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -67938,8 +67938,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-usa-ti-pocket-pro-pen-stonewashed-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-17T11:16:55.683Z",
-          "qty_ok_at": "2026-12-17T11:16:55.683Z",
+          "qty_checked_at": "2026-12-17T23:17:07.291Z",
+          "qty_ok_at": "2026-12-17T23:17:07.291Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -67957,8 +67957,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-dual-side-click-pen-black-titanium",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-17T11:16:55.683Z",
-          "qty_ok_at": "2026-12-17T11:16:55.683Z",
+          "qty_checked_at": "2026-12-17T23:17:07.291Z",
+          "qty_ok_at": "2026-12-17T23:17:07.291Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -68135,8 +68135,8 @@
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-satin-brass",
           "listed_at": null,
           "brand": "Griffin Co.",
-          "qty_checked_at": "2026-12-17T11:16:55.683Z",
-          "qty_ok_at": "2026-12-17T11:16:55.683Z",
+          "qty_checked_at": "2026-12-17T23:17:07.291Z",
+          "qty_ok_at": "2026-12-17T23:17:07.291Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -68230,8 +68230,8 @@
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-orange-peel-oil-slick-zirc",
           "listed_at": null,
           "brand": "Griffin Co.",
-          "qty_checked_at": "2026-12-17T11:16:55.683Z",
-          "qty_ok_at": "2026-12-17T11:16:55.683Z",
+          "qty_checked_at": "2026-12-17T23:17:07.291Z",
+          "qty_ok_at": "2026-12-17T23:17:07.291Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -68482,8 +68482,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-custom-209-parker-full-straight-flute-right-hand-double-lock-midnight-bronze-cerakote",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-17T11:16:55.683Z",
-          "qty_ok_at": "2026-12-17T11:16:55.683Z",
+          "qty_checked_at": "2026-12-17T23:17:07.291Z",
+          "qty_ok_at": "2026-12-17T23:17:07.291Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -68516,8 +68516,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-custom-210-pilot-g2-full-size-full-straight-flute-right-hand-single-lock-midnight-bronze-cerakote",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-17T11:16:55.683Z",
-          "qty_ok_at": "2026-12-17T11:16:55.683Z",
+          "qty_checked_at": "2026-12-17T23:17:07.291Z",
+          "qty_ok_at": "2026-12-17T23:17:07.291Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -68595,8 +68595,8 @@
           "product_url": "https://www.dlttrading.com/civivi-knives-c-quill-bolt-action-pen-cp01a-gray-aluminum",
           "listed_at": null,
           "brand": "Civivi Knives",
-          "qty_checked_at": "2026-12-17T11:16:55.683Z",
-          "qty_ok_at": "2026-12-17T11:16:55.683Z",
+          "qty_checked_at": "2026-12-17T23:17:07.291Z",
+          "qty_ok_at": "2026-12-17T23:17:07.291Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",

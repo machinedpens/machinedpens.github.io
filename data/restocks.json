@@ -16385,8 +16385,8 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-17T20:32:28.891Z",
-      "in_stock": 79,
+      "changed_at": "2026-12-17T23:17:14.726Z",
+      "in_stock": 78,
       "total": 310,
       "items": [
         {
@@ -16578,17 +16578,6 @@
           },
           "product": "Fellhoelter Tibolt Full Size Engraved Circles Tumbled Pen",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-engraved-circles-tumbled-pen",
-          "maker": "fellhoelter"
-        },
-        {
-          "name": "Fellhoelter Tibolt Full Size Engraved Standard Broken Heart Titanium Pen",
-          "url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-engraved-standard-broken-heart-titanium-pen",
-          "price": {
-            "amount": 220,
-            "currency": "USD"
-          },
-          "product": "Fellhoelter Tibolt Full Size Engraved Standard Broken Heart Titanium Pen",
-          "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-engraved-standard-broken-heart-titanium-pen",
           "maker": "fellhoelter"
         },
         {
@@ -25583,6 +25572,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-knifejoy-51644472885611-20261217T231617",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "knifejoy",
+      "product_name": "Fellhoelter Tibolt Full Size Engraved Standard Broken Heart Titanium Pen",
+      "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-engraved-standard-broken-heart-titanium-pen",
+      "detected_at": "2026-12-17T23:16:17.951Z",
+      "price": {
+        "amount": 220,
+        "currency": "USD"
+      },
+      "source_url": "https://www.knifejoy.com/collections/pens",
+      "product": "Fellhoelter Tibolt Full Size Engraved Standard Broken Heart Titanium Pen"
+    },
     {
       "id": "restock-machine-era-46238032560324-20261217T221524",
       "type": "restock",
