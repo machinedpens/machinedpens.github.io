@@ -242,12 +242,26 @@ html.alerts-open { overflow: hidden; }
 .st-period .sw-chip { min-height: 40px; padding: 4px 16px; }
 .st-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 12px 0 24px; }
 @media (min-width: 760px) { .st-grid { grid-template-columns: 1fr 1fr; } }
-.st-tile { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--paper); }
+.st-tile { border: 1px solid var(--line); border-top: 3px solid var(--st-accent, var(--accent)); border-radius: 12px; padding: 10px 14px; background: var(--paper); }
 .st-tile .maker-kicker { margin: 0; }
 .st-sub { margin: 2px 0 6px; font-size: 12.5px; color: var(--ink-2); }
 .st-list { margin: 0; padding-left: 20px; }
 .st-list li { padding: 5px 0; line-height: 1.35; }
+.st-list li:first-child::marker { font-weight: 700; color: var(--st-accent, var(--accent)); }
 .st-list a { color: var(--ink); font-weight: 600; }
 .st-meta { display: block; font-size: 12.5px; color: var(--ink-2); }
-.st-big { font-size: 15px; font-weight: 600; margin: 4px 0; }
+
+/* Per-tile accent colors */
+.st-tile-fast { --st-accent: #b91c1c; }
+:root[data-mode="dark"] .st-tile-fast { --st-accent: #f87171; }
+.st-tile-price { --st-accent: var(--accent); }
+.st-tile-new { --st-accent: #166534; }
+:root[data-mode="dark"] .st-tile-new { --st-accent: #4ade80; }
+
+/* Pills */
+.st-pill { display: inline-block; padding: 0 8px; border: 1px solid transparent; border-radius: 999px; font-size: 11.5px; font-weight: 700; line-height: 1.6; white-space: nowrap; }
+.st-pill-sold { background: rgba(220,38,38,.10); border-color: rgba(220,38,38,.45); color: #b91c1c; }
+:root[data-mode="dark"] .st-pill-sold { background: rgba(252,165,165,.10); border-color: rgba(252,165,165,.45); color: #fca5a5; }
+.st-pill-good { background: rgba(22,101,52,.10); border-color: rgba(22,101,52,.45); color: #166534; }
+:root[data-mode="dark"] .st-pill-good { background: rgba(74,222,128,.10); border-color: rgba(74,222,128,.45); color: #86efac; }
 
