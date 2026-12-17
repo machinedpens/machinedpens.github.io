@@ -670,7 +670,7 @@
     },
     "focusworks-sideswipe": {
       "baselined_at": "2026-12-10T00:22:42.846Z",
-      "checked_at": "2026-12-14T23:15:23.446Z",
+      "checked_at": "2026-12-17T00:15:23.019Z",
       "products": {
         "51518729420932": {
           "name": "Sideswipe Gen 2 EDC Pen Reverb- Titanium – Stonewashed / Parker / Black Ultem",
@@ -8176,6 +8176,62 @@
           "listed_at": "2026-05-19T14:57:54-07:00",
           "first_seen": "2026-12-10T00:22:42.846Z",
           "baseline": true
+        },
+        "68841583706244": {
+          "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Parker / Ultem",
+          "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium",
+          "listed_at": "2026-11-17T14:36:15-08:00",
+          "first_seen": "2026-12-17T00:15:23.019Z",
+          "in_stock_since": "2026-12-17T00:15:23.019Z"
+        },
+        "68841583739012": {
+          "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Energel / Ultem",
+          "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium",
+          "listed_at": "2026-11-17T14:36:15-08:00",
+          "first_seen": "2026-12-17T00:15:23.019Z",
+          "in_stock_since": "2026-12-17T00:15:23.019Z"
+        },
+        "68841583771780": {
+          "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Cone Parker / Ultem",
+          "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium",
+          "listed_at": "2026-11-17T14:36:15-08:00",
+          "first_seen": "2026-12-17T00:15:23.019Z",
+          "in_stock_since": "2026-12-17T00:15:23.019Z"
+        },
+        "68841583804548": {
+          "name": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium – Stonewashed / Cone Energel / Ultem",
+          "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium",
+          "available": true,
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium",
+          "listed_at": "2026-11-17T14:36:15-08:00",
+          "first_seen": "2026-12-17T00:15:23.019Z",
+          "in_stock_since": "2026-12-17T00:15:23.019Z"
         }
       }
     },
@@ -11368,7 +11424,7 @@
     },
     "karas-pen-co": {
       "baselined_at": "2026-12-10T15:51:45.561Z",
-      "checked_at": "2026-12-16T19:42:51.259Z",
+      "checked_at": "2026-12-17T00:15:24.790Z",
       "products": {
         "69274951319652": {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -11609,7 +11665,7 @@
           "url": "https://karaskustoms.com/products/ultra-black-wide-boy-bolt-experimental-limited-release",
           "available": true,
           "price": {
-            "amount": 75,
+            "amount": 60,
             "currency": "USD"
           },
           "product": "Ultra Black Wide-Boy Bolt Experimental Limited Release",
@@ -32543,7 +32599,7 @@
     },
     "ti2-design": {
       "baselined_at": "2026-12-12T06:37:42.184Z",
-      "checked_at": "2026-12-16T03:15:38.533Z",
+      "checked_at": "2026-12-17T00:15:34.300Z",
       "products": {
         "53385094758616": {
           "name": "Copper TechLiner Grid Pen -- Hanzō LE (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -32688,7 +32744,7 @@
         "53093895962840": {
           "name": "Titanium TechLiner Grid Pen --  Hawaiian Skulls (iwi po'o) (Rainbow Ano) – Shorty 5.0\" (Pilot G2)",
           "url": "https://ti2design.com/products/titanium-techliner-grid-pen-hawaiian-skulls-iwi-poo-rainbow-ano",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 180,
             "currency": "USD"
@@ -42395,7 +42451,7 @@
     },
     "mig-shed": {
       "baselined_at": "2026-12-12T06:49:01.318Z",
-      "checked_at": "2026-12-16T22:15:49.575Z",
+      "checked_at": "2026-12-17T00:15:49.766Z",
       "products": {
         "29607965491244": {
           "name": "+61 MIG Bolt Pen (Stainless Steel - Polish with black grooves)",
@@ -42738,7 +42794,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-anodised-as-pictured-2",
           "available": false,
           "price": {
-            "amount": 114,
+            "amount": 115,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Anodised as pictured",
@@ -42822,7 +42878,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-anodised-as-pictured-4",
           "available": false,
           "price": {
-            "amount": 114,
+            "amount": 115,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Anodised as pictured",
@@ -42850,7 +42906,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-anodised-as-pictured-1",
           "available": false,
           "price": {
-            "amount": 114,
+            "amount": 115,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Anodised as pictured",
@@ -42864,7 +42920,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-anodised-as-pictured",
           "available": false,
           "price": {
-            "amount": 114,
+            "amount": 115,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Anodised as pictured",
@@ -42877,7 +42933,7 @@
     },
     "sunderland-machine-works": {
       "baselined_at": "2026-12-12T06:49:01.493Z",
-      "checked_at": "2026-12-16T20:30:57.887Z",
+      "checked_at": "2026-12-17T00:15:50.098Z",
       "products": {
         "41872671965227": {
           "name": "Sunderland mk1 - Raspberry Anodized – 17-4 Stainless Steel Clip",
@@ -43030,7 +43086,7 @@
           "product": "Sunderland mk1 - Dark Green with Black Accents and Black DLC Clip",
           "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-black-cap-and-dark-green-anodized",
           "listed_at": "2024-11-26T09:39:30-05:00",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1,
           "first_seen": "2026-12-12T06:49:01.493Z",
           "baseline": true
@@ -69219,8 +69275,8 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tickler-dragon-engraved-titanium-618",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "qty_checked_at": "2026-12-16T12:17:03.768Z",
-          "qty_ok_at": "2026-12-16T12:17:03.768Z",
+          "qty_checked_at": "2026-12-17T00:17:07.213Z",
+          "qty_ok_at": "2026-12-17T00:17:07.213Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -69283,8 +69339,8 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-sancho-pen-knafs-collab-brass-623",
           "listed_at": null,
           "brand": "Big Idea Design",
-          "qty_checked_at": "2026-12-16T12:17:03.768Z",
-          "qty_ok_at": "2026-12-16T12:17:03.768Z",
+          "qty_checked_at": "2026-12-17T00:17:07.213Z",
+          "qty_ok_at": "2026-12-17T00:17:07.213Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -69321,8 +69377,8 @@
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-aged-titanium-625",
           "listed_at": null,
           "brand": "Griffin Co.",
-          "qty_checked_at": "2026-12-16T12:17:03.768Z",
-          "qty_ok_at": "2026-12-16T12:17:03.768Z",
+          "qty_checked_at": "2026-12-17T00:17:07.213Z",
+          "qty_ok_at": "2026-12-17T00:17:07.213Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -69397,8 +69453,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-short-stonewash-titanium-626",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-16T12:17:03.768Z",
-          "qty_ok_at": "2026-12-16T12:17:03.768Z",
+          "qty_checked_at": "2026-12-17T00:17:07.213Z",
+          "qty_ok_at": "2026-12-17T00:17:07.213Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -69416,8 +69472,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-standard-dlc-titanium-626",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-16T12:17:03.768Z",
-          "qty_ok_at": "2026-12-16T12:17:03.768Z",
+          "qty_checked_at": "2026-12-17T00:17:07.213Z",
+          "qty_ok_at": "2026-12-17T00:17:07.213Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -69435,8 +69491,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-short-dlc-titanium-626",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-16T12:17:03.768Z",
-          "qty_ok_at": "2026-12-16T12:17:03.768Z",
+          "qty_checked_at": "2026-12-17T00:17:07.213Z",
+          "qty_ok_at": "2026-12-17T00:17:07.213Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -69469,8 +69525,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-mini-od-green-aluminum-76",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-16T12:17:03.768Z",
-          "qty_ok_at": "2026-12-16T12:17:03.768Z",
+          "qty_checked_at": "2026-12-17T00:17:07.213Z",
+          "qty_ok_at": "2026-12-17T00:17:07.213Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -69488,8 +69544,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-arcade-pen-76",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-16T12:17:03.768Z",
-          "qty_ok_at": "2026-12-16T12:17:03.768Z",
+          "qty_checked_at": "2026-12-17T00:17:07.213Z",
+          "qty_ok_at": "2026-12-17T00:17:07.213Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -81223,7 +81279,7 @@
     },
     "wingback": {
       "baselined_at": "2026-12-15T00:46:01.180Z",
-      "checked_at": "2026-12-16T23:16:11.746Z",
+      "checked_at": "2026-12-17T00:15:56.488Z",
       "products": {
         "p:4114774360144": {
           "name": "Mechanical Pen - Brass",
@@ -81518,7 +81574,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-oxford-blue",
           "available": false,
           "price": {
-            "amount": 261,
+            "amount": 262,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Oxford Blue",
