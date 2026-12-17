@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-17T17:00:56.468Z",
+      "checked_at": "2026-12-17T17:15:24.536Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -418,6 +418,21 @@
           "product": "BilletSPIN Fusion - Zirc Uniball - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-stepped-nose-2",
           "first_seen": "2026-12-16T14:45:39.261Z"
+        },
+        "6b2414a360d597208e277cf5": {
+          "name": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
+          "url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
+          "available": true,
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          },
+          "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
+          "qty": 20,
+          "qty_variants": 1,
+          "first_seen": "2026-12-17T17:15:24.536Z",
+          "in_stock_since": "2026-12-17T17:15:24.536Z"
         }
       }
     },
@@ -29092,7 +29107,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-17T16:15:38.461Z",
+      "checked_at": "2026-12-17T17:15:33.053Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -29617,7 +29632,7 @@
           "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-round-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 169,
+            "amount": 168,
             "currency": "CAD"
           },
           "product": "40 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pilot G2",
@@ -29967,7 +29982,7 @@
           "url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-464-brass-mechanism-cone-nose-iso-g2-schmidt-9000-parker",
           "available": false,
           "price": {
-            "amount": 97,
+            "amount": 96,
             "currency": "CAD"
           },
           "product": "36 Clipless Click Pen - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - ISO G2 Schmidt 9000 (Parker)",
@@ -30471,7 +30486,7 @@
           "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-iso-g2-schmidt-9000-m",
           "available": false,
           "price": {
-            "amount": 97,
+            "amount": 96,
             "currency": "CAD"
           },
           "product": "40 Click Pen - 6Al-4V Titanium - ISO G2 Schmidt 9000 M",
@@ -30527,7 +30542,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-pre-order-6al-4v-titanium-pentel-energel-0-7mm-clipless-round-nose",
           "available": false,
           "price": {
-            "amount": 73,
+            "amount": 72,
             "currency": "CAD"
           },
           "product": "36 Click Pen - Pre Order - 6Al-4V Titanium - Pentel EnerGel 0.7mm - Clipless - Round Nose",
@@ -30877,7 +30892,7 @@
           "url": "https://www.autmog.com/products/42-click-pen-6al-4v-titanium",
           "available": false,
           "price": {
-            "amount": 73,
+            "amount": 72,
             "currency": "CAD"
           },
           "product": "42 Click Pen - 6Al-4V Titanium",
@@ -38325,7 +38340,7 @@
     },
     "q3d": {
       "baselined_at": "2026-12-12T06:49:00.104Z",
-      "checked_at": "2026-12-17T17:01:09.249Z",
+      "checked_at": "2026-12-17T17:15:39.751Z",
       "products": {
         "54111248842947": {
           "name": "Tides – Blackened Zirc",
@@ -38344,7 +38359,7 @@
         "54111248875715": {
           "name": "Tides – Reverse Tux",
           "url": "https://www.shopq3d.com/products/tides",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 425.99,
             "currency": "USD"
@@ -38353,8 +38368,7 @@
           "product_url": "https://www.shopq3d.com/products/tides",
           "listed_at": "2026-11-02T12:00:03-06:00",
           "first_seen": "2026-12-12T06:49:00.104Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-17T17:01:09.249Z"
+          "baseline": true
         },
         "54111248908483": {
           "name": "Tides – Reverse Tux w/ Blue Anno",
@@ -43949,8 +43963,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-iso/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-17T05:16:55.557Z",
-          "qty_ok_at": "2026-12-17T05:16:55.557Z",
+          "qty_checked_at": "2026-12-17T17:17:11.715Z",
+          "qty_ok_at": "2026-12-17T17:17:11.715Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -43987,8 +44001,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-brass-tumbled-celtic-w-rings/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-17T05:16:55.557Z",
-          "qty_ok_at": "2026-12-17T05:16:55.557Z",
+          "qty_checked_at": "2026-12-17T17:17:11.715Z",
+          "qty_ok_at": "2026-12-17T17:17:11.715Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44006,8 +44020,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-brass-deluxe/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-17T05:16:55.557Z",
-          "qty_ok_at": "2026-12-17T05:16:55.557Z",
+          "qty_checked_at": "2026-12-17T17:17:11.715Z",
+          "qty_ok_at": "2026-12-17T17:17:11.715Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -56156,8 +56170,8 @@
           "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Baby Dragon Scale Grooved Clicker & Cap",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-baby-dragon-scale-grooved-clicker-cap/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-17T05:16:55.557Z",
-          "qty_ok_at": "2026-12-17T05:16:55.557Z",
+          "qty_checked_at": "2026-12-17T17:17:11.715Z",
+          "qty_ok_at": "2026-12-17T17:17:11.715Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -56174,8 +56188,8 @@
           "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Deluxe",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-17T05:16:55.557Z",
-          "qty_ok_at": "2026-12-17T05:16:55.557Z",
+          "qty_checked_at": "2026-12-17T17:17:11.715Z",
+          "qty_ok_at": "2026-12-17T17:17:11.715Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -56206,8 +56220,8 @@
           "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Deluxe Grooved Cap",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe-grooved-cap/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-17T05:16:55.557Z",
-          "qty_ok_at": "2026-12-17T05:16:55.557Z",
+          "qty_checked_at": "2026-12-17T17:17:11.715Z",
+          "qty_ok_at": "2026-12-17T17:17:11.715Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -56224,8 +56238,8 @@
           "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Mud Flap Lady",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-mud-flap-lady/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-17T05:16:55.557Z",
-          "qty_ok_at": "2026-12-17T05:16:55.557Z",
+          "qty_checked_at": "2026-12-17T17:17:11.715Z",
+          "qty_ok_at": "2026-12-17T17:17:11.715Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -56256,8 +56270,8 @@
           "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Partial Dots",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-partial-dots/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-17T05:16:55.557Z",
-          "qty_ok_at": "2026-12-17T05:16:55.557Z",
+          "qty_checked_at": "2026-12-17T17:17:11.715Z",
+          "qty_ok_at": "2026-12-17T17:17:11.715Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -64150,8 +64164,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-full-spiral-flute-tumbled",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-17T05:16:55.557Z",
-          "qty_ok_at": "2026-12-17T05:16:55.557Z",
+          "qty_checked_at": "2026-12-17T17:17:11.715Z",
+          "qty_ok_at": "2026-12-17T17:17:11.715Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -64169,8 +64183,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-spiral-flute-with-dots-tumbled",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-17T05:16:55.557Z",
-          "qty_ok_at": "2026-12-17T05:16:55.557Z",
+          "qty_checked_at": "2026-12-17T17:17:11.715Z",
+          "qty_ok_at": "2026-12-17T17:17:11.715Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -81282,14 +81296,14 @@
     },
     "wingback": {
       "baselined_at": "2026-12-15T00:46:01.180Z",
-      "checked_at": "2026-12-17T17:01:29.136Z",
+      "checked_at": "2026-12-17T17:16:02.234Z",
       "products": {
         "p:4114774360144": {
           "name": "Mechanical Pen - Brass",
           "url": "https://wingback.co.uk/products/mechanical-pen-brass",
           "available": true,
           "price": {
-            "amount": 252,
+            "amount": 253,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Brass",
@@ -81305,7 +81319,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-steel",
           "available": true,
           "price": {
-            "amount": 252,
+            "amount": 253,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Steel",
@@ -81321,7 +81335,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
           "available": true,
           "price": {
-            "amount": 370,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Black Steel",
@@ -81337,7 +81351,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
           "available": true,
           "price": {
-            "amount": 323,
+            "amount": 324,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - World Explorer",
@@ -81353,7 +81367,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-british-racing-green",
           "available": false,
           "price": {
-            "amount": 323,
+            "amount": 324,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - British Racing Green",
@@ -81369,7 +81383,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "available": true,
           "price": {
-            "amount": 370,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -81385,7 +81399,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-matte-titanium",
           "available": false,
           "price": {
-            "amount": 370,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Matte Titanium",
@@ -81401,7 +81415,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
           "available": true,
           "price": {
-            "amount": 370,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Titanium",
@@ -81417,7 +81431,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-steel",
           "available": false,
           "price": {
-            "amount": 307,
+            "amount": 308,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Steel",
@@ -81433,7 +81447,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-brass",
           "available": true,
           "price": {
-            "amount": 307,
+            "amount": 308,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Brass",
@@ -81449,7 +81463,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-black-steel",
           "available": false,
           "price": {
-            "amount": 425,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Black Steel",
@@ -81465,7 +81479,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-british-racing-green",
           "available": false,
           "price": {
-            "amount": 425,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - British Racing Green",
@@ -81481,7 +81495,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-jet-fuel",
           "available": false,
           "price": {
-            "amount": 425,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Jet Fuel",
@@ -81497,7 +81511,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-matte-titanium",
           "available": false,
           "price": {
-            "amount": 425,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Matte Titanium",
@@ -81513,7 +81527,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
           "available": true,
           "price": {
-            "amount": 425,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Titanium",
@@ -81578,7 +81592,7 @@
           "url": "https://wingback.co.uk/products/mechanical-pen-oxford-blue",
           "available": false,
           "price": {
-            "amount": 261,
+            "amount": 262,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Oxford Blue",
@@ -81594,7 +81608,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-oxford-blue",
           "available": false,
           "price": {
-            "amount": 425,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Oxford Blue",
@@ -83215,7 +83229,7 @@
     },
     "namisu": {
       "baselined_at": "2026-12-15T00:46:02.366Z",
-      "checked_at": "2026-12-17T16:16:08.275Z",
+      "checked_at": "2026-12-17T17:16:03.581Z",
       "products": {
         "p:15417035096447": {
           "name": "Ixion Pocket Aluminium Ballpoint",
@@ -83302,7 +83316,7 @@
           "url": "https://www.namisu.com/products/nova-pocket-fountain-pen",
           "available": true,
           "price": {
-            "amount": 83,
+            "amount": 84,
             "currency": "GBP"
           },
           "product": "Nova Pocket Titanium",
@@ -83398,7 +83412,7 @@
           "url": "https://www.namisu.com/products/nova-pocket-ballpoint-ultem",
           "available": false,
           "price": {
-            "amount": 76,
+            "amount": 77,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem Ballpoint",
@@ -83414,7 +83428,7 @@
           "url": "https://www.namisu.com/products/nova-pocket-ultem",
           "available": true,
           "price": {
-            "amount": 76,
+            "amount": 77,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem",
@@ -83430,7 +83444,7 @@
           "url": "https://www.namisu.com/products/nova-pocket-titanium-ballpoint",
           "available": true,
           "price": {
-            "amount": 83,
+            "amount": 84,
             "currency": "GBP"
           },
           "product": "Nova Pocket Titanium Ballpoint",
@@ -83478,7 +83492,7 @@
           "url": "https://www.namisu.com/products/n2-rollerball",
           "available": true,
           "price": {
-            "amount": 83,
+            "amount": 84,
             "currency": "GBP"
           },
           "product": "N2 Titanium - Rollerball",
@@ -83510,7 +83524,7 @@
           "url": "https://www.namisu.com/products/n2-ti",
           "available": true,
           "price": {
-            "amount": 83,
+            "amount": 84,
             "currency": "GBP"
           },
           "product": "N2 Titanium",

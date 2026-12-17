@@ -1303,9 +1303,9 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-17T17:02:43.753Z",
-      "in_stock": 6,
-      "total": 31,
+      "changed_at": "2026-12-17T17:17:16.946Z",
+      "in_stock": 7,
+      "total": 32,
       "items": [
         {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -1365,6 +1365,18 @@
           "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
           "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
+          "url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          },
+          "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
+          "qty": 20,
           "qty_variants": 1
         },
         {
@@ -6621,8 +6633,8 @@
       "baselined_at": "2026-12-12T06:49:00.104Z",
       "short": "Q3D",
       "short_label": "Q3D",
-      "changed_at": "2026-12-17T17:02:43.753Z",
-      "in_stock": 3,
+      "changed_at": "2026-12-17T17:17:16.946Z",
+      "in_stock": 2,
       "total": 47,
       "items": [
         {
@@ -6638,16 +6650,6 @@
           "price": null,
           "product": "Build Your Own Pen - Exotic",
           "product_url": "https://www.shopq3d.com/products/build-your-own-pen-exotic"
-        },
-        {
-          "name": "Tides – Reverse Tux",
-          "url": "https://www.shopq3d.com/products/tides",
-          "price": {
-            "amount": 425.99,
-            "currency": "USD"
-          },
-          "product": "Tides",
-          "product_url": "https://www.shopq3d.com/products/tides"
         }
       ]
     },
@@ -8955,7 +8957,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-17T17:02:43.753Z",
+      "changed_at": "2026-12-17T17:17:16.946Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -8963,7 +8965,7 @@
           "name": "Journeyman Pen - Brass",
           "url": "https://wingback.co.uk/products/journeyman-pen-brass",
           "price": {
-            "amount": 307,
+            "amount": 308,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Brass",
@@ -8975,7 +8977,7 @@
           "name": "Journeyman Pen - Titanium",
           "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
           "price": {
-            "amount": 425,
+            "amount": 426,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Titanium",
@@ -8987,7 +8989,7 @@
           "name": "Mechanical Pen - Black Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
           "price": {
-            "amount": 370,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Black Steel",
@@ -8999,7 +9001,7 @@
           "name": "Mechanical Pen - Brass",
           "url": "https://wingback.co.uk/products/mechanical-pen-brass",
           "price": {
-            "amount": 252,
+            "amount": 253,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Brass",
@@ -9011,7 +9013,7 @@
           "name": "Mechanical Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "price": {
-            "amount": 370,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -9023,7 +9025,7 @@
           "name": "Mechanical Pen - Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-steel",
           "price": {
-            "amount": 252,
+            "amount": 253,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Steel",
@@ -9035,7 +9037,7 @@
           "name": "Mechanical Pen - Titanium",
           "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
           "price": {
-            "amount": 370,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Titanium",
@@ -9047,7 +9049,7 @@
           "name": "Mechanical Pen - World Explorer",
           "url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
           "price": {
-            "amount": 323,
+            "amount": 324,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - World Explorer",
@@ -10087,7 +10089,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-17T16:17:15.753Z",
+      "changed_at": "2026-12-17T17:17:16.946Z",
       "in_stock": 14,
       "total": 19,
       "items": [
@@ -10155,7 +10157,7 @@
           "name": "N2 Titanium",
           "url": "https://www.namisu.com/products/n2-ti",
           "price": {
-            "amount": 83,
+            "amount": 84,
             "currency": "GBP"
           },
           "product": "N2 Titanium",
@@ -10167,7 +10169,7 @@
           "name": "N2 Titanium - Rollerball",
           "url": "https://www.namisu.com/products/n2-rollerball",
           "price": {
-            "amount": 83,
+            "amount": 84,
             "currency": "GBP"
           },
           "product": "N2 Titanium - Rollerball",
@@ -10179,7 +10181,7 @@
           "name": "Nova Pocket Titanium",
           "url": "https://www.namisu.com/products/nova-pocket-fountain-pen",
           "price": {
-            "amount": 83,
+            "amount": 84,
             "currency": "GBP"
           },
           "product": "Nova Pocket Titanium",
@@ -10191,7 +10193,7 @@
           "name": "Nova Pocket Titanium Ballpoint",
           "url": "https://www.namisu.com/products/nova-pocket-titanium-ballpoint",
           "price": {
-            "amount": 83,
+            "amount": 84,
             "currency": "GBP"
           },
           "product": "Nova Pocket Titanium Ballpoint",
@@ -10203,7 +10205,7 @@
           "name": "Nova Pocket Ultem",
           "url": "https://www.namisu.com/products/nova-pocket-ultem",
           "price": {
-            "amount": 76,
+            "amount": 77,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem",
@@ -25434,6 +25436,38 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-billetspin-fusion-6b2414a360d597208e277cf5-20261217T171524",
+      "type": "new",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
+      "detected_at": "2026-12-17T17:15:24.536Z",
+      "price": {
+        "amount": 280,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)"
+    },
+    {
+      "id": "soldout-q3d-54111248875715-20261217T171539",
+      "type": "sold_out",
+      "maker_slug": "q3d",
+      "watch_id": "q3d",
+      "product_name": "Tides – Reverse Tux",
+      "product_url": "https://www.shopq3d.com/products/tides",
+      "detected_at": "2026-12-17T17:15:39.751Z",
+      "price": {
+        "amount": 425.99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.shopq3d.com",
+      "product": "Tides",
+      "in_stock_since": "2026-12-17T17:01:09.249Z",
+      "sold_out_in_ms": 870502
+    },
     {
       "id": "restock-wingback-p:8867268657382-20261217T170129",
       "type": "restock",
