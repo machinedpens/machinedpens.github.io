@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-17T19:30:29.354Z",
+      "checked_at": "2026-12-17T19:45:25.231Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -96,7 +96,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
-          "qty": 5,
+          "qty": 4,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
@@ -104,18 +104,15 @@
         "6afb54d6def2010167718d23": {
           "name": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
           "url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 170,
             "currency": "USD"
           },
           "product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-17T17:00:56.468Z"
+          "baseline": true
         },
         "6afb54b4f087980b42c4959c": {
           "name": "BilletSPIN Fusion - Parker Ringed Thunderstorm Titanium",
@@ -28817,8 +28814,8 @@
           "product": "Festive Fuchsia basik.009 Cerakote release",
           "product_url": "https://everydaykaras.com/products/festive-fuchsia-basik-009-cerakote-release",
           "listed_at": "2026-12-14T12:48:30-07:00",
-          "qty_checked_at": "2026-12-17T16:32:16.147Z",
-          "qty_ok_at": "2026-12-17T16:32:16.147Z",
+          "qty_checked_at": "2026-12-17T19:47:01.436Z",
+          "qty_ok_at": "2026-12-17T19:47:01.436Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-14T20:00:38.767Z",
@@ -32661,7 +32658,7 @@
     },
     "prometheus-writes": {
       "baselined_at": "2026-12-12T06:33:42.944Z",
-      "checked_at": "2026-12-15T00:45:33.513Z",
+      "checked_at": "2026-12-17T19:45:33.384Z",
       "products": {
         "50051748757794": {
           "name": "Sigma Clicky Pen – Electroless Nickel",
@@ -33036,7 +33033,7 @@
           "product": "Alpha Bamboo Fountain Pen",
           "product_url": "https://darksucks.com/products/alpha-pen-en-bamboo-se",
           "listed_at": "2016-08-01T13:58:00-07:00",
-          "qty": 40,
+          "qty": 39,
           "qty_variants": 1,
           "first_seen": "2026-12-12T06:33:42.944Z",
           "baseline": true
@@ -38230,7 +38227,7 @@
     },
     "nottingham-tactical": {
       "baselined_at": "2026-12-15T01:30:38.806Z",
-      "checked_at": "2026-12-17T03:45:39.980Z",
+      "checked_at": "2026-12-17T19:45:36.748Z",
       "products": {
         "p:4670279974954": {
           "name": "TiButton® Titanium Single Lock",
@@ -38443,7 +38440,7 @@
         "p:10549074166048": {
           "name": "America's 250th Collection Pen",
           "url": "https://nottinghamtactical.com/products/americas-250th-collection-pen",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 270,
             "currency": "USD"
@@ -38451,7 +38448,7 @@
           "product": "America's 250th Collection Pen",
           "product_url": "https://nottinghamtactical.com/products/americas-250th-collection-pen",
           "listed_at": "2026-08-18T16:00:58-05:00",
-          "variants_in_stock": 1,
+          "variants_in_stock": 0,
           "variants_total": 11,
           "first_seen": "2026-12-15T01:30:38.806Z",
           "baseline": true
