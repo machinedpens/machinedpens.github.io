@@ -19,6 +19,7 @@
 
   var favOnly = false;
   var qtyHistory = null;
+  var swOneLine = typeof document !== 'undefined' && !!(document.getElementById('sw-feed') || document.getElementById('sw-stock'));
 
   function loadQtyHistory() {
     if (qtyHistory !== null) return Promise.resolve(qtyHistory);
@@ -185,7 +186,7 @@
       if (line) histHtml = '<span class="sw-hist">' + escapeHtml(line) + '</span>';
     }
     return '<li class="restock-item"><a class="restock-link" href="' + escapeHtml(g.url) + '" rel="noopener" title="' + escapeHtml(g.product) + '" data-shop="' + escapeHtml(shop || '') + '" data-product="' + escapeHtml(g.product) + '"><span class="sw-t">' + escapeHtml(shortTitle) + '</span></a>' +
-      (price ? '<span class="restock-price">' + escapeHtml(price) + '</span>' : '') +
+      (price ? '<span class="restock-price">' + escapeHtml(price) + '</span>' : (swOneLine ? '<span class="restock-price">NTI</span>' : '')) +
       optsHtml + qtyHtml + histHtml + '</li>';
   }
   // Rows for a list of models. stripName strips the maker prefix. In "Other brands" (isOther) rows are ordered by brand and each brand run gets a sw-brand-label line.
@@ -201,7 +202,9 @@
     list.forEach(function (g) {
       if (anyBrand && g.brand !== last) {
         last = g.brand;
-        html += '<li class="sw-brand-label">' + escapeHtml(g.brand || 'Other') + '</li>';
+        var brandFull = g.brand || 'Other';
+        var brandTitleAttr = swOneLine ? ' title="' + escapeHtml(brandFull) + '" data-full="' + escapeHtml(brandFull) + '"' : '';
+        html += '<li class="sw-brand-label"' + brandTitleAttr + '>' + escapeHtml(brandFull) + '</li>';
       }
       html += modelRowHtml(g, stripName, hideQty, shop, watchId);
     });
@@ -409,8 +412,10 @@
       var isOpen = searching ? true : (openState[key] === true);
       html += '<li class="restock-shop" id="' + escapeHtml(w.id) + '">';
       html += '<details class="restock-line-details" data-key="' + escapeHtml(key) + '"' + (isOpen ? ' open' : '') + '>';
+      var shopFullName = w.label;
+      var shopTitleAttr = swOneLine ? ' title="' + escapeHtml(shopFullName) + '" data-full="' + escapeHtml(shopFullName) + '"' : '';
       html += '<summary class="restock-line-link">';
-      html += '<span class="restock-line-name">' + escapeHtml(w.label) + (r.isRetailer ? ' <span class="sw-retailer">Retailer</span>' : '') + '</span>';
+      html += '<span class="restock-line-name"' + shopTitleAttr + '>' + escapeHtml(w.label) + (r.isRetailer ? ' <span class="sw-retailer">Retailer</span>' : '') + '</span>';
       var metaText;
       if (preorder) {
         metaText = ' \u00b7 ' + N + (searching ? ' of ' + r.allGroups.length : '') + ' on preorder';
@@ -1054,37 +1059,46 @@
       if (g.serialGroup) {
         tag += ' <span class="sw-tag sw-tag-sold">\u2715 All sold out</span>';
       } else {
-        tag += ' <span class="sw-tag sw-tag-sold">\u2715 Sold out in ' + formatDuration(g.sold_after_ms) + '</span>';
+        tag += ' <span class="sw-tag sw-tag-sold">' + (swOneLine ? 'FH' : '\u2715 Sold out in ' + formatDuration(g.sold_after_ms)) + '</span>';
       }
     }
     var mk = makersOf(g);
     var rw = !g.maker_slug ? retailerWatch(g.watch_id) : null;
     var labelHtml = '';
+    var fullMaker = mk ? makerDisplayName(mk) : (rw ? rw.label : '');
+    var makerTitleAttr = swOneLine && fullMaker ? ' title="' + escapeHtml(fullMaker) + '" data-full="' + escapeHtml(fullMaker) + '"' : '';
     if (!opts.hideMaker && mk) {
-      labelHtml = '<a class="sw-maker-label" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(mk)) + '</a>';
+      labelHtml = '<a class="sw-maker-label" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/"' + makerTitleAttr + '>' + escapeHtml(makerDisplayName(mk)) + '</a>';
     } else if (!opts.hideMaker && rw) {
-      labelHtml = '<a class="sw-maker-label" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>';
+      labelHtml = '<a class="sw-maker-label" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + makerTitleAttr + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>';
     }
     var parts = [];
 
     // Price formatting
     var priceStr = priceText(g.price);
     var minPriceStr = g.min_price != null ? priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency }) : null;
+    var hasPricePart = false;
     if (g.serialGroup) {
       var groupPrice = '<span class="sw-price">';
       if (g.min_price != null) {
         groupPrice += (g.min_price === g.max_price ? priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency }) : 'from ' + priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency })) + ' \u00b7 ';
+        hasPricePart = true;
       }
       groupPrice += g.count + ' listings</span>';
       parts.push(groupPrice);
     } else if (g.options > 1) {
       if (minPriceStr) {
         parts.push('<span class="sw-price">from ' + minPriceStr + ' \u00b7 ' + g.options + ' options</span>');
+        hasPricePart = true;
       } else {
         parts.push('<span class="sw-price">' + g.options + ' options</span>');
       }
     } else if (priceStr) {
       parts.push('<span class="sw-price">' + priceStr + '</span>');
+      hasPricePart = true;
+    }
+    if (swOneLine && !hasPricePart) {
+      parts.push('<span class="sw-price">NTI</span>');
     }
 
     if (g.serialGroup && g.goneCount > 0 && g.goneCount < g.count) {
@@ -1095,7 +1109,8 @@
     }
 
     if (rw && mk) {
-      parts.push('<a class="sw-at" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '">@ ' + escapeHtml(rw.label) + '</a>');
+      var atTitle = swOneLine ? ' title="' + escapeHtml(rw.label) + '" data-full="' + escapeHtml(rw.label) + '"' : '';
+      parts.push('<a class="sw-at" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + atTitle + '>@ ' + escapeHtml(rw.label) + '</a>');
     }
 
     // Fast sold out: add "Listed ... · gone by next check" before time
@@ -1107,15 +1122,17 @@
         var shortTime = listedDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
         var display = sameDay ? shortTime : listedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + shortTime;
         var fullTitle = listedDate.toLocaleString();
-        parts.push('<span title="Listed ' + escapeHtml(fullTitle) + '">Listed ' + escapeHtml(display) + ' \u00b7 gone by next check</span>');
+        var goneText = swOneLine ? 'FH' : 'gone by next check';
+        parts.push('<span title="Listed ' + escapeHtml(fullTitle) + '">Listed ' + escapeHtml(display) + ' \u00b7 ' + escapeHtml(goneText) + '</span>');
       }
     }
 
     if (g.kind === 'sold' && !g.fast && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
+      var sellText = swOneLine ? 'FH' : ('Sold out in ' + formatDuration(g.sold_out_in_ms));
       if (g.sold_out_in_ms < 86400000) {
-        parts.push('<span class="sw-sellfast">Sold out in ' + formatDuration(g.sold_out_in_ms) + '</span>');
+        parts.push('<span class="sw-sellfast">' + escapeHtml(sellText) + '</span>');
       } else {
-        parts.push('Sold out in ' + formatDuration(g.sold_out_in_ms));
+        parts.push(escapeHtml(sellText));
       }
     }
     var timeStr = timeAgo(new Date(Date.parse(g.detected_at)));
@@ -1137,6 +1154,70 @@
       html += '</ul></details></li>';
     }
     return html;
+  }
+
+  // Stock Watch one-line rows: when a row would overflow, show the maker/shop name as a short abbreviation (full name stays in title).
+  var SW_SHORT = {
+    'arizona custom knives': 'ACK', 'african sporting creations': 'ASC', 'triple aught design': 'TAD',
+    'the right choice painting company': 'TRC', 'dlt trading': 'DLT', 'urban edc': 'UEDC', 'edc lifestyle': 'EDCL',
+    'northwest knives': 'NWK', 'southern blades': 'SB', 'blade & beam': 'B&B', 'blade and beam': 'B&B',
+    'sunderland machine works': 'SMW', 'oz machine company': 'OZ', 'big idea design': 'BID', 'matthew martin makes': 'MMM',
+    'arno bernard pens': 'ABP', 'blackside customs': 'BSC', 'confounded machine': 'CM', 'nottingham tactical': 'NT'
+  };
+  function swAbbrev(name) {
+    var full = String(name || '').trim();
+    var key = full.toLowerCase().replace(/\s+-\s+.*$/, '').replace(/\s+(pens|collection)$/, '').trim();
+    if (SW_SHORT[full.toLowerCase()]) return SW_SHORT[full.toLowerCase()];
+    if (SW_SHORT[key]) return SW_SHORT[key];
+    var words = full.split(/[\s\-]+/).filter(function (w) {
+      var lw = w.toLowerCase();
+      return w && lw !== 'and' && lw !== '&' && lw !== 'the' && lw !== 'of';
+    });
+    if (words.length <= 1) return full;
+    return words.map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
+  }
+  function swSetName(el, short) {
+    var full = el.getAttribute('data-full');
+    var txt = short ? swAbbrev(full) : full;
+    if (el.classList.contains('sw-at')) txt = '@ ' + txt;
+    // keep child elements (e.g. the Retailer badge) and swap only the text node
+    var node = null;
+    for (var i = 0; i < el.childNodes.length; i++) { if (el.childNodes[i].nodeType === 3 && el.childNodes[i].textContent.trim()) { node = el.childNodes[i]; break; } }
+    if (node) node.textContent = (el.classList.contains('restock-line-name') && node.textContent.slice(-1) === ' ' ? txt + ' ' : txt);
+    else el.textContent = txt;
+  }
+  function swRowOverflows(row) {
+    var rr = row.getBoundingClientRect();
+    var cs = getComputedStyle(row);
+    var right = rr.right - parseFloat(cs.paddingRight);
+    var max = rr.left;
+    for (var i = 0; i < row.children.length; i++) {
+      var c = row.children[i];
+      if (c.classList.contains('sw-chev')) continue;
+      var b = c.getBoundingClientRect();
+      var r = b.right;
+      if (c.scrollWidth > c.clientWidth + 1) r = b.left + c.scrollWidth;
+      var t = c.querySelector && c.querySelector('.sw-t');
+      if (t && t.scrollWidth > t.clientWidth + 1) r = Math.max(r, t.getBoundingClientRect().left + t.scrollWidth);
+      if (r > max) max = r;
+    }
+    return max > right + 1;
+  }
+  function swFitRows() {
+    if (!swOneLine) return;
+    var rows = document.querySelectorAll('#sw-feed li.sw-row, #sw-stock li.restock-item');
+    rows.forEach(function (row) {
+      if (row.offsetParent === null) return;
+      var fullEls = row.querySelectorAll('[data-full]');
+      fullEls.forEach(function (el) { swSetName(el, false); });
+      if (fullEls.length && swRowOverflows(row)) fullEls.forEach(function (el) { swSetName(el, true); });
+    });
+    document.querySelectorAll('#sw-stock .restock-line-name[data-full]').forEach(function (el) {
+      if (el.offsetParent === null) return;
+      swSetName(el, false);
+      var sum = el.closest('summary') || el;
+      if (sum.scrollWidth > sum.clientWidth + 1 || el.scrollWidth > el.clientWidth + 1) swSetName(el, true);
+    });
   }
 
   function listHtml(groups, cap, opts) {
@@ -1571,6 +1652,7 @@
       updateToggleAllLabel();
     }
     renderHeadline(groups.sold);
+    if (swOneLine) swFitRows();
   }
 
   function renderHomepageMode(groups) {
@@ -1752,6 +1834,9 @@
     document.addEventListener('visibilitychange', checkAndRefresh);
     window.addEventListener('pageshow', function (e) { if (e.persisted) checkAndRefresh(); });
     setInterval(checkAndRefresh, PERIODIC_MS);
+    if (swOneLine) {
+      window.addEventListener('resize', function () { swFitRows(); });
+    }
 
     document.addEventListener('click', function (e) {
       if (!e.target.closest) return;
@@ -1850,6 +1935,13 @@
         var key = t && t.getAttribute ? t.getAttribute('data-key') : null;
         if (key) openState[key] = t.open;
       }, true);
+      if (swOneLine) {
+        document.addEventListener('toggle', function (e) {
+          if (e.target.closest('#sw-feed, #sw-stock')) {
+            swFitRows();
+          }
+        }, true);
+      }
       swStock.addEventListener('click', function (e) {
         var clr = e.target.closest ? e.target.closest('[data-sw-clear]') : null;
         if (!clr) return;

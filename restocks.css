@@ -95,6 +95,66 @@ body.still .restocks-panel, body.print .restocks-panel { display: none !importan
 .sw-row:hover .sw-name { text-decoration: underline; text-underline-offset: 3px; }
 .sw-price { font-weight: 600; color: var(--ink); }
 
+/* Stock Watch page: single-line rows */
+#sw-feed .sw-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0 6px;
+  white-space: nowrap;
+  overflow: visible;
+}
+#sw-feed .sw-maker-label,
+#sw-feed .sw-retailer {
+  flex: none;
+  white-space: nowrap;
+}
+#sw-feed .sw-name {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  display: block;
+  overflow: visible;
+}
+#sw-feed .sw-meta {
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+}
+
+#sw-stock .restock-item {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0 8px;
+  white-space: nowrap;
+  overflow: visible;
+}
+#sw-stock .restock-link {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+#sw-stock .sw-t {
+  display: block;
+  white-space: nowrap;
+  overflow: visible;
+}
+#sw-stock .restock-price,
+#sw-stock .sw-opts,
+#sw-stock .sw-qty,
+#sw-stock .sw-hist {
+  flex: none;
+  white-space: nowrap;
+}
+#sw-stock .sw-hist {
+  display: inline;
+  margin-top: 0;
+}
+#sw-stock .restock-price { order: 5; margin-left: auto; }
+#sw-stock .sw-opts { order: 2; }
+#sw-stock .sw-qty { order: 3; }
+#sw-stock .sw-hist { order: 4; }
+#sw-stock .restock-link { order: 1; }
+
 /* 2) Badges by urgency (good contrast in light and dark) */
 .sw-tag-new { background: #166534; border-color: #166534; color: #ffffff; }
 .sw-tag-back { background: #c2410c; border-color: #c2410c; color: #ffffff; }
