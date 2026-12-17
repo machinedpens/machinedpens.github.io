@@ -17,7 +17,7 @@
     var metaHtml = o.metaHtml || '';
     var pillHtml = o.pillHtml || '';
     if (state === 'out') {
-      // Rose background already says sold out: drop sold-out pills; keep any sell-out duration as plain muted meta text.
+      // Rose background already says sold out: drop all status pills; keep any sell-out duration as plain muted meta text.
       pillHtml = pillHtml.replace(/<span class="[^"]*sw-tag-sold[^"]*">([\s\S]*?)<\/span>/g, function (m, text) {
         var t = text.replace(/^\s*✕\s*/, '').replace(/^\s+|\s+$/g, '');
         if (/^Sold out in /.test(t) && metaHtml.indexOf(t) === -1) {
@@ -28,6 +28,7 @@
         }
         return '';
       }).replace(/^\s+|\s+$/g, '');
+      pillHtml = ''; // rose cards carry no status pill at all
     }
     var price = o.priceHtml
       ? '<span class="pen-card-price">' + o.priceHtml + '</span>'
