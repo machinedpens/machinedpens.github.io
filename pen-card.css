@@ -1,0 +1,32 @@
+/* Shared pen cards: two background tints only. .pen-card--in = in stock (green), .pen-card--out = sold out (rose). */
+.pen-cards { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+.pen-card {
+  --pc-in-bg: #e3ecd6; --pc-in-line: #c3d3b0;
+  --pc-out-bg: #f6e0d8; --pc-out-line: #e4bfb2;
+  position: relative; list-style: none;
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 12px; border: 1px solid var(--pc-in-line); border-radius: 10px;
+  background: var(--pc-in-bg);
+}
+.pen-card--out { background: var(--pc-out-bg); border-color: var(--pc-out-line); }
+:root[data-mode="dark"] .pen-card {
+  --pc-in-bg: #1a2616; --pc-in-line: #33472c;
+  --pc-out-bg: #2e1a17; --pc-out-line: #54302a;
+}
+.pen-card-main { flex: 1; min-width: 0; }
+.pen-card-name { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.pen-card-name::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.pen-card:hover .pen-card-name { text-decoration: underline; text-underline-offset: 3px; }
+.pen-card--out .pen-card-name { color: var(--ink-2); font-weight: 500; }
+.pen-card-meta { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
+.pen-card-meta a { position: relative; z-index: 1; color: var(--ink-2); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink-2) 35%, transparent); text-underline-offset: 2px; }
+.pen-card-meta .sw-tag { margin: 1px 4px 1px 0; }
+.pen-card-side { flex: none; max-width: 45%; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding-top: 1px; text-align: right; }
+.pen-card-price { font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pen-card-noprice { color: var(--ink-3); font-weight: 400; }
+.pen-card .sw-opts, .pen-card .sw-qty { font-size: 12px; color: var(--ink-2); }
+.pen-card .sw-hist { display: inline; margin: 0; }
+.pen-card .sw-qty--low { color: var(--accent); font-weight: 600; }
+:root[data-mode="dark"] .pen-card .sw-qty--low { color: #fb923c; }
+.pen-cards .sw-more-li { margin: -2px 0 2px; }
+.pen-card .sw-sellfast, .pen-card-meta time { white-space: nowrap; }
