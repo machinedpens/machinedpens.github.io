@@ -1046,7 +1046,11 @@
       el.hidden = true;
       return;
     }
-    el.innerHTML = '<a href="/stock-watch/stats/">Fastest sell-out today: ' + escapeHtml(best.title) + ' \u00b7 sold out in ' + escapeHtml(formatDuration(best.sold_out_in_ms)) + '</a>';
+    var fastHref = best.url || best.product_url || '/stock-watch/stats/';
+    el.setAttribute('href', fastHref);
+    if (/^https?:/.test(fastHref)) el.setAttribute('rel', 'noopener');
+    el.innerHTML = '<span class="sw-fast-text"><span class="sw-fast-label">Fastest today</span><span class="sw-fast-name">' + escapeHtml(best.title) + '</span></span>' +
+      '<span class="sw-fast-dur"><b>' + escapeHtml(formatDuration(best.sold_out_in_ms)) + '</b><span>sold out</span></span>';
     el.hidden = false;
   }
 
@@ -1557,6 +1561,36 @@
     }, 0);
   }
 
+  // Stock Watch tabs: Latest | In stock N | Stats. Latest and In stock switch the visible section.
+  var swTab = 'latest';
+  function setTab(tab, updateHash) {
+    if (!swFeed || !swStock || !document.getElementById('sw-tabs')) return;
+    swTab = tab === 'in-stock' ? 'in-stock' : 'latest';
+    var latest = document.getElementById('latest');
+    var stock = document.getElementById('in-stock');
+    var drops = document.getElementById('drops');
+    var searching = queryTokens().length > 0;
+    // While searching, show both lists so search still covers everything.
+    if (latest) latest.hidden = !searching && swTab !== 'latest';
+    if (stock) stock.hidden = !searching && swTab !== 'in-stock';
+    if (drops) drops.classList.toggle('sw-tab-hidden', !searching && swTab !== 'latest');
+    var tabs = document.querySelectorAll('[data-sw-tab]');
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].getAttribute('data-sw-tab') === swTab) tabs[i].setAttribute('aria-current', 'page');
+      else tabs[i].removeAttribute('aria-current');
+    }
+    if (updateHash) {
+      try { history.replaceState(null, '', swTab === 'in-stock' ? '#in-stock' : location.pathname + location.search); } catch (e) {}
+    }
+  }
+  function tabFromHash() {
+    var h = (location.hash || '').slice(1);
+    if (h === 'in-stock') return 'in-stock';
+    if (!h || h === 'latest' || h === 'landed' || h === 'sold' || h === 'drops') return 'latest';
+    var el = document.getElementById(h.split('/')[0]);
+    return el && el.classList.contains('restock-shop') ? 'in-stock' : null;
+  }
+
   // The Expand all / Collapse all button reads "Collapse all" only when every group in the stock list is open.
   function updateToggleAllLabel() {
     var btn = document.getElementById('sw-toggle-all');
@@ -1684,6 +1718,7 @@
       updateToggleAllLabel();
     }
     renderHeadline(groups.sold);
+    setTab(swTab, false);
   }
 
   function renderHomepageMode(groups) {
@@ -1849,6 +1884,7 @@
       data = mergePrivate(restocksData);
       loaded = true;
       lastFetchTime = Date.now();
+      if (swFeed && swStock && document.getElementById('sw-tabs')) { swTab = tabFromHash() || 'latest'; setTab(swTab, false); }
       scrollToHashSoon();
       render();
     })
@@ -1860,6 +1896,25 @@
     if (isHomepageMode || isPageMode) {
       updateLastCheckedElements();
       setInterval(updateLastCheckedElements, 60000);
+    }
+
+    if (swFeed && swStock && document.getElementById('sw-tabs')) {
+      swTab = tabFromHash() || 'latest';
+      var tabsNav = document.getElementById('sw-tabs');
+      if (tabsNav) tabsNav.addEventListener('click', function (e) {
+        var t = e.target.closest && e.target.closest('[data-sw-tab]');
+        if (!t) return;
+        e.preventDefault();
+        setTab(t.getAttribute('data-sw-tab'), true);
+      });
+      var dropsLine = document.querySelector('#sw-drops-none a');
+      if (dropsLine) dropsLine.addEventListener('click', function () { setTab('latest', false); });
+      window.addEventListener('hashchange', function () {
+        var t = tabFromHash();
+        if (t) setTab(t, false);
+        scrollToHashSoon();
+      });
+      setTab(swTab, false);
     }
 
     document.addEventListener('visibilitychange', checkAndRefresh);
@@ -1951,6 +2006,7 @@
           var all = swStock.querySelectorAll('details');
           var anyClosed = false;
           for (var i = 0; i < all.length; i++) if (!all[i].open) anyClosed = true;
+          if (swTab !== 'in-stock' && !queryTokens().length) { setTab('in-stock', true); anyClosed = true; }
           for (var j = 0; j < all.length; j++) all[j].open = anyClosed;
           updateToggleAllLabel();
         });
