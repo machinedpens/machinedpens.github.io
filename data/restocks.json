@@ -1303,8 +1303,8 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-16T14:47:14.287Z",
-      "in_stock": 7,
+      "changed_at": "2026-12-17T16:47:33.756Z",
+      "in_stock": 5,
       "total": 31,
       "items": [
         {
@@ -1365,30 +1365,6 @@
           "product": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-thunderstorm-titanium-stepped-nose",
           "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
-          "url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-bullet-nose-2",
-          "price": {
-            "amount": 300,
-            "currency": "USD"
-          },
-          "product": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
-          "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-bullet-nose-2",
-          "qty": 9,
-          "qty_variants": 1
-        },
-        {
-          "name": "BilletSPIN Fusion - Zirc Uniball - Stepped Nose",
-          "url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-stepped-nose-2",
-          "price": {
-            "amount": 300,
-            "currency": "USD"
-          },
-          "product": "BilletSPIN Fusion - Zirc Uniball - Stepped Nose",
-          "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-stepped-nose-2",
-          "qty": 11,
           "qty_variants": 1
         }
       ]
@@ -2486,7 +2462,7 @@
           },
           "product": "Grand Prix Modal BLOWOUT",
           "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -3438,7 +3414,7 @@
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
-          "qty": 28,
+          "qty": 27,
           "qty_variants": 1
         },
         {
@@ -3462,7 +3438,7 @@
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
-          "qty": 306,
+          "qty": 300,
           "qty_variants": 1
         },
         {
@@ -3474,7 +3450,7 @@
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
-          "qty": 306,
+          "qty": 300,
           "qty_variants": 1
         },
         {
@@ -3678,7 +3654,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 18,
+          "qty": 17,
           "qty_variants": 1
         },
         {
@@ -3702,7 +3678,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 115,
+          "qty": 114,
           "qty_variants": 1
         },
         {
@@ -5089,7 +5065,7 @@
           },
           "product": "COMPAKT.bxx1 limited release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx1-limited-release",
-          "qty": 37,
+          "qty": 36,
           "qty_variants": 1
         },
         {
@@ -15198,23 +15174,10 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-15T02:42:22.979Z",
-      "in_stock": 81,
+      "changed_at": "2026-12-17T16:47:33.756Z",
+      "in_stock": 80,
       "total": 180,
       "items": [
-        {
-          "name": "Chaves Knives Titanium Clicker Pen - Vertical Lines",
-          "url": "https://www.edclifestyle.com/chaves-knives-titanium-clicker-pen-vertical-lines/",
-          "price": {
-            "amount": 101.5,
-            "currency": "USD"
-          },
-          "product": "Chaves Knives Titanium Clicker Pen - Vertical Lines",
-          "product_url": "https://www.edclifestyle.com/chaves-knives-titanium-clicker-pen-vertical-lines/",
-          "maker": null,
-          "qty": 1,
-          "qty_variants": 1
-        },
         {
           "name": "Daily Carry Co TiPen Titanium Bolt Action",
           "url": "https://www.edclifestyle.com/daily-carry-co-tipen-titanium-bolt-action/",
@@ -25437,6 +25400,56 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-edclifestyle-3615-20261217T164639",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": null,
+      "watch_id": "edclifestyle",
+      "product_name": "Chaves Knives Titanium Clicker Pen - Vertical Lines",
+      "product_url": "https://www.edclifestyle.com/chaves-knives-titanium-clicker-pen-vertical-lines/",
+      "detected_at": "2026-12-17T16:46:39.467Z",
+      "price": {
+        "amount": 101.5,
+        "currency": "USD"
+      },
+      "source_url": "https://www.edclifestyle.com/edc-gear/",
+      "product": "Chaves Knives Titanium Clicker Pen - Vertical Lines"
+    },
+    {
+      "id": "soldout-billetspin-fusion-6b22a1c3527b1e00345649a7-20261217T164524",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Zirc Uniball - Stepped Nose",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-stepped-nose-2",
+      "detected_at": "2026-12-17T16:45:24.219Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Zirc Uniball - Stepped Nose",
+      "in_stock_since": "2026-12-16T14:45:39.261Z",
+      "sold_out_in_ms": 93584958
+    },
+    {
+      "id": "soldout-billetspin-fusion-6b22a2ea623b0b48110d494e-20261217T164524",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-uniball-bullet-nose-2",
+      "detected_at": "2026-12-17T16:45:24.219Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
+      "in_stock_since": "2026-12-16T14:45:39.261Z",
+      "sold_out_in_ms": 93584958
+    },
     {
       "id": "restock-penchetta-52944611606817-20261217T153156",
       "type": "restock",
