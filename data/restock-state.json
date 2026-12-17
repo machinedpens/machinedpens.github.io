@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-17T18:30:33.282Z",
+      "checked_at": "2026-12-17T19:10:03.669Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -96,7 +96,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
@@ -302,18 +302,15 @@
         "6a8da74a0a85fb63b4129347": {
           "name": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
           "url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 180,
             "currency": "USD"
           },
           "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-15T18:00:32.209Z"
+          "baseline": true
         },
         "6a8da6cc143d936ccbf3c62f": {
           "name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Bullet Nose",
@@ -383,17 +380,14 @@
         "6b217d8f9ec3e4700e6fb4c9": {
           "name": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
           "url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-thunderstorm-titanium-stepped-nose",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 180,
             "currency": "USD"
           },
           "product": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-thunderstorm-titanium-stepped-nose",
-          "qty": 2,
-          "qty_variants": 1,
-          "first_seen": "2026-12-15T18:00:32.209Z",
-          "in_stock_since": "2026-12-15T18:00:32.209Z"
+          "first_seen": "2026-12-15T18:00:32.209Z"
         },
         "6b22a2ea623b0b48110d494e": {
           "name": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
@@ -429,7 +423,7 @@
           },
           "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
-          "qty": 19,
+          "qty": 18,
           "qty_variants": 1,
           "first_seen": "2026-12-17T17:15:24.536Z",
           "in_stock_since": "2026-12-17T17:15:24.536Z"
@@ -29665,7 +29659,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-17T18:15:33.743Z",
+      "checked_at": "2026-12-17T19:10:10.444Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -30190,7 +30184,7 @@
           "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-round-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 169,
+            "amount": 168,
             "currency": "CAD"
           },
           "product": "40 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pilot G2",
@@ -30540,7 +30534,7 @@
           "url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-464-brass-mechanism-cone-nose-iso-g2-schmidt-9000-parker",
           "available": false,
           "price": {
-            "amount": 97,
+            "amount": 96,
             "currency": "CAD"
           },
           "product": "36 Clipless Click Pen - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - ISO G2 Schmidt 9000 (Parker)",
@@ -31044,7 +31038,7 @@
           "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-iso-g2-schmidt-9000-m",
           "available": false,
           "price": {
-            "amount": 97,
+            "amount": 96,
             "currency": "CAD"
           },
           "product": "40 Click Pen - 6Al-4V Titanium - ISO G2 Schmidt 9000 M",
@@ -31100,7 +31094,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-pre-order-6al-4v-titanium-pentel-energel-0-7mm-clipless-round-nose",
           "available": false,
           "price": {
-            "amount": 73,
+            "amount": 72,
             "currency": "CAD"
           },
           "product": "36 Click Pen - Pre Order - 6Al-4V Titanium - Pentel EnerGel 0.7mm - Clipless - Round Nose",
@@ -31450,7 +31444,7 @@
           "url": "https://www.autmog.com/products/42-click-pen-6al-4v-titanium",
           "available": false,
           "price": {
-            "amount": 73,
+            "amount": 72,
             "currency": "CAD"
           },
           "product": "42 Click Pen - 6Al-4V Titanium",
@@ -83804,7 +83798,7 @@
     },
     "namisu": {
       "baselined_at": "2026-12-15T00:46:02.366Z",
-      "checked_at": "2026-12-17T18:16:02.774Z",
+      "checked_at": "2026-12-17T19:10:38.130Z",
       "products": {
         "p:15417035096447": {
           "name": "Ixion Pocket Aluminium Ballpoint",
@@ -83987,7 +83981,7 @@
           "url": "https://www.namisu.com/products/nova-pocket-ballpoint-ultem",
           "available": false,
           "price": {
-            "amount": 76,
+            "amount": 77,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem Ballpoint",
@@ -84003,7 +83997,7 @@
           "url": "https://www.namisu.com/products/nova-pocket-ultem",
           "available": true,
           "price": {
-            "amount": 76,
+            "amount": 77,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem",
