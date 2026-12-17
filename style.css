@@ -3400,3 +3400,37 @@ body.still g.pin .drop-badge, body.print g.pin .drop-badge, body.still #legend-d
 :root[data-theme="coffee"] .drop-btn { border-radius: 3px; }
 :root[data-theme="coffee"] .maker-empty { border-radius: 4px; border-color: var(--cf-dots); }
 :root[data-theme="coffee"] .maker-past li { border-top: 1px dotted var(--cf-dots); }
+
+/* Home header: Stock Watch link button, same style as the theme button. */
+.header-actions { display: flex; align-items: flex-start; gap: 8px; flex: none; }
+a.header-sw-link { text-decoration: none; }
+a.header-sw-link svg { width: 22px; height: 22px; display: block; }
+body.still .header-sw-link, body.print .header-sw-link { display: none !important; }
+
+/* "New" attention marker for a nav button: green dot + gentle wiggle until used (.nav-new--seen). */
+.nav-new { position: relative; }
+.nav-new::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #166534;
+  box-shadow: 0 0 0 2px var(--paper);
+  pointer-events: none;
+}
+:root[data-mode="dark"] .nav-new::after { background: #4ade80; }
+.nav-new > svg { transform-origin: 50% 10%; animation: nav-new-wiggle 4s ease-in-out infinite; }
+@keyframes nav-new-wiggle {
+  0% { transform: rotate(0); }
+  4% { transform: rotate(9deg); }
+  8% { transform: rotate(-7deg); }
+  12% { transform: rotate(5deg); }
+  16% { transform: rotate(-3deg); }
+  20%, 100% { transform: rotate(0); }
+}
+.nav-new--seen::after { display: none; }
+.nav-new--seen > svg { animation: none; }
+@media (prefers-reduced-motion: reduce) { .nav-new > svg { animation: none; } }
