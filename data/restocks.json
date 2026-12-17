@@ -1415,9 +1415,9 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-17T00:17:14.776Z",
-      "in_stock": 25,
-      "total": 540,
+      "changed_at": "2026-12-17T17:47:23.457Z",
+      "in_stock": 26,
+      "total": 576,
       "items": [
         {
           "name": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium – Blue Frost / Energel / Black Ultem",
@@ -1668,6 +1668,16 @@
           },
           "product": "Sideswipe Slim EDC Pen - Titanium",
           "product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium"
+        },
+        {
+          "name": "Sideswipe Tips – Titanium / Satin / Parker",
+          "url": "https://focusworksedc.com/products/energel-tips",
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Tips",
+          "product_url": "https://focusworksedc.com/products/energel-tips"
         }
       ]
     },
@@ -1921,8 +1931,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-17T17:32:20.851Z",
-      "in_stock": 100,
+      "changed_at": "2026-12-17T17:47:23.457Z",
+      "in_stock": 102,
       "total": 176,
       "items": [
         {
@@ -2217,7 +2227,7 @@
           "name": "Black Widow Wide-Boy Modal Experimental Limited Release",
           "url": "https://karaskustoms.com/products/black-widow-wide-boy-modal-experimental-limited-release",
           "price": {
-            "amount": 75,
+            "amount": 69,
             "currency": "USD"
           },
           "product": "Black Widow Wide-Boy Modal Experimental Limited Release",
@@ -2571,6 +2581,30 @@
           "product": "Neon Pumpkin INK Cerakote Limited Release",
           "product_url": "https://karaskustoms.com/products/neon-pumpkin-ink-fountain-pen-cerakote-release",
           "qty": 4,
+          "qty_variants": 1
+        },
+        {
+          "name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Olive & Black Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+          "qty": 5,
+          "qty_variants": 1
+        },
+        {
+          "name": "Olive & Black Modal Pen Special Release – Mk II (Frag) - Olive / Pilot G2 Refill",
+          "url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Olive & Black Modal Pen Special Release",
+          "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -3534,7 +3568,7 @@
           },
           "product": "Fountain Pen",
           "product_url": "https://modernfuel.com/products/fountain-pen",
-          "qty": 138,
+          "qty": 136,
           "qty_variants": 1
         },
         {
@@ -3546,7 +3580,7 @@
           },
           "product": "Fountain Pen",
           "product_url": "https://modernfuel.com/products/fountain-pen",
-          "qty": 86,
+          "qty": 82,
           "qty_variants": 1
         },
         {
@@ -3558,7 +3592,7 @@
           },
           "product": "Modern Fuel Fountain Pen",
           "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
-          "qty": 138,
+          "qty": 136,
           "qty_variants": 1
         },
         {
@@ -3570,7 +3604,7 @@
           },
           "product": "Modern Fuel Fountain Pen",
           "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
-          "qty": 86,
+          "qty": 81,
           "qty_variants": 1
         },
         {
@@ -3630,7 +3664,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 28,
+          "qty": 27,
           "qty_variants": 1
         },
         {
@@ -3654,7 +3688,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 306,
+          "qty": 298,
           "qty_variants": 1
         },
         {
@@ -3666,7 +3700,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 306,
+          "qty": 298,
           "qty_variants": 1
         },
         {
@@ -3678,7 +3712,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 138,
+          "qty": 136,
           "qty_variants": 1
         },
         {
@@ -3690,7 +3724,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 86,
+          "qty": 82,
           "qty_variants": 1
         },
         {
@@ -4956,9 +4990,9 @@
       "baselined_at": "2026-12-12T03:56:41.454Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-16T03:17:06.405Z",
-      "in_stock": 20,
-      "total": 28,
+      "changed_at": "2026-12-17T17:47:23.457Z",
+      "in_stock": 22,
+      "total": 30,
       "items": [
         {
           "name": "Autumn Breeze basik.000 Cerakote Limited Release",
@@ -5030,6 +5064,30 @@
           "product": "basik.009+COMPAKT.bxx9 Bundle",
           "product_url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle",
           "qty": 25,
+          "qty_variants": 1
+        },
+        {
+          "name": "Blue Titanium basik.001 Limited Release",
+          "url": "https://everydaykaras.com/products/blue-titanium-basik-001",
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Blue Titanium basik.001 Limited Release",
+          "product_url": "https://everydaykaras.com/products/blue-titanium-basik-001",
+          "qty": 14,
+          "qty_variants": 1
+        },
+        {
+          "name": "Blue Titanium COMPAKT.bxx1 Limited Release",
+          "url": "https://everydaykaras.com/products/blue-titanium-compakt-bxx1-limited-release",
+          "price": {
+            "amount": 55,
+            "currency": "USD"
+          },
+          "product": "Blue Titanium COMPAKT.bxx1 Limited Release",
+          "product_url": "https://everydaykaras.com/products/blue-titanium-compakt-bxx1-limited-release",
+          "qty": 14,
           "qty_variants": 1
         },
         {
@@ -25460,6 +25518,81 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-everyday-karas-46915847454969-20261217T174533",
+      "type": "new",
+      "maker_slug": "everyday-karas",
+      "watch_id": "everyday-karas",
+      "product_name": "Blue Titanium basik.001 Limited Release",
+      "product_url": "https://everydaykaras.com/products/blue-titanium-basik-001",
+      "detected_at": "2026-12-17T17:45:33.107Z",
+      "price": {
+        "amount": 55,
+        "currency": "USD"
+      },
+      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+      "product": "Blue Titanium basik.001 Limited Release"
+    },
+    {
+      "id": "new-everyday-karas-68229861703929-20261217T174533",
+      "type": "new",
+      "maker_slug": "everyday-karas",
+      "watch_id": "everyday-karas",
+      "product_name": "Blue Titanium COMPAKT.bxx1 Limited Release",
+      "product_url": "https://everydaykaras.com/products/blue-titanium-compakt-bxx1-limited-release",
+      "detected_at": "2026-12-17T17:45:33.107Z",
+      "price": {
+        "amount": 55,
+        "currency": "USD"
+      },
+      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+      "product": "Blue Titanium COMPAKT.bxx1 Limited Release"
+    },
+    {
+      "id": "restock-karas-pen-co-67695651192932-20261217T174527",
+      "type": "restock",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Olive & Black Modal Pen Special Release – Mk II (Frag) - Olive / Pilot G2 Refill",
+      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+      "detected_at": "2026-12-17T17:45:27.990Z",
+      "price": {
+        "amount": 75,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Olive & Black Modal Pen Special Release"
+    },
+    {
+      "id": "restock-karas-pen-co-67695651094628-20261217T174527",
+      "type": "restock",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Pilot G2 Refill",
+      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
+      "detected_at": "2026-12-17T17:45:27.990Z",
+      "price": {
+        "amount": 75,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Olive & Black Modal Pen Special Release"
+    },
+    {
+      "id": "new-focusworks-sideswipe-68857416220804-20261217T174526",
+      "type": "new",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Tips – Titanium / Satin / Parker",
+      "product_url": "https://focusworksedc.com/products/energel-tips",
+      "detected_at": "2026-12-17T17:45:26.486Z",
+      "price": {
+        "amount": 40,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Tips"
+    },
     {
       "id": "new-karas-pen-co-69591904845924-20261217T173030",
       "type": "new",
