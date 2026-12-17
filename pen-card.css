@@ -35,3 +35,7 @@
 /* "Back in stock" / "In stock" pills on green cards: outlined green, distinct from the solid "+ New" pill. */
 .pen-card--in .sw-tag-back { background: rgba(22, 101, 52, .08); border-color: rgba(22, 101, 52, .55); color: #14532d; }
 :root[data-mode="dark"] .pen-card--in .sw-tag-back { background: rgba(74, 222, 128, .10); border-color: rgba(134, 239, 172, .55); color: #86efac; }
+
+/* Alert highlight styles */
+.pen-card.pen-card-alert { outline: 3px solid #d97706; outline-offset: 2px; transition: outline-color .3s; }
+.restock-shop.sw-alert-flash > details > summary, details.sw-maker-group.sw-alert-flash > summary { outline: 3px solid #d97706; outline-offset: 2px; }
