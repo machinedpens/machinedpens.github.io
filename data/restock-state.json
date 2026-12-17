@@ -28289,8 +28289,8 @@
           "product": "Festive Fuchsia basik.009 Cerakote release",
           "product_url": "https://everydaykaras.com/products/festive-fuchsia-basik-009-cerakote-release",
           "listed_at": "2026-12-14T12:48:30-07:00",
-          "qty_checked_at": "2026-12-17T01:02:24.857Z",
-          "qty_ok_at": "2026-12-17T01:02:24.857Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-14T20:00:38.767Z",
@@ -29095,7 +29095,7 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-17T03:15:30.314Z",
+      "checked_at": "2026-12-17T04:15:34.502Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -29956,7 +29956,7 @@
           "url": "https://www.autmog.com/products/36-clipless-click-pen-6al-4v-titanium-464-brass-mechanism-cone-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 98,
+            "amount": 99,
             "currency": "CAD"
           },
           "product": "36 Clipless Click Pen - 6Al-4V Titanium - 464 Brass Mechanism - Cone Nose - Pilot G2",
@@ -30502,7 +30502,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-round-nose-pilot-g2-6al-4v-titanium-clip",
           "available": false,
           "price": {
-            "amount": 98,
+            "amount": 99,
             "currency": "CAD"
           },
           "product": "36 Click Pen - 6Al-4V Titanium - Round Nose - Pilot G2 - 6Al-4V Titanium Clip",
@@ -30544,7 +30544,7 @@
           "url": "https://www.autmog.com/products/42-click-pen-pre-order-6al-4v-titanium-pentel-energel-0-7mm",
           "available": false,
           "price": {
-            "amount": 98,
+            "amount": 99,
             "currency": "CAD"
           },
           "product": "42 Click Pen - Pre-Order - 6Al-4V Titanium - Pentel EnerGel 0.7mm",
@@ -30558,7 +30558,7 @@
           "url": "https://www.autmog.com/products/38-twist-action-110-copper-pentel-energel-0-5mm-needle-nose",
           "available": false,
           "price": {
-            "amount": 55,
+            "amount": 56,
             "currency": "CAD"
           },
           "product": "38 Twist Action - 110 Copper - Pentel Energel 0.5mm Needle Nose",
@@ -39351,7 +39351,7 @@
     },
     "big-idea-design": {
       "baselined_at": "2026-12-15T01:30:46.588Z",
-      "checked_at": "2026-12-17T03:01:05.258Z",
+      "checked_at": "2026-12-17T04:15:46.843Z",
       "products": {
         "p:10322752209210": {
           "name": "USA Bolt Action Pen",
@@ -39556,7 +39556,7 @@
           "listed_at": "2020-02-24T12:08:03-05:00",
           "variants_in_stock": 3,
           "variants_total": 5,
-          "qty": 25,
+          "qty": 24,
           "qty_variants": 3,
           "first_seen": "2026-12-15T01:30:46.588Z",
           "baseline": true
@@ -39821,7 +39821,7 @@
     },
     "spoke-design": {
       "baselined_at": "2026-12-12T06:49:00.949Z",
-      "checked_at": "2026-12-16T20:01:19.404Z",
+      "checked_at": "2026-12-17T04:15:52.903Z",
       "products": {
         "67583465816276": {
           "name": "Roady XL (v3) - Black Accents – Red / Black / Black Titanium - Peak Knurled",
@@ -41185,7 +41185,7 @@
         "47244565348564": {
           "name": "LeadStream / Aluminum - 0.9mm – Orange/Black Slot",
           "url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 59,
             "currency": "USD"
@@ -41194,13 +41194,12 @@
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
           "listed_at": "2026-12-16T14:56:55-05:00",
           "first_seen": "2026-12-12T06:49:00.949Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-16T20:01:19.404Z"
+          "baseline": true
         },
         "47244565381332": {
           "name": "LeadStream / Aluminum - 0.9mm – Purple/Black Slot",
           "url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 59,
             "currency": "USD"
@@ -41209,13 +41208,12 @@
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
           "listed_at": "2026-12-16T14:56:55-05:00",
           "first_seen": "2026-12-12T06:49:00.949Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-16T20:01:19.404Z"
+          "baseline": true
         },
         "47244565414100": {
           "name": "LeadStream / Aluminum - 0.9mm – Black/Red Slot",
           "url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 59,
             "currency": "USD"
@@ -41224,13 +41222,12 @@
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
           "listed_at": "2026-12-16T14:56:55-05:00",
           "first_seen": "2026-12-12T06:49:00.949Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-16T20:01:19.404Z"
+          "baseline": true
         },
         "47493810520276": {
           "name": "LeadStream / Aluminum - 0.9mm – Graphite/Black",
           "url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 59,
             "currency": "USD"
@@ -41239,13 +41236,12 @@
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
           "listed_at": "2026-12-16T14:56:55-05:00",
           "first_seen": "2026-12-12T06:49:00.949Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-16T20:01:19.404Z"
+          "baseline": true
         },
         "47597318471892": {
           "name": "LeadStream / Aluminum - 0.9mm – Black/Black",
           "url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 59,
             "currency": "USD"
@@ -41254,8 +41250,7 @@
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
           "listed_at": "2026-12-16T14:56:55-05:00",
           "first_seen": "2026-12-12T06:49:00.949Z",
-          "baseline": true,
-          "in_stock_since": "2026-12-16T20:01:19.404Z"
+          "baseline": true
         },
         "47244581077204": {
           "name": "LeadStream / Titanium - 0.9mm – Titanium Shiny Machined Rub Finish",
@@ -42451,7 +42446,7 @@
     },
     "mig-shed": {
       "baselined_at": "2026-12-12T06:49:01.318Z",
-      "checked_at": "2026-12-17T03:15:49.725Z",
+      "checked_at": "2026-12-17T04:15:53.276Z",
       "products": {
         "29607965491244": {
           "name": "+61 MIG Bolt Pen (Stainless Steel - Polish with black grooves)",
@@ -42500,7 +42495,7 @@
           "url": "https://migshed.com.au/products/mig-bolt-pen-copper-1",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "MIG Bolt Pen (Copper)",
@@ -42528,7 +42523,7 @@
           "url": "https://migshed.com.au/products/mini-mig-pen-copper-1",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "Mini Mig Pen (Copper - Series 1 Grooves)",
@@ -42570,7 +42565,7 @@
           "url": "https://migshed.com.au/products/mini-mig-pen-brass",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "Mini Mig Pen (Brass)",
@@ -42626,7 +42621,7 @@
           "url": "https://migshed.com.au/products/mini-mig-pen-copper-series-2-grooves",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "Mini Mig Pen (Copper - Series 2 Grooves)",
@@ -42682,7 +42677,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-copper-viewing-slot",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Copper) - Viewing Slot",
@@ -42738,7 +42733,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-blue-with-knurling",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Blue, knurled and machined back",
@@ -42752,7 +42747,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-blue-grid",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Blue Grid",
@@ -42766,7 +42761,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-copper-swiss-cheese",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Copper) - Swiss Cheese",
@@ -42780,7 +42775,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-brass-viewing-slot",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Brass) - Viewing Slot",
@@ -42808,7 +42803,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-anodised-as-pictured",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Anodised as pictured",
@@ -42836,7 +42831,7 @@
           "url": "https://migshed.com.au/products/bolt-pen-brass-with-swiss-cheese-sleeve",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "Bolt Pen (Brass with Stainless Steel Sleeve)",
@@ -42864,7 +42859,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-anodised-as-pictured-5",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Anodised as pictured",
@@ -42892,7 +42887,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-anodised-as-pictured-3",
           "available": false,
           "price": {
-            "amount": 99,
+            "amount": 98,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Anodised as pictured",
@@ -43468,8 +43463,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-spiral-engraved/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-16T16:02:38.119Z",
-          "qty_ok_at": "2026-12-16T16:02:38.119Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -43487,8 +43482,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-anarchy/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-16T16:02:38.119Z",
-          "qty_ok_at": "2026-12-16T16:02:38.119Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -43639,8 +43634,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-straight-fluted/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-16T16:02:38.119Z",
-          "qty_ok_at": "2026-12-16T16:02:38.119Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44019,8 +44014,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-brass-standard/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-16T04:02:17.053Z",
-          "qty_ok_at": "2026-12-16T04:02:17.053Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 4,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44038,8 +44033,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-deluxe-kw0719-mb1018/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-16T04:02:17.053Z",
-          "qty_ok_at": "2026-12-16T04:02:17.053Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 4,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44057,8 +44052,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-anarchy/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-16T04:02:17.053Z",
-          "qty_ok_at": "2026-12-16T04:02:17.053Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 5,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -44076,8 +44071,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-iso/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-16T04:02:17.053Z",
-          "qty_ok_at": "2026-12-16T04:02:17.053Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 4,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -55926,8 +55921,8 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond Two Tone",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamond-two-tone/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-16T16:02:38.119Z",
-          "qty_ok_at": "2026-12-16T16:02:38.119Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -55944,8 +55939,8 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Dots",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-dots/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-16T16:02:38.119Z",
-          "qty_ok_at": "2026-12-16T16:02:38.119Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -55990,8 +55985,8 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Stars Two Tone",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-stars-two-tone/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-16T16:02:38.119Z",
-          "qty_ok_at": "2026-12-16T16:02:38.119Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -56008,8 +56003,8 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Big Sine Waves Two Tone",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-big-sine-waves-two-tone/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-16T16:02:38.119Z",
-          "qty_ok_at": "2026-12-16T16:02:38.119Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -56026,8 +56021,8 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamonds/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-16T16:02:38.119Z",
-          "qty_ok_at": "2026-12-16T16:02:38.119Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -56100,8 +56095,8 @@
           "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Drip Grooved Cap & Clicker",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-drip-grooved-cap-clicker/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-16T16:02:38.119Z",
-          "qty_ok_at": "2026-12-16T16:02:38.119Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -63510,8 +63505,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-side-click-standard-bronze-820",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-16T04:02:17.053Z",
-          "qty_ok_at": "2026-12-16T04:02:17.053Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "first_seen": "2026-12-12T15:48:49.228Z",
           "baseline": true
         },
@@ -63527,8 +63522,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-side-click-mini-copper-820",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-16T04:02:17.053Z",
-          "qty_ok_at": "2026-12-16T04:02:17.053Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "first_seen": "2026-12-12T15:48:49.228Z",
           "baseline": true
         },
@@ -63574,8 +63569,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-side-click-mini-titanium-820",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-16T04:02:17.053Z",
-          "qty_ok_at": "2026-12-16T04:02:17.053Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "first_seen": "2026-12-12T15:48:49.228Z",
           "baseline": true
         },
@@ -63591,8 +63586,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-side-click-short-titanium-820",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-16T04:02:17.053Z",
-          "qty_ok_at": "2026-12-16T04:02:17.053Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "first_seen": "2026-12-12T15:48:49.228Z",
           "baseline": true
         },
@@ -63608,8 +63603,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-side-click-standard-titanium-820",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-16T04:02:17.053Z",
-          "qty_ok_at": "2026-12-16T04:02:17.053Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "first_seen": "2026-12-12T15:48:49.228Z",
           "baseline": true
         },
@@ -63700,8 +63695,8 @@
           "product_url": "https://www.dlttrading.com/microtech-401-ss-ap-siphon-ii-pen-apocalyptic-stainless-steel--426",
           "listed_at": null,
           "brand": "Microtech Knives",
-          "qty_checked_at": "2026-12-16T04:02:17.053Z",
-          "qty_ok_at": "2026-12-16T04:02:17.053Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 9,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -63719,8 +63714,8 @@
           "product_url": "https://www.dlttrading.com/microtech-401-ss-bkbzap-siphon-ii-black-bronze-apocalyptic-hardware--615",
           "listed_at": null,
           "brand": "Microtech Knives",
-          "qty_checked_at": "2026-12-16T04:02:17.053Z",
-          "qty_ok_at": "2026-12-16T04:02:17.053Z",
+          "qty_checked_at": "2026-12-17T04:16:56.404Z",
+          "qty_ok_at": "2026-12-17T04:16:56.404Z",
           "qty": 8,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
