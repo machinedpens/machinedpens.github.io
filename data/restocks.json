@@ -1679,7 +1679,7 @@
       "baselined_at": "2026-12-15T01:30:27.652Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-16T17:02:49.504Z",
+      "changed_at": "2026-12-17T15:17:25.312Z",
       "in_stock": 19,
       "total": 199,
       "items": [
@@ -1872,7 +1872,7 @@
           },
           "product": "Titanium Bolt Action Pen",
           "product_url": "https://tactileturn.com/products/bolt-action-pen",
-          "variants_in_stock": 4,
+          "variants_in_stock": 5,
           "variants_total": 9
         },
         {
@@ -8957,7 +8957,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-17T14:16:59.448Z",
+      "changed_at": "2026-12-17T15:17:25.312Z",
       "in_stock": 10,
       "total": 21,
       "items": [
@@ -9049,7 +9049,7 @@
           "name": "Pocket Pen - Black Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-black-steel",
           "price": {
-            "amount": 276,
+            "amount": 275,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Black Steel",
@@ -9061,7 +9061,7 @@
           "name": "Pocket Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/pocket-pen-jet-fuel",
           "price": {
-            "amount": 276,
+            "amount": 275,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Jet Fuel",
@@ -10077,7 +10077,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-17T14:16:59.448Z",
+      "changed_at": "2026-12-17T15:17:25.312Z",
       "in_stock": 14,
       "total": 19,
       "items": [
@@ -10085,7 +10085,7 @@
           "name": "Ixion Pocket Aluminium",
           "url": "https://www.namisu.com/products/ixion-pocket-aluminium",
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Aluminium",
@@ -10097,7 +10097,7 @@
           "name": "Ixion Pocket Aluminium Ballpoint",
           "url": "https://www.namisu.com/products/ixion-pocket-aluminium-ballpoint",
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Aluminium Ballpoint",
@@ -10133,7 +10133,7 @@
           "name": "N2 Al & Steel",
           "url": "https://www.namisu.com/products/n2-al-steel",
           "price": {
-            "amount": 66,
+            "amount": 65,
             "currency": "GBP"
           },
           "product": "N2 Al & Steel",
@@ -10217,7 +10217,7 @@
           "name": "Nova Titanium with Clip",
           "url": "https://www.namisu.com/products/nova-titanium-with-clip",
           "price": {
-            "amount": 105,
+            "amount": 104,
             "currency": "GBP"
           },
           "product": "Nova Titanium with Clip",
@@ -12953,7 +12953,7 @@
       "baselined_at": "2026-12-12T15:27:25.356Z",
       "short": "BB",
       "short_label": "BB",
-      "changed_at": "2026-12-12T15:27:40.209Z",
+      "changed_at": "2026-12-17T15:17:25.312Z",
       "in_stock": 71,
       "total": 158,
       "items": [
@@ -13302,7 +13302,7 @@
           "name": "Flipper Universal Pen - Zirconium",
           "url": "https://www.bladeandbeam.com/products/flipper-universal-pen-cerakote-aluminum-3",
           "price": {
-            "amount": 750,
+            "amount": 600,
             "currency": "USD"
           },
           "product": "Flipper Universal Pen - Zirconium",
