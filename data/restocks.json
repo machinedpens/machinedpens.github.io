@@ -1303,8 +1303,8 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-17T16:47:33.756Z",
-      "in_stock": 5,
+      "changed_at": "2026-12-17T17:02:43.753Z",
+      "in_stock": 6,
       "total": 31,
       "items": [
         {
@@ -1340,7 +1340,19 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
-          "qty": 5,
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -1352,7 +1364,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -6609,9 +6621,9 @@
       "baselined_at": "2026-12-12T06:49:00.104Z",
       "short": "Q3D",
       "short_label": "Q3D",
-      "changed_at": "2026-12-12T06:49:01.674Z",
-      "in_stock": 2,
-      "total": 46,
+      "changed_at": "2026-12-17T17:02:43.753Z",
+      "in_stock": 3,
+      "total": 47,
       "items": [
         {
           "name": "Arachnid",
@@ -6626,6 +6638,16 @@
           "price": null,
           "product": "Build Your Own Pen - Exotic",
           "product_url": "https://www.shopq3d.com/products/build-your-own-pen-exotic"
+        },
+        {
+          "name": "Tides – Reverse Tux",
+          "url": "https://www.shopq3d.com/products/tides",
+          "price": {
+            "amount": 425.99,
+            "currency": "USD"
+          },
+          "product": "Tides",
+          "product_url": "https://www.shopq3d.com/products/tides"
         }
       ]
     },
@@ -8933,8 +8955,8 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-17T16:17:15.753Z",
-      "in_stock": 10,
+      "changed_at": "2026-12-17T17:02:43.753Z",
+      "in_stock": 11,
       "total": 21,
       "items": [
         {
@@ -8946,6 +8968,18 @@
           },
           "product": "Journeyman Pen - Brass",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-brass",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Journeyman Pen - Titanium",
+          "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
+          "price": {
+            "amount": 425,
+            "currency": "GBP"
+          },
+          "product": "Journeyman Pen - Titanium",
+          "product_url": "https://wingback.co.uk/products/journeyman-pen-titanium",
           "variants_in_stock": 1,
           "variants_total": 1
         },
@@ -25400,6 +25434,51 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-wingback-p:8867268657382-20261217T170129",
+      "type": "restock",
+      "maker_slug": "wingback",
+      "watch_id": "wingback",
+      "product_name": "Journeyman Pen - Titanium",
+      "product_url": "https://wingback.co.uk/products/journeyman-pen-titanium",
+      "detected_at": "2026-12-17T17:01:29.136Z",
+      "price": {
+        "amount": 425,
+        "currency": "GBP"
+      },
+      "source_url": "https://wingback.co.uk/collections/ballpoint-pens",
+      "product": "Journeyman Pen - Titanium"
+    },
+    {
+      "id": "restock-q3d-54111248875715-20261217T170109",
+      "type": "restock",
+      "maker_slug": "q3d",
+      "watch_id": "q3d",
+      "product_name": "Tides – Reverse Tux",
+      "product_url": "https://www.shopq3d.com/products/tides",
+      "detected_at": "2026-12-17T17:01:09.249Z",
+      "price": {
+        "amount": 425.99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.shopq3d.com",
+      "product": "Tides"
+    },
+    {
+      "id": "restock-billetspin-fusion-6afb54d6def2010167718d23-20261217T170056",
+      "type": "restock",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
+      "detected_at": "2026-12-17T17:00:56.468Z",
+      "price": {
+        "amount": 170,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium"
+    },
     {
       "id": "soldout-edclifestyle-3615-20261217T164639",
       "type": "sold_out",

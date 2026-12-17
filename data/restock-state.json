@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-17T16:45:24.219Z",
+      "checked_at": "2026-12-17T17:00:56.468Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -96,7 +96,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
-          "qty": 5,
+          "qty": 6,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true
@@ -104,15 +104,18 @@
         "6afb54d6def2010167718d23": {
           "name": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
           "url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 170,
             "currency": "USD"
           },
           "product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
+          "qty": 2,
+          "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-17T17:00:56.468Z"
         },
         "6afb54b4f087980b42c4959c": {
           "name": "BilletSPIN Fusion - Parker Ringed Thunderstorm Titanium",
@@ -306,7 +309,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true,
@@ -13070,8 +13073,8 @@
           "product": "Brass Bolt",
           "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
           "listed_at": "2026-09-19T08:25:31-07:00",
-          "qty_checked_at": "2026-12-17T14:02:18.459Z",
-          "qty_ok_at": "2026-12-17T14:02:18.459Z",
+          "qty_checked_at": "2026-12-17T17:02:39.296Z",
+          "qty_ok_at": "2026-12-17T17:02:39.296Z",
           "qty": 4,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -13103,8 +13106,8 @@
           "product": "Brass Bolt",
           "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
           "listed_at": "2026-09-19T08:25:31-07:00",
-          "qty_checked_at": "2026-12-17T14:02:18.459Z",
-          "qty_ok_at": "2026-12-17T14:02:18.459Z",
+          "qty_checked_at": "2026-12-17T17:02:39.296Z",
+          "qty_ok_at": "2026-12-17T17:02:39.296Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -38322,7 +38325,7 @@
     },
     "q3d": {
       "baselined_at": "2026-12-12T06:49:00.104Z",
-      "checked_at": "2026-12-16T03:15:40.204Z",
+      "checked_at": "2026-12-17T17:01:09.249Z",
       "products": {
         "54111248842947": {
           "name": "Tides – Blackened Zirc",
@@ -38341,7 +38344,7 @@
         "54111248875715": {
           "name": "Tides – Reverse Tux",
           "url": "https://www.shopq3d.com/products/tides",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 425.99,
             "currency": "USD"
@@ -38350,7 +38353,8 @@
           "product_url": "https://www.shopq3d.com/products/tides",
           "listed_at": "2026-11-02T12:00:03-06:00",
           "first_seen": "2026-12-12T06:49:00.104Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-17T17:01:09.249Z"
         },
         "54111248908483": {
           "name": "Tides – Reverse Tux w/ Blue Anno",
@@ -38958,6 +38962,19 @@
           "listed_at": "2025-08-27T12:05:38-05:00",
           "first_seen": "2026-12-12T06:49:00.104Z",
           "baseline": true
+        },
+        "54163834699971": {
+          "name": "Tides – Ti w/ Bronze to Blue fade",
+          "url": "https://www.shopq3d.com/products/tides",
+          "available": false,
+          "price": {
+            "amount": 299.99,
+            "currency": "USD"
+          },
+          "product": "Tides",
+          "product_url": "https://www.shopq3d.com/products/tides",
+          "listed_at": "2026-11-02T12:00:03-06:00",
+          "first_seen": "2026-12-17T17:01:09.249Z"
         }
       }
     },
@@ -43666,8 +43683,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-wilson/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-17T05:02:14.118Z",
-          "qty_ok_at": "2026-12-17T05:02:14.118Z",
+          "qty_checked_at": "2026-12-17T17:02:39.296Z",
+          "qty_ok_at": "2026-12-17T17:02:39.296Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -43685,8 +43702,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-anarchy-kw0257/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-17T05:02:14.118Z",
-          "qty_ok_at": "2026-12-17T05:02:14.118Z",
+          "qty_checked_at": "2026-12-17T17:02:39.296Z",
+          "qty_ok_at": "2026-12-17T17:02:39.296Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -43704,8 +43721,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-baby-dragon/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-17T05:02:14.118Z",
-          "qty_ok_at": "2026-12-17T05:02:14.118Z",
+          "qty_checked_at": "2026-12-17T17:02:39.296Z",
+          "qty_ok_at": "2026-12-17T17:02:39.296Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -43837,8 +43854,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-spiral-fluted/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-17T05:02:14.118Z",
-          "qty_ok_at": "2026-12-17T05:02:14.118Z",
+          "qty_checked_at": "2026-12-17T17:02:39.296Z",
+          "qty_ok_at": "2026-12-17T17:02:39.296Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -56103,8 +56120,8 @@
           "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Straight Flute",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-straight-flute/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-17T05:02:14.118Z",
-          "qty_ok_at": "2026-12-17T05:02:14.118Z",
+          "qty_checked_at": "2026-12-17T17:02:39.296Z",
+          "qty_ok_at": "2026-12-17T17:02:39.296Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -56121,8 +56138,8 @@
           "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Dragon Scale",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-dragon-scale/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-17T05:02:14.118Z",
-          "qty_ok_at": "2026-12-17T05:02:14.118Z",
+          "qty_checked_at": "2026-12-17T17:02:39.296Z",
+          "qty_ok_at": "2026-12-17T17:02:39.296Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -63982,8 +63999,8 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-spiral-fluted-tibolt",
           "listed_at": null,
           "brand": "Fellhoelter Pens",
-          "qty_checked_at": "2026-12-17T05:02:14.118Z",
-          "qty_ok_at": "2026-12-17T05:02:14.118Z",
+          "qty_checked_at": "2026-12-17T17:02:39.296Z",
+          "qty_ok_at": "2026-12-17T17:02:39.296Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -64050,8 +64067,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-dottingham-tumbled",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-17T05:02:14.118Z",
-          "qty_ok_at": "2026-12-17T05:02:14.118Z",
+          "qty_checked_at": "2026-12-17T17:02:39.296Z",
+          "qty_ok_at": "2026-12-17T17:02:39.296Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -64069,8 +64086,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-full-carved-tumbled",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-17T05:02:14.118Z",
-          "qty_ok_at": "2026-12-17T05:02:14.118Z",
+          "qty_checked_at": "2026-12-17T17:02:39.296Z",
+          "qty_ok_at": "2026-12-17T17:02:39.296Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -81265,7 +81282,7 @@
     },
     "wingback": {
       "baselined_at": "2026-12-15T00:46:01.180Z",
-      "checked_at": "2026-12-17T16:16:07.501Z",
+      "checked_at": "2026-12-17T17:01:29.136Z",
       "products": {
         "p:4114774360144": {
           "name": "Mechanical Pen - Brass",
@@ -81494,7 +81511,7 @@
         "p:8867268657382": {
           "name": "Journeyman Pen - Titanium",
           "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 425,
             "currency": "GBP"
@@ -81502,10 +81519,11 @@
           "product": "Journeyman Pen - Titanium",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-titanium",
           "listed_at": "2024-11-02T17:31:50+00:00",
-          "variants_in_stock": 0,
+          "variants_in_stock": 1,
           "variants_total": 1,
           "first_seen": "2026-12-15T00:46:01.180Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-17T17:01:29.136Z"
         },
         "p:15387790737794": {
           "name": "Pocket Pen - Steel",
