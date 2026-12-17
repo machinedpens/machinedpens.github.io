@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-17T02:00:30.808Z",
+      "checked_at": "2026-12-17T03:00:45.941Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -306,7 +306,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
           "baseline": true,
@@ -28271,8 +28271,8 @@
           "product": "Festive Fuchsia COMPAKT.bxx9 Cerakote release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release-copy",
           "listed_at": "2026-12-14T12:48:35-07:00",
-          "qty_checked_at": "2026-12-16T20:47:06.871Z",
-          "qty_ok_at": "2026-12-16T20:47:06.871Z",
+          "qty_checked_at": "2026-12-17T03:02:10.329Z",
+          "qty_ok_at": "2026-12-17T03:02:10.329Z",
           "qty": 13,
           "qty_variants": 1,
           "first_seen": "2026-12-14T20:00:38.767Z",
@@ -39351,7 +39351,7 @@
     },
     "big-idea-design": {
       "baselined_at": "2026-12-15T01:30:46.588Z",
-      "checked_at": "2026-12-17T02:45:42.091Z",
+      "checked_at": "2026-12-17T03:01:05.258Z",
       "products": {
         "p:10322752209210": {
           "name": "USA Bolt Action Pen",
@@ -39796,7 +39796,7 @@
           "listed_at": "2026-08-17T09:34:44-04:00",
           "variants_in_stock": 1,
           "variants_total": 5,
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1,
           "first_seen": "2026-12-15T01:30:46.588Z",
           "baseline": true
