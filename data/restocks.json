@@ -217,7 +217,8 @@
         "pen nibs",
         "pen accessories",
         "pen cases"
-      ]
+      ],
+      "shopify_qty": true
     },
     {
       "id": "matthew-martin-makes",
@@ -617,7 +618,8 @@
         "refill",
         "clip",
         "knife"
-      ]
+      ],
+      "shopify_qty": true
     },
     {
       "id": "kyuseido",
@@ -747,7 +749,8 @@
         "sketchbook",
         "case"
       ],
-      "collapse_variants": true
+      "collapse_variants": true,
+      "shopify_qty": true
     },
     {
       "id": "studio-neat",
@@ -785,7 +788,8 @@
         "refill",
         "eraser"
       ],
-      "collapse_variants": true
+      "collapse_variants": true,
+      "shopify_qty": true
     },
     {
       "id": "baronfig",
@@ -808,7 +812,8 @@
         "stand",
         "bundle pack"
       ],
-      "collapse_variants": true
+      "collapse_variants": true,
+      "shopify_qty": true
     },
     {
       "id": "ajoto",
@@ -843,7 +848,8 @@
       "short": "WING",
       "short_label": "WING",
       "collapse_variants": true,
-      "currency": "GBP"
+      "currency": "GBP",
+      "shopify_qty": true
     },
     {
       "id": "gravitas",
@@ -1198,7 +1204,8 @@
       ],
       "how": "Shopify collection products.json (one request per check, identified with our own User-Agent): each product variant is an item, in stock when available is true. Only the Pens collection is read, not the whole store. Titles starting with Drop Date are upcoming drops and are tracked like any other listing. Maker comes from the Shopify vendor. Price is in dollars.",
       "short": "UE",
-      "short_label": "UE"
+      "short_label": "UE",
+      "shopify_qty": true
     },
     {
       "id": "pvk",
