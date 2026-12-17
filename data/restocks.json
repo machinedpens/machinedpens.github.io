@@ -1352,7 +1352,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-ringed-tumbled-titanium",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -1376,7 +1376,7 @@
           },
           "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
-          "qty": 20,
+          "qty": 19,
           "qty_variants": 1
         },
         {
@@ -1415,8 +1415,8 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-17T17:47:23.457Z",
-      "in_stock": 26,
+      "changed_at": "2026-12-17T18:02:15.196Z",
+      "in_stock": 31,
       "total": 576,
       "items": [
         {
@@ -1670,14 +1670,64 @@
           "product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium"
         },
         {
-          "name": "Sideswipe Tips – Titanium / Satin / Parker",
-          "url": "https://focusworksedc.com/products/energel-tips",
+          "name": "Sideswipe Tips – Titanium / Satin / Energel",
+          "url": "https://focusworksedc.com/products/sideswipe-tips",
           "price": {
             "amount": 40,
             "currency": "USD"
           },
           "product": "Sideswipe Tips",
-          "product_url": "https://focusworksedc.com/products/energel-tips"
+          "product_url": "https://focusworksedc.com/products/sideswipe-tips"
+        },
+        {
+          "name": "Sideswipe Tips – Titanium / Satin / Energel Cone",
+          "url": "https://focusworksedc.com/products/sideswipe-tips",
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Tips",
+          "product_url": "https://focusworksedc.com/products/sideswipe-tips"
+        },
+        {
+          "name": "Sideswipe Tips – Titanium / Satin / Parker",
+          "url": "https://focusworksedc.com/products/sideswipe-tips",
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Tips",
+          "product_url": "https://focusworksedc.com/products/sideswipe-tips"
+        },
+        {
+          "name": "Sideswipe Tips – Titanium / Stonewashed / Parker Cone",
+          "url": "https://focusworksedc.com/products/sideswipe-tips",
+          "price": {
+            "amount": 40,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Tips",
+          "product_url": "https://focusworksedc.com/products/sideswipe-tips"
+        },
+        {
+          "name": "Sideswipe Tips – Zirc / Polished / Energel",
+          "url": "https://focusworksedc.com/products/sideswipe-tips",
+          "price": {
+            "amount": 56,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Tips",
+          "product_url": "https://focusworksedc.com/products/sideswipe-tips"
+        },
+        {
+          "name": "Sideswipe Tips – Zirc / Polished / Parker",
+          "url": "https://focusworksedc.com/products/sideswipe-tips",
+          "price": {
+            "amount": 56,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Tips",
+          "product_url": "https://focusworksedc.com/products/sideswipe-tips"
         }
       ]
     },
@@ -3640,7 +3690,7 @@
           },
           "product": "THE BOLT ACTION WITH LEGENDS",
           "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends",
-          "qty": 19,
+          "qty": 17,
           "qty_variants": 1
         },
         {
@@ -3772,7 +3822,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -3784,7 +3834,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -3796,7 +3846,7 @@
           },
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -5159,7 +5209,7 @@
           },
           "product": "COMPAKT.002 ballpoint pen",
           "product_url": "https://everydaykaras.com/products/dafsde2-938dn",
-          "qty": 25,
+          "qty": 24,
           "qty_variants": 1
         },
         {
@@ -5452,7 +5502,7 @@
           },
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
           "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -17185,8 +17235,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-16T22:02:31.128Z",
-      "in_stock": 286,
+      "changed_at": "2026-12-17T18:02:15.196Z",
+      "in_stock": 285,
       "total": 520,
       "items": [
         {
@@ -20507,17 +20557,6 @@
           },
           "product": "Tactile Turn Slim Bolt Action Mini - Stonewashed Titanium",
           "product_url": "https://www.dlttrading.com/tactile-turn-slim-bolt-action-mini-stonewashed-titanium-520",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Slim Bolt Action Short - Stonewashed Titanium",
-          "url": "https://www.dlttrading.com/tactile-turn-slim-bolt-action-short-stonewashed-titanium-520",
-          "price": {
-            "amount": 119,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Slim Bolt Action Short - Stonewashed Titanium",
-          "product_url": "https://www.dlttrading.com/tactile-turn-slim-bolt-action-short-stonewashed-titanium-520",
           "maker": "tactile-turn"
         },
         {
@@ -25518,6 +25557,97 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-focusworks-sideswipe-68857416745092-20261217T180031",
+      "type": "restock",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Tips – Zirc / Polished / Parker",
+      "product_url": "https://focusworksedc.com/products/sideswipe-tips",
+      "detected_at": "2026-12-17T18:00:31.367Z",
+      "price": {
+        "amount": 56,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Tips"
+    },
+    {
+      "id": "restock-focusworks-sideswipe-67820244992132-20261217T180031",
+      "type": "restock",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Tips – Zirc / Polished / Energel",
+      "product_url": "https://focusworksedc.com/products/sideswipe-tips",
+      "detected_at": "2026-12-17T18:00:31.367Z",
+      "price": {
+        "amount": 56,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Tips"
+    },
+    {
+      "id": "restock-focusworks-sideswipe-68857416319108-20261217T180031",
+      "type": "restock",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Tips – Titanium / Stonewashed / Parker Cone",
+      "product_url": "https://focusworksedc.com/products/sideswipe-tips",
+      "detected_at": "2026-12-17T18:00:31.367Z",
+      "price": {
+        "amount": 40,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Tips"
+    },
+    {
+      "id": "restock-focusworks-sideswipe-52331977277572-20261217T180031",
+      "type": "restock",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Tips – Titanium / Satin / Energel Cone",
+      "product_url": "https://focusworksedc.com/products/sideswipe-tips",
+      "detected_at": "2026-12-17T18:00:31.367Z",
+      "price": {
+        "amount": 40,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Tips"
+    },
+    {
+      "id": "restock-focusworks-sideswipe-50707827720324-20261217T180031",
+      "type": "restock",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Tips – Titanium / Satin / Energel",
+      "product_url": "https://focusworksedc.com/products/sideswipe-tips",
+      "detected_at": "2026-12-17T18:00:31.367Z",
+      "price": {
+        "amount": 40,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Tips"
+    },
+    {
+      "id": "soldout-dlttrading-177238-20261217T180127",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "dlttrading",
+      "product_name": "Tactile Turn Slim Bolt Action Short - Stonewashed Titanium",
+      "product_url": "https://www.dlttrading.com/tactile-turn-slim-bolt-action-short-stonewashed-titanium-520",
+      "detected_at": "2026-12-17T18:01:27.356Z",
+      "price": {
+        "amount": 119,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Tactile Turn Slim Bolt Action Short - Stonewashed Titanium"
+    },
     {
       "id": "new-everyday-karas-46915847454969-20261217T174533",
       "type": "new",
