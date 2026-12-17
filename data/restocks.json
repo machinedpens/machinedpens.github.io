@@ -1703,7 +1703,7 @@
       "baselined_at": "2026-12-15T01:30:27.652Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-17T20:17:16.272Z",
+      "changed_at": "2026-12-17T20:47:18.299Z",
       "in_stock": 19,
       "total": 199,
       "items": [
@@ -1932,7 +1932,7 @@
           },
           "product": "Titanium Slim Bolt Action Pen",
           "product_url": "https://tactileturn.com/products/slim-bolt-action-pen",
-          "variants_in_stock": 1,
+          "variants_in_stock": 2,
           "variants_total": 9
         }
       ]
@@ -7240,7 +7240,7 @@
           },
           "product": "The Lil Sancho Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
-          "qty": 29,
+          "qty": 27,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 5
