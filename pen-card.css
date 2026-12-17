@@ -32,3 +32,6 @@
 .pen-card .sw-sellfast, .pen-card-meta time, .pen-card-dur { white-space: nowrap; }
 /* Sell-out duration on cards: plain muted text like the maker and time, never red. */
 .pen-card .pen-card-meta .sw-sellfast { color: inherit; font-weight: inherit; }
+/* "Back in stock" / "In stock" pills on green cards: outlined green, distinct from the solid "+ New" pill. */
+.pen-card--in .sw-tag-back { background: rgba(22, 101, 52, .08); border-color: rgba(22, 101, 52, .55); color: #14532d; }
+:root[data-mode="dark"] .pen-card--in .sw-tag-back { background: rgba(74, 222, 128, .10); border-color: rgba(134, 239, 172, .55); color: #86efac; }

@@ -155,7 +155,12 @@
     var dropsSection = document.getElementById('drops');
     var dropsNoneCompact = document.getElementById('sw-drops-none');
     if (dropsSection) dropsSection.hidden = upcoming.length === 0;
-    if (dropsNoneCompact) dropsNoneCompact.hidden = upcoming.length > 0;
+    if (dropsNoneCompact) {
+      // Compact line only when drops exist ("Drops: none scheduled" is no longer shown).
+      dropsNoneCompact.hidden = upcoming.length === 0;
+      var a = dropsNoneCompact.querySelector('a') || dropsNoneCompact;
+      a.textContent = 'Drops: ' + upcoming.length + ' scheduled';
+    }
   }
 
   function getJson(url) {
