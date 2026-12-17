@@ -1855,6 +1855,108 @@
     }).catch(function () {});
   }
 
+  // Deep link handling for alerts: ?pen=<product url> (single-item / fast alerts, rewritten by sw.js) and #shop hashes.
+  var deepLinkHandled = null;
+  function openAncestors(el) {
+    var d = el && el.parentElement ? el.parentElement.closest('details') : null;
+    while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest('details') : null; }
+  }
+  function handleDeepLink() {
+    if (!swFeed || !swStock) return; // only on Stock Watch page
+    if (!loaded) return;
+    var penUrl = null;
+    try { penUrl = new URLSearchParams(location.search).get('pen'); } catch (e) {}
+    var hash = (location.hash || '').slice(1);
+    var key = (penUrl || '') + '|' + hash;
+    if (deepLinkHandled === key) return;
+    deepLinkHandled = key;
+    if (penUrl && findAndHighlightPen(penUrl)) return;
+    if (hash) {
+      // Shop hashes (#<watch_id> or #<retailer>/<maker>) live in the In stock list, which may be on a hidden tab.
+      var shopEl = document.getElementById(hash.split('/')[0]);
+      if (shopEl && shopEl.classList.contains('restock-shop')) setTab('in-stock', false);
+      scrollToHashSoon();
+      setTimeout(function () { highlightHashTarget(hash); }, 0);
+    }
+  }
+
+  function normPenUrl(u) {
+    try {
+      var h = new URL(u, location.origin).href;
+      return h.charAt(h.length - 1) === '/' ? h.slice(0, -1) : h;
+    } catch (e) { return String(u || ''); }
+  }
+  function findPenCard(container, target) {
+    if (!container) return null;
+    var links = container.querySelectorAll('li.pen-card a[href]');
+    for (var i = 0; i < links.length; i++) {
+      if (normPenUrl(links[i].href) === target) return links[i].closest('li.pen-card');
+    }
+    return null;
+  }
+  function findAndHighlightPen(penUrl) {
+    var target = normPenUrl(penUrl);
+    var card = findPenCard(swFeed, target);
+    if (card) {
+      setTab('latest', false);
+      openAncestors(card);
+      highlightCard(card);
+      return true;
+    }
+    card = findPenCard(swStock, target);
+    if (card) {
+      setTab('in-stock', false);
+      openAncestors(card);
+      highlightCard(card);
+      return true;
+    }
+    return false; // not shown (e.g. hidden by the maker filter, or older than 3 days and sold out)
+  }
+
+  function highlightCard(card) {
+    if (!card) return;
+    card.classList.add('pen-card-alert');
+    try { card.scrollIntoView({ block: 'center' }); } catch (e) { card.scrollIntoView(); }
+    setTimeout(function () { card.classList.remove('pen-card-alert'); }, 4000);
+  }
+
+  function highlightHashTarget(hash) {
+    var parts = hash.split('/');
+    var shopId = parts[0];
+    var makerKey = parts[1] || '';
+    var el = document.getElementById(shopId);
+    if (!el || !el.classList.contains('restock-shop')) return;
+    var target = el;
+    if (makerKey) {
+      var mgs = el.querySelectorAll('details.sw-maker-group');
+      for (var i = 0; i < mgs.length; i++) {
+        if (mgs[i].getAttribute('data-key') === shopId + '/' + makerKey) { target = mgs[i]; break; }
+      }
+    }
+    target.classList.add('sw-alert-flash');
+    setTimeout(function () { target.classList.remove('sw-alert-flash'); }, 4000);
+  }
+
+  // Stale home-screen app: a resumed app window may keep an old page. When it comes back after
+  // 60s+ hidden, fetch the page fresh and reload if it references a newer restocks.js version.
+  var hiddenSince = null;
+  function checkStaleApp(force) {
+    if (location.pathname.indexOf('/stock-watch') !== 0) return;
+    if (document.hidden) { hiddenSince = Date.now(); return; }
+    var wasHiddenLong = hiddenSince && Date.now() - hiddenSince > 60000;
+    hiddenSince = null;
+    if (!force && !wasHiddenLong) return;
+    fetch(location.pathname, { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.text() : ''; })
+      .then(function (html) {
+        var currentScript = document.querySelector('script[src*="restocks.js"]');
+        var currentVersion = currentScript ? (currentScript.getAttribute('src') || '').match(/[?&]v=([^&]+)/) : null;
+        var newVersion = html.match(/restocks\.js\?v=([^"'\s>]+)/);
+        if (currentVersion && newVersion && currentVersion[1] !== newVersion[1]) location.reload();
+      })
+      .catch(function () {});
+  }
+
   function init() {
     loadPrivateIfNoBell();
     // Determine mode
@@ -1900,6 +2002,7 @@
       if (swFeed && swStock && document.getElementById('sw-tabs')) { swTab = tabFromHash() || 'latest'; setTab(swTab, false); }
       scrollToHashSoon();
       render();
+      handleDeepLink();
     })
     .catch(function (err) {
       console.error('Failed to load restocks data:', err);
@@ -1926,13 +2029,30 @@
         var t = tabFromHash();
         if (t) setTab(t, false);
         scrollToHashSoon();
+        handleDeepLink();
       });
       setTab(swTab, false);
     }
 
-    document.addEventListener('visibilitychange', checkAndRefresh);
-    window.addEventListener('pageshow', function (e) { if (e.persisted) checkAndRefresh(); });
+    document.addEventListener('visibilitychange', function () {
+      checkAndRefresh();
+      checkStaleApp();
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { checkAndRefresh(); checkStaleApp(true); } });
     setInterval(checkAndRefresh, PERIODIC_MS);
+
+    // Service Worker message listener for push notification deep links
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.addEventListener('message', function (event) {
+        if (!event.data || event.data.type !== 'sw-open-alert' || !event.data.url) return;
+        try {
+          var url = new URL(event.data.url, location.origin);
+          if (url.origin === location.origin) {
+            location.replace(event.data.url);
+          }
+        } catch (e) {}
+      });
+    }
 
     document.addEventListener('click', function (e) {
       if (!e.target.closest) return;
