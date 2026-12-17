@@ -1388,7 +1388,7 @@
           },
           "product": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-thunderstorm-titanium-stepped-nose",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         }
       ]
@@ -1921,9 +1921,9 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-17T00:17:14.776Z",
-      "in_stock": 98,
-      "total": 174,
+      "changed_at": "2026-12-17T17:32:20.851Z",
+      "in_stock": 100,
+      "total": 176,
       "items": [
         {
           "name": "Bankers \"Illuminated\" Dragonskin Bolt – Monteverde P41BK Extra Fine Gel - Black",
@@ -2199,6 +2199,30 @@
           "product": "Black Modal Pen",
           "product_url": "https://karaskustoms.com/products/black-modal-pen",
           "qty": 12,
+          "qty_variants": 1
+        },
+        {
+          "name": "Black Widow Wide-Boy Bolt Experimental Limited Release",
+          "url": "https://karaskustoms.com/products/black-widow-wide-boy-bolt-experimental-limited-release-copy",
+          "price": {
+            "amount": 60,
+            "currency": "USD"
+          },
+          "product": "Black Widow Wide-Boy Bolt Experimental Limited Release",
+          "product_url": "https://karaskustoms.com/products/black-widow-wide-boy-bolt-experimental-limited-release-copy",
+          "qty": 25,
+          "qty_variants": 1
+        },
+        {
+          "name": "Black Widow Wide-Boy Modal Experimental Limited Release",
+          "url": "https://karaskustoms.com/products/black-widow-wide-boy-modal-experimental-limited-release",
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Black Widow Wide-Boy Modal Experimental Limited Release",
+          "product_url": "https://karaskustoms.com/products/black-widow-wide-boy-modal-experimental-limited-release",
+          "qty": 18,
           "qty_variants": 1
         },
         {
@@ -25436,6 +25460,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-karas-pen-co-69591904845924-20261217T173030",
+      "type": "new",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Black Widow Wide-Boy Bolt Experimental Limited Release",
+      "product_url": "https://karaskustoms.com/products/black-widow-wide-boy-bolt-experimental-limited-release-copy",
+      "detected_at": "2026-12-17T17:30:30.901Z",
+      "price": {
+        "amount": 60,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Black Widow Wide-Boy Bolt Experimental Limited Release"
+    },
+    {
+      "id": "new-karas-pen-co-69591904288868-20261217T173030",
+      "type": "new",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Black Widow Wide-Boy Modal Experimental Limited Release",
+      "product_url": "https://karaskustoms.com/products/black-widow-wide-boy-modal-experimental-limited-release",
+      "detected_at": "2026-12-17T17:30:30.901Z",
+      "price": {
+        "amount": 75,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Black Widow Wide-Boy Modal Experimental Limited Release"
+    },
     {
       "id": "new-billetspin-fusion-6b2414a360d597208e277cf5-20261217T171524",
       "type": "new",
