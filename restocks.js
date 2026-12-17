@@ -185,8 +185,20 @@
       var line = qtyHistoryLine(qtyHistory[watchId][g.product]);
       if (line) histHtml = '<span class="sw-hist">' + escapeHtml(line) + '</span>';
     }
+    var priceHtml = price ? '<span class="restock-price">' + escapeHtml(price) + '</span>' : (swOneLine ? '<span class="restock-price sw-noprice ol-noprice">\u2014</span>' : '');
+    if (swOneLine) {
+      if (window.MPOneLineRow) {
+        return window.MPOneLineRow.row({
+          cls: 'restock-item', url: g.url, name: shortTitle, title: g.product, nameCls: 'restock-link',
+          nameHtml: '<span class="sw-t">' + escapeHtml(shortTitle) + '</span>',
+          nameAttrs: { 'data-shop': shop || '', 'data-product': g.product },
+          rightHtml: optsHtml + qtyHtml + histHtml + priceHtml
+        });
+      }
+      return '<li class="restock-item oneline-row"><a class="restock-link ol-name" href="' + escapeHtml(g.url) + '" rel="noopener" title="' + escapeHtml(g.product) + '" data-shop="' + escapeHtml(shop || '') + '" data-product="' + escapeHtml(g.product) + '"><span class="sw-t">' + escapeHtml(shortTitle) + '</span></a><span class="ol-right">' + optsHtml + qtyHtml + histHtml + priceHtml + '</span></li>';
+    }
     return '<li class="restock-item"><a class="restock-link" href="' + escapeHtml(g.url) + '" rel="noopener" title="' + escapeHtml(g.product) + '" data-shop="' + escapeHtml(shop || '') + '" data-product="' + escapeHtml(g.product) + '"><span class="sw-t">' + escapeHtml(shortTitle) + '</span></a>' +
-      (price ? '<span class="restock-price">' + escapeHtml(price) + '</span>' : (swOneLine ? '<span class="restock-price">NTI</span>' : '')) +
+      priceHtml +
       optsHtml + qtyHtml + histHtml + '</li>';
   }
   // Rows for a list of models. stripName strips the maker prefix. In "Other brands" (isOther) rows are ordered by brand and each brand run gets a sw-brand-label line.
@@ -1059,7 +1071,7 @@
       if (g.serialGroup) {
         tag += ' <span class="sw-tag sw-tag-sold">\u2715 All sold out</span>';
       } else {
-        tag += ' <span class="sw-tag sw-tag-sold">' + (swOneLine ? 'FH' : '\u2715 Sold out in ' + formatDuration(g.sold_after_ms)) + '</span>';
+        tag += ' <span class="sw-tag sw-tag-sold">\u2715 Sold out in ' + formatDuration(g.sold_after_ms) + '</span>';
       }
     }
     var mk = makersOf(g);
@@ -1068,9 +1080,9 @@
     var fullMaker = mk ? makerDisplayName(mk) : (rw ? rw.label : '');
     var makerTitleAttr = swOneLine && fullMaker ? ' title="' + escapeHtml(fullMaker) + '" data-full="' + escapeHtml(fullMaker) + '"' : '';
     if (!opts.hideMaker && mk) {
-      labelHtml = '<a class="sw-maker-label" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/"' + makerTitleAttr + '>' + escapeHtml(makerDisplayName(mk)) + '</a>';
+      labelHtml = '<a class="sw-maker-label' + (swOneLine ? ' ol-maker' : '') + '" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/"' + makerTitleAttr + '>' + escapeHtml(makerDisplayName(mk)) + '</a>';
     } else if (!opts.hideMaker && rw) {
-      labelHtml = '<a class="sw-maker-label" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + makerTitleAttr + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>';
+      labelHtml = '<a class="sw-maker-label' + (swOneLine ? ' ol-maker' : '') + '" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + makerTitleAttr + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>';
     }
     var parts = [];
 
@@ -1098,7 +1110,7 @@
       hasPricePart = true;
     }
     if (swOneLine && !hasPricePart) {
-      parts.push('<span class="sw-price">NTI</span>');
+      parts.push('<span class="sw-price sw-noprice ol-noprice">\u2014</span>');
     }
 
     if (g.serialGroup && g.goneCount > 0 && g.goneCount < g.count) {
@@ -1122,13 +1134,12 @@
         var shortTime = listedDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
         var display = sameDay ? shortTime : listedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + shortTime;
         var fullTitle = listedDate.toLocaleString();
-        var goneText = swOneLine ? 'FH' : 'gone by next check';
-        parts.push('<span title="Listed ' + escapeHtml(fullTitle) + '">Listed ' + escapeHtml(display) + ' \u00b7 ' + escapeHtml(goneText) + '</span>');
+        parts.push('<span title="Listed ' + escapeHtml(fullTitle) + '">Listed ' + escapeHtml(display) + ' \u00b7 gone by next check</span>');
       }
     }
 
     if (g.kind === 'sold' && !g.fast && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
-      var sellText = swOneLine ? 'FH' : ('Sold out in ' + formatDuration(g.sold_out_in_ms));
+      var sellText = 'Sold out in ' + formatDuration(g.sold_out_in_ms);
       if (g.sold_out_in_ms < 86400000) {
         parts.push('<span class="sw-sellfast">' + escapeHtml(sellText) + '</span>');
       } else {
@@ -1140,6 +1151,27 @@
     parts.push(timeHtml);
     var meta = parts.join(' \u00b7 ');
     var rowClass = 'sw-row' + (g.kind === 'sold' ? ' is-sold' : '') + ((g.kind === 'new' || g.kind === 'back') && g.soldAfter ? ' is-gone' : '');
+    
+    if (swOneLine) {
+      var makerHtml = labelHtml;
+      var nameHtml = '<a class="sw-name ol-name" href="' + escapeHtml(g.url) + '" rel="noopener" data-shop="' + escapeHtml(shopSlugFor(g)) + '" data-product="' + escapeHtml(g.title || '') + '" title="' + escapeHtml(g.title) + '">' + escapeHtml(g.title) + '</a>';
+      var metaHtml = '<p class="sw-meta ol-right">' + tag + ' ' + meta + '</p>';
+      var chevronHtml = '<span class="sw-chev" aria-hidden="true">&#8250;</span>';
+      var html = window.MPOneLineRow ? window.MPOneLineRow.row({
+        cls: rowClass, url: g.url, name: g.title, title: g.title, nameCls: 'sw-name',
+        nameAttrs: { 'data-shop': shopSlugFor(g), 'data-product': g.title || '' },
+        leadHtml: makerHtml, rightHtml: tag + ' ' + meta, rightCls: 'sw-meta', rightTag: 'p', afterHtml: chevronHtml
+      }) : '<li class="oneline-row ' + rowClass + '">' + makerHtml + nameHtml + metaHtml + chevronHtml + '</li>';
+      if (g.serialGroup) {
+        html += '<li class="sw-more-li"><details class="sw-maker-more sw-serial"><summary>All ' + g.count + ' listings</summary><ul class="sw-list">';
+        (g.items || []).forEach(function (member) {
+          html += rowHtml(member, { hideMaker: true });
+        });
+        html += '</ul></details></li>';
+      }
+      return html;
+    }
+
     var html = '<li class="' + rowClass + '">' +
       labelHtml +
       '<a class="sw-name" href="' + escapeHtml(g.url) + '" rel="noopener" data-shop="' + escapeHtml(shopSlugFor(g)) + '" data-product="' + escapeHtml(g.title || '') + '">' + escapeHtml(g.title) + '</a>' +
@@ -1156,67 +1188,15 @@
     return html;
   }
 
-  // Stock Watch one-line rows: when a row would overflow, show the maker/shop name as a short abbreviation (full name stays in title).
-  var SW_SHORT = {
-    'arizona custom knives': 'ACK', 'african sporting creations': 'ASC', 'triple aught design': 'TAD',
-    'the right choice painting company': 'TRC', 'dlt trading': 'DLT', 'urban edc': 'UEDC', 'edc lifestyle': 'EDCL',
-    'northwest knives': 'NWK', 'southern blades': 'SB', 'blade & beam': 'B&B', 'blade and beam': 'B&B',
-    'sunderland machine works': 'SMW', 'oz machine company': 'OZ', 'big idea design': 'BID', 'matthew martin makes': 'MMM',
-    'arno bernard pens': 'ABP', 'blackside customs': 'BSC', 'confounded machine': 'CM', 'nottingham tactical': 'NT'
-  };
-  function swAbbrev(name) {
-    var full = String(name || '').trim();
-    var key = full.toLowerCase().replace(/\s+-\s+.*$/, '').replace(/\s+(pens|collection)$/, '').trim();
-    if (SW_SHORT[full.toLowerCase()]) return SW_SHORT[full.toLowerCase()];
-    if (SW_SHORT[key]) return SW_SHORT[key];
-    var words = full.split(/[\s\-]+/).filter(function (w) {
-      var lw = w.toLowerCase();
-      return w && lw !== 'and' && lw !== '&' && lw !== 'the' && lw !== 'of';
-    });
-    if (words.length <= 1) return full;
-    return words.map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
-  }
-  function swSetName(el, short) {
-    var full = el.getAttribute('data-full');
-    var txt = short ? swAbbrev(full) : full;
-    if (el.classList.contains('sw-at')) txt = '@ ' + txt;
-    // keep child elements (e.g. the Retailer badge) and swap only the text node
-    var node = null;
-    for (var i = 0; i < el.childNodes.length; i++) { if (el.childNodes[i].nodeType === 3 && el.childNodes[i].textContent.trim()) { node = el.childNodes[i]; break; } }
-    if (node) node.textContent = (el.classList.contains('restock-line-name') && node.textContent.slice(-1) === ' ' ? txt + ' ' : txt);
-    else el.textContent = txt;
-  }
-  function swRowOverflows(row) {
-    var rr = row.getBoundingClientRect();
-    var cs = getComputedStyle(row);
-    var right = rr.right - parseFloat(cs.paddingRight);
-    var max = rr.left;
-    for (var i = 0; i < row.children.length; i++) {
-      var c = row.children[i];
-      if (c.classList.contains('sw-chev')) continue;
-      var b = c.getBoundingClientRect();
-      var r = b.right;
-      if (c.scrollWidth > c.clientWidth + 1) r = b.left + c.scrollWidth;
-      var t = c.querySelector && c.querySelector('.sw-t');
-      if (t && t.scrollWidth > t.clientWidth + 1) r = Math.max(r, t.getBoundingClientRect().left + t.scrollWidth);
-      if (r > max) max = r;
-    }
-    return max > right + 1;
-  }
+  // Stock Watch one-line rows: use shared MPOneLineRow helper
   function swFitRows() {
     if (!swOneLine) return;
-    var rows = document.querySelectorAll('#sw-feed li.sw-row, #sw-stock li.restock-item');
-    rows.forEach(function (row) {
-      if (row.offsetParent === null) return;
-      var fullEls = row.querySelectorAll('[data-full]');
-      fullEls.forEach(function (el) { swSetName(el, false); });
-      if (fullEls.length && swRowOverflows(row)) fullEls.forEach(function (el) { swSetName(el, true); });
-    });
+    if (!window.MPOneLineRow) return;
+    window.MPOneLineRow.fit(document);
     document.querySelectorAll('#sw-stock .restock-line-name[data-full]').forEach(function (el) {
       if (el.offsetParent === null) return;
-      swSetName(el, false);
-      var sum = el.closest('summary') || el;
-      if (sum.scrollWidth > sum.clientWidth + 1 || el.scrollWidth > el.clientWidth + 1) swSetName(el, true);
+      window.MPOneLineRow.setName(el, false);
+      if (el.scrollWidth > el.clientWidth + 1) window.MPOneLineRow.setName(el, true);
     });
   }
 
