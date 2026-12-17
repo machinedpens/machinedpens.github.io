@@ -277,6 +277,24 @@
   <header class="site-header maker-header">
     <div class="header-row">
       <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <div class="header-actions">
+      <a class="theme-toggle header-sw-link nav-new" id="stock-watch-bell" href="/stock-watch/" aria-label="Stock Watch" title="Stock Watch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8.5a6 6 0 0 1 12 0c0 4 1.2 5.6 2 6.5H4c.8-.9 2-2.5 2-6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <script>
+      (function () {
+        var bell = document.getElementById("stock-watch-bell"), KEY = "mp-stockwatch-bell-seen";
+        if (!bell) return;
+        try { if (localStorage.getItem(KEY) === "1") bell.classList.add("nav-new--seen"); } catch (e) {}
+        bell.addEventListener("click", function () {
+          bell.classList.add("nav-new--seen");
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        });
+      })();
+      </script>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -302,6 +320,7 @@
         </button>
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
       </div>
+      </div>
     </div>
     <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
   </header>
@@ -315,7 +334,7 @@
     
     <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
       <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
-      <p class="maker-stock-summary">In stock: MachineWise shop 1 · <a href="/retailers/dlttrading/">DLT Trading</a> 4</p>
+      <p class="maker-stock-summary">In stock: MachineWise shop 1 · <a href="/retailers/dlttrading/">DLT Trading</a> 4 · <a href="/retailers/penchetta/">Penchetta</a> 1</p>
       <p class="maker-stock-label">Recent (3 days)</p>
       <div id="maker-stock-recent" data-maker="machinewise"><p class="restocks-empty">Checking recent changes…</p></div>
       <details class="maker-stock-details">
@@ -325,13 +344,17 @@
       </ul>
       </details>
 <details class="maker-stock-details maker-retailer-stock">
-        <summary>In stock now at retailers (4)</summary>
+        <summary>In stock now at retailers (5)</summary>
         <h3 class="maker-retailer-name"><a href="/retailers/dlttrading/">DLT Trading</a> · 4 · $300–$400</h3>
         <ul class="maker-stock-list">
           <li><a href="https://www.dlttrading.com/machinewise-rota-pen-aqua-fade-dimple-titanium-click-mechanism-0423-818" rel="noopener">ROTA Pen - Aqua Fade Dimple Titanium - Click Mechanism - #0423</a> <span class="mute">· $350</span></li>
           <li><a href="https://www.dlttrading.com/machinewise-rota-pen-green-straight-fluted-titanium-click-mechanism-0375-818" rel="noopener">ROTA Pen - Green Straight Fluted Titanium - Click Mechanism - #0375</a> <span class="mute">· $340</span></li>
           <li><a href="https://www.dlttrading.com/machinewise-rota-pen-polished-raw-dimple-titanium-parker-length-tip-twist-mechanism-0498-1116" rel="noopener">ROTA Pen - Polished Raw Dimple Titanium - Parker Length Tip - Twist Mechanism #0498</a> <span class="mute">· $400</span></li>
           <li><a href="https://www.dlttrading.com/machinewise-rota-pen-raw-stonewash-dimple-titanium-g2-length-tip-twist-mechanism-0495-1116" rel="noopener">ROTA Pen - Raw Stonewash Dimple Titanium - G2 Length Tip - Twist Mechanism #0495</a> <span class="mute">· $300</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/penchetta/">Penchetta</a> · 1 · $350</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.penchetta.com/products/machinewise-rota-click-titanium-ballpoint-pen" rel="noopener">ROTA Titanium Ballpoint Pen – Click - Rose Pink Fluted - 381</a> <span class="mute">· $350</span></li>
         </ul>
       </details>
       <p class="maker-dr-link"><a href="/stock-watch/#machinewise">See all stock activity →</a></p>

@@ -277,6 +277,24 @@
   <header class="site-header maker-header">
     <div class="header-row">
       <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <div class="header-actions">
+      <a class="theme-toggle header-sw-link nav-new" id="stock-watch-bell" href="/stock-watch/" aria-label="Stock Watch" title="Stock Watch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8.5a6 6 0 0 1 12 0c0 4 1.2 5.6 2 6.5H4c.8-.9 2-2.5 2-6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <script>
+      (function () {
+        var bell = document.getElementById("stock-watch-bell"), KEY = "mp-stockwatch-bell-seen";
+        if (!bell) return;
+        try { if (localStorage.getItem(KEY) === "1") bell.classList.add("nav-new--seen"); } catch (e) {}
+        bell.addEventListener("click", function () {
+          bell.classList.add("nav-new--seen");
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        });
+      })();
+      </script>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -302,6 +320,7 @@
         </button>
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
       </div>
+      </div>
     </div>
     <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
   </header>
@@ -316,7 +335,7 @@
       <p class="maker-stock-label">Recent (3 days)</p>
       <div id="maker-stock-recent" data-watch="penchetta"><p class="restocks-empty">Checking recent changes…</p></div>
       <details class="maker-stock-details">
-        <summary>In stock now (17 models)</summary>
+        <summary>In stock now (18 models)</summary>
       <details class="sw-maker-group" data-maker="tactile-turn" open>
         <summary><span class="sw-mg-name">Tactile Turn</span><span class="sw-mg-n">10</span></summary>
         <ul class="restock-items">
@@ -333,6 +352,12 @@
         <summary><span class="sw-mg-name">Magnus Pens</span><span class="sw-mg-n">2</span></summary>
         <ul class="restock-items">
 <li class="restock-item"><a class="restock-link" href="https://www.penchetta.com/products/magnus-clickshift-titanium-small-worm-ballpoint-pen" rel="noopener" title="Magnus ClickShift Titanium &quot;Small Worm&quot; Ballpoint Pen"><span class="sw-t">Magnus ClickShift Titanium &quot;Small Worm&quot; Ballpoint Pen</span></a><span class="restock-price">$349</span></li><li class="restock-item"><a class="restock-link" href="https://www.penchetta.com/products/magnus-clickshift-titanium-tumbled-ice-blue-grip-small-frag-ballpoint-pen" rel="noopener" title="Magnus ClickShift Titanium Tumbled Ice Blue Grip &quot;Small Frag&quot; Ballpoint Pen"><span class="sw-t">Magnus ClickShift Titanium Tumbled Ice Blue Grip &quot;Small Frag&quot; Ballpoint Pen</span></a><span class="restock-price">$349</span></li>
+        </ul>
+      </details>
+      <details class="sw-maker-group" data-maker="machinewise" open>
+        <summary><span class="sw-mg-name">MachineWise</span><span class="sw-mg-n">1</span></summary>
+        <ul class="restock-items">
+<li class="restock-item"><a class="restock-link" href="https://www.penchetta.com/products/machinewise-rota-click-titanium-ballpoint-pen" rel="noopener" title="MachineWise ROTA Titanium Ballpoint Pen"><span class="sw-t">ROTA Titanium Ballpoint Pen</span></a><span class="restock-price">$350</span></li>
         </ul>
       </details>
       <details class="sw-maker-group" data-maker="maverick-customs" open>
