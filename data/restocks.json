@@ -1371,7 +1371,7 @@
           },
           "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
-          "qty": 12,
+          "qty": 11,
           "qty_variants": 1
         },
         {
@@ -1383,7 +1383,7 @@
           },
           "product": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
           "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -5029,7 +5029,7 @@
       "short_label": "OGB",
       "changed_at": "2026-12-16T03:17:06.405Z",
       "in_stock": 1,
-      "total": 54,
+      "total": 64,
       "items": [
         {
           "name": "My Personal TK FLIP",
@@ -25738,6 +25738,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-og-brad-53745484005669-20261218T203046",
+      "type": "sold_out",
+      "maker_slug": "og-brad",
+      "watch_id": "og-brad",
+      "product_name": "GARAGE SALE – 1st Try Cerakote Jr (Mystery)",
+      "product_url": "https://ogbrad.com/products/garage-sale",
+      "detected_at": "2026-12-18T20:30:46.471Z",
+      "price": {
+        "amount": 40,
+        "currency": "USD"
+      },
+      "source_url": "https://ogbrad.com/collections/all?sort_by=created-descending",
+      "product": "GARAGE SALE",
+      "fast": true,
+      "listed_at": "2026-12-18T20:17:18.000Z"
+    },
     {
       "id": "restock-dlttrading-176225-20261218T201706",
       "type": "restock",
