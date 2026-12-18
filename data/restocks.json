@@ -5248,7 +5248,7 @@
           },
           "product": "COMPAKT.bxx9 limited release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release",
-          "qty": 29,
+          "qty": 28,
           "qty_variants": 1
         },
         {
@@ -5868,8 +5868,8 @@
       "baselined_at": "2026-12-12T06:37:42.184Z",
       "short": "TI2",
       "short_label": "TI2",
-      "changed_at": "2026-12-17T00:17:14.776Z",
-      "in_stock": 48,
+      "changed_at": "2026-12-18T05:17:51.527Z",
+      "in_stock": 47,
       "total": 57,
       "items": [
         {
@@ -6261,16 +6261,6 @@
           },
           "product": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-anodized-blue-bronze"
-        },
-        {
-          "name": "Titanium TechLiner Grid Pen -- Galaxy LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
-          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaxy-le-blue-ano-tumbled",
-          "price": {
-            "amount": 190,
-            "currency": "USD"
-          },
-          "product": "Titanium TechLiner Grid Pen -- Galaxy LE (Blue Ano / Hand Sanded)",
-          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaxy-le-blue-ano-tumbled"
         },
         {
           "name": "Titanium TechLiner Grid Pen -- Galaxy LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
@@ -9294,7 +9284,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-18T00:17:59.751Z",
+      "changed_at": "2026-12-18T05:17:51.527Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9442,7 +9432,7 @@
           "name": "Pocket Pen - Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-steel",
           "price": {
-            "amount": 151,
+            "amount": 150,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Steel",
@@ -25815,6 +25805,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-ti2-design-50797515112664-20261218T051541",
+      "type": "sold_out",
+      "maker_slug": "ti2-design",
+      "watch_id": "ti2-design",
+      "product_name": "Titanium TechLiner Grid Pen -- Galaxy LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+      "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-galaxy-le-blue-ano-tumbled",
+      "detected_at": "2026-12-18T05:15:41.080Z",
+      "price": {
+        "amount": 190,
+        "currency": "USD"
+      },
+      "source_url": "https://ti2design.com/collections/pens",
+      "product": "Titanium TechLiner Grid Pen -- Galaxy LE (Blue Ano / Hand Sanded)"
+    },
     {
       "id": "soldout-dlttrading-183471-20261218T040159",
       "type": "sold_out",
