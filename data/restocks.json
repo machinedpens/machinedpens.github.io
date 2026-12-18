@@ -3641,7 +3641,7 @@
           },
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
-          "qty": 293,
+          "qty": 292,
           "qty_variants": 1
         },
         {
@@ -3653,7 +3653,7 @@
           },
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
-          "qty": 34,
+          "qty": 32,
           "qty_variants": 1
         },
         {
@@ -4733,8 +4733,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-14T22:47:15.904Z",
-      "in_stock": 29,
+      "changed_at": "2026-12-18T13:32:51.790Z",
+      "in_stock": 27,
       "total": 563,
       "items": [
         {
@@ -4796,16 +4796,6 @@
           "product_url": "https://magnuspens.com/products/pl-777-l-clickshift™-viking"
         },
         {
-          "name": "PL-712-X:  Clickshift™ \"Double Hex\"",
-          "url": "https://magnuspens.com/products/pl-712-x-clickshift™-double-hex",
-          "price": {
-            "amount": 247,
-            "currency": "USD"
-          },
-          "product": "PL-712-X:  Clickshift™ \"Double Hex\"",
-          "product_url": "https://magnuspens.com/products/pl-712-x-clickshift™-double-hex"
-        },
-        {
           "name": "PL-713-W: \"Clickshift™ \"Viking\"",
           "url": "https://magnuspens.com/products/pl-778-l-clickshift™-viking",
           "price": {
@@ -4844,16 +4834,6 @@
           },
           "product": "PL-725-W: Clickshift™ \"Suppressor\"",
           "product_url": "https://magnuspens.com/products/pl-791-l-clickshift™-suppressor"
-        },
-        {
-          "name": "PL-736-W:  Clickshift™ \"Snake\"",
-          "url": "https://magnuspens.com/products/pl-736-w-clickshift™-snake",
-          "price": {
-            "amount": 247,
-            "currency": "USD"
-          },
-          "product": "PL-736-W:  Clickshift™ \"Snake\"",
-          "product_url": "https://magnuspens.com/products/pl-736-w-clickshift™-snake"
         },
         {
           "name": "PL-739-W : Clickshift™ \"Shard\"",
@@ -25767,6 +25747,38 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-71896050925821-20261218T133047",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-736-W:  Clickshift™ \"Snake\"",
+      "product_url": "https://magnuspens.com/products/pl-736-w-clickshift™-snake",
+      "detected_at": "2026-12-18T13:30:47.046Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-736-W:  Clickshift™ \"Snake\""
+    },
+    {
+      "id": "soldout-magnus-pens-72115362070781-20261218T133047",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-712-X:  Clickshift™ \"Double Hex\"",
+      "product_url": "https://magnuspens.com/products/pl-712-x-clickshift™-double-hex",
+      "detected_at": "2026-12-18T13:30:47.046Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-712-X:  Clickshift™ \"Double Hex\"",
+      "in_stock_since": "2026-12-12T18:14:58.000Z",
+      "sold_out_in_ms": 501349046
+    },
     {
       "id": "soldout-urbanedc-45065192931421-20261218T120236",
       "type": "sold_out",
