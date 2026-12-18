@@ -62922,7 +62922,7 @@
     },
     "dlttrading": {
       "baselined_at": "2026-12-12T15:48:49.228Z",
-      "checked_at": "2026-12-18T06:02:03.298Z",
+      "checked_at": "2026-12-18T16:01:57.744Z",
       "products": {
         "22060": {
           "name": "Microtech 401-SS-BK Siphon II Pen - Black Stainless Steel",
@@ -69453,7 +69453,7 @@
         "177960": {
           "name": "Maverick Customs FU Pen - Antique Brass #9",
           "url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-9-616",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 125,
             "currency": "USD"
@@ -69462,10 +69462,6 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-9-616",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2026-12-18T11:47:49.566Z",
-          "qty_ok_at": "2026-12-18T11:47:49.566Z",
-          "qty": 1,
-          "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
           "baseline": true
         },

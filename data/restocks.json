@@ -17257,8 +17257,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-18T06:02:55.576Z",
-      "in_stock": 282,
+      "changed_at": "2026-12-18T16:02:31.419Z",
+      "in_stock": 281,
       "total": 520,
       "items": [
         {
@@ -18480,19 +18480,6 @@
           },
           "product": "Maverick Customs FU Pen - Antique Brass #8",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-8-616",
-          "maker": "maverick-customs",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Maverick Customs FU Pen - Antique Brass #9",
-          "url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-9-616",
-          "price": {
-            "amount": 125,
-            "currency": "USD"
-          },
-          "product": "Maverick Customs FU Pen - Antique Brass #9",
-          "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-9-616",
           "maker": "maverick-customs",
           "qty": 1,
           "qty_variants": 1
@@ -25532,6 +25519,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-dlttrading-177960-20261218T160157",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "maverick-customs",
+      "watch_id": "dlttrading",
+      "product_name": "Maverick Customs FU Pen - Antique Brass #9",
+      "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-9-616",
+      "detected_at": "2026-12-18T16:01:57.744Z",
+      "price": {
+        "amount": 125,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Maverick Customs FU Pen - Antique Brass #9"
+    },
     {
       "id": "new-grimsmo-68251030421592-20261218T153055",
       "type": "new",
