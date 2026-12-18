@@ -1932,9 +1932,9 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-17T22:17:26.889Z",
-      "in_stock": 102,
-      "total": 176,
+      "changed_at": "2026-12-18T15:03:00.284Z",
+      "in_stock": 103,
+      "total": 177,
       "items": [
         {
           "name": "Bankers \"Illuminated\" Dragonskin Bolt – Monteverde P41BK Extra Fine Gel - Black",
@@ -3038,6 +3038,18 @@
           "product": "Wide-Boy Copper Bolt Experimental Release",
           "product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release",
           "qty": 24,
+          "qty_variants": 1
+        },
+        {
+          "name": "Winter Wonderland Vertex Limited Edition",
+          "url": "https://karaskustoms.com/products/winter-wonderland-vertex-limited-edition",
+          "price": {
+            "amount": 140,
+            "currency": "USD"
+          },
+          "product": "Winter Wonderland Vertex Limited Edition",
+          "product_url": "https://karaskustoms.com/products/winter-wonderland-vertex-limited-edition",
+          "qty": 25,
           "qty_variants": 1
         },
         {
@@ -5429,7 +5441,7 @@
           },
           "product": "Prometheus Fridge Pen",
           "product_url": "https://darksucks.com/products/prometheus-fridge-pen",
-          "qty": 28,
+          "qty": 27,
           "qty_variants": 1
         },
         {
@@ -8967,7 +8979,7 @@
           },
           "product": "Journeyman Pen - Brass",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-brass",
-          "qty": 16,
+          "qty": 17,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -8981,7 +8993,7 @@
           },
           "product": "Journeyman Pen - Titanium",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-titanium",
-          "qty": 23,
+          "qty": 22,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -25447,6 +25459,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-karas-pen-co-69613206044772-20261218T150047",
+      "type": "new",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Winter Wonderland Vertex Limited Edition",
+      "product_url": "https://karaskustoms.com/products/winter-wonderland-vertex-limited-edition",
+      "detected_at": "2026-12-18T15:00:47.879Z",
+      "price": {
+        "amount": 140,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Winter Wonderland Vertex Limited Edition"
+    },
     {
       "id": "new-everyday-karas-68257094533369-20261218T144542",
       "type": "new",

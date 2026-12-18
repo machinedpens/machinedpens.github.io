@@ -11900,7 +11900,7 @@
     },
     "karas-pen-co": {
       "baselined_at": "2026-12-10T15:51:45.561Z",
-      "checked_at": "2026-12-17T22:15:24.417Z",
+      "checked_at": "2026-12-18T15:00:47.879Z",
       "products": {
         "69274951319652": {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -13564,8 +13564,8 @@
           "product": "Brass Bolt",
           "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
           "listed_at": "2026-09-19T08:25:31-07:00",
-          "qty_checked_at": "2026-12-18T12:02:50.845Z",
-          "qty_ok_at": "2026-12-18T12:02:50.845Z",
+          "qty_checked_at": "2026-12-18T15:02:59.071Z",
+          "qty_ok_at": "2026-12-18T15:02:59.071Z",
           "qty": 4,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -13597,8 +13597,8 @@
           "product": "Brass Bolt",
           "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
           "listed_at": "2026-09-19T08:25:31-07:00",
-          "qty_checked_at": "2026-12-18T12:02:50.845Z",
-          "qty_ok_at": "2026-12-18T12:02:50.845Z",
+          "qty_checked_at": "2026-12-18T15:02:59.071Z",
+          "qty_ok_at": "2026-12-18T15:02:59.071Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -14792,6 +14792,24 @@
           "qty_variants": 1,
           "first_seen": "2026-12-17T17:30:30.901Z",
           "in_stock_since": "2026-12-17T17:29:09.000Z"
+        },
+        "69613206044772": {
+          "name": "Winter Wonderland Vertex Limited Edition",
+          "url": "https://karaskustoms.com/products/winter-wonderland-vertex-limited-edition",
+          "available": true,
+          "price": {
+            "amount": 140,
+            "currency": "USD"
+          },
+          "product": "Winter Wonderland Vertex Limited Edition",
+          "product_url": "https://karaskustoms.com/products/winter-wonderland-vertex-limited-edition",
+          "listed_at": "2026-12-18T07:51:42-07:00",
+          "first_seen": "2026-12-18T15:00:47.879Z",
+          "in_stock_since": "2026-12-18T14:51:42.000Z",
+          "qty_checked_at": "2026-12-18T15:02:59.071Z",
+          "qty_ok_at": "2026-12-18T15:02:59.071Z",
+          "qty": 25,
+          "qty_variants": 1
         }
       }
     },
@@ -28309,7 +28327,7 @@
     },
     "everyday-karas": {
       "baselined_at": "2026-12-12T03:56:41.454Z",
-      "checked_at": "2026-12-18T14:45:42.327Z",
+      "checked_at": "2026-12-18T15:00:58.116Z",
       "products": {
         "68128746569977": {
           "name": "Difference Engine basik.000 Cerakote Limited Release",
@@ -28830,12 +28848,12 @@
           "product": "Snow Flurry basik.000 Cerakote Limited Release",
           "product_url": "https://everydaykaras.com/products/snow-flurry-basik-000-cerakote-limited-release",
           "listed_at": "2026-12-18T07:36:36-07:00",
-          "first_seen": "2026-12-18T14:45:42.327Z",
-          "in_stock_since": "2026-12-18T14:36:36.000Z",
           "qty_checked_at": "2026-12-18T14:47:45.319Z",
           "qty_ok_at": "2026-12-18T14:47:45.319Z",
           "qty": 28,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-18T14:45:42.327Z",
+          "in_stock_since": "2026-12-18T14:36:36.000Z"
         }
       }
     },
@@ -32602,7 +32620,7 @@
     },
     "prometheus-writes": {
       "baselined_at": "2026-12-12T06:33:42.944Z",
-      "checked_at": "2026-12-18T07:15:41.445Z",
+      "checked_at": "2026-12-18T15:01:01.218Z",
       "products": {
         "50051748757794": {
           "name": "Sigma Clicky Pen – Electroless Nickel",
@@ -33023,7 +33041,7 @@
           "product": "Prometheus Fridge Pen",
           "product_url": "https://darksucks.com/products/prometheus-fridge-pen",
           "listed_at": "2025-04-04T10:56:56-07:00",
-          "qty": 28,
+          "qty": 27,
           "qty_variants": 1,
           "first_seen": "2026-12-12T06:33:42.944Z",
           "baseline": true
@@ -82072,7 +82090,7 @@
     },
     "wingback": {
       "baselined_at": "2026-12-15T00:46:01.180Z",
-      "checked_at": "2026-12-18T14:12:00.896Z",
+      "checked_at": "2026-12-18T15:01:46.530Z",
       "products": {
         "p:4114774360144": {
           "name": "Mechanical Pen - Brass",
@@ -82243,7 +82261,7 @@
           "listed_at": "2024-11-02T17:31:28+00:00",
           "variants_in_stock": 1,
           "variants_total": 1,
-          "qty": 16,
+          "qty": 17,
           "qty_variants": 1,
           "first_seen": "2026-12-15T00:46:01.180Z",
           "baseline": true
@@ -82325,7 +82343,7 @@
           "listed_at": "2024-11-02T17:31:50+00:00",
           "variants_in_stock": 1,
           "variants_total": 1,
-          "qty": 23,
+          "qty": 22,
           "qty_variants": 1,
           "first_seen": "2026-12-15T00:46:01.180Z",
           "baseline": true,
