@@ -17512,8 +17512,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-18T02:02:54.311Z",
-      "in_stock": 284,
+      "changed_at": "2026-12-18T04:02:48.560Z",
+      "in_stock": 283,
       "total": 520,
       "items": [
         {
@@ -17988,20 +17988,6 @@
           "product_url": "https://www.dlttrading.com/civivi-knives-coronet-pen-cp-02b-black-titanium-spinner-bearing-top",
           "maker": null,
           "brand": "Civivi Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker",
-          "url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker-1216",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker",
-          "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker-1216",
-          "maker": null,
-          "brand": "Demko Knives",
           "qty": 1,
           "qty_variants": 1
         },
@@ -25829,6 +25815,25 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-dlttrading-183471-20261218T040159",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "dlttrading",
+      "product_name": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker",
+      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker-1216",
+      "detected_at": "2026-12-18T04:01:59.229Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker",
+      "in_stock_since": "2026-12-16T22:01:34.851Z",
+      "sold_out_in_ms": 108024378
+    },
     {
       "id": "soldout-focusworks-sideswipe-68367308226692-20261218T024521",
       "type": "sold_out",
