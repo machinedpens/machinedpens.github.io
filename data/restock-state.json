@@ -71470,8 +71470,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-switch-pen-standard-machined-titanium-1022",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-18T02:02:46.824Z",
-          "qty_ok_at": "2026-12-18T02:02:46.824Z",
+          "qty_checked_at": "2026-12-18T14:13:20.167Z",
+          "qty_ok_at": "2026-12-18T14:13:20.167Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -71489,8 +71489,8 @@
           "product_url": "https://www.dlttrading.com/tactile-turn-slim-switch-pen-standard-machined-titanium-1022",
           "listed_at": null,
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-18T02:02:46.824Z",
-          "qty_ok_at": "2026-12-18T02:02:46.824Z",
+          "qty_checked_at": "2026-12-18T14:13:20.167Z",
+          "qty_ok_at": "2026-12-18T14:13:20.167Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -71595,8 +71595,8 @@
           "product_url": "https://www.dlttrading.com/machinewise-rota-pen-raw-stonewash-dimple-titanium-g2-length-tip-twist-mechanism-0495-1116",
           "listed_at": null,
           "brand": "MachineWise",
-          "qty_checked_at": "2026-12-18T02:02:46.824Z",
-          "qty_ok_at": "2026-12-18T02:02:46.824Z",
+          "qty_checked_at": "2026-12-18T14:13:20.167Z",
+          "qty_ok_at": "2026-12-18T14:13:20.167Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -71614,8 +71614,8 @@
           "product_url": "https://www.dlttrading.com/machinewise-rota-pen-polished-raw-dimple-titanium-parker-length-tip-twist-mechanism-0498-1116",
           "listed_at": null,
           "brand": "MachineWise",
-          "qty_checked_at": "2026-12-18T02:02:46.824Z",
-          "qty_ok_at": "2026-12-18T02:02:46.824Z",
+          "qty_checked_at": "2026-12-18T14:13:20.167Z",
+          "qty_ok_at": "2026-12-18T14:13:20.167Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -82158,7 +82158,7 @@
     },
     "wingback": {
       "baselined_at": "2026-12-15T00:46:01.180Z",
-      "checked_at": "2026-12-18T13:16:25.487Z",
+      "checked_at": "2026-12-18T14:12:00.896Z",
       "products": {
         "p:4114774360144": {
           "name": "Mechanical Pen - Brass",
@@ -82305,7 +82305,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-steel",
           "available": false,
           "price": {
-            "amount": 308,
+            "amount": 309,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Steel",
@@ -82321,7 +82321,7 @@
           "url": "https://wingback.co.uk/products/journeyman-pen-brass",
           "available": true,
           "price": {
-            "amount": 308,
+            "amount": 309,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Brass",
@@ -82422,7 +82422,7 @@
           "url": "https://wingback.co.uk/products/pocket-pen-steel",
           "available": true,
           "price": {
-            "amount": 150,
+            "amount": 151,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Steel",
@@ -82440,7 +82440,7 @@
           "url": "https://wingback.co.uk/products/pocket-pen-brass",
           "available": false,
           "price": {
-            "amount": 150,
+            "amount": 151,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Brass",
