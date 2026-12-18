@@ -3035,7 +3035,7 @@
           },
           "product": "Wide-Boy Brass Bolt Experimental Release",
           "product_url": "https://karaskustoms.com/products/wide-rings-brass-bolt-experimental-release",
-          "qty": 21,
+          "qty": 20,
           "qty_variants": 1
         },
         {
@@ -3047,7 +3047,7 @@
           },
           "product": "Wide-Boy Copper Bolt Experimental Release",
           "product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release",
-          "qty": 25,
+          "qty": 24,
           "qty_variants": 1
         },
         {
@@ -7281,7 +7281,7 @@
           },
           "product": "The Lil Sancho Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
-          "qty": 25,
+          "qty": 24,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 5
@@ -17502,8 +17502,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-18T04:02:48.560Z",
-      "in_stock": 283,
+      "changed_at": "2026-12-18T06:02:55.576Z",
+      "in_stock": 282,
       "total": 520,
       "items": [
         {
@@ -17993,20 +17993,6 @@
           "maker": null,
           "brand": "Demko Knives",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker",
-          "url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-ball-glass-breaker-1216",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker",
-          "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-ball-glass-breaker-1216",
-          "maker": null,
-          "brand": "Demko Knives",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -25805,6 +25791,25 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-dlttrading-183473-20261218T060203",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "dlttrading",
+      "product_name": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker",
+      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-ball-glass-breaker-1216",
+      "detected_at": "2026-12-18T06:02:03.298Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker",
+      "in_stock_since": "2026-12-16T22:01:34.851Z",
+      "sold_out_in_ms": 115228447
+    },
     {
       "id": "soldout-ti2-design-50797515112664-20261218T051541",
       "type": "sold_out",
