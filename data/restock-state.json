@@ -11918,7 +11918,7 @@
     },
     "karas-pen-co": {
       "baselined_at": "2026-12-10T15:51:45.561Z",
-      "checked_at": "2026-12-18T15:15:32.314Z",
+      "checked_at": "2026-12-18T15:30:39.996Z",
       "products": {
         "69274951319652": {
           "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
@@ -14840,12 +14840,12 @@
           "product": "Snow Flurry Pocket Modal Limited Release",
           "product_url": "https://karaskustoms.com/products/snow-flurry-pocket-modal-limited-release",
           "listed_at": "2026-12-18T08:01:45-07:00",
-          "first_seen": "2026-12-18T15:15:32.314Z",
-          "in_stock_since": "2026-12-18T15:01:45.000Z",
           "qty_checked_at": "2026-12-18T15:17:36.362Z",
           "qty_ok_at": "2026-12-18T15:17:36.362Z",
           "qty": 25,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-18T15:15:32.314Z",
+          "in_stock_since": "2026-12-18T15:01:45.000Z"
         },
         "69613367099492": {
           "name": "Snow Flurry Modal Cerakote Limited Release",
@@ -14858,12 +14858,12 @@
           "product": "Snow Flurry Modal Cerakote Limited Release",
           "product_url": "https://karaskustoms.com/products/snow-flurry-modal-cerakote-limited-release",
           "listed_at": "2026-12-18T08:01:25-07:00",
-          "first_seen": "2026-12-18T15:15:32.314Z",
-          "in_stock_since": "2026-12-18T15:01:25.000Z",
           "qty_checked_at": "2026-12-18T15:17:36.362Z",
           "qty_ok_at": "2026-12-18T15:17:36.362Z",
           "qty": 25,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "first_seen": "2026-12-18T15:15:32.314Z",
+          "in_stock_since": "2026-12-18T15:01:25.000Z"
         }
       }
     },
@@ -28794,8 +28794,8 @@
           "product": "Festive Fuchsia COMPAKT.bxx9 Cerakote release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release-copy",
           "listed_at": "2026-12-14T12:48:35-07:00",
-          "qty_checked_at": "2026-12-18T09:32:40.515Z",
-          "qty_ok_at": "2026-12-18T09:32:40.515Z",
+          "qty_checked_at": "2026-12-18T15:32:50.330Z",
+          "qty_ok_at": "2026-12-18T15:32:50.330Z",
           "qty": 13,
           "qty_variants": 1,
           "first_seen": "2026-12-14T20:00:38.767Z",
@@ -34356,7 +34356,7 @@
     },
     "grimsmo": {
       "baselined_at": "2026-12-12T06:48:59.579Z",
-      "checked_at": "2026-12-18T15:15:47.119Z",
+      "checked_at": "2026-12-18T15:30:55.581Z",
       "products": {
         "68236171706456": {
           "name": "Saga #9513",
@@ -34403,7 +34403,7 @@
         "68238752645208": {
           "name": "Saga #9503",
           "url": "https://grimsmoknives.com/products/saga-9503",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 355,
             "currency": "USD"
@@ -34411,10 +34411,23 @@
           "product": "Saga #9503",
           "product_url": "https://grimsmoknives.com/products/saga-9503",
           "listed_at": "2026-11-16T15:39:16-05:00",
+          "first_seen": "2026-12-18T15:15:47.119Z"
+        },
+        "68251030421592": {
+          "name": "Saga #9505",
+          "url": "https://grimsmoknives.com/products/saga-9505",
+          "available": true,
+          "price": {
+            "amount": 380,
+            "currency": "USD"
+          },
+          "product": "Saga #9505",
+          "product_url": "https://grimsmoknives.com/products/saga-9505",
+          "listed_at": "2026-11-17T13:06:23-05:00",
           "qty": 1,
           "qty_variants": 1,
-          "first_seen": "2026-12-18T15:15:47.119Z",
-          "in_stock_since": "2026-12-18T15:15:47.119Z"
+          "first_seen": "2026-12-18T15:30:55.581Z",
+          "in_stock_since": "2026-12-18T15:30:55.581Z"
         }
       }
     },
@@ -77742,7 +77755,7 @@
     },
     "urbanedc": {
       "baselined_at": "2026-12-14T19:32:01.560Z",
-      "checked_at": "2026-12-18T12:02:36.749Z",
+      "checked_at": "2026-12-18T15:32:35.608Z",
       "products": {
         "48900485578845": {
           "name": "URBAN x Magnus Titanium ClickShift™ Pen - Full Dark Matter Titanium w/ Chaos Seigaiha™ (Limited Edition)",
@@ -78960,7 +78973,7 @@
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
           "listed_at": "2026-12-14T22:07:31-08:00",
           "brand": "MagnusX",
-          "qty": 27,
+          "qty": 26,
           "qty_variants": 1,
           "first_seen": "2026-12-15T06:16:38.966Z",
           "in_stock_since": "2026-12-15T06:07:31.000Z"
@@ -82176,7 +82189,7 @@
     },
     "wingback": {
       "baselined_at": "2026-12-15T00:46:01.180Z",
-      "checked_at": "2026-12-18T15:16:26.447Z",
+      "checked_at": "2026-12-18T15:31:34.558Z",
       "products": {
         "p:4114774360144": {
           "name": "Mechanical Pen - Brass",
@@ -82429,7 +82442,7 @@
           "listed_at": "2024-11-02T17:31:50+00:00",
           "variants_in_stock": 1,
           "variants_total": 1,
-          "qty": 22,
+          "qty": 21,
           "qty_variants": 1,
           "first_seen": "2026-12-15T00:46:01.180Z",
           "baseline": true,
