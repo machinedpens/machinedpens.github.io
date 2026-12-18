@@ -23960,8 +23960,8 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-16T20:47:14.599Z",
-      "in_stock": 10,
+      "changed_at": "2026-12-18T12:02:53.140Z",
+      "in_stock": 9,
       "total": 80,
       "items": [
         {
@@ -24014,20 +24014,6 @@
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-blue-ti-chaos-seigaiha",
           "maker": "magnus-pens",
           "qty": 40,
-          "qty_variants": 1
-        },
-        {
-          "name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™ – Blue",
-          "url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
-          "price": {
-            "amount": 89,
-            "currency": "USD"
-          },
-          "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™",
-          "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
-          "maker": null,
-          "brand": "Blank Forces",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -25781,6 +25767,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-urbanedc-45065192931421-20261218T120236",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Blank Forces",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™ – Blue",
+      "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
+      "detected_at": "2026-12-18T12:02:36.749Z",
+      "price": {
+        "amount": 89,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™"
+    },
     {
       "id": "soldout-focusworks-sideswipe-68367308292228-20261218T080034",
       "type": "sold_out",
