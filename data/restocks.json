@@ -9070,7 +9070,7 @@
           },
           "product": "Squire Classic Pen",
           "product_url": "https://baronfig.com/products/squire",
-          "qty": 246,
+          "qty": 245,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 4
@@ -10787,9 +10787,9 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-17T18:32:23.248Z",
-      "in_stock": 197,
-      "total": 203,
+      "changed_at": "2026-12-18T23:48:02.982Z",
+      "in_stock": 198,
+      "total": 204,
       "items": [
         {
           "name": "Blackside Customs Pen - Titanium Blasted/Tumbled",
@@ -11764,6 +11764,19 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-marsh-logo-engraved/",
           "maker": "fellhoelter",
           "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Monkey Edge FRAG Pattern",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-monkey-edge-frag-pattern/",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Monkey Edge FRAG Pattern",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-monkey-edge-frag-pattern/",
+          "maker": "fellhoelter",
+          "qty": 12,
           "qty_variants": 1
         },
         {
@@ -25726,6 +25739,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-monkey-edge-54552-20261218T234648",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Monkey Edge FRAG Pattern",
+      "product_url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-monkey-edge-frag-pattern/",
+      "detected_at": "2026-12-18T23:46:48.082Z",
+      "price": {
+        "amount": 350,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Monkey Edge FRAG Pattern"
+    },
     {
       "id": "soldout-karas-pen-co-69141894955108-20261218T210036",
       "type": "sold_out",
