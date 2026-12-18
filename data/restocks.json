@@ -23821,9 +23821,9 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-16T20:02:50.861Z",
-      "in_stock": 87,
-      "total": 87,
+      "changed_at": "2026-12-18T17:02:57.120Z",
+      "in_stock": 88,
+      "total": 88,
       "items": [
         {
           "name": "Blackside Customs Pen - Aircraft Aluminum, Black , Ti Clip",
@@ -24170,6 +24170,18 @@
           },
           "product": "Microtech Kyroh Pen 403-TI-DLCTRI DLC Titanium, Tritium Insert",
           "product_url": "https://pvk.com/microtech-kyroh-pen-dlc-titanium-tritium-insert-p/mtkr-403-ti-dlctri.htm",
+          "maker": null,
+          "brand": "Microtech"
+        },
+        {
+          "name": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware",
+          "url": "https://pvk.com/microtech-siphon-ii-pen-401-agtibzcp-mck-antique-green-slab-side-w-bronze-hardware/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware",
+          "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-agtibzcp-mck-antique-green-slab-side-w-bronze-hardware/",
           "maker": null,
           "brand": "Microtech"
         },
@@ -25495,6 +25507,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-pvk-42214-20261218T170252",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Microtech",
+      "watch_id": "pvk",
+      "product_name": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware",
+      "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-agtibzcp-mck-antique-green-slab-side-w-bronze-hardware/",
+      "detected_at": "2026-12-18T17:02:52.312Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://pvk.com/custom-pens-s/728.htm",
+      "product": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware"
+    },
     {
       "id": "soldout-grimsmo-68251034517592-20261218T163048",
       "type": "sold_out",

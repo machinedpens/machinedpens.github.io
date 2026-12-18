@@ -13917,8 +13917,8 @@
           "product": "Satin Olive Bolt Pen",
           "product_url": "https://karaskustoms.com/products/olive-bolt-pen",
           "listed_at": "2026-08-26T13:07:48-07:00",
-          "qty_checked_at": "2026-12-18T14:02:52.470Z",
-          "qty_ok_at": "2026-12-18T14:02:52.470Z",
+          "qty_checked_at": "2026-12-18T17:02:56.018Z",
+          "qty_ok_at": "2026-12-18T17:02:56.018Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -13935,8 +13935,8 @@
           "product": "Satin Olive Bolt Pen",
           "product_url": "https://karaskustoms.com/products/olive-bolt-pen",
           "listed_at": "2026-08-26T13:07:48-07:00",
-          "qty_checked_at": "2026-12-18T14:02:52.470Z",
-          "qty_ok_at": "2026-12-18T14:02:52.470Z",
+          "qty_checked_at": "2026-12-18T17:02:56.018Z",
+          "qty_ok_at": "2026-12-18T17:02:56.018Z",
           "qty": 6,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -13954,8 +13954,8 @@
           "product": "Satin Olive Bolt Pen",
           "product_url": "https://karaskustoms.com/products/olive-bolt-pen",
           "listed_at": "2026-08-26T13:07:48-07:00",
-          "qty_checked_at": "2026-12-18T14:02:52.470Z",
-          "qty_ok_at": "2026-12-18T14:02:52.470Z",
+          "qty_checked_at": "2026-12-18T17:02:56.018Z",
+          "qty_ok_at": "2026-12-18T17:02:56.018Z",
           "qty": 6,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -13973,8 +13973,8 @@
           "product": "Satin Olive Bolt Pen",
           "product_url": "https://karaskustoms.com/products/olive-bolt-pen",
           "listed_at": "2026-08-26T13:07:48-07:00",
-          "qty_checked_at": "2026-12-18T14:02:52.470Z",
-          "qty_ok_at": "2026-12-18T14:02:52.470Z",
+          "qty_checked_at": "2026-12-18T17:02:56.018Z",
+          "qty_ok_at": "2026-12-18T17:02:56.018Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -14576,8 +14576,8 @@
           "product": "Tumbled Aluminum Bolt",
           "product_url": "https://karaskustoms.com/products/tumbled-aluminum-bolt",
           "listed_at": "2026-06-24T10:25:55-07:00",
-          "qty_checked_at": "2026-12-18T14:02:52.470Z",
-          "qty_ok_at": "2026-12-18T14:02:52.470Z",
+          "qty_checked_at": "2026-12-18T17:02:56.018Z",
+          "qty_ok_at": "2026-12-18T17:02:56.018Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -78982,7 +78982,7 @@
     },
     "pvk": {
       "baselined_at": "2026-12-14T19:32:10.421Z",
-      "checked_at": "2026-12-16T20:02:39.422Z",
+      "checked_at": "2026-12-18T17:02:52.312Z",
       "products": {
         "20079": {
           "name": "Microtech Siphon II Pen 401-SS-BB Stainless Steel Beadblast",
@@ -80288,6 +80288,21 @@
           "brand": "Tactile",
           "first_seen": "2026-12-14T19:32:10.421Z",
           "baseline": true
+        },
+        "42214": {
+          "name": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware",
+          "url": "https://pvk.com/microtech-siphon-ii-pen-401-agtibzcp-mck-antique-green-slab-side-w-bronze-hardware/",
+          "available": true,
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware",
+          "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-agtibzcp-mck-antique-green-slab-side-w-bronze-hardware/",
+          "listed_at": null,
+          "brand": "Microtech",
+          "first_seen": "2026-12-18T17:02:52.312Z",
+          "in_stock_since": "2026-12-18T17:02:52.312Z"
         }
       }
     },
