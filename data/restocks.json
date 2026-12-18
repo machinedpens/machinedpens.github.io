@@ -5138,9 +5138,9 @@
       "baselined_at": "2026-12-12T06:33:42.693Z",
       "short": "ENS",
       "short_label": "ENS",
-      "changed_at": "2026-12-12T06:33:42.981Z",
-      "in_stock": 15,
-      "total": 16,
+      "changed_at": "2026-12-18T20:18:01.897Z",
+      "in_stock": 21,
+      "total": 22,
       "items": [
         {
           "name": "BOLT Retractable Nib Fountain Pen - Black Aluminum – Extra Fine (EF)",
@@ -5212,6 +5212,78 @@
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
           "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
           "qty": 9,
+          "qty_variants": 1
+        },
+        {
+          "name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Broad - 14K Solid Gold (+$250)",
+          "url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "price": {
+            "amount": 745,
+            "currency": "USD"
+          },
+          "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+          "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Broad - Gold-Plated Stainless Steel",
+          "url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "price": {
+            "amount": 495,
+            "currency": "USD"
+          },
+          "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+          "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Fine - 14K Solid Gold (+$250)",
+          "url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "price": {
+            "amount": 745,
+            "currency": "USD"
+          },
+          "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+          "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Fine - Gold-Plated Stainless Steel",
+          "url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "price": {
+            "amount": 495,
+            "currency": "USD"
+          },
+          "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+          "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "qty": 7,
+          "qty_variants": 1
+        },
+        {
+          "name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Medium - 14K Solid Gold (+$250)",
+          "url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "price": {
+            "amount": 745,
+            "currency": "USD"
+          },
+          "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+          "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Medium - Gold-Plated Stainless Steel",
+          "url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "price": {
+            "amount": 495,
+            "currency": "USD"
+          },
+          "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+          "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -9171,7 +9243,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-18T18:17:50.457Z",
+      "changed_at": "2026-12-18T20:18:01.897Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9193,7 +9265,7 @@
           "name": "Journeyman Pen - Titanium",
           "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
           "price": {
-            "amount": 426,
+            "amount": 427,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Titanium",
@@ -17389,8 +17461,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-18T16:02:31.419Z",
-      "in_stock": 281,
+      "changed_at": "2026-12-18T20:18:01.897Z",
+      "in_stock": 282,
       "total": 520,
       "items": [
         {
@@ -17852,6 +17924,20 @@
           "maker": null,
           "brand": "Civivi Knives",
           "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "CIVIVI Knives Coronet Pen CP-02A - Plain Titanium - Spinner Bearing Top",
+          "url": "https://www.dlttrading.com/civivi-knives-coronet-pen-cp-02a-plain-titanium-spinner-bearing-top",
+          "price": {
+            "amount": 65.45,
+            "currency": "USD"
+          },
+          "product": "CIVIVI Knives Coronet Pen CP-02A - Plain Titanium - Spinner Bearing Top",
+          "product_url": "https://www.dlttrading.com/civivi-knives-coronet-pen-cp-02a-plain-titanium-spinner-bearing-top",
+          "maker": null,
+          "brand": "Civivi Knives",
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -25652,6 +25738,113 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-dlttrading-176225-20261218T201706",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Civivi Knives",
+      "watch_id": "dlttrading",
+      "product_name": "CIVIVI Knives Coronet Pen CP-02A - Plain Titanium - Spinner Bearing Top",
+      "product_url": "https://www.dlttrading.com/civivi-knives-coronet-pen-cp-02a-plain-titanium-spinner-bearing-top",
+      "detected_at": "2026-12-18T20:17:06.999Z",
+      "price": {
+        "amount": 65.45,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "CIVIVI Knives Coronet Pen CP-02A - Plain Titanium - Spinner Bearing Top"
+    },
+    {
+      "id": "new-ensso-49365663056180-20261218T201546",
+      "type": "new",
+      "maker_slug": "ensso",
+      "watch_id": "ensso",
+      "product_name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Broad - 14K Solid Gold (+$250)",
+      "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+      "detected_at": "2026-12-18T20:15:46.131Z",
+      "price": {
+        "amount": 745,
+        "currency": "USD"
+      },
+      "source_url": "https://www.ensso.com/collections/frontpage",
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+    },
+    {
+      "id": "new-ensso-49365663023412-20261218T201546",
+      "type": "new",
+      "maker_slug": "ensso",
+      "watch_id": "ensso",
+      "product_name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Medium - 14K Solid Gold (+$250)",
+      "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+      "detected_at": "2026-12-18T20:15:46.131Z",
+      "price": {
+        "amount": 745,
+        "currency": "USD"
+      },
+      "source_url": "https://www.ensso.com/collections/frontpage",
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+    },
+    {
+      "id": "new-ensso-49365662990644-20261218T201546",
+      "type": "new",
+      "maker_slug": "ensso",
+      "watch_id": "ensso",
+      "product_name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Fine - 14K Solid Gold (+$250)",
+      "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+      "detected_at": "2026-12-18T20:15:46.131Z",
+      "price": {
+        "amount": 745,
+        "currency": "USD"
+      },
+      "source_url": "https://www.ensso.com/collections/frontpage",
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+    },
+    {
+      "id": "new-ensso-49365662957876-20261218T201546",
+      "type": "new",
+      "maker_slug": "ensso",
+      "watch_id": "ensso",
+      "product_name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Broad - Gold-Plated Stainless Steel",
+      "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+      "detected_at": "2026-12-18T20:15:46.131Z",
+      "price": {
+        "amount": 495,
+        "currency": "USD"
+      },
+      "source_url": "https://www.ensso.com/collections/frontpage",
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+    },
+    {
+      "id": "new-ensso-49365662925108-20261218T201546",
+      "type": "new",
+      "maker_slug": "ensso",
+      "watch_id": "ensso",
+      "product_name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Medium - Gold-Plated Stainless Steel",
+      "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+      "detected_at": "2026-12-18T20:15:46.131Z",
+      "price": {
+        "amount": 495,
+        "currency": "USD"
+      },
+      "source_url": "https://www.ensso.com/collections/frontpage",
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+    },
+    {
+      "id": "new-ensso-49365662892340-20261218T201546",
+      "type": "new",
+      "maker_slug": "ensso",
+      "watch_id": "ensso",
+      "product_name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Fine - Gold-Plated Stainless Steel",
+      "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
+      "detected_at": "2026-12-18T20:15:46.131Z",
+      "price": {
+        "amount": 495,
+        "currency": "USD"
+      },
+      "source_url": "https://www.ensso.com/collections/frontpage",
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+    },
     {
       "id": "soldout-northwestknives-42980957126741-20261218T174753",
       "type": "sold_out",
