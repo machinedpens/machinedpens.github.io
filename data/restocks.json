@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -3215,7 +3215,7 @@
           },
           "product": "Field Pen Bolt | Draftsman",
           "product_url": "https://www.machine-era.com/products/field-pen-bolt-draftsman-edition",
-          "qty": 45,
+          "qty": 44,
           "qty_variants": 1
         },
         {
@@ -17522,8 +17522,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-17T18:02:15.196Z",
-      "in_stock": 285,
+      "changed_at": "2026-12-18T02:02:54.311Z",
+      "in_stock": 284,
       "total": 520,
       "items": [
         {
@@ -18579,20 +18579,6 @@
           "maker": null,
           "brand": "Griffin Co.",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Griffin Mini Click Pen - Satin Brass",
-          "url": "https://www.dlttrading.com/griffin-mini-click-pen-satin-brass",
-          "price": {
-            "amount": 150,
-            "currency": "USD"
-          },
-          "product": "Griffin Mini Click Pen - Satin Brass",
-          "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-satin-brass",
-          "maker": null,
-          "brand": "Griffin Co.",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -25853,6 +25839,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-dlttrading-176101-20261218T020155",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Griffin Co.",
+      "watch_id": "dlttrading",
+      "product_name": "Griffin Mini Click Pen - Satin Brass",
+      "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-satin-brass",
+      "detected_at": "2026-12-18T02:01:55.525Z",
+      "price": {
+        "amount": 150,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Griffin Mini Click Pen - Satin Brass"
+    },
     {
       "id": "soldout-knifejoy-51644472885611-20261217T231617",
       "type": "sold_out",
