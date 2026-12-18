@@ -6096,22 +6096,10 @@
       "baselined_at": "2026-12-12T06:48:59.579Z",
       "short": "GRI",
       "short_label": "GRI",
-      "changed_at": "2026-12-18T15:32:50.846Z",
-      "in_stock": 2,
+      "changed_at": "2026-12-18T16:32:46.361Z",
+      "in_stock": 1,
       "total": 5,
       "items": [
-        {
-          "name": "Saga #9307",
-          "url": "https://grimsmoknives.com/products/saga-9307",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Saga #9307",
-          "product_url": "https://grimsmoknives.com/products/saga-9307",
-          "qty": 1,
-          "qty_variants": 1
-        },
         {
           "name": "Saga #9505",
           "url": "https://grimsmoknives.com/products/saga-9505",
@@ -25507,6 +25495,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-grimsmo-68251034517592-20261218T163048",
+      "type": "sold_out",
+      "maker_slug": "grimsmo",
+      "watch_id": "grimsmo",
+      "product_name": "Saga #9307",
+      "product_url": "https://grimsmoknives.com/products/saga-9307",
+      "detected_at": "2026-12-18T16:30:48.838Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
+      "product": "Saga #9307",
+      "in_stock_since": "2026-12-18T15:15:47.119Z",
+      "sold_out_in_ms": 4501719
+    },
     {
       "id": "new-billetspin-fusion-6b254d10d65668778d0640d8-20261218T161529",
       "type": "new",
