@@ -14750,8 +14750,8 @@
           "product": "Festive Fuchsia Cerakote Series",
           "product_url": "https://karaskustoms.com/products/festive-fuchsia-cerakote-series",
           "listed_at": "2026-12-14T12:10:24-07:00",
-          "qty_checked_at": "2026-12-18T08:47:37.332Z",
-          "qty_ok_at": "2026-12-18T08:47:37.332Z",
+          "qty_checked_at": "2026-12-18T14:47:45.319Z",
+          "qty_ok_at": "2026-12-18T14:47:45.319Z",
           "qty": 11,
           "qty_variants": 1,
           "first_seen": "2026-12-14T19:15:28.043Z",
@@ -28309,7 +28309,7 @@
     },
     "everyday-karas": {
       "baselined_at": "2026-12-12T03:56:41.454Z",
-      "checked_at": "2026-12-17T18:00:37.044Z",
+      "checked_at": "2026-12-18T14:45:42.327Z",
       "products": {
         "68128746569977": {
           "name": "Difference Engine basik.000 Cerakote Limited Release",
@@ -28740,8 +28740,8 @@
           "product": "Festive Fuchsia basik.009 Cerakote release",
           "product_url": "https://everydaykaras.com/products/festive-fuchsia-basik-009-cerakote-release",
           "listed_at": "2026-12-14T12:48:30-07:00",
-          "qty_checked_at": "2026-12-18T11:33:02.676Z",
-          "qty_ok_at": "2026-12-18T11:33:02.676Z",
+          "qty_checked_at": "2026-12-18T14:47:45.319Z",
+          "qty_ok_at": "2026-12-18T14:47:45.319Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-14T20:00:38.767Z",
@@ -28818,6 +28818,24 @@
           "qty_variants": 1,
           "first_seen": "2026-12-17T17:45:33.107Z",
           "in_stock_since": "2026-12-17T17:35:08.000Z"
+        },
+        "68257094533369": {
+          "name": "Snow Flurry basik.000 Cerakote Limited Release",
+          "url": "https://everydaykaras.com/products/snow-flurry-basik-000-cerakote-limited-release",
+          "available": true,
+          "price": {
+            "amount": 64,
+            "currency": "USD"
+          },
+          "product": "Snow Flurry basik.000 Cerakote Limited Release",
+          "product_url": "https://everydaykaras.com/products/snow-flurry-basik-000-cerakote-limited-release",
+          "listed_at": "2026-12-18T07:36:36-07:00",
+          "first_seen": "2026-12-18T14:45:42.327Z",
+          "in_stock_since": "2026-12-18T14:36:36.000Z",
+          "qty_checked_at": "2026-12-18T14:47:45.319Z",
+          "qty_ok_at": "2026-12-18T14:47:45.319Z",
+          "qty": 28,
+          "qty_variants": 1
         }
       }
     },
@@ -43566,7 +43584,7 @@
     },
     "sunderland-machine-works": {
       "baselined_at": "2026-12-12T06:49:01.493Z",
-      "checked_at": "2026-12-17T07:45:51.184Z",
+      "checked_at": "2026-12-18T14:46:11.376Z",
       "products": {
         "41872671965227": {
           "name": "Sunderland mk1 - Raspberry Anodized – 17-4 Stainless Steel Clip",
@@ -43809,7 +43827,7 @@
           "product": "Sunderland mk1 - Purple Anodized",
           "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1-purple-anodized",
           "listed_at": "2020-10-31T10:51:14-04:00",
-          "qty": 4,
+          "qty": 10,
           "qty_variants": 1,
           "first_seen": "2026-12-12T06:49:01.493Z",
           "baseline": true
