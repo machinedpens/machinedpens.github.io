@@ -449,8 +449,16 @@ function buildPageQueue(watch, products, savedProducts, nowMs) {
     pages.push({ url: page.url, pids, lastChecked, minQty, priority });
   }
 
-  // Sort by priority asc, then lastChecked asc (oldest first)
-  pages.sort((a, b) => a.priority - b.priority || a.lastChecked - b.lastChecked);
+  // Sort by priority asc, then minQty asc (Infinity last), then lastChecked asc (oldest first)
+  pages.sort((a, b) => {
+    if (a.priority !== b.priority) return a.priority - b.priority;
+    // Priority 1 (newly in stock/changed) already handled above
+    // For priority 2 and 3: lowest minQty first, Infinity last
+    const minQtyA = a.minQty === Infinity ? Number.MAX_SAFE_INTEGER : a.minQty;
+    const minQtyB = b.minQty === Infinity ? Number.MAX_SAFE_INTEGER : b.minQty;
+    if (minQtyA !== minQtyB) return minQtyA - minQtyB;
+    return a.lastChecked - b.lastChecked;
+  });
   return pages;
 }
 
