@@ -1442,9 +1442,76 @@ async function main() {
     const watchId = watch.id;
     const finalProducts = state[watchId]?.products || {};
     const inStockEntries = Object.entries(finalProducts).filter(([, p]) => p.available === true);
-    const inStockItems = inStockEntries
+    let inStockItems = inStockEntries
       .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}), ...(typeof p.qty === 'number' ? { qty: p.qty } : {}), ...(typeof p.qty_variants === 'number' ? { qty_variants: p.qty_variants } : {}), ...(typeof p.variants_in_stock === 'number' ? { variants_in_stock: p.variants_in_stock } : {}), ...(typeof p.variants_total === 'number' ? { variants_total: p.variants_total } : {}), ...(typeof p.qty !== 'number' && typeof p.qty_cart === 'number' ? { qty: p.qty_cart, qty_variants: 1, qty_source: 'cart', qty_at: p.qty_cart_at } : {}) }))
       .sort((a, b) => a.name.localeCompare(b.name));
+
+    // Modern Fuel deduplication: same physical fountain pens listed under multiple product URLs.
+    // Keep one row per pen, preferring the "/products/the-fountain-pen" product URL.
+    if (watchId === 'modern-fuel') {
+      const aluminumColors = ['Black', 'Orange', 'Purple', 'Red'];
+      const metalNames = ['Studio Bronze', 'Titanium'];
+      const kept = new Map(); // key -> item (the one we keep)
+      const droppedUrls = new Set(); // product_urls of items we drop
+
+      for (const item of inStockItems) {
+        const url = item.product_url || item.url || '';
+        const name = item.name || '';
+        const product = item.product || name;
+
+        // Detect aluminum color edition variants: variant title is just the color (e.g., "Black")
+        // and product title contains "Aluminum Modern Fuel Fountain Pen Anodized Color Edition"
+        const isAluminumColorEdition = /Aluminum Modern Fuel Fountain Pen Anodized Color Edition/i.test(product);
+        // Detect "The Fountain Pen" aluminum variants: variant title like "Aluminum Black"
+        const isTheFountainPenAluminum = /The Fountain Pen/i.test(product) && /Aluminum (Black|Orange|Purple|Red)/i.test(name);
+        // Detect Studio Bronze / Titanium on "The Fountain Pen", "Fountain Pen", or "Modern Fuel Fountain Pen"
+        const isMetalVariant = (/(The Fountain Pen|Fountain Pen|Modern Fuel Fountain Pen)/i.test(product) || /(The Fountain Pen|Fountain Pen|Modern Fuel Fountain Pen)/i.test(name))
+          && (metalNames.some(m => new RegExp('\\b' + m.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&') + '\\b', 'i').test(name) || new RegExp('\\b' + m.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&') + '\\b', 'i').test(product)));
+
+        let key = null;
+        let isPreferred = false;
+
+        if (isAluminumColorEdition) {
+          // Match by color: variant title is the color
+          const color = aluminumColors.find(c => new RegExp('\\b' + c + '\\b', 'i').test(name));
+          if (color) key = 'aluminum-' + color.toLowerCase();
+        } else if (isTheFountainPenAluminum) {
+          // Match by color in "Aluminum Black" etc.
+          const color = aluminumColors.find(c => new RegExp('Aluminum\\s+' + c, 'i').test(name));
+          if (color) {
+            key = 'aluminum-' + color.toLowerCase();
+            isPreferred = /\/products\/the-fountain-pen/i.test(url);
+          }
+        } else if (isMetalVariant) {
+          const metal = metalNames.find(m => new RegExp('\\b' + m.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&') + '\\b', 'i').test(name) || new RegExp('\\b' + m.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&') + '\\b', 'i').test(product));
+          if (metal) {
+            key = 'metal-' + metal.toLowerCase().replace(/\s+/g, '-');
+            isPreferred = /\/products\/the-fountain-pen/i.test(url);
+          }
+        }
+
+        if (key) {
+          const existing = kept.get(key);
+          if (!existing) {
+            kept.set(key, item);
+          } else if (isPreferred && !/\/products\/the-fountain-pen/i.test(existing.product_url || existing.url || '')) {
+            // New item is preferred (has the-fountain-pen URL), drop the old one
+            droppedUrls.add(existing.product_url || existing.url);
+            kept.set(key, item);
+          } else {
+            // Keep existing, drop this one
+            droppedUrls.add(url);
+          }
+        }
+      }
+
+      if (droppedUrls.size > 0) {
+        inStockItems = inStockItems.filter(item => {
+          const url = item.product_url || item.url || '';
+          return !droppedUrls.has(url);
+        });
+      }
+    }
       
     const prevSnapshot = previousStockNow[watchId];
     // Determine changed_at: keep previous if stock unchanged, else use current checked_at
