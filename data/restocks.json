@@ -2257,7 +2257,7 @@
           },
           "product": "Black Widow Wide-Boy Bolt Experimental Limited Release",
           "product_url": "https://karaskustoms.com/products/black-widow-wide-boy-bolt-experimental-limited-release-copy",
-          "qty": 21,
+          "qty": 20,
           "qty_variants": 1
         },
         {
@@ -3413,7 +3413,7 @@
           },
           "product": "Fountain Pen",
           "product_url": "https://modernfuel.com/products/fountain-pen",
-          "qty": 134,
+          "qty": 133,
           "qty_variants": 1
         },
         {
@@ -3425,7 +3425,7 @@
           },
           "product": "Fountain Pen",
           "product_url": "https://modernfuel.com/products/fountain-pen",
-          "qty": 75,
+          "qty": 73,
           "qty_variants": 1
         },
         {
@@ -3437,7 +3437,7 @@
           },
           "product": "Modern Fuel Fountain Pen",
           "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
-          "qty": 134,
+          "qty": 133,
           "qty_variants": 1
         },
         {
@@ -3449,7 +3449,7 @@
           },
           "product": "Modern Fuel Fountain Pen",
           "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
-          "qty": 75,
+          "qty": 73,
           "qty_variants": 1
         },
         {
@@ -3485,7 +3485,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 26,
+          "qty": 25,
           "qty_variants": 1
         },
         {
@@ -3509,7 +3509,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 287,
+          "qty": 283,
           "qty_variants": 1
         },
         {
@@ -3521,7 +3521,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 287,
+          "qty": 283,
           "qty_variants": 1
         },
         {
@@ -3533,7 +3533,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 134,
+          "qty": 133,
           "qty_variants": 1
         },
         {
@@ -3545,7 +3545,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 75,
+          "qty": 73,
           "qty_variants": 1
         },
         {
@@ -4858,7 +4858,7 @@
           },
           "product": "Blue Titanium basik.001 Limited Release",
           "product_url": "https://everydaykaras.com/products/blue-titanium-basik-001",
-          "qty": 12,
+          "qty": 10,
           "qty_variants": 1
         },
         {
@@ -4870,7 +4870,7 @@
           },
           "product": "Blue Titanium COMPAKT.bxx1 Limited Release",
           "product_url": "https://everydaykaras.com/products/blue-titanium-compakt-bxx1-limited-release",
-          "qty": 10,
+          "qty": 9,
           "qty_variants": 1
         },
         {
@@ -4966,7 +4966,7 @@
           },
           "product": "COMPAKT.bxx9 limited release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release",
-          "qty": 28,
+          "qty": 25,
           "qty_variants": 1
         },
         {
@@ -6819,7 +6819,7 @@
       "baselined_at": "2026-12-15T01:30:46.588Z",
       "short": "BID",
       "short_label": "BID",
-      "changed_at": "2026-12-16T03:17:06.405Z",
+      "changed_at": "2026-12-18T17:48:00.221Z",
       "in_stock": 17,
       "total": 27,
       "items": [
@@ -7040,9 +7040,9 @@
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
           "product_url": "https://bigidesign.com/products/ti-mini-pen",
-          "qty": 14,
-          "qty_variants": 3,
-          "variants_in_stock": 3,
+          "qty": 13,
+          "qty_variants": 2,
+          "variants_in_stock": 2,
           "variants_total": 5
         },
         {
@@ -22659,7 +22659,7 @@
       "baselined_at": "2026-12-13T04:43:59.097Z",
       "short": "ACK",
       "short_label": "ACK",
-      "changed_at": "2026-12-17T21:02:21.915Z",
+      "changed_at": "2026-12-18T17:48:00.221Z",
       "in_stock": 49,
       "total": 53,
       "items": [
@@ -22843,7 +22843,7 @@
           "name": "Deluxe Zirconium TiBolt Pen",
           "url": "https://www.arizonacustomknives.com/products/1159228/",
           "price": {
-            "amount": 575,
+            "amount": 545,
             "currency": "USD"
           },
           "product": "Deluxe Zirconium TiBolt Pen",
@@ -23184,7 +23184,7 @@
           "name": "TiCkler Click Pen - Deluxe",
           "url": "https://www.arizonacustomknives.com/products/1159229/",
           "price": {
-            "amount": 255,
+            "amount": 245,
             "currency": "USD"
           },
           "product": "TiCkler Click Pen - Deluxe",
@@ -24902,8 +24902,8 @@
       "baselined_at": "2026-12-15T00:47:12.599Z",
       "short": "NWK",
       "short_label": "NWK",
-      "changed_at": "2026-12-15T00:47:13.092Z",
-      "in_stock": 51,
+      "changed_at": "2026-12-18T17:48:00.221Z",
+      "in_stock": 50,
       "total": 65,
       "items": [
         {
@@ -25091,17 +25091,6 @@
           },
           "product": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - G2 Full Size - Tumbled",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-g2-full-size-tumbled",
-          "maker": "nottingham-tactical"
-        },
-        {
-          "name": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - Parker - Tumbled",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-parker-tumbled",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - Parker - Tumbled",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-parker-tumbled",
           "maker": "nottingham-tactical"
         },
         {
@@ -25507,6 +25496,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-northwestknives-42980957126741-20261218T174753",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "northwestknives",
+      "product_name": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - Parker - Tumbled",
+      "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-parker-tumbled",
+      "detected_at": "2026-12-18T17:47:53.516Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://northwestknives.com/collections/pens-pencils",
+      "product": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - Parker - Tumbled"
+    },
     {
       "id": "new-pvk-42214-20261218T170252",
       "type": "new",
