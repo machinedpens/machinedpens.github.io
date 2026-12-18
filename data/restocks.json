@@ -3365,7 +3365,7 @@
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
-          "qty": 287,
+          "qty": 284,
           "qty_variants": 1
         },
         {
@@ -3377,7 +3377,7 @@
           },
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
-          "qty": 287,
+          "qty": 284,
           "qty_variants": 1
         },
         {
@@ -3557,7 +3557,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 16,
+          "qty": 17,
           "qty_variants": 1
         },
         {
@@ -3569,7 +3569,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 33,
+          "qty": 32,
           "qty_variants": 1
         },
         {
@@ -3581,7 +3581,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 110,
+          "qty": 106,
           "qty_variants": 1
         }
       ]
@@ -7040,7 +7040,7 @@
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
           "product_url": "https://bigidesign.com/products/ti-mini-pen",
-          "qty": 16,
+          "qty": 14,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -8425,7 +8425,7 @@
       "baselined_at": "2026-12-15T00:45:59.650Z",
       "short": "CWT",
       "short_label": "CWT",
-      "changed_at": "2026-12-18T04:17:49.769Z",
+      "changed_at": "2026-12-18T17:18:01.884Z",
       "in_stock": 3,
       "total": 4,
       "items": [
@@ -8433,14 +8433,14 @@
           "name": "Pen Type-A ®",
           "url": "https://cwandt.com/products/pen-type-a",
           "price": {
-            "amount": 197,
+            "amount": 190,
             "currency": "USD"
           },
           "product": "Pen Type-A ®",
           "product_url": "https://cwandt.com/products/pen-type-a",
-          "qty": 11,
-          "qty_variants": 2,
-          "variants_in_stock": 2,
+          "qty": 43,
+          "qty_variants": 4,
+          "variants_in_stock": 4,
           "variants_total": 4
         },
         {
@@ -9015,7 +9015,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-18T15:17:37.432Z",
+      "changed_at": "2026-12-18T17:18:01.884Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9037,7 +9037,7 @@
           "name": "Journeyman Pen - Titanium",
           "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
           "price": {
-            "amount": 426,
+            "amount": 427,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Titanium",
@@ -9135,7 +9135,7 @@
           "name": "Pocket Pen - Black Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-black-steel",
           "price": {
-            "amount": 276,
+            "amount": 277,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Black Steel",
@@ -9149,7 +9149,7 @@
           "name": "Pocket Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/pocket-pen-jet-fuel",
           "price": {
-            "amount": 276,
+            "amount": 277,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Jet Fuel",
@@ -10169,7 +10169,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-18T16:17:56.793Z",
+      "changed_at": "2026-12-18T17:18:01.884Z",
       "in_stock": 14,
       "total": 19,
       "items": [
@@ -10333,7 +10333,7 @@
           "name": "Pulsar Polycarbonate",
           "url": "https://www.namisu.com/products/pulsar-polycarbonate-petrol",
           "price": {
-            "amount": 63,
+            "amount": 64,
             "currency": "GBP"
           },
           "product": "Pulsar Polycarbonate",
