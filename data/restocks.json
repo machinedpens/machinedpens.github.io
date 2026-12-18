@@ -2040,8 +2040,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-18T16:17:56.793Z",
-      "in_stock": 104,
+      "changed_at": "2026-12-18T21:02:51.814Z",
+      "in_stock": 103,
       "total": 179,
       "items": [
         {
@@ -2426,18 +2426,6 @@
           "product": "Brass Bolt",
           "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
           "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Cerakote & Copper Retrakt Limited Releases – Aztec Teal",
-          "url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
-          "price": {
-            "amount": 85,
-            "currency": "USD"
-          },
-          "product": "Cerakote & Copper Retrakt Limited Releases",
-          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -4774,7 +4762,7 @@
           },
           "product": "basik.001 rollerball pen",
           "product_url": "https://everydaykaras.com/products/basik-001-rollerball-pen",
-          "qty": 37,
+          "qty": 36,
           "qty_variants": 1
         },
         {
@@ -4978,7 +4966,7 @@
           },
           "product": "Snow Flurry basik.000 Cerakote Limited Release",
           "product_url": "https://everydaykaras.com/products/snow-flurry-basik-000-cerakote-limited-release",
-          "qty": 13,
+          "qty": 12,
           "qty_variants": 1
         },
         {
@@ -5211,7 +5199,7 @@
           },
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
           "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -5235,7 +5223,7 @@
           },
           "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
           "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 1
         },
         {
@@ -25738,6 +25726,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-69141894955108-20261218T210036",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Cerakote & Copper Retrakt Limited Releases – Aztec Teal",
+      "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+      "detected_at": "2026-12-18T21:00:36.842Z",
+      "price": {
+        "amount": 85,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Cerakote & Copper Retrakt Limited Releases"
+    },
     {
       "id": "soldout-og-brad-53745484005669-20261218T203046",
       "type": "sold_out",
