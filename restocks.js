@@ -160,7 +160,7 @@
     var price = groupPriceText(g);
     var qtyHtml = '';
     if (typeof hideQty === 'boolean' && !hideQty && g.qtyMissing === false && typeof g.qty === 'number' && g.qty > 0) {
-      var qtyText = (g.qty > 20 ? '20+' : String(g.qty)) + ' left';
+      var qtyText = String(g.qty) + ' left';
       if (g.qtyVariants > 1) {
         qtyText += ' \u00b7 ' + g.qtyVariants + ' options';
       }
@@ -199,7 +199,7 @@
     if (g.modelListings > 1) meta.push('<span class="sw-opts">' + g.modelListings + ' listings</span>');
     else if (g.count > 1) meta.push('<span class="sw-opts">' + g.count + ' options</span>');
     if (typeof hideQty === 'boolean' && !hideQty && g.qtyMissing === false && typeof g.qty === 'number' && g.qty > 0) {
-      var qtyText = (g.qty > 20 ? '20+' : String(g.qty)) + ' left';
+      var qtyText = String(g.qty) + ' left';
       if (g.qtyVariants > 1) qtyText += ' \u00b7 ' + g.qtyVariants + ' options';
       var titleAttr = g.qtyVariants > 1 ? ' title="Summed across in-stock options"' : '';
       if (g.qtySource === 'cart' && g.qtyAt) {

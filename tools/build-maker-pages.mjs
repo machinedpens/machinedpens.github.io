@@ -473,7 +473,7 @@ function renderStockRow(g, stripName, productHistory = []) {
   if (typeof g.qty === 'number' && g.qty > 0) {
     const cls = g.qty <= 2 ? "sw-qty sw-qty--low" : "sw-qty";
     const title = g.qtyCart ? ' title="Counted via cart"' : "";
-    const text = g.qty > 20 ? "20+ left" : `${g.qty} left`;
+    const text = `${g.qty} left`;
     qtyHtml = ` <span class="${cls}"${title}>${esc(text)}</span>`;
   }
   let histHtml = "";
@@ -618,7 +618,7 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
             if (!snap.hide_qty && typeof g.qty === 'number' && g.qty > 0) {
               const cls = g.qty <= 2 ? "sw-qty sw-qty--low" : "sw-qty";
               const title = g.qtyCart ? ' title="Counted via cart"' : "";
-              const text = g.qty > 20 ? "20+ left" : `${g.qty} left`;
+              const text = `${g.qty} left`;
               qtyHtml = ` <span class="${cls}"${title}>${esc(text)}</span>`;
             }
             let histHtml = "";
