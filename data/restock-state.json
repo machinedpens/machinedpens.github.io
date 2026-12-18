@@ -14934,7 +14934,7 @@
     },
     "machine-era": {
       "baselined_at": "2026-12-10T15:51:45.757Z",
-      "checked_at": "2026-12-18T02:00:36.772Z",
+      "checked_at": "2026-12-18T19:00:23.159Z",
       "products": {
         "2082024260": {
           "name": "Machine Era Pen | Original Brass – Brass",
@@ -14979,7 +14979,7 @@
           "product": "Field Pen Bolt | Draftsman",
           "product_url": "https://www.machine-era.com/products/field-pen-bolt-draftsman-edition",
           "listed_at": "2026-06-11T15:22:49-04:00",
-          "qty": 44,
+          "qty": 43,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.757Z",
           "baseline": true,
@@ -33237,7 +33237,7 @@
     },
     "ti2-design": {
       "baselined_at": "2026-12-12T06:37:42.184Z",
-      "checked_at": "2026-12-18T05:15:41.080Z",
+      "checked_at": "2026-12-18T19:00:36.734Z",
       "products": {
         "53385094758616": {
           "name": "Copper TechLiner Grid Pen -- Hanzō LE (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33252,9 +33252,9 @@
           "listed_at": "2026-12-08T19:04:56-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 1,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "53385092006104": {
           "name": "Copper TechLiner Grid Pen -- Celtic Clover (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33269,9 +33269,9 @@
           "listed_at": "2026-12-08T18:59:36-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 1,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "53385086140632": {
           "name": "Brass TechLiner Grid Pen -- Robot Heart (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33286,9 +33286,9 @@
           "listed_at": "2026-12-08T18:54:19-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 1,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "53385063792856": {
           "name": "Brass TechLiner Grid Pen -- Galaxy LE (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33303,9 +33303,9 @@
           "listed_at": "2026-12-08T18:51:07-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 1,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "53385037447384": {
           "name": "Copper TechLiner Grid Pen -- Checkered Paisley (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33320,9 +33320,9 @@
           "listed_at": "2026-12-08T18:41:33-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 1,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "53384942616792": {
           "name": "Copper TechLiner Grid Pen --  Tech Pirate LE (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33337,9 +33337,9 @@
           "listed_at": "2026-12-08T18:32:14-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 2,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "53384831697112": {
           "name": "Brass TechLiner Grid Pen --  Tech Pirate LE (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33354,9 +33354,9 @@
           "listed_at": "2026-12-08T18:29:36-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 2,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "53316727636184": {
           "name": "Copper TechLiner Grid Pen --  Tech Pirate LE (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -33371,9 +33371,9 @@
           "listed_at": "2026-12-04T06:57:19-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 4,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "53122830729432": {
           "name": "Titanium TechLiner Grid Pen --  Hawaiian Skulls (iwi po'o) (Blue/Bronze Ano) – Shorty 5.0\" (Pilot G2)",
@@ -33388,9 +33388,9 @@
           "listed_at": "2026-11-19T14:04:24-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 5,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "53093915230424": {
           "name": "Titanium TechLiner Grid Pen --  Mech Operator LE (Tumbled) – Shorty 5.0\" (Pilot G2)",
@@ -33405,9 +33405,9 @@
           "listed_at": "2026-11-17T15:05:03-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 8,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "53093895962840": {
           "name": "Titanium TechLiner Grid Pen --  Hawaiian Skulls (iwi po'o) (Rainbow Ano) – Shorty 5.0\" (Pilot G2)",
@@ -33436,9 +33436,9 @@
           "listed_at": "2026-11-11T17:34:09-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 8,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "52963616719064": {
           "name": "Titanium TechLiner Grid Pen --  Mech Operator LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33453,9 +33453,9 @@
           "listed_at": "2026-11-11T17:29:17-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 10,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "52963557572824": {
           "name": "Titanium TechLiner Grid Pen --  Mech Operator LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
@@ -33470,9 +33470,9 @@
           "listed_at": "2026-11-11T17:25:46-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 4,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "52963523166424": {
           "name": "Brass TechLiner Grid Pen --  Tech Pirate LE (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -33487,9 +33487,9 @@
           "listed_at": "2026-11-11T17:19:39-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 5,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "52725895037144": {
           "name": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Tumbled) – Shorty 5.0\" (Pilot G2)",
@@ -33504,9 +33504,9 @@
           "listed_at": "2026-10-20T14:41:13-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 3,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "52717437681880": {
           "name": "Brass TechLiner Die Cap Pen -- (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -33521,9 +33521,9 @@
           "listed_at": "2026-10-19T14:35:50-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 7,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "52717437714648": {
           "name": "Brass TechLiner Die Cap Pen -- (Acid Washed) – Regular 5.75\" (Pilot G2)",
@@ -33538,9 +33538,9 @@
           "listed_at": "2026-10-19T14:35:50-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 2,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "52308664287448": {
           "name": "Titanium TechLiner Grid Pen -- Hanzō LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33555,9 +33555,9 @@
           "listed_at": "2026-08-26T16:22:53-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 3,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "51744950419672": {
           "name": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
@@ -33572,9 +33572,9 @@
           "listed_at": "2026-05-29T16:10:43-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 3,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "51652243816664": {
           "name": "Titanium TechLiner Grid Pen --  Galaga LE (Ethereal) – Shorty 5.0\" (Pilot G2)",
@@ -33589,9 +33589,9 @@
           "listed_at": "2026-07-09T17:53:06-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 2,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "51652182835416": {
           "name": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33620,9 +33620,9 @@
           "listed_at": "2026-04-22T16:18:06-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 1,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "51481984008408": {
           "name": "Titanium TechLiner Grid Pen -- Ladetta (Blue / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33637,9 +33637,9 @@
           "listed_at": "2026-03-17T15:38:39-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 5,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "51481968672984": {
           "name": "Titanium TechLiner Grid Pen -- Ladetta (Blue / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
@@ -33654,9 +33654,9 @@
           "listed_at": "2026-03-17T15:34:01-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 4,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "51100417196248": {
           "name": "Titanium TechLiner Grid Pen --  Galaga LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33671,9 +33671,9 @@
           "listed_at": "2025-11-21T12:50:53-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 2,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "51038478794968": {
           "name": "Titanium TechLiner Grid Pen --  Galaga LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
@@ -33688,9 +33688,9 @@
           "listed_at": "2025-11-07T17:13:59-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 10,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50991690449112": {
           "name": "Titanium TechLiner Grid Pen --  Galaga LE (Tumbled) – Shorty 5.0\" (Pilot G2)",
@@ -33705,9 +33705,9 @@
           "listed_at": "2025-10-27T12:14:08-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 12,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50797515112664": {
           "name": "Titanium TechLiner Grid Pen -- Galaxy LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33736,9 +33736,9 @@
           "listed_at": "2025-09-04T16:27:13-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 6,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50797503938776": {
           "name": "Copper TechLiner Grid Pen -- Galaxy LE (Acid Washed / Burnished) – Shorty 5.0\" (Pilot G2)",
@@ -33753,9 +33753,9 @@
           "listed_at": "2025-09-04T16:27:20-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 9,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50712623284440": {
           "name": "Titanium TechLiner Grid Pen -- Hanzō LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
@@ -33770,9 +33770,9 @@
           "listed_at": "2025-08-06T15:39:50-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 3,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50622107123928": {
           "name": "Titanium TechLiner Grid Pen -- Sakura LE (Gold / Violet Ano) – Shorty 5.0\" (Pilot G2)",
@@ -33787,9 +33787,9 @@
           "listed_at": "2025-07-15T11:10:36-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 32,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50610643828952": {
           "name": "Brass TechLiner Grid Pen -- Sakura (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -33804,9 +33804,9 @@
           "listed_at": "2025-07-15T11:10:29-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 5,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50610605261016": {
           "name": "Copper TechLiner Grid Pen -- Sakura (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -33821,9 +33821,9 @@
           "listed_at": "2025-07-15T11:10:33-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 7,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50607600435416": {
           "name": "Titanium TechLiner Grid Pen -- Sakura LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
@@ -33838,9 +33838,9 @@
           "listed_at": "2025-07-15T11:10:40-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 21,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50423323885784": {
           "name": "Brass TechLiner Grid Pen -- Checkered Paisley (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -33855,9 +33855,9 @@
           "listed_at": "2025-05-22T08:52:25-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 4,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50379859198168": {
           "name": "Titanium TechLiner Grid Pen -- Robot Heart (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -33872,9 +33872,9 @@
           "listed_at": "2025-04-24T16:48:21-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 7,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50377431744728": {
           "name": "Brass TechLiner Grid Pen -- Robot Heart (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -33889,9 +33889,9 @@
           "listed_at": "2025-04-24T16:48:21-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 4,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50377423716568": {
           "name": "Brass TechLiner Grid Pen -- Inverse Robot Heart (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -33906,9 +33906,9 @@
           "listed_at": "2025-04-24T16:48:21-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 6,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "44801371013336": {
           "name": "Titanium TechLiner Grid Pen -- (Space Gray) – Regular 5.75\" (Pilot G2)",
@@ -33923,9 +33923,9 @@
           "listed_at": "2024-04-22T13:33:28-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 6,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "44801371046104": {
           "name": "Titanium TechLiner Grid Pen -- (Space Gray) – Shorty 5.0\" (Pilot G2)",
@@ -33940,9 +33940,9 @@
           "listed_at": "2024-04-22T13:33:28-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 1,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50521424101592": {
           "name": "Titanium TechLiner Grid Pen -- (Space Gray) – Super Shorty 4.0\" (Pilot G2 Mini)",
@@ -33971,9 +33971,9 @@
           "listed_at": "2022-05-06T12:22:56-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 2,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "42827202298072": {
           "name": "Titanium TechLiner Grid Pen -- (Burnished) – Shorty 5.0\" (Pilot G2)",
@@ -34002,9 +34002,9 @@
           "listed_at": "2022-05-06T12:22:56-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 3,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "42537422192856": {
           "name": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze) – Regular 5.75\" (Pilot G2)",
@@ -34019,9 +34019,9 @@
           "listed_at": "2022-03-31T20:34:00-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 12,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "42537422258392": {
           "name": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze) – Shorty 5.0\" (Pilot G2)",
@@ -34036,9 +34036,9 @@
           "listed_at": "2022-03-31T20:34:00-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 5,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "43807714902232": {
           "name": "TechLiner Grid -- Brass (Acid Washed) – Regular 5.75\" (Pilot G2)",
@@ -34067,9 +34067,9 @@
           "listed_at": "2022-03-31T20:34:09-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 12,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "43675908374744": {
           "name": "TechLiner Grid -- Brass (Acid Washed) – Super Shorty 4.0\" (Pilot G2 Mini)",
@@ -34112,9 +34112,9 @@
           "listed_at": "2022-03-31T20:34:14-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
+          "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 5,
-          "qty_cart_status": "ok",
-          "qty_cart_at": "2026-12-18T18:51:00.000Z"
+          "qty_cart_status": "ok"
         },
         "50409991635160": {
           "name": "TechLiner Grid -- Copper (Acid Washed) – Super Shorty 4.0\" (Pilot G2 Mini)",
