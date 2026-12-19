@@ -4899,7 +4899,7 @@
           },
           "product": "COMPAKT.001 ballpoint pen",
           "product_url": "https://everydaykaras.com/products/cmpkt_001_alum",
-          "qty": 5,
+          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -14720,7 +14720,9 @@
           "product": "Custom Knife Factory Tool Pen BULAVVA-2 Blue Ano Titanium w/ Carbon Fiber & Wiha Bits",
           "product_url": "https://ncblade.com/products/custom-knife-factory-tool-pen-bulavva-2-blue-ano-titanium-w-carfbon-fiber",
           "maker": null,
-          "brand": "Custom Knife Factory"
+          "brand": "Custom Knife Factory",
+          "qty": 17,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Ace Short Titanium Pen",
@@ -14958,7 +14960,9 @@
           "product": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Satin Ti Lever & Bronze Polished Ti Hardware",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-titanium-w-bronze-satin-ti-lever-bronze-polished-ti-hardware",
           "maker": null,
-          "brand": "Marfione Custom Knives"
+          "brand": "Marfione Custom Knives",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Ti Lever & Copper Accents",
@@ -17153,7 +17157,9 @@
           },
           "product": "Fellhoelter Tibolt Full Wilson Engraved Pen Tumbled",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-wilson-engraved-pen-tumbled",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter Tibolt G2 Engraved Full Pentagram Pen",
@@ -17818,7 +17824,9 @@
           },
           "product": "Tactile Turn Standard DLC Titanium Clip Action Pen",
           "product_url": "https://www.knifejoy.com/products/tactile-turn-standard-dlc-titanium-clip-action-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Standard Machined Titanium Switch Pen",
@@ -25219,7 +25227,9 @@
           },
           "product": "Tactile Turn Bolt Action Pen, Tonal Forest Cerakoted Titanium, Short Size 5.1\"",
           "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-tonal-forest-cerakoted-titanium-short-size-5-1/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Pen, Tonal Forest Cerakoted Titanium, Standard Size 5.6\"",
@@ -25230,7 +25240,9 @@
           },
           "product": "Tactile Turn Bolt Action Pen, Tonal Forest Cerakoted Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-tonal-forest-cerakoted-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Clip Action Pen, Black DLC Titanium, Short Size 5.1\"",
