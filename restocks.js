@@ -106,6 +106,28 @@
     var out = title.replace(re, '').replace(/^\s+|\s+$/g, '');
     return out.length < 3 ? title : out;
   }
+
+  // Display only: drop the maker's name from a pen title when the maker is already shown as the card headline.
+  // Case-insensitive, whole-word match of the full maker name (words may be separated by spaces or hyphens).
+  // Cleans leftover separators; keeps the original title if fewer than 2 letters/digits would remain.
+  function stripMakerName(title, maker) {
+    var orig = String(title || '');
+    var name = String(maker || '').replace(/^\s+|\s+$/g, '');
+    if (!name) return orig;
+    var core = name.split(/\s+/).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('[\\s\\-]+');
+    var re = new RegExp('(^|[^\\p{L}\\p{N}])(?:by\\s+)?' + core + '(?=$|[^\\p{L}\\p{N}])', 'giu');
+    if (!re.test(orig)) return orig;
+    var s = orig.replace(re, function (m, pre) { return pre; });
+    s = s.replace(/\s+/g, ' ');
+    s = s.replace(/\s+([\-\u2013\u2014:|\/,])\s*[\-\u2013\u2014:|\/,]+\s*/g, ' $1 ');
+    s = s.replace(/\s+[\-\u2013\u2014:|\/,]\s+(?=[x\u00d7]\s)/gi, ' ');
+    s = s.replace(/^[\s\-\u2013\u2014:|\/,]+/, '').replace(/[\s\-\u2013\u2014:|\/,]+$/g, '');
+    s = s.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (/^(?:x|\u00d7)\s+/i.test(s) && !/^(?:x|\u00d7)\s+/i.test(orig.replace(/^\s+/, ''))) s = s.replace(/^(?:x|\u00d7)\s+/i, '');
+    if (s.replace(/[^\p{L}\p{N}]/gu, '').length < 2) return orig;
+    return s;
+  }
+
   // Compare numbers ascending (dir 1) or descending (dir -1); null (no price) always sorts last.
   function cmpNullLast(a, b, dir) {
     if (a === null && b === null) return 0;
@@ -213,17 +235,24 @@
       if (line) meta.push('<span class="sw-hist">' + escapeHtml(line) + '</span>');
     }
     var makerHtml = '';
+    var displayName = g.product;
+    var headlineMaker = '';
     if (stripName) {
       makerHtml = '<span class="pen-card-maker">' + escapeHtml(stripName) + '</span>';
+      headlineMaker = stripName;
     } else if (g.brand) {
       makerHtml = '<span class="pen-card-maker">' + escapeHtml(g.brand) + '</span>';
     } else if (shop && (makersMap[shop] || (data && data.watch && data.watch.some(function (w) { return w.id === watchId && w.maker_slug === shop; })))) {
       makerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(shop.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(shop)) + '</a>';
+      headlineMaker = makerDisplayName(shop);
+    }
+    if (headlineMaker) {
+      displayName = stripMakerName(g.product, headlineMaker);
     }
     return PC.html({
       state: 'in',
       cls: 'restock-item',
-      name: g.product,
+      name: displayName,
       url: g.url,
       nameClass: 'restock-link',
       nameAttrs: ' title="' + escapeHtml(g.product) + '" data-shop="' + escapeHtml(shop || '') + '" data-product="' + escapeHtml(g.product) + '"',
@@ -1208,10 +1237,14 @@
     var rw = !g.maker_slug ? retailerWatch(g.watch_id) : null;
     var meta = [];
     var makerHtml = '';
+    var displayName = g.title;
     if (!opts.hideMaker && mk) {
       makerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(mk)) + '</a>';
+      displayName = stripMakerName(g.title, makerDisplayName(mk));
     } else if (!opts.hideMaker && rw) {
       makerHtml = '<a class="pen-card-maker" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>';
+    } else if (opts.hideMaker && mk) {
+      displayName = stripMakerName(g.title, makerDisplayName(mk));
     }
     if (rw && mk) {
       meta.push('<a class="sw-at" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '">@ ' + escapeHtml(rw.label) + '</a>');
@@ -1253,7 +1286,7 @@
     return PC.html({
       state: out ? 'out' : 'in',
       cls: (g.kind === 'sold' ? 'is-sold' : '') + (gone ? ' is-gone' : ''),
-      name: g.title,
+      name: displayName,
       url: g.url,
       nameClass: 'sw-name',
       nameAttrs: ' data-shop="' + escapeHtml(shopSlugFor(g)) + '" data-product="' + escapeHtml(g.title || '') + '"',
@@ -1340,7 +1373,32 @@
           var label = parts.join(' \u00b7 ');
           var deckClass = topIsOut ? 'sw-deck-out' : 'sw-deck-in';
           var countClass = n === 1 ? 'sw-deck-1' : 'sw-deck-2';
-          html += '<li class="sw-more-li sw-deck ' + deckClass + ' ' + countClass + '"><details class="sw-maker-more sw-deck-details"><summary><span class="sw-deck-label">' + label + '</span><span class="sw-deck-hide">Hide ' + n + ' more</span><span class="sw-deck-chev" aria-hidden="true"></span></summary><ul class="' + ulCls + '">';
+
+          // Edge color classes based on hidden cards' colors
+          var hiddenGreen = counts.new + counts.back;
+          var hiddenRed = counts.sold;
+          var edge1Class = '', edge2Class = '';
+          if (n === 1) {
+            edge1Class = hiddenRed > 0 ? 'sw-edge1-out' : 'sw-edge1-in';
+          } else {
+            if (hiddenGreen > 0 && hiddenRed === 0) {
+              edge1Class = 'sw-edge1-in';
+              edge2Class = 'sw-edge2-in';
+            } else if (hiddenRed > 0 && hiddenGreen === 0) {
+              edge1Class = 'sw-edge1-out';
+              edge2Class = 'sw-edge2-out';
+            } else {
+              if (topIsOut) {
+                edge1Class = 'sw-edge1-out';
+                edge2Class = 'sw-edge2-in';
+              } else {
+                edge1Class = 'sw-edge1-in';
+                edge2Class = 'sw-edge2-out';
+              }
+            }
+          }
+          var edgeClasses = edge1Class + (edge2Class ? ' ' + edge2Class : '');
+          html += '<li class="sw-more-li sw-deck ' + deckClass + ' ' + countClass + ' ' + edgeClasses + '"><details class="sw-maker-more sw-deck-details"><summary><span class="sw-deck-label">' + label + '</span><span class="sw-deck-hide">Hide ' + n + ' more</span><span class="sw-deck-chev" aria-hidden="true"></span></summary><ul class="' + ulCls + '">';
           for (var i = 1; i < bucket.length; i++) {
             html += row(bucket[i], Object.assign({}, opts, { hideMaker: true }));
           }
