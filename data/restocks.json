@@ -1370,7 +1370,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-titanium",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1
         },
         {
@@ -1406,7 +1406,7 @@
           },
           "product": "BilletSPIN Fusion - Parker Zirc/Titanium (Forward Balance Point)",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance-parker",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1
         }
       ]
@@ -5216,7 +5216,7 @@
           },
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
           "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -14673,7 +14673,9 @@
           },
           "product": "Borka Ti2Design BoltLiner Grid Skulls Burnished Regular 5.1\" Pen",
           "product_url": "https://ncblade.com/products/borka-ti2design-boltliner-grid-skulls-burnished-regular-5-1-pen",
-          "maker": "ti2-design"
+          "maker": "ti2-design",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Borka Ti2Design TechLiner Grid Skulls Burnished w/ Red Skulls Regular 5.1\" Pen",
@@ -14697,7 +14699,9 @@
           },
           "product": "Borka Ti2Design TechLiner Grid Skulls Copper 5\" Pen",
           "product_url": "https://ncblade.com/products/borka-ti2design-techliner-grid-skulls-copper-5-pen",
-          "maker": "ti2-design"
+          "maker": "ti2-design",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Chaves Big Idea Design Fountain Titanium Pen",
@@ -15490,7 +15494,9 @@
           },
           "product": "Tactile Turn Titanium Ember Seasonal Release Bolt Action Pen Short (5.3”)",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-ember-seasonal-release-side-click-pen-short-5-3",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Ember Seasonal Release Mini Bolt Action Pen (4.4\")",
@@ -25453,7 +25459,9 @@
           },
           "product": "Tactile Turn Slim Bolt Action Pen, Stonewashed Titanium, Short Size 5.1\"",
           "product_url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-stonewashed-titanium-short-size-5-1/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Slim Bolt Action Pen, Stonewashed Titanium, Standard Size 5.6\"",
@@ -25464,7 +25472,9 @@
           },
           "product": "Tactile Turn Slim Bolt Action Pen, Stonewashed Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-stonewashed-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Switch Pen, Black DLC Titanium, Short Size 5.1\"",
