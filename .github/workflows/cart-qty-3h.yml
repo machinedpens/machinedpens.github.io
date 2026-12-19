@@ -1,0 +1,47 @@
+name: Cart stock counts (3h)
+
+# Probes Shopify cart limits every 3 hours for in-stock listings on eligible
+# shops that do not publish native stock counts. Separate from the 15-minute
+# restock check and the 1-minute fast checker.
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restocks
+  cancel-in-progress: false
+
+jobs:
+  cart-qty:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Probe cart stock counts
+        run: node tools/cart-qty-3h.mjs
+
+      - name: Rebuild maker pages
+        run: node tools/build-maker-pages.mjs
+
+      - name: Commit and push if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Cart qty 3h: update stock counts"
+            git pull --rebase -q && git push || { sleep 10; git pull --rebase -q && git push; }
+          else
+            echo "No changes."
+          fi

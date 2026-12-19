@@ -1388,7 +1388,8 @@ async function main() {
     state[watchId] = {
       baselined_at: savedWatch.baselined_at,
       checked_at: changed ? checkedAt : savedWatch.checked_at,
-      products: updatedProducts
+      products: updatedProducts,
+      ...(savedWatch.cart_meta ? { cart_meta: savedWatch.cart_meta } : {})
     };
   }
 
