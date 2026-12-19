@@ -6415,8 +6415,8 @@
       "baselined_at": "2026-12-15T01:30:38.806Z",
       "short": "NT",
       "short_label": "NT",
-      "changed_at": "2026-12-17T21:02:21.915Z",
-      "in_stock": 23,
+      "changed_at": "2026-12-19T00:32:50.922Z",
+      "in_stock": 22,
       "total": 41,
       "items": [
         {
@@ -6622,18 +6622,6 @@
           "product_url": "https://nottinghamtactical.com/products/tb360",
           "variants_in_stock": 14,
           "variants_total": 30
-        },
-        {
-          "name": "TiButton® Brass Double Lock",
-          "url": "https://nottinghamtactical.com/products/tibutton-brass-double-lock",
-          "price": {
-            "amount": 270,
-            "currency": "USD"
-          },
-          "product": "TiButton® Brass Double Lock",
-          "product_url": "https://nottinghamtactical.com/products/tibutton-brass-double-lock",
-          "variants_in_stock": 1,
-          "variants_total": 28
         },
         {
           "name": "TiButton® Brass Single Lock",
@@ -10787,9 +10775,9 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-19T00:17:52.911Z",
-      "in_stock": 201,
-      "total": 207,
+      "changed_at": "2026-12-19T00:32:50.922Z",
+      "in_stock": 202,
+      "total": 208,
       "items": [
         {
           "name": "Blackside Customs Pen - Titanium Blasted/Tumbled",
@@ -12076,6 +12064,19 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-anarchy/",
           "maker": "fellhoelter",
           "qty": 5,
+          "qty_variants": 1
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Baby Dragon",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-baby-dragon/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Baby Dragon",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-baby-dragon/",
+          "maker": "fellhoelter",
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -25778,6 +25779,37 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-monkey-edge-49515-20261219T003142",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Baby Dragon",
+      "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-baby-dragon/",
+      "detected_at": "2026-12-19T00:31:42.563Z",
+      "price": {
+        "amount": 250,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Baby Dragon"
+    },
+    {
+      "id": "soldout-nottingham-tactical-p:8179316916512-20261219T003058",
+      "type": "sold_out",
+      "maker_slug": "nottingham-tactical",
+      "watch_id": "nottingham-tactical",
+      "product_name": "TiButton® Brass Double Lock",
+      "product_url": "https://nottinghamtactical.com/products/tibutton-brass-double-lock",
+      "detected_at": "2026-12-19T00:30:58.321Z",
+      "price": {
+        "amount": 170,
+        "currency": "USD"
+      },
+      "source_url": "https://nottinghamtactical.com/collections/pens",
+      "product": "TiButton® Brass Double Lock"
+    },
     {
       "id": "new-monkey-edge-50859-20261219T001638",
       "type": "new",
