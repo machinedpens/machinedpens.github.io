@@ -1991,7 +1991,11 @@
           "product": "Titanium Bolt Action Pen",
           "product_url": "https://tactileturn.com/products/bolt-action-pen",
           "variants_in_stock": 5,
-          "variants_total": 9
+          "variants_total": 9,
+          "qty": 160,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T13:57:18.074Z"
         },
         {
           "name": "Titanium Nitride + DLC Switch Pen",

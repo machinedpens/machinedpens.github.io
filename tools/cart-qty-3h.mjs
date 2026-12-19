@@ -455,12 +455,11 @@ export async function run3hCartPass({
       if (!rec) continue;
       touchedWatchIds.add(entry.watchId);
 
-      let allOk = true;
-      let anyUnbounded = false;
       let anyBlocked = false;
       let anyError = false;
       let sumQty = 0;
       let probedCount = 0;
+      let unboundedCount = 0;
 
       for (const variantId of entry.variantIds) {
         if (Date.now() - startTime > budgetMs) {
@@ -492,7 +491,7 @@ export async function run3hCartPass({
           sumQty += probeResult.qty;
           probedCount++;
         } else if (probeResult.status === 'unbounded') {
-          anyUnbounded = true;
+          unboundedCount++;
         } else if (probeResult.status === 'blocked') {
           anyBlocked = true;
         } else if (probeResult.status === 'error') {
@@ -514,17 +513,23 @@ export async function run3hCartPass({
 
       if (anyBlocked) {
         rec.qty_cart_status = 'blocked';
-      } else if (anyUnbounded) {
-        delete rec.qty_cart;
-        rec.qty_cart_status = 'unbounded';
-        delete rec.cart_pending;
-      } else if (probedCount === entry.variantIds.length && probedCount > 0) {
+      } else if (!anyError && probedCount + unboundedCount === entry.variantIds.length && probedCount > 0) {
         rec.qty_cart = sumQty;
         rec.qty_cart_at = new Date(nowMs).toISOString();
         rec.qty_cart_status = 'ok';
         delete rec.cart_pending;
+        if (unboundedCount > 0) {
+          rec.qty_cart_unbounded = unboundedCount;
+        } else {
+          delete rec.qty_cart_unbounded;
+        }
         const meta = state[entry.watchId].cart_meta || (state[entry.watchId].cart_meta = {});
         meta.blocks = 0;
+      } else if (!anyError && probedCount + unboundedCount === entry.variantIds.length && probedCount === 0 && unboundedCount > 0) {
+        delete rec.qty_cart;
+        delete rec.qty_cart_unbounded;
+        rec.qty_cart_status = 'unbounded';
+        delete rec.cart_pending;
       } else {
         if (typeof rec.qty_cart !== 'number') {
           rec.qty_cart_status = 'incomplete';

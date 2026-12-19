@@ -9177,7 +9177,10 @@
           "variants_total": 9,
           "first_seen": "2026-12-15T01:30:27.652Z",
           "baseline": true,
-          "qty_cart_status": "unbounded"
+          "qty_cart_status": "ok",
+          "qty_cart": 160,
+          "qty_cart_at": "2026-12-19T13:57:18.074Z",
+          "qty_cart_unbounded": 1
         },
         "p:15116856590704": {
           "name": "Copper Bolt Action Pen",

@@ -726,6 +726,193 @@ describe('run3hCartPass', () => {
   });
 });
 
+describe('run3hCartPass collapsed products', () => {
+  const nowMs = Date.now();
+  const baseWatch = (id, overrides = {}) => ({
+    id,
+    check: { method: 'shopify-collection' },
+    url: `https://${id}.com`,
+    cart_qty: { enabled: true, terms_checked: true, max_requests: 6 },
+    collapse_variants: true,
+    ...overrides
+  });
+
+  const baseState = (watchId, products) => ({
+    [watchId]: { products, cart_meta: {} }
+  });
+
+  let fetchMock;
+  let sleepMock;
+  let logMock;
+
+  beforeEach(() => {
+    fetchMock = mock.fn();
+    sleepMock = mock.fn(async () => {});
+    logMock = mock.fn();
+  });
+
+  afterEach(() => {
+    mock.restoreAll();
+  });
+
+  test('partial unbounded: saves sum of bounded variants and records unbounded count', async () => {
+    // Mock products.json for collapsed variants
+    let lastAddedVariantId = null;
+    fetchMock.mock.mockImplementation(async (url, options) => {
+      if (url.includes('/products.json')) {
+        return {
+          status: 200,
+          ok: true,
+          headers: new Map([['content-type', 'application/json']]),
+          json: async () => ({
+            products: [{
+              handle: 'test-product',
+              variants: [
+                { id: 111, available: true },
+                { id: 222, available: true },
+                { id: 333, available: true }
+              ]
+            }]
+          })
+        };
+      }
+      if (url.includes('/robots.txt')) {
+        return {
+          status: 200,
+          ok: true,
+          headers: new Map([['content-type', 'text/plain']]),
+          text: async () => 'User-agent: *\nAllow: /'
+        };
+      }
+      if (url.includes('/cart/add.js')) {
+        const body = JSON.parse(options.body);
+        lastAddedVariantId = body.items[0].id;
+        return { status: 200, ok: true, headers: new Map([['content-type', 'application/json']]), json: async () => ({ items: [{ id: lastAddedVariantId, quantity: 1 }] }) };
+      }
+      if (url.includes('/cart.js')) {
+        // Return quantity based on which variant was last added
+        let qty = 0;
+        if (lastAddedVariantId === 111) qty = 5000; // unbounded
+        else if (lastAddedVariantId === 222) qty = 5; // bounded
+        else if (lastAddedVariantId === 333) qty = 3; // bounded
+        return {
+          status: 200,
+          ok: true,
+          headers: new Map([['content-type', 'application/json']]),
+          json: async () => ({ items: [{ id: lastAddedVariantId, quantity: qty }] })
+        };
+      }
+      if (url.includes('/cart/clear.js')) {
+        return { status: 200, ok: true };
+      }
+      return { status: 404, ok: false };
+    });
+
+    const watches = [baseWatch('tactile-turn', { url: 'https://tactile-turn.com' })];
+    const state = baseState('tactile-turn', {
+      'p:1': {
+        available: true,
+        url: 'https://tactile-turn.com/products/test-product',
+        product_url: 'https://tactile-turn.com/products/test-product'
+      }
+    });
+
+    const result = await run3hCartPass({
+      watches,
+      state,
+      nowMs,
+      fetchImpl: fetchMock,
+      sleep: sleepMock,
+      dryRun: false,
+      checkRobots: true,
+      log: logMock
+    });
+
+    assert.equal(result.done, 3); // 3 variants probed
+    const rec = state['tactile-turn'].products['p:1'];
+    // Sum of bounded variants: 5 + 3 = 8
+    assert.equal(rec.qty_cart, 8);
+    assert.equal(rec.qty_cart_status, 'ok');
+    assert.equal(rec.qty_cart_unbounded, 1); // one unbounded variant
+    assert.ok(rec.qty_cart_at);
+    assert.equal(state['tactile-turn'].cart_meta.blocks, 0);
+  });
+
+  test('all unbounded: qty_cart absent and status unbounded', async () => {
+    let lastAddedVariantId = null;
+    fetchMock.mock.mockImplementation(async (url, options) => {
+      if (url.includes('/products.json')) {
+        return {
+          status: 200,
+          ok: true,
+          headers: new Map([['content-type', 'application/json']]),
+          json: async () => ({
+            products: [{
+              handle: 'test-product',
+              variants: [
+                { id: 111, available: true },
+                { id: 222, available: true }
+              ]
+            }]
+          })
+        };
+      }
+      if (url.includes('/robots.txt')) {
+        return {
+          status: 200,
+          ok: true,
+          headers: new Map([['content-type', 'text/plain']]),
+          text: async () => 'User-agent: *\nAllow: /'
+        };
+      }
+      if (url.includes('/cart/add.js')) {
+        const body = JSON.parse(options.body);
+        lastAddedVariantId = body.items[0].id;
+        return { status: 200, ok: true, headers: new Map([['content-type', 'application/json']]), json: async () => ({ items: [{ id: lastAddedVariantId, quantity: 1 }] }) };
+      }
+      if (url.includes('/cart.js')) {
+        // Both variants unbounded - return 5000
+        return {
+          status: 200,
+          ok: true,
+          headers: new Map([['content-type', 'application/json']]),
+          json: async () => ({ items: [{ id: lastAddedVariantId, quantity: 5000 }] })
+        };
+      }
+      if (url.includes('/cart/clear.js')) {
+        return { status: 200, ok: true };
+      }
+      return { status: 404, ok: false };
+    });
+
+    const watches = [baseWatch('tactile-turn', { url: 'https://tactile-turn.com' })];
+    const state = baseState('tactile-turn', {
+      'p:1': {
+        available: true,
+        url: 'https://tactile-turn.com/products/test-product',
+        product_url: 'https://tactile-turn.com/products/test-product'
+      }
+    });
+
+    const result = await run3hCartPass({
+      watches,
+      state,
+      nowMs,
+      fetchImpl: fetchMock,
+      sleep: sleepMock,
+      dryRun: false,
+      checkRobots: true,
+      log: logMock
+    });
+
+    assert.equal(result.done, 2); // 2 variants probed
+    const rec = state['tactile-turn'].products['p:1'];
+    assert.equal(rec.qty_cart, undefined);
+    assert.equal(rec.qty_cart_unbounded, undefined);
+    assert.equal(rec.qty_cart_status, 'unbounded');
+  });
+});
+
 describe('syncStockNowAndHistory', () => {
   const nowMs = Date.now();
   const baseWatch = (id) => ({
