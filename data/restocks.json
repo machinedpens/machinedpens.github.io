@@ -2040,7 +2040,7 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-18T21:02:51.814Z",
+      "changed_at": "2026-12-19T03:32:56.825Z",
       "in_stock": 103,
       "total": 179,
       "items": [
@@ -3212,7 +3212,7 @@
           "name": "Zombie Blood Splatter Decograph Cerakote Limited Release",
           "url": "https://karaskustoms.com/products/zombie-blood-splatter-decograph-cerakote-limited-release",
           "price": {
-            "amount": 185,
+            "amount": 120,
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Decograph Cerakote Limited Release",
@@ -3224,7 +3224,7 @@
           "name": "Zombie Blood Splatter Dragonskin EDK Cerakote Limited Release",
           "url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-cerakote-edk-limited-release",
           "price": {
-            "amount": 145,
+            "amount": 100,
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Dragonskin EDK Cerakote Limited Release",
@@ -3236,7 +3236,7 @@
           "name": "Zombie Blood Splatter Dragonskin Modal Cerakote Limited Release",
           "url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-modal-cerakote-limited-release",
           "price": {
-            "amount": 155,
+            "amount": 100,
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Dragonskin Modal Cerakote Limited Release",
@@ -3248,7 +3248,7 @@
           "name": "Zombie Blood Splatter Fluted Modal Cerakote Limited Release",
           "url": "https://karaskustoms.com/products/zombie-blood-splatter-fluted-modal-cerakote-limited-release",
           "price": {
-            "amount": 155,
+            "amount": 100,
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Fluted Modal Cerakote Limited Release",
@@ -3260,7 +3260,7 @@
           "name": "Zombie Blood Splatter Mk II Modal Cerakote Limited Release",
           "url": "https://karaskustoms.com/products/zombie-blood-splatter-mk-ii-modal-cerakote-limited-release",
           "price": {
-            "amount": 155,
+            "amount": 100,
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Mk II Modal Cerakote Limited Release",
@@ -3272,7 +3272,7 @@
           "name": "Zombie Blood Splatter Modal Cerakote Limited Release",
           "url": "https://karaskustoms.com/products/zombie-blood-splatter-modal-cerakote-limited-release",
           "price": {
-            "amount": 150,
+            "amount": 100,
             "currency": "USD"
           },
           "product": "Zombie Blood Splatter Modal Cerakote Limited Release",
@@ -7244,7 +7244,7 @@
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
           "product_url": "https://bigidesign.com/products/ti-mini-pen",
-          "qty": 13,
+          "qty": 12,
           "qty_variants": 2,
           "variants_in_stock": 2,
           "variants_total": 5
@@ -9246,7 +9246,7 @@
           },
           "product": "Journeyman Pen - Titanium",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-titanium",
-          "qty": 19,
+          "qty": 18,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -19314,7 +19314,7 @@
           "product_url": "https://www.dlttrading.com/microtech-401-ss-bb-siphon-ii-stainless-steel--bead-blasted-628",
           "maker": null,
           "brand": "Microtech Knives",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
