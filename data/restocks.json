@@ -4460,8 +4460,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-18T13:32:51.790Z",
-      "in_stock": 27,
+      "changed_at": "2026-12-19T14:17:53.410Z",
+      "in_stock": 26,
       "total": 563,
       "items": [
         {
@@ -4661,16 +4661,6 @@
           },
           "product": "PL-777-W: Clickshift™ \"Viking\"",
           "product_url": "https://magnuspens.com/products/pl-777-w-clickshift™-viking"
-        },
-        {
-          "name": "PL-778-W :  Clickshift™ \"Double Hex\"",
-          "url": "https://magnuspens.com/products/pl-778-w-clickshift™-double-hex",
-          "price": {
-            "amount": 247,
-            "currency": "USD"
-          },
-          "product": "PL-778-W :  Clickshift™ \"Double Hex\"",
-          "product_url": "https://magnuspens.com/products/pl-778-w-clickshift™-double-hex"
         },
         {
           "name": "PL-786-W: Bolty - Grip \"Fine Golf\"",
@@ -14906,7 +14896,9 @@
           "product": "Heretic Knives Thoth Pen Turquoise Cel Shade H038-CS-TQ",
           "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-turquoise-cel-shade-h038-cs-tq",
           "maker": null,
-          "brand": "Heretic Knives"
+          "brand": "Heretic Knives",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Heretic Knives Thoth Pen w/ Green Barrel & Titanium H038-GRN",
@@ -15297,7 +15289,9 @@
           },
           "product": "Tactile Turn Anso Pen",
           "product_url": "https://ncblade.com/products/tactile-turn-stonewash-titanium-anso-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bronze Bolt Action Short(5.1”) w/ Titanium Bolt",
@@ -15514,7 +15508,9 @@
           },
           "product": "Tactile Turn Titanium Off Grid Seasonal Release Side Click Pen Standard (5.8”)",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-off-grid-seasonal-release-side-click-pen-standard-5-8",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Roswell Seasonal Release Bolt Action Short (5.1”) Pen",
@@ -17405,7 +17401,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock Blackened Killer Beez Pilot G2 Full-Size Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-blackened-killer-beez-pilot-g2-full-size-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock Full Straight Flute Pilot G2 Full-Size Pen",
@@ -17416,7 +17414,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock Full Straight Flute Pilot G2 Full-Size Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-full-straight-flute-pilot-g2-full-size-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock Parker Blackened and Tumbled Titanium Pen",
@@ -17438,7 +17438,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock Parker Blackened Killer Beez Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-blackened-killer-beez-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock Parker Full Carved Blasted Titanium Pen",
@@ -24644,7 +24646,9 @@
           },
           "product": "Maverick Customs Full Size FU Flipper Universal Pen Frag Pattern Timascus,  Timascus Clip & Flipper",
           "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-frag-pattern-timascus-timascus-clip-flipper/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Full Size FU Flipper Universal Pen Milled Zirconium,  Timascus Clip & Flipper",
@@ -24784,7 +24788,9 @@
           },
           "product": "Maverick Customs Mini FU Flipper Universal Pen Mokume Body With Timascus Clip & Flipper",
           "product_url": "https://pvk.com/maverick-customs-mini-fu-flipper-universal-pen-mokume-body-with-timascus-clip-flipper/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Kyroh Pen 403-TI-DLCTRI DLC Titanium, Tritium Insert",
@@ -25301,7 +25307,9 @@
           },
           "product": "Tactile Turn Tonal Bolt Action Pen Standard Size 5.6\", Terracotta",
           "product_url": "https://pvk.com/tactile-turn-tonal-bolt-action-pen-standard-size-5-6-terracotta/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Ultem Bolt Action Pen Mini Size 4.4\", Blue",
@@ -25974,7 +25982,9 @@
           },
           "product": "Tactile Turn Anso Standard Pen - Brass Handle / Milled Titanium Clip",
           "product_url": "https://northwestknives.com/products/tactile-turn-anso-standard-pen-brass-handle-milled-titanium-clip",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Black)",
@@ -25985,7 +25995,9 @@
           },
           "product": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Black)",
           "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-black",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Red)",
@@ -25996,7 +26008,9 @@
           },
           "product": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Red)",
           "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-red",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Yellow)",
@@ -26218,6 +26232,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-71969917599997-20261219T141538",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-778-W :  Clickshift™ \"Double Hex\"",
+      "product_url": "https://magnuspens.com/products/pl-778-w-clickshift™-double-hex",
+      "detected_at": "2026-12-19T14:15:38.424Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-778-W :  Clickshift™ \"Double Hex\"",
+      "in_stock_since": "2026-12-12T18:14:59.000Z",
+      "sold_out_in_ms": 590439424
+    },
     {
       "id": "soldout-grimsmo-68251030421592-20261219T093050",
       "type": "sold_out",
