@@ -4851,7 +4851,7 @@
           },
           "product": "Boy Wonder COMPAKT.002 ballpoint pen",
           "product_url": "https://everydaykaras.com/products/boy-wonder-compakt-002-ballpoint-pen",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -15593,7 +15593,9 @@
           },
           "product": "Tactile Turn Titanium Sprout Seasonal Release Slim Bolt Action Short (5.1”) Pen",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-bolt-action-short-5-1-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Sprout Seasonal Release Slim Bolt Action Standard (5.6”)",
@@ -15804,7 +15806,9 @@
           },
           "product": "Tuff Writer Retro Click Pen w/ Black Aluminum Barrel Initiator Run",
           "product_url": "https://ncblade.com/products/tuff-writer-retro-click-pen-w-black-aluminum-barrel-initiator-run",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Retro Click Pen w/ Sniper Gray Aluminum Barrel Initiator Run",
@@ -15815,7 +15819,9 @@
           },
           "product": "Tuff Writer Retro Click Pen w/ Sniper Gray Aluminum Barrel Initiator Run",
           "product_url": "https://ncblade.com/products/tuff-writer-retro-click-pen-w-sniper-gray-aluminum-barrel-initiator-run",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 5,
+          "qty_variants": 1
         }
       ]
     },
@@ -17378,7 +17384,9 @@
           },
           "product": "Fellhoelter TiCKler Deluxe with Unique Grooved Cap and Clicker",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tickler-deluxe-with-unique-grooved-cap-and-clicker",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCKler OG Standard",
@@ -17428,7 +17436,9 @@
           },
           "product": "Fellhoelter TiCKler Teardrop Texture",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tickler-teardrop-texture",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Full-Size Mokume / Timascus FU Pen",
@@ -17461,7 +17471,9 @@
           },
           "product": "Nottingham Tactical Custom Cerakote TiButton Right Hand Single Lock Parker Full Size Straight Flute FDE and Black Cerakote",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-custom-cerakote-tibutton-right-hand-single-lock-parker-full-size-straight-flute-fde-and-black-cerakote",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton 360 Right Hand Double Lock Parker Full Size Smoothie",
@@ -25412,7 +25424,9 @@
           },
           "product": "Tactile Turn Switch Pen, Black DLC Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-switch-pen-black-dlc-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Switch Pen, Machined Titanium, Short Size 5.1\"",
@@ -25423,7 +25437,9 @@
           },
           "product": "Tactile Turn Switch Pen, Machined Titanium, Short Size 5.1\"",
           "product_url": "https://pvk.com/tactile-turn-switch-pen-machined-titanium-short-size-5-1/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Switch Pen, Machined Titanium, Standard Size 5.6\"",
@@ -25458,7 +25474,9 @@
           },
           "product": "Tactile Turn Switch Pen, Stonewashed Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-switch-pen-stonewashed-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Tonal Bolt Action Pen Standard Size 5.6\", Terracotta",
