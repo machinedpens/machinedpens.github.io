@@ -25030,7 +25030,9 @@
           "product": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware",
           "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-agtibzcp-mck-antique-green-slab-side-w-bronze-hardware/",
           "maker": null,
-          "brand": "Microtech"
+          "brand": "Microtech",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Siphon II Pen 401-SS-BB Stainless Steel Beadblast",
@@ -25697,7 +25699,9 @@
           },
           "product": "Tactile Turn X Ti2 Design Bolt Action Pen, Green Art Deco Milled Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-green-art-deco-milled-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn/Jens Anso Collaboration Side Click Pen, Brass Hexagonal Body Size 5.3\"",
