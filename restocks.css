@@ -300,3 +300,15 @@ html.alerts-open { overflow: hidden; }
 .sw-stock-chips { margin: 8px 0 2px; }
 .sw-stock-chips[hidden] { display: none; }
 .sw-selling-fast { white-space: nowrap; font-weight: 600; }
+
+/* Top Selling fast headline cards (same look as .sw-fast, green accent) */
+.sw-fast-stack { margin: 10px 0 0; display: grid; grid-template-columns: 1fr; gap: 6px; }
+.sw-fast-stack[hidden] { display: none; }
+.sw-fast-stack .sw-fast { margin: 0; }
+.sw-fast--live { border-left-color: #166534; }
+.sw-fast--live .sw-fast-dur b { color: #166534; }
+:root[data-mode="dark"] .sw-fast--live { border-left-color: #4ade80; }
+:root[data-mode="dark"] .sw-fast--live .sw-fast-dur b { color: #86efac; }
+@media (min-width: 760px) {
+  .sw-fast-stack:has(.sw-fast + .sw-fast) { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}
