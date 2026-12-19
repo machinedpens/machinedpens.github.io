@@ -3412,7 +3412,7 @@
           },
           "product": "Carbon Fiber RFID Blocking Card",
           "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-          "qty": 13,
+          "qty": 11,
           "qty_variants": 1
         },
         {
@@ -3424,7 +3424,7 @@
           },
           "product": "Carbon Fiber RFID Blocking Card",
           "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 1
         },
         {
@@ -3556,7 +3556,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 101,
+          "qty": 100,
           "qty_variants": 1
         }
       ]
@@ -14203,7 +14203,9 @@
           },
           "product": "Chonk Fountain Pen",
           "product_url": "https://recon1.com/products/chonk-fountain-pen-3",
-          "maker": "matthew-martin-makes"
+          "maker": "matthew-martin-makes",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Chonk Fountain Pen",
@@ -14214,7 +14216,9 @@
           },
           "product": "Chonk Fountain Pen",
           "product_url": "https://recon1.com/products/chonk-fountain-pen-2",
-          "maker": "matthew-martin-makes"
+          "maker": "matthew-martin-makes",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Chonk Fountain Pen",
@@ -14225,7 +14229,9 @@
           },
           "product": "Chonk Fountain Pen",
           "product_url": "https://recon1.com/products/chonk-fountain-pen-1",
-          "maker": "matthew-martin-makes"
+          "maker": "matthew-martin-makes",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Chonk Fountain Pen - Titanium - Fade Flamed",
@@ -14918,7 +14924,9 @@
           "product": "Marfione Custom Siphon Pen II Titanium Antique Blue Frag w/ Blue Accents",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-antique-blue-frag-w-blue-accents",
           "maker": null,
-          "brand": "Marfione Custom Knives"
+          "brand": "Marfione Custom Knives",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon Pen II Titanium Antique Blue Slab Side w/ Blue Accents",
@@ -14930,7 +14938,9 @@
           "product": "Marfione Custom Siphon Pen II Titanium Antique Blue Slab Side w/ Blue Accents",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-antique-blue-slab-side-w-blue-accents",
           "maker": null,
-          "brand": "Marfione Custom Knives"
+          "brand": "Marfione Custom Knives",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon Pen II Titanium Galactic Gold Slab Side w/ Brass Cartridge Tube & Blue Accents",
@@ -14956,7 +14966,9 @@
           "product": "Marfione Custom Siphon Pen II Titanium Ice Blue Frag w/ Blue Accents",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-ice-blue-frag-w-blue-accents",
           "maker": null,
-          "brand": "Marfione Custom Knives"
+          "brand": "Marfione Custom Knives",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon Pen II Titanium Ice Blue Frag w/ Blue Stippled Cartridge Tube & Blue Accents",
@@ -16934,7 +16946,9 @@
           },
           "product": "Fellhoelter Tibolt Full Size Standard with Engraved Dots Pen",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-standard-with-engraved-dots-pen",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter Tibolt Full Size Twist Engraved Titanium Pen",
@@ -17333,7 +17347,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock Parker RIP Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-rip-titanium-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock Parker Tumbled YKNOTT Pen",
@@ -17491,7 +17507,9 @@
           },
           "product": "Tactile Turn KnifeJoy Exclusive MINI Size Bolt Action Pen with Bright Red Bolt and Reindeer Brown Cerakote Pen",
           "product_url": "https://www.knifejoy.com/products/tactile-turn-knifejoy-exclusive-mini-size-bolt-action-pen-with-bright-red-bolt-and-reindeer-brown-cerakote-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn KnifeJoy Exclusive Short Size Bolt Action Pen With Bright Red Bolt and Reindeer Brown Cerakote",
@@ -24335,7 +24353,9 @@
           "product": "Enrique Pena Bolt Action Pen, Black Coated Titanium With A Mokuti  Pocket Clip",
           "product_url": "https://pvk.com/enrique-pena-bolt-action-pen-black-coated-titaniu-p/pena-pe37.htm",
           "maker": null,
-          "brand": "Enrique Pena"
+          "brand": "Enrique Pena",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Heretic Knives Modular Pen Thoth Titanium Copper Barrel",
@@ -24562,7 +24582,9 @@
           "product": "Microtech Kyroh Pen 403-TI-DLCTRI DLC Titanium, Tritium Insert",
           "product_url": "https://pvk.com/microtech-kyroh-pen-dlc-titanium-tritium-insert-p/mtkr-403-ti-dlctri.htm",
           "maker": null,
-          "brand": "Microtech"
+          "brand": "Microtech",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware",
@@ -25478,7 +25500,9 @@
           },
           "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - White & Black Distressed Cerakote - Straight Flute with Dots",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-white-black-distressed-cerakote-straight-flute-with-dots",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom TiButton Single Lock Pen #655 - Right Hand - Parker - Zirconium - Full Carved Machined Clip - Oil Slick Finish",
@@ -25502,7 +25526,9 @@
           },
           "product": "Nottingham Tactical Leadslinger 7MM - Old School Standard Tumbled Brass",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-leadslinger-7mm-old-school-standard-tumbled-brass",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - G2 Full Size - Tumbled",
