@@ -3363,7 +3363,7 @@
           },
           "product": "Machine Era Pen | Stainless Steel",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
-          "qty": 11,
+          "qty": 10,
           "qty_variants": 1
         },
         {
@@ -3401,7 +3401,7 @@
           },
           "product": "Carbon Fiber RFID Blocking Card",
           "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-          "qty": 23,
+          "qty": 21,
           "qty_variants": 1
         },
         {
@@ -3413,7 +3413,7 @@
           },
           "product": "Carbon Fiber RFID Blocking Card",
           "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-          "qty": 11,
+          "qty": 10,
           "qty_variants": 1
         },
         {
@@ -3437,7 +3437,7 @@
           },
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
-          "qty": 27,
+          "qty": 26,
           "qty_variants": 1
         },
         {
@@ -3521,7 +3521,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 22,
+          "qty": 21,
           "qty_variants": 1
         },
         {
@@ -21078,8 +21078,8 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-16T16:47:19.026Z",
-      "in_stock": 166,
+      "changed_at": "2026-12-19T02:47:36.351Z",
+      "in_stock": 165,
       "total": 170,
       "items": [
         {
@@ -21592,18 +21592,6 @@
           },
           "product": "Microtech Marfione Custom Siphon II 5.8\" Royal Purple Slab Titanium/Bronze Accents 401-RPTIBZSW",
           "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-royal-purple-slab-titanium-bronze-accents-401-rptibzsw/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II Galactic Gold Titanium 5.8\" Fisher 401-GOTIBR",
-          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-gold-titanium-5-8-fisher-401-gotibr/",
-          "price": {
-            "amount": 430,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II Galactic Gold Titanium 5.8\" Fisher 401-GOTIBR",
-          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-gold-titanium-5-8-fisher-401-gotibr/",
           "maker": null,
           "brand": "Marfione Custom Knives"
         },
@@ -25779,6 +25767,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-eknives-40542-20261219T024654",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Marfione Custom Knives",
+      "watch_id": "eknives",
+      "product_name": "Microtech Marfione Custom Siphon II Galactic Gold Titanium 5.8\" Fisher 401-GOTIBR",
+      "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-gold-titanium-5-8-fisher-401-gotibr/",
+      "detected_at": "2026-12-19T02:46:54.751Z",
+      "price": null,
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Microtech Marfione Custom Siphon II Galactic Gold Titanium 5.8\" Fisher 401-GOTIBR",
+      "in_stock_since": "2026-12-15T23:31:33.030Z",
+      "sold_out_in_ms": 270921721
+    },
     {
       "id": "new-monkey-edge-49515-20261219T003142",
       "type": "new",
