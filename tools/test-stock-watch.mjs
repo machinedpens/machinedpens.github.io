@@ -638,3 +638,39 @@ test('Maker filter: missing makers.json leaves data unchanged', function () {
   const d = { watch: [], stock_now: {}, restocks: [{ maker_slug: 'x' }] };
   assert.equal(f.filterData(d), d);
 });
+
+test('Selling fast top card: maker, title, current qty and left of start qty', function () {
+  const html = sw.sellingFastTopHtml([{ maker: 'Everyday Karas', title: 'Snow Flurry basik.000 Cerakote Limited Release', currQty: 5, startQty: 28, url: 'https://everydaykaras.com/products/snow-flurry' }]);
+  assert.ok(html.indexOf('<a class="sw-fast sw-fast--live" href="https://everydaykaras.com/products/snow-flurry" rel="noopener">') === 0);
+  assert.ok(html.indexOf('<span class="sw-fast-label">Selling fast \u00b7 Everyday Karas</span>') !== -1);
+  assert.ok(html.indexOf('<span class="sw-fast-name">Snow Flurry basik.000 Cerakote Limited Release</span>') !== -1);
+  assert.ok(html.indexOf('<span class="sw-fast-dur"><b>5</b><span>left of 28</span></span>') !== -1);
+});
+
+test('Selling fast top cards: no maker shows plain label, up to 3 cards, empty list renders nothing', function () {
+  const one = sw.sellingFastTopHtml([{ maker: '', title: 'A & B', currQty: 3, startQty: 9, url: '' }]);
+  assert.ok(one.indexOf('<span class="sw-fast-label">Selling fast</span>') !== -1);
+  assert.ok(one.indexOf('href="/stock-watch/"') !== -1);
+  assert.ok(one.indexOf('rel="noopener"') === -1);
+  assert.ok(one.indexOf('A &amp; B') !== -1);
+  const three = sw.sellingFastTopHtml([1, 2, 3].map(function (n) { return { maker: 'M' + n, title: 'T' + n, currQty: n, startQty: 10, url: 'https://x/' + n }; }));
+  assert.equal(three.split('sw-fast--live').length - 1, 3);
+  assert.equal(sw.sellingFastTopHtml([]), '');
+});
+
+test('Selling fast rule: Snow Flurry 28 -> 5 qualifies with startQty 28 and currQty 5', function () {
+  const base = Math.floor(Date.parse('2026-12-18T09:47:00-05:00') / 60000);
+  const pts = [[base, 28, 'h'], [base + 225, 14, 'h'], [base + 301, 13, 'h'], [base + 375, 12, 'h'], [base + 450, 9, 'h'], [base + 600, 7, 'h'], [base + 735, 6, 'h'], [base + 871, 5, 'h']];
+  const info = sw.sellingFastInfo(pts, Date.parse('2026-12-19T00:30:00-05:00'));
+  assert.ok(info);
+  assert.equal(info.startQty, 28);
+  assert.equal(info.currQty, 5);
+  assert.equal(sw.sellingFastInfo([[base, 10, 'h'], [base + 60, 9, 'h']], Date.parse('2026-12-19T00:30:00-05:00')), null);
+});
+
+test('Stock Watch page has the top Selling fast container above the Fastest today headline', function () {
+  const page = fs.readFileSync(new URL('../stock-watch/index.html', import.meta.url), 'utf8');
+  const top = page.indexOf('<div class="sw-fast-stack" id="sw-selling-fast-top" hidden></div>');
+  const head = page.indexOf('id="sw-headline"');
+  assert.ok(top !== -1 && head !== -1 && top < head);
+});

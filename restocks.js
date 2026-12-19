@@ -23,6 +23,7 @@
   var restocksFileMs = null;
   var sellingFast = {};
   var sellingFastOrder = [];
+  var sellingFastCards = [];
   var makerFilter = null;
 
   function loadQtyHistory() {
@@ -137,7 +138,7 @@
     var spike = drop2 >= 3 && qAt > 0 && drop2 / qAt >= 0.30;
     if (!batch && !spike) return null;
     var rate2 = qAt > 0 ? Math.max(0, drop2) / qAt / 2 : 0;
-    return { score: Math.max(pct / Math.max(1, hours), rate2), pct: pct };
+    return { score: Math.max(pct / Math.max(1, hours), rate2), pct: pct, startQty: startQty, currQty: currQty };
   }
 
   function sellingFastKey(watchId, product) { return watchId + '\n' + product; }
@@ -146,6 +147,7 @@
   function computeSellingFast() {
     sellingFast = {};
     sellingFastOrder = [];
+    sellingFastCards = [];
     if (!stockDataFresh() || !qtyHistory || !data || !data.stock_now) return;
     var nowMs = Date.now();
     var found = [];
@@ -163,13 +165,29 @@
         seen[product] = true;
         if (!hist[product]) return;
         var info = sellingFastInfo(hist[product], nowMs);
-        if (info) found.push({ key: sellingFastKey(wid, product), score: info.score });
+        if (info) {
+          var watchRow = (data.watch || []).filter(function (w) { return w.id === wid; })[0] || null;
+          var mk = item.maker || item.brand || '';
+          if (!mk && watchRow && watchRow.maker_slug && !isRetailerRow(watchRow)) mk = watchRow.maker_slug;
+          if (!mk && snap.maker_slug && !snap.retailer) mk = snap.maker_slug;
+          var makerName = mk ? makerDisplayName(mk) : '';
+          found.push({
+            key: sellingFastKey(wid, product),
+            score: info.score,
+            currQty: info.currQty,
+            startQty: info.startQty,
+            maker: makerName,
+            title: makerName ? stripMakerName(product, makerName) : product,
+            url: item.product_url || item.url || ''
+          });
+        }
       });
     });
     found.sort(function (a, b) { return b.score - a.score; });
     found.slice(0, 3).forEach(function (f, idx) {
       sellingFast[f.key] = idx;
       sellingFastOrder.push(f.key);
+      sellingFastCards.push(f);
     });
   }
 
@@ -1255,6 +1273,30 @@
     el.hidden = false;
   }
 
+  // HTML for the top Selling fast headline cards (pure; exported for tests).
+  function sellingFastTopHtml(cards) {
+    return (cards || []).map(function (c) {
+      var href = c.url || '/stock-watch/';
+      return '<a class="sw-fast sw-fast--live" href="' + escapeHtml(href) + '"' + (/^https?:/.test(href) ? ' rel="noopener"' : '') + '>' +
+        '<span class="sw-fast-text"><span class="sw-fast-label">Selling fast' + (c.maker ? ' \u00b7 ' + escapeHtml(c.maker) : '') + '</span>' +
+        '<span class="sw-fast-name">' + escapeHtml(c.title) + '</span></span>' +
+        '<span class="sw-fast-dur"><b>' + escapeHtml(String(c.currQty)) + '</b><span>left of ' + escapeHtml(String(c.startQty)) + '</span></span>' +
+        '</a>';
+    }).join('');
+  }
+
+  function renderSellingFastTop() {
+    var host = document.getElementById('sw-selling-fast-top');
+    if (!host) return;
+    if (!sellingFastCards.length) {
+      host.innerHTML = '';
+      host.hidden = true;
+      return;
+    }
+    host.innerHTML = sellingFastTopHtml(sellingFastCards);
+    host.hidden = false;
+  }
+
   function tagHtml(g, preorder) {
     if (g.kind === 'new') {
       return '<span class="sw-tag sw-tag-new">' + escapeHtml('\u2726 New' + (preorder ? ' on preorder' : '')) + '</span>';
@@ -1639,6 +1681,8 @@
       cardRowHtml: cardRowHtml,
       formatDuration: formatDuration,
       escapeHtml: escapeHtml,
+      sellingFastTopHtml: sellingFastTopHtml,
+      sellingFastInfo: sellingFastInfo,
       _setState: function (d, mm) { data = d; makersMap = mm || {}; }
     };
     return;
@@ -1991,6 +2035,8 @@
       updateFastChip();
     }
     renderHeadline(groups.sold);
+    computeSellingFast();
+    renderSellingFastTop();
     setTab(swTab, false);
   }
 
