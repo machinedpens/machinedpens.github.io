@@ -14236,7 +14236,9 @@
           },
           "product": "Chonk Fountain Pen - Titanium - Fade Flamed",
           "product_url": "https://recon1.com/products/chonk-fountain-pen-titanium-fade-flamed",
-          "maker": "matthew-martin-makes"
+          "maker": "matthew-martin-makes",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Cptn Axel Full Size TiBolt Pen - CrystalTi - Steel Flame Bronze Hard Hannya Pocket Clip - Fap Cap",
@@ -14427,7 +14429,9 @@
           },
           "product": "Full Size TiCkler Pen - Titanium Plain",
           "product_url": "https://recon1.com/products/full-size-ticlicker-pen-titanium-plain",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Full Size TiCkler Pen - Titanium Stonewashed W/ Grip Rings",
@@ -14497,7 +14501,9 @@
           },
           "product": "OG1 Fountain Pen #263",
           "product_url": "https://recon1.com/products/og1-fountain-pen-263",
-          "maker": "matthew-martin-makes"
+          "maker": "matthew-martin-makes",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Shonk Fountain Pen",
@@ -14858,7 +14864,9 @@
           "product": "Marfione Custom Siphon Pen II Antique Green Frag Titanium w/ Bronze Ti Lever & Copper Accents",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-frag-titanium-w-bronze-ti-lever-copper-accents",
           "maker": null,
-          "brand": "Marfione Custom Knives"
+          "brand": "Marfione Custom Knives",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Satin Ti Lever & Bronze Polished Ti Hardware",
@@ -14882,7 +14890,9 @@
           "product": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Ti Lever & Copper Accents",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-titanium-w-bronze-ti-lever-copper-accents",
           "maker": null,
-          "brand": "Marfione Custom Knives"
+          "brand": "Marfione Custom Knives",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon Pen II Naval Brass w/ Stonewash Copper Lever & Tube",
@@ -14986,7 +14996,9 @@
           "product": "Marfione Custom Siphon Pen II Titanium Purple Haze Frag w/ Purple Accents",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-purple-haze-frag-w-purple-accents",
           "maker": null,
-          "brand": "Marfione Custom Knives"
+          "brand": "Marfione Custom Knives",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon Pen II Titanium Purple Haze Slab Side w/ Purple Stippled Cartridge Tube & Purple Accents",
@@ -17025,7 +17037,9 @@
           },
           "product": "Fellhoelter TiBolt Tiny Pen Anarchy Full Engraved TinyBolt",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-anarchy-full-engraved-tinybolt",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Tiny Pen Copper Anarchy Full Engraved TinyBolt",
@@ -17137,7 +17151,9 @@
           },
           "product": "Fellhoelter TiCKler Deluxe",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tickler-deluxe",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCKler Deluxe with Unique Grooved Cap and Clicker",
@@ -17394,7 +17410,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock YKNOTT Pilot Tumbled G2 Full-Size Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-yknot-pilot-g2-full-size-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Single Lock G2 Full Size Marksman Midnight Bronze and Black Cerakote",
@@ -24624,7 +24642,9 @@
           "product": "Microtech Siphon II Pen 401-SS-SW Stainless Steel Stonewash",
           "product_url": "https://pvk.com/microtech-siphon-ii-ss-stonewash-p/mmt-401-ss-sw.htm",
           "maker": null,
-          "brand": "Microtech"
+          "brand": "Microtech",
+          "qty": 41,
+          "qty_variants": 1
         },
         {
           "name": "TACTICAL GEEK Tactuator 12 Pen",
@@ -25165,7 +25185,9 @@
           "product": "TPX22 Titanium Tactical Pen",
           "product_url": "https://pvk.com/tpx22-titanium-tactical-pen-p/ma-tpx22.htm",
           "maker": null,
-          "brand": "MecArmy Gear"
+          "brand": "MecArmy Gear",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "TPX33 Titanium Tactical Pen",
@@ -25177,7 +25199,9 @@
           "product": "TPX33 Titanium Tactical Pen",
           "product_url": "https://pvk.com/tpx33-titanium-tactical-pen-p/ma-tpx33.htm",
           "maker": null,
-          "brand": "MecArmy Gear"
+          "brand": "MecArmy Gear",
+          "qty": 10,
+          "qty_variants": 1
         }
       ]
     },
@@ -25428,7 +25452,9 @@
           },
           "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Green & Black Distressed Cerakote",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-rip-green-black-distressed-cerakote",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Standard Midnight Bronze & Black Cerakote",
@@ -25439,7 +25465,9 @@
           },
           "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Standard Midnight Bronze & Black Cerakote",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-standard-midnight-bronze-black-cerakote",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - White & Black Distressed Cerakote - Straight Flute with Dots",
