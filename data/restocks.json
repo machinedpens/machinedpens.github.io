@@ -14872,7 +14872,9 @@
           "product": "Heretic Knives Thoth Pen",
           "product_url": "https://ncblade.com/products/coming-soon-heretic-thoth-pen",
           "maker": null,
-          "brand": "Heretic Knives"
+          "brand": "Heretic Knives",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Heretic Knives Thoth Pen Miami Vice Cel Shade H038-CS-MV",
@@ -15346,7 +15348,9 @@
           },
           "product": "Tactile Turn Bronze Bolt Action Short(5.1”) w/ Titanium Bolt",
           "product_url": "https://ncblade.com/products/tactile-turn-bronze-bolt-action-short5-1-w-titanium-bolt",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bronze Side Click Pen Short (5.3”)",
@@ -15370,7 +15374,9 @@
           },
           "product": "Tactile Turn Bronze Slim Bolt Action Standard (5.6”) w/ Titanium Bolt",
           "product_url": "https://ncblade.com/products/tactile-turn-bronze-slim-bolt-action-standard-5-6-w-titanium-bolt",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Copper Side Click Pen Standard (5.8”) 10-SC1-TTM-TTM",
@@ -25260,7 +25266,9 @@
           },
           "product": "Tactile Turn Bolt Action Pen, Black DLC Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-black-dlc-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Pen, Machined Titanium, Standard Size 5.6\"",
@@ -25282,7 +25290,9 @@
           },
           "product": "Tactile Turn Bolt Action Pen, Stonewashed Titanium, Short Size 5.1\"",
           "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-stonewashed-titanium-short-size-5-1-mnpr/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Pen, Stonewashed Titanium, Standard Size 5.6\"",
@@ -25293,7 +25303,9 @@
           },
           "product": "Tactile Turn Bolt Action Pen, Stonewashed Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-stonewashed-titanium-standard-size-5-6-4chh/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Pen, Tonal Amethyst Cerakoted Titanium, Short Size 5.1\"",
