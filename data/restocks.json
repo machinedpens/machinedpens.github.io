@@ -3401,7 +3401,7 @@
           },
           "product": "Carbon Fiber RFID Blocking Card",
           "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-          "qty": 17,
+          "qty": 15,
           "qty_variants": 1
         },
         {
@@ -3413,7 +3413,7 @@
           },
           "product": "Carbon Fiber RFID Blocking Card",
           "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1
         },
         {
@@ -3521,7 +3521,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 18,
+          "qty": 17,
           "qty_variants": 1
         },
         {
@@ -17491,8 +17491,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-18T20:18:01.897Z",
-      "in_stock": 282,
+      "changed_at": "2026-12-19T08:03:09.440Z",
+      "in_stock": 281,
       "total": 520,
       "items": [
         {
@@ -18231,19 +18231,6 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-green-g-10-618",
           "maker": "fellhoelter",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Fellhoelter TiBolt Pen - Full Size - Laserwork Captain Axel Custom - 006",
-          "url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-laserwork-captain-axel-custom-006-618",
-          "price": {
-            "amount": 300,
-            "currency": "USD"
-          },
-          "product": "Fellhoelter TiBolt Pen - Full Size - Laserwork Captain Axel Custom - 006",
-          "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-laserwork-captain-axel-custom-006-618",
-          "maker": "fellhoelter",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -25756,6 +25743,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-dlttrading-178050-20261219T080207",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "dlttrading",
+      "product_name": "Fellhoelter TiBolt Pen - Full Size - Laserwork Captain Axel Custom - 006",
+      "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-laserwork-captain-axel-custom-006-618",
+      "detected_at": "2026-12-19T08:02:07.846Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Fellhoelter TiBolt Pen - Full Size - Laserwork Captain Axel Custom - 006"
+    },
     {
       "id": "soldout-bladeandbeam-68161039040808-20261219T064627",
       "type": "sold_out",
