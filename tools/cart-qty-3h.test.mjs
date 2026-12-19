@@ -290,6 +290,34 @@ describe('classifyWatchFor3hCart', () => {
     assert.equal(result.reason, 'never-cart');
   });
 
+  test('excludes penchetta via NEVER_CART_3H', () => {
+    const watch = { ...baseWatch, id: 'penchetta' };
+    const state = {
+      'penchetta': {
+        products: {
+          '12345': { available: true, url: 'https://www.penchetta.com/products/12345' }
+        }
+      }
+    };
+    const result = classifyWatchFor3hCart(watch, state, nowMs);
+    assert.equal(result.eligible, false);
+    assert.equal(result.reason, 'never-cart');
+  });
+
+  test('excludes machinewise via NEVER_CART_3H', () => {
+    const watch = { ...baseWatch, id: 'machinewise' };
+    const state = {
+      'machinewise': {
+        products: {
+          '12345': { available: true, url: 'https://machinewise.com/products/12345' }
+        }
+      }
+    };
+    const result = classifyWatchFor3hCart(watch, state, nowMs);
+    assert.equal(result.eligible, false);
+    assert.equal(result.reason, 'never-cart');
+  });
+
   test('excludes zero numeric variant ids', () => {
     const state = {
       'test-watch': {
@@ -336,7 +364,7 @@ describe('COLLAPSED_CART_WATCHES constant', () => {
 
 describe('NEVER_CART_3H constant', () => {
   test('matches expected list', () => {
-    assert.deepEqual(NEVER_CART_3H, ['gravitas', 'thorn-mill', 'q3d']);
+    assert.deepEqual(NEVER_CART_3H, ['gravitas', 'thorn-mill', 'q3d', 'penchetta', 'machinewise']);
   });
 });
 

@@ -30,7 +30,7 @@ export const TERMS_EXCLUDED_WATCHES = [
   'bladeandbeam'
 ];
 
-export const NEVER_CART_3H = ['gravitas', 'thorn-mill', 'q3d'];
+export const NEVER_CART_3H = ['gravitas', 'thorn-mill', 'q3d', 'penchetta', 'machinewise'];
 
 export const COLLAPSED_CART_WATCHES = ['tactile-turn', 'nottingham-tactical'];
 
