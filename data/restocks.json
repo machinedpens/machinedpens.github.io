@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -10787,9 +10787,9 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-18T23:48:02.982Z",
-      "in_stock": 198,
-      "total": 204,
+      "changed_at": "2026-12-19T00:17:52.911Z",
+      "in_stock": 201,
+      "total": 207,
       "items": [
         {
           "name": "Blackside Customs Pen - Titanium Blasted/Tumbled",
@@ -12027,6 +12027,19 @@
           "qty_variants": 1
         },
         {
+          "name": "Fellhoelter TiNyBolt Pen - Copper Tumbled Straight Fluted",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-straight-fluted/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Copper Tumbled Straight Fluted",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-straight-fluted/",
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
           "name": "Fellhoelter TiNyBolt Pen - Copper Tuxedo WWIII Cptn Axel Collab",
           "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tuxedo-wwiii-cptn-axel-collab/",
           "price": {
@@ -12105,6 +12118,19 @@
           "qty_variants": 1
         },
         {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Straight Fluted",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-straight-fluted/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Straight Fluted",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-straight-fluted/",
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
           "name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Wilson",
           "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-wilson/",
           "price": {
@@ -12128,6 +12154,19 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-two-tone-tumbled-iso/",
           "maker": "fellhoelter",
           "qty": 4,
+          "qty_variants": 1
+        },
+        {
+          "name": "Fellhoelter TiNyBolt Pen - Titanium Two Tone Tumbled Straight Fluted",
+          "url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-two-tone-tumbled-straight-fluted/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiNyBolt Pen - Titanium Two Tone Tumbled Straight Fluted",
+          "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-two-tone-tumbled-straight-fluted/",
+          "maker": "fellhoelter",
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -25739,6 +25778,54 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-monkey-edge-50859-20261219T001638",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiNyBolt Pen - Copper Tumbled Straight Fluted",
+      "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-straight-fluted/",
+      "detected_at": "2026-12-19T00:16:38.782Z",
+      "price": {
+        "amount": 250,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiNyBolt Pen - Copper Tumbled Straight Fluted"
+    },
+    {
+      "id": "new-monkey-edge-49545-20261219T001638",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiNyBolt Pen - Titanium Two Tone Tumbled Straight Fluted",
+      "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-two-tone-tumbled-straight-fluted/",
+      "detected_at": "2026-12-19T00:16:38.782Z",
+      "price": {
+        "amount": 250,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiNyBolt Pen - Titanium Two Tone Tumbled Straight Fluted"
+    },
+    {
+      "id": "new-monkey-edge-49528-20261219T001638",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Straight Fluted",
+      "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-straight-fluted/",
+      "detected_at": "2026-12-19T00:16:38.782Z",
+      "price": {
+        "amount": 250,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiNyBolt Pen - Titanium Tumbled Straight Fluted"
+    },
     {
       "id": "new-monkey-edge-54552-20261218T234648",
       "type": "new",
