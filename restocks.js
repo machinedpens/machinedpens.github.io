@@ -40,31 +40,40 @@
   }
 
   function qtyHistoryLine(points) {
-    if (!points || !points.length) return '';
+    if (!points || points.length < 2) return '';
     var collapsed = [];
     for (var i = 0; i < points.length; i++) {
-      var q = points[i][1];
-      if (collapsed.length === 0 || collapsed[collapsed.length - 1][1] !== q) {
-        collapsed.push(points[i]);
+      if (collapsed.length === 0 || collapsed[collapsed.length - 1][1] !== points[i][1]) collapsed.push(points[i]);
+    }
+    if (collapsed.length < 2) return '';
+    var runStart = 0;
+    for (var k = 1; k < collapsed.length; k++) {
+      var up = collapsed[k][1] - collapsed[k - 1][1];
+      if (up >= 2 && (up >= 5 || up * 10 >= collapsed[k - 1][1])) runStart = k;
+    }
+    var peak = runStart;
+    for (var m = runStart + 1; m < collapsed.length; m++) {
+      if (collapsed[m][1] > collapsed[peak][1]) peak = m;
+    }
+    var startQty = collapsed[peak][1];
+    if (collapsed[collapsed.length - 1][1] >= startQty) return '';
+    var nyDay = { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' };
+    var peakDate = new Date(collapsed[peak][0] * 60000);
+    var when = peakDate.toLocaleDateString('en-US', nyDay) === new Date().toLocaleDateString('en-US', nyDay)
+      ? 'today'
+      : 'on ' + peakDate.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
+    var diff = Date.now() - peakDate.getTime();
+    var ago = '';
+    if (diff >= 60000) {
+      var minutes = Math.floor(diff / 60000);
+      if (minutes < 60) ago = minutes + 'm ago';
+      else {
+        var hours = Math.floor(diff / 3600000);
+        if (hours < 24) ago = hours + 'h ago';
+        else ago = Math.floor(diff / 86400000) + 'd ago';
       }
     }
-    var last4 = collapsed.slice(-4);
-    if (last4.length < 2) return '';
-    var now = new Date();
-    var todayStr = now.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
-    var parts = [];
-    for (var j = 0; j < last4.length; j++) {
-      var unixMin = last4[j][0];
-      var qty = last4[j][1];
-      var date = new Date(unixMin * 60000);
-      var dayStr = date.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
-      if (j === last4.length - 1 && dayStr === todayStr) {
-        parts.push(qty + ' today');
-      } else {
-        parts.push(qty + ' on ' + dayStr);
-      }
-    }
-    return 'was ' + parts.join(', ');
+    return (runStart > 0 ? 'restocked to ' : 'started at ') + startQty + ' ' + when + (ago ? ' (' + ago + ')' : '');
   }
 
   // ---- Stock Watch revamp: state, search, sort, grouping (page mode) ----

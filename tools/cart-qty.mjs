@@ -311,7 +311,7 @@ function formatDateNY(ts, nowMs) {
 
 export function historyLine(points, nowMs) {
   if (!points || points.length < 2) return '';
-  // Collapse consecutive equal qty
+  // Collapse consecutive equal quantities
   const collapsed = [];
   for (const p of points) {
     if (collapsed.length === 0 || collapsed[collapsed.length - 1][1] !== p[1]) {
@@ -319,18 +319,44 @@ export function historyLine(points, nowMs) {
     }
   }
   if (collapsed.length < 2) return '';
-  // Take up to last 4 points where qty changed
-  const relevant = collapsed.slice(-4);
-  const parts = relevant.map(([unixMin, qty], idx) => {
-    const ts = unixMin * 60000;
-    const isLast = idx === relevant.length - 1;
-    const dateStr = formatDateNY(ts, nowMs);
-    if (isLast && dateStr === 'today') {
-      return `${qty} today`;
+  // Find the start of the current sell-down run
+  let runStart = 0;
+  for (let k = 1; k < collapsed.length; k++) {
+    const up = collapsed[k][1] - collapsed[k - 1][1];
+    if (up >= 2 && (up >= 5 || up * 10 >= collapsed[k - 1][1])) {
+      runStart = k;
     }
-    return `${qty} on ${new Date(ts).toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' })}`;
-  });
-  return `was ${parts.slice(0, -1).join(', ')}, ${parts[parts.length - 1]}`;
+  }
+  // Find the peak quantity from runStart to end
+  let peak = runStart;
+  for (let m = runStart + 1; m < collapsed.length; m++) {
+    if (collapsed[m][1] > collapsed[peak][1]) {
+      peak = m;
+    }
+  }
+  const startQty = collapsed[peak][1];
+  // If current quantity hasn't dropped below peak, no sell-down to report
+  if (collapsed[collapsed.length - 1][1] >= startQty) return '';
+  // Format the peak date in America/New_York
+  const nyDay = { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' };
+  const peakDate = new Date(collapsed[peak][0] * 60000);
+  const nowDate = new Date(nowMs);
+  const when = peakDate.toLocaleDateString('en-US', nyDay) === nowDate.toLocaleDateString('en-US', nyDay)
+    ? 'today'
+    : 'on ' + peakDate.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
+  // Relative time parenthetical
+  const diff = nowMs - peakDate.getTime();
+  let ago = '';
+  if (diff >= 60000) {
+    const minutes = Math.floor(diff / 60000);
+    if (minutes < 60) ago = `${minutes}m ago`;
+    else {
+      const hours = Math.floor(diff / 3600000);
+      if (hours < 24) ago = `${hours}h ago`;
+      else ago = `${Math.floor(diff / 86400000)}d ago`;
+    }
+  }
+  return (runStart > 0 ? 'restocked to ' : 'started at ') + startQty + ' ' + when + (ago ? ` (${ago})` : '');
 }
 
 export async function runCartPass({ watches, state, events, nowMs = Date.now(), env = process.env, fetchImpl = globalThis.fetch, log = console.error, sleep = (ms) => new Promise(r => setTimeout(r, ms)), budgetMs = 60000 }) {
