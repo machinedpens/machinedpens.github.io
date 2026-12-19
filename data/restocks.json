@@ -5022,7 +5022,7 @@
       "short_label": "OGB",
       "changed_at": "2026-12-19T09:47:22.669Z",
       "in_stock": 1,
-      "total": 64,
+      "total": 65,
       "items": [
         {
           "name": "My Personal TK FLIP",
@@ -15161,7 +15161,9 @@
           },
           "product": "Nottingham Tactical TB360 Titanium G2 Full Size Straight Flute With Dots Right Hand Double Lock Tumbled",
           "product_url": "https://ncblade.com/products/nottingham-tactical-tb360-titanium-g2-full-size-straight-flute-with-dots-rh-dl-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TB360 Titanium G2 Full Size Straight Flute With Dots Right Hand Single Lock Tumbled",
@@ -15196,7 +15198,9 @@
           },
           "product": "Nottingham Tactical TIBUTTON Titanium Parker Full Digital Right Hand Single Lock Blasted Tumbled",
           "product_url": "https://ncblade.com/products/nottingham-tactical-tibutton-titanium-parker-full-digital-rh-sl-blasted-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TIBUTTON Titanium Parker Trifecta Right Hand Double Lock Tumbled",
@@ -15207,7 +15211,9 @@
           },
           "product": "Nottingham Tactical TIBUTTON Titanium Parker Trifecta Right Hand Double Lock Tumbled",
           "product_url": "https://ncblade.com/products/nottingham-tactical-tibutton-titanium-parker-trifecta-rh-dl-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Abstract Seasonal Release w/ Black Top Titanium Bolt Action Standard (5.6”)",
@@ -16861,7 +16867,9 @@
           "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Ball Glass Breaker",
           "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-ball-glass-breaker",
           "maker": null,
-          "brand": "Demko Knives"
+          "brand": "Demko Knives",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Spike Glass Breaker",
@@ -16873,7 +16881,9 @@
           "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Spike Glass Breaker",
           "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-spike-glass-breaker",
           "maker": null,
-          "brand": "Demko Knives"
+          "brand": "Demko Knives",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Ball Glass Breaker",
@@ -16899,7 +16909,9 @@
           "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Spike Glass Breaker",
           "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-spike-glass-breaker",
           "maker": null,
-          "brand": "Demko Knives"
+          "brand": "Demko Knives",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter Tibolt 2 Tone Anarchy Engraved Titanium Pen",
@@ -25032,7 +25044,9 @@
           },
           "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Yellow Back Piece",
           "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-yellow-back-piece/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Standard Size 5.6\", Black Back Piece",
@@ -25043,7 +25057,9 @@
           },
           "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Standard Size 5.6\", Black Back Piece",
           "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-standard-size-5-6-black-back-piece/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Standard Size 5.6\", Blue Back Piece",
@@ -26217,7 +26233,9 @@
           },
           "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Yellow)",
           "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-yellow",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Standard Bolt Action Pen - ALL STAR Seasonal 2025 Release",
@@ -26228,7 +26246,9 @@
           },
           "product": "Tactile Turn Standard Bolt Action Pen - ALL STAR Seasonal 2025 Release",
           "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-all-star-seasonal-2025-release",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Standard Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
