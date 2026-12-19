@@ -30,6 +30,8 @@ export const TERMS_EXCLUDED_WATCHES = [
   'bladeandbeam'
 ];
 
+export const COLLAPSED_CART_WATCHES = ['tactile-turn', 'nottingham-tactical', 'gravitas'];
+
 const USER_AGENT = 'MachinedPensStockWatch/1.0 (+https://machinedpens.github.io/stock-watch/; stock-availability notifier)';
 
 export function parseRobotsDisallowsCart(robotsTxt) {
@@ -47,7 +49,7 @@ export function parseRobotsDisallowsCart(robotsTxt) {
       currentAgent = value.toLowerCase();
     } else if (key === 'disallow' && (currentAgent === '*' || currentAgent === 'machinedpensstockwatch')) {
       const disallowPath = value.toLowerCase();
-      if (disallowPath === '/' || disallowPath === '/cart' || disallowPath === '/cart/' || disallowPath === '/cart*') {
+      if (disallowPath === '/') {
         return true;
       }
     }
@@ -140,7 +142,12 @@ export function classifyWatchFor3hCart(watch, watchStateOrState, nowMs = Date.no
   }
 
   // 9. Collapse variants or zero numeric variant ids
-  if (watch.collapse_variants === true || numericInStockCount === 0) {
+  const isCollapsedCartWatch = COLLAPSED_CART_WATCHES.includes(watch.id);
+  const hasCollapsedProductRecords = watchState?.products && Object.keys(watchState.products).some(k => k.startsWith('p:') && watchState.products[k].available === true);
+  if (!isCollapsedCartWatch && (watch.collapse_variants === true || numericInStockCount === 0)) {
+    return { eligible: false, reason: 'no-numeric-variant-id', inStockCount, numericInStockCount };
+  }
+  if (isCollapsedCartWatch && !hasCollapsedProductRecords) {
     return { eligible: false, reason: 'no-numeric-variant-id', inStockCount, numericInStockCount };
   }
 
@@ -164,7 +171,8 @@ export function build3hCartQueue({
   nowMs = Date.now(),
   maxPerHost = 15,
   maxTotal = 120,
-  robotsAllowedByOrigin = null
+  robotsAllowedByOrigin = null,
+  collapsedVariantsByWatch = null
 }) {
   const includedWatches = [];
   const excludedWatches = [];
@@ -204,25 +212,51 @@ export function build3hCartQueue({
     });
 
     if (!watchState?.products) continue;
-    for (const [pid, rec] of Object.entries(watchState.products)) {
-      if (rec.available !== true) continue;
-      if (typeof rec.qty === 'number') continue;
-      if (!/^\d+$/.test(pid)) continue;
 
-      let itemOrigin = origin;
-      let itemHost = null;
-      try {
-        const u = new URL(rec.url || rec.product_url || watch.url);
-        itemOrigin = u.origin;
-        itemHost = u.host;
-      } catch {
-        try { itemHost = new URL(watch.url).host; } catch {}
+    const isCollapsedWatch = collapsedVariantsByWatch?.has(watch.id);
+    const collapsedMap = isCollapsedWatch ? collapsedVariantsByWatch.get(watch.id) : null;
+
+    if (isCollapsedWatch && collapsedMap) {
+      for (const [pid, variantIds] of collapsedMap.entries()) {
+        const rec = watchState.products[pid];
+        if (!rec || rec.available !== true) continue;
+
+        let itemOrigin = origin;
+        let itemHost = null;
+        try {
+          const u = new URL(rec.url || rec.product_url || watch.url);
+          itemOrigin = u.origin;
+          itemHost = u.host;
+        } catch {
+          try { itemHost = new URL(watch.url).host; } catch {}
+        }
+        if (!itemOrigin || !itemHost) continue;
+
+        const item = { watchId: watch.id, pid, variantIds, origin: itemOrigin, host: itemHost, rec, watch, collapsed: true };
+        if (!hostItems.has(itemHost)) hostItems.set(itemHost, []);
+        hostItems.get(itemHost).push(item);
       }
-      if (!itemOrigin || !itemHost) continue;
+    } else {
+      for (const [pid, rec] of Object.entries(watchState.products)) {
+        if (rec.available !== true) continue;
+        if (typeof rec.qty === 'number') continue;
+        if (!/^\d+$/.test(pid)) continue;
 
-      const item = { watchId: watch.id, pid, variantId: pid, origin: itemOrigin, host: itemHost, rec, watch };
-      if (!hostItems.has(itemHost)) hostItems.set(itemHost, []);
-      hostItems.get(itemHost).push(item);
+        let itemOrigin = origin;
+        let itemHost = null;
+        try {
+          const u = new URL(rec.url || rec.product_url || watch.url);
+          itemOrigin = u.origin;
+          itemHost = u.host;
+        } catch {
+          try { itemHost = new URL(watch.url).host; } catch {}
+        }
+        if (!itemOrigin || !itemHost) continue;
+
+        const item = { watchId: watch.id, pid, variantId: pid, origin: itemOrigin, host: itemHost, rec, watch };
+        if (!hostItems.has(itemHost)) hostItems.set(itemHost, []);
+        hostItems.get(itemHost).push(item);
+      }
     }
   }
 
@@ -257,6 +291,53 @@ export function build3hCartQueue({
   }
 
   return { queue, includedWatches, excludedWatches };
+}
+
+export async function loadCollapsedVariants(watch, watchState, fetchImpl = globalThis.fetch) {
+  const origin = new URL(watch.url).origin;
+  const handleToVariants = new Map();
+  let page = 1;
+  const maxPages = 10;
+  while (page <= maxPages) {
+    const url = `${origin}/products.json?limit=250&page=${page}`;
+    try {
+      const res = await fetchImpl(url, { headers: { 'User-Agent': USER_AGENT } });
+      if (!res.ok) break;
+      const data = await res.json();
+      const products = data.products || [];
+      for (const product of products) {
+        const handle = product.handle;
+        const variants = (product.variants || [])
+          .filter(v => v.available === true)
+          .map(v => String(v.id));
+        if (variants.length > 0) {
+          handleToVariants.set(handle, variants);
+        }
+      }
+      if (products.length < 250) break;
+      page++;
+    } catch {
+      break;
+    }
+  }
+
+  const result = new Map();
+  if (watchState?.products) {
+    for (const [pid, rec] of Object.entries(watchState.products)) {
+      if (!pid.startsWith('p:') || rec.available !== true) continue;
+      let handle = null;
+      try {
+        const u = new URL(rec.product_url || rec.url || watch.url);
+        const path = u.pathname;
+        const match = path.match(/\/products\/([^/?#]+)/);
+        if (match) handle = match[1];
+      } catch {}
+      if (handle && handleToVariants.has(handle)) {
+        result.set(pid, handleToVariants.get(handle));
+      }
+    }
+  }
+  return result;
 }
 
 export async function run3hCartPass({
@@ -294,16 +375,40 @@ export async function run3hCartPass({
     }
   }
 
+  const collapsedVariantsByWatch = new Map();
+  for (const watch of watches) {
+    if (!COLLAPSED_CART_WATCHES.includes(watch.id)) continue;
+    const cls = classifyWatchFor3hCart(watch, state[watch.id], nowMs);
+    if (!cls.eligible) continue;
+    const variantsMap = await loadCollapsedVariants(watch, state[watch.id], fetchImpl);
+    if (variantsMap.size > 0) {
+      collapsedVariantsByWatch.set(watch.id, variantsMap);
+    }
+  }
+
   const { queue, includedWatches, excludedWatches } = build3hCartQueue({
     watches,
     state,
     nowMs,
     maxPerHost,
     maxTotal,
-    robotsAllowedByOrigin
+    robotsAllowedByOrigin,
+    collapsedVariantsByWatch
   });
 
   if (dryRun) {
+    const queuedByWatch = {};
+    for (const item of queue) {
+      if (!queuedByWatch[item.watchId]) {
+        queuedByWatch[item.watchId] = { products: 0, probes: 0 };
+      }
+      queuedByWatch[item.watchId].products++;
+      if (item.collapsed) {
+        queuedByWatch[item.watchId].probes += item.variantIds.length;
+      } else {
+        queuedByWatch[item.watchId].probes += 1;
+      }
+    }
     log(`DRYRUN: ${includedWatches.length} watches, ${queue.length} cart probes queued (0 cart requests sent)`);
     return {
       dryRun: true,
@@ -314,7 +419,8 @@ export async function run3hCartPass({
       excludedWatches,
       robotsChecked,
       results: [],
-      touchedWatchIds: []
+      touchedWatchIds: [],
+      queuedByWatch
     };
   }
 
@@ -342,47 +448,133 @@ export async function run3hCartPass({
     const watch = watches.find(w => w.id === entry.watchId);
     const maxRequests = watch?.cart_qty?.max_requests || 6;
 
-    const probeResult = await probeShopifyCart({
-      origin: entry.origin,
-      variantId: entry.variantId,
-      fetchImpl,
-      maxRequests,
-      dryRun: false,
-      log
-    });
+    if (entry.collapsed) {
+      const rec = state[entry.watchId]?.products?.[entry.pid];
+      if (!rec) continue;
+      touchedWatchIds.add(entry.watchId);
 
-    hostLastRequest.set(entry.host, Date.now());
+      let allOk = true;
+      let anyUnbounded = false;
+      let anyBlocked = false;
+      let anyError = false;
+      let sumQty = 0;
+      let probedCount = 0;
 
-    const rec = state[entry.watchId]?.products?.[entry.pid];
-    if (!rec) continue;
-    touchedWatchIds.add(entry.watchId);
+      for (const variantId of entry.variantIds) {
+        if (Date.now() - startTime > budgetMs) {
+          log('Budget exceeded, stopping');
+          break;
+        }
+        if (blockedHosts.has(entry.host)) {
+          break;
+        }
 
-    if (probeResult.status === 'ok') {
-      rec.qty_cart = probeResult.qty;
-      rec.qty_cart_at = new Date(nowMs).toISOString();
-      rec.qty_cart_status = 'ok';
-      delete rec.cart_pending;
-      const meta = state[entry.watchId].cart_meta || (state[entry.watchId].cart_meta = {});
-      meta.blocks = 0;
-    } else if (probeResult.status === 'unbounded') {
-      rec.qty_cart_status = 'unbounded';
-      delete rec.qty_cart;
-      delete rec.cart_pending;
-    } else if (probeResult.status === 'blocked') {
-      rec.qty_cart_status = 'blocked';
-      const meta = state[entry.watchId].cart_meta || (state[entry.watchId].cart_meta = {});
-      meta.backoff_until = new Date(nowMs + 24 * 3600 * 1000).toISOString();
-      meta.blocks = (meta.blocks || 0) + 1;
-      if (meta.blocks >= 2) {
-        meta.disabled_reason = 'auto-disabled after 2 consecutive blocks';
+        const variantLastReq = hostLastRequest.get(entry.host) || 0;
+        const variantWait = Math.max(0, hostDelayMs - (Date.now() - variantLastReq));
+        if (variantWait > 0) await sleep(variantWait);
+
+        const probeResult = await probeShopifyCart({
+          origin: entry.origin,
+          variantId,
+          fetchImpl,
+          maxRequests,
+          dryRun: false,
+          log
+        });
+
+        hostLastRequest.set(entry.host, Date.now());
+
+        results.push({ watchId: entry.watchId, pid: entry.pid, variantId, ...probeResult });
+
+        if (probeResult.status === 'ok' && typeof probeResult.qty === 'number') {
+          sumQty += probeResult.qty;
+          probedCount++;
+        } else if (probeResult.status === 'unbounded') {
+          anyUnbounded = true;
+        } else if (probeResult.status === 'blocked') {
+          anyBlocked = true;
+        } else if (probeResult.status === 'error') {
+          anyError = true;
+        }
+        if (!probeResult.cleanup_ok) cleanup_failures++;
+
+        if (anyBlocked) {
+          const meta = state[entry.watchId].cart_meta || (state[entry.watchId].cart_meta = {});
+          meta.backoff_until = new Date(nowMs + 24 * 3600 * 1000).toISOString();
+          meta.blocks = (meta.blocks || 0) + 1;
+          if (meta.blocks >= 2) {
+            meta.disabled_reason = 'auto-disabled after 2 consecutive blocks';
+          }
+          blockedHosts.add(entry.host);
+          break;
+        }
       }
-      blockedHosts.add(entry.host);
-    } else if (probeResult.status === 'error') {
-      rec.qty_cart_status = 'error';
-    }
-    if (!probeResult.cleanup_ok) cleanup_failures++;
 
-    results.push({ watchId: entry.watchId, pid: entry.pid, ...probeResult });
+      if (anyBlocked) {
+        rec.qty_cart_status = 'blocked';
+      } else if (anyUnbounded) {
+        delete rec.qty_cart;
+        rec.qty_cart_status = 'unbounded';
+        delete rec.cart_pending;
+      } else if (probedCount === entry.variantIds.length && probedCount > 0) {
+        rec.qty_cart = sumQty;
+        rec.qty_cart_at = new Date(nowMs).toISOString();
+        rec.qty_cart_status = 'ok';
+        delete rec.cart_pending;
+        const meta = state[entry.watchId].cart_meta || (state[entry.watchId].cart_meta = {});
+        meta.blocks = 0;
+      } else {
+        if (typeof rec.qty_cart !== 'number') {
+          rec.qty_cart_status = 'incomplete';
+        }
+      }
+    } else {
+      const lastReq = hostLastRequest.get(entry.host) || 0;
+      const wait = Math.max(0, hostDelayMs - (Date.now() - lastReq));
+      if (wait > 0) await sleep(wait);
+
+      const probeResult = await probeShopifyCart({
+        origin: entry.origin,
+        variantId: entry.variantId,
+        fetchImpl,
+        maxRequests,
+        dryRun: false,
+        log
+      });
+
+      hostLastRequest.set(entry.host, Date.now());
+
+      const rec = state[entry.watchId]?.products?.[entry.pid];
+      if (!rec) continue;
+      touchedWatchIds.add(entry.watchId);
+
+      if (probeResult.status === 'ok') {
+        rec.qty_cart = probeResult.qty;
+        rec.qty_cart_at = new Date(nowMs).toISOString();
+        rec.qty_cart_status = 'ok';
+        delete rec.cart_pending;
+        const meta = state[entry.watchId].cart_meta || (state[entry.watchId].cart_meta = {});
+        meta.blocks = 0;
+      } else if (probeResult.status === 'unbounded') {
+        rec.qty_cart_status = 'unbounded';
+        delete rec.qty_cart;
+        delete rec.cart_pending;
+      } else if (probeResult.status === 'blocked') {
+        rec.qty_cart_status = 'blocked';
+        const meta = state[entry.watchId].cart_meta || (state[entry.watchId].cart_meta = {});
+        meta.backoff_until = new Date(nowMs + 24 * 3600 * 1000).toISOString();
+        meta.blocks = (meta.blocks || 0) + 1;
+        if (meta.blocks >= 2) {
+          meta.disabled_reason = 'auto-disabled after 2 consecutive blocks';
+        }
+        blockedHosts.add(entry.host);
+      } else if (probeResult.status === 'error') {
+        rec.qty_cart_status = 'error';
+      }
+      if (!probeResult.cleanup_ok) cleanup_failures++;
+
+      results.push({ watchId: entry.watchId, pid: entry.pid, ...probeResult });
+    }
   }
 
   return {
@@ -542,7 +734,8 @@ async function main() {
     robotsChecked: summary.robotsChecked,
     stateChanged,
     stockNowChanged,
-    historyChanged
+    historyChanged,
+    queuedByWatch: summary.queuedByWatch
   }, null, 2));
 }
 
