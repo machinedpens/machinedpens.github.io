@@ -9102,7 +9102,7 @@
           },
           "product": "Squire Classic Pen",
           "product_url": "https://baronfig.com/products/squire",
-          "qty": 243,
+          "qty": 242,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 4
@@ -9130,7 +9130,7 @@
           },
           "product": "Squire Click Ballpoint Pen",
           "product_url": "https://baronfig.com/products/squire-click",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -15765,7 +15765,9 @@
           },
           "product": "Tuff Writer Precision Press Pen w/ Black Aluminum Barrel",
           "product_url": "https://ncblade.com/products/tuff-writer-precision-press-pen-w-black-aluminum-barrel",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Precision Press Pen w/ OD Green Aluminum Barrel",
@@ -15776,7 +15778,9 @@
           },
           "product": "Tuff Writer Precision Press Pen w/ OD Green Aluminum Barrel",
           "product_url": "https://ncblade.com/products/tuff-writer-precision-press-pen-w-od-green-aluminum-barrel",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Precision Press Pen w/ Slate Gray Aluminum Barrel",
@@ -15787,7 +15791,9 @@
           },
           "product": "Tuff Writer Precision Press Pen w/ Slate Gray Aluminum Barrel",
           "product_url": "https://ncblade.com/products/tuff-writer-precision-press-pen-w-slate-gray-aluminum-barrel",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Retro Click Pen w/ Black Aluminum Barrel Initiator Run",
@@ -17083,7 +17089,9 @@
           },
           "product": "Fellhoelter Tibolt Full Size Diamond Engraved Acid Washed Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-diamond-engraved-acid-washed-titanium-pen",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter Tibolt Full Size Engraved Circles Tumbled Pen",
@@ -17094,7 +17102,9 @@
           },
           "product": "Fellhoelter Tibolt Full Size Engraved Circles Tumbled Pen",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-engraved-circles-tumbled-pen",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter Tibolt Full Size Sine Waves Engraved Titanium Pen",
@@ -17379,7 +17389,9 @@
           },
           "product": "Fellhoelter TiCKler OG Standard",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tickler-og-standard",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCKler Spiral Fluted",
@@ -25216,7 +25228,9 @@
           },
           "product": "Tactile Turn Bolt Action Pen, Tonal Amethyst Cerakoted Titanium, Short Size 5.1\"",
           "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-tonal-amethyst-cerakoted-titanium-short-size-5-1/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Pen, Tonal Forest Cerakoted Titanium, Short Size 5.1\"",
@@ -25385,7 +25399,9 @@
           },
           "product": "Tactile Turn Switch Pen, Black DLC Titanium, Short Size 5.1\"",
           "product_url": "https://pvk.com/tactile-turn-switch-pen-black-dlc-titanium-short-size-5-1/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Switch Pen, Black DLC Titanium, Standard Size 5.6\"",
@@ -25429,7 +25445,9 @@
           },
           "product": "Tactile Turn Switch Pen, Stonewashed Titanium, Short Size 5.1\"",
           "product_url": "https://pvk.com/tactile-turn-switch-pen-stonewashed-titanium-short-size-5-1/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Switch Pen, Stonewashed Titanium, Standard Size 5.6\"",
