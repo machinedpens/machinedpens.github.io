@@ -5076,7 +5076,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 19,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
@@ -5090,7 +5090,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
@@ -5104,7 +5104,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 25,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
@@ -5118,7 +5118,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 23,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
@@ -5132,7 +5132,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 25,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
@@ -5688,7 +5688,7 @@
           },
           "product": "Brass TechLiner Die Cap Pen -- (Acid Washed)",
           "product_url": "https://ti2design.com/products/brass-techliner-die-cap-pen-acid-washed-copy",
-          "qty": 2,
+          "qty": 7,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -6108,7 +6108,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
-          "qty": 9,
+          "qty": 13,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
@@ -6136,7 +6136,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Burnished)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-burnished",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -6164,7 +6164,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Space Gray)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-space-gray",
-          "qty": 1,
+          "qty": 6,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -6192,7 +6192,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-anodized-blue-bronze",
-          "qty": 5,
+          "qty": 12,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -14460,7 +14460,9 @@
           },
           "product": "Full Size TiBolt Pen – Titanium – R1P",
           "product_url": "https://recon1.com/products/fellhoelter-full-size-tibolt-pen-titanium-r1p",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Full Size TiCkler Pen - Titanium Plain",
@@ -14497,7 +14499,9 @@
           },
           "product": "G2 TiBolt Pen – Titanium – R1P",
           "product_url": "https://recon1.com/products/fellhoelter-g2-tibolt-pen-titanium-r1p",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 19,
+          "qty_variants": 1
         },
         {
           "name": "Mini G2 TiCkler Pen - Titanium Stonewashed Plain",
@@ -14621,7 +14625,9 @@
           },
           "product": "TinyBolt Pen – Titanium – R1P",
           "product_url": "https://recon1.com/products/fellhoelter-tinybolt-pen-titanium-r1p",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 15,
+          "qty_variants": 1
         }
       ]
     },
@@ -15463,7 +15469,9 @@
           },
           "product": "Tactile Turn Titanium Machined Switch Pen Short",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-machined-switch-pen-short",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Off Grid Seasonal Release Side Click Pen Standard (5.8”)",
@@ -15586,7 +15594,9 @@
           },
           "product": "Tactile Turn Tonal Bolt Action Pen Amethyst Short",
           "product_url": "https://ncblade.com/products/tactile-turn-tonal-bolt-action-pen-amethyst-short",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Tonal Bolt Action Pen Amethyst Standard",
@@ -15597,7 +15607,9 @@
           },
           "product": "Tactile Turn Tonal Bolt Action Pen Amethyst Standard",
           "product_url": "https://ncblade.com/products/tactile-turn-tonal-bolt-action-pen-amethyst-standard",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Tonal Bolt Action Pen Forest Standard",
@@ -16860,7 +16872,9 @@
           },
           "product": "Fellhoelter Tibolt 2 Tone Pentagram Engraved Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-2-tone-pentagram-engraved-titanium-pen",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter Tibolt Anarchy Full Engraved Titanium Pen",
@@ -17398,7 +17412,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock Parker Full Carved Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-full-carved-titanium-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock Parker RIP Titanium Pen",
@@ -17558,7 +17574,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Single Lock Smoothie Pilot G2 Full-Size Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-titanium-tibutton-right-hand-single-lock-smoothie-g2-full-size",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn KnifeJoy Exclusive MINI Size Bolt Action Pen with Bright Red Bolt and Reindeer Brown Cerakote Pen",
@@ -23667,7 +23685,7 @@
       "baselined_at": "2026-12-13T04:42:28.700Z",
       "short": "PEN",
       "short_label": "PEN",
-      "changed_at": "2026-12-17T15:32:10.841Z",
+      "changed_at": "2026-12-19T13:02:48.233Z",
       "in_stock": 42,
       "total": 179,
       "items": [
@@ -23902,7 +23920,11 @@
           },
           "product": "Tactile Turn Abstract Short Bolt Action Ballpoint Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-abstract-short-bolt-action-ballpoint-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Tactile Turn Abstract Short Bolt Action Ballpoint Pen – Blue",
@@ -24065,7 +24087,7 @@
           "product": "Tactile Turn Camo Bolt Action Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
           "maker": "tactile-turn",
-          "qty": 1,
+          "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
@@ -24110,7 +24132,7 @@
           "product": "Tactile Turn Camo Bolt Action Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
           "maker": "tactile-turn",
-          "qty": 1,
+          "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
@@ -24140,7 +24162,7 @@
           "product": "Tactile Turn Clip Action Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-clip-action-pen",
           "maker": "tactile-turn",
-          "qty": 1,
+          "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
@@ -24514,7 +24536,9 @@
           },
           "product": "Maverick Customs Full Size FU Flipper Univeral Pen Ring Grip Timascus, Timascus Flipper",
           "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-univeral-pen-ring-grip-timascus-timascus-flipper/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Full Size FU Flipper Univeral Pen Ringed Timascus, Mokume Flipper",
@@ -24595,7 +24619,9 @@
           },
           "product": "Maverick Customs Full Size FU Flipper Universal Pen Plain Timascus,  Timascus Flipper & Timascus Pocket Clip",
           "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-plain-timascus-timascus-flipper-timascus-pocket-clip/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Full Size FU Flipper Universal Pen Plain Timascus,  Timascus Pocket Clip & Timascus Flipper",
@@ -24661,7 +24687,9 @@
           },
           "product": "Maverick Customs Full Size FU Flipper Universal Pen Ringed Zirconium,  Zirconium Flipper & Pocket Clip",
           "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-ringed-zirconium-zirconium-flipper-pocket-clip/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Mini FU Flipper Universal Pen Damasteel Body, Timascus Clip & Flipper",
@@ -25729,7 +25757,9 @@
           },
           "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Satin Finish",
@@ -25740,7 +25770,9 @@
           },
           "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Satin Finish",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-satin-finish",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Blasted Tumbled",
@@ -25751,7 +25783,9 @@
           },
           "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Blasted Tumbled",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-blasted-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Tumbled",
