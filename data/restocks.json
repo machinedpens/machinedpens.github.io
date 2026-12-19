@@ -4436,7 +4436,7 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-19T22:32:49.615Z",
+      "changed_at": "2026-12-19T23:16:30.312Z",
       "in_stock": 40,
       "total": 577,
       "items": [
@@ -4449,7 +4449,7 @@
           },
           "product": "Clickshift™ \"Skelly 1000\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-1000-custom-titanium-pen-matte",
-          "qty": 83,
+          "qty": 82,
           "qty_variants": 1
         },
         {
@@ -4749,13 +4749,13 @@
           "product_url": "https://magnuspens.com/products/pl-789-x-clickshift™-mort-blem"
         },
         {
-          "name": "PL-790-X: \"Clickshift™ \"Mesh\"",
+          "name": "PL-790-X: Clickshift™ \"Mesh\"",
           "url": "https://magnuspens.com/products/pl-790-x-clickshift™-mesh",
           "price": {
             "amount": 377,
             "currency": "USD"
           },
-          "product": "PL-790-X: \"Clickshift™ \"Mesh\"",
+          "product": "PL-790-X: Clickshift™ \"Mesh\"",
           "product_url": "https://magnuspens.com/products/pl-790-x-clickshift™-mesh"
         },
         {
