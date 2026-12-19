@@ -1299,11 +1299,48 @@
         var rw = !makersOf(first) ? retailerWatch(first.watch_id) : null;
         var name = rw ? escapeHtml(rw.label) : escapeHtml(makersMap[makersOf(first)] || makersOf(first) || 'this shop');
         var n = bucket.length - 1;
-        html += '<li class="sw-more-li"><details class="sw-maker-more"><summary>+ ' + n + ' more from ' + name + '</summary><ul class="' + ulCls + '">';
-        for (var i = 1; i < bucket.length; i++) {
-          html += row(bucket[i], Object.assign({}, opts, { hideMaker: true }));
+        if (cards) {
+          // Determine top card's displayed state
+          var topIsOut = first.kind === 'sold' || ((first.kind === 'new' || first.kind === 'back') && first.soldAfter);
+          // Count hidden items by displayed kind
+          var counts = { new: 0, back: 0, sold: 0 };
+          for (var i = 1; i < bucket.length; i++) {
+            var g = bucket[i];
+            var isOut = g.kind === 'sold' || ((g.kind === 'new' || g.kind === 'back') && g.soldAfter);
+            if (isOut) counts.sold++;
+            else if (g.kind === 'back') counts.back++;
+            else counts.new++;
+          }
+          // Build label from non-zero counts in order: new, back, sold
+          var parts = [];
+          var firstPart = true;
+          if (counts.new > 0) {
+            parts.push('+ ' + counts.new + (firstPart ? ' more new' : ' new'));
+            firstPart = false;
+          }
+          if (counts.back > 0) {
+            parts.push((firstPart ? '+ ' : '') + counts.back + (firstPart ? ' more back in stock' : ' back in stock'));
+            firstPart = false;
+          }
+          if (counts.sold > 0) {
+            parts.push((firstPart ? '+ ' : '') + counts.sold + (firstPart ? ' more sold out' : ' sold out'));
+            firstPart = false;
+          }
+          var label = parts.join(' \u00b7 ');
+          var deckClass = topIsOut ? 'sw-deck-out' : 'sw-deck-in';
+          var countClass = n === 1 ? 'sw-deck-1' : 'sw-deck-2';
+          html += '<li class="sw-more-li sw-deck ' + deckClass + ' ' + countClass + '"><details class="sw-maker-more sw-deck-details"><summary><span class="sw-deck-label">' + label + '</span><span class="sw-deck-hide">Hide ' + n + ' more</span><span class="sw-deck-chev" aria-hidden="true"></span></summary><ul class="' + ulCls + '">';
+          for (var i = 1; i < bucket.length; i++) {
+            html += row(bucket[i], Object.assign({}, opts, { hideMaker: true }));
+          }
+          html += '</ul></details></li>';
+        } else {
+          html += '<li class="sw-more-li"><details class="sw-maker-more"><summary>+ ' + n + ' more from ' + name + '</summary><ul class="' + ulCls + '">';
+          for (var i = 1; i < bucket.length; i++) {
+            html += row(bucket[i], Object.assign({}, opts, { hideMaker: true }));
+          }
+          html += '</ul></details></li>';
         }
-        html += '</ul></details></li>';
       }
       return html;
     }
