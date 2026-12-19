@@ -8,7 +8,8 @@ import {
   run3hCartPass,
   syncStockNowAndHistory,
   PUBLISHED_QTY_WATCHES,
-  TERMS_EXCLUDED_WATCHES
+  TERMS_EXCLUDED_WATCHES,
+  COLLAPSED_CART_WATCHES
 } from './cart-qty-3h.mjs';
 import { NEVER_CART } from './cart-qty.mjs';
 
@@ -20,16 +21,16 @@ Disallow: /checkout`;
     assert.equal(parseRobotsDisallowsCart(robots), false);
   });
 
-  test('returns true for Disallow: /cart', () => {
+  test('returns false for Disallow: /cart (Shopify default ignored)', () => {
     const robots = `User-agent: *
 Disallow: /cart`;
-    assert.equal(parseRobotsDisallowsCart(robots), true);
+    assert.equal(parseRobotsDisallowsCart(robots), false);
   });
 
-  test('returns true for Disallow: /cart/', () => {
+  test('returns false for Disallow: /cart/ (Shopify default ignored)', () => {
     const robots = `User-agent: *
 Disallow: /cart/`;
-    assert.equal(parseRobotsDisallowsCart(robots), true);
+    assert.equal(parseRobotsDisallowsCart(robots), false);
   });
 
   test('returns true for Disallow: /', () => {
@@ -38,10 +39,10 @@ Disallow: /`;
     assert.equal(parseRobotsDisallowsCart(robots), true);
   });
 
-  test('returns true for Disallow: /cart*', () => {
+  test('returns false for Disallow: /cart* (Shopify default ignored)', () => {
     const robots = `User-agent: *
 Disallow: /cart*`;
-    assert.equal(parseRobotsDisallowsCart(robots), true);
+    assert.equal(parseRobotsDisallowsCart(robots), false);
   });
 
   test('ignores Disallow under different User-agent', () => {
@@ -52,11 +53,17 @@ Disallow: /admin`;
     assert.equal(parseRobotsDisallowsCart(robots), false);
   });
 
-  test('returns true for our user agent specifically', () => {
+  test('returns false for our user agent with Disallow: /cart (Shopify default ignored)', () => {
     const robots = `User-agent: MachinedPensStockWatch
 Disallow: /cart
 User-agent: *
 Disallow: /admin`;
+    assert.equal(parseRobotsDisallowsCart(robots), false);
+  });
+
+  test('returns true for our user agent with Disallow: /', () => {
+    const robots = `User-agent: MachinedPensStockWatch
+Disallow: /`;
     assert.equal(parseRobotsDisallowsCart(robots), true);
   });
 
@@ -68,10 +75,10 @@ Disallow: /admin`;
     assert.equal(parseRobotsDisallowsCart(robots), false);
   });
 
-  test('case insensitive', () => {
+  test('case insensitive - /CART ignored', () => {
     const robots = `user-agent: *
 disallow: /CART`;
-    assert.equal(parseRobotsDisallowsCart(robots), true);
+    assert.equal(parseRobotsDisallowsCart(robots), false);
   });
 });
 
@@ -198,6 +205,62 @@ describe('classifyWatchFor3hCart', () => {
     assert.equal(result.reason, 'no-numeric-variant-id');
   });
 
+  test('eligible for collapsed cart watch with p: records (tactile-turn)', () => {
+    const watch = { ...baseWatch, id: 'tactile-turn', collapse_variants: true };
+    const state = {
+      'tactile-turn': {
+        products: {
+          'p:123': { available: true, url: 'https://tactile-turn.com/products/123' }
+        }
+      }
+    };
+    const result = classifyWatchFor3hCart(watch, state, nowMs);
+    assert.equal(result.eligible, true);
+    assert.equal(result.reason, null);
+  });
+
+  test('eligible for collapsed cart watch with p: records (nottingham-tactical)', () => {
+    const watch = { ...baseWatch, id: 'nottingham-tactical', collapse_variants: true };
+    const state = {
+      'nottingham-tactical': {
+        products: {
+          'p:456': { available: true, url: 'https://nottingham-tactical.com/products/456' }
+        }
+      }
+    };
+    const result = classifyWatchFor3hCart(watch, state, nowMs);
+    assert.equal(result.eligible, true);
+    assert.equal(result.reason, null);
+  });
+
+  test('eligible for collapsed cart watch with p: records (gravitas)', () => {
+    const watch = { ...baseWatch, id: 'gravitas', collapse_variants: true };
+    const state = {
+      'gravitas': {
+        products: {
+          'p:789': { available: true, url: 'https://gravitas.com/products/789' }
+        }
+      }
+    };
+    const result = classifyWatchFor3hCart(watch, state, nowMs);
+    assert.equal(result.eligible, true);
+    assert.equal(result.reason, null);
+  });
+
+  test('excludes non-collapsed cart watch with collapse_variants true and p: records', () => {
+    const watch = { ...baseWatch, id: 'blackside-customs', collapse_variants: true };
+    const state = {
+      'blackside-customs': {
+        products: {
+          'p:123': { available: true, url: 'https://blackside-customs.com/products/123' }
+        }
+      }
+    };
+    const result = classifyWatchFor3hCart(watch, state, nowMs);
+    assert.equal(result.eligible, false);
+    assert.equal(result.reason, 'no-numeric-variant-id');
+  });
+
   test('excludes zero numeric variant ids', () => {
     const state = {
       'test-watch': {
@@ -233,6 +296,12 @@ describe('classifyWatchFor3hCart', () => {
     assert.equal(result.eligible, true);
     assert.equal(result.inStockCount, 2);
     assert.equal(result.numericInStockCount, 1);
+  });
+});
+
+describe('COLLAPSED_CART_WATCHES constant', () => {
+  test('matches expected list', () => {
+    assert.deepEqual(COLLAPSED_CART_WATCHES, ['tactile-turn', 'nottingham-tactical', 'gravitas']);
   });
 });
 
