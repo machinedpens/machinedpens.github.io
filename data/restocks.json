@@ -14184,7 +14184,9 @@
           },
           "product": "Bolt Action – Mini – Bronze",
           "product_url": "https://recon1.com/products/tactile-turn-bolt-action-mini-bronze",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Bolt Action – Mini – Copper",
@@ -14195,7 +14197,9 @@
           },
           "product": "Bolt Action – Mini – Copper",
           "product_url": "https://recon1.com/products/tactile-turn-bolt-action-mini-copper",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Bolt Action – Mini – Zirconium",
@@ -14206,7 +14210,9 @@
           },
           "product": "Bolt Action – Mini – Zirconium",
           "product_url": "https://recon1.com/products/tactile-turn-bolt-action-mini-zirconium",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Bolt Action – Short – Copper",
@@ -15409,7 +15415,9 @@
           },
           "product": "Tactile Turn Titanium DLC Clip Action Pen Standard",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-dlc-clip-action-pen-standard",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Ember Seasonal Release Bolt Action Pen Short (5.3”)",
@@ -15567,7 +15575,9 @@
           },
           "product": "Tactile Turn Titanium Stonewashed Clip Action Pen Short",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-stonewashed-clip-action-pen-short",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Stonewashed Clip Action Pen Standard",
@@ -15578,7 +15588,9 @@
           },
           "product": "Tactile Turn Titanium Stonewashed Clip Action Pen Standard",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-stonewashed-clip-action-pen-standard",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Stonewashed Switch Pen Short",
@@ -17113,7 +17125,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen Titanium ISO Engraved",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-g2-pen-titanium-iso-engraved",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen Titanium Wilson Engraved",
@@ -17575,7 +17589,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Single Lock Smoothie Parker Tumbled Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-single-lock-smoothie-pilot-g2-full-size-pen-copy",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Single Lock Smoothie Pilot G2 Full-Size Pen",
@@ -24659,7 +24675,9 @@
           },
           "product": "Maverick Customs Full Size FU Flipper Universal Pen Plain Zirconium,  Zirconium Flipper & Pocket Clip",
           "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-plain-zirconium-zirconium-flipper-pocket-clip/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Full Size FU Flipper Universal Pen Red & Purple Cerakoted Aluminum,  SW Titanium Clip, Black & Red G10 Flipper",
@@ -25310,7 +25328,9 @@
           },
           "product": "Tactile Turn Ultem Bolt Action Pen Standard Size 5.6\", Blue",
           "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-standard-size-5-6-blue/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Ultem Bolt Action Pen Standard Size 5.6\", Green",
@@ -25838,7 +25858,9 @@
           },
           "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Matte Finish",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-matte-finish",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
@@ -25849,7 +25871,9 @@
           },
           "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Full Digital Blasted Tumbled",
