@@ -3437,7 +3437,7 @@
           },
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
-          "qty": 23,
+          "qty": 22,
           "qty_variants": 1
         },
         {
@@ -24068,8 +24068,8 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-18T17:02:57.120Z",
-      "in_stock": 88,
+      "changed_at": "2026-12-19T08:32:43.251Z",
+      "in_stock": 87,
       "total": 88,
       "items": [
         {
@@ -24978,17 +24978,6 @@
           "maker": "tactile-turn"
         },
         {
-          "name": "Tactile Turn X Ti2 Design Bolt Action Pen, Blue Art Deco Milled Titanium, Standard Size 5.6\"",
-          "url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-blue-art-deco-milled-titanium-standard-size-5-6/",
-          "price": {
-            "amount": 299,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn X Ti2 Design Bolt Action Pen, Blue Art Deco Milled Titanium, Standard Size 5.6\"",
-          "product_url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-blue-art-deco-milled-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
-        },
-        {
           "name": "Tactile Turn X Ti2 Design Bolt Action Pen, Bronze Art Deco Milled Titanium, Standard Size 5.6\"",
           "url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-bronze-art-deco-milled-titanium-standard-size-5-6/",
           "price": {
@@ -25743,6 +25732,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-pvk-41829-20261219T083232",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "pvk",
+      "product_name": "Tactile Turn X Ti2 Design Bolt Action Pen, Blue Art Deco Milled Titanium, Standard Size 5.6\"",
+      "product_url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-blue-art-deco-milled-titanium-standard-size-5-6/",
+      "detected_at": "2026-12-19T08:32:32.940Z",
+      "price": {
+        "amount": 299,
+        "currency": "USD"
+      },
+      "source_url": "https://pvk.com/custom-pens-s/728.htm",
+      "product": "Tactile Turn X Ti2 Design Bolt Action Pen, Blue Art Deco Milled Titanium, Standard Size 5.6\""
+    },
     {
       "id": "soldout-dlttrading-178050-20261219T080207",
       "type": "sold_out",
