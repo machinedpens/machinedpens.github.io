@@ -4436,8 +4436,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-19T23:16:30.312Z",
-      "in_stock": 40,
+      "changed_at": "2026-12-19T23:32:54.405Z",
+      "in_stock": 38,
       "total": 577,
       "items": [
         {
@@ -4557,16 +4557,6 @@
           },
           "product": "PL-725-W: Clickshift™ \"Suppressor\"",
           "product_url": "https://magnuspens.com/products/pl-791-l-clickshift™-suppressor"
-        },
-        {
-          "name": "PL-735-X: Clickshift™ \"Maze\" *BLEM*",
-          "url": "https://magnuspens.com/products/pl-735-x-clickshift™-maze",
-          "price": {
-            "amount": 227,
-            "currency": "USD"
-          },
-          "product": "PL-735-X: Clickshift™ \"Maze\" *BLEM*",
-          "product_url": "https://magnuspens.com/products/pl-735-x-clickshift™-maze"
         },
         {
           "name": "PL-737-X: Clickshift™ \"Machinist\" *BLEM*",
@@ -4717,16 +4707,6 @@
           },
           "product": "PL-788-W: Bolty - Grip \"Fine Golf\"",
           "product_url": "https://magnuspens.com/products/pl-788-w-bolty-grip-fine-golf"
-        },
-        {
-          "name": "PL-788-X: Clickshift™ \"Mort\" *BLEM*",
-          "url": "https://magnuspens.com/products/pl-788-x-clickshift™-mort-blem",
-          "price": {
-            "amount": 357,
-            "currency": "USD"
-          },
-          "product": "PL-788-X: Clickshift™ \"Mort\" *BLEM*",
-          "product_url": "https://magnuspens.com/products/pl-788-x-clickshift™-mort-blem"
         },
         {
           "name": "PL-789-W: Bolty - Grip \"Fine Golf\"",
@@ -24588,7 +24568,7 @@
           "product": "Drop Date (12/23): URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
           "maker": "magnus-pens",
-          "qty": 22,
+          "qty": 21,
           "qty_variants": 1
         },
         {
@@ -26649,6 +26629,40 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72350423711997-20261219T233053",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-735-X: Clickshift™ \"Maze\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-735-x-clickshift™-maze",
+      "detected_at": "2026-12-19T23:30:53.579Z",
+      "price": {
+        "amount": 227,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-735-X: Clickshift™ \"Maze\" *BLEM*",
+      "in_stock_since": "2026-12-19T22:30:01.000Z",
+      "sold_out_in_ms": 3652579
+    },
+    {
+      "id": "soldout-magnus-pens-72383404015869-20261219T233053",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-788-X: Clickshift™ \"Mort\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-788-x-clickshift™-mort-blem",
+      "detected_at": "2026-12-19T23:30:53.579Z",
+      "price": {
+        "amount": 357,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-788-X: Clickshift™ \"Mort\" *BLEM*",
+      "in_stock_since": "2026-12-19T22:30:05.000Z",
+      "sold_out_in_ms": 3648579
+    },
     {
       "id": "soldout-karas-pen-co-67679286296676-20261219T224527",
       "type": "sold_out",
