@@ -9074,7 +9074,7 @@
           },
           "product": "Liminal Squire Hex Pen",
           "product_url": "https://baronfig.com/products/liminal-squire-hex",
-          "qty": 50,
+          "qty": 49,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -14744,7 +14744,9 @@
           },
           "product": "Dmitry Streltsov Ace Titanium Pen",
           "product_url": "https://ncblade.com/products/dmitry-streltsov-ace-titanium-pen",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Bamboo Titanium Motif Pen",
@@ -15293,7 +15295,9 @@
           },
           "product": "Tactile Turn All star Seasonal Release Titanium Bolt Action Standard (5.6”)",
           "product_url": "https://ncblade.com/products/tactile-turn-all-star-seasonal-release-titanium-bolt-action-standard-5-6",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn All Star Seasonal Release Titanium Slim Bolt Action Mini (4.6”)",
@@ -15744,7 +15748,9 @@
           },
           "product": "Tuff Writer Precision Press Pen Unit 01 V-Spec",
           "product_url": "https://ncblade.com/products/tuff-writer-precision-press-pen-unit-01-v-spec",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Precision Press Pen w/ Black Aluminum Barrel",
@@ -17773,7 +17779,9 @@
           },
           "product": "Tactile Turn Short DLC Titanium Clip Action Pen",
           "product_url": "https://www.knifejoy.com/products/tactile-turn-short-dlc-titanium-clip-action-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Short Machined Titanium Switch Pen",
@@ -17797,7 +17805,9 @@
           },
           "product": "Tactile Turn Short Stonewash Titanium Clip Action Pen",
           "product_url": "https://www.knifejoy.com/products/tactile-turn-short-stonewash-titanium-clip-action-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Standard DLC Titanium Clip Action Pen",
@@ -17845,7 +17855,9 @@
           },
           "product": "Tactile Turn Standard Stonewash Titanium Switch Pen",
           "product_url": "https://www.knifejoy.com/products/tactile-turn-standard-stonewash-titanium-switch-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
         }
       ]
     },
@@ -24572,7 +24584,9 @@
           },
           "product": "Blackside Customs Titanium Pen Click Tank - Foilcam Finish",
           "product_url": "https://pvk.com/blackside-customs-titanium-pen-click-tank-foilcam-finish/",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs/Starlingear BSC-P Pen \"One Of a Kind\" Chomper Distressed Copper Pen",
@@ -25009,7 +25023,9 @@
           },
           "product": "Tactile Turn \"Off Grid\" Seasonal Release Side Click Pen, Titanium Short Size 5.3\", Custom Cerakoted Short Body",
           "product_url": "https://pvk.com/tactile-turn-off-grid-seasonal-release-side-click-pen-titanium-short-size-5-3-custom-cerakoted-short-body/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn \"Off Grid\" Seasonal Release Side Click Pen, Titanium Standard Size 5.8\", Custom Cerakoted Standard Body",
@@ -25020,7 +25036,9 @@
           },
           "product": "Tactile Turn \"Off Grid\" Seasonal Release Side Click Pen, Titanium Standard Size 5.8\", Custom Cerakoted Standard Body",
           "product_url": "https://pvk.com/tactile-turn-off-grid-seasonal-release-side-click-pen-titanium-standard-size-5-8-custom-cerakoted-standard-body/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Black Back Piece",
