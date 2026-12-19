@@ -3448,7 +3448,7 @@
           },
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
-          "qty": 22,
+          "qty": 21,
           "qty_variants": 1
         },
         {
@@ -14247,7 +14247,9 @@
           },
           "product": "Cptn Axel Full Size TiBolt Pen - CrystalTi - Steel Flame Bronze Hard Hannya Pocket Clip - Fap Cap",
           "product_url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-crystalti-steel-flame-bronze-hard-hannya-pocket-clip-fap-cap",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Cptn Axel Full Size TiBolt Pen - CrystalTi Tuxedo Dragon - Zirconium Accents - Fap Cap",
@@ -14456,7 +14458,9 @@
           },
           "product": "Mini G2 TiCkler Pen - Titanium Stonewashed Plain",
           "product_url": "https://recon1.com/products/ticlicker-pen-titanium-stonewashed-plain",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "OG1 Ballpoint Pen #237",
@@ -14960,7 +14964,9 @@
           "product": "Marfione Custom Siphon Pen II Titanium Ice Blue Slab Side w/ Blue Stippled Cartridge Tube & Blue Accents",
           "product_url": "https://ncblade.com/products/pre-owned-marfione-custom-siphon-pen-ii-titanium-ice-blue-slab-side-w-blue-stippled-cartridge-tube-blue-accents",
           "maker": null,
-          "brand": "Marfione Custom Knives"
+          "brand": "Marfione Custom Knives",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon Pen II Titanium Purple Haze Frag w/ Purple Accents",
@@ -15397,7 +15403,9 @@
           },
           "product": "Tactile Turn Titanium Roswell Seasonal Release Bolt Action Short (5.1”) Pen",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-roswell-seasonal-release-bolt-action-short-5-1-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Sprout Seasonal Release Side Click Pen Short (5.3”)",
@@ -16860,7 +16868,9 @@
           },
           "product": "Fellhoelter TiBolt Full Size Black G10 Inlay Pen",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-black-g10-inlay-pen",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter Tibolt Full Size Diamond Engraved Acid Washed Titanium Pen",
@@ -17150,7 +17160,9 @@
           },
           "product": "Fellhoelter TiCKler Spiral Fluted",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tickler-spiral-fluted",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCKler Straight Fluted",
@@ -24253,7 +24265,9 @@
           "product": "CRKT Techliner Magnetic Pen Aluminum - Blue",
           "product_url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond2.htm",
           "maker": null,
-          "brand": "CRKT"
+          "brand": "CRKT",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "CRKT Techliner Magnetic Pen Aluminum Fisher Space Pen",
@@ -24265,7 +24279,9 @@
           "product": "CRKT Techliner Magnetic Pen Aluminum Fisher Space Pen",
           "product_url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond.htm",
           "maker": null,
-          "brand": "CRKT"
+          "brand": "CRKT",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "CRKT/Williams Tactical Defense Pen TPENWK, Black Aluminum Pen",
@@ -25344,7 +25360,9 @@
           },
           "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - White & Black Distressed Cerakote - Straight Flute with Dots",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-white-black-distressed-cerakote-straight-flute-with-dots",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Copper Patina Cerakote Spiral Flute with Dots 250th Edition",
@@ -25355,7 +25373,9 @@
           },
           "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Copper Patina Cerakote Spiral Flute with Dots 250th Edition",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-copper-patina-cerakote-spiral-flute-with-dots-250th-edition",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Honey Badger FDE & Black Cerakote",
