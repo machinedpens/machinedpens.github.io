@@ -3484,7 +3484,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 273,
+          "qty": 272,
           "qty_variants": 1
         },
         {
@@ -3496,7 +3496,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 273,
+          "qty": 272,
           "qty_variants": 1
         },
         {
@@ -3520,7 +3520,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 68,
+          "qty": 67,
           "qty_variants": 1
         },
         {
@@ -7162,7 +7162,7 @@
           },
           "product": "Fountain EDC Pen",
           "product_url": "https://bigidesign.com/products/fountain-edc",
-          "qty": 272,
+          "qty": 271,
           "qty_variants": 6,
           "variants_in_stock": 6,
           "variants_total": 6
@@ -14587,7 +14587,9 @@
           },
           "product": "Slim Bolt Action – Mini – Bronze",
           "product_url": "https://recon1.com/products/tactile-turn-slim-bolt-action-mini-bronze",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Slim Bolt Action – Short – Bronze",
@@ -14598,7 +14600,9 @@
           },
           "product": "Slim Bolt Action – Short – Bronze",
           "product_url": "https://recon1.com/products/tactile-turn-slim-bolt-action-short-bronze",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "TiButton - Titanium Parker Full Spiral Flute RH SL Tumbled Pen",
@@ -15098,7 +15102,9 @@
           "product": "Microtech Siphon Pen II Stainless Steel Apocalyptic Claw Signature Series 401-SS-APCS",
           "product_url": "https://ncblade.com/products/microtech-siphon-pen-ii-stainless-steel-apocalyptic-claw-signature-series-401-ss-apcs",
           "maker": null,
-          "brand": "Microtech Knives"
+          "brand": "Microtech Knives",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Siphon Pen II Stainless Steel Apocalyptic Skull Frag Signature Series 401-TIFR-APSS",
@@ -15110,7 +15116,9 @@
           "product": "Microtech Siphon Pen II Stainless Steel Apocalyptic Skull Frag Signature Series 401-TIFR-APSS",
           "product_url": "https://ncblade.com/products/microtech-siphon-pen-ii-stainless-steel-apocalyptic-skull-frag-signature-series-401-ssfr-apss",
           "maker": null,
-          "brand": "Microtech Knives"
+          "brand": "Microtech Knives",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Siphon Pen II Titanium Claw Apocalyptic 401-TI-APCS",
@@ -15472,7 +15480,9 @@
           },
           "product": "Tactile Turn Titanium Machined Clip Action Pen Short",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-machined-clip-action-pen-short",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Machined Switch Pen Short",
@@ -17051,7 +17061,9 @@
           },
           "product": "Fellhoelter Tibolt Full Size Twist Engraved Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-twist-engraved-titanium-pen",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter Tibolt Full Wilson Engraved Pen",
@@ -17475,7 +17487,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock Pilot G2 Full-Size Digital Blasted Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-pilot-g2-full-size-full-carved-digital-blasted-titanium-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock Pilot G2 Full-Size Digital Tumbled Titanium Pen",
@@ -17486,7 +17500,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock Pilot G2 Full-Size Digital Tumbled Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-pilot-g2-full-size-digital-tumbled-titanium-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock Pilot G2 Full-Size Full Carved Titanium Pen",
@@ -25306,7 +25322,9 @@
           },
           "product": "Tactile Turn Ultem Bolt Action Pen Short Size 5.1\", Blue",
           "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-short-size-5-1-blue/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Ultem Bolt Action Pen Short Size 5.1\", Green",
@@ -25317,7 +25335,9 @@
           },
           "product": "Tactile Turn Ultem Bolt Action Pen Short Size 5.1\", Green",
           "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-short-size-5-1-green/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Ultem Bolt Action Pen Standard Size 5.6\", Blue",
@@ -25341,7 +25361,9 @@
           },
           "product": "Tactile Turn Ultem Bolt Action Pen Standard Size 5.6\", Green",
           "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-standard-size-5-6-green/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn X Ti2 Design Bolt Action Pen, Bronze Art Deco Milled Titanium, Standard Size 5.6\"",
@@ -25884,7 +25906,9 @@
           },
           "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Full Digital Blasted Tumbled",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-full-digital-blasted-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Honey Badger Blackened Tumbled",
@@ -25895,7 +25919,9 @@
           },
           "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Honey Badger Blackened Tumbled",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-blackened-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Partially Digital Tumbled",
