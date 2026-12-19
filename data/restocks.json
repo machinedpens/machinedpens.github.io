@@ -24725,7 +24725,9 @@
           "product": "CRKT/Williams Tactical Defense Pen TPENWK, Black Aluminum Pen",
           "product_url": "https://pvk.com/crkt-williams-tactical-defense-pen-tpenwk-black-aluminum-pen/",
           "maker": null,
-          "brand": "CRKT"
+          "brand": "CRKT",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Enrique Pena Bolt Action Pen, Black Coated Titanium With A Mokuti  Pocket Clip",
@@ -25279,7 +25281,9 @@
           },
           "product": "Tactile Turn Bolt Action Pen, Machined Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-machined-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Pen, Stonewashed Titanium, Short Size 5.1\"",
@@ -25446,7 +25450,9 @@
           },
           "product": "Tactile Turn Slim Bolt Action Pen, Black DLC Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-black-dlc-titanium-standard-size-5-6-wef3/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Slim Bolt Action Pen, Machined Titanium, Mini Size 4.4\"",
@@ -25678,7 +25684,9 @@
           },
           "product": "Tactile Turn X Ti2 Design Bolt Action Pen, Bronze Art Deco Milled Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-bronze-art-deco-milled-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn X Ti2 Design Bolt Action Pen, Green Art Deco Milled Titanium, Standard Size 5.6\"",
