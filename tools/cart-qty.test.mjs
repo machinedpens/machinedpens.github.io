@@ -350,7 +350,7 @@ describe('historyLine', () => {
       [Math.floor(new Date('2024-12-14T12:00:00-05:00').getTime() / 60000), 3, 'c']
     ];
     const line = historyLine(points, nowMs);
-    assert.equal(line, 'started at 40 on Dec 10');
+    assert.equal(line, 'started at 40 on Dec 10 (4d ago)');
   });
 
   test('uses on <date> when the start day is not today', () => {
@@ -361,7 +361,7 @@ describe('historyLine', () => {
       [Math.floor(new Date('2024-12-14T12:00:00-05:00').getTime() / 60000), 3, 'c']
     ];
     const line = historyLine(points, nowMs);
-    assert.equal(line, 'started at 40 on Dec 10');
+    assert.equal(line, 'started at 40 on Dec 10 (5d ago)');
   });
 
   test('returns empty for fewer than 2 distinct points', () => {
@@ -387,7 +387,7 @@ describe('historyLine', () => {
       [Math.floor(new Date('2026-12-18T22:02:00-05:00').getTime() / 60000), 6, 'c']
     ];
     const line = historyLine(points, nowMs);
-    assert.equal(line, 'started at 28 today');
+    assert.equal(line, 'started at 28 today (13h ago)');
   });
 
   test('shows restocked to N after a mid-history restock', () => {
@@ -398,7 +398,7 @@ describe('historyLine', () => {
       [Math.floor(new Date('2026-12-18T18:33:00-05:00').getTime() / 60000), 42, 'c']
     ];
     const line = historyLine(points, nowMs);
-    assert.equal(line, 'restocked to 43 today');
+    assert.equal(line, 'restocked to 43 today (10h ago)');
   });
 
   test('ignores +1 bumps when finding the run start', () => {
@@ -410,7 +410,7 @@ describe('historyLine', () => {
       [Math.floor(new Date('2026-12-18T23:47:00-05:00').getTime() / 60000), 51, 'c']
     ];
     const line = historyLine(points, nowMs);
-    assert.equal(line, 'started at 52 on Dec 16');
+    assert.equal(line, 'started at 52 on Dec 16 (2d ago)');
   });
 
   test('returns empty when the latest quantity is at or above the run start', () => {
@@ -423,6 +423,26 @@ describe('historyLine', () => {
     ];
     const line = historyLine(points, nowMs);
     assert.equal(line, '');
+  });
+
+  test('shows minutes ago when under an hour', () => {
+    const nowMs = new Date('2026-12-18T23:00:00-05:00').getTime();
+    const points = [
+      [Math.floor(new Date('2026-12-18T22:15:00-05:00').getTime() / 60000), 28, 'c'],
+      [Math.floor(new Date('2026-12-18T22:50:00-05:00').getTime() / 60000), 6, 'c']
+    ];
+    const line = historyLine(points, nowMs);
+    assert.equal(line, 'started at 28 today (45m ago)');
+  });
+
+  test('omits the relative time when under a minute', () => {
+    const nowMs = new Date('2026-12-18T22:15:30-05:00').getTime();
+    const points = [
+      [Math.floor(new Date('2026-12-18T22:15:00-05:00').getTime() / 60000), 28, 'c'],
+      [Math.floor(new Date('2026-12-18T22:50:00-05:00').getTime() / 60000), 6, 'c']
+    ];
+    const line = historyLine(points, nowMs);
+    assert.equal(line, 'started at 28 today');
   });
 });
 

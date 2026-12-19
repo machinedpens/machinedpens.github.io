@@ -62,7 +62,18 @@
     var when = peakDate.toLocaleDateString('en-US', nyDay) === new Date().toLocaleDateString('en-US', nyDay)
       ? 'today'
       : 'on ' + peakDate.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
-    return (runStart > 0 ? 'restocked to ' : 'started at ') + startQty + ' ' + when;
+    var diff = Date.now() - peakDate.getTime();
+    var ago = '';
+    if (diff >= 60000) {
+      var minutes = Math.floor(diff / 60000);
+      if (minutes < 60) ago = minutes + 'm ago';
+      else {
+        var hours = Math.floor(diff / 3600000);
+        if (hours < 24) ago = hours + 'h ago';
+        else ago = Math.floor(diff / 86400000) + 'd ago';
+      }
+    }
+    return (runStart > 0 ? 'restocked to ' : 'started at ') + startQty + ' ' + when + (ago ? ' (' + ago + ')' : '');
   }
 
   // ---- Stock Watch revamp: state, search, sort, grouping (page mode) ----

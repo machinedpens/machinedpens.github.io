@@ -344,7 +344,19 @@ export function historyLine(points, nowMs) {
   const when = peakDate.toLocaleDateString('en-US', nyDay) === nowDate.toLocaleDateString('en-US', nyDay)
     ? 'today'
     : 'on ' + peakDate.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
-  return (runStart > 0 ? 'restocked to ' : 'started at ') + startQty + ' ' + when;
+  // Relative time parenthetical
+  const diff = nowMs - peakDate.getTime();
+  let ago = '';
+  if (diff >= 60000) {
+    const minutes = Math.floor(diff / 60000);
+    if (minutes < 60) ago = `${minutes}m ago`;
+    else {
+      const hours = Math.floor(diff / 3600000);
+      if (hours < 24) ago = `${hours}h ago`;
+      else ago = `${Math.floor(diff / 86400000)}d ago`;
+    }
+  }
+  return (runStart > 0 ? 'restocked to ' : 'started at ') + startQty + ' ' + when + (ago ? ` (${ago})` : '');
 }
 
 export async function runCartPass({ watches, state, events, nowMs = Date.now(), env = process.env, fetchImpl = globalThis.fetch, log = console.error, sleep = (ms) => new Promise(r => setTimeout(r, ms)), budgetMs = 60000 }) {
