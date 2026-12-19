@@ -18,7 +18,11 @@
   function mpSlug(text) { try { if (window.MPTrack && window.MPTrack.slug) return window.MPTrack.slug(text); } catch (e) {} return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'item'; }
 
   var favOnly = false;
+  var fastOnly = false;
   var qtyHistory = null;
+  var restocksFileMs = null;
+  var sellingFast = {};
+  var sellingFastOrder = [];
   var makerFilter = null;
 
   function loadQtyHistory() {
@@ -74,6 +78,103 @@
       }
     }
     return (runStart > 0 ? 'restocked to ' : 'started at ') + startQty + ' ' + when + (ago ? ' (' + ago + ')' : '');
+  }
+
+  // Freshness of the stock data in ms since epoch: restocks.json `updated` if it has a time part, else the file's Last-Modified header, else null.
+  function restocksFreshMs(updated, lastModified) {
+    if (typeof updated === 'string' && updated.indexOf('T') !== -1) {
+      var t = Date.parse(updated);
+      if (!isNaN(t)) return t;
+    }
+    if (lastModified) {
+      var m = Date.parse(lastModified);
+      if (!isNaN(m)) return m;
+    }
+    return null;
+  }
+  function stockDataFresh() {
+    return restocksFileMs !== null && Date.now() - restocksFileMs <= 90 * 60000;
+  }
+
+  // Selling fast: returns { score } when the in-stock product's current sell-down run qualifies, else null.
+  function sellingFastInfo(points, nowMs) {
+    if (!points || points.length < 2) return null;
+    var c = [];
+    for (var i = 0; i < points.length; i++) {
+      if (c.length === 0 || c[c.length - 1][1] !== points[i][1]) c.push(points[i]);
+    }
+    if (c.length < 2) return null;
+    var runStart = 0;
+    for (var k = 1; k < c.length; k++) {
+      var up = c[k][1] - c[k - 1][1];
+      if (up >= 2 && (up >= 5 || up * 10 >= c[k - 1][1])) runStart = k;
+    }
+    var peak = runStart;
+    for (var m = runStart + 1; m < c.length; m++) {
+      if (c[m][1] > c[peak][1]) peak = m;
+    }
+    var startQty = c[peak][1];
+    var startMs = c[peak][0] * 60000;
+    var currQty = c[c.length - 1][1];
+    var sold = startQty - currQty;
+    var downSteps = 0;
+    for (var d = peak + 1; d < c.length; d++) {
+      if (c[d][1] < c[d - 1][1]) downSteps++;
+    }
+    if (!(sold >= 3 && downSteps >= 2 && startQty >= 5)) return null;
+    var hours = Math.max(0, nowMs - startMs) / 3600000;
+    var pct = sold / startQty;
+    var batch = (nowMs - startMs) <= 24 * 3600000 && pct >= 0.45;
+    // 2h late spike: quantity in effect at now - 2h (last collapsed point at or before it, else the first point),
+    // but never below the current run's start if the run began inside the window.
+    var wStart = nowMs - 2 * 3600000;
+    var qAt = c[0][1];
+    for (var w = 0; w < c.length; w++) {
+      if (c[w][0] * 60000 <= wStart) qAt = c[w][1];
+    }
+    if (startMs > wStart && startQty > qAt) qAt = startQty;
+    var drop2 = qAt - currQty;
+    var spike = drop2 >= 3 && qAt > 0 && drop2 / qAt >= 0.30;
+    if (!batch && !spike) return null;
+    var rate2 = qAt > 0 ? Math.max(0, drop2) / qAt / 2 : 0;
+    return { score: Math.max(pct / Math.max(1, hours), rate2), pct: pct };
+  }
+
+  function sellingFastKey(watchId, product) { return watchId + '\n' + product; }
+
+  // Recompute the (max 3) selling-fast pens across all shops with real counts.
+  function computeSellingFast() {
+    sellingFast = {};
+    sellingFastOrder = [];
+    if (!stockDataFresh() || !qtyHistory || !data || !data.stock_now) return;
+    var nowMs = Date.now();
+    var found = [];
+    var stockNow = data.stock_now;
+    Object.keys(stockNow).forEach(function (wid) {
+      var snap = stockNow[wid] || {};
+      if (snap.hide_qty === true) return;
+      var hist = qtyHistory[wid];
+      if (!hist) return;
+      var seen = {};
+      (Array.isArray(snap.items) ? snap.items : []).forEach(function (item) {
+        if (!(typeof item.qty === 'number' && item.qty > 0)) return;
+        var product = item.product || item.name;
+        if (seen[product]) return;
+        seen[product] = true;
+        if (!hist[product]) return;
+        var info = sellingFastInfo(hist[product], nowMs);
+        if (info) found.push({ key: sellingFastKey(wid, product), score: info.score });
+      });
+    });
+    found.sort(function (a, b) { return b.score - a.score; });
+    found.slice(0, 3).forEach(function (f, idx) {
+      sellingFast[f.key] = idx;
+      sellingFastOrder.push(f.key);
+    });
+  }
+
+  function isSellingFast(watchId, product) {
+    return Object.prototype.hasOwnProperty.call(sellingFast, sellingFastKey(watchId, product));
   }
 
   // ---- Stock Watch revamp: state, search, sort, grouping (page mode) ----
@@ -242,6 +343,9 @@
     if (typeof hideQty === 'boolean' && !hideQty && qtyHistory && watchId && qtyHistory[watchId] && qtyHistory[watchId][g.product]) {
       var line = qtyHistoryLine(qtyHistory[watchId][g.product]);
       if (line) meta.push('<span class="sw-hist">' + escapeHtml(line) + '</span>');
+    }
+    if (cardMode && typeof hideQty === 'boolean' && !hideQty && watchId && isSellingFast(watchId, g.product)) {
+      meta.push('<span class="sw-selling-fast">Selling fast</span>');
     }
     var makerHtml = '';
     var displayName = g.product;
@@ -479,7 +583,24 @@
       }
       rows.push({ w: w, slug: w.id, snap: snap, isRetailer: isRetailer, groups: groups, allGroups: allGroups, totalItems: totalItems, shownItems: shownItems });
     });
-    if (swState.sort !== 'default') {
+
+    var fastActive = fastOnly && sellingFastOrder.length > 0;
+    if (fastActive) {
+      var fastRows = [];
+      rows.forEach(function (r) {
+        var hideQtyR = r.w.hide_qty === true || r.snap.hide_qty === true;
+        if (hideQtyR) return;
+        var keep = r.groups.filter(function (g) { return isSellingFast(r.w.id, g.product); });
+        if (!keep.length) return;
+        keep = keep.slice().sort(function (a, b) { return sellingFast[sellingFastKey(r.w.id, a.product)] - sellingFast[sellingFastKey(r.w.id, b.product)]; });
+        var best = sellingFast[sellingFastKey(r.w.id, keep[0].product)];
+        fastRows.push({ w: r.w, slug: r.slug, snap: r.snap, isRetailer: r.isRetailer, groups: keep, allGroups: keep, totalItems: r.totalItems, shownItems: r.shownItems, best: best });
+      });
+      fastRows.sort(function (a, b) { return a.best - b.best; });
+      rows = fastRows;
+    }
+
+    if (!fastActive && swState.sort !== 'default') {
       rows = sortEntries(rows, swState.sort, function (r) { return r.w.label; });
     }
 
@@ -490,7 +611,7 @@
       models += N;
       var preorder = isPreorder(w, r.snap);
       var key = w.id;
-      var isOpen = searching ? true : (openState[key] === true);
+      var isOpen = searching || fastActive ? true : (openState[key] === true);
       html += '<li class="restock-shop" id="' + escapeHtml(w.id) + '">';
       html += '<details class="restock-line-details" data-key="' + escapeHtml(key) + '"' + (isOpen ? ' open' : '') + '>';
       html += '<summary class="restock-line-link">';
@@ -521,7 +642,7 @@
             var gkey = w.id + '/' + bk;
             var total = totals[bk] || b.groups.length;
             var defOpen = r.allGroups.length <= BIG_SHOP || total <= SMALL_GROUP;
-            var gOpen = searching ? true : (openState[gkey] === undefined ? defOpen : openState[gkey]);
+            var gOpen = searching || fastActive ? true : (openState[gkey] === undefined ? defOpen : openState[gkey]);
             var nText = searching ? b.groups.length + ' of ' + total : String(b.groups.length);
             html += '<details class="sw-maker-group" data-key="' + escapeHtml(gkey) + '" data-maker="' + escapeHtml(bk) + '"' + (gOpen ? ' open' : '') + '>';
             html += '<summary><span class="sw-mg-name">' + escapeHtml(b.name) + '</span><span class="sw-mg-n">' + nText + '</span></summary>';
@@ -666,6 +787,38 @@
       .catch(function () {
         return null;
       });
+  }
+
+  function updateFastChip() {
+    var host = document.getElementById('in-stock');
+    if (!host) return;
+    var chip = document.getElementById('sw-fast-toggle');
+    if (!chip) {
+      var wrap = document.createElement('div');
+      wrap.className = 'sw-feed-chips sw-stock-chips';
+      wrap.id = 'sw-stock-chips';
+      wrap.setAttribute('role', 'group');
+      wrap.setAttribute('aria-label', 'Filter in-stock pens');
+      wrap.innerHTML = '<button type="button" class="sw-chip" id="sw-fast-toggle" aria-pressed="false"></button>';
+      var h = document.getElementById('stock-h');
+      if (h && h.parentNode === host) host.insertBefore(wrap, h.nextSibling);
+      else host.insertBefore(wrap, host.firstChild);
+      chip = document.getElementById('sw-fast-toggle');
+      chip.addEventListener('click', function () {
+        fastOnly = !fastOnly;
+        render();
+      });
+    }
+    var n = sellingFastOrder.length;
+    var wrapEl = document.getElementById('sw-stock-chips');
+    if (n === 0) {
+      fastOnly = false;
+      wrapEl.hidden = true;
+      return;
+    }
+    wrapEl.hidden = false;
+    chip.textContent = 'Selling fast (' + n + ')';
+    chip.setAttribute('aria-pressed', fastOnly ? 'true' : 'false');
   }
 
   function updateLastCheckedElements() {
@@ -1590,9 +1743,10 @@
     fetch(url, { cache: 'no-store' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
+        return res.json().then(function (j) { j.__lastModified = res.headers.get('Last-Modified'); return j; });
       })
       .then(function (json) {
+        restocksFileMs = restocksFreshMs(json.updated, json.__lastModified);
         rawData = json;
         data = mergePrivate(json);
         lastFetchTime = Date.now();
@@ -1810,6 +1964,7 @@
       } else {
         filteredWatchList = byFav(watchList);
       }
+      computeSellingFast();
       var built = buildStockHtml(filteredWatchList, stockNow, hasFavs);
       if (stockCountEl) stockCountEl.textContent = String(built.models);
       var searching = tokens.length > 0;
@@ -1833,6 +1988,7 @@
         resultEl.hidden = !resultText;
       }
       updateToggleAllLabel();
+      updateFastChip();
     }
     renderHeadline(groups.sold);
     setTab(swTab, false);
@@ -2103,12 +2259,14 @@
     })
     .then(function (res) {
       var filter = res[1];
-      return res[0].json().then(function (restocksData) { return [restocksData, filter]; });
+      return res[0].json().then(function (restocksData) { return [restocksData, filter, res[0].headers.get('Last-Modified')]; });
     })
     .then(function (res) {
       var restocksData = res[0];
       var filter = res[1];
+      var lastMod = res[2];
       if (filter) makerFilter = filter;
+      restocksFileMs = restocksFreshMs(restocksData.updated, lastMod);
       rawData = restocksData;
       data = mergePrivate(restocksData);
       if (makerFilter) data = makerFilter.filterData(data);

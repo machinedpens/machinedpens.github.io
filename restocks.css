@@ -295,3 +295,8 @@ html.alerts-open { overflow: hidden; }
 #latest.maker-section { margin-top: 0; padding-top: 0; border-top: 0; }
 #latest .maker-kicker { margin-top: 10px; }
 #in-stock { margin-top: 12px; }
+
+/* In stock: Selling fast filter chip and card label */
+.sw-stock-chips { margin: 8px 0 2px; }
+.sw-stock-chips[hidden] { display: none; }
+.sw-selling-fast { white-space: nowrap; font-weight: 600; }
