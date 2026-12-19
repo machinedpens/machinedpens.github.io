@@ -258,12 +258,215 @@ function extractBisConfig(html, ctx) {
   }
 }
 
+/**
+ * Shared helpers for the passive HTML extractors added for more shops.
+ * Collapsed watches (collapse_variants) store one record per product keyed 'p:<product id>',
+ * so for those pages the extractor returns { product: <sum over counted variants> }.
+ */
+function isCollapsedCtx(ctx) {
+  const ids = ctx && ctx.variantIds ? Array.from(ctx.variantIds) : [];
+  return ids.length > 0 && ids.every(id => String(id).startsWith('p:'));
+}
+
+function excludedByWatch(text, ctx) {
+  const list = Array.isArray(ctx?.exclude) ? ctx.exclude : [];
+  const lower = String(text || '').toLowerCase();
+  if (!lower) return false;
+  return list.some(x => {
+    const k = String(x || '').toLowerCase();
+    return k.length > 0 && lower.includes(k);
+  });
+}
+
+// Turn variant-id -> count into the return shape: per-variant keys, or { product: sum } for collapsed pages.
+function shapeResult(perVariant, ctx) {
+  const entries = Object.entries(perVariant).filter(([, q]) => validQty(q));
+  if (!isCollapsedCtx(ctx)) {
+    const out = {};
+    for (const [vid, q] of entries) {
+      if (ctx?.variantIds?.has(String(vid)) && ctx?.availableIds?.has(String(vid))) out[String(vid)] = q;
+    }
+    return out;
+  }
+  const sum = entries.reduce((s, [, q]) => s + q, 0);
+  return validQty(sum) ? { product: sum } : {};
+}
+
+function braceIdx0(html, m) {
+  return m.index + m[0].length - 1;
+}
+
+function parseJsonAt(text, idx) {
+  const balanced = extractBalanced(text, idx);
+  if (!balanced) return null;
+  try { return JSON.parse(balanced); } catch { return null; }
+}
+
+// Shopify theme pattern (Aerocrafted, Southern Blades, Arno Bernard):
+//   window.inventories['<productId>'][<variantId>] = { 'quantity': N, 'policy': 'deny', ... }
+function extractThemeInventories(html, ctx) {
+  try {
+    const re = /window\.inventories\['(\d+)'\]\[(\d+)\]\s*=\s*\{\s*'quantity':\s*(-?\d+)\s*,\s*'policy':\s*'(\w+)'/g;
+    const found = [];
+    let m;
+    while ((m = re.exec(html)) !== null) found.push({ vid: m[2], qty: Number(m[3]), policy: m[4] });
+    if (found.length === 0) return html.includes('window.inventories') ? {} : null;
+
+    // Variant titles/availability, when the page embeds them (ShopifyAnalytics variants array).
+    const info = new Map();
+    const vre = /"id":\s*"?(\d+)"?[^{}]{0,400}?"(?:untranslatedTitle|public_title|title)":\s*"([^"]*)"/g;
+    while ((m = vre.exec(html)) !== null) if (!info.has(m[1])) info.set(m[1], m[2]);
+
+    const collapsed = isCollapsedCtx(ctx);
+    const perVariant = {};
+    for (const f of found) {
+      if (f.policy === 'continue') continue;
+      if (!validQty(f.qty)) continue;
+      if (collapsed) {
+        const title = info.get(f.vid);
+        if (title !== undefined && excludedByWatch(title, ctx)) continue;
+      }
+      perVariant[f.vid] = f.qty;
+    }
+    return shapeResult(perVariant, ctx);
+  } catch {
+    return null;
+  }
+}
+
+// Globo apps: NC Blade uses GloboPreorderParams.product = {...}; AJOTO uses
+// var GloboSwatchConfig = { ... product: {...} }. Both then set
+//   <var>.product.variants[i].inventory_quantity = N
+function extractGloboInventory(html, ctx) {
+  try {
+    const sources = [
+      { name: 'GloboPreorderParams', marker: /GloboPreorderParams\.product\s*=\s*\{/g, wrap: false },
+      { name: 'GloboSwatchConfig', marker: /GloboSwatchConfig\s*=\s*\{/g, wrap: true }
+    ];
+    let sawMarker = false;
+    for (const src of sources) {
+      let m;
+      src.marker.lastIndex = 0;
+      while ((m = src.marker.exec(html)) !== null) {
+        sawMarker = true;
+        let braceIdx;
+        if (src.wrap) {
+          // The config object literal has unquoted keys; only its `product:` value is JSON.
+          const pIdx = html.indexOf('product:', braceIdx0(html, m));
+          if (pIdx === -1) continue;
+          braceIdx = html.indexOf('{', pIdx + 'product:'.length);
+        } else {
+          braceIdx = html.indexOf('{', m.index + m[0].length - 1);
+        }
+        const obj = parseJsonAt(html, braceIdx);
+        if (!obj || !Array.isArray(obj.variants)) continue;
+        const assignRe = new RegExp(src.name.replace('.', '\\.') + "\\.product\\.variants\\[(\\d+)\\]\\.inventory_quantity\\s*=\\s*(-?\\d+)", 'g');
+        const perVariant = {};
+        let a;
+        let anyAssign = false;
+        while ((a = assignRe.exec(html)) !== null) {
+          anyAssign = true;
+          const v = obj.variants[Number(a[1])];
+          const q = Number(a[2]);
+          if (!v || v.id === undefined) continue;
+          if (v.available === false) continue;
+          if (v.inventory_policy === 'continue') continue;
+          if (!validQty(q)) continue;
+          if (excludedByWatch(v.title || v.public_title || '', ctx) && isCollapsedCtx(ctx)) continue;
+          perVariant[String(v.id)] = q;
+        }
+        if (!anyAssign) continue;
+        return shapeResult(perVariant, ctx);
+      }
+    }
+    return sawMarker ? {} : null;
+  } catch {
+    return null;
+  }
+}
+
+// Northwest Knives: <script type="application/json" data-kit-selected-variant>{...variant...}</script>
+function extractNwkKitVariant(html, ctx) {
+  try {
+    const re = /<script[^>]*data-kit-selected-variant[^>]*>([\s\S]*?)<\/script>/g;
+    let m;
+    let saw = false;
+    const perVariant = {};
+    while ((m = re.exec(html)) !== null) {
+      saw = true;
+      let v;
+      try { v = JSON.parse(m[1].trim()); } catch { continue; }
+      if (!v || v.id === undefined) continue;
+      if (v.available === false) continue;
+      if (!v.inventory_management) continue;
+      if (v.inventory_policy === 'continue') continue;
+      if (!validQty(v.inventory_quantity)) continue;
+      perVariant[String(v.id)] = v.inventory_quantity;
+    }
+    if (!saw) return null;
+    return shapeResult(perVariant, ctx);
+  } catch {
+    return null;
+  }
+}
+
+// Recon 1: Spurit app snippet ending with "]}; Spurit." and carrying variant inventory_quantity.
+function extractSpuritInventory(html, ctx) {
+  try {
+    if (!/\}\s*;\s*Spurit\./.test(html)) return null;
+    const perVariant = {};
+    const re = /\{"id":(\d+),"price":\d+,"available":(true|false),[^{}]*?"inventory_policy":"(\w+)","inventory_quantity":(-?\d+),"inventory_management":(null|"[^"]*")\}/g;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      if (m[2] !== 'true') continue;
+      if (m[5] === 'null') continue;
+      if (m[3] === 'continue') continue;
+      const q = Number(m[4]);
+      if (!validQty(q)) continue;
+      perVariant[m[1]] = q;
+    }
+    return shapeResult(perVariant, ctx);
+  } catch {
+    return null;
+  }
+}
+
+// Fellhoelter: preOrderProduct.variants.push({ ...{"id":VID,...,"available":true,...}, inventory_quantity: N })
+function extractPreorderProduct(html, ctx) {
+  try {
+    if (!html.includes('preOrderProduct')) return null;
+    const perVariant = {};
+    const re = /preOrderProduct\.variants\.push\(\{\s*\.\.\.\s*\{"id":\s*(\d+)([\s\S]*?)inventory_quantity:\s*(-?\d+)\s*\}\s*\)/g;
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      const body = m[2];
+      const q = Number(m[3]);
+      const av = body.match(/"available":\s*(true|false)/);
+      if (av && av[1] === 'false') continue;
+      const pol = body.match(/"inventory_policy":\s*"(\w+)"/);
+      if (pol && pol[1] === 'continue') continue;
+      const mg = body.match(/"inventory_management":\s*(null|"[^"]*")/);
+      if (mg && mg[1] === 'null') continue;
+      if (!validQty(q)) continue;
+      perVariant[m[1]] = q;
+    }
+    return shapeResult(perVariant, ctx);
+  } catch {
+    return null;
+  }
+}
+
 export const EXTRACTORS = {
   'bc-stencil': extractBcStencil,
   'magnus-enterprise': extractMagnusEnterprise,
   'shopify-productjson': extractShopifyProductJson,
   'rez': extractRez,
-  'bis-config': extractBisConfig
+  'bis-config': extractBisConfig,
+  'theme-inventories': extractThemeInventories,
+  'globo-inventory': extractGloboInventory,
+  'nwk-kit-variant': extractNwkKitVariant,
+  'spurit-inventory': extractSpuritInventory,
+  'preorder-product': extractPreorderProduct
 };
 
 // --- Polite cached HTML quantity engine ---
@@ -466,13 +669,13 @@ function buildPageQueue(watch, products, savedProducts, nowMs) {
  * Run extractor on HTML for a page's pids.
  * Returns { results: object pid->count|null, extractError: boolean }.
  */
-function runExtractor(extractorName, html, pids) {
+function runExtractor(extractorName, html, pids, watch = null) {
   const extractor = EXTRACTORS[extractorName];
   if (!extractor) return { results: null, extractError: true };
 
   const variantIds = new Set(pids.map(String));
   const availableIds = new Set(pids.map(String));
-  const ctx = { variantIds, availableIds };
+  const ctx = { variantIds, availableIds, exclude: Array.isArray(watch?.exclude) ? watch.exclude : [] };
 
   try {
     const result = extractor(html, ctx);
@@ -637,7 +840,7 @@ export async function runHtmlQtyPass(jobs, opts = {}) {
         q.consecutiveFailures = 0;
 
         // Extract
-        const { results, extractError } = runExtractor(q.watch.qty_source, html, page.pids);
+        const { results, extractError } = runExtractor(q.watch.qty_source, html, page.pids, q.watch);
         const nowISO = new Date(now).toISOString();
 
         if (extractError) {

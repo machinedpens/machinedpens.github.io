@@ -489,7 +489,8 @@
       "exclude_types": [
         "refill",
         "pen parts"
-      ]
+      ],
+      "qty_source": "preorder-product"
     },
     {
       "id": "nottingham-tactical",
@@ -730,7 +731,8 @@
       ],
       "exclude": [
         "opener"
-      ]
+      ],
+      "qty_source": "theme-inventories"
     },
     {
       "id": "cwandt",
@@ -832,7 +834,8 @@
         "pen"
       ],
       "collapse_variants": true,
-      "currency": "GBP"
+      "currency": "GBP",
+      "qty_source": "globo-inventory"
     },
     {
       "id": "wingback",
@@ -890,7 +893,8 @@
         "kit"
       ],
       "collapse_variants": true,
-      "currency": "GBP"
+      "currency": "GBP",
+      "shopify_qty": true
     },
     {
       "id": "thorn-mill",
@@ -931,7 +935,8 @@
       "currency": "ZAR",
       "exclude": [
         "+ r"
-      ]
+      ],
+      "qty_source": "theme-inventories"
     },
     {
       "id": "monkey-edge",
@@ -987,7 +992,8 @@
       },
       "how": "Shopify 'New Pens' collection products.json: each product variant is an item, in stock when available is true. Recon 1 only lists in-stock pens there, so a pen leaving the collection counts as sold out. Maker comes from the Shopify vendor. Price is in dollars.",
       "short": "R1",
-      "short_label": "R1"
+      "short_label": "R1",
+      "qty_source": "spurit-inventory"
     },
     {
       "id": "ncblade",
@@ -1008,7 +1014,8 @@
       ],
       "how": "Shopify collection products.json (all pages): each product variant is an item, in stock when available is true. Pre-owned, consignment and pencil listings are skipped. Maker comes from the Brand_ tag, or the start of the title when untagged. Price is in dollars.",
       "short": "NCB",
-      "short_label": "NCB"
+      "short_label": "NCB",
+      "qty_source": "globo-inventory"
     },
     {
       "id": "edclifestyle",
@@ -1078,7 +1085,8 @@
       ],
       "how": "Shopify collection products.json (all pages): each product variant is an item, in stock when available is true. Pocket clips, pencils, pocket tools and pen protectors are skipped. Maker comes from the Shopify vendor. Price is in dollars.",
       "short": "KJ",
-      "short_label": "KJ"
+      "short_label": "KJ",
+      "qty_source": "bis-config"
     },
     {
       "id": "dlttrading",
@@ -1224,7 +1232,8 @@
       ],
       "how": "BigCommerce Custom Pens category (all pages, scraped with a 1.5 second pause between pages): each product is an item, in stock when its card shows Add to Cart. PVK only lists pens it can sell there, so a pen leaving the category counts as sold out. Only cards in the Custom Pens category are kept. Maker comes from the card's brand. Price is in dollars.",
       "short": "PVK",
-      "short_label": "PVK"
+      "short_label": "PVK",
+      "qty_source": "bc-stencil"
     },
     {
       "id": "asc",
@@ -1279,7 +1288,8 @@
       "exclude": [
         "refill"
       ],
-      "known_makers_only": true
+      "known_makers_only": true,
+      "qty_source": "nwk-kit-variant"
     },
     {
       "id": "southernblades",
@@ -1298,7 +1308,8 @@
         "custom pens"
       ],
       "brand_source": "title",
-      "known_makers_only": true
+      "known_makers_only": true,
+      "qty_source": "theme-inventories"
     }
   ],
   "stock_now": {
