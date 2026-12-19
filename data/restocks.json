@@ -3476,7 +3476,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 271,
+          "qty": 270,
           "qty_variants": 1
         },
         {
@@ -3488,7 +3488,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 271,
+          "qty": 270,
           "qty_variants": 1
         },
         {
@@ -3500,7 +3500,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 271,
+          "qty": 270,
           "qty_variants": 1
         },
         {
@@ -3512,7 +3512,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 133,
+          "qty": 132,
           "qty_variants": 1
         },
         {
@@ -4971,7 +4971,7 @@
           },
           "product": "Snow Flurry basik.000 Cerakote Limited Release",
           "product_url": "https://everydaykaras.com/products/snow-flurry-basik-000-cerakote-limited-release",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7487,7 +7487,7 @@
           },
           "product": "LeadStream / Aluminum - 0.5mm",
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -7511,7 +7511,7 @@
           },
           "product": "LeadStream / Aluminum - 0.5mm",
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -7523,7 +7523,7 @@
           },
           "product": "LeadStream / Aluminum - 0.5mm",
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -7535,7 +7535,7 @@
           },
           "product": "LeadStream / Aluminum - 0.5mm",
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -9312,7 +9312,7 @@
           },
           "product": "Mechanical Pen - Black Steel",
           "product_url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
-          "qty": 14,
+          "qty": 13,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -15606,7 +15606,9 @@
           },
           "product": "Tactile Turn Titanium Sprout Seasonal Release Slim Bolt Action Standard (5.6”)",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-bolt-action-standard-5-6",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Sprout Seasonal Release Slim Side Click Pen Mini 4.6\"",
@@ -15617,7 +15619,9 @@
           },
           "product": "Tactile Turn Titanium Sprout Seasonal Release Slim Side Click Pen Mini 4.6\"",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-side-click-pen-mini-4-6",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Sprout Seasonal Release Slim Side Click Pen Standard 5.8\"",
@@ -15628,7 +15632,9 @@
           },
           "product": "Tactile Turn Titanium Sprout Seasonal Release Slim Side Click Pen Standard 5.8\"",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-side-click-pen-standard-5-8",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Stonewashed Clip Action Pen Short",
@@ -17262,7 +17268,9 @@
           },
           "product": "Fellhoelter TiBolt Tiny Pen Copper Anarchy Full Engraved TinyBolt",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-copper-anarchy-full-engraved-tinybolt",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Tiny Pen Copper Pentagram Full Engraved TinyBolt",
@@ -17449,7 +17457,9 @@
           },
           "product": "Maverick Customs Full-Size Mokume / Timascus FU Pen",
           "product_url": "https://www.knifejoy.com/products/maverick-customs-full-size-mokume-timascus-fu-pen",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom Cerakote TiButton Right Hand Double Lock G2 Full Size Trifecta FDE and Black Cerakote",
@@ -17460,7 +17470,9 @@
           },
           "product": "Nottingham Tactical Custom Cerakote TiButton Right Hand Double Lock G2 Full Size Trifecta FDE and Black Cerakote",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-custom-cerakote-tibutton-right-hand-double-lock-g2-full-size-trifecta-fde-and-black-cerakote",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom Cerakote TiButton Right Hand Single Lock Parker Full Size Straight Flute FDE and Black Cerakote",
@@ -24538,9 +24550,9 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-19T08:32:43.251Z",
-      "in_stock": 87,
-      "total": 88,
+      "changed_at": "2026-12-19T17:17:54.863Z",
+      "in_stock": 88,
+      "total": 89,
       "items": [
         {
           "name": "Blackside Customs Pen - Aircraft Aluminum, Black , Ti Clip",
@@ -24951,6 +24963,20 @@
           "qty_variants": 1
         },
         {
+          "name": "Microtech Siphon II Pen 401-ADFRTIBR-MCK, Antique Denim Frag W/Bronze Hardware",
+          "url": "https://pvk.com/microtech-siphon-ii-pen-401-adfrtibr-mck-antique-denim-frag-w-bronze-hardware/",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Microtech Siphon II Pen 401-ADFRTIBR-MCK, Antique Denim Frag W/Bronze Hardware",
+          "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-adfrtibr-mck-antique-denim-frag-w-bronze-hardware/",
+          "maker": null,
+          "brand": "Microtech",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
           "name": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware",
           "url": "https://pvk.com/microtech-siphon-ii-pen-401-agtibzcp-mck-antique-green-slab-side-w-bronze-hardware/",
           "price": {
@@ -25290,7 +25316,9 @@
           },
           "product": "Tactile Turn Clip Action Pen, Black DLC Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-clip-action-pen-black-dlc-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Clip Action Pen, Machined Titanium, Short Size 5.1\"",
@@ -25450,7 +25478,9 @@
           },
           "product": "Tactile Turn Switch Pen, Machined Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-switch-pen-machined-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Switch Pen, Stonewashed Titanium, Short Size 5.1\"",
@@ -26448,6 +26478,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-pvk-42212-20261219T171744",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Microtech",
+      "watch_id": "pvk",
+      "product_name": "Microtech Siphon II Pen 401-ADFRTIBR-MCK, Antique Denim Frag W/Bronze Hardware",
+      "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-adfrtibr-mck-antique-denim-frag-w-bronze-hardware/",
+      "detected_at": "2026-12-19T17:17:44.722Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://pvk.com/custom-pens-s/728.htm",
+      "product": "Microtech Siphon II Pen 401-ADFRTIBR-MCK, Antique Denim Frag W/Bronze Hardware"
+    },
     {
       "id": "soldout-magnus-pens-71969917599997-20261219T141538",
       "type": "sold_out",
