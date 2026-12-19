@@ -101,3 +101,13 @@
 :root[data-mode="dark"] .pen-cards > .sw-deck.sw-deck-in::after { background: #1a2616; border-color: #33472c; }
 :root[data-mode="dark"] .pen-cards > .sw-deck.sw-deck-out::before,
 :root[data-mode="dark"] .pen-cards > .sw-deck.sw-deck-out::after { background: #2e1a17; border-color: #54302a; }
+
+/* Headline layout: maker as headline */
+.pen-card--headline { display: block; }
+.pen-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 2px; }
+.pen-card-head-side { flex: none; display: inline-flex; align-items: baseline; gap: 6px; text-align: right; }
+.pen-card-head-side .sw-tag { margin: 0; }
+.pen-card-maker { position: relative; z-index: 1; min-width: 0; font-size: 14.5px; font-weight: 700; line-height: 1.3; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+a.pen-card-maker:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pen-card--headline .pen-card-name { font-weight: 400; }
+.pen-card--headline.pen-card--out .pen-card-name { font-weight: 400; }

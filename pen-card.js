@@ -16,6 +16,7 @@
     var name = '<a class="pen-card-name' + (o.nameClass ? ' ' + o.nameClass : '') + '" href="' + esc(o.url) + '" rel="noopener"' + (o.nameAttrs || '') + '>' + esc(o.name) + '</a>';
     var metaHtml = o.metaHtml || '';
     var pillHtml = o.pillHtml || '';
+    var makerHtml = o.makerHtml || '';
     if (state === 'out') {
       // Rose background already says sold out: drop all status pills; keep any sell-out duration as plain muted meta text.
       pillHtml = pillHtml.replace(/<span class="[^"]*sw-tag-sold[^"]*">([\s\S]*?)<\/span>/g, function (m, text) {
@@ -33,6 +34,16 @@
     var price = o.priceHtml
       ? '<span class="pen-card-price">' + o.priceHtml + '</span>'
       : '<span class="pen-card-price pen-card-noprice" aria-label="No price">\u2014</span>';
+    if (makerHtml) {
+      // Headline layout: maker on top with pill/price, then name + meta below
+      return '<li class="pen-card pen-card--' + state + (o.cls ? ' ' + o.cls : '') + ' pen-card--headline">' +
+        '<div class="pen-card-main">' +
+        '<div class="pen-card-head">' + makerHtml + '<span class="pen-card-head-side">' + pillHtml + price + '</span></div>' +
+        name +
+        (metaHtml ? '<div class="pen-card-meta">' + metaHtml + '</div>' : '') +
+        '</div>' +
+        '</li>';
+    }
     return '<li class="pen-card pen-card--' + state + (o.cls ? ' ' + o.cls : '') + '">' +
       '<div class="pen-card-main">' + name +
       (metaHtml ? '<div class="pen-card-meta">' + metaHtml + '</div>' : '') +

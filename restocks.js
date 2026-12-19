@@ -212,6 +212,14 @@
       var line = qtyHistoryLine(qtyHistory[watchId][g.product]);
       if (line) meta.push('<span class="sw-hist">' + escapeHtml(line) + '</span>');
     }
+    var makerHtml = '';
+    if (stripName) {
+      makerHtml = '<span class="pen-card-maker">' + escapeHtml(stripName) + '</span>';
+    } else if (g.brand) {
+      makerHtml = '<span class="pen-card-maker">' + escapeHtml(g.brand) + '</span>';
+    } else if (shop && (makersMap[shop] || (data && data.watch && data.watch.some(function (w) { return w.id === watchId && w.maker_slug === shop; })))) {
+      makerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(shop.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(shop)) + '</a>';
+    }
     return PC.html({
       state: 'in',
       cls: 'restock-item',
@@ -221,7 +229,8 @@
       nameAttrs: ' title="' + escapeHtml(g.product) + '" data-shop="' + escapeHtml(shop || '') + '" data-product="' + escapeHtml(g.product) + '"',
       metaHtml: meta.join(' \u00b7 '),
       pillHtml: '<span class="sw-tag sw-tag-back">In stock</span>',
-      priceHtml: price ? escapeHtml(price) : ''
+      priceHtml: price ? escapeHtml(price) : '',
+      makerHtml: makerHtml
     });
   }
 
@@ -1198,10 +1207,11 @@
     var mk = makersOf(g);
     var rw = !g.maker_slug ? retailerWatch(g.watch_id) : null;
     var meta = [];
+    var makerHtml = '';
     if (!opts.hideMaker && mk) {
-      meta.push('<a class="sw-maker" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(mk)) + '</a>');
+      makerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(mk)) + '</a>';
     } else if (!opts.hideMaker && rw) {
-      meta.push('<a class="sw-maker" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>');
+      makerHtml = '<a class="pen-card-maker" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>';
     }
     if (rw && mk) {
       meta.push('<a class="sw-at" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '">@ ' + escapeHtml(rw.label) + '</a>');
@@ -1249,7 +1259,8 @@
       nameAttrs: ' data-shop="' + escapeHtml(shopSlugFor(g)) + '" data-product="' + escapeHtml(g.title || '') + '"',
       metaHtml: meta.join(' \u00b7 '),
       pillHtml: tag,
-      priceHtml: priceHtml
+      priceHtml: priceHtml,
+      makerHtml: makerHtml
     });
   }
 
