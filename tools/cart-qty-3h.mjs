@@ -30,7 +30,9 @@ export const TERMS_EXCLUDED_WATCHES = [
   'bladeandbeam'
 ];
 
-export const COLLAPSED_CART_WATCHES = ['tactile-turn', 'nottingham-tactical', 'gravitas'];
+export const NEVER_CART_3H = ['gravitas', 'thorn-mill', 'q3d'];
+
+export const COLLAPSED_CART_WATCHES = ['tactile-turn', 'nottingham-tactical'];
 
 const USER_AGENT = 'MachinedPensStockWatch/1.0 (+https://machinedpens.github.io/stock-watch/; stock-availability notifier)';
 
@@ -107,7 +109,7 @@ export function classifyWatchFor3hCart(watch, watchStateOrState, nowMs = Date.no
   }
 
   // 2. NEVER_CART
-  if (NEVER_CART.includes(watch.id)) {
+  if (NEVER_CART.includes(watch.id) || NEVER_CART_3H.includes(watch.id)) {
     return { eligible: false, reason: 'never-cart', inStockCount, numericInStockCount };
   }
 

@@ -9,7 +9,8 @@ import {
   syncStockNowAndHistory,
   PUBLISHED_QTY_WATCHES,
   TERMS_EXCLUDED_WATCHES,
-  COLLAPSED_CART_WATCHES
+  COLLAPSED_CART_WATCHES,
+  NEVER_CART_3H
 } from './cart-qty-3h.mjs';
 import { NEVER_CART } from './cart-qty.mjs';
 
@@ -233,7 +234,7 @@ describe('classifyWatchFor3hCart', () => {
     assert.equal(result.reason, null);
   });
 
-  test('eligible for collapsed cart watch with p: records (gravitas)', () => {
+  test('excludes gravitas via NEVER_CART_3H', () => {
     const watch = { ...baseWatch, id: 'gravitas', collapse_variants: true };
     const state = {
       'gravitas': {
@@ -243,8 +244,8 @@ describe('classifyWatchFor3hCart', () => {
       }
     };
     const result = classifyWatchFor3hCart(watch, state, nowMs);
-    assert.equal(result.eligible, true);
-    assert.equal(result.reason, null);
+    assert.equal(result.eligible, false);
+    assert.equal(result.reason, 'never-cart');
   });
 
   test('excludes non-collapsed cart watch with collapse_variants true and p: records', () => {
@@ -259,6 +260,34 @@ describe('classifyWatchFor3hCart', () => {
     const result = classifyWatchFor3hCart(watch, state, nowMs);
     assert.equal(result.eligible, false);
     assert.equal(result.reason, 'no-numeric-variant-id');
+  });
+
+  test('excludes thorn-mill via NEVER_CART_3H', () => {
+    const watch = { ...baseWatch, id: 'thorn-mill' };
+    const state = {
+      'thorn-mill': {
+        products: {
+          '12345': { available: true, url: 'https://thorn-mill.com/products/12345' }
+        }
+      }
+    };
+    const result = classifyWatchFor3hCart(watch, state, nowMs);
+    assert.equal(result.eligible, false);
+    assert.equal(result.reason, 'never-cart');
+  });
+
+  test('excludes q3d via NEVER_CART_3H', () => {
+    const watch = { ...baseWatch, id: 'q3d' };
+    const state = {
+      'q3d': {
+        products: {
+          '12345': { available: true, url: 'https://www.shopq3d.com/products/12345' }
+        }
+      }
+    };
+    const result = classifyWatchFor3hCart(watch, state, nowMs);
+    assert.equal(result.eligible, false);
+    assert.equal(result.reason, 'never-cart');
   });
 
   test('excludes zero numeric variant ids', () => {
@@ -301,7 +330,13 @@ describe('classifyWatchFor3hCart', () => {
 
 describe('COLLAPSED_CART_WATCHES constant', () => {
   test('matches expected list', () => {
-    assert.deepEqual(COLLAPSED_CART_WATCHES, ['tactile-turn', 'nottingham-tactical', 'gravitas']);
+    assert.deepEqual(COLLAPSED_CART_WATCHES, ['tactile-turn', 'nottingham-tactical']);
+  });
+});
+
+describe('NEVER_CART_3H constant', () => {
+  test('matches expected list', () => {
+    assert.deepEqual(NEVER_CART_3H, ['gravitas', 'thorn-mill', 'q3d']);
   });
 });
 
