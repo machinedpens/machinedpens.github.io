@@ -9086,7 +9086,7 @@
           },
           "product": "Squire Classic Precious Metals Pens",
           "product_url": "https://baronfig.com/products/squire-precious-metals",
-          "qty": 288,
+          "qty": 287,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 3
@@ -14273,7 +14273,9 @@
           },
           "product": "Cptn Axel Full Size TiBolt Pen - Reverse Tuxedo Zirconium Twisted Flutes - Tritium Bolt",
           "product_url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-reverse-tuxedo-zirconium-twisted-flutes-tritium-bolt",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Cptn Axel Full Size TiBolt Pen - Spectrum Dotted Titanium W/ Damasteel Bolt",
@@ -14436,7 +14438,9 @@
           },
           "product": "Full Size TiCkler Pen - Titanium Stonewashed W/ Grip Rings",
           "product_url": "https://recon1.com/products/full-size-ticlicker-pen-titanium-stonewashed-plain",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "G2 TiBolt Pen – Titanium – R1P",
@@ -14840,7 +14844,9 @@
           "product": "Marfione Custom Siphon II Pen Copper w/ Naval Brass Lever & Tube",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-copper-w-naval-brass-lever-tube",
           "maker": null,
-          "brand": "Marfione Custom Knives"
+          "brand": "Marfione Custom Knives",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon Pen II Antique Green Frag Titanium w/ Bronze Ti Lever & Copper Accents",
@@ -14888,7 +14894,9 @@
           "product": "Marfione Custom Siphon Pen II Naval Brass w/ Stonewash Copper Lever & Tube",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-naval-brass-w-stonewash-copper-lever-tube",
           "maker": null,
-          "brand": "Marfione Custom Knives"
+          "brand": "Marfione Custom Knives",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon Pen II Titanium Antique Blue Frag w/ Blue Accents",
@@ -17094,7 +17102,9 @@
           },
           "product": "Fellhoelter TiBolt Tiny Pen Straight Fluted TinyBolt",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-strait-fluted-deluxe-tinybolt",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Tiny Pen TinyBolt Zirconium Anarchy",
@@ -17417,7 +17427,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Single Lock Parker Full Straight Flute Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-single-lock-parker-full-straight-flute-pen-1",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Single Lock Parker Straight Flute with Dots Black Cherry and Black Cerakote Reverse Milling",
@@ -24317,7 +24329,9 @@
           "product": "Heretic Knives Modular Pen Thoth Titanium Copper Barrel",
           "product_url": "https://pvk.com/heretic-knives-modular-pen-thoth-titanium-copper-b-p/ht-h038-ticu.htm",
           "maker": null,
-          "brand": "Heretic Knives"
+          "brand": "Heretic Knives",
+          "qty": 21,
+          "qty_variants": 1
         },
         {
           "name": "Heretic Knives Modular Thoth Pen Titanium Aluminum Barrel",
@@ -24329,7 +24343,9 @@
           "product": "Heretic Knives Modular Thoth Pen Titanium Aluminum Barrel",
           "product_url": "https://pvk.com/heretic-knives-tool-kit-green-stainless-with-dee-p/ht-h038-tial.htm",
           "maker": null,
-          "brand": "Heretic Knives"
+          "brand": "Heretic Knives",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Full Size FU Flipper Univeral Pen Ring Grip Timascus, Timascus Flipper",
@@ -25386,7 +25402,9 @@
           },
           "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Honey Badger FDE & Black Cerakote",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-fde-black-cerakote",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Flat Dark Earth & Black Cerakote",
@@ -25397,7 +25415,9 @@
           },
           "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Flat Dark Earth & Black Cerakote",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-rip-flat-dark-earth-black-cerakote",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Green & Black Distressed Cerakote",
