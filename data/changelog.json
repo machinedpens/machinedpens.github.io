@@ -8,15 +8,18 @@
       "entries": [
         {
           "title": "\"Selling fast\" highlights.",
-          "text": "Pens that are selling down quickly now get a \"Selling fast\" label on the In stock tab, a \"Selling fast\" filter to see only those, and headline cards at the top of Stock Watch."
+          "text": "Pens that are selling down quickly now get a \"Selling fast\" label on the In stock tab, a \"Selling fast\" filter to see only those, and headline cards at the top of Stock Watch.",
+          "tag": "Selling fast"
         },
         {
           "title": "Stock counts for more shops.",
-          "text": "Stock Watch now shows how many are left for more makers and retailers, including Tactile Turn, Ti2 Design, Tuff Writer, Fellhoelter, Aerocrafted, AJOTO, Arno Bernard Pens, Namisu, PVK, KnifeJoy, Recon 1, NC Blade, Northwest Knives and Southern Blades."
+          "text": "Stock Watch now shows how many are left for more makers and retailers, including Tactile Turn, Ti2 Design, Tuff Writer, Fellhoelter, Aerocrafted, AJOTO, Arno Bernard Pens, Namisu, PVK, KnifeJoy, Recon 1, NC Blade, Northwest Knives and Southern Blades.",
+          "tag": "Counts"
         },
         {
           "title": "Stock history lines are clearer,",
-          "text": "showing where the current sell-down started, like \"started at 28 on Dec 18 (1d ago)\" or \"restocked to 684 on Dec 18\"."
+          "text": "showing where the current sell-down started, like \"started at 28 on Dec 18 (1d ago)\" or \"restocked to 684 on Dec 18\".",
+          "tag": "Counts"
         }
       ]
     },
@@ -25,11 +28,13 @@
       "entries": [
         {
           "title": "Actual stock counts.",
-          "text": "Where a count is shown, Stock Watch now shows the real number left instead of \"20+\"."
+          "text": "Where a count is shown, Stock Watch now shows the real number left instead of \"20+\".",
+          "tag": "Counts"
         },
         {
           "title": "Maker groups stack like a deck of cards",
-          "text": "in Latest, with the maker's name as the headline on each card."
+          "text": "in Latest, with the maker's name as the headline on each card.",
+          "tag": "Stock Watch"
         }
       ]
     },
@@ -38,15 +43,18 @@
       "entries": [
         {
           "title": "Stock Watch in the homepage header.",
-          "text": "The homepage now has a Stock Watch icon in the header, and the bell shows a green dot and a gentle wiggle until you tap it."
+          "text": "The homepage now has a Stock Watch icon in the header, and the bell shows a green dot and a gentle wiggle until you tap it.",
+          "tag": "Stock Watch"
         },
         {
           "title": "Tapping an alert opens that pen",
-          "text": "on Stock Watch and highlights it."
+          "text": "on Stock Watch and highlights it.",
+          "tag": "Alerts"
         },
         {
           "title": "Stock counts for more makers,",
-          "text": "including Inventery, Spoke Design, Everyman, Baronfig, Wingback and CW&T."
+          "text": "including Inventery, Spoke Design, Everyman, Baronfig, Wingback and CW&T.",
+          "tag": "Counts"
         }
       ]
     },
@@ -55,19 +63,23 @@
       "entries": [
         {
           "title": "Stock Watch redesign.",
-          "text": "A compact header with Latest, In stock and Stats tabs, one Latest timeline with All, New and Sold filters, a headline strip, and a Refresh button."
+          "text": "A compact header with Latest, In stock and Stats tabs, one Latest timeline with All, New and Sold filters, a headline strip, and a Refresh button.",
+          "tag": "Stock Watch"
         },
         {
           "title": "New Stats tab,",
-          "text": "with tiles for Today, This week and All time, including fast sell-outs, highest price and new stock."
+          "text": "with tiles for Today, This week and All time, including fast sell-outs, highest price and new stock.",
+          "tag": "Stats"
         },
         {
           "title": "Pen cards",
-          "text": "now have green backgrounds when in stock and rose backgrounds when sold out."
+          "text": "now have green backgrounds when in stock and rose backgrounds when sold out.",
+          "tag": "Stock Watch"
         },
         {
           "title": "Maker Map makers only.",
-          "text": "Stock Watch and Stats only show pens from makers on the Maker Map."
+          "text": "Stock Watch and Stats only show pens from makers on the Maker Map.",
+          "tag": "Stock Watch"
         }
       ]
     },
@@ -76,7 +88,8 @@
       "entries": [
         {
           "title": "A how-to page for Stock Watch alerts.",
-          "text": ""
+          "text": "",
+          "tag": "Alerts"
         }
       ]
     },
@@ -85,23 +98,28 @@
       "entries": [
         {
           "title": "More shops on Stock Watch:",
-          "text": "Blackside Customs, Aerocrafted, CW&T, Studio Neat, Everyman, Baronfig, AJOTO, Wingback, Gravitas, Namisu, Thorn Mill, Arno Bernard Pens, Triple Aught Design, Northwest Knives and Southern Blades."
+          "text": "Blackside Customs, Aerocrafted, CW&T, Studio Neat, Everyman, Baronfig, AJOTO, Wingback, Gravitas, Namisu, Thorn Mill, Arno Bernard Pens, Triple Aught Design, Northwest Knives and Southern Blades.",
+          "tag": "Stock Watch"
         },
         {
           "title": "Sizes and finishes show as one pen.",
-          "text": "For Nottingham Tactical, Schon DSGN, Tactile Turn and Big Idea Design, the different sizes and finishes of the same pen now show as one row."
+          "text": "For Nottingham Tactical, Schon DSGN, Tactile Turn and Big Idea Design, the different sizes and finishes of the same pen now show as one row.",
+          "tag": "Stock Watch"
         },
         {
           "title": "Home-screen app now refreshes itself.",
-          "text": "If you saved Stock Watch to your home screen, it now pulls the latest stock when you come back to it, and refreshes every 5 minutes while it's open."
+          "text": "If you saved Stock Watch to your home screen, it now pulls the latest stock when you come back to it, and refreshes every 5 minutes while it's open.",
+          "tag": "Stock Watch"
         },
         {
           "title": "Tap to refresh.",
-          "text": "Tap the \"Checked … ago\" line on Stock Watch to get the latest stock right away."
+          "text": "Tap the \"Checked … ago\" line on Stock Watch to get the latest stock right away.",
+          "tag": "Stock Watch"
         },
         {
           "title": "Stock Watch is easier to read.",
-          "text": "Each listing now shows the maker's name above the title, and sold-out badges are red so they stand out."
+          "text": "Each listing now shows the maker's name above the title, and sold-out badges are red so they stand out.",
+          "tag": "Stock Watch"
         },
         {
           "title": "Numbered and serial listings are grouped.",
@@ -121,7 +139,8 @@
         },
         {
           "title": "More retailers on Stock Watch:",
-          "text": "Urban EDC, PVK and African Sporting Creations."
+          "text": "Urban EDC, PVK and African Sporting Creations.",
+          "tag": "Stock Watch"
         },
         {
           "title": "Bug fixes:",
@@ -149,7 +168,8 @@
         {
           "title": "Retailers on Stock Watch.",
           "text": "Besides makers' own shops, Stock Watch now follows pen retailers too, so you can see when a maker's pens turn up at a shop.",
-          "milestone": "First retailer"
+          "milestone": "First retailer",
+          "tag": "Stock Watch"
         },
         {
           "title": "New retailer pages",
@@ -173,7 +193,8 @@
         },
         {
           "title": "Stock counts.",
-          "text": "Where a shop shares it, Stock Watch shows how many are left."
+          "text": "Where a shop shares it, Stock Watch shows how many are left.",
+          "tag": "Counts"
         },
         {
           "title": "\"Just landed\" and \"Just sold out\" are grouped by maker,",

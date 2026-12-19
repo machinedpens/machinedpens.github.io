@@ -117,6 +117,7 @@ test('data/changelog.json is valid', function () {
     }
   }
   const MILESTONES = ['Map launched', 'World view', 'First drops', 'Stock Watch launched', 'First retailer', 'Alerts launched'];
+  const TAGS = ['Stock Watch', 'Counts', 'Selling fast', 'Stats', 'Alerts', 'Map'];
   for (let j = 0; j < data.days.length; j++) {
     const day = data.days[j];
     assert.ok(Array.isArray(day.entries) && day.entries.length > 0, 'day ' + j + ' has non-empty entries');
@@ -126,6 +127,9 @@ test('data/changelog.json is valid', function () {
       assert.ok(typeof entry.text === 'string', 'entry text is a string');
       if (entry.milestone !== undefined) {
         assert.ok(MILESTONES.indexOf(entry.milestone) !== -1, 'milestone is valid: ' + entry.milestone);
+      }
+      if (entry.tag !== undefined) {
+        assert.ok(TAGS.indexOf(entry.tag) !== -1, 'tag is valid: ' + entry.tag);
       }
     }
   }

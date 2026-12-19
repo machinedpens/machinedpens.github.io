@@ -207,6 +207,13 @@
       li.appendChild(document.createTextNode(' '));
       appendTextWithLink(li, e.text);
     }
+    if (e.tag) {
+      li.appendChild(document.createTextNode(' '));
+      var tag = document.createElement('span');
+      tag.className = 'cl-tag cl-tag-' + String(e.tag).toLowerCase().replace(/\s+/g, '-');
+      tag.textContent = e.tag;
+      li.appendChild(tag);
+    }
     if (e.milestone) {
       li.appendChild(document.createTextNode(' '));
       var chip = document.createElement('span');

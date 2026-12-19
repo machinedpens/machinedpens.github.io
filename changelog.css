@@ -122,9 +122,10 @@
   text-decoration-thickness: 2px;
 }
 
-/* Milestone chip and New badge */
+/* Milestone chip, New badge, and Tag pills */
 .cl-milestone,
-.cl-new-badge {
+.cl-new-badge,
+.cl-tag {
   display: inline-flex;
   align-items: center;
   margin-left: 8px;
@@ -144,6 +145,74 @@
   background: transparent;
   color: var(--accent);
   border: 1px solid var(--accent);
+}
+.cl-tag {
+  background: var(--line);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+}
+
+/* Tag color variants */
+.cl-tag-stock-watch {
+  background: rgba(37, 99, 235, 0.15);
+  color: #1d4ed8;
+  border-color: rgba(37, 99, 235, 0.3);
+}
+.cl-tag-counts {
+  background: rgba(22, 163, 74, 0.16);
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.3);
+}
+.cl-tag-selling-fast {
+  background: rgba(234, 88, 12, 0.16);
+  color: #c2410c;
+  border-color: rgba(234, 88, 12, 0.3);
+}
+.cl-tag-stats {
+  background: rgba(124, 58, 237, 0.15);
+  color: #6d28d9;
+  border-color: rgba(124, 58, 237, 0.3);
+}
+.cl-tag-alerts {
+  background: rgba(202, 138, 4, 0.18);
+  color: #a16207;
+  border-color: rgba(202, 138, 4, 0.3);
+}
+.cl-tag-map {
+  background: rgba(13, 148, 136, 0.16);
+  color: #0f766e;
+  border-color: rgba(13, 148, 136, 0.3);
+}
+
+[data-mode="dark"] .cl-tag-stock-watch {
+  background: rgba(96, 165, 250, 0.2);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.4);
+}
+[data-mode="dark"] .cl-tag-counts {
+  background: rgba(74, 222, 128, 0.2);
+  color: #86efac;
+  border-color: rgba(74, 222, 128, 0.4);
+}
+[data-mode="dark"] .cl-tag-selling-fast {
+  background: rgba(251, 146, 60, 0.2);
+  color: #fdba74;
+  border-color: rgba(251, 146, 60, 0.4);
+}
+[data-mode="dark"] .cl-tag-stats {
+  background: rgba(167, 139, 250, 0.2);
+  color: #c4b5fd;
+  border-color: rgba(167, 139, 250, 0.4);
+}
+[data-mode="dark"] .cl-tag-alerts {
+  background: rgba(250, 204, 21, 0.2);
+  color: #fde047;
+  border-color: rgba(250, 204, 21, 0.4);
+}
+[data-mode="dark"] .cl-tag-map {
+  background: rgba(45, 212, 191, 0.2);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.4);
 }
 
 @media (max-width: 640px) {
@@ -166,7 +235,8 @@
   .cl-day::before,
   .cl-entry,
   .cl-milestone,
-  .cl-new-badge {
+  .cl-new-badge,
+  .cl-tag {
     transition: none !important;
     animation: none !important;
   }
