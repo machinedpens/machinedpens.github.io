@@ -4448,9 +4448,9 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-19T14:17:53.410Z",
-      "in_stock": 26,
-      "total": 563,
+      "changed_at": "2026-12-19T22:32:49.615Z",
+      "in_stock": 40,
+      "total": 577,
       "items": [
         {
           "name": "Clickshift™ \"Skelly 1000\" - Custom Titanium Pen (Matte)",
@@ -4501,6 +4501,26 @@
           "qty_variants": 1
         },
         {
+          "name": "PL-700-Y: Clickshift™ \"Augar\"",
+          "url": "https://magnuspens.com/products/pl-700-y-clickshift™-augar",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-700-Y: Clickshift™ \"Augar\"",
+          "product_url": "https://magnuspens.com/products/pl-700-y-clickshift™-augar"
+        },
+        {
+          "name": "PL-701-Y: Clickshift™ \"Mesh\" *BLEM*",
+          "url": "https://magnuspens.com/products/pl-701-y-clickshift™-augar",
+          "price": {
+            "amount": 277,
+            "currency": "USD"
+          },
+          "product": "PL-701-Y: Clickshift™ \"Mesh\" *BLEM*",
+          "product_url": "https://magnuspens.com/products/pl-701-y-clickshift™-augar"
+        },
+        {
           "name": "PL-712-W: \"Clickshift™ \"Viking\"",
           "url": "https://magnuspens.com/products/pl-777-l-clickshift™-viking",
           "price": {
@@ -4549,6 +4569,26 @@
           },
           "product": "PL-725-W: Clickshift™ \"Suppressor\"",
           "product_url": "https://magnuspens.com/products/pl-791-l-clickshift™-suppressor"
+        },
+        {
+          "name": "PL-735-X: Clickshift™ \"Maze\" *BLEM*",
+          "url": "https://magnuspens.com/products/pl-735-x-clickshift™-maze",
+          "price": {
+            "amount": 227,
+            "currency": "USD"
+          },
+          "product": "PL-735-X: Clickshift™ \"Maze\" *BLEM*",
+          "product_url": "https://magnuspens.com/products/pl-735-x-clickshift™-maze"
+        },
+        {
+          "name": "PL-737-X: Clickshift™ \"Machinist\" *BLEM*",
+          "url": "https://magnuspens.com/products/pl-737-x-clickshift™-machinist-blem",
+          "price": {
+            "amount": 277,
+            "currency": "USD"
+          },
+          "product": "PL-737-X: Clickshift™ \"Machinist\" *BLEM*",
+          "product_url": "https://magnuspens.com/products/pl-737-x-clickshift™-machinist-blem"
         },
         {
           "name": "PL-739-W : Clickshift™ \"Shard\"",
@@ -4651,6 +4691,16 @@
           "product_url": "https://magnuspens.com/products/pl-777-w-clickshift™-viking"
         },
         {
+          "name": "PL-781-X: Clickshift™ \"Mort\" *BLEM*",
+          "url": "https://magnuspens.com/products/pl-781-x-clickshift™-mort-blem",
+          "price": {
+            "amount": 357,
+            "currency": "USD"
+          },
+          "product": "PL-781-X: Clickshift™ \"Mort\" *BLEM*",
+          "product_url": "https://magnuspens.com/products/pl-781-x-clickshift™-mort-blem"
+        },
+        {
           "name": "PL-786-W: Bolty - Grip \"Fine Golf\"",
           "url": "https://magnuspens.com/products/pl-786-w-bolty-grip-fine-golf",
           "price": {
@@ -4659,6 +4709,16 @@
           },
           "product": "PL-786-W: Bolty - Grip \"Fine Golf\"",
           "product_url": "https://magnuspens.com/products/pl-786-w-bolty-grip-fine-golf"
+        },
+        {
+          "name": "PL-787-X: Clickshift™ \"Mort\" *BLEM*",
+          "url": "https://magnuspens.com/products/pl-787-x-clickshift™-mort-blem",
+          "price": {
+            "amount": 357,
+            "currency": "USD"
+          },
+          "product": "PL-787-X: Clickshift™ \"Mort\" *BLEM*",
+          "product_url": "https://magnuspens.com/products/pl-787-x-clickshift™-mort-blem"
         },
         {
           "name": "PL-788-W: Bolty - Grip \"Fine Golf\"",
@@ -4671,6 +4731,16 @@
           "product_url": "https://magnuspens.com/products/pl-788-w-bolty-grip-fine-golf"
         },
         {
+          "name": "PL-788-X: Clickshift™ \"Mort\" *BLEM*",
+          "url": "https://magnuspens.com/products/pl-788-x-clickshift™-mort-blem",
+          "price": {
+            "amount": 357,
+            "currency": "USD"
+          },
+          "product": "PL-788-X: Clickshift™ \"Mort\" *BLEM*",
+          "product_url": "https://magnuspens.com/products/pl-788-x-clickshift™-mort-blem"
+        },
+        {
           "name": "PL-789-W: Bolty - Grip \"Fine Golf\"",
           "url": "https://magnuspens.com/products/pl-789-w-bolty-grip-fine-golf",
           "price": {
@@ -4681,6 +4751,26 @@
           "product_url": "https://magnuspens.com/products/pl-789-w-bolty-grip-fine-golf"
         },
         {
+          "name": "PL-789-X: Clickshift™ \"Mort\" *BLEM*",
+          "url": "https://magnuspens.com/products/pl-789-x-clickshift™-mort-blem",
+          "price": {
+            "amount": 357,
+            "currency": "USD"
+          },
+          "product": "PL-789-X: Clickshift™ \"Mort\" *BLEM*",
+          "product_url": "https://magnuspens.com/products/pl-789-x-clickshift™-mort-blem"
+        },
+        {
+          "name": "PL-790-X: \"Clickshift™ \"Mesh\"",
+          "url": "https://magnuspens.com/products/pl-790-x-clickshift™-mesh",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-790-X: \"Clickshift™ \"Mesh\"",
+          "product_url": "https://magnuspens.com/products/pl-790-x-clickshift™-mesh"
+        },
+        {
           "name": "PL-791-W: Bolty™ - Grip - \"Smooth\"",
           "url": "https://magnuspens.com/products/pl-791-w-bolty™-smooth",
           "price": {
@@ -4689,6 +4779,16 @@
           },
           "product": "PL-791-W: Bolty™ - Grip - \"Smooth\"",
           "product_url": "https://magnuspens.com/products/pl-791-w-bolty™-smooth"
+        },
+        {
+          "name": "PL-791-X: Clickshift™ \"Cell\"",
+          "url": "https://magnuspens.com/products/pl-791-x-clickshift™-cell",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-791-X: Clickshift™ \"Cell\"",
+          "product_url": "https://magnuspens.com/products/pl-791-x-clickshift™-cell"
         },
         {
           "name": "PL-792-W: Bolty™ - Grip - \"Smooth\"",
@@ -4711,6 +4811,26 @@
           "product_url": "https://magnuspens.com/products/pl-793-w-bolty™-smooth"
         },
         {
+          "name": "PL-794-X: Clickshift™ \"Augar\"",
+          "url": "https://magnuspens.com/products/pl-794-x-clickshift™-augar",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-794-X: Clickshift™ \"Augar\"",
+          "product_url": "https://magnuspens.com/products/pl-794-x-clickshift™-augar"
+        },
+        {
+          "name": "PL-795-X: Clickshift™ \"Intake\"",
+          "url": "https://magnuspens.com/products/pl-795-x-clickshift™-intake",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-795-X: Clickshift™ \"Intake\"",
+          "product_url": "https://magnuspens.com/products/pl-795-x-clickshift™-intake"
+        },
+        {
           "name": "PL-796-W: Bolty - Grip \"Fine Golf\"",
           "url": "https://magnuspens.com/products/pl-796-w-bolty-grip-fine-golf",
           "price": {
@@ -4719,6 +4839,26 @@
           },
           "product": "PL-796-W: Bolty - Grip \"Fine Golf\"",
           "product_url": "https://magnuspens.com/products/pl-796-w-bolty-grip-fine-golf"
+        },
+        {
+          "name": "PL-797-X: Clickshift™ \"Fletch\"",
+          "url": "https://magnuspens.com/products/pl-797-x-clickshift™-fletch",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-797-X: Clickshift™ \"Fletch\"",
+          "product_url": "https://magnuspens.com/products/pl-797-x-clickshift™-fletch"
+        },
+        {
+          "name": "PL-798-X: Clickshift™ \"Tread\"",
+          "url": "https://magnuspens.com/products/pl-798-x-clickshift™-tread",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-798-X: Clickshift™ \"Tread\"",
+          "product_url": "https://magnuspens.com/products/pl-798-x-clickshift™-tread"
         }
       ]
     },
@@ -26521,6 +26661,216 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-magnus-pens-72422544015613-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-797-X: Clickshift™ \"Fletch\"",
+      "product_url": "https://magnuspens.com/products/pl-797-x-clickshift™-fletch",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-797-X: Clickshift™ \"Fletch\""
+    },
+    {
+      "id": "new-magnus-pens-72422555910397-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-798-X: Clickshift™ \"Tread\"",
+      "product_url": "https://magnuspens.com/products/pl-798-x-clickshift™-tread",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-798-X: Clickshift™ \"Tread\""
+    },
+    {
+      "id": "new-magnus-pens-72422513934589-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-794-X: Clickshift™ \"Augar\"",
+      "product_url": "https://magnuspens.com/products/pl-794-x-clickshift™-augar",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-794-X: Clickshift™ \"Augar\""
+    },
+    {
+      "id": "new-magnus-pens-72422523797757-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-795-X: Clickshift™ \"Intake\"",
+      "product_url": "https://magnuspens.com/products/pl-795-x-clickshift™-intake",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-795-X: Clickshift™ \"Intake\""
+    },
+    {
+      "id": "new-magnus-pens-72422425231613-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-791-X: Clickshift™ \"Cell\"",
+      "product_url": "https://magnuspens.com/products/pl-791-x-clickshift™-cell",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-791-X: Clickshift™ \"Cell\""
+    },
+    {
+      "id": "new-magnus-pens-72422450594045-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-700-Y: Clickshift™ \"Augar\"",
+      "product_url": "https://magnuspens.com/products/pl-700-y-clickshift™-augar",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-700-Y: Clickshift™ \"Augar\""
+    },
+    {
+      "id": "new-magnus-pens-72422424084733-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-790-X: \"Clickshift™ \"Mesh\"",
+      "product_url": "https://magnuspens.com/products/pl-790-x-clickshift™-mesh",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-790-X: \"Clickshift™ \"Mesh\""
+    },
+    {
+      "id": "new-magnus-pens-72422452330749-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-701-Y: Clickshift™ \"Mesh\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-701-y-clickshift™-augar",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 277,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-701-Y: Clickshift™ \"Mesh\" *BLEM*"
+    },
+    {
+      "id": "new-magnus-pens-72239725871357-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-737-X: Clickshift™ \"Machinist\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-737-x-clickshift™-machinist-blem",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 277,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-737-X: Clickshift™ \"Machinist\" *BLEM*"
+    },
+    {
+      "id": "new-magnus-pens-72350423711997-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-735-X: Clickshift™ \"Maze\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-735-x-clickshift™-maze",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 227,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-735-X: Clickshift™ \"Maze\" *BLEM*"
+    },
+    {
+      "id": "new-magnus-pens-72350517592317-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-781-X: Clickshift™ \"Mort\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-781-x-clickshift™-mort-blem",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 357,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-781-X: Clickshift™ \"Mort\" *BLEM*"
+    },
+    {
+      "id": "new-magnus-pens-72383404015869-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-788-X: Clickshift™ \"Mort\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-788-x-clickshift™-mort-blem",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 357,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-788-X: Clickshift™ \"Mort\" *BLEM*"
+    },
+    {
+      "id": "new-magnus-pens-72383428559101-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-787-X: Clickshift™ \"Mort\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-787-x-clickshift™-mort-blem",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 357,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-787-X: Clickshift™ \"Mort\" *BLEM*"
+    },
+    {
+      "id": "new-magnus-pens-72405590769917-20261219T223042",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-789-X: Clickshift™ \"Mort\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-789-x-clickshift™-mort-blem",
+      "detected_at": "2026-12-19T22:30:42.991Z",
+      "price": {
+        "amount": 357,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-789-X: Clickshift™ \"Mort\" *BLEM*"
+    },
     {
       "id": "soldout-ncblade-42552391205092-20261219T214633",
       "type": "sold_out",
