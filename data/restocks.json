@@ -1406,7 +1406,7 @@
           },
           "product": "BilletSPIN Fusion - Parker Zirc/Titanium (Forward Balance Point)",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance-parker",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         }
       ]
@@ -4971,7 +4971,7 @@
           },
           "product": "Snow Flurry basik.000 Cerakote Limited Release",
           "product_url": "https://everydaykaras.com/products/snow-flurry-basik-000-cerakote-limited-release",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -15280,7 +15280,9 @@
           },
           "product": "Tactile Turn All Star Seasonal Release Titanium Bolt Action Mini (4.6”)",
           "product_url": "https://ncblade.com/products/tactile-turn-all-star-seasonal-release-titanium-bolt-action-mini-4-6",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn All star Seasonal Release Titanium Bolt Action Standard (5.6”)",
@@ -15424,7 +15426,9 @@
           },
           "product": "Tactile Turn Titanium All Star Seasonal Release Bolt Action Short (5.1”) Pen",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-all-star-seasonal-release-bolt-action-short-5-1-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium All Star Seasonal Release Slim Bolt Action Short (5.1”) Pen",
@@ -15435,7 +15439,9 @@
           },
           "product": "Tactile Turn Titanium All Star Seasonal Release Slim Bolt Action Short (5.1”) Pen",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-all-star-seasonal-release-slim-bolt-action-short-5-1-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium DLC Clip Action Pen Short",
@@ -17611,7 +17617,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock Pilot G2 Full-Size YKNOTT Blackened and Tumbled Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-pilot-g2-full-size-yknott-blackened-and-tumbled-titanium-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock YKNOTT Pilot Tumbled G2 Full-Size Pen",
@@ -17674,7 +17682,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Single Lock Parker Straight Flute with Dots Black Cherry and Black Cerakote Reverse Milling",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-cerakote-tibutton-right-hand-single-lock-parker-straight-flute-with-dots-black-cherry-and-black-cerakote-reverse-milling",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Single Lock Smoothie Parker Tumbled Titanium Pen",
@@ -17774,7 +17784,9 @@
           },
           "product": "Tactile Turn Short Machined Titanium Switch Pen",
           "product_url": "https://www.knifejoy.com/products/tactile-turn-short-machined-titanium-switch-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Short Stonewash Titanium Clip Action Pen",
@@ -24571,7 +24583,9 @@
           },
           "product": "Blackside Customs/Starlingear BSC-P Pen \"One Of a Kind\" Chomper Distressed Copper Pen",
           "product_url": "https://pvk.com/blackside-customs-starlingear-bsc-p-pen-one-of-a-kind-chomper-distressed-copper-pen/",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "CRKT Techliner Magnetic Pen Aluminum - Blue",
@@ -25520,7 +25534,9 @@
           },
           "product": "Tactile Turn/Jens Anso Collaboration Side Click Pen, Brass Hexagonal Body Size 5.3\"",
           "product_url": "https://pvk.com/tactile-turn-jens-anso-collaboration-side-click-pen-brass-hexagonal-body-size-5-3/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn/Jens Anso Collaboration Side Click Pen, Stonewashed Titanium Hexagonal Body Size 5.3\"",
@@ -25531,7 +25547,9 @@
           },
           "product": "Tactile Turn/Jens Anso Collaboration Side Click Pen, Stonewashed Titanium Hexagonal Body Size 5.3\"",
           "product_url": "https://pvk.com/tactile-turn-jens-anso-collaboration-side-click-pen-stonewashed-titanium-hexagonal-body-size-5-3/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "TPX22 Titanium Tactical Pen",
@@ -26316,7 +26334,9 @@
           },
           "product": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Space",
           "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-space",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         }
       ]
     },
