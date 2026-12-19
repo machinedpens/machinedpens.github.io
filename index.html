@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="/behavior.js?v=20261216a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Machined Pens Maker Map</title>
   <meta name="description" content="A map of the machined pen makers featured in The Maker Index, a series from Machined Pens on Substack.">
@@ -52,7 +53,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["vendor/fraunces-latin-600-normal.woff2?v=20261204f"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["vendor/fraunces-latin-600-normal.woff2?v=20261209b"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -316,7 +317,8 @@
     })();
   </script>
   <!-- === End seasonal block === -->
-  <link rel="stylesheet" href="style.css?v=20261204f">
+  <link rel="stylesheet" href="style.css?v=20261217b">
+  <link rel="stylesheet" href="restocks.css?v=20261214e">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -374,6 +376,24 @@
   <header class="site-header">
     <div class="header-row">
       <h1 class="title"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></h1>
+      <div class="header-actions">
+      <a class="theme-toggle header-sw-link nav-new" id="stock-watch-bell" href="/stock-watch/" aria-label="Stock Watch" title="Stock Watch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8.5a6 6 0 0 1 12 0c0 4 1.2 5.6 2 6.5H4c.8-.9 2-2.5 2-6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <script>
+      (function () {
+        var bell = document.getElementById("stock-watch-bell"), KEY = "mp-stockwatch-bell-seen";
+        if (!bell) return;
+        try { if (localStorage.getItem(KEY) === "1") bell.classList.add("nav-new--seen"); } catch (e) {}
+        bell.addEventListener("click", function () {
+          bell.classList.add("nav-new--seen");
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        });
+      })();
+      </script>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -398,6 +418,7 @@
           </svg>
         </button>
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
+      </div>
       </div>
     </div>
     <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
@@ -475,18 +496,8 @@
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
           </div>
-          <div class="drops-group" id="drops-ongoing" hidden>
-            <h3 class="drops-group-label">Live now</h3>
-            <ul class="drops-list" id="drops-ongoing-list"></ul>
-          </div>
-          <div class="drops-group" id="drops-upcoming-group" hidden>
-            <h3 class="drops-group-label">Upcoming</h3>
-            <ul class="drops-list" id="drops-upcoming-list"></ul>
-          </div>
-          <details class="drops-past" id="drops-past" hidden>
-            <summary class="drops-past-summary">Past drops</summary>
-            <ul class="drops-list" id="drops-past-list"></ul>
-          </details>
+          <ul class="drops-list" id="drops-upcoming-list"></ul>
+          <p class="dr-see-all"><a href="/stock-watch/#drops">See all drops →</a></p>
         </div>
       </section>
 
@@ -666,6 +677,7 @@
     <p>From <a href="https://machinedpens.substack.com">Machined Pens</a>, a Substack about machined pens and the people who make them. Cities when known, never addresses.</p>
     <p class="suggest-wrap">
       <a href="https://machinedpens.substack.com">Read Machined Pens on Substack</a>
+      <a href="/changelog/">What's new</a>
       <a class="suggest-maker" id="suggest-maker" href="https://github.com/machinedpens/machinedpens.github.io/issues/new">Suggest a maker</a>
     </p>
     <!-- Filled by map.js from the asset stamp and the page's Last-Modified, so neither
@@ -683,11 +695,12 @@
 
   <noscript><p class="noscript">The map needs JavaScript. You can read <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> on <a href="https://machinedpens.substack.com">Machined Pens</a>.</p></noscript>
 
-  <script src="vendor/d3.min.js?v=20261204f"></script>
-  <script src="vendor/topojson-client.min.js?v=20261204f"></script>
-  <script src="vendor/qrcode-generator.js?v=20261204f"></script>
-  <script src="vendor/fuse.min.js?v=20261204f"></script>
-  <script src="map.js?v=20261204f"></script>
+  <script src="vendor/d3.min.js?v=20261209b"></script>
+  <script src="vendor/topojson-client.min.js?v=20261209b"></script>
+  <script src="vendor/qrcode-generator.js?v=20261209b"></script>
+  <script src="vendor/fuse.min.js?v=20261209b"></script>
+  <script src="map.js?v=20261210f"></script>
+  <script src="/track.js?v=20261214e" defer></script>
   <script>
     (function () {
       if (/[?&]still=1\b/.test(location.search)) return;

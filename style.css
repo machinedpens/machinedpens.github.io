@@ -1779,13 +1779,13 @@ body.print .thanks-leaves { display: none !important; }
    Terminal "flavor" and is optional for a simple recolor theme.
    ========================================================================== */
 @font-face { font-family: "IBM Plex Mono"; font-weight: 300; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-300-normal.woff2?v=20261204f") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-300-normal.woff2?v=20261209b") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-400-normal.woff2?v=20261204f") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-400-normal.woff2?v=20261209b") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: italic; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-400-italic.woff2?v=20261204f") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-400-italic.woff2?v=20261209b") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-style: normal; font-display: swap;
-  src: url("vendor/ibm-plex-mono-latin-600-normal.woff2?v=20261204f") format("woff2"); }
+  src: url("vendor/ibm-plex-mono-latin-600-normal.woff2?v=20261209b") format("woff2"); }
 
 :root[data-theme="terminal"] {
   color-scheme: dark;
@@ -2226,7 +2226,7 @@ body.print .thanks-leaves { display: none !important; }
 /* ==== Theme: Notebook (dot-grid paper, Architect handwriting). Light = blue pen on cream; Dark = fluorescent markers on black ==== */
 /* Architects Daughter, Latin subset, SIL OFL. Loads only when Notebook is on. size-adjust keeps its wide caps in step with the layout. */
 @font-face { font-family: "Architects Daughter"; font-weight: 400 700; font-style: normal; font-display: swap; size-adjust: 80%;
-  src: url("vendor/architects-daughter-latin-400-normal.woff2?v=20261204f") format("woff2"); }
+  src: url("vendor/architects-daughter-latin-400-normal.woff2?v=20261209b") format("woff2"); }
 :root[data-theme="notebook"] {
   color-scheme: light;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -2434,9 +2434,9 @@ body.print .thanks-leaves { display: none !important; }
    Decoration is limited to: a stamped roaster seal by the title (wide screens), the cup with a slow steam wisp
    (static under prefers-reduced-motion), and one faint coffee-ring on the map's ocean corner. */
 @font-face { font-family: "Fraunces"; font-weight: 600; font-style: normal; font-display: swap;
-  src: url("vendor/fraunces-latin-600-normal.woff2?v=20261204f") format("woff2"); }
+  src: url("vendor/fraunces-latin-600-normal.woff2?v=20261209b") format("woff2"); }
 @font-face { font-family: "Fraunces"; font-weight: 400; font-style: italic; font-display: swap;
-  src: url("vendor/fraunces-latin-400-italic.woff2?v=20261204f") format("woff2"); }
+  src: url("vendor/fraunces-latin-400-italic.woff2?v=20261209b") format("woff2"); }
 :root[data-theme="coffee"] {
   color-scheme: light;
   --cf-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -3400,3 +3400,37 @@ body.still g.pin .drop-badge, body.print g.pin .drop-badge, body.still #legend-d
 :root[data-theme="coffee"] .drop-btn { border-radius: 3px; }
 :root[data-theme="coffee"] .maker-empty { border-radius: 4px; border-color: var(--cf-dots); }
 :root[data-theme="coffee"] .maker-past li { border-top: 1px dotted var(--cf-dots); }
+
+/* Home header: Stock Watch link button, same style as the theme button. */
+.header-actions { display: flex; align-items: flex-start; gap: 8px; flex: none; }
+a.header-sw-link { text-decoration: none; }
+a.header-sw-link svg { width: 22px; height: 22px; display: block; }
+body.still .header-sw-link, body.print .header-sw-link { display: none !important; }
+
+/* "New" attention marker for a nav button: green dot + gentle wiggle until used (.nav-new--seen). */
+.nav-new { position: relative; }
+.nav-new::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #166534;
+  box-shadow: 0 0 0 2px var(--paper);
+  pointer-events: none;
+}
+:root[data-mode="dark"] .nav-new::after { background: #4ade80; }
+.nav-new > svg { transform-origin: 50% 10%; animation: nav-new-wiggle 4s ease-in-out infinite; }
+@keyframes nav-new-wiggle {
+  0% { transform: rotate(0); }
+  4% { transform: rotate(9deg); }
+  8% { transform: rotate(-7deg); }
+  12% { transform: rotate(5deg); }
+  16% { transform: rotate(-3deg); }
+  20%, 100% { transform: rotate(0); }
+}
+.nav-new--seen::after { display: none; }
+.nav-new--seen > svg { animation: none; }
+@media (prefers-reduced-motion: reduce) { .nav-new > svg { animation: none; } }

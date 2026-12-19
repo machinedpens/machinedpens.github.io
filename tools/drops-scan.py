@@ -37,6 +37,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -147,22 +148,45 @@ def http_get(url, timeout=25):
 
 
 def arctic(path, params):
-    """GET an Arctic Shift endpoint. Raises RuntimeError on any failure."""
+    """GET an Arctic Shift endpoint. Raises RuntimeError on any failure.
+
+    Retries a few times with backoff on transient failures (HTTP 422/429/5xx,
+    timeouts, connection errors).
+    """
     qs = urllib.parse.urlencode(params)
     url = f"{ARCTIC}/{path}?{qs}"
-    try:
-        status, body = http_get(url)
-    except (urllib.error.HTTPError, urllib.error.URLError) as e:
-        raise RuntimeError(f"Arctic Shift request failed: {e}")
-    if status != 200:
-        raise RuntimeError(f"Arctic Shift returned HTTP {status}")
-    try:
-        data = json.loads(body)
-    except ValueError as e:
-        raise RuntimeError(f"Arctic Shift returned non-JSON: {e}")
-    if data.get("error"):
-        raise RuntimeError(f"Arctic Shift error: {data['error']}")
-    return data.get("data") or []
+    delays = [5, 15, 30]
+    for attempt in range(len(delays) + 1):
+        transient = False
+        exc = None
+        try:
+            status, body = http_get(url)
+        except urllib.error.HTTPError as e:
+            if e.code in (422, 429) or e.code >= 500:
+                transient = True
+                exc = e
+            else:
+                raise RuntimeError(f"Arctic Shift request failed: {e}")
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            transient = True
+            exc = e
+        else:
+            if status != 200:
+                raise RuntimeError(f"Arctic Shift returned HTTP {status}")
+            try:
+                data = json.loads(body)
+            except ValueError as e:
+                raise RuntimeError(f"Arctic Shift returned non-JSON: {e}")
+            if data.get("error"):
+                raise RuntimeError(f"Arctic Shift error: {data['error']}")
+            return data.get("data") or []
+        if transient:
+            if attempt < len(delays):
+                reason = exc
+                print(f"Arctic Shift transient failure ({reason}); retrying in {delays[attempt]}s", file=sys.stderr)
+                time.sleep(delays[attempt])
+                continue
+            raise RuntimeError(f"Arctic Shift request failed: {exc}")
 
 
 def fetch_items():

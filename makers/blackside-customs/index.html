@@ -46,7 +46,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261204f"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261209b"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -269,13 +269,32 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="../../style.css?v=20261204f">
+  <link rel="stylesheet" href="../../style.css?v=20261209b">
+<link rel="stylesheet" href="/restocks.css?v=20261215k">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header maker-header">
     <div class="header-row">
       <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <div class="header-actions">
+      <a class="theme-toggle header-sw-link nav-new" id="stock-watch-bell" href="/stock-watch/" aria-label="Stock Watch" title="Stock Watch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8.5a6 6 0 0 1 12 0c0 4 1.2 5.6 2 6.5H4c.8-.9 2-2.5 2-6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <script>
+      (function () {
+        var bell = document.getElementById("stock-watch-bell"), KEY = "mp-stockwatch-bell-seen";
+        if (!bell) return;
+        try { if (localStorage.getItem(KEY) === "1") bell.classList.add("nav-new--seen"); } catch (e) {}
+        bell.addEventListener("click", function () {
+          bell.classList.add("nav-new--seen");
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        });
+      })();
+      </script>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -301,6 +320,7 @@
         </button>
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
       </div>
+      </div>
     </div>
     <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
   </header>
@@ -310,11 +330,72 @@
     <h1 class="maker-name">Blackside Customs</h1>
     <p class="maker-loc">Oceanside, NY</p>
 
-    <section class="maker-section maker-drops" aria-labelledby="drops-h">
-      <h2 class="maker-kicker" id="drops-h">Drops</h2>
-      <p class="maker-empty">No drops announced right now. When Blackside Customs announces one, it shows up here and on the map.</p>
-    </section>
     
+    
+    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-summary">In stock: Blackside Customs shop 8 · <a href="/retailers/pvk/">PVK</a> 7 · <a href="/retailers/eknives/">EKnives</a> 5 · <a href="/retailers/monkey-edge/">Monkey Edge</a> 5 · +3 more</p>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="blackside-customs"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now at Blackside Customs (8)</summary>
+      <ul class="maker-stock-list">
+        <li><a href="https://blacksidecustoms.com/products/click-tank" rel="noopener">Click Tank</a> <span class="mute">· $175</span></li>
+        <li><a href="https://blacksidecustoms.com/products/click-tank-collaborations" rel="noopener">Click Tank - Microbatch Editions</a> <span class="mute">· $175</span></li>
+        <li><a href="https://blacksidecustoms.com/products/click-tank-non-catalog-mick-strider-collaboration" rel="noopener">Click Tank - Non-Catalog Mick Strider Collaboration</a></li>
+        <li><a href="https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-curby-gear" rel="noopener">Click Tank - Non-Catalog Starlingear Collaboration - Curby Gear</a></li>
+        <li><a href="https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-hand-carved" rel="noopener">Click Tank - Non-Catalog Starlingear Collaboration - Hand Carved</a></li>
+        <li><a href="https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-scud-hunter" rel="noopener">Click Tank - Non-Catalog Starlingear Collaboration - SCUD Hunter</a></li>
+        <li><a href="https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-slickster-and-stones" rel="noopener">Click Tank - Non-Catalog Starlingear Collaboration - Slickster and Stones</a></li>
+        <li><a href="https://blacksidecustoms.com/products/click-tank-non-catalog-starlingear-collaboration-slickster-mokume" rel="noopener">Click Tank - Non-Catalog Starlingear Collaboration - Slickster Mokume</a></li>
+      </ul>
+      </details>
+<details class="maker-stock-details maker-retailer-stock">
+        <summary>In stock now at retailers (23)</summary>
+        <h3 class="maker-retailer-name"><a href="/retailers/pvk/">PVK</a> · 7 · $175–$2450</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://pvk.com/blackside-customs-pen-aircraft-aluminum-black-p/bc-bsc-p-alblk.htm" rel="noopener">Aircraft Aluminum, Black , Ti Clip</a> <span class="mute">· $175</span></li>
+          <li><a href="https://pvk.com/blackside-customs-pen-aircraft-aluminum-midnigh-p/bc-bsc-p-almb.htm" rel="noopener">Aircraft Aluminum, Midnight Blue, Ti Clip</a> <span class="mute">· $175</span></li>
+          <li><a href="https://pvk.com/blackside-customs-black-and-red-hydra-pen-cerako-p/bc-bsc-p-hydra.htm" rel="noopener">Hydra Black And Red Cerakote Copper</a> <span class="mute">· $320</span></li>
+          <li><a href="https://pvk.com/blackside-customs-matte-blue-titanium-pen-p/bc-mbtp.htm" rel="noopener">Matte Blue Titanium</a> <span class="mute">· $350</span></li>
+          <li><a href="https://pvk.com/blackside-customs-pen-mudhorn-finish-copper/" rel="noopener">Mudhorn Finish Copper</a> <span class="mute">· $325</span></li>
+          <li><a href="https://pvk.com/blackside-customs-titanium-pen-click-tank-foilcam-finish/" rel="noopener">Titanium Pen Click Tank - Foilcam Finish</a> <span class="mute">· $390</span></li>
+          <li><a href="https://pvk.com/blackside-customs-starlingear-bsc-p-pen-one-of-a-kind-chomper-distressed-copper-pen/" rel="noopener">/Starlingear BSC-P Pen &quot;One Of a Kind&quot; Chomper Distressed Copper Pen</a> <span class="mute">· $2450</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/eknives/">EKnives</a> · 5 · $250–$350</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://eknives.com/blackside-customs-click-pen-copper-314/" rel="noopener">Click Pen Copper 314</a> <span class="mute">· $250</span></li>
+          <li><a href="https://eknives.com/blackside-customs-storm-trooper-naval-brass-click-pen-5-4-fisher-spr4/" rel="noopener">Storm Trooper Naval Brass Click Pen 5.4&quot; Fisher SPR4</a> <span class="mute">· $300</span></li>
+          <li><a href="https://eknives.com/blackside-customs-titanium-matte-finish-click-pen/" rel="noopener">Titanium Matte Finish Click Pen</a> <span class="mute">· $350</span></li>
+          <li><a href="https://eknives.com/blackside-customs-titanium-pen-5-blasted-tumbled-finish/" rel="noopener">Titanium Pen 5&quot; Blasted Tumbled Finish</a> <span class="mute">· $350</span></li>
+          <li><a href="https://eknives.com/blackside-customs-titanium-polished-finish-click-pen/" rel="noopener">Titanium Polished Finish Click Pen</a> <span class="mute">· $350</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/monkey-edge/">Monkey Edge</a> · 5 · $350</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://monkeyedge.com/blackside-customs-pen-titanium-blasted-tumbled/" rel="noopener">Titanium Blasted/Tumbled</a> <span class="mute">· $350</span></li>
+          <li><a href="https://monkeyedge.com/blackside-customs-pen-titanium-matte-blue-blasted-tumbled/" rel="noopener">Titanium Matte Blue Blasted/Tumbled</a> <span class="mute">· $350</span></li>
+          <li><a href="https://monkeyedge.com/blackside-customs-pen-titanium-polished/" rel="noopener">Titanium Polished</a> <span class="mute">· $350</span></li>
+          <li><a href="https://monkeyedge.com/blackside-customs-pen-titanium-polished-flamed/" rel="noopener">Titanium Polished/Flamed</a> <span class="mute">· $350</span></li>
+          <li><a href="https://monkeyedge.com/blackside-customs-pen-titanium-tumbled-anodized/" rel="noopener">Titanium Tumbled/Anodized</a> <span class="mute">· $350</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/arizona-custom-knives/">Arizona Custom Knives</a> · 3 · $225–$2400</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.arizonacustomknives.com/products/1118060/" rel="noopener">BSC-P - Titanium Stonewashed with Flamed Ports</a> <span class="mute">· $225</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1149382/" rel="noopener">BSC-P Copper Click Tank - Starlingear Collab - One of a Kind</a> <span class="mute">· $2400</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1149385/" rel="noopener">BSC-P Copper Click Tank - Starlingear Collab - One of a Kind</a> <span class="mute">· $2395</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/southernblades/">Southern Blades</a> · 2 · $350</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://southernblades.com/products/blackside-customs-pen-titanium-matte-finish" rel="noopener">Titanium Matte Finish</a> <span class="mute">· $350</span></li>
+          <li><a href="https://southernblades.com/products/blackside-customs-pen-titanium-polished-finish" rel="noopener">Titanium Polished Finish</a> <span class="mute">· $350</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/ncblade/">NC Blade</a> · 1 · $2450</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://ncblade.com/products/blackside-customs-starlingear-click-pen" rel="noopener">Starlingear Click Tank Pen</a> <span class="mute">· $2450</span></li>
+        </ul>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#blackside-customs">See all stock activity →</a></p>
+    </section>
 
     <section class="maker-section" aria-labelledby="about-h">
       <h2 class="maker-kicker" id="about-h">About</h2>
@@ -333,8 +414,20 @@
   </main>
 
   <footer class="site-footer maker-foot">
-    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   
+  <script src="/restocks.js?v=20261215k" defer></script>
+  <script src="/track.js?v=20261214e" defer></script>
+  <script>
+    (function () {
+      if (/[?&]still=1\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>

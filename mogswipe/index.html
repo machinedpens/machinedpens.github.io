@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MogSwipe</title>
+  <meta name="description" content="Swipe through Autmog pens and find out what you like. Fan-made by Machined Pens.">
+  <meta name="theme-color" content="#f5ecdc">
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <link rel="stylesheet" href="mogswipe.css?v=20261210r6">
+</head>
+<body>
+  <div class="app">
+  <header class="top-bar">
+    <h1 class="logo">MogSwipe</h1>
+    <div class="top-bar-actions">
+      <div class="progress" id="progress" aria-live="polite">
+        <span id="progressCurrent">0</span> / <span id="progressTotal">0</span>
+      </div>
+      <button class="btn-results" id="resultsBtn" aria-label="View results">Results</button>
+      <a href="/" class="back-link" aria-label="Back to Maker Map">← Maker Map</a>
+    </div>
+  </header>
+
+  <div class="mode-row">
+    <div class="mode-toggle" role="tablist" aria-label="Mode">
+      <button class="mode-btn active" id="modeTaste" role="tab" aria-selected="true">Taste</button>
+      <button class="mode-btn" id="modeTried" role="tab" aria-selected="false">Tried it?</button>
+    </div>
+    <div class="tried-bar" id="triedBar" hidden><div class="tried-bar-fill" id="triedBarFill"></div></div>
+  </div>
+  <p class="tried-hint" id="triedHint" hidden>Swipe right if you've tried it, left if not.</p>
+
+  <main class="main-content">
+    <div class="card-stack" id="cardStack" role="list" aria-label="Pen cards">
+      <!-- Cards rendered here by JS -->
+    </div>
+
+    <div class="action-buttons" role="group" aria-label="Swipe actions">
+      <button class="btn-action btn-nope" id="btnNope" aria-label="Nope" disabled>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <button class="btn-action btn-undo" id="btnUndo" aria-label="Undo last swipe" disabled>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+      </button>
+      <button class="btn-action btn-like" id="btnLike" aria-label="Like" disabled>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      </button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Fan-made by Machined Pens · not affiliated with Autmog · photos © Autmog</p>
+  </footer>
+
+  </div>
+
+  <section class="results-overlay" id="resultsOverlay" role="dialog" aria-modal="true" aria-labelledby="resultsTitle" hidden>
+    <div class="results-panel">
+      <header class="results-header">
+        <h2 id="resultsTitle">Your Mog taste</h2>
+        <button class="btn-close" id="closeResults" aria-label="Close results">✕</button>
+      </header>
+      <div class="results-body">
+        <p class="taste-text" id="tasteText"></p>
+        <div class="liked-pens" id="likedPens" role="list" aria-label="Your liked pens"></div>
+      </div>
+      <footer class="results-footer">
+        <button class="btn-primary" id="btnKeepSwiping">Keep swiping</button>
+        <button class="btn-secondary" id="btnShare">Share my Mog taste</button>
+        <button class="btn-danger" id="btnStartOver">Start over</button>
+      </footer>
+    </div>
+  </section>
+
+  <section class="wall-overlay" id="wallOverlay" role="dialog" aria-modal="true" aria-labelledby="wallTitle" hidden>
+    <header class="wall-header">
+      <div class="wall-head-text">
+        <h2 id="wallTitle">You've tried 0 of 0</h2>
+        <p class="wall-sub" id="wallSub" hidden></p>
+        <div class="tried-bar wall-progress"><div class="tried-bar-fill" id="wallBarFill"></div></div>
+      </div>
+      <button class="btn-close" id="closeWall" aria-label="Close wall">✕</button>
+    </header>
+    <div class="wall-scroll" id="wallScroll">
+      <div class="wall-grid" id="wallGrid"></div>
+    </div>
+    <footer class="wall-footer">
+      <button class="btn-primary" id="wallKeepGoing">Keep going</button>
+      <button class="btn-secondary" id="wallShare">Share</button>
+      <button class="btn-danger" id="wallStartOver">Start over</button>
+    </footer>
+  </section>
+
+  <script src="mogswipe.js?v=20261214e"></script>
+  <script src="/track.js?v=20261214e" defer></script>
+  <script>
+    (function () {
+      if (/[?&]still=1\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

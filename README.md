@@ -353,7 +353,7 @@ Use Google Search Console and Bing Webmaster Tools for the real status. `site:` 
 
 Owner approval is required before any push. Show preview screenshots first and wait. Do not publish, force-push, or go live unasked.
 
-**Cache bust.** Every asset URL is versioned with `?v=YYYYMMDD` plus a letter. Current version in this folder: `20261204f`. Do not publish until the owner asks. Live remains whatever was last published until then. Same calendar day: increment the letter. New day: start at `a` (e.g. `20261127a`). Update **every** `?v=` reference in `index.html` and `map.js` together:
+**Cache bust.** Every asset URL is versioned with `?v=YYYYMMDD` plus a letter. Current version in this folder: `20261209a`. Do not publish until the owner asks. Live remains whatever was last published until then. Same calendar day: increment the letter. New day: start at `a` (e.g. `20261127a`). Update **every** `?v=` reference in `index.html` and `map.js` together:
 
 - `style.css` (this also covers the `url("vendor/…woff2?v=")` font references inside it: four IBM Plex Mono, one Architects Daughter and two Fraunces; the Fraunces preload URL in the `THEMES` list in `index.html` must match), `vendor/d3.min.js`, `vendor/topojson-client.min.js`, `vendor/qrcode-generator.js`, `vendor/fuse.min.js`, `map.js` (in `index.html`)
 - `makers.json`, `data/drops.json`, `data/us-canada.topo.json`, `data/world-110m.topo.json` (in `map.js`)
@@ -379,3 +379,32 @@ Unbuilt ideas — do not start these unless the owner asks:
 - Most starred badge
 - Tags
 - Compare
+
+## Restocks (20261209b)
+
+Stock Watch (20261210c, page at /stock-watch/; the old /drops-restocks/ URL redirects there). A sibling of Drops. `data/restocks.json` has a `watch` list (shops to check), a top-level `tracking_since`, a `stock_now` snapshot per shop (with `baselined_at`) and an `events` list called `restocks` (kept for 14 days). Event types: `new` (a product never seen before in a shop that was already baselined), `restock` (shown as Back in stock) and `sold_out`. Items found on a shop`s first pass are marked `baseline` in `data/restock-state.json` (each product also has `first_seen`) and never create events or count as New. `restocks.js` (one 3-day window constant, RECENT_DAYS) draws the Stock Watch page (Upcoming drops, Just landed, Just sold out, In stock now per shop, one row per product, the latest state wins, lists capped at 10 with Show N more), the homepage row and sheet (`Stock Watch · N landed · N sold out · 3d`), the Stock line on map cards, and the Recent block on maker pages; `restocks.css` has the tags. `node tools/check-restocks.mjs` fetches each watched shop, compares to `data/restock-state.json` and writes events. No LLM. Billetspin is checked through its Squarespace store JSON (`/fusion-pen?format=json`): a product is in stock when any variant has `qtyInStock > 0`. After a run, rebuild maker pages with `node tools/build-maker-pages.mjs` (the Stock section) and commit the data files.
+
+### Discord alerts (inactive until webhook set)
+
+The scheduled restock check can also post Discord alerts: each new product ("🆕 New: ...") and each back-in-stock ("🔔 Back in stock: ...") and each upcoming drop starting within the next 75 minutes ("⏰ Drop in ~N min: ..."). It stays inactive (exits quietly, posts nothing, writes nothing) until the repo secret DISCORD_WEBHOOK_URL exists. Announced ids are kept in `data/discord-state.json` so nothing posts twice; on its first run it marks existing restocks as announced without posting. Preview with `node tools/notify-discord.mjs --dry`.
+
+To turn it on: in Discord, open Channel settings > Integrations > Webhooks > New Webhook > Copy URL, then in GitHub open the repo's Settings > Secrets and variables > Actions > New repository secret, name it `DISCORD_WEBHOOK_URL`, and paste the URL.
+
+### Stock Watch push alerts
+
+The bell on `/stock-watch/` turns on Web Push for the makers you pick. The visitor guide is [`/stock-watch/how-to/`](stock-watch/how-to/index.html). It says alerts stay free (no ads, no paywall, no selling of data), it lists what is stored, and it does not describe operator checks or key-gated sources.
+
+The sheet label is **Access key**. The newsletter key follows up to 5 makers. After a key is accepted, a Tier line shows that limit and either an expiry date or "no expiry", with a **Change key** link beside it. Change key opens an empty field. Save keeps the same browser subscription and the makers already picked. A refused new key leaves the saved key in place.
+
+Shared keys and the default maker limits, from `push-worker/src/tiers.js`: public 5, friend 10, admin 70. Key state is `GET /admin/keys`. Rotate a tier with `POST /admin/keys/rotate` and set one with `POST /admin/keys/set` (`Authorization: Bearer` the `ADMIN_SECRET`). Operator notes are in [`docs/push-notifications.md`](docs/push-notifications.md), [`push-worker/README.md`](push-worker/README.md) and [`tools/fast-checker/README.md`](tools/fast-checker/README.md).
+
+Some retailer sources are stored only in the push Worker's KV and shown only to a key whose tier that source lists. Do not name those sources, their URLs, or their platforms anywhere in this repo. The alert picker labels that group "Restricted retailers (your key only)". Matching rows in In stock now, Just landed and Just sold out are labeled "Restricted retailer" and are not sent to analytics. Following one does not count toward the maker limit.
+
+## Changelog page
+
+- The public "What's new" page lives at /changelog/ (changelog/index.html, changelog.js, changelog.css).
+- Its entries are stored in data/changelog.json, newest day first.
+- To add an update: if the day already exists in "days", append an object { "title": "...", "text": "..." } to that day's "entries"; otherwise add a new day object { "date": "YYYY-MM-DD", "entries": [ ... ] } at the top of "days". "text" may be empty.
+- Optional "milestone": "Label" on an entry shows a trophy chip. Current milestone labels: Map launched, World view, First drops, Stock Watch launched, First retailer, Alerts launched.
+- A link can be written as [label](https://...) in a title or text.
+- The stats strip (updates shipped, makers on the map, shops on Stock Watch, days since launch), the shipping streak and the "New since your last visit" badges are computed automatically; nothing else needs updating.

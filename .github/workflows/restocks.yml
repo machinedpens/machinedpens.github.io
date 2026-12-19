@@ -1,0 +1,109 @@
+name: Restocks check
+
+# Checks watched shops for restocks every 15 minutes and commits only when
+# data changed (a restock, a stock change, or a new baseline).
+# See README.md "Restocks".
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+  repository_dispatch:
+    types: [restock-check]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restocks
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        id: checkout1
+        uses: actions/checkout@v4
+        continue-on-error: true
+
+      - name: Wait before checkout retry
+        if: steps.checkout1.outcome == 'failure'
+        run: sleep 15
+
+      - name: Retry checkout
+        if: steps.checkout1.outcome == 'failure'
+        uses: actions/checkout@v4
+
+      - name: Update to latest main
+        run: |
+          git fetch -q origin main
+          git checkout -q --detach origin/main
+          git log -1 --oneline
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check restocks
+        env:
+          WEB_BOT_AUTH_PRIVATE_KEY: ${{ secrets.WEB_BOT_AUTH_PRIVATE_KEY }}
+        run: node tools/check-restocks.mjs
+
+      - name: Rebuild maker pages
+        run: node tools/build-maker-pages.mjs
+
+      - name: Discord alerts
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: node tools/notify-discord.mjs
+
+      - name: Push alerts
+        continue-on-error: true
+        env:
+          PUSH_NOTIFY_URL: ${{ secrets.PUSH_NOTIFY_URL }}
+          PUSH_NOTIFY_SECRET: ${{ secrets.PUSH_NOTIFY_SECRET }}
+        run: node tools/notify-push.mjs
+
+      - name: Build MogSwipe data
+        continue-on-error: true
+        run: node tools/build-mogswipe.mjs
+
+      - name: Commit and push if changed
+        env:
+          WEB_BOT_AUTH_PRIVATE_KEY: ${{ secrets.WEB_BOT_AUTH_PRIVATE_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          PUSH_NOTIFY_URL: ${{ secrets.PUSH_NOTIFY_URL }}
+          PUSH_NOTIFY_SECRET: ${{ secrets.PUSH_NOTIFY_SECRET }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Restock check: update data"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            if [ "$(git rev-parse origin/main)" = "$(git rev-parse HEAD^)" ] && git push -q origin HEAD:main; then
+              echo "Pushed."
+              exit 0
+            fi
+            echo "main moved since this run started (attempt $attempt); discarding this run's results and rerunning on latest main."
+            git reset -q --hard origin/main
+            node tools/check-restocks.mjs
+            node tools/build-maker-pages.mjs
+            node tools/notify-discord.mjs
+            node tools/notify-push.mjs || echo "Push alerts failed (ignored)."
+            node tools/build-mogswipe.mjs || echo "MogSwipe build failed (ignored)."
+            if [ -z "$(git status --porcelain)" ]; then
+              echo "No changes after rerun."
+              exit 0
+            fi
+            git add -A
+            git commit -q -m "Restock check: update data"
+          done
+          echo "Could not save after 3 attempts."
+          exit 1

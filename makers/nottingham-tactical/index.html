@@ -46,7 +46,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261204f"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261209b"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -269,13 +269,32 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="../../style.css?v=20261204f">
+  <link rel="stylesheet" href="../../style.css?v=20261209b">
+<link rel="stylesheet" href="/restocks.css?v=20261215k">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header maker-header">
     <div class="header-row">
       <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <div class="header-actions">
+      <a class="theme-toggle header-sw-link nav-new" id="stock-watch-bell" href="/stock-watch/" aria-label="Stock Watch" title="Stock Watch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8.5a6 6 0 0 1 12 0c0 4 1.2 5.6 2 6.5H4c.8-.9 2-2.5 2-6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <script>
+      (function () {
+        var bell = document.getElementById("stock-watch-bell"), KEY = "mp-stockwatch-bell-seen";
+        if (!bell) return;
+        try { if (localStorage.getItem(KEY) === "1") bell.classList.add("nav-new--seen"); } catch (e) {}
+        bell.addEventListener("click", function () {
+          bell.classList.add("nav-new--seen");
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        });
+      })();
+      </script>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -301,6 +320,7 @@
         </button>
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
       </div>
+      </div>
     </div>
     <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
   </header>
@@ -310,11 +330,331 @@
     <h1 class="maker-name">Nottingham Tactical</h1>
     <p class="maker-loc">Hazlehurst, MS</p>
 
-    <section class="maker-section maker-drops" aria-labelledby="drops-h">
-      <h2 class="maker-kicker" id="drops-h">Drops</h2>
-      <p class="maker-empty">No drops announced right now. When Nottingham Tactical announces one, it shows up here and on the map.</p>
-    </section>
     
+    
+    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-summary">In stock: Nottingham Tactical shop 22 · <a href="/retailers/monkey-edge/">Monkey Edge</a> 78 · <a href="/retailers/dlttrading/">DLT Trading</a> 48 · <a href="/retailers/eknives/">EKnives</a> 42 · +7 more</p>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="nottingham-tactical"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now at Nottingham Tactical (22)</summary>
+      <ul class="maker-stock-list">
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-pencil-set" rel="noopener">Custom Cerakote Pen &amp; Pencil Set</a> <span class="mute">· $550</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-10" rel="noopener">Custom Cerakote Pen #10</a> <span class="mute">· $420</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-11" rel="noopener">Custom Cerakote Pen #11</a> <span class="mute">· $420</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-12" rel="noopener">Custom Cerakote Pen #12</a> <span class="mute">· $420</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-13" rel="noopener">Custom Cerakote Pen #13</a> <span class="mute">· $420</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-14" rel="noopener">Custom Cerakote Pen #14</a> <span class="mute">· $420</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-15" rel="noopener">Custom Cerakote Pen #15</a> <span class="mute">· $420</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-2" rel="noopener">Custom Cerakote Pen #2</a> <span class="mute">· $370</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-20" rel="noopener">Custom Cerakote Pen #20</a> <span class="mute">· $395</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-3" rel="noopener">Custom Cerakote Pen #3</a> <span class="mute">· $370</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-4" rel="noopener">Custom Cerakote Pen #4</a> <span class="mute">· $370</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-5" rel="noopener">Custom Cerakote Pen #5</a> <span class="mute">· $370</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-6" rel="noopener">Custom Cerakote Pen #6</a> <span class="mute">· $370</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-8" rel="noopener">Custom Cerakote Pen #8</a> <span class="mute">· $420</span></li>
+        <li><a href="https://nottinghamtactical.com/products/custom-cerakote-pen-9" rel="noopener">Custom Cerakote Pen #9</a> <span class="mute">· $420</span></li>
+        <li><a href="https://nottinghamtactical.com/products/nottabolt-titanium" rel="noopener">NottaBolt® Pens</a> <span class="mute">· $170</span></li>
+        <li><a href="https://nottinghamtactical.com/products/tb360" rel="noopener">TB360™</a> <span class="mute">· $175</span></li>
+        <li><a href="https://nottinghamtactical.com/products/tibutton-brass-single-lock" rel="noopener">TiButton® Brass Single Lock</a> <span class="mute">· $170</span></li>
+        <li><a href="https://nottinghamtactical.com/products/tibutton-copper-double-lock" rel="noopener">TiButton® Copper Double Lock</a> <span class="mute">· $170</span></li>
+        <li><a href="https://nottinghamtactical.com/products/tibutton-copper-single-lock" rel="noopener">TiButton® Copper Single Lock</a> <span class="mute">· $170</span></li>
+        <li><a href="https://nottinghamtactical.com/products/tibutton-titanium-double-lock" rel="noopener">TiButton® Titanium Double Lock</a> <span class="mute">· $170</span></li>
+        <li><a href="https://nottinghamtactical.com/products/tibutton-titanium-single-lock" rel="noopener">TiButton® Titanium Single Lock</a> <span class="mute">· $170</span></li>
+      </ul>
+      </details>
+<details class="maker-stock-details maker-retailer-stock">
+        <summary>In stock now at retailers (256)</summary>
+        <h3 class="maker-retailer-name"><a href="/retailers/monkey-edge/">Monkey Edge</a> · 78 · $150–$2475</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-marksman/" rel="noopener">G2 Full Size - Titanium - Marksman</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-rip/" rel="noopener">G2 Full Size - Titanium - RIP</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-trifecta/" rel="noopener">G2 Full Size - Titanium - Trifecta</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-afterburn-monkey-edge-frag-pattern/" rel="noopener">G2 Full Size - Titanium Afterburn - Monkey Edge FRAG Pattern</a> <span class="mute">· $400</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-anodized-honey-badger-double-lock/" rel="noopener">G2 Full Size - Titanium Anodized - Honey Badger - Double Lock</a> <span class="mute">· $275</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-blackened-killer-beez/" rel="noopener">G2 Full Size - Titanium Blackened - Killer Beez</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-blackened-yknott/" rel="noopener">G2 Full Size - Titanium Blackened - YKNOTT</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-fde-straight-fluted-single-lock/" rel="noopener">G2 Full Size - Titanium FDE Straight Fluted - Single Lock</a> <span class="mute">· $320</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-fde-w-carved-grip-double-lock/" rel="noopener">G2 Full Size - Titanium FDE w/Carved Grip - Double Lock</a> <span class="mute">· $320</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-midnight-bronze-straight-fluted-double-lock/" rel="noopener">G2 Full Size - Titanium Midnight Bronze - Straight Fluted - Double Lock</a> <span class="mute">· $320</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-spiral-fluted-w-dots/" rel="noopener">G2 Full Size - Titanium Spiral Fluted w/Dots</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-straight-fluted/" rel="noopener">G2 Full Size - Titanium Straight Fluted</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-straight-fluted-w-dots/" rel="noopener">G2 Full Size - Titanium Straight Fluted w/Dots</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-marksman-single-lock-nht0424/" rel="noopener">G2 Full Size - Titanium Two Tone OD Green - Marksman - Single Lock (NHT0424)</a> <span class="mute">· $349</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-single-lock/" rel="noopener">G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted - Single Lock</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/" rel="noopener">G2 Full Size - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-single-lock/" rel="noopener">G2 Full Size - Titanium Two Tone OD Green - Straight Fluted - Single Lock</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/" rel="noopener">G2 Full Size - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-tb-360-titanium-tumbled-smoothie/" rel="noopener">G2 Full Size TB 360 - Titanium Tumbled Smoothie</a> <span class="mute">· $175</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-full-size-tb-360-titanium-tumbled-w-digital-grip/" rel="noopener">G2 Full Size TB 360 - Titanium Tumbled w/Digital Grip</a> <span class="mute">· $175</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-digital-single-lock/" rel="noopener">G2 Mini - Copper Tumbled - Digital - Single Lock</a> <span class="mute">· $270</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-copper-tumbled-standard-single-lock/" rel="noopener">G2 Mini - Copper Tumbled - Standard - Single Lock</a> <span class="mute">· $170</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-carved/" rel="noopener">G2 Mini - Titanium - Carved</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-afterburn-monkey-edge-frag-pattern/" rel="noopener">G2 Mini - Titanium Afterburn - Monkey Edge FRAG Pattern</a> <span class="mute">· $400</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-anodized-honey-badger/" rel="noopener">G2 Mini - Titanium Anodized - Honey Badger</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-anodized-killer-beez/" rel="noopener">G2 Mini - Titanium Anodized Killer Beez</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-blackened-killer-beez/" rel="noopener">G2 Mini - Titanium Blackened Killer Beez</a> <span class="mute">· $225</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-straight-fluted/" rel="noopener">G2 Mini - Titanium Straight Fluted</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-tumbled-od-green-monkey-edge-frag-pattern-ticlicker/" rel="noopener">G2 Mini - Titanium Tumbled/OD Green Monkey Edge FRAG Pattern - TiClicker</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-two-tone-teal-spiral-fluted-single-lock/" rel="noopener">G2 Mini - Titanium Two Tone Teal - Spiral Fluted - Single Lock</a> <span class="mute">· $349</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-smoothie/" rel="noopener">G2 Mini TB 360 - Titanium Tumbled Smoothie</a> <span class="mute">· $175</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-standard/" rel="noopener">G2 Mini TB 360 - Titanium Tumbled Standard</a> <span class="mute">· $175</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-g2-mini-tb-360-titanium-tumbled-straight-fluted-w-dots/" rel="noopener">G2 Mini TB 360 - Titanium Tumbled Straight Fluted w/Dots</a> <span class="mute">· $225</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-trifecta-single-lock/" rel="noopener">Standard - Brass Two Tone - Trifecta - Single Lock</a> <span class="mute">· $325</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-honey-badger-single-lock-nht0497/" rel="noopener">Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0497)</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-honey-badger-single-lock-nht0499/" rel="noopener">Standard - Brass Two Tone Cerakote Honey Badger - Single Lock (NHT0499)</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-brass-two-tone-cerakote-trifecta-single-lock/" rel="noopener">Standard - Brass Two Tone Cerakote Trifecta - Single Lock</a> <span class="mute">· $325</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-crystalti-teal-spiral-fluted-single-lock/" rel="noopener">Standard - CrystalTi Teal - Spiral Fluted - Single Lock</a> <span class="mute">· $810</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-carved-grip-single-lock/" rel="noopener">Standard - Damasteel w/Milled Clip - Carved Grip - Single Lock</a> <span class="mute">· $2425</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-digital-grip-single-lock/" rel="noopener">Standard - Damasteel w/Milled Clip - Digital Grip - Single Lock</a> <span class="mute">· $2425</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-honey-badger-single-lock/" rel="noopener">Standard - Damasteel w/Milled Clip - Honey badger - Single Lock</a> <span class="mute">· $2475</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-damasteel-w-milled-clip-stalker-tip-trifecta-single-lock-nht0431/" rel="noopener">Standard - Damasteel w/Milled Clip + Stalker Tip - Trifecta - Single Lock (NHT0431)</a> <span class="mute">· $2475</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-carved/" rel="noopener">Standard - Titanium - Carved</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-honey-badger/" rel="noopener">Standard - Titanium - Honey Badger</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-marksman/" rel="noopener">Standard - Titanium - Marksman</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-rip/" rel="noopener">Standard - Titanium - RIP</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-spiral-fluted/" rel="noopener">Standard - Titanium - Spiral Fluted</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-straight-fluted/" rel="noopener">Standard - Titanium - Straight Fluted</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-straight-fluted-w-dots/" rel="noopener">Standard - Titanium - Straight Fluted w/Dots</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-trifecta/" rel="noopener">Standard - Titanium - Trifecta</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-yknott/" rel="noopener">Standard - Titanium - YKNOTT</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-afterburn-monkey-edge-frag-pattern/" rel="noopener">Standard - Titanium Afterburn - Monkey Edge FRAG Pattern</a> <span class="mute">· $400</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-yknott/" rel="noopener">Standard - Titanium Anodized - YKNOTT</a> <span class="mute">· $225</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-honey-badger/" rel="noopener">Standard - Titanium Anodized Honey Badger</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-anodized-killer-beez/" rel="noopener">Standard - Titanium Anodized Killer Beez</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blackened-dottingham/" rel="noopener">Standard - Titanium Blackened - Dottingham</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blackened-killer-beez/" rel="noopener">Standard - Titanium Blackened Killer Beez</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-blasted-carved/" rel="noopener">Standard - Titanium Blasted - Carved</a> <span class="mute">· $260</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-distressed-od-green-trifecta-single-lock-nht0457/" rel="noopener">Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0457)</a> <span class="mute">· $349</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-distressed-od-green-trifecta-single-lock-nht0459/" rel="noopener">Standard - Titanium Distressed OD Green - Trifecta - Single Lock (NHT0459)</a> <span class="mute">· $349</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-od-green-monkey-edge-frag-pattern-ticlicker/" rel="noopener">Standard - Titanium OD Green - Monkey Edge FRAG Pattern - TiClicker</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-tumbled-od-green-black-spiral-fluted-w-stars-single-lock/" rel="noopener">Standard - Titanium Tumbled OD Green/Black - Spiral Fluted w/Stars - Single Lock</a> <span class="mute">· $299</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-black-honey-badger-single-lock/" rel="noopener">Standard - Titanium Two Tone Black - Honey Badger - Single Lock</a> <span class="mute">· $349</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-single-lock/" rel="noopener">Standard - Titanium Two Tone OD Green - Spiral Fluted - Single Lock</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-spiral-fluted-w-dots-single-lock/" rel="noopener">Standard - Titanium Two Tone OD Green - Spiral Fluted w/Dots - Single Lock</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-straight-fluted-w-dots-single-lock/" rel="noopener">Standard - Titanium Two Tone OD Green - Straight Fluted w/Dots - Single Lock</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-double-lock/" rel="noopener">Standard - Titanium Two Tone OD Green - Trifecta - Double Lock</a> <span class="mute">· $349</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0410/" rel="noopener">Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0410)</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0412/" rel="noopener">Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0412)</a> <span class="mute">· $349</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-od-green-trifecta-single-lock-nht0420/" rel="noopener">Standard - Titanium Two Tone OD Green - Trifecta - Single Lock (NHT0420)</a> <span class="mute">· $349</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-purplexed-trifecta-single-lock/" rel="noopener">Standard - Titanium Two Tone Purplexed - Trifecta - Single Lock</a> <span class="mute">· $349</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-two-tone-satin-monkey-edge-frag-pattern/" rel="noopener">Standard - Titanium Two Tone Satin - Monkey Edge FRAG Pattern</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-w-carved-grip/" rel="noopener">Standard - Titanium w/Carved Grip</a> <span class="mute">· $150</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-tb-360-titanium-tumbled-smoothie/" rel="noopener">Standard TB 360 - Titanium Tumbled Smoothie</a> <span class="mute">· $175</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-pen-standard-tb-360-titanium-tumbled-w-digital-grip/" rel="noopener">Standard TB 360 - Titanium Tumbled w/Digital Grip</a> <span class="mute">· $175</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-g2-mini-pen-zircuti-w-machined-clip-carved-grip-single-lock/" rel="noopener">G2 Mini Pen - ZircuTi w/Machined Clip - Carved Grip - Single Lock</a> <span class="mute">· $1410</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-standard-pen-copper-tumbled-standard-single-lock/" rel="noopener">Standard Pen - Copper Tumbled - Standard - Single Lock</a> <span class="mute">· $170</span></li>
+          <li><a href="https://monkeyedge.com/nottingham-tactical-standard-pen-zirconium-oilslick-carved-single-lock/" rel="noopener">Standard Pen - Zirconium Oilslick - Carved - Single Lock</a> <span class="mute">· $910</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/dlttrading/">DLT Trading</a> · 48 · $150–$1760</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-lead-slinger-copper-0-5mm-safety-lock-old-school-tumbled" rel="noopener">Lead Slinger Copper 0.5mm - Safety Lock - Old School - Tumbled</a> <span class="mute">· $150</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-lead-slinger-titanium-0-5mm-safety-lock-old-school-tumbled" rel="noopener">Lead Slinger Titanium 0.5mm - Safety Lock - Old School - Tumbled</a> <span class="mute">· $150</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-nottabolt-titanium-pilot-g2-full-size-partially-carved-tumbled" rel="noopener">Nottabolt Titanium - Pilot G2 Full Size - Partially Carved - Tumbled</a> <span class="mute">· $150</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-nottabolt-titanium-pilot-g2-full-size-standard-tumbled" rel="noopener">Nottabolt Titanium - Pilot G2 Full Size - Standard - Tumbled</a> <span class="mute">· $150</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-parker-partially-digital-right-hand-single-lock-tumbled" rel="noopener">TB360 - Parker - Partially Digital - Right Hand Single Lock - Tumbled</a> <span class="mute">· $175</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-parker-smoothie-right-hand-double-lock-tumbled" rel="noopener">TB360 - Parker - Smoothie - Right Hand Double Lock - Tumbled</a> <span class="mute">· $175</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-pilot-g2-full-size-partially-digital-right-hand-double-lock-tumbled" rel="noopener">TB360 - Pilot G2 Full Size - Partially Digital - Right Hand Double Lock - Tumbled</a> <span class="mute">· $175</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-pilot-g2-mini-standard-right-hand-double-lock-tumbled" rel="noopener">TB360 - Pilot G2 Mini - Standard - Right Hand Double Lock - Tumbled</a> <span class="mute">· $175</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-g2-full-size-full-digital-right-hand-double-lock-1021" rel="noopener">TB360 Field Edition Titanium G2 Full Size - Full Digital - Right Hand Double Lock</a> <span class="mute">· $325</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-g2-full-size-full-digital-right-hand-single-lock-1021" rel="noopener">TB360 Field Edition Titanium G2 Full Size - Full Digital - Right Hand Single Lock</a> <span class="mute">· $325</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-g2-full-size-partially-digital-right-hand-double-lock-1021" rel="noopener">TB360 Field Edition Titanium G2 Full Size - Partially Digital - Right Hand Double Lock</a> <span class="mute">· $225</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-g2-full-size-standard-right-hand-double-lock-1021" rel="noopener">TB360 Field Edition Titanium G2 Full Size - Standard - Right Hand Double Lock</a> <span class="mute">· $225</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-g2-full-size-straight-flute-with-dots-right-hand-double-lock-1021" rel="noopener">TB360 Field Edition Titanium G2 Full Size - Straight Flute with Dots - Right Hand Double Lock</a> <span class="mute">· $325</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-parker-full-digital-right-hand-double-lock-1021" rel="noopener">TB360 Field Edition Titanium Parker - Full Digital - Right Hand Double Lock</a> <span class="mute">· $325</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-parker-standard-right-hand-double-lock-1021" rel="noopener">TB360 Field Edition Titanium Parker - Standard - Right Hand Double Lock</a> <span class="mute">· $225</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tb360-field-edition-titanium-parker-straight-flute-with-dots-right-hand-double-lock--1021" rel="noopener">TB360 Field Edition Titanium Parker - Straight Flute with Dots - Right Hand Double Lock</a> <span class="mute">· $325</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-brass-g2-full-size-single-lock-honey-badger-reverse-cut-custom-555" rel="noopener">TiButton Brass G2 Full Size - Single Lock - Honey Badger Reverse Cut - Custom #555</a> <span class="mute">· $375</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-g2-full-size-smoothie-matte-right-hand-double-lock-1021" rel="noopener">TiButton Carbon Fiber G2 Full Size - Smoothie Matte - Right Hand Double Lock</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-g2-full-size-smoothie-matte-right-hand-single-lock-1021" rel="noopener">TiButton Carbon Fiber G2 Full Size - Smoothie Matte - Right Hand Single Lock</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-g2-full-size-smoothie-satin-right-hand-single-lock-1021" rel="noopener">TiButton Carbon Fiber G2 Full Size - Smoothie Satin - Right Hand Single Lock</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-parker-smoothie-matte-right-hand-single-lock-1021" rel="noopener">TiButton Carbon Fiber Parker - Smoothie Matte - Right Hand Single Lock</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-parker-smoothie-satin-right-hand-double-lock-1021" rel="noopener">TiButton Carbon Fiber Parker - Smoothie Satin - Right Hand Double Lock</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-carbon-fiber-parker-smoothie-satin-right-hand-single-lock-1021" rel="noopener">TiButton Carbon Fiber Parker - Smoothie Satin - Right Hand Single Lock</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-custom-209-parker-full-straight-flute-right-hand-double-lock-midnight-bronze-cerakote" rel="noopener">TiButton Custom # 209 - Parker - Full Straight Flute - Right Hand Double Lock - Midnight Bronze Cerakote</a> <span class="mute">· $320</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-custom-210-pilot-g2-full-size-full-straight-flute-right-hand-single-lock-midnight-bronze-cerakote" rel="noopener">TiButton Custom # 210 - Pilot G2 Full Size - Full Straight Flute - Right Hand Single Lock - Midnight Bronze Cerakote</a> <span class="mute">· $320</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-dark-titanium-g2-full-size-full-digital-right-hand-single-lock-full-build-1021" rel="noopener">TiButton Dark Titanium G2 Full Size - Full Digital - Right Hand Single Lock - Full Build</a> <span class="mute">· $1760</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-dark-titanium-parker-standard-right-hand-double-lock-full-build-finger-print-machined-clip-803-1021" rel="noopener">TiButton Dark Titanium Parker - Standard - Right Hand Double Lock - Full Build - Finger Print Machined Clip #803</a> <span class="mute">· $1760</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-double-lock-pilot-g2-full-size-honey-badger-tumbled" rel="noopener">TiButton Titanium Double Lock - Pilot G2 Full Size - Honey Badger - Tumbled</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-g2-full-size-full-carved-right-hand-single-lock-distressed-fde-black-cerakote-1021" rel="noopener">TiButton Titanium G2 Full Size - Full Carved - Right Hand Single Lock - Distressed FDE &amp; Black Cerakote</a> <span class="mute">· $420</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-g2-full-size-honey-badger-right-hand-single-lock-distressed-white-black-cerakote-1021" rel="noopener">TiButton Titanium G2 Full Size - Honey Badger - Right Hand Single Lock - Distressed White &amp; Black Cerakote</a> <span class="mute">· $420</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-g2-full-size-right-hand-single-lock-black-cherry-cerakote-1021" rel="noopener">TiButton Titanium G2 Full Size - Right Hand Single Lock - Black Cherry Cerakote</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-g2-full-size-single-lock-straight-flute-with-dots-blue-ano-blast-custom-521" rel="noopener">TiButton Titanium G2 Full Size - Single Lock - Straight Flute with Dots - Blue Ano Blast - Custom #521</a> <span class="mute">· $235</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-g2-full-size-spiral-flute-250th-flag-right-hand-single-lock-copper-patina-cerakote-1021" rel="noopener">TiButton Titanium G2 Full Size - Spiral Flute 250th Flag - Right Hand Single Lock - Copper Patina Cerakote</a> <span class="mute">· $445</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-g2-full-size-straight-flute-with-dots-right-hand-single-lock-brushed-camo-cerakote-1021" rel="noopener">TiButton Titanium G2 Full Size - Straight Flute with Dots - Right Hand Single Lock - Brushed Camo Cerakote</a> <span class="mute">· $445</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-parker-full-carved-right-hand-single-lock-distressed-fde-black-cerakote-1021" rel="noopener">TiButton Titanium Parker - Full Carved - Right Hand Single Lock - Distressed FDE &amp; Black Cerakote</a> <span class="mute">· $420</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-parker-honey-badger-right-hand-single-lock-distressed-white-black-cerakote-1021" rel="noopener">TiButton Titanium Parker - Honey Badger - Right Hand Single Lock - Distressed White &amp; Black Cerakote</a> <span class="mute">· $420</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-parker-right-hand-single-lock-black-cherry-cerakote-1021" rel="noopener">TiButton Titanium Parker - Right Hand Single Lock - Black Cherry Cerakote</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-parker-spiral-flute-250th-flag-right-hand-single-lock-copper-patina-cerakote-1021" rel="noopener">TiButton Titanium Parker - Spiral Flute 250th Flag - Right Hand Single Lock - Copper Patina Cerakote</a> <span class="mute">· $445</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-parker-straight-flute-with-dots-right-hand-single-lock-brushed-camo-cerakote-1021" rel="noopener">TiButton Titanium Parker - Straight Flute with Dots - Right Hand Single Lock - Brushed Camo Cerakote</a> <span class="mute">· $445</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-parker-standard-tumbled" rel="noopener">TiButton Titanium Single Lock - Parker - Standard - Tumbled</a> <span class="mute">· $150</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-dottingham-tumbled" rel="noopener">TiButton Titanium Single Lock - Pilot G2 Full Size - Dottingham - Tumbled</a> <span class="mute">· $200</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-full-carved-tumbled" rel="noopener">TiButton Titanium Single Lock - Pilot G2 Full Size - Full Carved - Tumbled</a> <span class="mute">· $260</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-full-spiral-flute-tumbled" rel="noopener">TiButton Titanium Single Lock - Pilot G2 Full Size - Full Spiral Flute - Tumbled</a> <span class="mute">· $200</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-honey-badger-blackened" rel="noopener">TiButton Titanium Single Lock - Pilot G2 Full Size - Honey Badger - Blackened</a> <span class="mute">· $300</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-honey-badger-tumbled" rel="noopener">TiButton Titanium Single Lock - Pilot G2 Full Size - Honey Badger - Tumbled</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-killer-beez-blackened" rel="noopener">TiButton Titanium Single Lock - Pilot G2 Full Size - Killer Beez - Blackened</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-spiral-flute-with-dots-tumbled" rel="noopener">TiButton Titanium Single Lock - Pilot G2 Full Size - Spiral Flute with Dots - Tumbled</a> <span class="mute">· $200</span></li>
+          <li><a href="https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-yknott-tumbled" rel="noopener">TiButton Titanium Single Lock - Pilot G2 Full Size - Yknott - Tumbled</a> <span class="mute">· $200</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/eknives/">EKnives</a> · 42 · $200–$2450</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://eknives.com/mini-nottingham-tactical-tibutton-exotic-pen-carved-mokuti-4-5-g2-rhdl/" rel="noopener">Mini-Nottingham Tactical Tibutton Exotic Pen Carved Mokuti 4.5&quot; G2 RHDL</a> <span class="mute">· $1235</span></li>
+          <li><a href="https://eknives.com/mini-nottingham-tactical-tibutton-exotic-pen-digital-mokuti-4-5-g2-rhsl/" rel="noopener">Mini-Nottingham Tactical Tibutton Exotic Pen Digital Mokuti 4.5&quot; G2 RHSL</a> <span class="mute">· $1235</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tb360-exotic-pen-flute-dots-darkti-5-parker-rhsl/" rel="noopener">TB360 Exotic Pen Flute Dots DarkTi 5&quot; Parker RHSL</a> <span class="mute">· $1785</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tb360-exotic-pen-flute-dots-zircuti-5-parker-rhsl/" rel="noopener">TB360 Exotic Pen Flute Dots Zircuti 5&quot; Parker RHSL</a> <span class="mute">· $1785</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tb360-exotic-pen-fluted-dots-mokuti-5-parker-rhsl/" rel="noopener">TB360 Exotic Pen Fluted Dots Mokuti 5&quot; Parker RHSL</a> <span class="mute">· $1585</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tb360-exotic-pen-mokuti-5-parker-rhsl/" rel="noopener">TB360 Exotic Pen Mokuti 5&quot; Parker RHSL</a> <span class="mute">· $1585</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tb360-exotic-pen-mokuti-5-parker-rhsl-u7w6/" rel="noopener">TB360 Exotic Pen Mokuti 5&quot; Parker RHSL</a> <span class="mute">· $1585</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tb360-exotic-pen-partially-digital-mokuti-5-parker-rhsl/" rel="noopener">TB360 Exotic Pen Partially Digital Mokuti 5&quot; Parker RHSL</a> <span class="mute">· $1585</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-250th-merica-darkti-5-5-g2-rhdl/" rel="noopener">TiButton Exotic Pen 250th &quot;Merica&quot; DarkTi 5.5&quot; G2 RHDL</a> <span class="mute">· $1760</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-250th-merica-darkti-5-5-g2-rhsl/" rel="noopener">TiButton Exotic Pen 250th &quot;Merica&quot; DarkTi 5.5&quot; G2 RHSL</a> <span class="mute">· $1760</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-250th-merica-zircuti-5-5-g2-rhsl/" rel="noopener">TiButton Exotic Pen 250th &quot;Merica&quot; Zircuti 5.5&quot; G2 RHSL</a> <span class="mute">· $1760</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-250th-merica-zircuti-5-5-g2-rhsl-ewer/" rel="noopener">TiButton Exotic Pen 250th &quot;Merica&quot; Zircuti 5.5&quot; G2 RHSL</a> <span class="mute">· $1760</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-flute-dots-zircuti-5-5-g2-rhsl/" rel="noopener">TiButton Exotic Pen Flute Dots Zircuti 5.5&quot; G2 RHSL</a> <span class="mute">· $1760</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-full-digital-mokuti-5-parker-rhdl/" rel="noopener">TiButton Exotic Pen Full Digital Mokuti 5&quot; Parker RHDL</a> <span class="mute">· $1560</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-mokuti-5-parker-rhdl/" rel="noopener">Tibutton Exotic Pen Mokuti 5&quot; Parker RHDL</a> <span class="mute">· $1285</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-mokuti-carved-5-5-g2-rhsl/" rel="noopener">TiButton Exotic Pen MokuTi Carved 5.5&quot; G2 RHSL</a> <span class="mute">· $1565</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-mokuti-zirblast-5-parker-rhsl/" rel="noopener">Tibutton Exotic Pen Mokuti Zirblast 5&quot; Parker RHSL</a> <span class="mute">· $1285</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-part-digital-damasteel-5-5-g2-rhdl/" rel="noopener">TiButton Exotic Pen Part Digital Damasteel 5.5&quot; G2 RHDL</a> <span class="mute">· $2450</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-partially-carved-mokuti-5-parker-rhdl/" rel="noopener">Tibutton Exotic Pen Partially Carved Mokuti 5&quot; Parker RHDL</a> <span class="mute">· $1560</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-partially-carved-mokuti-5-parker-rhsl/" rel="noopener">TiButton Exotic Pen Partially Carved Mokuti 5&quot; Parker RHSL</a> <span class="mute">· $1560</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-partially-carved-zircuti-5-parker-rhsl/" rel="noopener">TiButton Exotic Pen Partially Carved Zircuti 5&quot; Parker RHSL</a> <span class="mute">· $1435</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-partially-digital-mokuti-5-parker-rhsl/" rel="noopener">Tibutton Exotic Pen Partially Digital Mokuti 5&quot; Parker RHSL</a> <span class="mute">· $1560</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-reverse-cut-trifecta-zirconium-5-5-g2-rhsl/" rel="noopener">TiButton Exotic Pen Reverse Cut Trifecta Zirconium 5.5&quot; G2 RHSL</a> <span class="mute">· $1135</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-trifecta-honey-badger-mokuti-5-5-g2-rhdl/" rel="noopener">TiButton Exotic Pen Trifecta Honey Badger Mokuti 5.5&quot; G2 RHDL</a> <span class="mute">· $1560</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-trifecta-zirconium-5-5-g2-rhsl/" rel="noopener">TiButton Exotic Pen Trifecta Zirconium 5.5&quot; G2 RHSL</a> <span class="mute">· $1135</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-exotic-pen-yknott-zirconium-damasteel-clip-5-parker-rhsl/" rel="noopener">Tibutton Exotic Pen Yknott Zirconium Damasteel Clip 5&quot; Parker RHSL</a> <span class="mute">· $1435</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-full-carved-joker-titanium-5-5-g2-rhsl/" rel="noopener">TiButton Pen Full Carved Joker Titanium 5.5&quot; G2 RHSL</a> <span class="mute">· $420</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-full-carved-titanium-joker-5-parker-rhsl/" rel="noopener">TiButton Pen Full Carved Titanium Joker 5&quot; Parker RHSL</a> <span class="mute">· $420</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-full-digital-titanium-joker-5-parker-rhsl/" rel="noopener">TiButton Pen Full Digital Titanium Joker 5&quot; Parker RHSL</a> <span class="mute">· $420</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-marksman-distressed-od-green-titanium-5-parker-single-lock-rhsl/" rel="noopener">Tibutton Pen Marksman Distressed OD Green Titanium 5&quot; Parker Single Lock RHSL</a> <span class="mute">· $350</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-partially-carved-titanium-fde-black-5-5-g2-rhsl/" rel="noopener">TiButton Pen Partially Carved Titanium FDE/Black 5.5&quot; G2 RHSL</a> <span class="mute">· $320</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-spiral-flute-w-dots-titanium-distressed-fde-black-cerakote-5-parker-double-lock-rhdl/" rel="noopener">Tibutton Pen Spiral Flute w/ Dots Titanium Distressed FDE/Black Cerakote 5&quot; Parker Double Lock RHDL</a> <span class="mute">· $370</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-spiral-flute-with-dots-green-lantern-titanium-5-5-g2-rhdl/" rel="noopener">TiButton Pen Spiral Flute with Dots Green Lantern Titanium 5.5&quot; G2 RHDL</a> <span class="mute">· $420</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-spiral-flute-with-dots-green-lantern-titanium-5-5-g2-rhsl/" rel="noopener">TiButton Pen Spiral Flute with Dots Green Lantern Titanium 5.5&quot; G2 RHSL</a> <span class="mute">· $420</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-spiral-fluted-od-green-distressed-titanium-5-5-g2-single-lock-rhsl/" rel="noopener">Tibutton Pen Spiral Fluted OD Green Distressed Titanium 5.5&quot; G2 Single Lock RHSL</a> <span class="mute">· $350</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-straight-flute-green-lantern-titanium-5-5-g2-rhsl/" rel="noopener">TiButton Pen Straight Flute Green Lantern Titanium 5.5&quot; G2 RHSL</a> <span class="mute">· $420</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-trifecta-distressed-od-green-black-titanium-5-parker-rhsl/" rel="noopener">TiButton Pen Trifecta Distressed OD Green/Black Titanium 5&quot; Parker RHSL</a> <span class="mute">· $370</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-trifecta-green-lantern-titanium-5-5-g2-rhsl/" rel="noopener">TiButton Pen Trifecta Green Lantern Titanium 5.5&quot; G2 RHSL</a> <span class="mute">· $420</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-pen-trifecta-green-lantern-titanium-5-parker-rhsl/" rel="noopener">TiButton Pen Trifecta Green Lantern Titanium 5&quot; Parker RHSL</a> <span class="mute">· $420</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-titanium-straight-flute-dots-pen-5-5-g2-single-lock-rhsl/" rel="noopener">TiButton Titanium Straight Flute Dots Pen 5.5&quot; G2 Single Lock RHSL</a> <span class="mute">· $200</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-tibutton-titanium-straight-flute-dots-pen-5-parker-single-lock-rhsl/" rel="noopener">TiButton Titanium Straight Flute Dots Pen 5&quot; Parker Single Lock RHSL</a> <span class="mute">· $200</span></li>
+          <li><a href="https://eknives.com/nottingham-tactical-eknives-ekclusive-tibutton-e-hex-blackened-titanium-parker-pen-5-single-lock/" rel="noopener">/EKnives EKclusive TiButton E-HEX Blackened Titanium Parker Pen 5&quot; Single Lock</a> <span class="mute">· $250</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/northwestknives/">Northwest Knives</a> · 30 · $170–$1760</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-darkti-double-lock-pen-right-hand-parker-partially-digital-fully-build" rel="noopener">Custom TiButton DarkTi - Double Lock Pen - Right Hand - Parker - Partially Digital - Fully Build</a> <span class="mute">· $1760</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-fde-black-distressed-cerakote-marksman" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - FDE &amp; Black Distressed Cerakote - Marksman</a> <span class="mute">· $420</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-green-black-distressed-cerakote-full-digital" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Green &amp; Black Distressed Cerakote - Full Digital</a> <span class="mute">· $420</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-honey-badger-fde-black-cerakote" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Honey Badger FDE &amp; Black Cerakote</a> <span class="mute">· $370</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-rip-flat-dark-earth-black-cerakote" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Flat Dark Earth &amp; Black Cerakote</a> <span class="mute">· $370</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-rip-green-black-distressed-cerakote" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Green &amp; Black Distressed Cerakote</a> <span class="mute">· $420</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-standard-midnight-bronze-cerakote-black-cerakote" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Standard Midnight Bronze Cerakote &amp; Black Cerakote</a> <span class="mute">· $370</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-white-black-distressed-cerakote-straight-flute-with-dots" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - White &amp; Black Distressed Cerakote - Straight Flute with Dots</a> <span class="mute">· $420</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-copper-patina-cerakote-spiral-flute-with-dots-250th-edition" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - Parker - Copper Patina Cerakote Spiral Flute with Dots 250th Edition</a> <span class="mute">· $445</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-fde-black-cerakote" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - Parker - Honey Badger FDE &amp; Black Cerakote</a> <span class="mute">· $370</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-rip-flat-dark-earth-black-cerakote" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Flat Dark Earth &amp; Black Cerakote</a> <span class="mute">· $370</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-rip-green-black-distressed-cerakote" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Green &amp; Black Distressed Cerakote</a> <span class="mute">· $420</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-standard-midnight-bronze-black-cerakote" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - Parker - Standard Midnight Bronze &amp; Black Cerakote</a> <span class="mute">· $370</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-white-black-distressed-cerakote-straight-flute-with-dots" rel="noopener">Custom TiButton Single Lock Pen - Right Hand - Parker - White &amp; Black Distressed Cerakote - Straight Flute with Dots</a> <span class="mute">· $420</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-zirconium-full-carved-machined-clip-oil-slick-finish" rel="noopener">Custom TiButton Single Lock Pen #655 - Right Hand - Parker - Zirconium - Full Carved Machined Clip - Oil Slick Finish</a> <span class="mute">· $1085</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-leadslinger-7mm-old-school-standard-tumbled-brass" rel="noopener">Leadslinger 7MM - Old School Standard Tumbled Brass</a> <span class="mute">· $170</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-g2-full-size-tumbled" rel="noopener">TB360 Double Lock Pen - Right Hand - G2 Full Size - Tumbled</a> <span class="mute">· $175</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tb360-single-lock-pen-right-hand-parker-tumbled-partially-digital" rel="noopener">TB360 Single Lock Pen - Right Hand - Parker - Tumbled Partially Digital</a> <span class="mute">· $175</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish" rel="noopener">TiButton Double Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish</a> <span class="mute">· $250</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish" rel="noopener">TiButton Double Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish</a> <span class="mute">· $250</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish" rel="noopener">TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish</a> <span class="mute">· $250</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-satin-finish" rel="noopener">TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Satin Finish</a> <span class="mute">· $250</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-blasted-tumbled" rel="noopener">TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Blasted Tumbled</a> <span class="mute">· $280</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-tumbled" rel="noopener">TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Tumbled</a> <span class="mute">· $270</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-trifecta-tumbled" rel="noopener">TiButton Single Lock Pen - Right Hand - G2 Full Size - Trifecta Tumbled</a> <span class="mute">· $220</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-matte-finish" rel="noopener">TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Matte Finish</a> <span class="mute">· $200</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish" rel="noopener">TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish</a> <span class="mute">· $250</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-full-digital-blasted-tumbled" rel="noopener">TiButton Single Lock Pen - Right Hand - Parker - Full Digital Blasted Tumbled</a> <span class="mute">· $280</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-blackened-tumbled" rel="noopener">TiButton Single Lock Pen - Right Hand - Parker - Honey Badger Blackened Tumbled</a> <span class="mute">· $320</span></li>
+          <li><a href="https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-partially-digital-tumbled" rel="noopener">TiButton Single Lock Pen - Right Hand - Parker - Partially Digital Tumbled</a> <span class="mute">· $180</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/knifejoy/">KnifeJoy</a> · 23 · $150–$395</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-custom-cerakote-tibutton-right-hand-double-lock-g2-full-size-trifecta-fde-and-black-cerakote" rel="noopener">Custom Cerakote TiButton Right Hand Double Lock G2 Full Size Trifecta FDE and Black Cerakote</a> <span class="mute">· $375</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-custom-cerakote-tibutton-right-hand-single-lock-parker-full-size-straight-flute-fde-and-black-cerakote" rel="noopener">Custom Cerakote TiButton Right Hand Single Lock Parker Full Size Straight Flute FDE and Black Cerakote</a> <span class="mute">· $375</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-360-right-hand-double-lock-parker-full-size-smoothie" rel="noopener">TiButton 360 Right Hand Double Lock Parker Full Size Smoothie</a> <span class="mute">· $150</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-blackened-killer-beez-pilot-g2-full-size-pen" rel="noopener">TiButton Right Hand Double Lock Blackened Killer Beez Pilot G2 Full-Size Pen</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-full-straight-flute-pilot-g2-full-size-pen" rel="noopener">TiButton Right Hand Double Lock Full Straight Flute Pilot G2 Full-Size Pen</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-blackened-and-tumbled-titanium-pen" rel="noopener">TiButton Right Hand Double Lock Parker Blackened and Tumbled Titanium Pen</a> <span class="mute">· $320</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-blackened-killer-beez-pen" rel="noopener">TiButton Right Hand Double Lock Parker Blackened Killer Beez Pen</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-full-carved-blasted-titanium-pen" rel="noopener">TiButton Right Hand Double Lock Parker Full Carved Blasted Titanium Pen</a> <span class="mute">· $280</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-full-carved-titanium-pen" rel="noopener">TiButton Right Hand Double Lock Parker Full Carved Titanium Pen</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-rip-titanium-pen" rel="noopener">TiButton Right Hand Double Lock Parker RIP Titanium Pen</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-standard-pen" rel="noopener">TiButton Right Hand Double Lock Parker Tumbled YKNOTT Pen</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-pilot-g2-full-size-full-carved-digital-blasted-titanium-pen" rel="noopener">TiButton Right Hand Double Lock Pilot G2 Full-Size Digital Blasted Titanium Pen</a> <span class="mute">· $280</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-pilot-g2-full-size-digital-tumbled-titanium-pen" rel="noopener">TiButton Right Hand Double Lock Pilot G2 Full-Size Digital Tumbled Titanium Pen</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-pilot-g2-full-size-full-carved-titanium-pen" rel="noopener">TiButton Right Hand Double Lock Pilot G2 Full-Size Full Carved Titanium Pen</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-pilot-g2-full-size-rip-titanium-pen" rel="noopener">TiButton Right Hand Double Lock Pilot G2 Full-Size RIP Tumbled Titanium Pen</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-pilot-g2-full-size-yknott-blackened-and-tumbled-titanium-pen" rel="noopener">TiButton Right Hand Double Lock Pilot G2 Full-Size YKNOTT Blackened and Tumbled Titanium Pen</a> <span class="mute">· $320</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-yknot-pilot-g2-full-size-pen" rel="noopener">TiButton Right Hand Double Lock YKNOTT Pilot Tumbled G2 Full-Size Pen</a> <span class="mute">· $224.95</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-single-lock-g2-full-size-marksman-midnight-bronze-and-black-cerakote" rel="noopener">TiButton Right Hand Single Lock G2 Full Size Marksman Midnight Bronze and Black Cerakote</a> <span class="mute">· $370</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-single-lock-g2-full-size-marksman-midnight-bronze-and-black-cerakote-open-box" rel="noopener">TiButton Right Hand Single Lock G2 Full Size Marksman Midnight Bronze and Black Cerakote - Open Box</a> <span class="mute">· $240.50</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-single-lock-parker-full-straight-flute-pen-1" rel="noopener">TiButton Right Hand Single Lock Parker Full Straight Flute Pen</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-cerakote-tibutton-right-hand-single-lock-parker-straight-flute-with-dots-black-cherry-and-black-cerakote-reverse-milling" rel="noopener">TiButton Right Hand Single Lock Parker Straight Flute with Dots Black Cherry and Black Cerakote Reverse Milling</a> <span class="mute">· $395</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-single-lock-smoothie-pilot-g2-full-size-pen-copy" rel="noopener">TiButton Right Hand Single Lock Smoothie Parker Tumbled Titanium Pen</a> <span class="mute">· $170</span></li>
+          <li><a href="https://www.knifejoy.com/products/nottingham-tactical-titanium-tibutton-right-hand-single-lock-smoothie-g2-full-size" rel="noopener">TiButton Right Hand Single Lock Smoothie Pilot G2 Full-Size Pen</a> <span class="mute">· $170</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/bladeandbeam/">Blade &amp; Beam</a> · 22 · $175–$1760</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.bladeandbeam.com/products/exotic-805-darkti-parker" rel="noopener">Exotic #805 DarkTi Parker</a> <span class="mute">· $1760</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/exotic-827-zircuti-parker" rel="noopener">Exotic #827 Zircuti Parker 250th &quot;MERICA&quot;</a> <span class="mute">· $1760</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/exotic-943-zircuti-parker" rel="noopener">Exotic #943 Zircuti Parker </a> <span class="mute">· $1435</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tb360-1" rel="noopener">TB360 - Partially Digital Full Size</a> <span class="mute">· $175</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tb360" rel="noopener">TB360 - Standard Full Size</a> <span class="mute">· $175</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tb360-2" rel="noopener">TB360 - Straight Flute with Dots Full Size</a> <span class="mute">· $275</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-brass-parker-killer-beez-rhsl-black-cerakote-1" rel="noopener">Brass Black Cerakote - Killer Beez Parker</a> <span class="mute">· $320</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-brass-single-lock" rel="noopener">Brass Single Lock - RIP Parker</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-brass-single-lock-1" rel="noopener">Brass Single Lock - Trifecta Full Size</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-parker-full-spiral-cerakote-110" rel="noopener">Cerakote #110 - Full Spiral Parker</a> <span class="mute">· $420</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-parker-yknott-cerakote-126" rel="noopener">Cerakote #126 - Yknott Parker</a> <span class="mute">· $370</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-g2fs-full-straight-flute-cerakote-203" rel="noopener">Cerakote #203 - Straight Flute Full Size</a> <span class="mute">· $320</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-brass-parker-killer-beez-rhsl-black-cerakote" rel="noopener">Cerakote #219 - Trifecta Full Size</a> <span class="mute">· $370</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-double-lock-2" rel="noopener">Titanium Double Lock - Rip Parker</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-double-lock-1" rel="noopener">Titanium Double Lock - Trifecta Full Size</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-double-lock" rel="noopener">Titanium Double Lock - Trifecta Parker</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-1" rel="noopener">Titanium Single Lock - Full Carved Blasted Full Size</a> <span class="mute">· $280</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-single-lock" rel="noopener">Titanium Single Lock - Full Carved Full Size</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-4" rel="noopener">Titanium Single Lock - Full Digital Parker</a> <span class="mute">· $270</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-5" rel="noopener">Titanium Single Lock - Rip Parker</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-3" rel="noopener">Titanium Single Lock - Trifecta Full Size</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-2" rel="noopener">Titanium Single Lock - Trifecta Parker</a> <span class="mute">· $220</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/ncblade/">NC Blade</a> · 5 · $200–$260</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://ncblade.com/products/nottingham-tactical-tb360-titanium-g2-full-size-straight-flute-with-dots-rh-dl-tumbled" rel="noopener">TB360 Titanium G2 Full Size Straight Flute With Dots Right Hand Double Lock Tumbled</a> <span class="mute">· $200</span></li>
+          <li><a href="https://ncblade.com/products/nottingham-tactical-tb360-titanium-g2-full-size-straight-flute-with-dots-rh-sl-tumbled" rel="noopener">TB360 Titanium G2 Full Size Straight Flute With Dots Right Hand Single Lock Tumbled</a> <span class="mute">· $200</span></li>
+          <li><a href="https://ncblade.com/products/nottingham-tactical-tibutton-titanium-g2-full-size-rip-rh-sl-tumbled" rel="noopener">TIBUTTON Titanium G2 Full Size RIP Right Hand Single Lock Tumbled</a> <span class="mute">· $200</span></li>
+          <li><a href="https://ncblade.com/products/nottingham-tactical-tibutton-titanium-parker-full-digital-rh-sl-blasted-tumbled" rel="noopener">TIBUTTON Titanium Parker Full Digital Right Hand Single Lock Blasted Tumbled</a> <span class="mute">· $260</span></li>
+          <li><a href="https://ncblade.com/products/nottingham-tactical-tibutton-titanium-parker-trifecta-rh-dl-tumbled" rel="noopener">TIBUTTON Titanium Parker Trifecta Right Hand Double Lock Tumbled</a> <span class="mute">· $200</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/tripleaughtdesign/">Triple Aught Design</a> · 3 · $275–$795</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://tripleaughtdesign.com/products/nt-pen-pencil-set-topo-tad-edition" rel="noopener">&amp; Pencil Set Topo TAD Edition – Black</a> <span class="mute">· $795</span></li>
+          <li><a href="https://tripleaughtdesign.com/products/nt-ti-clicker-tb360-topo-tad-edition" rel="noopener">Ti Clicker TB360 Topo TAD Edition – Stonewash</a> <span class="mute">· $275</span></li>
+          <li><a href="https://tripleaughtdesign.com/products/tibutton-pen-rh-sl-topo-tad-edition" rel="noopener">RH SL Topo TAD Edition – Midnight Bronze</a> <span class="mute">· $325</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/urbanedc/">Urban EDC</a> · 3 · $395–$2775</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive" rel="noopener">Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size</a> <span class="mute">· $395</span></li>
+          <li><a href="https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive" rel="noopener">Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker</a> <span class="mute">· $395</span></li>
+          <li><a href="https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-odins-eye-damasteel-w-chaos-seigaiha" rel="noopener">URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin&#39;s Eye Damasteel w/ Chaos Seigaiha™ – G2 Full Size</a> <span class="mute">· $2775</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/recon1/">Recon 1</a> · 2 · $200</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://recon1.com/products/nottingham-tactical-tibutton-titanium-parker-full-spiral-flute-rh-sl-tumbled" rel="noopener">Titanium Parker Full Spiral Flute RH SL Tumbled Pen</a> <span class="mute">· $200</span></li>
+          <li><a href="https://recon1.com/products/nottingham-tactical-tibutton-titanium-parker-trifecta-rh-sl-tumbled" rel="noopener">Titanium Parker Trifecta RH SL Tumbled Pen</a> <span class="mute">· $200</span></li>
+        </ul>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#nottingham-tactical">See all stock activity →</a></p>
+    </section>
 
     <section class="maker-section" aria-labelledby="about-h">
       <h2 class="maker-kicker" id="about-h">About</h2>
@@ -334,8 +674,20 @@
   </main>
 
   <footer class="site-footer maker-foot">
-    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   
+  <script src="/restocks.js?v=20261215k" defer></script>
+  <script src="/track.js?v=20261214e" defer></script>
+  <script>
+    (function () {
+      if (/[?&]still=1\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+name = "stock-watch-push"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+[vars]
+ALLOWED_ORIGINS = "https://machinedpens.github.io"
+CHUNK_SIZE = "15"
+FAST_SOURCE = "remote"
+[[kv_namespaces]]
+binding = "SUBS"
+id = "c9d7eb7c148346cf9459cb19c375c86e"
+
+[triggers]
+crons = ["* * * * *"]
+# Secrets (set via `wrangler secret put`):
+# VAPID_PUBLIC      - base64url public key from `web-push generate-vapid-keys`
+# VAPID_PRIVATE     - base64url private key from `web-push generate-vapid-keys`
+# VAPID_SUBJECT     - mailto: or https: URL (e.g. mailto:you@example.com)
+# NOTIFY_SECRET     - shared secret for server-to-server /notify endpoint
+# FAST_INGEST_SECRET - shared secret for the fast checker VM (POST /fast/ingest)
+# ACCESS_CODE       - shared password required on POST /subscribe (sign-up and updates).
+#                     If unset, subscribe fails closed. Rotating it does not delete
+#                     existing subscriptions; they keep receiving /notify alerts.

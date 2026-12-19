@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-09",
   "drops": [
     {
       "id": "drop-modern-fuel-zr-side-click",
@@ -125,6 +125,25 @@
       "first_seen": "2026-12-03",
       "last_checked": "2026-12-03",
       "approved_at": "2026-12-03"
+    },
+    {
+      "id": "drop-f055b43e6a",
+      "maker_slug": "billetspin",
+      "product_name": "Distressed Zirc Fusions",
+      "drop_type": "release",
+      "status": "confirmed",
+      "lifecycle": "upcoming",
+      "starts_at": "2026-12-09T12:00:00-06:00",
+      "ends_at": null,
+      "timezone": "America/Chicago",
+      "date_text": null,
+      "prices": [],
+      "price_note": null,
+      "source_url": "https://www.reddit.com/r/machinedpens/comments/1yf9m95/distressed_zirc_fusions_dropping_dec_9_noon/",
+      "official_url": "https://www.billetspin.com/fusion",
+      "first_seen": "2026-12-07",
+      "last_checked": "2026-12-09",
+      "approved_at": "2026-12-09"
     }
   ]
 }

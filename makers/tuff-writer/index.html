@@ -46,7 +46,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261204f"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261209b"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -269,13 +269,32 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="../../style.css?v=20261204f">
+  <link rel="stylesheet" href="../../style.css?v=20261209b">
+<link rel="stylesheet" href="/restocks.css?v=20261215k">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header maker-header">
     <div class="header-row">
       <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <div class="header-actions">
+      <a class="theme-toggle header-sw-link nav-new" id="stock-watch-bell" href="/stock-watch/" aria-label="Stock Watch" title="Stock Watch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8.5a6 6 0 0 1 12 0c0 4 1.2 5.6 2 6.5H4c.8-.9 2-2.5 2-6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <script>
+      (function () {
+        var bell = document.getElementById("stock-watch-bell"), KEY = "mp-stockwatch-bell-seen";
+        if (!bell) return;
+        try { if (localStorage.getItem(KEY) === "1") bell.classList.add("nav-new--seen"); } catch (e) {}
+        bell.addEventListener("click", function () {
+          bell.classList.add("nav-new--seen");
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        });
+      })();
+      </script>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -301,6 +320,7 @@
         </button>
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
       </div>
+      </div>
     </div>
     <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
   </header>
@@ -310,11 +330,70 @@
     <h1 class="maker-name">Tuff Writer</h1>
     <p class="maker-loc">Arizona</p>
 
-    <section class="maker-section maker-drops" aria-labelledby="drops-h">
-      <h2 class="maker-kicker" id="drops-h">Drops</h2>
-      <p class="maker-empty">No drops announced right now. When Tuff Writer announces one, it shows up here and on the map.</p>
-    </section>
     
+    
+    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-summary">In stock: Tuff Writer shop 1 · <a href="/retailers/monkey-edge/">Monkey Edge</a> 13 · <a href="/retailers/ncblade/">NC Blade</a> 8 · <a href="/retailers/dlttrading/">DLT Trading</a> 6 · +2 more</p>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="tuff-writer"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now at Tuff Writer (1)</summary>
+      <ul class="maker-stock-list">
+        <li><a href="https://tuffwriter.com/products/precision-press-pen" rel="noopener">Precision Press Pen - Aluminum</a> <span class="mute">· 6 options · $99</span></li>
+      </ul>
+      </details>
+<details class="maker-stock-details maker-retailer-stock">
+        <summary>In stock now at retailers (31)</summary>
+        <h3 class="maker-retailer-name"><a href="/retailers/monkey-edge/">Monkey Edge</a> · 13 · $82.49–$325</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed/" rel="noopener">Analog Press Pen - Titanium Brushed</a> <span class="mute">· $215</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-brushed-flamed/" rel="noopener">Analog Press Pen - Titanium Brushed/Flamed</a> <span class="mute">· $230</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-analog-press-pen-titanium-tumbled/" rel="noopener">Analog Press Pen - Titanium Tumbled</a> <span class="mute">· $199</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-analog-press-pen-aluminum/" rel="noopener">Analog Press Pen - Aluminum</a> <span class="mute">· $99</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-mini-click-aluminum/" rel="noopener">Mini Click - Aluminum</a> <span class="mute">· $82.49</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-mini-click-aluminum-color-matched-tip/" rel="noopener">Mini Click - Aluminum Color Matched Tip</a> <span class="mute">· $84.99</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-mini-click-inverse-limited-edition-purple/" rel="noopener">Mini Click - Inverse Limited Edition - Purple</a> <span class="mute">· $89.99</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-mini-press-pen-brushed-brass/" rel="noopener">Mini Press Pen - Brushed Brass</a> <span class="mute">· $139</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-mini-press-pen-burnished-brass/" rel="noopener">Mini Press Pen - Burnished Brass</a> <span class="mute">· $174</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-mini-press-pen-stainless-steel-deluxe/" rel="noopener">Mini Press Pen - Stainless Steel Deluxe</a> <span class="mute">· $229</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-mk-2-special-mission-pen-titanium-bronze-copper/" rel="noopener">MK 2 Special Mission Pen - Titanium Bronze/Copper</a> <span class="mute">· $325</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-precision-press-series-aluminum/" rel="noopener">Precision Press Series - Aluminum</a> <span class="mute">· $95</span></li>
+          <li><a href="https://monkeyedge.com/tuff-writer-precision-press-series-netrunner-v-spec/" rel="noopener">Precision Press Series - NETRUNNER V-SPEC</a> <span class="mute">· $164</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/ncblade/">NC Blade</a> · 8 · $99–$325</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://ncblade.com/products/tuff-writer-mk2-mod-1-special-mission-pen-ti-copper-bronze-ano" rel="noopener">MK2 MOD 1 Special Mission Pen Ti/Copper Bronze Ano</a> <span class="mute">· $325</span></li>
+          <li><a href="https://ncblade.com/products/tuff-writer-precision-press-pen-netrunner-v-spec" rel="noopener">Precision Press Pen Netrunner V-Spec</a> <span class="mute">· $164</span></li>
+          <li><a href="https://ncblade.com/products/tuff-writer-precision-press-pen-unit-01-v-spec" rel="noopener">Precision Press Pen Unit 01 V-Spec</a> <span class="mute">· $159</span></li>
+          <li><a href="https://ncblade.com/products/tuff-writer-precision-press-pen-w-black-aluminum-barrel" rel="noopener">Precision Press Pen w/ Black Aluminum Barrel</a> <span class="mute">· $99</span></li>
+          <li><a href="https://ncblade.com/products/tuff-writer-precision-press-pen-w-od-green-aluminum-barrel" rel="noopener">Precision Press Pen w/ OD Green Aluminum Barrel</a> <span class="mute">· $99</span></li>
+          <li><a href="https://ncblade.com/products/tuff-writer-precision-press-pen-w-slate-gray-aluminum-barrel" rel="noopener">Precision Press Pen w/ Slate Gray Aluminum Barrel</a> <span class="mute">· $99</span></li>
+          <li><a href="https://ncblade.com/products/tuff-writer-retro-click-pen-w-black-aluminum-barrel-initiator-run" rel="noopener">Retro Click Pen w/ Black Aluminum Barrel Initiator Run</a> <span class="mute">· $99</span></li>
+          <li><a href="https://ncblade.com/products/tuff-writer-retro-click-pen-w-sniper-gray-aluminum-barrel-initiator-run" rel="noopener">Retro Click Pen w/ Sniper Gray Aluminum Barrel Initiator Run</a> <span class="mute">· $99</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/dlttrading/">DLT Trading</a> · 6 · $99–$164</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.dlttrading.com/tuff-writer-analog-press-pen-black-anodized-aluminum" rel="noopener">Analog Press Pen - Black Anodized Aluminum</a> <span class="mute">· $99</span></li>
+          <li><a href="https://www.dlttrading.com/tuff-writer-analog-press-pen-slate-gray-anodized-aluminum" rel="noopener">Analog Press Pen - Slate Gray Anodized Aluminum</a> <span class="mute">· $99</span></li>
+          <li><a href="https://www.dlttrading.com/tuff-writer-precision-press-pen-black" rel="noopener">Precision Press Pen - Black Aluminum</a> <span class="mute">· $99</span></li>
+          <li><a href="https://www.dlttrading.com/tuff-writer-precision-press-pen-netrunner-v-spec-611" rel="noopener">Precision Press Pen - Netrunner V-Spec</a> <span class="mute">· $164</span></li>
+          <li><a href="https://www.dlttrading.com/tuff-writer-precision-press-pen-olive-drab" rel="noopener">Precision Press Pen - Olive Drab Aluminum</a> <span class="mute">· $99</span></li>
+          <li><a href="https://www.dlttrading.com/tuff-writer-precision-press-pen-gray" rel="noopener">Precision Press Pen - Slate Gray Aluminum</a> <span class="mute">· $99</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/eknives/">EKnives</a> · 3 · $99</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://eknives.com/tuff-writer-precision-press-black-aluminum-6-click-pen/" rel="noopener">Precision Press Black Aluminum 6&quot; Click Pen</a> <span class="mute">· $99</span></li>
+          <li><a href="https://eknives.com/tuff-writer-precision-press-od-drab-aluminum-6-click-pen/" rel="noopener">Precision Press OD Drab Aluminum 6&quot; Click Pen</a> <span class="mute">· $99</span></li>
+          <li><a href="https://eknives.com/tuff-writer-precision-press-slate-gray-aluminum-6-click-pen/" rel="noopener">Precision Press Slate Gray Aluminum 6&quot; Click Pen</a> <span class="mute">· $99</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/arizona-custom-knives/">Arizona Custom Knives</a> · 1 · $185</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.arizonacustomknives.com/products/1123027/" rel="noopener">Blue Aluminu Pen</a> <span class="mute">· $185</span></li>
+        </ul>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#tuff-writer">See all stock activity →</a></p>
+    </section>
 
     <section class="maker-section" aria-labelledby="about-h">
       <h2 class="maker-kicker" id="about-h">About</h2>
@@ -334,8 +413,20 @@
   </main>
 
   <footer class="site-footer maker-foot">
-    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   
+  <script src="/restocks.js?v=20261215k" defer></script>
+  <script src="/track.js?v=20261214e" defer></script>
+  <script>
+    (function () {
+      if (/[?&]still=1\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>

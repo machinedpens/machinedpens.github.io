@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tactile Turn · Machined Pens Maker Map</title>
-  <meta name="description" content="Tactile Turn in Dallas, TX — a machined pen maker on the Maker Map. Upcoming drop: Tactile Turn x Carryology Essentials Slim Bolt Action Pen (restock).">
+  <meta name="description" content="Tactile Turn in Dallas, TX — a machined pen maker on the Maker Map.">
   <meta name="theme-color" content="#f5ecdd">
   <meta property="og:title" content="Tactile Turn · Machined Pens Maker Map">
-  <meta property="og:description" content="Tactile Turn in Dallas, TX — a machined pen maker on the Maker Map. Upcoming drop: Tactile Turn x Carryology Essentials Slim Bolt Action Pen (restock).">
+  <meta property="og:description" content="Tactile Turn in Dallas, TX — a machined pen maker on the Maker Map.">
   <meta property="og:url" content="https://machinedpens.github.io/makers/tactile-turn/">
   <meta property="og:image" content="https://machinedpens.github.io/maker-map-still.png">
   <meta property="og:type" content="article">
@@ -46,7 +46,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261204f"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261209b"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -269,13 +269,32 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="../../style.css?v=20261204f">
+  <link rel="stylesheet" href="../../style.css?v=20261209b">
+<link rel="stylesheet" href="/restocks.css?v=20261215k">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header maker-header">
     <div class="header-row">
       <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <div class="header-actions">
+      <a class="theme-toggle header-sw-link nav-new" id="stock-watch-bell" href="/stock-watch/" aria-label="Stock Watch" title="Stock Watch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8.5a6 6 0 0 1 12 0c0 4 1.2 5.6 2 6.5H4c.8-.9 2-2.5 2-6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <script>
+      (function () {
+        var bell = document.getElementById("stock-watch-bell"), KEY = "mp-stockwatch-bell-seen";
+        if (!bell) return;
+        try { if (localStorage.getItem(KEY) === "1") bell.classList.add("nav-new--seen"); } catch (e) {}
+        bell.addEventListener("click", function () {
+          bell.classList.add("nav-new--seen");
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        });
+      })();
+      </script>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -301,6 +320,7 @@
         </button>
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
       </div>
+      </div>
     </div>
     <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
   </header>
@@ -310,22 +330,190 @@
     <h1 class="maker-name">Tactile Turn</h1>
     <p class="maker-loc">Dallas, TX</p>
 
-    <section class="maker-section maker-drops" aria-labelledby="drops-h">
-      <h2 class="maker-kicker" id="drops-h">Upcoming drop</h2>
-      <article class="drop-card is-open" data-starts="2026-12-01T12:00:00-05:00" data-ends="" data-lifecycle="upcoming">
-        <h3 class="drop-title">Tactile Turn x Carryology Essentials Slim Bolt Action Pen (restock)</h3>
-        <p class="drop-line"><span class="drop-state">Live</span> <span class="drop-sep" aria-hidden="true">·</span> Restock <span class="drop-sep" aria-hidden="true">·</span> Confirmed</p>
-        <dl class="drop-facts">
-          <div><dt>Opens</dt><dd><time datetime="2026-12-01T12:00:00-05:00">Tue, Dec 1, 12:00 PM ET</time></dd></div>
-          <div><dt>Price</dt><dd>$159 <span class="mute">· Shop price $159 for the matching listing (inferred match; a separate Carryology Blaze Orange pen at $229 is sold out).</span></dd></div>
-        </dl>
-        
-        <p class="drop-date-note">Restocked Dec 1 (post time only; no clock time stated)</p>
-        <p class="drop-actions"><a class="drop-btn" href="https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen" rel="noopener">Official page</a><a class="drop-src" href="https://www.instagram.com/p/Dgam9euEYF2/" rel="noopener">Source</a></p>
-        
-      </article>
-    </section>
     
+    
+    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-summary">In stock: Tactile Turn shop 19 · <a href="/retailers/dlttrading/">DLT Trading</a> 83 · <a href="/retailers/eknives/">EKnives</a> 55 · <a href="/retailers/pvk/">PVK</a> 48 · +6 more</p>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="tactile-turn"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now at Tactile Turn (19)</summary>
+      <ul class="maker-stock-list">
+        <li><a href="https://tactileturn.com/products/bronze-bolt-action-pen" rel="noopener">Bronze Bolt Action Pen</a> <span class="mute">· $99</span> <span class="sw-qty" title="Counted via cart">80 left</span></li>
+        <li><a href="https://tactileturn.com/products/bronze-side-click-pen" rel="noopener">Bronze Side Click Pen</a> <span class="mute">· $119</span> <span class="sw-qty" title="Counted via cart">40 left</span></li>
+        <li><a href="https://tactileturn.com/products/bronze-slim-bolt-action-pen" rel="noopener">Bronze Slim Bolt Action Pen</a> <span class="mute">· $119</span> <span class="sw-qty" title="Counted via cart">12 left</span></li>
+        <li><a href="https://tactileturn.com/products/camo-bolt-action-pen" rel="noopener">Camo Bolt Action Pen</a> <span class="mute">· $179</span> <span class="sw-qty" title="Counted via cart">18 left</span></li>
+        <li><a href="https://tactileturn.com/products/camo-side-click-pen" rel="noopener">Camo Side Click Pen</a> <span class="mute">· $179</span> <span class="sw-qty" title="Counted via cart">17 left</span></li>
+        <li><a href="https://tactileturn.com/products/clip-action-grab-bag-short" rel="noopener">Clip Action Grab Bag [Short]</a> <span class="mute">· $179</span> <span class="sw-qty sw-qty--low" title="Counted via cart">2 left</span></li>
+        <li><a href="https://tactileturn.com/products/clip-action-grab-bag" rel="noopener">Clip Action Grab Bag [Standard]</a> <span class="mute">· $179</span> <span class="sw-qty sw-qty--low" title="Counted via cart">2 left</span></li>
+        <li><a href="https://tactileturn.com/products/clip-action-pen" rel="noopener">Clip Action Pen</a> <span class="mute">· $119</span> <span class="sw-qty" title="Counted via cart">171 left</span></li>
+        <li><a href="https://tactileturn.com/products/copper-bolt-action-pen" rel="noopener">Copper Bolt Action Pen</a> <span class="mute">· $99</span> <span class="sw-qty" title="Counted via cart">80 left</span></li>
+        <li><a href="https://tactileturn.com/products/copper-side-click-pen" rel="noopener">Copper Side Click Pen</a> <span class="mute">· $119</span> <span class="sw-qty" title="Counted via cart">40 left</span></li>
+        <li><a href="https://tactileturn.com/products/copper-slim-bolt-action-pen" rel="noopener">Copper Slim Bolt Action Pen</a> <span class="mute">· $119</span> <span class="sw-qty" title="Counted via cart">12 left</span></li>
+        <li><a href="https://tactileturn.com/products/eco-brass-bolt-action-pen" rel="noopener">Eco Brass Bolt Action Pen</a> <span class="mute">· $99</span> <span class="sw-qty" title="Counted via cart">80 left</span></li>
+        <li><a href="https://tactileturn.com/products/slim-switch-pen" rel="noopener">Slim Switch Pen</a> <span class="mute">· $169</span> <span class="sw-qty" title="Counted via cart">61 left</span></li>
+        <li><a href="https://tactileturn.com/products/switch" rel="noopener">Switch Pen</a> <span class="mute">· $129</span> <span class="sw-qty" title="Counted via cart">125 left</span></li>
+        <li><a href="https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen" rel="noopener">Tactile Turn x Carryology Essentials Slim Bolt Action Pen</a> <span class="mute">· $159</span> <span class="sw-qty" title="Counted via cart">39 left</span></li>
+        <li><a href="https://tactileturn.com/products/bolt-action-pen" rel="noopener">Titanium Bolt Action Pen</a> <span class="mute">· $99</span></li>
+        <li><a href="https://tactileturn.com/products/titanium-nitride-dlc-switch-pen" rel="noopener">Titanium Nitride + DLC Switch Pen</a> <span class="mute">· $209</span> <span class="sw-qty" title="Counted via cart">12 left</span></li>
+        <li><a href="https://tactileturn.com/products/side-click-pen" rel="noopener">Titanium Side Click Pen</a> <span class="mute">· $119</span> <span class="sw-qty" title="Counted via cart">188 left</span></li>
+        <li><a href="https://tactileturn.com/products/slim-bolt-action-pen" rel="noopener">Titanium Slim Bolt Action Pen</a> <span class="mute">· $119</span> <span class="sw-qty" title="Counted via cart">74 left</span></li>
+      </ul>
+      </details>
+<details class="maker-stock-details maker-retailer-stock">
+        <summary>In stock now at retailers (314)</summary>
+        <h3 class="maker-retailer-name"><a href="/retailers/dlttrading/">DLT Trading</a> · 83 · $79–$219</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.dlttrading.com/tactile-turn--bolt-action-mini-bronze-damascus-bolt-527" rel="noopener">Bolt Action Mini - Bronze - Damascus Bolt</a> <span class="mute">· 7 listings · from $119</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn--bolt-action-mini-copper-519" rel="noopener">Bolt Action Mini - Copper</a> <span class="mute">· 8 listings · from $99</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-side-click-standard-robins-egg-blue-titanium-black-accents-83" rel="noopener">Side Click Standard - Robin&#39;s Egg Blue Titanium - Black Accents</a> <span class="mute">· $149</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-all-star-seasonal-release-bolt-action-mini" rel="noopener">All Star Seasonal Release - Bolt Action - Mini</a> <span class="mute">· 3 listings · from $149</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-all-star-seasonal-release-slim-bolt-action-mini" rel="noopener">All Star Seasonal Release - Slim Bolt Action - Mini</a> <span class="mute">· 3 listings · from $149</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-anso-pen-brass" rel="noopener">Anso Pen - Brass</a> <span class="mute">· $179</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-bolt-action-mini-od-green-aluminum-76" rel="noopener">Bolt Action Mini - OD Green Aluminum</a> <span class="mute">· $79</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-bolt-action-short-abstract-black" rel="noopener">Bolt Action Short - Abstract - Red</a> <span class="mute">· 8 listings · from $149</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-bolt-action-short-titanium-ufo-bolt-roswell-822" rel="noopener">Bolt Action Short - Titanium - UFO Bolt - Roswell</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-bolt-action-standard-arcade-pen-76" rel="noopener">Bolt Action Standard - Arcade Pen</a> <span class="mute">· $149</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-bolt-action-standard-camo-cerakote-titanium-orange-bolt-611" rel="noopener">Bolt Action Standard - Camo Cerakote Titanium - Orange Bolt</a> <span class="mute">· $179</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-bolt-action-standard-darkwash-titanium-blue-accents" rel="noopener">Bolt Action Standard - Darkwash Titanium - Blue Accents</a> <span class="mute">· $129</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-bolt-action-standard-desert-camo-cerakote-titanium-83" rel="noopener">Bolt Action Standard - Desert Camo Cerakote Titanium</a> <span class="mute">· $179</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-bolt-action-standard-gold-to-blue-fade-anodized-titanium-blue-bolt" rel="noopener">Bolt Action Standard - Gold to Blue Fade Anodized Titanium - Blue Bolt</a> <span class="mute">· $139.99</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-bolt-action-standard-gray-camo-cerakote-titanium-83" rel="noopener">Bolt Action Standard - Gray Camo Cerakote Titanium</a> <span class="mute">· $179</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-bolt-action-standard-space-camo-cerakote-titanium-83" rel="noopener">Bolt Action Standard - Space Camo Cerakote Titanium</a> <span class="mute">· $179</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-clip-action-pen-short-dlc-titanium-626" rel="noopener">Clip Action Pen Short - DLC Titanium</a> <span class="mute">· 6 listings · from $119</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-divot-switch-pen-dual-tone-titanium-611" rel="noopener">Divot Switch Pen - Dual Tone Titanium</a> <span class="mute">· $219</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-divot-switch-pen-stonewashed-titanium-611" rel="noopener">Divot Switch Pen - Stonewashed Titanium</a> <span class="mute">· $199</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-side-click-mini-bronze-820" rel="noopener">Side Click Mini - Bronze</a> <span class="mute">· 11 listings · from $119</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-side-click-short-arcade-pen-76" rel="noopener">Side Click Short - Arcade Pen</a> <span class="mute">· $149</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-side-click-standard-desert-camo-cerakote-titanium-83" rel="noopener">Side Click Standard - Desert Camo Cerakote Titanium</a> <span class="mute">· $179</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-side-click-standard-gray-camo-cerakote-titanium-83" rel="noopener">Side Click Standard - Gray Camo Cerakote Titanium</a> <span class="mute">· $179</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-side-click-standard-off-grid-511" rel="noopener">Side Click Standard - Off Grid</a> <span class="mute">· $149</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-side-click-standard-space-camo-cerakote-titanium-83" rel="noopener">Side Click Standard - Space Camo Cerakote Titanium</a> <span class="mute">· $179</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-slim-bolt-action-mini-stonewashed-titanium-520" rel="noopener">Slim Bolt Action Standard - DLC Titanium</a> <span class="mute">· 3 listings · from $119</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-slim-switch-pen-short-machined-titanium-520" rel="noopener">Slim Switch Pen - Short - Machined Titanium</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-switch-pen-short-machined-titanium-520" rel="noopener">Switch Standard - DLC Titanium</a> <span class="mute">· 5 listings · from $129</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-switch-pen-short-titanium-bronze-switch" rel="noopener">Switch Pen Short - Titanium - Bronze Switch</a> <span class="mute">· $149</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-tonal-bolt-action-mini-slate" rel="noopener">Tonal Bolt Action Mini - Slate</a> <span class="mute">· 2 listings · from $129</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-tonal-bolt-action-mini-terracotta" rel="noopener">Tonal Bolt Action Mini - Terracotta</a> <span class="mute">· 3 listings · from $129</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-tonal-bolt-action-standard-amethyst-511" rel="noopener">Tonal Bolt Action Standard - Amethyst</a> <span class="mute">· $129</span></li>
+          <li><a href="https://www.dlttrading.com/tactile-turn-tonal-bolt-action-standard-forest-511" rel="noopener">Tonal Bolt Action Standard - Forest</a> <span class="mute">· $129</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/eknives/">EKnives</a> · 55 · $80–$299</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://eknives.com/tactile-turn-abstract-titanium-pen-short-5-1-white-black-splatter-blue-accents-easyflow/" rel="noopener">Abstract Titanium Pen Standard White/Black Splatter 5.6&quot; G2</a> <span class="mute">· 8 listings · from $150</span></li>
+          <li><a href="https://eknives.com/tactile-turn-ans-brass-click-pen-standard-5-3-parker/" rel="noopener">Ansø Brass Click Pen Standard 5.3&quot; Parker</a> <span class="mute">· 2 listings · from $180</span></li>
+          <li><a href="https://eknives.com/tactile-turn-bolt-action-desert-camo-titanium-pen-short-5-1-schmidt-easyflow/" rel="noopener">Bolt Action Desert Camo Titanium Pen Standard 5.6 &quot; G2</a> <span class="mute">· 2 listings · from $180</span></li>
+          <li><a href="https://eknives.com/tactile-turn-bolt-action-gray-camo-titanium-pen-short-5-1-schmidt-easyflow/" rel="noopener">Bolt Action Gray Camo Titanium Pen Standard 5.6 &quot; G2</a> <span class="mute">· 2 listings · from $180</span></li>
+          <li><a href="https://eknives.com/tactile-turn-bolt-action-pen-copper-short-5-1-schmidt-easyflow/" rel="noopener">Titanium Bolt Action Pen 4.4&quot; Mini G2</a> <span class="mute">· 6 listings · from $99</span></li>
+          <li><a href="https://eknives.com/tactile-turn-bolt-action-pen-titanium-damascus-5-1-short-schmidt-easyflow/" rel="noopener">Bolt Action Pen Titanium/Damascus 5.6&quot; Standard G2</a> <span class="mute">· 2 listings · from $250</span></li>
+          <li><a href="https://eknives.com/tactile-turn-bolt-action-roswell-titanium-pen-short-5-1-schmidt-easyflow-9000/" rel="noopener">Bolt Action Roswell Titanium Pen Standard 5.6 &quot; G2</a> <span class="mute">· 2 listings · from $150</span></li>
+          <li><a href="https://eknives.com/tactile-turn-bolt-action-space-camo-titanium-pen-short-5-1-schmidt-easyflow/" rel="noopener">Bolt Action Space Camo Titanium Pen Standard 5.6 &quot; G2</a> <span class="mute">· 2 listings · from $180</span></li>
+          <li><a href="https://eknives.com/tactile-turn-clip-action-short-pen-dlc-titanium-5-1-schmidt-easyflow-9000/" rel="noopener">Clip Action Standard Pen DLC Titanium 5.6&quot; G2</a> <span class="mute">· 6 listings · from $120</span></li>
+          <li><a href="https://eknives.com/tactile-turn-groove-short-click-pen-cerakote-titanium-5-3-schmidt-easyflow/" rel="noopener">Groove Standard Click Pen Cerakote Titanium Pen 5.8&quot; G2</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://eknives.com/tactile-turn-icefall-titanium-side-click-slim-mini-pen-4-6-standard-seasonal-release/" rel="noopener">Icefall Titanium Side Click Slim Pen 4.6&quot; Mini (Seasonal Release)</a> <span class="mute">· $149</span></li>
+          <li><a href="https://eknives.com/tactile-turn-od-green-anodized-aluminum-bolt-action-pen-standard-5-6-g2/" rel="noopener">OD Green Anodized Aluminum Bolt Action Pen Standard 5.6&quot; G2</a> <span class="mute">· $80</span></li>
+          <li><a href="https://eknives.com/tactile-turn-orange-peel-side-click-pen-bronze-titanium-5-3-schmidt-easyflow-short/" rel="noopener">Orange Peel Side Click Pen Bronze Titanium 5.8&quot; G2 Standard</a> <span class="mute">· 2 listings · from $150</span></li>
+          <li><a href="https://eknives.com/tactile-turn-side-click-pen-desert-camo-titanium-short-5-3-schmidt-easyflow-9000/" rel="noopener">Side Click Pen Desert Camo Titanium Standard 5.8&quot; G2</a> <span class="mute">· 2 listings · from $180</span></li>
+          <li><a href="https://eknives.com/tactile-turn-side-click-pen-gray-camo-titanium-short-5-3-schmidt-easyflow-9000/" rel="noopener">Side Click Pen Gray Camo Titanium Standard 5.8&quot; G2</a> <span class="mute">· 2 listings · from $180</span></li>
+          <li><a href="https://eknives.com/tactile-turn-side-click-pen-space-camo-titanium-short-5-3-schmidt-easyflow-9000/" rel="noopener">Side Click Pen Space Camo Titanium Standard 5.8&quot; G2</a> <span class="mute">· 2 listings · from $180</span></li>
+          <li><a href="https://eknives.com/tactile-turn-side-click-pen-stonewash-titanium-5-8-g2/" rel="noopener">Side Click Pen Titanium Standard 5.8&quot; G2</a> <span class="mute">· 4 listings · from $100</span></li>
+          <li><a href="https://eknives.com/tactile-turn-slim-bolt-action-pen-stonewash-titanium-5-6-g2/" rel="noopener">Titanium Slim Bolt Action Pen Mini 4.4&quot; G2</a> <span class="mute">· 3 listings · from $119</span></li>
+          <li><a href="https://eknives.com/tactile-turn-stonewash-titanium-switch-standard-pen-5-75-g2/" rel="noopener">Titanium Switch Pen Short 5.25&quot; TT-SW2-TTM</a> <span class="mute">· 3 listings · from $129</span></li>
+          <li><a href="https://eknives.com/tactile-turn-vice-day-titanium-side-click-pen-4-6-g2-mini-seasonal-release/" rel="noopener">Vice Day Titanium Side Click Pen 4.6&quot; G2 Mini (Seasonal Release)</a> <span class="mute">· $149</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/pvk/">PVK</a> · 48 · $99–$299</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://pvk.com/tactile-turn-off-grid-seasonal-release-side-click-pen-titanium-short-size-5-3-custom-cerakoted-short-body/" rel="noopener">&quot;Off Grid&quot; Seasonal Release Side Click Pen, Titanium Short Size 5.3&quot;, Custom Cerakoted Short Body</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-black-back-piece/" rel="noopener">Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1&quot;, Red Back Piece</a> <span class="mute">· 8 listings · from $149</span></li>
+          <li><a href="https://pvk.com/tactile-turn-bolt-action-pen-black-dlc-titanium-short-size-5-1/" rel="noopener">Bolt Action Pen, Black DLC Titanium, Short Size 5.1&quot;</a> <span class="mute">· 5 listings · from $99</span></li>
+          <li><a href="https://pvk.com/tactile-turn-bolt-action-pen-tonal-amethyst-cerakoted-titanium-short-size-5-1/" rel="noopener">Bolt Action Pen, Tonal Amethyst Cerakoted Titanium, Short Size 5.1&quot;</a> <span class="mute">· $129</span></li>
+          <li><a href="https://pvk.com/tactile-turn-bolt-action-pen-tonal-forest-cerakoted-titanium-short-size-5-1/" rel="noopener">Bolt Action Pen, Tonal Forest Cerakoted Titanium, Short Size 5.1&quot;</a> <span class="mute">· 2 listings · from $129</span></li>
+          <li><a href="https://pvk.com/tactile-turn-clip-action-pen-black-dlc-titanium-short-size-5-1/" rel="noopener">Clip Action Pen, Machined Titanium, Short Size 5.1&quot;</a> <span class="mute">· 6 listings · from $119</span></li>
+          <li><a href="https://pvk.com/tactile-turn-slim-bolt-action-pen-black-dlc-titanium-short-size-5-1/" rel="noopener">Slim Bolt Action Pen, Machined Titanium, Mini Size 4.4&quot;</a> <span class="mute">· 6 listings · from $119</span></li>
+          <li><a href="https://pvk.com/tactile-turn-switch-pen-black-dlc-titanium-short-size-5-1/" rel="noopener">Switch Pen, Machined Titanium, Short Size 5.1&quot;</a> <span class="mute">· 6 listings · from $129</span></li>
+          <li><a href="https://pvk.com/tactile-turn-tonal-bolt-action-pen-standard-size-5-6-terracotta/" rel="noopener">Tonal Bolt Action Pen Standard Size 5.6&quot;, Terracotta</a> <span class="mute">· $129</span></li>
+          <li><a href="https://pvk.com/tactile-turn-ultem-bolt-action-pen-mini-size-4-4-blue/" rel="noopener">Ultem Bolt Action Pen Mini Size 4.4&quot;, Blue</a> <span class="mute">· 6 listings · from $99</span></li>
+          <li><a href="https://pvk.com/tactile-turn-x-ti2-design-bolt-action-pen-blue-art-deco-milled-titanium-standard-size-5-6/" rel="noopener">X Ti2 Design Bolt Action Pen, Blue Art Deco Milled Titanium, Standard Size 5.6&quot;</a> <span class="mute">· 3 listings · from $299</span></li>
+          <li><a href="https://pvk.com/tactile-turn-jens-anso-collaboration-side-click-pen-brass-hexagonal-body-size-5-3/" rel="noopener">Jens Anso Collaboration Side Click Pen, Brass Hexagonal Body Size 5.3&quot;</a> <span class="mute">· 2 listings · from $179</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/ncblade/">NC Blade</a> · 40 · $119–$299</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-black-top-titanium-bolt-action-standard-5-6" rel="noopener">Abstract Seasonal Release w/ Red Top Titanium Bolt Action Standard (5.6”)</a> <span class="mute">· 8 listings · from $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-all-star-seasonal-release-titanium-bolt-action-mini-4-6" rel="noopener">All Star Seasonal Release Titanium Bolt Action Mini (4.6”)</a> <span class="mute">· 3 listings · from $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-all-star-seasonal-release-titanium-slim-bolt-action-mini-4-6" rel="noopener">All Star Seasonal Release Titanium Slim Bolt Action Mini (4.6”)</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-stonewash-titanium-anso-pen" rel="noopener">Anso Pen – Brass</a> <span class="mute">· $179</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-bronze-bolt-action-short5-1-w-titanium-bolt" rel="noopener">Bronze Bolt Action Short(5.1”) w/ Titanium Bolt</a> <span class="mute">· $119</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-bronze-side-click-pen-short-5-3" rel="noopener">Bronze Side Click Pen Short (5.3”)</a> <span class="mute">· 2 listings · from $119</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-bronze-slim-bolt-action-standard-5-6-w-titanium-bolt" rel="noopener">Bronze Slim Bolt Action Standard (5.6”) w/ Titanium Bolt</a> <span class="mute">· $119</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-titanium-dlc-clip-action-pen-short" rel="noopener">Titanium DLC Clip Action Pen Short</a> <span class="mute">· 5 listings · from $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-titanium-ember-seasonal-release-side-click-pen-short-5-3" rel="noopener">Titanium Ember Seasonal Release Mini Bolt Action Pen (4.4&quot;)</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-titanium-ember-seasonal-release-slim-bolt-action-mini-4-4-pen" rel="noopener">Titanium Ember Seasonal Release Slim Bolt Action Mini 4.4” Pen</a> <span class="mute">· $149</span></li>
+          <li><a href="https://ncblade.com/products/coming-soon-tactile-turn-titanium-icefall-seasonal-release-side-click-pen-mini-4-6" rel="noopener">Titanium Icefall Seasonal Release Side Click Pen Mini (4.6”)</a> <span class="mute">· $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-titanium-machined-switch-pen-short" rel="noopener">Titanium Machined Switch Pen Short</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-titanium-off-grid-seasonal-release-side-click-pen-standard-5-8" rel="noopener">Titanium Off Grid Seasonal Release Side Click Pen Standard (5.8”)</a> <span class="mute">· $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-titanium-roswell-seasonal-release-bolt-action-short-5-1-pen" rel="noopener">Titanium Roswell Seasonal Release Bolt Action Short (5.1”) Pen</a> <span class="mute">· $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-side-click-pen-short-5-3" rel="noopener">Titanium Sprout Seasonal Release Side Click Pen Short (5.3”)</a> <span class="mute">· $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-bolt-action-short-5-1-pen" rel="noopener">Titanium Sprout Seasonal Release Slim Bolt Action Standard (5.6”)</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-side-click-pen-mini-4-6" rel="noopener">Titanium Sprout Seasonal Release Slim Side Click Pen Mini 4.6&quot;</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-tonal-bolt-action-pen-amethyst-short" rel="noopener">Tonal Bolt Action Pen Amethyst Short</a> <span class="mute">· 2 listings · from $129</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-tonal-bolt-action-pen-forest-standard" rel="noopener">Tonal Bolt Action Pen Forest Standard</a> <span class="mute">· $129</span></li>
+          <li><a href="https://ncblade.com/products/tactile-turn-zirconium-mini-4-4-bolt-action-pen" rel="noopener">Zirconium Mini 4.4&quot; Bolt Action Pen</a> <span class="mute">· $299</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/penchetta/">Penchetta</a> · 26 · $79–$199</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.penchetta.com/products/tactile-turn-fallout-side-click-mini-ballpoint-pen" rel="noopener">Fallout Side-Click Mini Ballpoint Pen</a> <span class="mute">· 2 listings · from $199</span></li>
+          <li><a href="https://www.penchetta.com/products/tactile-turn-abstract-short-bolt-action-ballpoint-pen" rel="noopener">Abstract Short Bolt Action Ballpoint Pen</a> <span class="mute">· 4 listings · from $149</span></li>
+          <li><a href="https://www.penchetta.com/products/tactile-turn-anso-pen" rel="noopener">ANSØ Pen</a> <span class="mute">· 2 listings · from $179</span></li>
+          <li><a href="https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen" rel="noopener">Bolt Action Pen</a> <span class="mute">· 7 listings · from $99</span></li>
+          <li><a href="https://www.penchetta.com/products/tactile-turn-bolt-action-short-anodized-aluminum-black-ballpoint-pen" rel="noopener">Bolt Action Short Anodized Aluminum Ballpoint Pen – OD Green</a> <span class="mute">· $79</span></li>
+          <li><a href="https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen" rel="noopener">Camo Bolt Action Pen</a> <span class="mute">· 4 listings · from $179</span></li>
+          <li><a href="https://www.penchetta.com/products/tactile-turn-clip-action-pen" rel="noopener">Clip Action Pen</a> <span class="mute">· 2 listings · from $119</span></li>
+          <li><a href="https://www.penchetta.com/products/tactile-turn-slim-bolt-action-pen" rel="noopener">Slim Bolt Action Pen</a> <span class="mute">· 2 listings · from $119</span></li>
+          <li><a href="https://www.penchetta.com/products/tactile-turn-switch-copper-button" rel="noopener">Switch Titanium Rollerball Pen</a> <span class="mute">· 2 listings · from $129</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/bladeandbeam/">Blade &amp; Beam</a> · 24 · $79–$199</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.bladeandbeam.com/products/bolt-action-pen-aluminum-od-green" rel="noopener">Bolt Action Pen - Aluminum OD Green – Standard [5.6&quot;]</a> <span class="mute">· $79</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/bolt-action-pen-amethyst-tonal" rel="noopener">Bolt Action Pen - Amethyst Tonal</a> <span class="mute">· 2 listings · from $129</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/bolt-action-pen-arcade-pen" rel="noopener">Bolt Action Pen - Arcade Pen</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/bolt-action-pen-standard" rel="noopener">Bolt Action Pen - Copper</a> <span class="mute">· 4 listings · from $99</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/bolt-action-pen-forest-tonal" rel="noopener">Bolt Action Pen - Forest Tonal</a> <span class="mute">· 2 listings · from $129</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/clip-action-pen-dlc" rel="noopener">Clip Action Pen - DLC</a> <span class="mute">· 5 listings · from $119</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/side-click-pen-arcade-pen" rel="noopener">Side Click Pen - Arcade Pen</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/side-click-pen-bronze" rel="noopener">Side Click Pen - Bronze</a> <span class="mute">· 2 listings · from $119</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/side-click-pen-off-grid" rel="noopener">Side Click Pen - Off Grid</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/slim-bolt-action-pen-bronze" rel="noopener">Slim Bolt Action Pen - Bronze</a> <span class="mute">· 2 listings · from $119</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/northwestknives/">Northwest Knives</a> · 20 · $119–$179</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://northwestknives.com/products/tactile-turn-switch-short-pen-titanium-handle-titanium-clip" rel="noopener">Switch Short Pen - Titanium Handle / Stainless Steel Clip</a> <span class="mute">· $129</span></li>
+          <li><a href="https://northwestknives.com/products/tactile-turn-anso-standard-pen-brass-handle-milled-titanium-clip" rel="noopener">Anso Standard Pen - Brass Handle / Milled Titanium Clip</a> <span class="mute">· $179</span></li>
+          <li><a href="https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-black" rel="noopener">Bolt Action Short Pen - Abstract 2026 Seasonal Release (Red)</a> <span class="mute">· 7 listings · from $149</span></li>
+          <li><a href="https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-all-star-2025-seasonal-release" rel="noopener">Mini Bolt Action Pen - ALL STAR Seasonal 2025 Release</a> <span class="mute">· 3 listings · from $149</span></li>
+          <li><a href="https://northwestknives.com/products/tactile-turn-short-bolt-action-pen-roswell-seasonal-edition-2026-release" rel="noopener">Short Bolt Action Pen - Roswell Seasonal Edition 2026 Release</a> <span class="mute">· 2 listings · from $149</span></li>
+          <li><a href="https://northwestknives.com/products/tactile-turn-side-click-standard-pen-off-grid-2026-seasonal-release" rel="noopener">Side Click Standard Pen - Off Grid 2026 Seasonal Release</a> <span class="mute">· $149</span></li>
+          <li><a href="https://northwestknives.com/products/tactile-turn-side-click-standard-pen-stonewashed-titanium-handle-titanium-clip" rel="noopener">Side Click Standard Pen - Stonewashed Titanium Handle / Titanium Clip</a> <span class="mute">· $119</span></li>
+          <li><a href="https://northwestknives.com/products/tactile-turn-side-click-standard-pen-limited-edition-camo-grey" rel="noopener">Side Click Standard Pen Limited Edition - Camo Grey</a> <span class="mute">· $179</span></li>
+          <li><a href="https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-desert" rel="noopener">Standard Bolt Action Pen Limited Edition - Camo Desert</a> <span class="mute">· $179</span></li>
+          <li><a href="https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-grey" rel="noopener">Standard Bolt Action Pen Limited Edition - Camo Grey</a> <span class="mute">· $179</span></li>
+          <li><a href="https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-space" rel="noopener">Standard Bolt Action Pen Limited Edition - Camo Space</a> <span class="mute">· $179</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/knifejoy/">KnifeJoy</a> · 11 · $129–$199</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.knifejoy.com/products/tactile-turn-knifejoy-exclusive-mini-size-bolt-action-pen-with-bright-red-bolt-and-reindeer-brown-cerakote-pen" rel="noopener">KnifeJoy Exclusive Standard Bolt Action Pen with Bright Red Bolt and Reindeer Brown Cerakote</a> <span class="mute">· 3 listings · from $131.71</span></li>
+          <li><a href="https://www.knifejoy.com/products/tactile-turn-knifejoy-exclusive-standard-side-click-pen-with-m81-camo-cerakote" rel="noopener">KnifeJoy Exclusive Standard Side Click Pen with M81 Camo Cerakote</a> <span class="mute">· $169.99</span></li>
+          <li><a href="https://www.knifejoy.com/products/tactile-turn-short-dlc-titanium-clip-action-pen" rel="noopener">Short DLC Titanium Clip Action Pen</a> <span class="mute">· 4 listings · from $139</span></li>
+          <li><a href="https://www.knifejoy.com/products/tactile-turn-short-machined-titanium-switch-pen" rel="noopener">Short Machined Titanium Switch Pen</a> <span class="mute">· 3 listings · from $129</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/recon1/">Recon 1</a> · 7 · $119–$299</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://recon1.com/products/tactile-turn-bolt-action-mini-bronze" rel="noopener">Bolt Action – Mini – Bronze</a> <span class="mute">· 5 listings · from $119</span></li>
+          <li><a href="https://recon1.com/products/tactile-turn-slim-bolt-action-mini-bronze" rel="noopener">Slim Bolt Action – Mini – Bronze</a> <span class="mute">· 2 listings · from $119</span></li>
+        </ul>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#tactile-turn">See all stock activity →</a></p>
+    </section>
 
     <section class="maker-section" aria-labelledby="about-h">
       <h2 class="maker-kicker" id="about-h">About</h2>
@@ -345,44 +533,20 @@
   </main>
 
   <footer class="site-footer maker-foot">
-    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
+  
+  <script src="/restocks.js?v=20261215k" defer></script>
+  <script src="/track.js?v=20261214e" defer></script>
   <script>
-  (function () {
-    var now = Date.now();
-    Array.prototype.forEach.call(document.querySelectorAll(".drop-card[data-starts]"), function (c) {
-      var l = c.getAttribute("data-lifecycle");
-      if (l === "cancelled" || l === "postponed") return;
-      var s = Date.parse(c.getAttribute("data-starts")), e = Date.parse(c.getAttribute("data-ends"));
-      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Live" : "Upcoming");
-      var el = c.querySelector(".drop-state");
-      if (el) el.textContent = t;
-      c.classList.toggle("is-open", t === "Live");
-      c.classList.toggle("is-upcoming", t === "Upcoming");
-    });
-    function spanText(ms, prefix) {
-      var hour = 3600000, day = 24 * hour;
-      if (!(ms > 0)) return prefix ? "" : "Closed";
-      var body;
-      if (ms < hour) body = Math.max(1, Math.ceil(ms / 60000)) + " min";
-      else if (ms < day) { var hrs = Math.floor(ms / hour); body = hrs + (hrs === 1 ? " hr" : " hrs"); }
-      else if (ms <= 2 * day) body = "1 day";
-      else body = Math.floor(ms / day) + " days";
-      return prefix ? prefix + body : body + " left";
-    }
-    function tick() {
-      Array.prototype.forEach.call(document.querySelectorAll(".drop-timer[data-ends]"), function (el) {
-        var ms = Date.parse(el.getAttribute("data-ends")) - Date.now();
-        el.textContent = isNaN(ms) ? "Closed" : spanText(ms, "");
-      });
-      Array.prototype.forEach.call(document.querySelectorAll(".drop-opens[data-starts]"), function (el) {
-        var ms = Date.parse(el.getAttribute("data-starts")) - Date.now();
-        el.textContent = isNaN(ms) ? "" : spanText(ms, "Opens in ");
-      });
-    }
-    tick();
-    setInterval(tick, 30000);
-  })();
+    (function () {
+      if (/[?&]still=1\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
   </script>
 </body>
 </html>

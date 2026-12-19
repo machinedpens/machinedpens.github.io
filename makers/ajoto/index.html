@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AJOTO · Machined Pens Maker Map</title>
-  <meta name="description" content="AJOTO in Manchester, United Kingdom — a machined pen maker on the Maker Map. Upcoming drop: Classic Pen.">
+  <meta name="description" content="AJOTO in Manchester, United Kingdom — a machined pen maker on the Maker Map.">
   <meta name="theme-color" content="#f5ecdd">
   <meta property="og:title" content="AJOTO · Machined Pens Maker Map">
-  <meta property="og:description" content="AJOTO in Manchester, United Kingdom — a machined pen maker on the Maker Map. Upcoming drop: Classic Pen.">
+  <meta property="og:description" content="AJOTO in Manchester, United Kingdom — a machined pen maker on the Maker Map.">
   <meta property="og:url" content="https://machinedpens.github.io/makers/ajoto/">
   <meta property="og:image" content="https://machinedpens.github.io/maker-map-still.png">
   <meta property="og:type" content="article">
@@ -46,7 +46,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261204f"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261209b"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -269,13 +269,32 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="../../style.css?v=20261204f">
+  <link rel="stylesheet" href="../../style.css?v=20261209b">
+<link rel="stylesheet" href="/restocks.css?v=20261215k">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header maker-header">
     <div class="header-row">
       <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <div class="header-actions">
+      <a class="theme-toggle header-sw-link nav-new" id="stock-watch-bell" href="/stock-watch/" aria-label="Stock Watch" title="Stock Watch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8.5a6 6 0 0 1 12 0c0 4 1.2 5.6 2 6.5H4c.8-.9 2-2.5 2-6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <script>
+      (function () {
+        var bell = document.getElementById("stock-watch-bell"), KEY = "mp-stockwatch-bell-seen";
+        if (!bell) return;
+        try { if (localStorage.getItem(KEY) === "1") bell.classList.add("nav-new--seen"); } catch (e) {}
+        bell.addEventListener("click", function () {
+          bell.classList.add("nav-new--seen");
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        });
+      })();
+      </script>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -301,6 +320,7 @@
         </button>
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
       </div>
+      </div>
     </div>
     <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
   </header>
@@ -310,22 +330,23 @@
     <h1 class="maker-name">AJOTO</h1>
     <p class="maker-loc">Manchester, United Kingdom</p>
 
-    <section class="maker-section maker-drops" aria-labelledby="drops-h">
-      <h2 class="maker-kicker" id="drops-h">Upcoming drop</h2>
-      <article class="drop-card is-open" data-starts="2026-11-04T12:00:00+00:00" data-ends="" data-lifecycle="upcoming">
-        <h3 class="drop-title">Classic Pen</h3>
-        <p class="drop-line"><span class="drop-state">Live</span> <span class="drop-sep" aria-hidden="true">·</span> Pre-order <span class="drop-sep" aria-hidden="true">·</span> Confirmed</p>
-        <dl class="drop-facts">
-          <div><dt>Opens</dt><dd><time datetime="2026-11-04T12:00:00+00:00">Wed, Nov 4, 12:00 PM GMT</time></dd></div>
-          <div><dt>Price</dt><dd>Classic Pen Titanium (low variant) 199.75 <span class="mute">· Classic Pen Brass/Steel (low variant) 165.75 · Shop gives numbers only, currency not shown in the data (UK store; do NOT assume USD) - hence currency null.</span></dd></div>
-        </dl>
-        
-        <p class="drop-date-note">No dates given. IG Nov 4: &quot;PRE ORDER NOW ... SHIPPING SOON&quot;</p>
-        <p class="drop-actions"><a class="drop-btn" href="https://www.ajoto.com/" rel="noopener">Official page</a><a class="drop-src" href="https://www.instagram.com/p/DfUxYTcu3Ml/" rel="noopener">Source</a></p>
-        
-      </article>
-    </section>
     
+    
+    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="ajoto"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now (4)</summary>
+      <ul class="maker-stock-list">
+        <li><a href="https://www.ajoto.com/products/ajoto-925-sterling-silver-pen-sample" rel="noopener">[SAMPLE SALE] AJOTO 925 Sterling Silver Pen</a> <span class="mute">· £975</span></li>
+        <li><a href="https://www.ajoto.com/products/pocket-pen" rel="noopener">AJOTO Pocket Pen</a> <span class="mute">· £150</span></li>
+        <li><a href="https://www.ajoto.com/products/classic-pen-brass" rel="noopener">Classic Pen - Brass</a> <span class="mute">· £195</span></li>
+        <li><a href="https://www.ajoto.com/products/classic-pen-stainless-steel" rel="noopener">Classic Pen - Stainless Steel</a> <span class="mute">· £195</span></li>
+      </ul>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#ajoto">See all stock activity →</a></p>
+    </section>
 
     <section class="maker-section" aria-labelledby="about-h">
       <h2 class="maker-kicker" id="about-h">About</h2>
@@ -344,44 +365,20 @@
   </main>
 
   <footer class="site-footer maker-foot">
-    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
+  
+  <script src="/restocks.js?v=20261215k" defer></script>
+  <script src="/track.js?v=20261214e" defer></script>
   <script>
-  (function () {
-    var now = Date.now();
-    Array.prototype.forEach.call(document.querySelectorAll(".drop-card[data-starts]"), function (c) {
-      var l = c.getAttribute("data-lifecycle");
-      if (l === "cancelled" || l === "postponed") return;
-      var s = Date.parse(c.getAttribute("data-starts")), e = Date.parse(c.getAttribute("data-ends"));
-      var t = !isNaN(e) && e < now ? "Closed" : (!isNaN(s) && s <= now ? "Live" : "Upcoming");
-      var el = c.querySelector(".drop-state");
-      if (el) el.textContent = t;
-      c.classList.toggle("is-open", t === "Live");
-      c.classList.toggle("is-upcoming", t === "Upcoming");
-    });
-    function spanText(ms, prefix) {
-      var hour = 3600000, day = 24 * hour;
-      if (!(ms > 0)) return prefix ? "" : "Closed";
-      var body;
-      if (ms < hour) body = Math.max(1, Math.ceil(ms / 60000)) + " min";
-      else if (ms < day) { var hrs = Math.floor(ms / hour); body = hrs + (hrs === 1 ? " hr" : " hrs"); }
-      else if (ms <= 2 * day) body = "1 day";
-      else body = Math.floor(ms / day) + " days";
-      return prefix ? prefix + body : body + " left";
-    }
-    function tick() {
-      Array.prototype.forEach.call(document.querySelectorAll(".drop-timer[data-ends]"), function (el) {
-        var ms = Date.parse(el.getAttribute("data-ends")) - Date.now();
-        el.textContent = isNaN(ms) ? "Closed" : spanText(ms, "");
-      });
-      Array.prototype.forEach.call(document.querySelectorAll(".drop-opens[data-starts]"), function (el) {
-        var ms = Date.parse(el.getAttribute("data-starts")) - Date.now();
-        el.textContent = isNaN(ms) ? "" : spanText(ms, "Opens in ");
-      });
-    }
-    tick();
-    setInterval(tick, 30000);
-  })();
+    (function () {
+      if (/[?&]still=1\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
   </script>
 </body>
 </html>

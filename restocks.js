@@ -1,0 +1,2548 @@
+(function () {
+  'use strict';
+
+  var RESTOCKS_URL = '/data/restocks.json?v=20261210f';
+  var MAKERS_URL = '/makers.json?v=20261209g';
+  var RECENT_DAYS = 3;
+  var BLIP_MS = 90 * 60000;
+  var SHOW_CAP = 10;
+  var SHEET_LANDED = 5;
+  var SHEET_SOLD = 3;
+  var LAST_CHECKED_KEY = 'mm_restocks_last_checked';
+  var LAST_CHECKED_TTL = 180000; // 3 minutes
+  var GITHUB_RUNS_URL = 'https://api.github.com/repos/machinedpens/machinedpens.github.io/actions/workflows/restocks.yml/runs?per_page=1&status=completed';
+  var FAV_KEY = 'machinedpens-maker-map-favorites';
+  var QTY_HISTORY_URL = '/data/qty-history.json';
+
+  function mpTrack(path, title) { try { if (window.MPTrack && window.MPTrack.track) window.MPTrack.track(path, title); } catch (e) {} }
+  function mpSlug(text) { try { if (window.MPTrack && window.MPTrack.slug) return window.MPTrack.slug(text); } catch (e) {} return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'item'; }
+
+  var favOnly = false;
+  var fastOnly = false;
+  var qtyHistory = null;
+  var restocksFileMs = null;
+  var sellingFast = {};
+  var sellingFastOrder = [];
+  var makerFilter = null;
+
+  function loadQtyHistory() {
+    if (qtyHistory !== null) return Promise.resolve(qtyHistory);
+    return fetch(QTY_HISTORY_URL, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        qtyHistory = data || {};
+        if (loaded) render();
+        return qtyHistory;
+      })
+      .catch(function () {
+        qtyHistory = {};
+        return qtyHistory;
+      });
+  }
+
+  function qtyHistoryLine(points) {
+    if (!points || points.length < 2) return '';
+    var collapsed = [];
+    for (var i = 0; i < points.length; i++) {
+      if (collapsed.length === 0 || collapsed[collapsed.length - 1][1] !== points[i][1]) collapsed.push(points[i]);
+    }
+    if (collapsed.length < 2) return '';
+    var runStart = 0;
+    for (var k = 1; k < collapsed.length; k++) {
+      var up = collapsed[k][1] - collapsed[k - 1][1];
+      if (up >= 2 && (up >= 5 || up * 10 >= collapsed[k - 1][1])) runStart = k;
+    }
+    var peak = runStart;
+    for (var m = runStart + 1; m < collapsed.length; m++) {
+      if (collapsed[m][1] > collapsed[peak][1]) peak = m;
+    }
+    var startQty = collapsed[peak][1];
+    if (collapsed[collapsed.length - 1][1] >= startQty) return '';
+    var nyDay = { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' };
+    var peakDate = new Date(collapsed[peak][0] * 60000);
+    var when = peakDate.toLocaleDateString('en-US', nyDay) === new Date().toLocaleDateString('en-US', nyDay)
+      ? 'today'
+      : 'on ' + peakDate.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric' });
+    var diff = Date.now() - peakDate.getTime();
+    var ago = '';
+    if (diff >= 60000) {
+      var minutes = Math.floor(diff / 60000);
+      if (minutes < 60) ago = minutes + 'm ago';
+      else {
+        var hours = Math.floor(diff / 3600000);
+        if (hours < 24) ago = hours + 'h ago';
+        else ago = Math.floor(diff / 86400000) + 'd ago';
+      }
+    }
+    return (runStart > 0 ? 'restocked to ' : 'started at ') + startQty + ' ' + when + (ago ? ' (' + ago + ')' : '');
+  }
+
+  // Freshness of the stock data in ms since epoch: restocks.json `updated` if it has a time part, else the file's Last-Modified header, else null.
+  function restocksFreshMs(updated, lastModified) {
+    if (typeof updated === 'string' && updated.indexOf('T') !== -1) {
+      var t = Date.parse(updated);
+      if (!isNaN(t)) return t;
+    }
+    if (lastModified) {
+      var m = Date.parse(lastModified);
+      if (!isNaN(m)) return m;
+    }
+    return null;
+  }
+  function stockDataFresh() {
+    return restocksFileMs !== null && Date.now() - restocksFileMs <= 90 * 60000;
+  }
+
+  // Selling fast: returns { score } when the in-stock product's current sell-down run qualifies, else null.
+  function sellingFastInfo(points, nowMs) {
+    if (!points || points.length < 2) return null;
+    var c = [];
+    for (var i = 0; i < points.length; i++) {
+      if (c.length === 0 || c[c.length - 1][1] !== points[i][1]) c.push(points[i]);
+    }
+    if (c.length < 2) return null;
+    var runStart = 0;
+    for (var k = 1; k < c.length; k++) {
+      var up = c[k][1] - c[k - 1][1];
+      if (up >= 2 && (up >= 5 || up * 10 >= c[k - 1][1])) runStart = k;
+    }
+    var peak = runStart;
+    for (var m = runStart + 1; m < c.length; m++) {
+      if (c[m][1] > c[peak][1]) peak = m;
+    }
+    var startQty = c[peak][1];
+    var startMs = c[peak][0] * 60000;
+    var currQty = c[c.length - 1][1];
+    var sold = startQty - currQty;
+    var downSteps = 0;
+    for (var d = peak + 1; d < c.length; d++) {
+      if (c[d][1] < c[d - 1][1]) downSteps++;
+    }
+    if (!(sold >= 3 && downSteps >= 2 && startQty >= 5)) return null;
+    var hours = Math.max(0, nowMs - startMs) / 3600000;
+    var pct = sold / startQty;
+    var batch = (nowMs - startMs) <= 24 * 3600000 && pct >= 0.45;
+    // 2h late spike: quantity in effect at now - 2h (last collapsed point at or before it, else the first point),
+    // but never below the current run's start if the run began inside the window.
+    var wStart = nowMs - 2 * 3600000;
+    var qAt = c[0][1];
+    for (var w = 0; w < c.length; w++) {
+      if (c[w][0] * 60000 <= wStart) qAt = c[w][1];
+    }
+    if (startMs > wStart && startQty > qAt) qAt = startQty;
+    var drop2 = qAt - currQty;
+    var spike = drop2 >= 3 && qAt > 0 && drop2 / qAt >= 0.30;
+    if (!batch && !spike) return null;
+    var rate2 = qAt > 0 ? Math.max(0, drop2) / qAt / 2 : 0;
+    return { score: Math.max(pct / Math.max(1, hours), rate2), pct: pct };
+  }
+
+  function sellingFastKey(watchId, product) { return watchId + '\n' + product; }
+
+  // Recompute the (max 3) selling-fast pens across all shops with real counts.
+  function computeSellingFast() {
+    sellingFast = {};
+    sellingFastOrder = [];
+    if (!stockDataFresh() || !qtyHistory || !data || !data.stock_now) return;
+    var nowMs = Date.now();
+    var found = [];
+    var stockNow = data.stock_now;
+    Object.keys(stockNow).forEach(function (wid) {
+      var snap = stockNow[wid] || {};
+      if (snap.hide_qty === true) return;
+      var hist = qtyHistory[wid];
+      if (!hist) return;
+      var seen = {};
+      (Array.isArray(snap.items) ? snap.items : []).forEach(function (item) {
+        if (!(typeof item.qty === 'number' && item.qty > 0)) return;
+        var product = item.product || item.name;
+        if (seen[product]) return;
+        seen[product] = true;
+        if (!hist[product]) return;
+        var info = sellingFastInfo(hist[product], nowMs);
+        if (info) found.push({ key: sellingFastKey(wid, product), score: info.score });
+      });
+    });
+    found.sort(function (a, b) { return b.score - a.score; });
+    found.slice(0, 3).forEach(function (f, idx) {
+      sellingFast[f.key] = idx;
+      sellingFastOrder.push(f.key);
+    });
+  }
+
+  function isSellingFast(watchId, product) {
+    return Object.prototype.hasOwnProperty.call(sellingFast, sellingFastKey(watchId, product));
+  }
+
+  // ---- Stock Watch revamp: state, search, sort, grouping (page mode) ----
+  var SORT_KEY = 'sw-sort';
+  var BIG_SHOP = 40;      // shops with more models than this start with maker groups collapsed
+  var SMALL_GROUP = 8;    // maker groups with this many models or fewer always start open
+  var swState = { q: '', sort: 'default' };
+  var openState = {};     // data-key -> true/false: manual open/closed choices (recorded only while no search query)
+
+  function norm(s) {
+    s = String(s == null ? '' : s).toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    return s;
+  }
+  function queryTokens() {
+    var q = norm(swState.q).replace(/^\s+|\s+$/g, '');
+    return q ? q.split(/\s+/) : [];
+  }
+  function matchesTokens(text, tokens) {
+    if (!tokens.length) return true;
+    var t = norm(text);
+    for (var i = 0; i < tokens.length; i++) if (t.indexOf(tokens[i]) === -1) return false;
+    return true;
+  }
+  function titleCaseSlug(slug) {
+    return String(slug || '').split('-').filter(Boolean).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+  }
+  function makerDisplayName(slug) {
+    return (slug && makersMap[slug]) || titleCaseSlug(slug);
+  }
+  // Strip the repeated maker name, an optional "Pen", and a following ":", "-" or en dash (display only).
+  // Falls back to the full title if the result is shorter than 3 characters. Same rules as tools/build-maker-pages.mjs.
+  function stripPrefix(title, name) {
+    var words = String(name || '').replace(/^\s+|\s+$/g, '').split(/\s+/).filter(Boolean);
+    if (!words.length) return title;
+    var pattern = words.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('[\\s\\-]+');
+    var re = new RegExp('^' + pattern + '(?:\\s+Pen\\b)?\\s*[:\\-\\u2013]?\\s*', 'i');
+    if (!re.test(title)) return title;
+    var out = title.replace(re, '').replace(/^\s+|\s+$/g, '');
+    return out.length < 3 ? title : out;
+  }
+
+  // Display only: drop the maker's name from a pen title when the maker is already shown as the card headline.
+  // Case-insensitive, whole-word match of the full maker name (words may be separated by spaces or hyphens).
+  // Cleans leftover separators; keeps the original title if fewer than 2 letters/digits would remain.
+  function stripMakerName(title, maker) {
+    var orig = String(title || '');
+    var name = String(maker || '').replace(/^\s+|\s+$/g, '');
+    if (!name) return orig;
+    var core = name.split(/\s+/).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('[\\s\\-]+');
+    var re = new RegExp('(^|[^\\p{L}\\p{N}])(?:by\\s+)?' + core + '(?=$|[^\\p{L}\\p{N}])', 'giu');
+    if (!re.test(orig)) return orig;
+    var s = orig.replace(re, function (m, pre) { return pre; });
+    s = s.replace(/\s+/g, ' ');
+    s = s.replace(/\s+([\-\u2013\u2014:|\/,])\s*[\-\u2013\u2014:|\/,]+\s*/g, ' $1 ');
+    s = s.replace(/\s+[\-\u2013\u2014:|\/,]\s+(?=[x\u00d7]\s)/gi, ' ');
+    s = s.replace(/^[\s\-\u2013\u2014:|\/,]+/, '').replace(/[\s\-\u2013\u2014:|\/,]+$/g, '');
+    s = s.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (/^(?:x|\u00d7)\s+/i.test(s) && !/^(?:x|\u00d7)\s+/i.test(orig.replace(/^\s+/, ''))) s = s.replace(/^(?:x|\u00d7)\s+/i, '');
+    if (s.replace(/[^\p{L}\p{N}]/gu, '').length < 2) return orig;
+    return s;
+  }
+
+  // Compare numbers ascending (dir 1) or descending (dir -1); null (no price) always sorts last.
+  function cmpNullLast(a, b, dir) {
+    if (a === null && b === null) return 0;
+    if (a === null) return 1;
+    if (b === null) return -1;
+    return dir * (a - b);
+  }
+  function cmpTitle(a, b) { return String(a.product).localeCompare(String(b.product)); }
+  function sortModels(groups, mode) {
+    var arr = groups.slice();
+    if (mode === 'price-asc') arr.sort(function (a, b) { return cmpNullLast(a.min, b.min, 1) || cmpTitle(a, b); });
+    else if (mode === 'price-desc') arr.sort(function (a, b) { return cmpNullLast(a.max, b.max, -1) || cmpTitle(a, b); });
+    else if (mode === 'az') arr.sort(cmpTitle);
+    return arr; // 'default' and 'count' keep the scraped order
+  }
+  function groupsStats(groups) {
+    var min = null, max = null;
+    groups.forEach(function (g) {
+      if (g.min !== null && (min === null || g.min < min)) min = g.min;
+      if (g.max !== null && (max === null || g.max > max)) max = g.max;
+    });
+    return { min: min, max: max, count: groups.length };
+  }
+  // Orders {name, groups, ...} entries (shops or maker buckets) by the sort mode. Entries with slug === null ("Other brands") stay last.
+  function sortEntries(list, mode, nameOf) {
+    var arr = list.slice();
+    arr.forEach(function (e) { e.stats = groupsStats(e.groups); });
+    arr.sort(function (a, b) {
+      if (!a.slug !== !b.slug && (a.slug === null || b.slug === null)) return a.slug === null ? 1 : -1;
+      if (mode === 'price-asc') return cmpNullLast(a.stats.min, b.stats.min, 1) || (b.stats.count - a.stats.count);
+      if (mode === 'price-desc') return cmpNullLast(a.stats.max, b.stats.max, -1) || (b.stats.count - a.stats.count);
+      if (mode === 'az') return String(nameOf(a)).localeCompare(String(nameOf(b)));
+      if (mode === 'count') return (b.stats.count - a.stats.count) || String(nameOf(a)).localeCompare(String(nameOf(b)));
+      return 0;
+    });
+    return arr;
+  }
+  function groupByMaker(groups) {
+    var map = {}, list = [];
+    groups.forEach(function (g) {
+      var key = g.maker || '';
+      if (!map[key]) {
+        map[key] = { slug: key || null, name: key ? makerDisplayName(key) : 'Other brands', groups: [] };
+        list.push(map[key]);
+      }
+      map[key].groups.push(g);
+    });
+    return list;
+  }
+  function modelRowHtml(g, stripName, hideQty, shop, watchId) {
+    var shortTitle = stripName ? stripPrefix(g.product, stripName) : g.product;
+    var price = groupPriceText(g);
+    var qtyHtml = '';
+    if (typeof hideQty === 'boolean' && !hideQty && g.qtyMissing === false && typeof g.qty === 'number' && g.qty > 0) {
+      var qtyText = String(g.qty) + ' left';
+      if (g.qtyVariants > 1) {
+        qtyText += ' \u00b7 ' + g.qtyVariants + ' options';
+      }
+      var cls = 'sw-qty' + (g.qty <= 2 ? ' sw-qty--low' : '');
+      var titleAttr = '';
+      if (g.qtyVariants > 1) {
+        titleAttr = ' title="Summed across in-stock options"';
+      }
+      if (g.qtySource === 'cart' && g.qtyAt) {
+        var cartDate = new Date(g.qtyAt);
+        if (!isNaN(cartDate.getTime())) {
+          var cartStr = cartDate.toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
+          titleAttr = ' title="Counted via cart, ' + escapeHtml(cartStr) + '"';
+        }
+      }
+      qtyHtml = '<span class="' + cls + '"' + titleAttr + '>' + escapeHtml(qtyText) + '</span>';
+    }
+    var optsHtml = (g.count > 1 ? '<span class="sw-opts">' + g.count + ' options</span>' : '');
+    if (g.modelListings > 1) optsHtml = '<span class="sw-opts">' + g.modelListings + ' listings</span>';
+    var histHtml = '';
+    if (typeof hideQty === 'boolean' && !hideQty && qtyHistory && watchId && qtyHistory[watchId] && qtyHistory[watchId][g.product]) {
+      var line = qtyHistoryLine(qtyHistory[watchId][g.product]);
+      if (line) histHtml = '<span class="sw-hist">' + escapeHtml(line) + '</span>';
+    }
+    return '<li class="restock-item"><a class="restock-link" href="' + escapeHtml(g.url) + '" rel="noopener" title="' + escapeHtml(g.product) + '" data-shop="' + escapeHtml(shop || '') + '" data-product="' + escapeHtml(g.product) + '"><span class="sw-t">' + escapeHtml(shortTitle) + '</span></a>' +
+      (price ? '<span class="restock-price">' + escapeHtml(price) + '</span>' : '') +
+      optsHtml + qtyHtml + histHtml + '</li>';
+  }
+  // Rows for a list of models. stripName strips the maker prefix. In "Other brands" (isOther) rows are ordered by brand and each brand run gets a sw-brand-label line.
+  // Stock Watch "In stock now": model rows as shared pen cards (always in stock = green).
+  var cardMode = false;
+  function modelCardHtml(g, stripName, hideQty, shop, watchId) {
+    var PC = (typeof PenCard !== 'undefined') ? PenCard : require('./pen-card.js');
+    var price = groupPriceText(g);
+    var meta = [];
+    if (g.modelListings > 1) meta.push('<span class="sw-opts">' + g.modelListings + ' listings</span>');
+    else if (g.count > 1) meta.push('<span class="sw-opts">' + g.count + ' options</span>');
+    if (typeof hideQty === 'boolean' && !hideQty && g.qtyMissing === false && typeof g.qty === 'number' && g.qty > 0) {
+      var qtyText = String(g.qty) + ' left';
+      if (g.qtyVariants > 1) qtyText += ' \u00b7 ' + g.qtyVariants + ' options';
+      var titleAttr = g.qtyVariants > 1 ? ' title="Summed across in-stock options"' : '';
+      if (g.qtySource === 'cart' && g.qtyAt) {
+        var cartDate = new Date(g.qtyAt);
+        if (!isNaN(cartDate.getTime())) titleAttr = ' title="Counted via cart, ' + escapeHtml(cartDate.toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET') + '"';
+      }
+      meta.push('<span class="sw-qty' + (g.qty <= 2 ? ' sw-qty--low' : '') + '"' + titleAttr + '>' + escapeHtml(qtyText) + '</span>');
+    }
+    if (typeof hideQty === 'boolean' && !hideQty && qtyHistory && watchId && qtyHistory[watchId] && qtyHistory[watchId][g.product]) {
+      var line = qtyHistoryLine(qtyHistory[watchId][g.product]);
+      if (line) meta.push('<span class="sw-hist">' + escapeHtml(line) + '</span>');
+    }
+    if (cardMode && typeof hideQty === 'boolean' && !hideQty && watchId && isSellingFast(watchId, g.product)) {
+      meta.push('<span class="sw-selling-fast">Selling fast</span>');
+    }
+    var makerHtml = '';
+    var displayName = g.product;
+    var headlineMaker = '';
+    if (stripName) {
+      makerHtml = '<span class="pen-card-maker">' + escapeHtml(stripName) + '</span>';
+      headlineMaker = stripName;
+    } else if (g.brand) {
+      makerHtml = '<span class="pen-card-maker">' + escapeHtml(g.brand) + '</span>';
+    } else if (shop && (makersMap[shop] || (data && data.watch && data.watch.some(function (w) { return w.id === watchId && w.maker_slug === shop; })))) {
+      makerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(shop.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(shop)) + '</a>';
+      headlineMaker = makerDisplayName(shop);
+    }
+    if (headlineMaker) {
+      displayName = stripMakerName(g.product, headlineMaker);
+    }
+    return PC.html({
+      state: 'in',
+      cls: 'restock-item',
+      name: displayName,
+      url: g.url,
+      nameClass: 'restock-link',
+      nameAttrs: ' title="' + escapeHtml(g.product) + '" data-shop="' + escapeHtml(shop || '') + '" data-product="' + escapeHtml(g.product) + '"',
+      metaHtml: meta.join(' \u00b7 '),
+      pillHtml: '<span class="sw-tag sw-tag-back">In stock</span>',
+      priceHtml: price ? escapeHtml(price) : '',
+      makerHtml: makerHtml
+    });
+  }
+
+  function modelRowsHtml(groups, stripName, isOther, hideQty, shop, watchId) {
+    var list = groups;
+    var anyBrand = !!isOther && groups.some(function (g) { return g.brand; });
+    if (anyBrand) {
+      list = groups.slice().sort(function (a, b) {
+        return (a.brand ? 0 : 1) - (b.brand ? 0 : 1) || String(a.brand).localeCompare(String(b.brand));
+      });
+    }
+    var html = '', last = null;
+    list.forEach(function (g) {
+      if (anyBrand && g.brand !== last) {
+        last = g.brand;
+        html += '<li class="sw-brand-label">' + escapeHtml(g.brand || 'Other') + '</li>';
+      }
+      html += cardMode ? modelCardHtml(g, stripName, hideQty, shop, watchId) : modelRowHtml(g, stripName, hideQty, shop, watchId);
+    });
+    return html;
+  }
+
+  function readFavorites() {
+    try {
+      var raw = localStorage.getItem(FAV_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.map(function (s) { return String(s).toLowerCase(); });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function makersOf(x) { return (x && (x.maker_slug || x.maker)) || null; }
+  function isRetailerRow(x) { return !!(x && (x.retailer || !x.maker_slug)); }
+
+  function byFav(arr) {
+    var favs = readFavorites();
+    if (!favOnly || !favs.length) return arr;
+    var set = {};
+    favs.forEach(function (s) { set[s] = true; });
+    return arr.filter(function (g) {
+      var mk = makersOf(g);
+      return mk && set[mk.toLowerCase()];
+    });
+  }
+
+  // Retained helpers
+  var MODEL_GROUP_MAKERS = { 'tactile-turn': true, 'big-idea-design': true };
+  var MODEL_STRIP_WORDS = { tactile: 1, turn: 1, big: 1, idea: 1, design: 1, bigidea: 1, bigidesign: 1, pen: 1, pens: 1, size: 1, w: 1, with: 1, the: 1, mini: 1, short: 1, standard: 1, titanium: 1, black: 1, dlc: 1, stonewashed: 1, stonewash: 1, machined: 1, raw: 1, brass: 1, copper: 1, bronze: 1, zirconium: 1, stainless: 1, steel: 1, aluminum: 1, aluminium: 1, blue: 1, red: 1, yellow: 1, green: 1, orange: 1, grey: 1, gray: 1, purple: 1, white: 1, silver: 1, gold: 1, polished: 1, cerakote: 1, cerakoted: 1, anodized: 1, splatter: 1, accent: 1, accents: 1, tone: 1, schmidt: 1, easyflow: 1, g2: 1, '9000': 1, parker: 1, d1: 1, refill: 1, top: 1, back: 1, piece: 1, body: 1, custom: 1, handle: 1, consignment: 1 };
+
+  // Model key for retailer listings: drops brand, size, finish, colour and material words; keeps mechanism and edition/collab words.
+  function retailerModelKey(title, maker) {
+    var raw = String(title || '').toLowerCase();
+    var keepClip = raw.indexOf('clip action') !== -1 || raw.indexOf('clip-action') !== -1;
+    var s = raw.replace(/\b\d+-[a-z0-9-]+\b/g, ' ').replace(/\btt-[a-z0-9-]+\b/g, ' ');
+    s = s.replace(/\b\d+(?:\.\d+)?\s*(?:"|”|″|inch(?:es)?\b)/g, ' ');
+    s = s.replace(/[^a-z0-9\u00c0-\u024f]+/g, ' ');
+    var words = s.split(/\s+/).filter(function (w) {
+      if (!w) return false;
+      if (/^20\d\d$/.test(w)) return false;
+      if (/^\d+-[a-z0-9-]+$/.test(w) || /^tt-[a-z0-9-]+$/.test(w)) return false;
+      if (w === 'clip' && !keepClip) return false;
+      if (maker === 'big-idea-design' && w === 'mini') return true;
+      return !MODEL_STRIP_WORDS[w];
+    });
+    return words.join(' ');
+  }
+
+  function retailerDisplayTitle(title) {
+    var s = String(title || '');
+    for (var i = 0; i < 3; i++) {
+      var before = s;
+      s = s.replace(/^\s*\*?\s*(tactile turn|big idea design|big i design|big design)\s*/i, '');
+      s = s.replace(/^\s*\*?\s*consignment\*?\s*/i, '');
+      s = s.replace(/^[\s\-\u2013\/:,]+/, '');
+      if (s === before) break;
+    }
+    s = s.replace(/[\s\-\u2013\/:,]+$/, '');
+    return s;
+  }
+
+  // groups: array from groupByProduct. Only for retailer watches, merges groups whose maker is tactile-turn or big-idea-design
+  // and that share the same model key, within this one retailer. Other groups are returned unchanged, in order.
+  function groupRetailerModels(groups, isRetailer) {
+    if (!isRetailer) return groups;
+    var out = [];
+    var index = {};
+    groups.forEach(function (g) {
+      var mk = g.maker || '';
+      var key = MODEL_GROUP_MAKERS[mk] ? retailerModelKey(g.product, mk) : '';
+      if (!key) { out.push(g); return; }
+      var id = mk + '|' + key;
+      if (!Object.prototype.hasOwnProperty.call(index, id)) {
+        var copy = {};
+        for (var k in g) if (Object.prototype.hasOwnProperty.call(g, k)) copy[k] = g[k];
+        copy.modelListings = 1;
+        copy.modelKeyText = key;
+        copy.displayTitle = retailerDisplayTitle(g.product);
+        index[id] = out.length;
+        out.push(copy);
+      } else {
+        var t = out[index[id]];
+        t.modelListings++;
+        var display = retailerDisplayTitle(g.product);
+        if (display && (!t.displayTitle || display.length < t.displayTitle.length)) t.displayTitle = display;
+        t.count += g.count;
+        if (g.min !== null && (t.min === null || g.min < t.min)) t.min = g.min;
+        if (g.max !== null && (t.max === null || g.max > t.max)) t.max = g.max;
+        if (typeof g.qty === 'number') { t.qty += g.qty; }
+        if (g.qtyMissing) t.qtyMissing = true;
+      }
+    });
+    out.forEach(function (g) {
+      if (g.modelListings > 1) {
+        g.product = g.displayTitle || g.product;
+      }
+      delete g.displayTitle;
+    });
+    return out;
+  }
+
+  function groupByProduct(items) {
+    var groups = [];
+    var seen = {};
+    items.forEach(function (item) {
+      var key = item.product || item.name;
+      if (!seen[key]) {
+        seen[key] = {
+          product: key,
+          url: item.product_url || item.url,
+          count: 0,
+          min: null,
+          max: null,
+          currency: null,
+          maker: item.maker || null,
+          brand: item.brand || '',
+          qty: 0,
+          qtyMissing: false,
+          qtyVariants: 0,
+          qtySource: null,
+          qtyAt: null
+        };
+        groups.push(seen[key]);
+      }
+      var g = seen[key];
+      g.count++;
+      var amt = item.price && item.price.amount;
+      if (typeof amt === 'number' && amt > 0) {
+        if (g.min === null || amt < g.min) g.min = amt;
+        if (g.max === null || amt > g.max) g.max = amt;
+      }
+      if (!g.currency && item.price && item.price.currency) g.currency = item.price.currency;
+      if (typeof item.qty === 'number' && item.qty > 0) {
+        g.qty += item.qty;
+        g.qtyVariants += (typeof item.qty_variants === 'number' ? item.qty_variants : 1);
+      } else {
+        g.qtyMissing = true;
+      }
+      if (item.qty_source === 'cart' && !g.qtySource) {
+        g.qtySource = 'cart';
+        g.qtyAt = item.qty_at;
+      }
+    });
+    return groups;
+  }
+
+  function groupPriceText(g) {
+    if (g.min === null || g.max === null) return '';
+    if (g.min === g.max) return priceText({ amount: g.min, currency: g.currency });
+    return priceText({ amount: g.min, currency: g.currency }) + '–' + priceText({ amount: g.max, currency: g.currency });
+  }
+
+  function groupLine(g, stripName) {
+    return modelRowHtml(g, stripName);
+  }
+
+  // Builds the "In stock now" shop list for /stock-watch/. Returns { html, models, shops }.
+  function buildStockHtml(watchList, stockNow, hasFavs) {
+    cardMode = true;
+    var tokens = queryTokens();
+    var searching = tokens.length > 0;
+    var favSet = null;
+    if (favOnly && hasFavs) {
+      favSet = {};
+      readFavorites().forEach(function (s) { favSet[s] = true; });
+    }
+    var rows = [];
+    watchList.forEach(function (w) {
+      var snap = stockNow[w.id] || {};
+      var items = Array.isArray(snap.items) ? snap.items : [];
+      var isRetailer = !!(w.retailer || !w.maker_slug);
+      var totalItems = items.length;
+      if (favSet && isRetailer) {
+        items = items.filter(function (item) { return item.maker && favSet[item.maker.toLowerCase()]; });
+      }
+      var shownItems = items.length;
+      var allGroups = groupByProduct(items);
+      allGroups = groupRetailerModels(allGroups, isRetailer);
+      var groups = allGroups;
+      if (searching) {
+        groups = allGroups.filter(function (g) {
+          var mk = g.maker || w.maker_slug || '';
+          return matchesTokens(g.product + ' ' + (mk ? makerDisplayName(mk) + ' ' + mk : '') + ' ' + (g.brand || '') + ' ' + w.label, tokens);
+        });
+        if (!groups.length) return;
+      }
+      rows.push({ w: w, slug: w.id, snap: snap, isRetailer: isRetailer, groups: groups, allGroups: allGroups, totalItems: totalItems, shownItems: shownItems });
+    });
+
+    var fastActive = fastOnly && sellingFastOrder.length > 0;
+    if (fastActive) {
+      var fastRows = [];
+      rows.forEach(function (r) {
+        var hideQtyR = r.w.hide_qty === true || r.snap.hide_qty === true;
+        if (hideQtyR) return;
+        var keep = r.groups.filter(function (g) { return isSellingFast(r.w.id, g.product); });
+        if (!keep.length) return;
+        keep = keep.slice().sort(function (a, b) { return sellingFast[sellingFastKey(r.w.id, a.product)] - sellingFast[sellingFastKey(r.w.id, b.product)]; });
+        var best = sellingFast[sellingFastKey(r.w.id, keep[0].product)];
+        fastRows.push({ w: r.w, slug: r.slug, snap: r.snap, isRetailer: r.isRetailer, groups: keep, allGroups: keep, totalItems: r.totalItems, shownItems: r.shownItems, best: best });
+      });
+      fastRows.sort(function (a, b) { return a.best - b.best; });
+      rows = fastRows;
+    }
+
+    if (!fastActive && swState.sort !== 'default') {
+      rows = sortEntries(rows, swState.sort, function (r) { return r.w.label; });
+    }
+
+    var models = 0;
+    var html = '<ul class="restock-shops">';
+    rows.forEach(function (r) {
+      var w = r.w, N = r.groups.length;
+      models += N;
+      var preorder = isPreorder(w, r.snap);
+      var key = w.id;
+      var isOpen = searching || fastActive ? true : (openState[key] === true);
+      html += '<li class="restock-shop" id="' + escapeHtml(w.id) + '">';
+      html += '<details class="restock-line-details" data-key="' + escapeHtml(key) + '"' + (isOpen ? ' open' : '') + '>';
+      html += '<summary class="restock-line-link">';
+      html += '<span class="restock-line-name">' + escapeHtml(w.label) + (r.isRetailer ? ' <span class="sw-retailer">Retailer</span>' : '') + '</span>';
+      var metaText;
+      if (preorder) {
+        metaText = ' \u00b7 ' + N + (searching ? ' of ' + r.allGroups.length : '') + ' on preorder';
+      } else if (searching) {
+        metaText = ' \u00b7 ' + N + ' of ' + r.allGroups.length + ' in stock';
+      } else if (favOnly && hasFavs && r.isRetailer) {
+        metaText = ' \u00b7 ' + r.shownItems + ' of ' + r.totalItems + ' in stock';
+      } else {
+        metaText = ' \u00b7 ' + N + ' in stock';
+      }
+      html += '<span class="restock-line-meta">' + metaText + '</span>';
+      html += '<span class="restock-line-chevron" aria-hidden="true"></span>';
+      html += '</summary>';
+
+      if (N > 0) {
+        var buckets = r.isRetailer ? groupByMaker(r.groups) : [];
+        var hideQty = r.w.hide_qty === true || r.snap.hide_qty === true;
+        if (r.isRetailer && buckets.length > 1) {
+          // Totals per maker before searching decide the default open state.
+          var totals = {};
+          groupByMaker(r.allGroups).forEach(function (b) { totals[b.slug || 'other'] = b.groups.length; });
+          sortEntries(buckets, swState.sort === 'default' ? 'count' : swState.sort, function (b) { return b.name; }).forEach(function (b) {
+            var bk = b.slug || 'other';
+            var gkey = w.id + '/' + bk;
+            var total = totals[bk] || b.groups.length;
+            var defOpen = r.allGroups.length <= BIG_SHOP || total <= SMALL_GROUP;
+            var gOpen = searching || fastActive ? true : (openState[gkey] === undefined ? defOpen : openState[gkey]);
+            var nText = searching ? b.groups.length + ' of ' + total : String(b.groups.length);
+            html += '<details class="sw-maker-group" data-key="' + escapeHtml(gkey) + '" data-maker="' + escapeHtml(bk) + '"' + (gOpen ? ' open' : '') + '>';
+            html += '<summary><span class="sw-mg-name">' + escapeHtml(b.name) + '</span><span class="sw-mg-n">' + nText + '</span></summary>';
+            html += '<ul class="restock-items pen-cards">' + modelRowsHtml(sortModels(b.groups, swState.sort), b.slug ? b.name : '', !b.slug, hideQty, (w.retailer || !w.maker_slug) ? w.id : w.maker_slug, w.id) + '</ul>';
+            html += '</details>';
+          });
+        } else if (buckets.length === 1) {
+          html += '<ul class="restock-items pen-cards">' + modelRowsHtml(sortModels(buckets[0].groups, swState.sort), buckets[0].slug ? buckets[0].name : '', !buckets[0].slug, hideQty, (w.retailer || !w.maker_slug) ? w.id : w.maker_slug, w.id) + '</ul>';
+        } else {
+          html += '<ul class="restock-items pen-cards">' + modelRowsHtml(sortModels(r.groups, swState.sort), '', false, hideQty, (w.retailer || !w.maker_slug) ? w.id : w.maker_slug, w.id) + '</ul>';
+        }
+      } else {
+        html += '<p class="restocks-empty">' + (preorder ? 'Nothing on preorder right now.' : 'Nothing in stock right now.') + '</p>';
+      }
+
+      if (r.isRetailer) {
+        if (!w.private) html += '<p class="dr-see-all"><a href="/retailers/' + escapeHtml(w.id) + '/">All about ' + escapeHtml(w.label) + ' \u2192</a></p>';
+      } else {
+        html += '<p class="dr-see-all"><a href="/makers/' + escapeHtml(w.maker_slug) + '/">All about ' + escapeHtml(makersMap[w.maker_slug] || w.maker_slug) + ' \u2192</a></p>';
+      }
+      html += '</details>';
+      html += '</li>';
+    });
+    html += '</ul>';
+    return { html: html, models: models, shops: rows.length };
+  }
+
+  function isPreorder(w, snap) {
+    return (w && w.stock_label === 'preorder') || (snap && snap.stock_label === 'preorder');
+  }
+
+  function priceText(p) {
+    if (!p || !(p.amount > 0)) return '';
+    var cur = p.currency || 'USD';
+    if (cur !== 'USD') {
+      try {
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, maximumFractionDigits: p.amount % 1 ? 2 : 0 }).format(p.amount);
+      } catch (e) {
+        return p.amount + ' ' + cur;
+      }
+    }
+    return '$' + (p.amount % 1 ? p.amount.toFixed(2) : String(p.amount));
+  }
+
+  function formatDuration(ms) {
+    if (ms < 60000) return '<1m';
+    if (ms < 3600000) return Math.floor(ms / 60000) + 'm';
+    if (ms < 86400000) {
+      var h = Math.floor(ms / 3600000);
+      var m = Math.floor((ms % 3600000) / 60000);
+      if (m === 0 || h >= 10) return h + 'h';
+      return h + 'h ' + m + 'm';
+    }
+    return Math.floor(ms / 86400000) + 'd';
+  }
+
+  function escapeHtml(text) {
+    return String(text == null ? '' : text)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function slugify(name) {
+    return name.toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  function buildMakersMap(makers) {
+    var map = {};
+    makers.forEach(function (m) {
+      var slug = m.slug || slugify(m.name);
+      map[slug] = m.name;
+    });
+    return map;
+  }
+
+  // New helpers
+  function timeAgo(date) {
+    var diff = Date.now() - date.getTime();
+    var minutes = Math.floor(diff / 60000);
+    var hours = Math.floor(diff / 3600000);
+    var days = Math.floor(diff / 86400000);
+
+    if (minutes < 1) return 'just now';
+    if (minutes < 60) return minutes + 'm ago';
+    if (hours < 24) return hours + 'h ago';
+    if (days === 1) return 'yesterday';
+    if (days < 30) return days + 'd ago';
+    return date.toLocaleDateString();
+  }
+
+  function formatLastChecked(iso) {
+    var date = new Date(iso);
+    if (isNaN(date.getTime())) return 'Checked every 15 minutes';
+    var diff = Date.now() - date.getTime();
+    var days = Math.floor(diff / 86400000);
+    if (days >= 1) {
+      return 'Checked ' + days + 'd ago';
+    }
+    var rel = timeAgo(date);
+    return 'Checked ' + rel;
+  }
+
+  function getCachedLastChecked() {
+    try {
+      var raw = sessionStorage.getItem(LAST_CHECKED_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.t || !parsed.at) return null;
+      if (Date.now() - parsed.at > LAST_CHECKED_TTL) return null;
+      return parsed.t;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setCachedLastChecked(iso) {
+    try {
+      sessionStorage.setItem(LAST_CHECKED_KEY, JSON.stringify({ t: iso, at: Date.now() }));
+    } catch (e) {}
+  }
+
+  function fetchLastChecked() {
+    var cached = getCachedLastChecked();
+    if (cached) return Promise.resolve(cached);
+    return fetch(GITHUB_RUNS_URL, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (res) {
+        if (!res.ok) throw new Error('not ok');
+        return res.json();
+      })
+      .then(function (data) {
+        var runs = data && data.workflow_runs;
+        if (!runs || !runs.length) throw new Error('no runs');
+        var iso = runs[0].updated_at || runs[0].created_at;
+        if (!iso) throw new Error('no date');
+        var date = new Date(iso);
+        if (isNaN(date.getTime())) throw new Error('invalid date');
+        setCachedLastChecked(iso);
+        return iso;
+      })
+      .catch(function () {
+        return null;
+      });
+  }
+
+  function updateFastChip() {
+    var host = document.getElementById('in-stock');
+    if (!host) return;
+    var chip = document.getElementById('sw-fast-toggle');
+    if (!chip) {
+      var wrap = document.createElement('div');
+      wrap.className = 'sw-feed-chips sw-stock-chips';
+      wrap.id = 'sw-stock-chips';
+      wrap.setAttribute('role', 'group');
+      wrap.setAttribute('aria-label', 'Filter in-stock pens');
+      wrap.innerHTML = '<button type="button" class="sw-chip" id="sw-fast-toggle" aria-pressed="false"></button>';
+      var h = document.getElementById('stock-h');
+      if (h && h.parentNode === host) host.insertBefore(wrap, h.nextSibling);
+      else host.insertBefore(wrap, host.firstChild);
+      chip = document.getElementById('sw-fast-toggle');
+      chip.addEventListener('click', function () {
+        fastOnly = !fastOnly;
+        render();
+      });
+    }
+    var n = sellingFastOrder.length;
+    var wrapEl = document.getElementById('sw-stock-chips');
+    if (n === 0) {
+      fastOnly = false;
+      wrapEl.hidden = true;
+      return;
+    }
+    wrapEl.hidden = false;
+    chip.textContent = 'Selling fast (' + n + ')';
+    chip.setAttribute('aria-pressed', fastOnly ? 'true' : 'false');
+  }
+
+  function updateLastCheckedElements() {
+    fetchLastChecked().then(function (iso) {
+      lastCheckedIso = iso;
+      lastCheckedDone = true;
+      applyLastChecked();
+    });
+  }
+
+  function applyLastChecked() {
+    if (!lastCheckedDone) return;
+    var els = document.querySelectorAll('[data-sw-checked]');
+    if (!els.length) return;
+    var text = lastCheckedIso ? formatLastChecked(lastCheckedIso) : 'Checked every 15 minutes';
+    var title = lastCheckedIso ? new Date(lastCheckedIso).toLocaleString() : '';
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', 'Tap to refresh');
+      if (isRefreshing) {
+        el.textContent = 'Refreshing…';
+        el.classList.add('refreshing');
+        continue;
+      }
+      el.textContent = text;
+      if (title) el.setAttribute('title', title);
+      if (el.tagName === 'TIME') el.setAttribute('datetime', lastCheckedIso || '');
+      el.classList.remove('refreshing');
+    }
+  }
+
+  function productTitle(e) {
+    var name = e.product || e.product_name || '';
+    return name.split(' \u2013 ')[0];
+  }
+
+  function stripModelSerials(s, useNFKC) {
+    s = String(s || '');
+    s = s.replace(/[\u2122\u00ae\u00a9]/g, '');
+    s = s.replace(/[\u201c\u201d\u201e\u2033]/g, '"').replace(/[\u2018\u2019]/g, "'");
+    if (useNFKC) {
+      try { s = s.normalize('NFKC'); } catch (e) {}
+    }
+    s = s.replace(/^\s*[A-Z]{1,4}-\d{2,6}(?:-[A-Za-z0-9]{1,3})?\s*[:\-\u2013]?\s*/, '');
+    s = s.replace(/#\s*\d+/g, '');
+    s = s.replace(/\bno\.?\s*\d+\b/gi, '');
+    s = s.replace(/\bs\/?n\s*:?\s*\d+/gi, '');
+    s = s.replace(/\bserial\s*(?:no\.?|number|#)?\s*:?\s*\d+/gi, '');
+    s = s.replace(/\b\d+\s*(?:of|\/)\s*\d+\b/gi, '');
+    s = s.replace(/\b0\d{3,}\b/g, '');
+    s = s.replace(/\b\d{5,}\b/g, '');
+    s = s.replace(/\*?\bblem(?:ish|ished)?\b\*?/gi, '');
+    return s;
+  }
+
+  function modelKey(makerSlug, title) {
+    var s = stripModelSerials(title, true);
+    s = s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (s.length < 3) {
+      s = String(title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/^\s+|\s+$/g, '');
+    }
+    return (makerSlug || '') + '|' + s;
+  }
+
+  function modelDisplayTitle(title) {
+    var original = String(title || '');
+    var s = stripModelSerials(original, false);
+    s = s.replace(/\s+/g, ' ');
+    s = s.replace(/^[\s:\-\u2013,]+/, '').replace(/[\s:\-\u2013,]+$/, '');
+    var quoteCount = 0;
+    for (var i = 0; i < s.length; i++) if (s.charAt(i) === '"') quoteCount++;
+    if (quoteCount % 2 === 1) {
+      if (s.charAt(0) === '"') s = s.slice(1);
+      else s = s.replace(/"/g, '');
+    }
+    s = s.replace(/^\s+|\s+$/g, '');
+    if (s.length < 3) return original;
+    return s;
+  }
+
+  function groupSerialized(list) {
+    var input = Array.isArray(list) ? list : [];
+    var output = [];
+    var bucketIndex = {};
+    var bucketMembers = {};
+    input.forEach(function (g) {
+      if (g.batch || g.serialGroup) {
+        output.push(g);
+        return;
+      }
+      var key = g.kind + '|' + (g.watch_id || '') + '|' + modelKey(makersOf(g) || g.watch_id, g.title);
+      if (!Object.prototype.hasOwnProperty.call(bucketIndex, key)) {
+        bucketIndex[key] = output.length;
+        bucketMembers[key] = [g];
+        output.push(g);
+      } else {
+        bucketMembers[key].push(g);
+      }
+    });
+    Object.keys(bucketIndex).forEach(function (key) {
+      var members = bucketMembers[key];
+      if (members.length < 2) return;
+      var sorted = members.slice().sort(function (a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); });
+      var first = sorted[0];
+      var minPrice = null;
+      var maxPrice = null;
+      sorted.forEach(function (m) {
+        var amt = typeof m.min_price === 'number' ? m.min_price : (m.price && m.price.amount);
+        if (typeof amt === 'number' && isFinite(amt) && amt > 0) {
+          if (minPrice === null || amt < minPrice) minPrice = amt;
+          if (maxPrice === null || amt > maxPrice) maxPrice = amt;
+        }
+      });
+      var wasNew = false;
+      var everyFast = true;
+      var everySoldAfter = true;
+      var goneCount = 0;
+      var minSoldOutMs = null;
+      sorted.forEach(function (m) {
+        if (m.wasNew) wasNew = true;
+        if (!m.fast) everyFast = false;
+        if (!m.soldAfter) everySoldAfter = false;
+        if (m.soldAfter) goneCount++;
+        if (typeof m.sold_out_in_ms === 'number' && isFinite(m.sold_out_in_ms)) {
+          if (minSoldOutMs === null || m.sold_out_in_ms < minSoldOutMs) minSoldOutMs = m.sold_out_in_ms;
+        }
+      });
+      output[bucketIndex[key]] = {
+        serialGroup: true,
+        kind: first.kind,
+        items: sorted,
+        count: sorted.length,
+        title: modelDisplayTitle(first.title),
+        url: first.source_url || first.url,
+        source_url: first.source_url || null,
+        maker_slug: first.maker_slug,
+        maker: first.maker || null,
+        watch_id: first.watch_id,
+        detected_at: first.detected_at,
+        price: null,
+        options: sorted.length,
+        min_price: minPrice,
+        max_price: maxPrice,
+        wasNew: wasNew,
+        fast: everyFast,
+        soldAfter: everySoldAfter,
+        goneCount: goneCount,
+        sold_out_in_ms: minSoldOutMs,
+        listed_at: null,
+        partialSold: 0
+      };
+    });
+    return output;
+  }
+
+  function computeRecentGroups(d, nowMs) {
+    if (!d || !d.restocks) return { landed: [], sold: [] };
+    var cutoff = nowMs - RECENT_DAYS * 86400000;
+
+    // Blip suppression: drop sold_out + restock pairs within BLIP_MS (same variant)
+    var blipDropped = new Set();
+    var blipUsedRestock = new Set();
+    var blipSoldOuts = [];
+    var blipRestocks = [];
+    d.restocks.forEach(function (e) {
+      if (e.type === 'sold_out') blipSoldOuts.push(e);
+      else if (e.type === 'restock') blipRestocks.push(e);
+    });
+    blipSoldOuts.sort(function (a, b) { return Date.parse(a.detected_at) - Date.parse(b.detected_at); });
+    blipSoldOuts.forEach(function (s) {
+      var sTime = Date.parse(s.detected_at);
+      if (isNaN(sTime)) return;
+      var best = null;
+      var bestTime = null;
+      blipRestocks.forEach(function (r) {
+        if (blipUsedRestock.has(r)) return;
+        if (r.product_url !== s.product_url || r.product_name !== s.product_name) return;
+        var rTime = Date.parse(r.detected_at);
+        if (isNaN(rTime)) return;
+        var diff = rTime - sTime;
+        if (diff <= 0 || diff > BLIP_MS) return;
+        if (best === null || rTime < bestTime) { best = r; bestTime = rTime; }
+      });
+      if (best) {
+        blipUsedRestock.add(best);
+        blipDropped.add(s);
+        blipDropped.add(best);
+      }
+    });
+
+    // Preview-reversal suppression: drop fast sold_out events that have a later new/restock within 48h
+    var allRestocks = d.restocks;
+    var suppressedKeys = new Set();
+    allRestocks.forEach(function (e) {
+      if (e.type === 'sold_out' && e.fast === true) {
+        var key = e.product_url || e.product_name;
+        if (!key) return;
+        var eTime = Date.parse(e.detected_at);
+        if (isNaN(eTime)) return;
+        var hasReversal = allRestocks.some(function (o) {
+          if (o.type !== 'new' && o.type !== 'restock') return false;
+          var oKey = o.product_url || o.product_name;
+          if (oKey !== key) return false;
+          var oTime = Date.parse(o.detected_at);
+          if (isNaN(oTime)) return false;
+          return oTime > eTime && (oTime - eTime) <= 48 * 3600000;
+        });
+        if (hasReversal) suppressedKeys.add(key + '|' + eTime);
+      }
+    });
+
+    var events = d.restocks.filter(function (e) {
+      if (blipDropped.has(e)) return false;
+      var t = Date.parse(e.detected_at);
+      if (isNaN(t) || t < cutoff) return false;
+      if (e.type === 'sold_out' && e.fast === true) {
+        var key = e.product_url || e.product_name;
+        if (key && suppressedKeys.has(key + '|' + t)) return false;
+      }
+      return true;
+    });
+
+    // Group by product_url || product_name
+    var groups = {};
+    events.forEach(function (e) {
+      var key = e.product_url || e.product_name;
+      if (!key) return;
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(e);
+    });
+
+    var landed = [];
+    var sold = [];
+
+    var inStockUrls = {};
+    Object.keys(d.stock_now || {}).forEach(function (wid) {
+      var snap = d.stock_now[wid];
+      (snap && Array.isArray(snap.items) ? snap.items : []).forEach(function (it) {
+        if (it.product_url) inStockUrls[it.product_url] = true;
+      });
+    });
+
+    Object.keys(groups).forEach(function (key) {
+      var groupEvents = groups[key];
+      // Sort by detected_at descending
+      groupEvents.sort(function (a, b) {
+        return Date.parse(b.detected_at) - Date.parse(a.detected_at);
+      });
+      var latest = groupEvents[0];
+      var wasNew = groupEvents.some(function (e) { return e.type === 'new'; });
+      var latestIsSold = latest.type === 'sold_out';
+      var landEvents = groupEvents.filter(function (e) {
+        return e.type === 'new' || e.type === 'restock';
+      });
+      var soldEvents = groupEvents.filter(function (e) {
+        return e.type === 'sold_out';
+      });
+      var latestLand = landEvents.length ? landEvents[0] : null;
+      var url = latest.product_url;
+
+      var soldOutDurations = soldEvents
+        .map(function (e) { return e.sold_out_in_ms; })
+        .filter(function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; });
+      var minSoldOutMs = soldOutDurations.length > 0 ? Math.min.apply(null, soldOutDurations) : null;
+
+      function minPriceOf(list) {
+        var minPrice = null;
+        list.forEach(function (e) {
+          var amt = e.price && e.price.amount;
+          if (typeof amt === 'number' && amt > 0) {
+            if (minPrice === null || amt < minPrice) minPrice = amt;
+          }
+        });
+        return minPrice;
+      }
+
+      var stock = !!(url && inStockUrls[url]);
+      var landedEntry = null;
+
+      function distinctVariantCount(list) {
+        var seen = {};
+        var n = 0;
+        list.forEach(function (e) {
+          var vn = e.product_name || '';
+          if (!Object.prototype.hasOwnProperty.call(seen, vn)) { seen[vn] = true; n++; }
+        });
+        return n;
+      }
+
+      if (landEvents.length > 0) {
+        landedEntry = {
+          title: productTitle(latestLand),
+          url: latestLand.product_url,
+          maker_slug: latestLand.maker_slug,
+          maker: latestLand.maker || null,
+          watch_id: latestLand.watch_id,
+          price: latestLand.price,
+          detected_at: latestLand.detected_at,
+          options: distinctVariantCount(landEvents),
+          wasNew: wasNew,
+          partial: false,
+          fast: latestLand.fast === true,
+          listed_at: latestLand.listed_at || null,
+          source_url: latestLand.source_url || null,
+          sold_out_in_ms: minSoldOutMs,
+          min_price: minPriceOf(landEvents),
+          kind: wasNew ? 'new' : 'back',
+          partialSold: 0,
+          soldAfter: false
+        };
+        if (stock) {
+          var latestByVariant = {};
+          groupEvents.forEach(function (e) {
+            var vn = e.product_name || '';
+            if (!Object.prototype.hasOwnProperty.call(latestByVariant, vn)) latestByVariant[vn] = e;
+          });
+          var partialSoldCount = 0;
+          Object.keys(latestByVariant).forEach(function (vn) {
+            if (latestByVariant[vn].type === 'sold_out') partialSoldCount++;
+          });
+          landedEntry.partialSold = partialSoldCount;
+        }
+        landed.push(landedEntry);
+      }
+
+      if (latestIsSold && !stock) {
+        var g = {
+          title: productTitle(latest),
+          url: latest.product_url,
+          maker_slug: latest.maker_slug,
+          maker: latest.maker || null,
+          watch_id: latest.watch_id,
+          price: latest.price,
+          detected_at: latest.detected_at,
+          options: distinctVariantCount(soldEvents),
+          wasNew: wasNew,
+          partial: false,
+          fast: latest.fast === true,
+          listed_at: latest.listed_at || null,
+          source_url: latest.source_url || null,
+          sold_out_in_ms: minSoldOutMs,
+          min_price: minPriceOf(soldEvents)
+        };
+        g.kind = 'sold';
+        sold.push(g);
+        if (landedEntry) {
+          landedEntry.soldAfter = true;
+          landedEntry.sold_at = latest.detected_at;
+          var soldAfterMs = Date.parse(latest.detected_at) - Date.parse(landedEntry.detected_at);
+          landedEntry.sold_after_ms = soldAfterMs > 0 ? soldAfterMs : 0;
+        }
+      }
+    });
+
+    // Batch collapse: group fast sold entries by (watch_id || maker_slug) + '|' + detected_at
+    var batchMap = {};
+    sold.forEach(function (g) {
+      if (g.fast) {
+        var batchKey = (g.watch_id || g.maker_slug) + '|' + g.detected_at;
+        if (!batchMap[batchKey]) batchMap[batchKey] = [];
+        batchMap[batchKey].push(g);
+      }
+    });
+
+    var toRemove = new Set();
+    var toAdd = [];
+    Object.keys(batchMap).forEach(function (batchKey) {
+      var batch = batchMap[batchKey];
+      if (batch.length > 10) {
+        var first = batch[0];
+        batch.forEach(function (g) { toRemove.add(g); });
+        toAdd.push({
+          kind: 'sold',
+          fast: true,
+          batch: true,
+          batchCount: batch.length,
+          batchUrls: batch.map(function (g) { return g.url; }),
+          title: batch.length + ' pens listed & sold out',
+          url: first.source_url || ('/makers/' + (first.maker_slug || first.maker) + '/'),
+          maker_slug: first.maker_slug,
+          maker: first.maker || null,
+          watch_id: first.watch_id,
+          detected_at: first.detected_at,
+          options: 1,
+          partial: false
+        });
+      }
+    });
+
+    if (toRemove.size > 0) {
+      sold = sold.filter(function (g) { return !toRemove.has(g); });
+      sold = sold.concat(toAdd);
+    }
+
+    // Sort each list newest first
+    landed.sort(function (a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); });
+    sold.sort(function (a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); });
+
+    return { landed: landed, sold: sold };
+  }
+
+  function recentGroups() { return computeRecentGroups(data, Date.now()); }
+
+  function renderHeadline(sold) {
+    var el = document.getElementById('sw-headline');
+    if (!el) return;
+    var startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    var startMs = startOfToday.getTime();
+    var best = null;
+    var bestMs = null;
+    for (var i = 0; i < sold.length; i++) {
+      var g = sold[i];
+      var t = Date.parse(g.detected_at);
+      if (isNaN(t) || t < startMs) continue;
+      var soldOutMs = g.sold_out_in_ms;
+      if (typeof soldOutMs !== 'number' || !isFinite(soldOutMs) || soldOutMs < 0) continue;
+      if (best === null || soldOutMs < bestMs) {
+        best = g;
+        bestMs = soldOutMs;
+      }
+    }
+    if (!best) {
+      el.hidden = true;
+      return;
+    }
+    var fastHref = best.url || best.product_url || '/stock-watch/stats/';
+    el.setAttribute('href', fastHref);
+    if (/^https?:/.test(fastHref)) el.setAttribute('rel', 'noopener');
+    el.innerHTML = '<span class="sw-fast-text"><span class="sw-fast-label">Fastest today</span><span class="sw-fast-name">' + escapeHtml(best.title) + '</span></span>' +
+      '<span class="sw-fast-dur"><b>' + escapeHtml(formatDuration(best.sold_out_in_ms)) + '</b><span>sold out</span></span>';
+    el.hidden = false;
+  }
+
+  function tagHtml(g, preorder) {
+    if (g.kind === 'new') {
+      return '<span class="sw-tag sw-tag-new">' + escapeHtml('\u2726 New' + (preorder ? ' on preorder' : '')) + '</span>';
+    } else if (g.kind === 'back') {
+      return '<span class="sw-tag sw-tag-back">' + escapeHtml('\u21ba Back in stock') + '</span>';
+    } else { // sold
+      var text = g.fast ? '\u2715 Sold out fast' : '\u2715 Sold out';
+      var cls = g.fast ? 'sw-tag sw-tag-sold sw-tag-fast' : 'sw-tag sw-tag-sold';
+      return '<span class="' + cls + '">' + escapeHtml(text) + '</span>';
+    }
+  }
+
+  function retailerWatch(id) {
+    return (data && data.watch || []).find(function (w) { return w.id === id && (w.retailer || !w.maker_slug); }) || null;
+  }
+
+  function shopSlugFor(g) {
+    try {
+      var m = typeof location !== 'undefined' && location.pathname ? location.pathname.match(/^\/(makers|retailers)\/([^\/]+)\//) : null;
+      if (m) return m[2];
+    } catch (e) {}
+    var w = data && data.watch && data.watch.find(function (x) { return x.id === g.watch_id; });
+    if (w && (w.retailer || !w.maker_slug)) return w.id;
+    if (w && w.maker_slug) return w.maker_slug;
+    return g.watch_id || makersOf(g) || 'unknown';
+  }
+
+  function rowHtml(g, opts) {
+    opts = opts || {};
+    var preorder = false;
+    if (data && data.watch) {
+      var watch = data.watch.find(function (w) { return w.id === g.watch_id; });
+      preorder = isPreorder(watch, null);
+    }
+    var tag = tagHtml(g, preorder);
+    if ((g.kind === 'new' || g.kind === 'back') && g.soldAfter) {
+      tag = tag.replace('class="', 'class="sw-tag-dim ');
+      if (g.serialGroup) {
+        tag += ' <span class="sw-tag sw-tag-sold">\u2715 All sold out</span>';
+      } else {
+        tag += ' <span class="sw-tag sw-tag-sold">\u2715 Sold out in ' + formatDuration(g.sold_after_ms) + '</span>';
+      }
+    }
+    var mk = makersOf(g);
+    var rw = !g.maker_slug ? retailerWatch(g.watch_id) : null;
+    var labelHtml = '';
+    if (!opts.hideMaker && mk) {
+      labelHtml = '<a class="sw-maker-label" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(mk)) + '</a>';
+    } else if (!opts.hideMaker && rw) {
+      labelHtml = '<a class="sw-maker-label" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>';
+    }
+    var parts = [];
+
+    // Price formatting
+    var priceStr = priceText(g.price);
+    var minPriceStr = g.min_price != null ? priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency }) : null;
+    if (g.serialGroup) {
+      var groupPrice = '<span class="sw-price">';
+      if (g.min_price != null) {
+        groupPrice += (g.min_price === g.max_price ? priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency }) : 'from ' + priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency })) + ' \u00b7 ';
+      }
+      groupPrice += g.count + ' listings</span>';
+      parts.push(groupPrice);
+    } else if (g.options > 1) {
+      if (minPriceStr) {
+        parts.push('<span class="sw-price">from ' + minPriceStr + ' \u00b7 ' + g.options + ' options</span>');
+      } else {
+        parts.push('<span class="sw-price">' + g.options + ' options</span>');
+      }
+    } else if (priceStr) {
+      parts.push('<span class="sw-price">' + priceStr + '</span>');
+    }
+
+    if (g.serialGroup && g.goneCount > 0 && g.goneCount < g.count) {
+      parts.push('<span class="sw-partial">' + g.goneCount + ' sold out</span>');
+    }
+    if ((g.kind === 'new' || g.kind === 'back') && g.partialSold > 0) {
+      parts.push('<span class="sw-partial">' + g.partialSold + (g.partialSold === 1 ? ' option' : ' options') + ' sold out</span>');
+    }
+
+    if (rw && mk) {
+      parts.push('<a class="sw-at" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '">@ ' + escapeHtml(rw.label) + '</a>');
+    }
+
+    // Fast sold out: add "Listed ... · gone by next check" before time
+    if (g.kind === 'sold' && g.fast && g.listed_at && !g.batch) {
+      var listedDate = new Date(Date.parse(g.listed_at));
+      var detectedDate = new Date(Date.parse(g.detected_at));
+      if (!isNaN(listedDate.getTime()) && !isNaN(detectedDate.getTime())) {
+        var sameDay = listedDate.toDateString() === detectedDate.toDateString();
+        var shortTime = listedDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        var display = sameDay ? shortTime : listedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + shortTime;
+        var fullTitle = listedDate.toLocaleString();
+        parts.push('<span title="Listed ' + escapeHtml(fullTitle) + '">Listed ' + escapeHtml(display) + ' \u00b7 gone by next check</span>');
+      }
+    }
+
+    if (g.kind === 'sold' && !g.fast && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
+      if (g.sold_out_in_ms < 86400000) {
+        parts.push('<span class="sw-sellfast">Sold out in ' + formatDuration(g.sold_out_in_ms) + '</span>');
+      } else {
+        parts.push('Sold out in ' + formatDuration(g.sold_out_in_ms));
+      }
+    }
+    var timeStr = timeAgo(new Date(Date.parse(g.detected_at)));
+    var timeHtml = '<time datetime="' + escapeHtml(g.detected_at) + '" title="' + escapeHtml(new Date(Date.parse(g.detected_at)).toLocaleString()) + '">' + escapeHtml(timeStr) + '</time>';
+    parts.push(timeHtml);
+    var meta = parts.join(' \u00b7 ');
+    var rowClass = 'sw-row' + (g.kind === 'sold' ? ' is-sold' : '') + ((g.kind === 'new' || g.kind === 'back') && g.soldAfter ? ' is-gone' : '');
+    var html = '<li class="' + rowClass + '">' +
+      labelHtml +
+      '<a class="sw-name" href="' + escapeHtml(g.url) + '" rel="noopener" data-shop="' + escapeHtml(shopSlugFor(g)) + '" data-product="' + escapeHtml(g.title || '') + '">' + escapeHtml(g.title) + '</a>' +
+      '<p class="sw-meta">' + tag + ' ' + meta + '</p>' +
+      '<span class="sw-chev" aria-hidden="true">&#8250;</span>' +
+      '</li>';
+    if (g.serialGroup) {
+      html += '<li class="sw-more-li"><details class="sw-maker-more sw-serial"><summary>All ' + g.count + ' listings</summary><ul class="sw-list">';
+      (g.items || []).forEach(function (member) {
+        html += rowHtml(member, { hideMaker: true });
+      });
+      html += '</ul></details></li>';
+    }
+    return html;
+  }
+
+  // Stock Watch page only: same content as rowHtml, laid out as a shared pen card (pen-card.js).
+  function cardRowHtml(g, opts) {
+    opts = opts || {};
+    var PC = (typeof PenCard !== 'undefined') ? PenCard : require('./pen-card.js');
+    var preorder = false;
+    if (data && data.watch) {
+      var watch = data.watch.find(function (w) { return w.id === g.watch_id; });
+      preorder = isPreorder(watch, null);
+    }
+    var tag = tagHtml(g, preorder);
+    var gone = (g.kind === 'new' || g.kind === 'back') && g.soldAfter;
+    if (gone) {
+      tag = tag.replace('class="', 'class="sw-tag-dim ');
+      tag += ' <span class="sw-tag sw-tag-sold">\u2715 ' + (g.serialGroup ? 'All sold out' : 'Sold out in ' + formatDuration(g.sold_after_ms)) + '</span>';
+    }
+    var mk = makersOf(g);
+    var rw = !g.maker_slug ? retailerWatch(g.watch_id) : null;
+    var meta = [];
+    var makerHtml = '';
+    var displayName = g.title;
+    if (!opts.hideMaker && mk) {
+      makerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(mk)) + '</a>';
+      displayName = stripMakerName(g.title, makerDisplayName(mk));
+    } else if (!opts.hideMaker && rw) {
+      makerHtml = '<a class="pen-card-maker" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>';
+    } else if (opts.hideMaker && mk) {
+      displayName = stripMakerName(g.title, makerDisplayName(mk));
+    }
+    if (rw && mk) {
+      meta.push('<a class="sw-at" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '">@ ' + escapeHtml(rw.label) + '</a>');
+    }
+    var priceStr = priceText(g.price);
+    var minPriceStr = g.min_price != null ? priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency }) : null;
+    var priceHtml = '';
+    if (g.serialGroup) {
+      if (g.min_price != null) priceHtml += (g.min_price === g.max_price ? priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency }) : 'from ' + priceText({ amount: g.min_price, currency: g.price && g.price.currency || g.currency }));
+      meta.push(g.count + ' listings');
+    } else if (g.options > 1) {
+      if (minPriceStr) priceHtml = 'from ' + minPriceStr;
+      meta.push(g.options + ' options');
+    } else if (priceStr) {
+      priceHtml = priceStr;
+    }
+    if (g.serialGroup && g.goneCount > 0 && g.goneCount < g.count) {
+      meta.push('<span class="sw-partial">' + g.goneCount + ' sold out</span>');
+    }
+    if ((g.kind === 'new' || g.kind === 'back') && g.partialSold > 0) {
+      meta.push('<span class="sw-partial">' + g.partialSold + (g.partialSold === 1 ? ' option' : ' options') + ' sold out</span>');
+    }
+    if (g.kind === 'sold' && g.fast && g.listed_at && !g.batch) {
+      var listedDate = new Date(Date.parse(g.listed_at));
+      var detectedDate = new Date(Date.parse(g.detected_at));
+      if (!isNaN(listedDate.getTime()) && !isNaN(detectedDate.getTime())) {
+        var sameDay = listedDate.toDateString() === detectedDate.toDateString();
+        var shortTime = listedDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        var display = sameDay ? shortTime : listedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + shortTime;
+        meta.push('<span title="Listed ' + escapeHtml(listedDate.toLocaleString()) + '">Listed ' + escapeHtml(display) + ' \u00b7 gone by next check</span>');
+      }
+    }
+    if (g.kind === 'sold' && !g.fast && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
+      var dur = 'Sold out in ' + formatDuration(g.sold_out_in_ms);
+      meta.push(g.sold_out_in_ms < 86400000 ? '<span class="sw-sellfast">' + dur + '</span>' : dur);
+    }
+    meta.push('<time datetime="' + escapeHtml(g.detected_at) + '" title="' + escapeHtml(new Date(Date.parse(g.detected_at)).toLocaleString()) + '">' + escapeHtml(timeAgo(new Date(Date.parse(g.detected_at)))) + '</time>');
+    var out = g.kind === 'sold' || gone;
+    return PC.html({
+      state: out ? 'out' : 'in',
+      cls: (g.kind === 'sold' ? 'is-sold' : '') + (gone ? ' is-gone' : ''),
+      name: displayName,
+      url: g.url,
+      nameClass: 'sw-name',
+      nameAttrs: ' data-shop="' + escapeHtml(shopSlugFor(g)) + '" data-product="' + escapeHtml(g.title || '') + '"',
+      metaHtml: meta.join(' \u00b7 '),
+      pillHtml: tag,
+      priceHtml: priceHtml,
+      makerHtml: makerHtml
+    });
+  }
+
+  function listHtml(groups, cap, opts) {
+    cap = cap || Infinity;
+    var show = groups.slice(0, cap);
+    var hidden = groups.slice(cap);
+    var html = '<ul class="sw-list">';
+    show.forEach(function (g) {
+      html += rowHtml(g, opts);
+    });
+    html += '</ul>';
+    if (hidden.length > 0) {
+      html += '<details class="sw-more"><summary>Show ' + hidden.length + ' more</summary><ul class="sw-list">';
+      hidden.forEach(function (g) {
+        html += rowHtml(g, opts);
+      });
+      html += '</ul></details>';
+    }
+    return html;
+  }
+
+  function groupedListHtml(groups, cap, opts) {
+    cap = cap || Infinity;
+    var cards = !!(opts && opts.cards);
+    var row = cards ? cardRowHtml : rowHtml;
+    var ulCls = cards ? 'sw-list pen-cards' : 'sw-list';
+    // Bucket by maker_slug || maker || watch_id || ''
+    var buckets = [];
+    var bucketMap = {};
+    groups.forEach(function (g) {
+      var key = makersOf(g) || g.watch_id || '';
+      if (!bucketMap[key]) {
+        bucketMap[key] = [];
+        buckets.push(bucketMap[key]);
+      }
+      bucketMap[key].push(g);
+    });
+
+    var shown = buckets.slice(0, cap);
+    var hidden = buckets.slice(cap);
+
+    function renderBucket(bucket) {
+      var first = bucket[0];
+      var html = row(first, opts);
+      if (bucket.length > 1) {
+        var rw = !makersOf(first) ? retailerWatch(first.watch_id) : null;
+        var name = rw ? escapeHtml(rw.label) : escapeHtml(makersMap[makersOf(first)] || makersOf(first) || 'this shop');
+        var n = bucket.length - 1;
+        if (cards) {
+          // Determine top card's displayed state
+          var topIsOut = first.kind === 'sold' || ((first.kind === 'new' || first.kind === 'back') && first.soldAfter);
+          // Count hidden items by displayed kind
+          var counts = { new: 0, back: 0, sold: 0 };
+          for (var i = 1; i < bucket.length; i++) {
+            var g = bucket[i];
+            var isOut = g.kind === 'sold' || ((g.kind === 'new' || g.kind === 'back') && g.soldAfter);
+            if (isOut) counts.sold++;
+            else if (g.kind === 'back') counts.back++;
+            else counts.new++;
+          }
+          // Build label from non-zero counts in order: new, back, sold
+          var parts = [];
+          var firstPart = true;
+          if (counts.new > 0) {
+            parts.push('+ ' + counts.new + (firstPart ? ' more new' : ' new'));
+            firstPart = false;
+          }
+          if (counts.back > 0) {
+            parts.push((firstPart ? '+ ' : '') + counts.back + (firstPart ? ' more back in stock' : ' back in stock'));
+            firstPart = false;
+          }
+          if (counts.sold > 0) {
+            parts.push((firstPart ? '+ ' : '') + counts.sold + (firstPart ? ' more sold out' : ' sold out'));
+            firstPart = false;
+          }
+          var label = parts.join(' \u00b7 ');
+          var deckClass = topIsOut ? 'sw-deck-out' : 'sw-deck-in';
+          var countClass = n === 1 ? 'sw-deck-1' : 'sw-deck-2';
+
+          // Edge color classes based on hidden cards' colors
+          var hiddenGreen = counts.new + counts.back;
+          var hiddenRed = counts.sold;
+          var edge1Class = '', edge2Class = '';
+          if (n === 1) {
+            edge1Class = hiddenRed > 0 ? 'sw-edge1-out' : 'sw-edge1-in';
+          } else {
+            if (hiddenGreen > 0 && hiddenRed === 0) {
+              edge1Class = 'sw-edge1-in';
+              edge2Class = 'sw-edge2-in';
+            } else if (hiddenRed > 0 && hiddenGreen === 0) {
+              edge1Class = 'sw-edge1-out';
+              edge2Class = 'sw-edge2-out';
+            } else {
+              if (topIsOut) {
+                edge1Class = 'sw-edge1-out';
+                edge2Class = 'sw-edge2-in';
+              } else {
+                edge1Class = 'sw-edge1-in';
+                edge2Class = 'sw-edge2-out';
+              }
+            }
+          }
+          var edgeClasses = edge1Class + (edge2Class ? ' ' + edge2Class : '');
+          html += '<li class="sw-more-li sw-deck ' + deckClass + ' ' + countClass + ' ' + edgeClasses + '"><details class="sw-maker-more sw-deck-details"><summary><span class="sw-deck-label">' + label + '</span><span class="sw-deck-hide">Hide ' + n + ' more</span><span class="sw-deck-chev" aria-hidden="true"></span></summary><ul class="' + ulCls + '">';
+          for (var i = 1; i < bucket.length; i++) {
+            html += row(bucket[i], Object.assign({}, opts, { hideMaker: true }));
+          }
+          html += '</ul></details></li>';
+        } else {
+          html += '<li class="sw-more-li"><details class="sw-maker-more"><summary>+ ' + n + ' more from ' + name + '</summary><ul class="' + ulCls + '">';
+          for (var i = 1; i < bucket.length; i++) {
+            html += row(bucket[i], Object.assign({}, opts, { hideMaker: true }));
+          }
+          html += '</ul></details></li>';
+        }
+      }
+      return html;
+    }
+
+    var html = '<ul class="' + ulCls + '">';
+    shown.forEach(function (bucket) {
+      html += renderBucket(bucket);
+    });
+    html += '</ul>';
+    if (hidden.length > 0) {
+      html += '<details class="sw-more"><summary>Show ' + hidden.length + ' more</summary><ul class="' + ulCls + '">';
+      hidden.forEach(function (bucket) {
+        html += renderBucket(bucket);
+      });
+      html += '</ul></details>';
+    }
+    return html;
+  }
+
+  function earlyNote() {
+    if (!data || !data.tracking_since) return '';
+    var since = Date.parse(data.tracking_since);
+    if (isNaN(since)) return '';
+    var cutoff = Date.now() - RECENT_DAYS * 86400000;
+    if (since > cutoff) {
+      var date = new Date(since);
+      return 'Tracking began ' + date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', so this list may be incomplete.';
+    }
+    return '';
+  }
+
+  function stockSummary() {
+    if (!data) return '';
+    var watchList = data.watch || [];
+    var stockNow = data.stock_now || {};
+    var totalInStock = 0;
+    var preorderCount = 0;
+    watchList.forEach(function (w) {
+      var snap = stockNow[w.id] || {};
+      var items = Array.isArray(snap.items) ? snap.items : [];
+      var preorder = isPreorder(w, snap);
+      var groups = groupByProduct(items);
+      if (preorder) {
+        preorderCount += groups.length;
+      } else {
+        totalInStock += groups.length;
+      }
+    });
+    var shops = watchList.length;
+    var text = totalInStock + ' pens in stock';
+    if (preorderCount) text += ' \u00b7 ' + preorderCount + ' on preorder';
+    text += ' \u00b7 ' + shops + ' shops watched';
+    return text;
+  }
+
+  if (typeof module === 'object' && module && module.exports) {
+    module.exports = {
+      computeRecentGroups: computeRecentGroups,
+      modelKey: modelKey,
+      modelDisplayTitle: modelDisplayTitle,
+      groupSerialized: groupSerialized,
+      rowHtml: rowHtml,
+      tagHtml: tagHtml,
+      groupedListHtml: groupedListHtml,
+      cardRowHtml: cardRowHtml,
+      formatDuration: formatDuration,
+      escapeHtml: escapeHtml,
+      _setState: function (d, mm) { data = d; makersMap = mm || {}; }
+    };
+    return;
+  }
+
+  // UI elements
+  var panel = document.getElementById('restocks-panel');
+  var toggle = document.getElementById('restocks-toggle');
+  var countEl = document.getElementById('restocks-count');
+  var toggleSub = document.getElementById('restocks-toggle-sub');
+  var body = document.getElementById('restocks-body');
+  var list = document.getElementById('restocks-list');
+  var emptyEl = document.getElementById('restocks-empty');
+  var scrim = document.getElementById('restocks-scrim');
+  var closeBtn = document.getElementById('restocks-close');
+  var isCompact = list && list.getAttribute('data-view') === 'compact';
+
+  // Page mode elements
+  var swFeed = document.getElementById('sw-feed');
+  var swStock = document.getElementById('sw-stock');
+  var swNote = document.getElementById('sw-note');
+  var feedFilter = 'all';
+
+  // Maker mode element
+  var makerRecent = document.getElementById('maker-stock-recent');
+
+  var data = null;
+  var rawData = null;
+  var makersMap = {};
+
+  // ---------- Restricted retailers (key-gated) ----------
+  // push-ui.js fetches these from the push Worker only when the saved access key
+  // unlocks them, then fires "mp:private-sources". They are merged into a copy of
+  // the public data as retailer watches so In stock now, Just landed and Just
+  // sold out show them like any other retailer. Nothing is stored or tracked.
+  function privPrice(str) {
+    var s = String(str || '');
+    var m = /USD\s*([\d,]+(?:\.\d+)?)/.exec(s);
+    if (m) return { amount: Number(m[1].replace(/,/g, '')), currency: 'USD' };
+    m = /([A-Z]{3})\s*([\d,]+(?:\.\d+)?)/.exec(s);
+    if (m) return { amount: Number(m[2].replace(/,/g, '')), currency: m[1] };
+    return null;
+  }
+  function mergePrivate(json) {
+    var srcs = window.MPPrivateSources;
+    if (!json || !Array.isArray(srcs) || !srcs.length) return json;
+    var d = Object.assign({}, json);
+    d.watch = (Array.isArray(json.watch) ? json.watch : []).slice();
+    d.stock_now = Object.assign({}, json.stock_now || {});
+    d.restocks = (Array.isArray(json.restocks) ? json.restocks : []).slice();
+    srcs.forEach(function (src) {
+      if (!src || typeof src.slug !== 'string') return;
+      var id = 'private-' + src.slug;
+      var label = String(src.name || src.slug);
+      d.watch.push({ id: id, maker_slug: null, retailer: true, private: true, label: label, url: src.url, short: label.slice(0, 2).toUpperCase(), short_label: label });
+      var items = Array.isArray(src.items) ? src.items : [];
+      var avail = items.filter(function (it) { return it && it.available; });
+      d.stock_now[id] = {
+        label: label, maker_slug: null, retailer: true, private: true, url: src.url,
+        in_stock: avail.length, total: items.length,
+        changed_at: src.checkedAt ? new Date(src.checkedAt * 1000).toISOString() : null,
+        items: avail.map(function (it) { return { name: it.title, url: it.url, product: it.title, product_url: it.url, price: privPrice(it.price) }; })
+      };
+      (Array.isArray(src.recent) ? src.recent : []).forEach(function (e) {
+        if (!e || !e.type || !e.t) return;
+        d.restocks.push({
+          id: id + '-' + e.type + '-' + e.id + '-' + e.t, type: e.type, maker_slug: null, watch_id: id,
+          product_name: e.title, product: e.title, product_url: e.url, source_url: src.url,
+          detected_at: new Date(e.t * 1000).toISOString(), price: privPrice(e.price)
+        });
+      });
+    });
+    return d;
+  }
+  window.addEventListener('mp:private-sources', function () {
+    if (!rawData) return;
+    data = mergePrivate(rawData);
+    if (makerFilter) data = makerFilter.filterData(data);
+    render();
+  });
+  var loaded = false;
+  var lastCheckedIso = null;
+  var lastCheckedDone = false;
+
+  var lastFetchTime = 0;
+  var isRefreshing = false;
+  var REFRESH_STALE_MS = 90000;   // 90s
+  var PERIODIC_MS = 300000;       // 5min
+  var initialLoadStarted = false; // prevents duplicate fetch on visibilityreturn
+
+  function fetchStockData(force) {
+    if (isRefreshing) return;
+    if (!force && Date.now() - lastFetchTime <= REFRESH_STALE_MS) return;
+    isRefreshing = true;
+    lastFetchTime = Date.now();
+    var targets = document.querySelectorAll('[data-sw-checked]');
+    for (var i = 0; i < targets.length; i++) {
+      targets[i].textContent = 'Refreshing…';
+      targets[i].classList.add('refreshing');
+    }
+    var url = RESTOCKS_URL + '&t=' + Date.now();
+    fetch(url, { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json().then(function (j) { j.__lastModified = res.headers.get('Last-Modified'); return j; });
+      })
+      .then(function (json) {
+        restocksFileMs = restocksFreshMs(json.updated, json.__lastModified);
+        rawData = json;
+        data = mergePrivate(json);
+        lastFetchTime = Date.now();
+        loaded = true;
+        render();
+        isRefreshing = false;
+        updateLastCheckedElements();
+      })
+      .catch(function (err) {
+        console.error('Stock refresh failed:', err);
+        isRefreshing = false;
+        applyLastChecked();
+      });
+  }
+
+  function checkAndRefresh() {
+    if (isRefreshing) return;
+    if (document.visibilityState !== 'visible') return;
+    if (!initialLoadStarted) return;
+    if (Date.now() - lastFetchTime > REFRESH_STALE_MS) fetchStockData(false);
+  }
+
+  function setRestocksOpen(open) {
+    if (!toggle) return; // only on homepage where toggle exists
+
+    var expanded = open;
+    body.hidden = !expanded;
+    toggle.setAttribute('aria-expanded', expanded);
+    panel.classList.toggle('is-open', expanded);
+
+    var isPhone = window.matchMedia('(max-width: 640px)').matches;
+
+    if (expanded && isPhone) {
+      if (scrim) scrim.hidden = false;
+      document.body.classList.add('drops-sheet-open');
+      body.setAttribute('role', 'dialog');
+      body.setAttribute('aria-modal', 'true');
+      body.setAttribute('aria-label', 'Stock Watch');
+    } else {
+      if (scrim) scrim.hidden = true;
+      var dropsBodyEl = document.getElementById('drops-body');
+      var dropsSheetOpen = dropsBodyEl && !dropsBodyEl.hidden && window.matchMedia('(max-width: 640px)').matches;
+      if (!dropsSheetOpen) document.body.classList.remove('drops-sheet-open');
+      body.removeAttribute('role');
+      body.removeAttribute('aria-modal');
+      body.removeAttribute('aria-label');
+    }
+  }
+
+  function togglePanel() {
+    var expanded = body.hidden;
+    setRestocksOpen(expanded);
+  }
+
+  function closeDropsPanel() {
+    var dropsBody = document.getElementById('drops-body');
+    var dropsToggle = document.getElementById('drops-toggle');
+    if (dropsBody && !dropsBody.hidden && dropsToggle) {
+      dropsToggle.click();
+    }
+  }
+
+  function scrollToHashSoon() {
+    if (!location.hash || location.hash.length < 2) return;
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = location.hash.slice(1); }
+    var parts = id.split('/');
+    var shopId = parts[0];
+    var makerKey = parts[1] || '';
+    setTimeout(function () {
+      var el = document.getElementById(shopId);
+      if (el && el.classList.contains('restock-shop')) {
+        var details = el.querySelector('details.restock-line-details');
+        if (details) details.open = true;
+        if (makerKey) {
+          var mgs = el.querySelectorAll('details.sw-maker-group');
+          for (var i = 0; i < mgs.length; i++) {
+            if (mgs[i].getAttribute('data-key') === shopId + '/' + makerKey) mgs[i].open = true;
+          }
+        }
+        el.scrollIntoView({ block: 'start' });
+      }
+    }, 0);
+  }
+
+  // Stock Watch tabs: Latest | In stock N | Stats. Latest and In stock switch the visible section.
+  var swTab = 'latest';
+  function setTab(tab, updateHash) {
+    if (!swFeed || !swStock || !document.getElementById('sw-tabs')) return;
+    swTab = tab === 'in-stock' ? 'in-stock' : 'latest';
+    var latest = document.getElementById('latest');
+    var stock = document.getElementById('in-stock');
+    var drops = document.getElementById('drops');
+    var searching = queryTokens().length > 0;
+    // While searching, show both lists so search still covers everything.
+    if (latest) latest.hidden = !searching && swTab !== 'latest';
+    if (stock) stock.hidden = !searching && swTab !== 'in-stock';
+    if (drops) drops.classList.toggle('sw-tab-hidden', !searching && swTab !== 'latest');
+    var tabs = document.querySelectorAll('[data-sw-tab]');
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].getAttribute('data-sw-tab') === swTab) tabs[i].setAttribute('aria-current', 'page');
+      else tabs[i].removeAttribute('aria-current');
+    }
+    if (updateHash) {
+      try { history.replaceState(null, '', swTab === 'in-stock' ? '#in-stock' : location.pathname + location.search); } catch (e) {}
+    }
+  }
+  function tabFromHash() {
+    var h = (location.hash || '').slice(1);
+    if (h === 'in-stock') return 'in-stock';
+    if (!h || h === 'latest' || h === 'landed' || h === 'sold' || h === 'drops') return 'latest';
+    var el = document.getElementById(h.split('/')[0]);
+    return el && el.classList.contains('restock-shop') ? 'in-stock' : null;
+  }
+
+  // The Expand all / Collapse all button reads "Collapse all" only when every group in the stock list is open.
+  function updateToggleAllLabel() {
+    var btn = document.getElementById('sw-toggle-all');
+    if (!btn || !swStock) return;
+    var all = swStock.querySelectorAll('details');
+    var anyClosed = false;
+    for (var i = 0; i < all.length; i++) if (!all[i].open) anyClosed = true;
+    btn.textContent = (all.length && !anyClosed) ? 'Collapse all' : 'Expand all';
+  }
+
+  function renderPageMode(groups) {
+    var favs = readFavorites();
+    var hasFavs = favs.length > 0;
+
+    // Favorites toggle button
+    var favToggle = document.getElementById('sw-fav-toggle');
+    if (favToggle) {
+      if (!hasFavs) {
+        favToggle.hidden = true;
+      } else {
+        favToggle.hidden = false;
+        favToggle.textContent = '\u2605 Favorites (' + favs.length + ')';
+        favToggle.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
+      }
+    }
+
+    // Apply favorites filter
+    var landed = byFav(groups.landed);
+    var sold = byFav(groups.sold);
+
+    // Search filter for the landed and sold feeds (text: title + maker name + shop label)
+    var tokens = queryTokens();
+    if (tokens.length) {
+      var feedMatch = function (g) {
+        var shop = '';
+        (data && data.watch || []).forEach(function (w) { if (w.id === g.watch_id) shop = w.label || ''; });
+        var mk = makersOf(g);
+        return matchesTokens(g.title + ' ' + (mk ? makerDisplayName(mk) + ' ' + mk : '') + ' ' + shop, tokens);
+      };
+      landed = landed.filter(feedMatch);
+      sold = sold.filter(feedMatch);
+    }
+
+    landed = groupSerialized(landed);
+    sold = groupSerialized(sold);
+
+    // Note
+    var note = earlyNote();
+    if (swNote) {
+      swNote.textContent = note;
+      swNote.hidden = !note;
+    }
+
+    // Merged feed
+    var feed = (feedFilter === 'sold' ? [] : landed).concat(feedFilter === 'new' ? [] : sold);
+    feed.sort(function (a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); });
+    if (swFeed) {
+      if (feed.length > 0) {
+        swFeed.innerHTML = groupedListHtml(feed, SHOW_CAP, { cards: true });
+      } else {
+        var msg;
+        if (tokens.length) {
+          msg = 'No matches in this section.';
+        } else if (favOnly && hasFavs) {
+          msg = 'No activity from your favorite makers in the last 3 days.';
+        } else if (feedFilter === 'sold') {
+          msg = 'No sell-outs in the last 3 days.';
+        } else {
+          msg = 'Nothing new in the last 3 days. Checked every 15 minutes.';
+        }
+        swFeed.innerHTML = '<p class="restocks-empty">' + escapeHtml(msg) + '</p>';
+      }
+    }
+    var dropsSec = document.getElementById('drops');
+    if (dropsSec) dropsSec.classList.toggle('sw-filter-hidden', feedFilter === 'sold');
+
+    // Chip counts
+    var stockCountEl = document.querySelector('[data-sw-count="stock"]');
+
+    // Stock summary per shop
+    if (swStock && data) {
+      var watchList = data.watch || [];
+      var stockNow = data.stock_now || {};
+      var filteredWatchList;
+      if (favOnly && hasFavs) {
+        var favs = readFavorites();
+        var favSet = {};
+        favs.forEach(function (s) { favSet[s] = true; });
+        filteredWatchList = watchList.filter(function (w) {
+          if (w.maker_slug && favSet[w.maker_slug.toLowerCase()]) return true;
+          if (isRetailerRow(w)) {
+            var snap = stockNow[w.id] || {};
+            var items = Array.isArray(snap.items) ? snap.items : [];
+            return items.some(function (item) {
+              return item.maker && favSet[item.maker.toLowerCase()];
+            });
+          }
+          return false;
+        });
+      } else {
+        filteredWatchList = byFav(watchList);
+      }
+      computeSellingFast();
+      var built = buildStockHtml(filteredWatchList, stockNow, hasFavs);
+      if (stockCountEl) stockCountEl.textContent = String(built.models);
+      var searching = tokens.length > 0;
+      if (favOnly && hasFavs && filteredWatchList.length === 0) {
+        swStock.innerHTML = '<p class="restocks-empty">None of your favorite makers are watched yet.</p>';
+      } else if (searching && built.models === 0) {
+        var emptyHtml = '<p class="restocks-empty">No pens match \u201c' + escapeHtml(swState.q) + '\u201d.</p>' +
+          '<p class="sw-empty-actions"><button type="button" class="sw-linkbtn" data-sw-clear>Clear search</button></p>';
+        if (favOnly && hasFavs) emptyHtml += '<p class="restocks-empty">Favorites is on. Turn it off to search all makers.</p>';
+        swStock.innerHTML = emptyHtml;
+      } else {
+        swStock.innerHTML = built.html;
+      }
+      var resultEl = document.getElementById('sw-result');
+      if (resultEl) {
+        var resultText = '';
+        if (searching) {
+          resultText = built.models === 0 ? 'No matches' : built.models + (built.models === 1 ? ' model' : ' models') + ' in ' + built.shops + (built.shops === 1 ? ' shop' : ' shops');
+        }
+        resultEl.textContent = resultText;
+        resultEl.hidden = !resultText;
+      }
+      updateToggleAllLabel();
+      updateFastChip();
+    }
+    renderHeadline(groups.sold);
+    setTab(swTab, false);
+  }
+
+  function renderHomepageMode(groups) {
+    if (!panel || !list) return;
+
+    var favs = readFavorites();
+    var hasFavs = favs.length > 0;
+
+    // Apply favorites filter
+    var landed = byFav(groups.landed);
+    var sold = byFav(groups.sold);
+
+    landed = groupSerialized(landed);
+    sold = groupSerialized(sold);
+
+    // Count badge
+    if (countEl) {
+      if (landed.length > 0) {
+        countEl.textContent = landed.length;
+        countEl.hidden = false;
+      } else {
+        countEl.hidden = true;
+      }
+    }
+
+    // Toggle subtitle
+    if (toggleSub) {
+      toggleSub.textContent = landed.length + ' landed \u00b7 ' + sold.length + ' sold out \u00b7 3d';
+      toggleSub.hidden = false;
+    }
+
+    // Panel body
+    var html = '';
+    var note = earlyNote();
+    if (note) {
+      html += '<p class="restocks-empty">' + escapeHtml(note) + '</p>';
+    }
+
+    // Favorites chip button in sheet
+    if (hasFavs) {
+      html += '<button type="button" class="sw-chip sw-chip-fav" data-sw-fav-sheet aria-pressed="' + (favOnly ? 'true' : 'false') + '">\u2605 Favorites (' + favs.length + ')</button>';
+    }
+
+    html += '<h3 class="drops-group-label">Just landed</h3>';
+    if (landed.length > 0) {
+      html += groupedListHtml(landed, SHEET_LANDED);
+    } else {
+      var msg = favOnly && hasFavs
+        ? 'No activity from your favorite makers in the last 3 days.'
+        : 'Nothing new in the last 3 days. Checked every 15 minutes.';
+      html += '<p class="restocks-empty">' + escapeHtml(msg) + '</p>';
+    }
+
+    html += '<h3 class="drops-group-label">Just sold out</h3>';
+    if (sold.length > 0) {
+      html += groupedListHtml(sold, SHEET_SOLD);
+    } else {
+      var msg = favOnly && hasFavs
+        ? 'No activity from your favorite makers in the last 3 days.'
+        : 'No sell-outs in the last 3 days.';
+      html += '<p class="restocks-empty">' + escapeHtml(msg) + '</p>';
+    }
+
+    html += '<p class="restocks-empty">' + escapeHtml(stockSummary()) + '</p>';
+    html += '<p class="restocks-empty sw-checked" data-sw-checked>Checked every 15 minutes</p>';
+
+    list.innerHTML = html;
+    panel.hidden = false;
+    applyLastChecked();
+  }
+
+  function renderMakerMode(groups) {
+    if (!makerRecent) return;
+    var makerSlug = makerRecent.getAttribute('data-maker');
+    var watchId = makerRecent.getAttribute('data-watch');
+    if (!makerSlug && !watchId) return;
+
+    // Combine landed and sold for this maker, sort by detected_at desc
+    var landedGoneUrls = {};
+    groups.landed.forEach(function (g) {
+      if (g.soldAfter && g.url) landedGoneUrls[g.url] = true;
+    });
+    var soldFiltered = groups.sold.filter(function (g) {
+      if (g.url && landedGoneUrls[g.url]) return false;
+      if (g.batch && g.batchUrls && g.batchUrls.length && g.batchUrls.every(function (u) { return landedGoneUrls[u]; })) return false;
+      return true;
+    });
+    var all = groups.landed.concat(soldFiltered).filter(function (g) {
+      return watchId ? g.watch_id === watchId : makersOf(g) === makerSlug;
+    }).sort(function (a, b) {
+      return Date.parse(b.detected_at) - Date.parse(a.detected_at);
+    });
+
+    all = groupSerialized(all);
+
+    if (all.length > 0) {
+      makerRecent.innerHTML = listHtml(all, SHOW_CAP, { hideMaker: true });
+    } else {
+      makerRecent.innerHTML = '<p class="restocks-empty">No changes in the last 3 days.</p>';
+    }
+  }
+
+  function render() {
+    if (!loaded) return;
+    var groups = recentGroups();
+
+    // Decide mode
+    if (swFeed && swStock && swNote) {
+      renderPageMode(groups);
+    } else if (toggle && isCompact) {
+      renderHomepageMode(groups);
+    } else if (makerRecent) {
+      renderMakerMode(groups);
+    }
+    // If none of the above, we still have data loaded for API (forMaker, etc.)
+  }
+
+  // Pages without the alerts bell (push-ui.js) load restricted retailers themselves.
+  function loadPrivateIfNoBell() {
+    if (document.getElementById('alerts-toggle')) return;
+    var code = '';
+    try { code = localStorage.getItem('machinedpens-push-access-code') || ''; } catch (e) {}
+    if (!code) return;
+    fetch('https://stock-watch-push.machinedpens.workers.dev/private/sources', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+      body: JSON.stringify({ accessCode: code })
+    }).then(function (res) { return res.ok ? res.json() : null; }).then(function (j) {
+      var list = j && Array.isArray(j.sources) ? j.sources : [];
+      if (!list.length) return;
+      window.MPPrivateSources = list;
+      try { window.dispatchEvent(new CustomEvent('mp:private-sources', { detail: list })); } catch (e) {}
+    }).catch(function () {});
+  }
+
+  // Deep link handling for alerts: ?pen=<product url> (single-item / fast alerts, rewritten by sw.js) and #shop hashes.
+  var deepLinkHandled = null;
+  function openAncestors(el) {
+    var d = el && el.parentElement ? el.parentElement.closest('details') : null;
+    while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest('details') : null; }
+  }
+  function handleDeepLink() {
+    if (!swFeed || !swStock) return; // only on Stock Watch page
+    if (!loaded) return;
+    var penUrl = null;
+    try { penUrl = new URLSearchParams(location.search).get('pen'); } catch (e) {}
+    var hash = (location.hash || '').slice(1);
+    var key = (penUrl || '') + '|' + hash;
+    if (deepLinkHandled === key) return;
+    deepLinkHandled = key;
+    if (penUrl && findAndHighlightPen(penUrl)) return;
+    if (hash) {
+      // Shop hashes (#<watch_id> or #<retailer>/<maker>) live in the In stock list, which may be on a hidden tab.
+      var shopEl = document.getElementById(hash.split('/')[0]);
+      if (shopEl && shopEl.classList.contains('restock-shop')) setTab('in-stock', false);
+      scrollToHashSoon();
+      setTimeout(function () { highlightHashTarget(hash); }, 0);
+    }
+  }
+
+  function normPenUrl(u) {
+    try {
+      var h = new URL(u, location.origin).href;
+      return h.charAt(h.length - 1) === '/' ? h.slice(0, -1) : h;
+    } catch (e) { return String(u || ''); }
+  }
+  function findPenCard(container, target) {
+    if (!container) return null;
+    var links = container.querySelectorAll('li.pen-card a[href]');
+    for (var i = 0; i < links.length; i++) {
+      if (normPenUrl(links[i].href) === target) return links[i].closest('li.pen-card');
+    }
+    return null;
+  }
+  function findAndHighlightPen(penUrl) {
+    var target = normPenUrl(penUrl);
+    var card = findPenCard(swFeed, target);
+    if (card) {
+      setTab('latest', false);
+      openAncestors(card);
+      highlightCard(card);
+      return true;
+    }
+    card = findPenCard(swStock, target);
+    if (card) {
+      setTab('in-stock', false);
+      openAncestors(card);
+      highlightCard(card);
+      return true;
+    }
+    return false; // not shown (e.g. hidden by the maker filter, or older than 3 days and sold out)
+  }
+
+  function highlightCard(card) {
+    if (!card) return;
+    card.classList.add('pen-card-alert');
+    try { card.scrollIntoView({ block: 'center' }); } catch (e) { card.scrollIntoView(); }
+    setTimeout(function () { card.classList.remove('pen-card-alert'); }, 4000);
+  }
+
+  function highlightHashTarget(hash) {
+    var parts = hash.split('/');
+    var shopId = parts[0];
+    var makerKey = parts[1] || '';
+    var el = document.getElementById(shopId);
+    if (!el || !el.classList.contains('restock-shop')) return;
+    var target = el;
+    if (makerKey) {
+      var mgs = el.querySelectorAll('details.sw-maker-group');
+      for (var i = 0; i < mgs.length; i++) {
+        if (mgs[i].getAttribute('data-key') === shopId + '/' + makerKey) { target = mgs[i]; break; }
+      }
+    }
+    target.classList.add('sw-alert-flash');
+    setTimeout(function () { target.classList.remove('sw-alert-flash'); }, 4000);
+  }
+
+  // Stale home-screen app: a resumed app window may keep an old page. When it comes back after
+  // 60s+ hidden, fetch the page fresh and reload if it references a newer restocks.js version.
+  var hiddenSince = null;
+  function checkStaleApp(force) {
+    if (location.pathname.indexOf('/stock-watch') !== 0) return;
+    if (document.hidden) { hiddenSince = Date.now(); return; }
+    var wasHiddenLong = hiddenSince && Date.now() - hiddenSince > 60000;
+    hiddenSince = null;
+    if (!force && !wasHiddenLong) return;
+    fetch(location.pathname, { cache: 'no-store' })
+      .then(function (res) { return res.ok ? res.text() : ''; })
+      .then(function (html) {
+        var currentScript = document.querySelector('script[src*="restocks.js"]');
+        var currentVersion = currentScript ? (currentScript.getAttribute('src') || '').match(/[?&]v=([^&]+)/) : null;
+        var newVersion = html.match(/restocks\.js\?v=([^"'\s>]+)/);
+        if (currentVersion && newVersion && currentVersion[1] !== newVersion[1]) location.reload();
+      })
+      .catch(function () {});
+  }
+
+  function init() {
+    loadPrivateIfNoBell();
+    // Determine mode
+    var isPageMode = !!(swFeed && swStock && swNote);
+    var isHomepageMode = !!(toggle && isCompact);
+    var isMakerMode = !!makerRecent;
+
+    // If none of the three modes, we still fetch data for API but don't render UI
+    var needMakers = !isMakerMode;
+
+    var promise = Promise.resolve();
+    if (needMakers) {
+      promise = fetch(MAKERS_URL)
+        .then(function (res) { return res.json(); })
+        .then(function (makersData) {
+          makersMap = buildMakersMap(makersData.makers || []);
+        });
+    }
+
+    promise.then(function () {
+      lastFetchTime = Date.now();
+      initialLoadStarted = true;
+      loadQtyHistory();
+      var filterPromise = Promise.resolve(null);
+      if (window.MakerFilter && location.pathname.indexOf('/stock-watch') === 0) {
+        filterPromise = MakerFilter.load();
+      }
+      return Promise.all([fetch(RESTOCKS_URL), filterPromise]);
+    })
+    .then(function (res) {
+      var filter = res[1];
+      return res[0].json().then(function (restocksData) { return [restocksData, filter, res[0].headers.get('Last-Modified')]; });
+    })
+    .then(function (res) {
+      var restocksData = res[0];
+      var filter = res[1];
+      var lastMod = res[2];
+      if (filter) makerFilter = filter;
+      restocksFileMs = restocksFreshMs(restocksData.updated, lastMod);
+      rawData = restocksData;
+      data = mergePrivate(restocksData);
+      if (makerFilter) data = makerFilter.filterData(data);
+      loaded = true;
+      lastFetchTime = Date.now();
+      if (swFeed && swStock && document.getElementById('sw-tabs')) { swTab = tabFromHash() || 'latest'; setTab(swTab, false); }
+      scrollToHashSoon();
+      render();
+      handleDeepLink();
+    })
+    .catch(function (err) {
+      console.error('Failed to load restocks data:', err);
+    });
+
+    // Last-checked indicator for homepage and page mode
+    if (isHomepageMode || isPageMode) {
+      updateLastCheckedElements();
+      setInterval(updateLastCheckedElements, 60000);
+    }
+
+    if (swFeed && swStock && document.getElementById('sw-tabs')) {
+      swTab = tabFromHash() || 'latest';
+      var tabsNav = document.getElementById('sw-tabs');
+      if (tabsNav) tabsNav.addEventListener('click', function (e) {
+        var t = e.target.closest && e.target.closest('[data-sw-tab]');
+        if (!t) return;
+        e.preventDefault();
+        setTab(t.getAttribute('data-sw-tab'), true);
+      });
+      var dropsLine = document.querySelector('#sw-drops-none a');
+      if (dropsLine) dropsLine.addEventListener('click', function () { setTab('latest', false); });
+      window.addEventListener('hashchange', function () {
+        var t = tabFromHash();
+        if (t) setTab(t, false);
+        scrollToHashSoon();
+        handleDeepLink();
+      });
+      setTab(swTab, false);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      checkAndRefresh();
+      checkStaleApp();
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { checkAndRefresh(); checkStaleApp(true); } });
+    setInterval(checkAndRefresh, PERIODIC_MS);
+
+    // Service Worker message listener for push notification deep links
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.addEventListener('message', function (event) {
+        if (!event.data || event.data.type !== 'sw-open-alert' || !event.data.url) return;
+        try {
+          var url = new URL(event.data.url, location.origin);
+          if (url.origin === location.origin) {
+            location.replace(event.data.url);
+          }
+        } catch (e) {}
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var target = e.target.closest('[data-sw-checked]');
+      if (target) { mpTrack('stock-refresh', 'Tap to refresh'); fetchStockData(true); }
+      var refreshBtn = e.target.closest('[data-sw-refresh]');
+      if (refreshBtn) { mpTrack('stock-refresh', 'Refresh button'); fetchStockData(true); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!e.target.closest) return;
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-sw-checked]')) {
+        e.preventDefault(); mpTrack('stock-refresh', 'Tap to refresh'); fetchStockData(true);
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var fb = e.target.closest('[data-sw-filter]');
+      if (fb) {
+        feedFilter = fb.getAttribute('data-sw-filter');
+        var chips = document.querySelectorAll('[data-sw-filter]');
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].setAttribute('aria-pressed', chips[i] === fb ? 'true' : 'false');
+        }
+        render();
+      }
+    });
+    function onOutClick(e) {
+      if (!e.target || !e.target.closest) return;
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      var a = e.target.closest('a.restock-link[data-shop], a.sw-name[data-shop]');
+      if (!a) return;
+      var product = a.getAttribute('data-product') || a.textContent || '';
+      if (/^private-/.test(a.getAttribute('data-shop') || '')) return; // restricted retailers are never sent to analytics
+      mpTrack('out/' + (a.getAttribute('data-shop') || 'unknown') + '/' + mpSlug(product), product.trim());
+    }
+    document.addEventListener('click', onOutClick);
+    document.addEventListener('auxclick', onOutClick);
+
+    // Favorites toggle handler (page mode)
+    var favToggle = document.getElementById('sw-fav-toggle');
+    if (favToggle) {
+      favToggle.addEventListener('click', function () {
+        favOnly = !favOnly;
+        mpTrack(favOnly ? 'stock-fav/on' : 'stock-fav/off', 'Stock Watch favorites');
+        render();
+      });
+    }
+
+    // Stock Watch revamp: search, sort, expand/collapse all (page mode only)
+    if (isPageMode) {
+      var qEl = document.getElementById('sw-q');
+      var sortEl = document.getElementById('sw-sort');
+      var allBtn = document.getElementById('sw-toggle-all');
+      try {
+        var savedSort = sessionStorage.getItem(SORT_KEY);
+        if (savedSort && sortEl && sortEl.querySelector('option[value="' + savedSort + '"]')) swState.sort = savedSort;
+      } catch (e) {}
+      if (sortEl) {
+        sortEl.value = swState.sort;
+        sortEl.addEventListener('change', function () {
+          swState.sort = sortEl.value;
+          try { sessionStorage.setItem(SORT_KEY, swState.sort); } catch (e) {}
+          render();
+        });
+      }
+      if (qEl) {
+        var qTimer = null;
+        var qTrackTimer = null;
+        qEl.addEventListener('input', function () {
+          clearTimeout(qTimer);
+          qTimer = setTimeout(function () {
+            swState.q = qEl.value;
+            render();
+          }, 150);
+          clearTimeout(qTrackTimer);
+          qTrackTimer = setTimeout(function () {
+            if (qEl.value.trim()) mpTrack('stock-search', 'Stock Watch search');
+          }, 1000);
+        });
+      }
+      if (allBtn) {
+        allBtn.addEventListener('click', function () {
+          var all = swStock.querySelectorAll('details');
+          var anyClosed = false;
+          for (var i = 0; i < all.length; i++) if (!all[i].open) anyClosed = true;
+          if (swTab !== 'in-stock' && !queryTokens().length) { setTab('in-stock', true); anyClosed = true; }
+          for (var j = 0; j < all.length; j++) all[j].open = anyClosed;
+          updateToggleAllLabel();
+        });
+      }
+      // Remember manual open/closed choices (only while no search is active); a search auto-opens matches and is undone when cleared.
+      swStock.addEventListener('toggle', function (e) {
+        var t = e.target;
+        updateToggleAllLabel();
+        if (swState.q) return;
+        var key = t && t.getAttribute ? t.getAttribute('data-key') : null;
+        if (key) openState[key] = t.open;
+      }, true);
+      swStock.addEventListener('click', function (e) {
+        var clr = e.target.closest ? e.target.closest('[data-sw-clear]') : null;
+        if (!clr) return;
+        swState.q = '';
+        if (qEl) { qEl.value = ''; qEl.focus(); }
+        render();
+      });
+    }
+
+    // Homepage mode event listeners
+    if (isHomepageMode) {
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          if (body.hidden) closeDropsPanel();
+          togglePanel();
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () { setRestocksOpen(false); });
+      }
+      if (scrim) {
+        scrim.addEventListener('click', function () { setRestocksOpen(false); });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !body.hidden) {
+          var isPhone = window.matchMedia('(max-width: 640px)').matches;
+          if (isPhone) setRestocksOpen(false);
+        }
+      });
+      // Favorites chip in sheet (event delegation)
+      if (list) {
+        list.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-sw-fav-sheet]');
+          if (btn) {
+            favOnly = !favOnly;
+            mpTrack(favOnly ? 'stock-fav/on' : 'stock-fav/off', 'Stock Watch favorites');
+            render();
+          }
+        });
+      }
+    } else if (body) {
+      body.hidden = false;
+    }
+  }
+
+  // API for map page (and others)
+  function forMaker(slug) {
+    if (!loaded) return [];
+    var groups = recentGroups();
+    return groups.landed
+      .filter(function (g) { return g.maker_slug === slug && !g.soldAfter; })
+      .map(function (g) {
+        return {
+          product_name: g.title,
+          detected_at: g.detected_at,
+          price: g.price,
+          kind: g.kind // 'new' or 'back'
+        };
+      });
+  }
+
+  function watching(slug) {
+    if (!data || !data.watch) return false;
+    return data.watch.some(function (w) { return w.maker_slug === slug; });
+  }
+
+  function addCardLine(meta, m) {
+    var items = forMaker(m.slug);
+    var p = document.createElement('p');
+    p.className = 'drop';
+
+    var k = document.createElement('span');
+    k.className = 'k';
+    k.textContent = 'Stock';
+    p.appendChild(k);
+
+    p.appendChild(document.createTextNode(' '));
+
+    var v = document.createElement('span');
+    v.className = 'v';
+
+    if (items.length > 0) {
+      var item = items[0];
+      var dropName = document.createElement('span');
+      dropName.className = 'drop-name';
+      dropName.textContent = item.product_name;
+      v.appendChild(dropName);
+
+      var dropSub = document.createElement('span');
+      dropSub.className = 'drop-sub';
+      var timeAgoStr = timeAgo(new Date(Date.parse(item.detected_at)));
+      var priceStr = priceText(item.price) ? ' \u00b7 ' + priceText(item.price) : '';
+      var verb = item.kind === 'new' ? 'New ' : 'Back in stock ';
+      dropSub.textContent = verb + timeAgoStr + priceStr;
+      v.appendChild(dropSub);
+    } else if (watching(m.slug)) {
+      var dropSub = document.createElement('span');
+      dropSub.className = 'drop-sub';
+      dropSub.textContent = 'Watching this shop for stock changes';
+      v.appendChild(dropSub);
+    } else {
+      return;
+    }
+
+    p.appendChild(v);
+    meta.appendChild(p);
+  }
+
+  window.MPRestocks = {
+    forMaker: forMaker,
+    watching: watching,
+    addCardLine: addCardLine
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();

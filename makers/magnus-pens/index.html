@@ -46,7 +46,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261204f"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261209b"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -269,13 +269,32 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="../../style.css?v=20261204f">
+  <link rel="stylesheet" href="../../style.css?v=20261209b">
+<link rel="stylesheet" href="/restocks.css?v=20261215k">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header maker-header">
     <div class="header-row">
       <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <div class="header-actions">
+      <a class="theme-toggle header-sw-link nav-new" id="stock-watch-bell" href="/stock-watch/" aria-label="Stock Watch" title="Stock Watch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8.5a6 6 0 0 1 12 0c0 4 1.2 5.6 2 6.5H4c.8-.9 2-2.5 2-6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <script>
+      (function () {
+        var bell = document.getElementById("stock-watch-bell"), KEY = "mp-stockwatch-bell-seen";
+        if (!bell) return;
+        try { if (localStorage.getItem(KEY) === "1") bell.classList.add("nav-new--seen"); } catch (e) {}
+        bell.addEventListener("click", function () {
+          bell.classList.add("nav-new--seen");
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        });
+      })();
+      </script>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -301,6 +320,7 @@
         </button>
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
       </div>
+      </div>
     </div>
     <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
   </header>
@@ -310,11 +330,62 @@
     <h1 class="maker-name">Magnus Pens</h1>
     <p class="maker-loc">Mount Maunganui, Bay of Plenty</p>
 
-    <section class="maker-section maker-drops" aria-labelledby="drops-h">
-      <h2 class="maker-kicker" id="drops-h">Drops</h2>
-      <p class="maker-empty">No drops announced right now. When Magnus Pens announces one, it shows up here and on the map.</p>
-    </section>
     
+    
+    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-summary">In stock: Magnus Pens shop 27 · <a href="/retailers/urbanedc/">Urban EDC</a> 4 · <a href="/retailers/penchetta/">Penchetta</a> 2</p>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="magnus-pens"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now at Magnus Pens (27)</summary>
+      <ul class="maker-stock-list">
+        <li><a href="https://magnuspens.com/products/clickshift™-skelly-1000-custom-titanium-pen-matte" rel="noopener">Clickshift™ &quot;Skelly 1000&quot; - Custom Titanium Pen (Matte)</a> <span class="mute">· $377</span> <span class="sw-qty">83 left</span> <span class="sw-hist">started at 84 on Dec 16 (2d ago)</span></li>
+        <li><a href="https://magnuspens.com/products/clickshift™-skelly-dragon-custom-titanium-pen-matte-1" rel="noopener">Clickshift™ &quot;Skelly Dragon&quot; - Custom Titanium Pen (Matte)</a> <span class="mute">· $377</span> <span class="sw-qty">86 left</span> <span class="sw-hist">started at 87 on Dec 16 (2d ago)</span></li>
+        <li><a href="https://magnuspens.com/products/clickshift™-skelly-helix-custom-titanium-pen-matte" rel="noopener">Clickshift™ &quot;Skelly Helix&quot; - Custom Titanium Pen (Matte)</a> <span class="mute">· $377</span> <span class="sw-qty">91 left</span></li>
+        <li><a href="https://magnuspens.com/products/clickshift™-skelly-hex-custom-titanium-pen-matte" rel="noopener">Clickshift™ &quot;Skelly Hex&quot; - Custom Titanium Pen (Matte)</a> <span class="mute">· $377</span> <span class="sw-qty">85 left</span></li>
+        <li><a href="https://magnuspens.com/products/pl-777-l-clickshift™-viking" rel="noopener">PL-712-W: &quot;Clickshift™ &quot;Viking&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-778-l-clickshift™-viking" rel="noopener">PL-713-W: &quot;Clickshift™ &quot;Viking&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-7185-l-bolty-box" rel="noopener">PL-720-W: Bolty &quot;Box&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-790-l-clickshift™-silencer" rel="noopener">PL-724-W: Clickshift™ &quot;Silencer&quot;</a> <span class="mute">· $347</span></li>
+        <li><a href="https://magnuspens.com/products/pl-791-l-clickshift™-suppressor" rel="noopener">PL-725-W: Clickshift™ &quot;Suppressor&quot;</a> <span class="mute">· $347</span></li>
+        <li><a href="https://magnuspens.com/products/pl-739-w-clickshift™-shard" rel="noopener">PL-739-W : Clickshift™ &quot;Shard&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-740-w-clickshift™-shard" rel="noopener">PL-740-W : Clickshift™ &quot;Shard&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-742-w-clickshift™-shard" rel="noopener">PL-742-W : Clickshift™ &quot;Shard&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-743-w-clickshift™-double-hex" rel="noopener">PL-743-W :  Clickshift™ &quot;Double Hex&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-753-w-clickshift™-shard" rel="noopener">PL-753-W : Clickshift™ &quot;Shard&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-755-v-clickshift™-small-frag" rel="noopener">PL-755-V:  Clickshift™ &quot;Small Frag&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-760-x-clickshift™-suppressor" rel="noopener">PL-760-X: Clickshift™ &quot;Suppressor&quot;</a> <span class="mute">· $347</span></li>
+        <li><a href="https://magnuspens.com/products/pl-762-x-clickshift™-suppressor" rel="noopener">PL-762-X: Clickshift™ &quot;Suppressor&quot;</a> <span class="mute">· $347</span></li>
+        <li><a href="https://magnuspens.com/products/pl-767-x-clickshift™-golf-ball" rel="noopener">PL-767-X: Clickshift™ &quot;Golf Ball&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-777-w-clickshift™-viking" rel="noopener">PL-777-W: Clickshift™ &quot;Viking&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-778-w-clickshift™-double-hex" rel="noopener">PL-778-W :  Clickshift™ &quot;Double Hex&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-786-w-bolty-grip-fine-golf" rel="noopener">PL-786-W: Bolty - Grip &quot;Fine Golf&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-788-w-bolty-grip-fine-golf" rel="noopener">PL-788-W: Bolty - Grip &quot;Fine Golf&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-789-w-bolty-grip-fine-golf" rel="noopener">PL-789-W: Bolty - Grip &quot;Fine Golf&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-791-w-bolty™-smooth" rel="noopener">PL-791-W: Bolty™ - Grip - &quot;Smooth&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-792-w-bolty™-smooth" rel="noopener">PL-792-W: Bolty™ - Grip - &quot;Smooth&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-793-w-bolty™-smooth" rel="noopener">PL-793-W: Bolty™ - Grip - &quot;Smooth&quot;</a> <span class="mute">· $247</span></li>
+        <li><a href="https://magnuspens.com/products/pl-796-w-bolty-grip-fine-golf" rel="noopener">PL-796-W: Bolty - Grip &quot;Fine Golf&quot;</a> <span class="mute">· $247</span></li>
+      </ul>
+      </details>
+<details class="maker-stock-details maker-retailer-stock">
+        <summary>In stock now at retailers (6)</summary>
+        <h3 class="maker-retailer-name"><a href="/retailers/urbanedc/">Urban EDC</a> · 4 · $249–$299</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha" rel="noopener">Drop Date (12/23): URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™</a> <span class="mute">· $249</span></li>
+          <li><a href="https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-blue-ti-chaos-seigaiha" rel="noopener">Drop Date (12/30): URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Blue Ti Chaos Seigaiha™</a> <span class="mute">· $279</span></li>
+          <li><a href="https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-full-dark-matter-titanium-w-chaos-seigaiha" rel="noopener">URBAN x Magnus Titanium ClickShift™ Pen - Full Dark Matter Titanium w/ Chaos Seigaiha™ (Limited Edition)</a> <span class="mute">· $299</span></li>
+          <li><a href="https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-rainbow-ti-chaos-seigaiha" rel="noopener">URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Rainbow Ti Chaos Seigaiha™</a> <span class="mute">· $279</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/penchetta/">Penchetta</a> · 2 · $349</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.penchetta.com/products/magnus-clickshift-titanium-small-worm-ballpoint-pen" rel="noopener">ClickShift Titanium &quot;Small Worm&quot; Ballpoint Pen</a> <span class="mute">· $349</span></li>
+          <li><a href="https://www.penchetta.com/products/magnus-clickshift-titanium-tumbled-ice-blue-grip-small-frag-ballpoint-pen" rel="noopener">ClickShift Titanium Tumbled Ice Blue Grip &quot;Small Frag&quot; Ballpoint Pen</a> <span class="mute">· $349</span></li>
+        </ul>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#magnus-pens">See all stock activity →</a></p>
+    </section>
 
     <section class="maker-section" aria-labelledby="about-h">
       <h2 class="maker-kicker" id="about-h">About</h2>
@@ -334,8 +405,20 @@
   </main>
 
   <footer class="site-footer maker-foot">
-    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   
+  <script src="/restocks.js?v=20261215k" defer></script>
+  <script src="/track.js?v=20261214e" defer></script>
+  <script>
+    (function () {
+      if (/[?&]still=1\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>

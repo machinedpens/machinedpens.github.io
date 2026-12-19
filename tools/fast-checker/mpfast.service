@@ -1,0 +1,21 @@
+[Unit]
+Description=Machined Pens Stock Watch fast checker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=mpfast
+Group=mpfast
+WorkingDirectory=/opt/mpfast
+ExecStart=/opt/mpfast/node/bin/node /opt/mpfast/checker.mjs
+Restart=always
+RestartSec=60
+StateDirectory=mpfast
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/mpfast
+
+[Install]
+WantedBy=multi-user.target

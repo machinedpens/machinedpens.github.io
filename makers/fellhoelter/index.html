@@ -46,7 +46,7 @@
         { id: "notebook", label: "Notebook", fun: true,
           light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
           dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
-        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261204f"],
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["/vendor/fraunces-latin-600-normal.woff2?v=20261209b"],
           light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
           dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
       ];
@@ -269,13 +269,32 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="../../style.css?v=20261204f">
+  <link rel="stylesheet" href="../../style.css?v=20261209b">
+<link rel="stylesheet" href="/restocks.css?v=20261215k">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header maker-header">
     <div class="header-row">
       <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+      <div class="header-actions">
+      <a class="theme-toggle header-sw-link nav-new" id="stock-watch-bell" href="/stock-watch/" aria-label="Stock Watch" title="Stock Watch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8.5a6 6 0 0 1 12 0c0 4 1.2 5.6 2 6.5H4c.8-.9 2-2.5 2-6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <script>
+      (function () {
+        var bell = document.getElementById("stock-watch-bell"), KEY = "mp-stockwatch-bell-seen";
+        if (!bell) return;
+        try { if (localStorage.getItem(KEY) === "1") bell.classList.add("nav-new--seen"); } catch (e) {}
+        bell.addEventListener("click", function () {
+          bell.classList.add("nav-new--seen");
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        });
+      })();
+      </script>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -301,6 +320,7 @@
         </button>
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
       </div>
+      </div>
     </div>
     <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
   </header>
@@ -310,11 +330,292 @@
     <h1 class="maker-name">Fellhoelter</h1>
     <p class="maker-loc">Lake Havasu City, AZ</p>
 
-    <section class="maker-section maker-drops" aria-labelledby="drops-h">
-      <h2 class="maker-kicker" id="drops-h">Drops</h2>
-      <p class="maker-empty">No drops announced right now. When Fellhoelter announces one, it shows up here and on the map.</p>
-    </section>
     
+    
+    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+      <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
+      <p class="maker-stock-summary">In stock: Fellhoelter shop 2 · <a href="/retailers/monkey-edge/">Monkey Edge</a> 81 · <a href="/retailers/knifejoy/">KnifeJoy</a> 39 · <a href="/retailers/dlttrading/">DLT Trading</a> 36 · +5 more</p>
+      <p class="maker-stock-label">Recent (3 days)</p>
+      <div id="maker-stock-recent" data-maker="fellhoelter"><p class="restocks-empty">Checking recent changes…</p></div>
+      <details class="maker-stock-details">
+        <summary>In stock now at Fellhoelter (2)</summary>
+      <ul class="maker-stock-list">
+        <li><a href="https://fellhoelter.com/products/side-effects" rel="noopener">Side Effects</a> <span class="mute">· 4 options · $35–$120</span></li>
+        <li><a href="https://fellhoelter.com/products/fellhoelter-tibolt-pen-standard" rel="noopener">TiBolt Pen the &quot;Original Bolt Action Pen&quot;</a> <span class="mute">· $175</span></li>
+      </ul>
+      </details>
+<details class="maker-stock-details maker-retailer-stock">
+        <summary>In stock now at retailers (243)</summary>
+        <h3 class="maker-retailer-name"><a href="/retailers/monkey-edge/">Monkey Edge</a> · 81 · $180–$3199</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-brass-tumbled-wilson/" rel="noopener">TiBolt G2 Pen - Brass Tumbled Wilson</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-damasteel-spiral-fluted-w-fap-cap-cptn-axel-collab/" rel="noopener">TiBolt G2 Pen - Damasteel Spiral Fluted w/FAP Cap - Cptn Axel Collab</a> <span class="mute">· $2699</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-superconductor-dragon-w-damasteel-bolt-cptn-axel-collab/" rel="noopener">TiBolt G2 Pen - Superconductor Dragon w/Damasteel Bolt - Cptn Axel Collab</a> <span class="mute">· $3199</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-spiral-engraved/" rel="noopener">TiBolt G2 Pen - Titanium Spiral Engraved</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-anarchy/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled Anarchy</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-baby-dragon/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled Baby Dragon</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-celtic/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled Celtic</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-circles/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled Circles</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-dots/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled Dots</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-dragon/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled Dragon</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-iso/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled ISO</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-spiral-fluted/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled Spiral Fluted</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-straight-fluted/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled Straight Fluted</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-warthog/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled Warthog</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-wilson/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled Wilson</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-black-g10-w-drip-tip/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled/Black G10 w/Drip Tip</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-carbon-fiber-w-drip-tip/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-od-green-g10-w-drip-tip/" rel="noopener">TiBolt G2 Pen - Titanium Tumbled/OD Green G10 w/Drip Tip</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tuxedo-baby-dragon-cptn-axel-collab/" rel="noopener">TiBolt G2 Pen - Titanium Tuxedo Baby Dragon - Cptn Axel Collab</a> <span class="mute">· $325</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-tumbled-dots/" rel="noopener">TiBolt G2 Pen - Titanium Two Tone Tumbled Dots</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-two-tone-wilson/" rel="noopener">TiBolt G2 Pen - Titanium Two Tone Wilson</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-g2-pen-zirconium-kryptek-w-damasteel-bolt-cptn-axel-collab/" rel="noopener">TiBolt G2 Pen - Zirconium Kryptek w/Damasteel Bolt - Cptn Axel Collab</a> <span class="mute">· $1399</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-anarchy-kw0257/" rel="noopener">TiBolt Pen - Titanium Tumbled Anarchy (KW0257)</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-baby-dragon/" rel="noopener">TiBolt Pen - Titanium Tumbled Baby Dragon</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-bamboo/" rel="noopener">TiBolt Pen - Titanium Tumbled Bamboo</a> <span class="mute">· $230</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-brewbolt/" rel="noopener">TiBolt Pen - Titanium Tumbled BrewBolt</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-broken-heart/" rel="noopener">TiBolt Pen - Titanium Tumbled Broken Heart</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-celtic/" rel="noopener">TiBolt Pen - Titanium Tumbled Celtic</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-iso/" rel="noopener">TiBolt Pen - Titanium Tumbled ISO</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-marine/" rel="noopener">TiBolt Pen - Titanium Tumbled Marine</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-sine-wave/" rel="noopener">TiBolt Pen - Titanium Tumbled Sine Wave</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-spiral-engraved/" rel="noopener">TiBolt Pen - Titanium Tumbled Spiral Engraved</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-spiral-fluted/" rel="noopener">TiBolt Pen - Titanium Tumbled Spiral Fluted</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-stars/" rel="noopener">TiBolt Pen - Titanium Tumbled Stars</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-straight-fluted/" rel="noopener">TiBolt Pen - Titanium Tumbled Straight Fluted</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-straight-fluted-left-handed/" rel="noopener">TiBolt Pen - Titanium Tumbled Straight Fluted - Left Handed</a> <span class="mute">· $230</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-wilson/" rel="noopener">TiBolt Pen - Titanium Tumbled Wilson</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-black-g10-w-drip-tip/" rel="noopener">TiBolt Pen - Titanium Tumbled/Black G10 w/Drip Tip</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-carbon-fiber-w-drip-tip/" rel="noopener">TiBolt Pen - Titanium Tumbled/Carbon Fiber w/Drip Tip</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-od-green-g10-w-drip-tip/" rel="noopener">TiBolt Pen - Titanium Tumbled/OD Green G10 w/Drip Tip</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tuxedo-brewbolt-cptn-axel-collab/" rel="noopener">TiBolt Pen - Titanium Tuxedo BrewBolt Cptn Axel Collab</a> <span class="mute">· $325</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-brewbolt/" rel="noopener">TiBolt Pen - Titanium Two Tone BrewBolt</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-iso/" rel="noopener">TiBolt Pen - Titanium Two Tone ISO</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-stars-kw0985/" rel="noopener">TiBolt Pen - Titanium Two Tone Stars (KW0985)</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-two-tone-tumbled-diamonds/" rel="noopener">TiBolt Pen - Titanium Two Tone Tumbled Diamonds</a> <span class="mute">· $230</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-g2-pen-damasteel-straight-fluted-w-zirc-fap-cap/" rel="noopener">TiCkler G2 Pen - Damasteel Straight Fluted w/Zirc Fap Cap</a> <span class="mute">· $1999</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-marsh-logo-engraved/" rel="noopener">TiCkler G2 Pen - Titanium Tumbled Marsh Logo Engraved</a> <span class="mute">· $400</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-monkey-edge-frag-pattern/" rel="noopener">TiCkler G2 Pen - Titanium Tumbled Monkey Edge FRAG Pattern</a> <span class="mute">· $350</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-straight-fluted/" rel="noopener">TiCkler G2 Pen - Titanium Tumbled Straight Fluted</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-damasteel-straight-fluted-w-zirc-tip-mech-cptn-axel-collab/" rel="noopener">TiCkler Pen - Damasteel Straight Fluted w/Zirc Tip + Mech Cptn Axel Collab</a> <span class="mute">· $1999</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-deluxe-flag-cptn-axel-collab/" rel="noopener">TiCkler Pen - Titanium Deluxe Flag - Cptn Axel Collab</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-standard-flag-cptn-axel-collab/" rel="noopener">TiCkler Pen - Titanium Standard Flag - Cptn Axel Collab</a> <span class="mute">· $375</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-baby-dragon/" rel="noopener">TiCkler Pen V1 - Titanium Tumbled Baby Dragon</a> <span class="mute">· $350</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-celtic/" rel="noopener">TiCkler Pen V1 - Titanium Tumbled Celtic</a> <span class="mute">· $350</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-deluxe/" rel="noopener">TiCkler Pen V1 - Titanium Tumbled Deluxe</a> <span class="mute">· $275</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-spiral-fluted-mya6/" rel="noopener">TiCkler Pen V1 - Titanium Tumbled Spiral Fluted</a> <span class="mute">· $350</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-titanium-tumbled-straight-fluted-e5wp/" rel="noopener">TiCkler Pen V1 - Titanium Tumbled Straight Fluted</a> <span class="mute">· $350</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tickler-pen-v1-titanium-tumbled-w-rings/" rel="noopener">TiCkler Pen V1 - Titanium Tumbled w/Rings</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-brass-baby-dragon/" rel="noopener">TiNyBolt - Brass Baby Dragon</a> <span class="mute">· $240</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-brass-topo-w-18k-tip-cap-cptn-axel-collab/" rel="noopener">TiNyBolt - Brass Topo w/18K Tip + Cap - Cptn Axel Collab</a> <span class="mute">· $1085</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-brass-tumbled-celtic/" rel="noopener">TiNyBolt - Brass Tumbled Celtic</a> <span class="mute">· $240</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-brass-tumbled-celtic-w-rings/" rel="noopener">TiNyBolt - Brass Tumbled Celtic w/Rings</a> <span class="mute">· $240</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-brass-wwiii/" rel="noopener">TiNyBolt - Brass WWIII</a> <span class="mute">· $240</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-brass-deluxe/" rel="noopener">TiNyBolt Pen - Brass Deluxe</a> <span class="mute">· $180</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-brass-standard/" rel="noopener">TiNyBolt Pen - Brass Standard</a> <span class="mute">· $180</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-baby-dragon/" rel="noopener">TiNyBolt Pen - Copper Tumbled Baby Dragon</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-deluxe-kw0719-mb1018/" rel="noopener">TiNyBolt Pen - Copper Tumbled Deluxe (KW0719-MB1018)</a> <span class="mute">· $200</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tumbled-straight-fluted/" rel="noopener">TiNyBolt Pen - Copper Tumbled Straight Fluted</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-tuxedo-wwiii-cptn-axel-collab/" rel="noopener">TiNyBolt Pen - Copper Tuxedo WWIII Cptn Axel Collab</a> <span class="mute">· $360</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-wwiii/" rel="noopener">TiNyBolt Pen - Copper WWIII</a> <span class="mute">· $260</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-anarchy/" rel="noopener">TiNyBolt Pen - Titanium Tumbled Anarchy</a> <span class="mute">· $210</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-baby-dragon/" rel="noopener">TiNyBolt Pen - Titanium Tumbled Baby Dragon</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-iso/" rel="noopener">TiNyBolt Pen - Titanium Tumbled ISO</a> <span class="mute">· $210</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-pentagram/" rel="noopener">TiNyBolt Pen - Titanium Tumbled Pentagram</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-spiral-fluted/" rel="noopener">TiNyBolt Pen - Titanium Tumbled Spiral Fluted</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-straight-fluted/" rel="noopener">TiNyBolt Pen - Titanium Tumbled Straight Fluted</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-tumbled-wilson/" rel="noopener">TiNyBolt Pen - Titanium Tumbled Wilson</a> <span class="mute">· $220</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-two-tone-tumbled-iso/" rel="noopener">TiNyBolt Pen - Titanium Two Tone Tumbled ISO</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-titanium-two-tone-tumbled-straight-fluted/" rel="noopener">TiNyBolt Pen - Titanium Two Tone Tumbled Straight Fluted</a> <span class="mute">· $250</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-anarchy-w-rings/" rel="noopener">TiNyBolt Pen - Zirconium Anarchy w/Rings</a> <span class="mute">· $520</span></li>
+          <li><a href="https://monkeyedge.com/fellhoelter-tinybolt-pen-zirconium-pentagram-w-rings/" rel="noopener">TiNyBolt Pen - Zirconium Pentagram w/Rings</a> <span class="mute">· $520</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/knifejoy/">KnifeJoy</a> · 39 · $40–$520</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-2-tone-anarchy-engraved-titanium-pen" rel="noopener">Tibolt 2 Tone Anarchy Engraved Titanium Pen</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-2-tone-iso-engraved-titanium-pen" rel="noopener">Tibolt 2 Tone ISO Engraved Titanium Pen</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-2-tone-pentagram-engraved-titanium-pen" rel="noopener">Tibolt 2 Tone Pentagram Engraved Titanium Pen</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-anarchy-full-engraved-titanium-pen" rel="noopener">Tibolt Anarchy Full Engraved Titanium Pen</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-butt-cap-copper-star-of-david" rel="noopener">TiBolt Butt Cap Copper Star of David</a> <span class="mute">· $40</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-butt-cap-titanium-wilson" rel="noopener">TiBolt Butt Cap Titanium Wilson</a> <span class="mute">· $40</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-butt-cap-zirconium-star-of-david" rel="noopener">TiBolt Butt Cap Zirconium Star of David</a> <span class="mute">· $75</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-full-deluxe-standard-titanium-pen" rel="noopener">TiBolt Full Deluxe Standard Titanium Pen</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-full-engraved-iso-titanium-pen" rel="noopener">TiBolt Full Engraved ISO Titanium Pen</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-full-engraved-strait-fluted-pen" rel="noopener">Tibolt Full Engraved Straight Fluted Pen</a> <span class="mute">· $200</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-black-g10-inlay-pen" rel="noopener">TiBolt Full Size Black G10 Inlay Pen</a> <span class="mute">· $224.95</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-diamond-engraved-acid-washed-titanium-pen" rel="noopener">Tibolt Full Size Diamond Engraved Acid Washed Titanium Pen</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-engraved-circles-tumbled-pen" rel="noopener">Tibolt Full Size Engraved Circles Tumbled Pen</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-spiro-engraved-titanium-pen" rel="noopener">Tibolt Full Size Sine Waves Engraved Titanium Pen</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-standard-with-engraved-dots-pen" rel="noopener">Tibolt Full Size Standard with Engraved Dots Pen</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-full-size-twist-engraved-titanium-pen" rel="noopener">Tibolt Full Size Twist Engraved Titanium Pen</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-full-wilson-engraved-pen" rel="noopener">Tibolt Full Wilson Engraved Pen</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-full-wilson-engraved-pen-tumbled" rel="noopener">Tibolt Full Wilson Engraved Pen Tumbled</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-g2-engraved-full-pentagram-pen" rel="noopener">Tibolt G2 Engraved Full Pentagram Pen</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-g2-pen-titanium-anarchy-engraved" rel="noopener">TiBolt G2 Pen Titanium Anarchy Engraved</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-g2-pen-titanium-dots-engraved" rel="noopener">TiBolt G2 Pen Titanium DOTS Engraved</a> <span class="mute">· $210</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-g2-pen-titanium-iso-engraved" rel="noopener">TiBolt G2 Pen Titanium ISO Engraved</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-g2-pen-titanium-wilson-engraved" rel="noopener">TiBolt G2 Pen Titanium Wilson Engraved</a> <span class="mute">· $210</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-anarchy-full-engraved-tinybolt" rel="noopener">TiBolt Tiny Pen Anarchy Full Engraved TinyBolt</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-copper-anarchy-full-engraved-tinybolt" rel="noopener">TiBolt Tiny Pen Copper Anarchy Full Engraved TinyBolt</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-copper-pentagram-full-engraved-tinybolt" rel="noopener">TiBolt Tiny Pen Copper Pentagram Full Engraved TinyBolt</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-engraved-dot-full-tinybolt" rel="noopener">TiBolt Tiny Pen Engraved Dot TinyBolt</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-iso-brass-full-engraved-tinybolt" rel="noopener">TiBolt Tiny Pen Iso Brass Full Engraved TinyBolt</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-iso-full-engraved-tinybolt" rel="noopener">TiBolt Tiny Pen ISO Full Engraved TinyBolt</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-pentagram-full-engraved-tinybolt" rel="noopener">TiBolt Tiny Pen Pentagram Full Engraved TinyBolt</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-strait-fluted-deluxe-tinybolt" rel="noopener">TiBolt Tiny Pen Straight Fluted TinyBolt</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-tinybolt-zirconium-anarchy" rel="noopener">TiBolt Tiny Pen TinyBolt Zirconium Anarchy</a> <span class="mute">· $520</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-wilson-brass-full-engraved-tinybolt" rel="noopener">TiBolt Tiny Pen WILSON Brass Full Engraved TinyBolt</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tickler-deluxe" rel="noopener">TiCKler Deluxe</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tickler-deluxe-with-unique-grooved-cap-and-clicker" rel="noopener">TiCKler Deluxe with Unique Grooved Cap and Clicker</a> <span class="mute">· $275</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tickler-og-standard" rel="noopener">TiCKler OG Standard</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tickler-spiral-fluted" rel="noopener">TiCKler Spiral Fluted</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tickler-straight-fluted" rel="noopener">TiCKler Straight Fluted</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.knifejoy.com/products/fellhoelter-tickler-teardrop-texture" rel="noopener">TiCKler Teardrop Texture</a> <span class="mute">· $265</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/dlttrading/">DLT Trading</a> · 36 · $160–$580</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-deluxe-pen-tibolt" rel="noopener">G2 TiBolt Pen - Deluxe Titanium</a> <span class="mute">· $160</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-pen-g2-green-g-10-618" rel="noopener">G2 TiBolt Pen - Green G-10</a> <span class="mute">· $275</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-spiral-fluted-tibolt" rel="noopener">G2 TiBolt Pen - Spiral Fluted Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-tibolt-pen-stonewash-celtic-titanium-1030" rel="noopener">G2 TiBolt Pen - Stonewash Celtic Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-tibolt-pen-stonewash-sterile-titanium-1030" rel="noopener">G2 TiBolt Pen - Stonewash Sterile Titanium</a> <span class="mute">· $175</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-tibolt-pen-stonewash-twist-titanium-1030" rel="noopener">G2 TiBolt Pen - Stonewash Twist Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-tibolt-titanium-warthog-engraved" rel="noopener">G2 TiBolt Pen - Warthog Engraved Titanium</a> <span class="mute">· $240</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-tickler-deluxe" rel="noopener">G2 TiCkler Pen - Deluxe Titanium</a> <span class="mute">· $275</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-tickler-dragon-engraved-titanium-618" rel="noopener">G2 TiCkler Pen - Dragon Engraved Titanium</a> <span class="mute">· $350</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-tickler-standard-titanium-618" rel="noopener">G2 TiCkler Pen - Standard Titanium</a> <span class="mute">· $275</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-tickler-sterile-titanium-partially-ribbed-top-618" rel="noopener">G2 TiCkler Pen - Sterile Titanium - Partially Ribbed Top</a> <span class="mute">· $275</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-tickler-sterile-titanium-ribbed-top-618" rel="noopener">G2 TiCkler Pen - Sterile Titanium - Ribbed Top</a> <span class="mute">· $275</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-tickler-straight-flutes" rel="noopener">G2 TiCkler Pen - Straight Fluted Titanium</a> <span class="mute">· $350</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-g2-tickler-twisted-flutes-titanium-618" rel="noopener">G2 TiCkler Pen - Twisted Flutes Titanium</a> <span class="mute">· $350</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-anarchy-engraved-titanium-618" rel="noopener">TiBolt Pen - Full Size - Anarchy Engraved Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-broken-heart-brass" rel="noopener">TiBolt Pen - Full Size - Broken Heart Brass</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-green-g-10-618" rel="noopener">TiBolt Pen - Full Size - Green G-10</a> <span class="mute">· $275</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-laserwork-captain-axel-custom-006-618" rel="noopener">TiBolt Pen - Full Size - Laserwork Captain Axel Custom - 006</a> <span class="mute">· $300</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-marine-copper" rel="noopener">TiBolt Pen - Full Size - Marine Copper</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-mini-dragon-engraved-titanium-618" rel="noopener">TiBolt Pen - Full Size - Mini Dragon Engraved Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-spiral-fluted-titanium" rel="noopener">TiBolt Pen - Full Size - Spiral Fluted Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-spirograph-engraved-titanium-618" rel="noopener">TiBolt Pen - Full Size - Spirograph Engraved Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-stars-engraved-titanium-618" rel="noopener">TiBolt Pen - Full Size - Stars Engraved Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-full-size-tibolt-sterile" rel="noopener">TiBolt Pen - Full Size - Sterile Titanium</a> <span class="mute">· $175</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-full-size-dragon-engraved-tibolt-stonewashed" rel="noopener">TiBolt Pen - Full Size - Stonewashed Dragon Engraved Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-twist-engraved-titanium-618" rel="noopener">TiBolt Pen - Full Size - Twist Engraved Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-wwii-engraved-tibolt-two-tone-full-size" rel="noopener">TiBolt Pen - Full Size - Two Tone WWII Engraved Titanium</a> <span class="mute">· $220</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tibolt-titanium-warthog-engraved" rel="noopener">TiBolt Pen - Full Size - Warthog Engraved Titanium</a> <span class="mute">· $240</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tickler-pen-deluxe-titanium" rel="noopener">TiCkler Pen - Deluxe Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tickler-pen-spiral-fluted-titanium" rel="noopener">TiCkler Pen - Spiral Fluted Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tickler-pen-standard-titanium" rel="noopener">TiCkler Pen - Standard Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tickler-pen-sterile-titanium" rel="noopener">TiCkler Pen - Sterile Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tickler-pen-straight-fluted-titanium" rel="noopener">TiCkler Pen - Straight Fluted Titanium</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tinybolt-mini-dragon-engraved-zirconium-618" rel="noopener">TinyBolt Pen - Mini Dragon Engraved Zirconium</a> <span class="mute">· $580</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tinybolt-standard-titanium" rel="noopener">TinyBolt Pen - Standard Titanium</a> <span class="mute">· $175</span></li>
+          <li><a href="https://www.dlttrading.com/fellhoelter-tiny-bolt-pen-titanium-warthog-engraved" rel="noopener">TinyBolt Pen - Warthog Engraved Titanium</a> <span class="mute">· $240</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/edclifestyle/">EDC Lifestyle</a> · 34 · $170–$250</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-anarchy/" rel="noopener">TiBolt Brass Bolt Action Pen 5.5&quot; - Anarchy</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-iso/" rel="noopener">TiBolt Brass Bolt Action Pen 5.5&quot; - ISO</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-marine-crayon/" rel="noopener">TiBolt Brass Bolt Action Pen 5.5&quot; - Marine Crayon</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-mud-flap-lady/" rel="noopener">TiBolt Brass Bolt Action Pen 5.5&quot; - Mud Flap Lady</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-partial-dots/" rel="noopener">TiBolt Brass Bolt Action Pen 5.5&quot; - Partial Dots</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-marine-crayon/" rel="noopener">TiBolt Copper Bolt Action Pen 5.5&quot; - Marine Crayon</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-mud-flap-lady/" rel="noopener">TiBolt Copper Bolt Action Pen 5.5&quot; - Mud Flap Lady</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-pentagram/" rel="noopener">TiBolt Copper Bolt Action Pen 5.5&quot; - Pentagram</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-standard/" rel="noopener">TiBolt Copper Bolt Action Pen 5.5&quot; - Standard</a> <span class="mute">· $170</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-anarchy/" rel="noopener">TiBolt Titanium Bolt Action Pen 4.75&quot; G2 - Anarchy</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-celtic/" rel="noopener">TiBolt Titanium Bolt Action Pen 4.75&quot; G2 - Celtic</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-dots/" rel="noopener">TiBolt Titanium Bolt Action Pen 4.75&quot; G2 - Dots</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-stars/" rel="noopener">TiBolt Titanium Bolt Action Pen 4.75&quot; G2 - Stars</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-straight-flute/" rel="noopener">TiBolt Titanium Bolt Action Pen 4.75&quot; G2 - Straight Flute</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-tumbled-circles/" rel="noopener">TiBolt Titanium Bolt Action Pen 4.75&quot; G2 - Tumbled Circles</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-bamboo/" rel="noopener">TiBolt Titanium Bolt Action Pen 5.5&quot; - Bamboo</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-big-sine-waves/" rel="noopener">TiBolt Titanium Bolt Action Pen 5.5&quot; - Big Sine Waves</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-big-sine-waves-two-tone/" rel="noopener">TiBolt Titanium Bolt Action Pen 5.5&quot; - Big Sine Waves Two Tone</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamonds/" rel="noopener">TiBolt Titanium Bolt Action Pen 5.5&quot; - Diamond</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamond-two-tone/" rel="noopener">TiBolt Titanium Bolt Action Pen 5.5&quot; - Diamond Two Tone</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-dots/" rel="noopener">TiBolt Titanium Bolt Action Pen 5.5&quot; - Dots</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-dragon-scale/" rel="noopener">TiBolt Titanium Bolt Action Pen 5.5&quot; - Dragon Scale</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-iso/" rel="noopener">TiBolt Titanium Bolt Action Pen 5.5&quot; - ISO</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-stars/" rel="noopener">TiBolt Titanium Bolt Action Pen 5.5&quot; - Stars</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-stars-two-tone/" rel="noopener">TiBolt Titanium Bolt Action Pen 5.5&quot; - Stars Two Tone</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-straight-flute/" rel="noopener">TiBolt Titanium Bolt Action Pen 5.5&quot; - Straight Flute</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-baby-dragon-scale-grooved-clicker-cap/" rel="noopener">TiCkler Titanium Clicker Pen 4.6&quot; - Baby Dragon Scale Grooved Clicker &amp; Cap</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe/" rel="noopener">TiCkler Titanium Clicker Pen 4.6&quot; - Deluxe</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe-grooved-cap/" rel="noopener">TiCkler Titanium Clicker Pen 4.6&quot; - Deluxe Grooved Cap</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-dragon-scale/" rel="noopener">TiCkler Titanium Clicker Pen 4.6&quot; - Dragon Scale</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-drip-grooved-cap-clicker/" rel="noopener">TiCkler Titanium Clicker Pen 4.6&quot; - Drip Grooved Cap &amp; Clicker</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-straight-flute/" rel="noopener">TiCkler Titanium Clicker Pen 4.6&quot; - Straight Flute</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tinybolt-titanium-bolt-action-pen-4-0-celtic/" rel="noopener">TiNyBolt Titanium Bolt Action Pen 4.0&quot; - Celtic</a> <span class="mute">· $230</span></li>
+          <li><a href="https://www.edclifestyle.com/fellhoelter-tinybolt-titanium-bolt-action-pen-4-0-dots/" rel="noopener">TiNyBolt Titanium Bolt Action Pen 4.0&quot; - Dots</a> <span class="mute">· $230</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/arizona-custom-knives/">Arizona Custom Knives</a> · 19 · $150–$2900</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.arizonacustomknives.com/products/1160994/" rel="noopener">9TiBolt Prototype (Slender)</a> <span class="mute">· $265</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1150134/" rel="noopener">Captain Axel Bamboo TiBolt</a> <span class="mute">· $350</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1150140/" rel="noopener">Captain Axel DarkTi Deluxe Tibolt - Zirc Accents</a> <span class="mute">· $2345</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1160996/" rel="noopener">Captain Axel Wilson Tibolt - Red Wilson Face &amp; Monochrome Zircuti Clip</a> <span class="mute">· $500</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1159228/" rel="noopener">Deluxe Zirconium TiBolt Pen</a> <span class="mute">· $545</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1161004/" rel="noopener">Full ZircuTi Fluted TiBolt G2</a> <span class="mute">· $1800</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1141020/" rel="noopener">G2 TiCkler Click Pen - Plain</a> <span class="mute">· $225</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1120445/" rel="noopener">Mark22 Deluxe Capt Axel - Full Damasteel</a> <span class="mute">· $1995</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1141030/" rel="noopener">Super Conductor G2 TiCkler Click Pen - Spiral Fluted w/ Damasteel Clip</a> <span class="mute">· $2875</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1151597/" rel="noopener">Damasteel Fluted</a> <span class="mute">· $2000</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1146856/" rel="noopener">G2 Damasteel - All Special Hardware</a> <span class="mute">· $2475</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1151607/" rel="noopener">&quot;Captain Axel&quot; Custom Full Zirc Lights Out Afrankart</a> <span class="mute">· $2900</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1140992/" rel="noopener">Engraved Big Sine</a> <span class="mute">· $165</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1140994/" rel="noopener">Engraved Circles</a> <span class="mute">· $205</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1140988/" rel="noopener">Fluted</a> <span class="mute">· $215</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1140984/" rel="noopener">Plain</a> <span class="mute">· $150</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1141007/" rel="noopener">TiCkler Click Pen</a> <span class="mute">· $225</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1159229/" rel="noopener">TiCkler Click Pen - Deluxe</a> <span class="mute">· $245</span></li>
+          <li><a href="https://www.arizonacustomknives.com/products/1124939/" rel="noopener">TiNyBolt - Copper Deluxe</a> <span class="mute">· $200</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/recon1/">Recon 1</a> · 19 · $220–$2200</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://recon1.com/products/cptn-axel-full-size-tibolt-pen-crystalti-steel-flame-bronze-hard-hannya-pocket-clip-fap-cap" rel="noopener">Cptn Axel Full Size TiBolt Pen - CrystalTi - Steel Flame Bronze Hard Hannya Pocket Clip - Fap Cap</a> <span class="mute">· $1100</span></li>
+          <li><a href="https://recon1.com/products/full-size-tibolt-pen-crystalti-tuxedo-dragon-zirconium-accents-fap-cap" rel="noopener">Cptn Axel Full Size TiBolt Pen - CrystalTi Tuxedo Dragon - Zirconium Accents - Fap Cap</a> <span class="mute">· $900</span></li>
+          <li><a href="https://recon1.com/products/cptn-axel-full-size-tibolt-pen-reverse-tuxedo-zirconium-twisted-flutes-tritium-bolt" rel="noopener">Cptn Axel Full Size TiBolt Pen - Reverse Tuxedo Zirconium Twisted Flutes - Tritium Bolt</a> <span class="mute">· $975</span></li>
+          <li><a href="https://recon1.com/products/cptn-axel-full-size-tibolt-pen-spectrum-dotted-w-damasteel-bolt" rel="noopener">Cptn Axel Full Size TiBolt Pen - Spectrum Dotted Titanium W/ Damasteel Bolt</a> <span class="mute">· $475</span></li>
+          <li><a href="https://recon1.com/products/cptn-axel-full-size-tibolt-pen-titanium-wilson" rel="noopener">Cptn Axel Full Size TiBolt Pen - Titanium - Wilson</a> <span class="mute">· $375</span></li>
+          <li><a href="https://recon1.com/products/cptn-axel-full-size-tibolt-pen-titanium-micarta" rel="noopener">Cptn Axel Full Size TiBolt Pen - Titanium/Micarta</a> <span class="mute">· $325</span></li>
+          <li><a href="https://recon1.com/products/cptn-axel-full-size-tibolt-pen-twisted-flute-tuxedo-crystalti-w-crystalti-fap-cap-monochrome-zircuti-clip" rel="noopener">Cptn Axel Full Size TiBolt Pen - Twisted Flute Tuxedo CrystalTi W CrystalTi Fap Cap Monochrome ZircuTi Clip</a> <span class="mute">· $900</span></li>
+          <li><a href="https://recon1.com/products/cptn-axel-full-size-tickler-pen-hibiskull-blue-titanium" rel="noopener">Cptn Axel Full Size TiCkler Pen - &quot;Hibiskull&quot; Blue Titanium</a> <span class="mute">· $400</span></li>
+          <li><a href="https://recon1.com/products/cptn-axel-full-size-tickler-pen-hibiskull-teal-w-milled-titanium-clip-and-damasteel-parts" rel="noopener">Cptn Axel Full Size TiCkler Pen - &quot;Hibiskull&quot; Teal W/ Milled Titanium Clip and Damasteel Parts</a> <span class="mute">· $600</span></li>
+          <li><a href="https://recon1.com/products/cptn-axel-full-size-tickler-pen-titanium-ums-distressed" rel="noopener">Cptn Axel Full Size TiCkler Pen - Titanium UMS Distressed</a> <span class="mute">· $450</span></li>
+          <li><a href="https://recon1.com/products/cptn-axel-g2-tibolt-pen-titanium-micarta" rel="noopener">Cptn Axel G2 TiBolt Pen - Titanium/Micarta</a> <span class="mute">· $325</span></li>
+          <li><a href="https://recon1.com/products/cptn-axel-tinybolt-pen-damasteel-dragon-black-nickel-mokume-tip-hardware" rel="noopener">Cptn Axel TinyBolt Pen – Damasteel Dragon Black Nickel Mokume Tip &amp; Hardware</a> <span class="mute">· $2200</span></li>
+          <li><a href="https://recon1.com/products/cptn-axel-tinybolt-pen-ice-blue-kryptex-w-damasteel" rel="noopener">Cptn Axel TinyBolt Pen – Ice Blue Kryptex W/ Damasteel</a> <span class="mute">· $675</span></li>
+          <li><a href="https://recon1.com/products/fellhoelter-full-size-tibolt-pen-titanium-r1p" rel="noopener">Full Size TiBolt Pen – Titanium – R1P</a> <span class="mute">· $220</span></li>
+          <li><a href="https://recon1.com/products/full-size-ticlicker-pen-titanium-plain" rel="noopener">Full Size TiCkler Pen - Titanium Plain</a> <span class="mute">· $250</span></li>
+          <li><a href="https://recon1.com/products/full-size-ticlicker-pen-titanium-stonewashed-plain" rel="noopener">Full Size TiCkler Pen - Titanium Stonewashed W/ Grip Rings</a> <span class="mute">· $250</span></li>
+          <li><a href="https://recon1.com/products/fellhoelter-g2-tibolt-pen-titanium-r1p" rel="noopener">G2 TiBolt Pen – Titanium – R1P</a> <span class="mute">· $220</span></li>
+          <li><a href="https://recon1.com/products/ticlicker-pen-titanium-stonewashed-plain" rel="noopener">Mini G2 TiCkler Pen - Titanium Stonewashed Plain</a> <span class="mute">· $250</span></li>
+          <li><a href="https://recon1.com/products/fellhoelter-tinybolt-pen-titanium-r1p" rel="noopener">TinyBolt Pen – Titanium – R1P</a> <span class="mute">· $220</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/bladeandbeam/">Blade &amp; Beam</a> · 13 · $175–$750</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://www.bladeandbeam.com/products/craftibolt-wilson-ti" rel="noopener">CrafTiBolt - Titanium Wilson</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibolt-brass-kryptex-dlc" rel="noopener">Brass Kryptex + DLC</a> <span class="mute">· $425</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-7" rel="noopener">Copper Dragon</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-5" rel="noopener">Titanium Anarchy</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-4" rel="noopener">Titanium Celtic</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/ti-bolt-deluxe-full-size" rel="noopener">Titanium Deluxe</a> <span class="mute">· $175</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-6" rel="noopener">Titanium Full Dots</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/ti-bolt-engraved-full-sized-g2-3" rel="noopener">Titanium Stars</a> <span class="mute">· $250</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tibolt-ti-twist-bronze-ano-damasteel-tritium-bolt-handle" rel="noopener">Titanium Twist Bronze ano + Damasteel + Tritium Bolt + Handle</a> <span class="mute">· $625</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/zirc-oilslick-diamond-fhp" rel="noopener">Zirc Diamond Oilslick + FAP Cap</a> <span class="mute">· $750</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/crystal-ti-zirc-tickler" rel="noopener">TiCkler - Crystal Ti + Zirc</a> <span class="mute">· $650</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tickler-dragon" rel="noopener">TiCkler - Titanium Dragon</a> <span class="mute">· $350</span></li>
+          <li><a href="https://www.bladeandbeam.com/products/tickler-spiral-fluted" rel="noopener">TiCkler - Titanium Spiral Fluted + Fap Cap</a> <span class="mute">· $350</span></li>
+        </ul>
+        <h3 class="maker-retailer-name"><a href="/retailers/ncblade/">NC Blade</a> · 2 · $250–$350</h3>
+        <ul class="maker-stock-list">
+          <li><a href="https://ncblade.com/products/fellhoelter-bolt-action-titanium-celtic-pen" rel="noopener">Bolt Action Titanium Wilson Pen 5.5&quot;</a> <span class="mute">· $350</span></li>
+          <li><a href="https://ncblade.com/products/fellhoelter-tinybolt-titanium-wwiii-m22-pen-4" rel="noopener">TiNyBolt Titanium WWIII M22 Pen 4&quot;</a> <span class="mute">· $250</span></li>
+        </ul>
+      </details>
+      <p class="maker-dr-link"><a href="/stock-watch/#fellhoelter">See all stock activity →</a></p>
+    </section>
 
     <section class="maker-section" aria-labelledby="about-h">
       <h2 class="maker-kicker" id="about-h">About</h2>
@@ -334,8 +635,20 @@
   </main>
 
   <footer class="site-footer maker-foot">
-    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens.</p>
+    <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   
+  <script src="/restocks.js?v=20261215k" defer></script>
+  <script src="/track.js?v=20261214e" defer></script>
+  <script>
+    (function () {
+      if (/[?&]still=1\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>

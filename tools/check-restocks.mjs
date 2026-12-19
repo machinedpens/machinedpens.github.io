@@ -1,0 +1,1664 @@
+#!/usr/bin/env node
+import { readFile, writeFile } from 'node:fs/promises';
+import { realpathSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { dirname, resolve } from 'node:path';
+import { loadAliases, resolveMaker } from './brand-match.mjs';
+import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
+import { runCartPass, appendQtyHistory, HEARTBEAT_MS } from './cart-qty.mjs';
+import { loadSigner, signRequest } from '../push-worker/src/wba.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const REPO_ROOT = resolve(__dirname, '..');
+const DATA_DIR = resolve(REPO_ROOT, 'data');
+const RESTOCKS_FILE = resolve(DATA_DIR, 'restocks.json');
+const STATE_FILE = resolve(DATA_DIR, 'restock-state.json');
+const HISTORY_FILE = resolve(DATA_DIR, 'qty-history.json');
+const ALIASES_FILE = resolve(DATA_DIR, 'retailer-brand-aliases.json');
+
+const DRY_RUN = process.argv.includes('--dry');
+const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+const FETCH_TIMEOUT = 20000;
+const RETENTION_DAYS = 14;
+const BC_USER_AGENT = 'Mozilla/5.0 (compatible; MachinedPensStockWatch/1.0)';
+
+// Web Bot Auth (RFC 9421): sign requests to hosts whose agents.md ask for it.
+// Signed requests carry an honest User-Agent; signing identifies the bot and
+// never works around a block. Any failure to sign falls back to the unsigned
+// request with the existing User-Agent.
+const WBA_HOSTS = ['www.autmog.com', 'autmog.com', 'www.urbanedc.com', 'urbanedc.com'];
+const WBA_USER_AGENT = 'MachinedPensStockWatch/1.0 (+https://machinedpens.github.io/stock-watch/; stock-availability notifier)';
+let wbaSignerPromise = null;
+
+function makerFields(aliases, product, stats, watch) {
+  let result = resolveMaker(aliases, product.brand, product.name);
+  // brand_source "tag:<prefix>": when the tag brand is unknown or reviewed-null, try the title prefix too.
+  if (!result.maker && String(watch?.brand_source || '').startsWith('tag:')) {
+    const byTitle = resolveMaker(aliases, '', product.name);
+    if (byTitle.maker) result = { maker: byTitle.maker, brand: result.brand, reviewed: true };
+  }
+  if (result.maker) {
+    if (stats) {
+      stats.total++;
+      stats.matched++;
+      if (!result.reviewed && result.brand) {
+        stats.unreviewed.set(result.brand, (stats.unreviewed.get(result.brand) || 0) + 1);
+      }
+    }
+    return { maker: result.maker };
+  }
+  if (stats) {
+    stats.total++;
+    if (!result.reviewed && result.brand) {
+      stats.unreviewed.set(result.brand, (stats.unreviewed.get(result.brand) || 0) + 1);
+    }
+  }
+  return { maker: null, ...(result.brand ? { brand: result.brand } : {}) };
+}
+
+function retailerBrand(watch, vendor, tags) {
+  // watch.brand_source: absent = Shopify vendor; "title" = ignore vendor (title-prefix match);
+  // "tag:<prefix>" = first tag starting with <prefix>, prefix stripped ('' when untagged -> title-prefix match).
+  const src = String(watch.brand_source || '');
+  if (src === 'title') return '';
+  if (src.startsWith('tag:')) {
+    const prefix = src.slice(4);
+    const list = Array.isArray(tags) ? tags : String(tags || '').split(',');
+    const tag = list.map(t => String(t).trim()).find(t => t.startsWith(prefix));
+    return tag ? tag.slice(prefix.length).trim() : '';
+  }
+  return String(vendor || '').trim();
+}
+
+export function collapseVariantRecords(products) {
+  // products: object keyed by variant id -> record { name, url, available, price, product, product_url, listed_at, brand? , _pid? }
+  // Groups records by record._pid (the Shopify product id). Returns a new object keyed by 'p:' + product id with one record per product:
+  // name = product title, product = product title, url/product_url from the first record, available = true if any variant is available,
+  // price = lowest price among available variants (or among all variants if none is available; null if no prices),
+  // listed_at from the first record, variants_in_stock = number of available variants, variants_total = number of variants,
+  // brand copied from the first record when present. The temporary _pid field is not kept in the output.
+  const groups = new Map();
+  for (const rec of Object.values(products || {})) {
+    const pid = String(rec._pid ?? rec.product_url ?? rec.product);
+    if (!groups.has(pid)) groups.set(pid, []);
+    groups.get(pid).push(rec);
+  }
+  const out = {};
+  for (const [pid, recs] of groups) {
+    const first = recs[0];
+    const avail = recs.filter(r => r.available === true);
+    const pool = (avail.length ? avail : recs).map(r => r.price).filter(p => p && typeof p.amount === 'number' && p.amount > 0);
+    let price = null;
+    for (const p of pool) if (!price || p.amount < price.amount) price = p;
+    const title = first.product || first.name;
+    const rec = { name: title, url: first.url, available: avail.length > 0, price, product: title, product_url: first.product_url || first.url, listed_at: first.listed_at ?? null, variants_in_stock: avail.length, variants_total: recs.length };
+    const qtyRecs = avail.filter(r => typeof r.qty === 'number' && Number.isFinite(r.qty));
+    if (qtyRecs.length > 0) {
+      rec.qty = qtyRecs.reduce((sum, r) => sum + r.qty, 0);
+      rec.qty_variants = qtyRecs.length;
+    }
+    if (first.brand) rec.brand = first.brand;
+    out['p:' + pid] = rec;
+  }
+  return out;
+}
+
+export function needsCollapseRebaseline(watch, savedWatch) {
+  // A watch switched to collapse_variants whose saved state still uses per-variant keys (not 'p:' keys)
+  // must be re-baselined silently, like a new watch, so the key change fires no restock/sold-out events.
+  if (!watch || watch.collapse_variants !== true) return false;
+  if (!savedWatch || !savedWatch.products) return false;
+  return Object.keys(savedWatch.products).some(k => !String(k).startsWith('p:'));
+}
+
+function todayISO() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function compactDateISO(date = new Date()) {
+  return date.toISOString().replace(/[-:]/g, '').split('.')[0];
+}
+
+async function readJSON(file, fallback) {
+  try {
+    const content = await readFile(file, 'utf8');
+    return JSON.parse(content);
+  } catch (e) {
+    if (e.code === 'ENOENT') return fallback;
+    throw e;
+  }
+}
+
+async function writeJSON(file, data) {
+  if (DRY_RUN) return;
+  await writeFile(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
+}
+
+function extractPrice(variants) {
+  let minPrice = null;
+  for (const v of variants) {
+    let priceMoney = v.priceMoney;
+    if (v.onSale && v.salePriceMoney && Number(v.salePriceMoney.value) > 0) {
+      priceMoney = v.salePriceMoney;
+    }
+    const value = Number(priceMoney?.value);
+    if (value > 0) {
+      if (minPrice === null || value < minPrice) {
+        minPrice = value;
+      }
+    }
+  }
+  if (minPrice === null) return null;
+  // Find the variant that had this min price to get currency
+  for (const v of variants) {
+    let priceMoney = v.priceMoney;
+    if (v.onSale && v.salePriceMoney && Number(v.salePriceMoney.value) > 0) {
+      priceMoney = v.salePriceMoney;
+    }
+    if (Number(priceMoney?.value) === minPrice) {
+      return { amount: minPrice, currency: priceMoney.currency };
+    }
+  }
+  return { amount: minPrice, currency: 'USD' };
+}
+
+function soldOutDuration(savedProduct, detectedAt) {
+  if (!savedProduct || !savedProduct.in_stock_since) return null;
+  const since = Date.parse(savedProduct.in_stock_since);
+  const at = Date.parse(detectedAt);
+  if (isNaN(since) || isNaN(at) || at - since < 0) return null;
+  return { in_stock_since: savedProduct.in_stock_since, sold_out_in_ms: at - since };
+}
+
+// Headers for one request: the caller's headers unchanged, or signed with an
+// honest bot User-Agent when the host asks for Web Bot Auth and a key is set.
+async function wbaHeaders(url, options, baseHeaders) {
+  const secret = process.env.WEB_BOT_AUTH_PRIVATE_KEY;
+  if (!secret) return baseHeaders;
+  let host;
+  try {
+    host = new URL(url).host;
+  } catch {
+    return baseHeaders;
+  }
+  if (!WBA_HOSTS.includes(host)) return baseHeaders;
+  try {
+    if (!wbaSignerPromise) wbaSignerPromise = loadSigner(secret).catch(() => null);
+    const signer = await wbaSignerPromise;
+    if (!signer) return baseHeaders;
+    const signed = await signRequest(signer, { method: options?.method || 'GET', url });
+    return { ...baseHeaders, ...signed, 'User-Agent': WBA_USER_AGENT };
+  } catch {
+    return baseHeaders;
+  }
+}
+
+async function fetchWithTimeout(url, options = {}) {
+  const headers = await wbaHeaders(url, options, {
+    'User-Agent': USER_AGENT,
+    'Accept': 'application/json',
+    ...options.headers
+  });
+  const controller = AbortSignal.timeout(FETCH_TIMEOUT);
+  const response = await fetch(url, {
+    ...options,
+    signal: controller,
+    headers
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} ${response.statusText}`);
+  }
+  return response.json();
+}
+
+async function fetchTextWithTimeout(url, options = {}) {
+  const headers = await wbaHeaders(url, options, {
+    'User-Agent': BC_USER_AGENT,
+    'Accept': 'text/html,application/xhtml+xml',
+    ...options.headers
+  });
+  const controller = AbortSignal.timeout(FETCH_TIMEOUT);
+  const response = await fetch(url, {
+    ...options,
+    signal: controller,
+    headers
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} ${response.statusText}`);
+  }
+  return response.text();
+}
+
+function decodeEntities(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'")
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&#x3D;/g, '=')
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(dec))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+}
+
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+// A feed that contains only a small fraction of the variants we already track
+// is a bad read (another Shopify market, or a page that ended pagination early),
+// not a sell-out. Variants stay in the feed when they sell; they disappear only
+// when the response is a different or truncated catalog.
+// Small shops are left alone: a 14-variant shop can genuinely empty out.
+// Below a quarter of a catalog of at least 15 variants, with more than half
+// of the saved ids missing, is the bad-read shape.
+export function implausibleCatalogShrink(savedProducts, fetchedIds) {
+  const savedIds = Object.keys(savedProducts || {});
+  const fetched = fetchedIds instanceof Set ? fetchedIds : new Set(Object.keys(fetchedIds || {}));
+  const savedCount = savedIds.length;
+  if (savedCount < 15) return false;
+  if (fetched.size * 4 >= savedCount) return false;
+  let missing = 0;
+  for (const id of savedIds) if (!fetched.has(id)) missing++;
+  return missing / savedCount > 0.5;
+}
+
+// 'skip' keeps the saved catalog and remembers the miss. 'accept' is a second
+// miss in a row, so the smaller catalog is applied instead of sticking forever.
+// null means this poll is a normal catalog.
+export function catalogShrinkAction(savedProducts, fetchedIds, alreadySuspect) {
+  if (!implausibleCatalogShrink(savedProducts, fetchedIds)) return null;
+  return alreadySuspect ? 'accept' : 'skip';
+}
+
+// Returns true when includeTypes is not a non-empty array, when productType
+// is null/undefined, or when productType exactly matches (case-insensitive,
+// trimmed) one of the includeTypes entries.
+export function passesIncludeTypes(includeTypes, productType) {
+  if (!Array.isArray(includeTypes) || includeTypes.length === 0) return true;
+  if (productType === null || productType === undefined) return true;
+  const needle = String(productType).toLowerCase().trim();
+  return includeTypes.some((t) => String(t).toLowerCase().trim() === needle);
+}
+
+// BigCommerce "edc" card style (EDC Lifestyle): no data-entity-id/data-name/data-product-brand on <article>.
+// id = data-product-id, name = h4.card-title a text, price = data-product-price-without-tax text,
+// availability = card button text ("Add to Cart" etc. = in stock, "Out of stock" etc. = out).
+// Supports watch.check.urls (array) or watch.check.url; dedupes by product id; any URL error fails the whole watch.
+// Pauses 750 ms between HTML requests.
+async function fetchEdcStyleItems(watch) {
+  const urls = Array.isArray(watch.check.urls) && watch.check.urls.length ? watch.check.urls : [watch.check.url];
+  const limit = Number(watch.check.limit || 100);
+  const items = [];
+  const seen = new Set();
+  let requests = 0;
+  for (const rawUrl of urls) {
+    const baseUrl = new URL(rawUrl);
+    for (let page = 1; page <= 15; page++) {
+      const pageUrl = new URL(baseUrl);
+      pageUrl.searchParams.set('limit', String(limit));
+      if (page > 1) pageUrl.searchParams.set('page', String(page));
+      if (requests > 0) await sleep(750);
+      requests++;
+      const html = await fetchTextWithTimeout(pageUrl.toString());
+      const cards = html.match(/<li class="product"[\s\S]*?<\/li>/g) || [];
+      const openingTagCount = (html.match(/<li class="product"/g) || []).length;
+      if (cards.length !== openingTagCount) throw new Error('Card count mismatch on ' + pageUrl);
+      if (cards.length === 0) {
+        if (/data-product-id="/.test(html)) throw new Error('Product markup but 0 cards parsed on ' + pageUrl);
+        break;
+      }
+      let newIds = 0;
+      for (const card of cards) {
+        const idMatch = card.match(/data-product-id="(\d+)"/);
+        if (!idMatch) throw new Error('Card without data-product-id on ' + pageUrl);
+        const id = idMatch[1];
+        if (seen.has(id)) continue;
+        seen.add(id);
+        newIds++;
+        const titleMatch = card.match(/<h4[^>]*class="[^"]*card-title[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i);
+        if (!titleMatch) throw new Error('Card without title link ' + id);
+        const name = decodeEntities(titleMatch[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+        let url;
+        try {
+          const resolved = new URL(decodeEntities(titleMatch[1]), baseUrl);
+          resolved.search = '';
+          resolved.hash = '';
+          url = resolved.toString();
+        } catch {
+          throw new Error('Bad product URL for card ' + id);
+        }
+        const priceMatch = card.match(/data-product-price-without-tax[^>]*>([^<]*)</i);
+        const priceValue = priceMatch ? parseFloat(priceMatch[1].replace(/[^0-9.]/g, '')) : NaN;
+        const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
+        const buttons = [...card.matchAll(/class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)]
+          .map(m => decodeEntities(m[1].replace(/<[^>]+>/g, '').trim()))
+          .filter(t => t && !/quick view/i.test(t));
+        const buttonText = buttons.join(' ');
+        let available;
+        if (/add to cart|choose options|pre-?order/i.test(buttonText)) available = true;
+        else if (/out of stock|sold out|unavailable|notify/i.test(buttonText)) available = false;
+        else throw new Error('Unrecognized card button "' + buttonText + '" for card ' + id);
+        items.push({ id, name, url, category: '', price, available, brand: '' });
+      }
+      if (newIds === 0 || cards.length < limit) break;
+      if (page === 15) throw new Error('Pagination exceeded 15 pages on ' + rawUrl);
+    }
+  }
+  return items;
+}
+
+// DLT Pens JSON feed: returns array of products with id, name, url, price, sale_price, in_stock, brand.
+// Staleness guard: generated_at must be within 36 hours.
+async function fetchDltPensItems(watch) {
+  const json = await fetchWithTimeout(watch.check.url);
+  if (!Array.isArray(json?.products)) throw new Error('Invalid DLT pens feed');
+  if (json.generated_at) {
+    const genTime = Date.parse(json.generated_at);
+    const now = Date.now();
+    if (!isNaN(genTime) && now - genTime > 36 * 3600 * 1000) {
+      throw new Error('DLT pens feed is stale (generated_at ' + json.generated_at + ')');
+    }
+  }
+  const items = [];
+  const seen = new Set();
+  const baseUrl = watch.check.product_base || 'https://www.dlttrading.com';
+  for (const p of json.products) {
+    const id = String(p.id);
+    const name = String(p.name || '').trim();
+    if (!id || !name) continue;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    let url;
+    try {
+      const resolved = new URL(p.url, baseUrl);
+      resolved.search = '';
+      resolved.hash = '';
+      url = resolved.toString();
+    } catch {
+      throw new Error('Bad product URL for product ' + id);
+    }
+    const priceVal = Number(p.price);
+    const saleVal = Number(p.sale_price);
+    const amount = saleVal > 0 && saleVal < priceVal ? saleVal : priceVal;
+    const price = amount > 0 ? { amount, currency: 'USD' } : null;
+    const available = p.in_stock === true;
+    const brand = String(p.brand || '').trim();
+    items.push({ id, name, url, category: '', price, available, brand });
+  }
+  return items;
+}
+
+// EKnives BigCommerce category markup (card style with data-test="card-<id>").
+// Same pagination/dedupe structure as fetchEdcStyleItems.
+async function fetchEknivesStyleItems(watch) {
+  const urls = Array.isArray(watch.check.urls) && watch.check.urls.length ? watch.check.urls : [watch.check.url];
+  const limit = Number(watch.check.limit || 100);
+  const items = [];
+  const seen = new Set();
+  let requests = 0;
+  for (const rawUrl of urls) {
+    const baseUrl = new URL(rawUrl);
+    for (let page = 1; page <= 15; page++) {
+      const pageUrl = new URL(baseUrl);
+      pageUrl.searchParams.set('limit', String(limit));
+      if (page > 1) pageUrl.searchParams.set('page', String(page));
+      if (requests > 0) await sleep(750);
+      requests++;
+      const html = await fetchTextWithTimeout(pageUrl.toString());
+      const cards = html.match(/<li class="product"[\s\S]*?<\/li>/g) || [];
+      const openingTagCount = (html.match(/<li class="product"/g) || []).length;
+      if (cards.length !== openingTagCount) throw new Error('Card count mismatch on ' + pageUrl);
+      if (cards.length === 0) {
+        if (/data-test="card-/.test(html)) throw new Error('Product markup but 0 cards parsed on ' + pageUrl);
+        break;
+      }
+      let newIds = 0;
+      for (const card of cards) {
+        const idMatch = card.match(/data-test="card-(\d+)"/);
+        if (!idMatch) throw new Error('Card without data-test id on ' + pageUrl);
+        const id = idMatch[1];
+        if (seen.has(id)) continue;
+        seen.add(id);
+        newIds++;
+        const titleMatch = card.match(/<h3[^>]*class="[^"]*card-title[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i);
+        if (!titleMatch) throw new Error('Card without title link ' + id);
+        const name = decodeEntities(titleMatch[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+        let url;
+        try {
+          const resolved = new URL(decodeEntities(titleMatch[1]), baseUrl);
+          resolved.search = '';
+          resolved.hash = '';
+          url = resolved.toString();
+        } catch {
+          throw new Error('Bad product URL for card ' + id);
+        }
+        const brandMatch = card.match(/data-test-info-type="brandName"[^>]*>([^<]*)</);
+        const brand = brandMatch ? decodeEntities(brandMatch[1]).trim() : '';
+        const priceMatch = card.match(/data-product-price-without-tax[^>]*>([^<]*)</i);
+        const priceValue = priceMatch ? parseFloat(priceMatch[1].replace(/[^0-9.]/g, '')) : NaN;
+        const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
+        const buttonMatch = card.match(/<a\b[^>]*class="[^"]*ek__cart__btn[^"]*"[^>]*>([\s\S]*?)<\/a>/i);
+        const buttonText = buttonMatch ? decodeEntities(buttonMatch[1].replace(/<[^>]+>/g, '').trim()) : '';
+        let available;
+        if (/add to cart|choose options|pre-?order/i.test(buttonText)) {
+          available = true;
+        } else {
+          const cardText = card.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
+          if (/out of stock|sold out|unavailable|notify me/i.test(cardText)) {
+            available = false;
+          } else {
+            throw new Error('Unrecognized card button "' + buttonText + '" for card ' + id);
+          }
+        }
+        items.push({ id, name, url, category: '', price, available, brand });
+      }
+      if (newIds === 0 || cards.length < limit) break;
+      if (page === 15) throw new Error('Pagination exceeded 15 pages on ' + rawUrl);
+    }
+  }
+  return items;
+}
+
+export function bcPageDelayMs(watch) {
+  const n = Number(watch && watch.check && watch.check.delay_ms);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.min(n, 10000);
+}
+
+export function parseMivaCategory(html, baseUrl) {
+  const base = new URL(baseUrl);
+  const out = [];
+  const seen = new Set();
+  const re = /<a\b[^>]*data-mm-linktype="product-list-link"[^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    const whole = m[0];
+    const inner = m[1];
+    const hrefM = /\bhref="([^"]+)"/i.exec(whole);
+    if (!hrefM) continue;
+    let url;
+    try { url = new URL(decodeEntities(hrefM[1]), base); } catch { continue; }
+    if (url.host !== base.host) continue;      // never leave the site
+    url.hash = '';
+    const href = url.toString();
+    if (seen.has(href)) continue;
+    const titleM = /\btitle="([^"]*)"/i.exec(whole);
+    let title = titleM ? decodeEntities(titleM[1]).trim() : '';
+    if (!title) {
+      const pM = /<p>([\s\S]*?)(?:<br\s*\/?>|<\/p>)/i.exec(inner);
+      title = pM ? decodeEntities(pM[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim() : '';
+    }
+    if (!title) continue;
+    const brandM = /<small>([\s\S]*?)<\/small>/i.exec(inner);
+    const brand = brandM ? decodeEntities(brandM[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim() : '';
+    const priceM = /<strong>\s*\$\s*([\d,]+(?:\.\d+)?)\s*<\/strong>/i.exec(inner);
+    const price = priceM ? Number(priceM[1].replace(/,/g, '')) : null;
+    seen.add(href);
+    out.push({ url: href, title, brand, price });
+  }
+  return out;
+}
+
+export function parseMivaProductPage(html, url = '') {
+  const idM = /<meta\s+itemprop="identifier"\s+content="([^"]*)"/i.exec(html);
+  const id = idM ? decodeEntities(idM[1]).replace(/^\s*upc:/i, '').trim() || null : null;
+  const inputM = /<input\b[^>]*\bid="js-add-to-cart"[^>]*>/i.exec(html);
+  if (inputM) {
+    return { id, available: !/\bdisabled\b/i.test(inputM[0]) };
+  }
+  const visible = html
+    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ');
+  if (/out of stock|sold out|currently unavailable|notify me/i.test(visible)) {
+    return { id, available: false };
+  }
+  throw new Error('Unrecognized product page state for ' + url);
+}
+
+export async function fetchMivaCategoryItems(watch) {
+  const catUrl = watch.check.url;
+  const delay = Number.isFinite(Number(watch.check.delay_ms)) ? Number(watch.check.delay_ms) : 1000;
+  const maxProducts = Number(watch.check.max_products) > 0 ? Number(watch.check.max_products) : 12;
+  const ex = (watch.exclude || []).map((s) => String(s).toLowerCase());
+  const html = await fetchTextWithTimeout(catUrl);
+  const tiles = parseMivaCategory(html, catUrl)
+    .filter((t) => !ex.some((s) => t.title.toLowerCase().includes(s)));
+  if (tiles.length > maxProducts) {
+    throw new Error('Miva category lists ' + tiles.length + ' products, over max_products ' + maxProducts);
+  }
+  const items = [];
+  for (const tile of tiles) {
+    await sleep(delay);
+    const page = await fetchTextWithTimeout(tile.url);
+    const state = parseMivaProductPage(page, tile.url);   // throws on unknown state
+    const slug = new URL(tile.url).pathname.split('/').filter(Boolean).pop().replace(/\.html?$/i, '');
+    items.push({
+      id: state.id || slug,
+      name: tile.title,
+      url: tile.url,
+      category: '',
+      price: tile.price == null ? null : { amount: tile.price, currency: 'USD' },
+      available: state.available,
+      brand: tile.brand,
+    });
+  }
+  return items;
+}
+
+async function main() {
+  const [restocksData, stateData] = await Promise.all([
+    readJSON(RESTOCKS_FILE, { updated: todayISO(), watch: [], restocks: [] }),
+    readJSON(STATE_FILE, { watches: {} })
+  ]);
+
+  const aliases = await loadAliases(ALIASES_FILE);
+  const matchStats = { total: 0, matched: 0, unreviewed: new Map() };
+
+  const watches = restocksData.watch || [];
+  const state = stateData.watches || {};
+  const existingRestocks = restocksData.restocks || [];
+
+  const errors = [];
+  const baselined = [];
+  const newRestocks = [];
+  const newSoldOuts = [];
+  const inStockNow = {};
+  let totalChecked = 0;
+  const qtyJobs = [];
+
+  for (const watch of watches) {
+    const watchId = watch.id;
+    const method = watch.check?.method;
+    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json' && method !== 'ack-search-html' && method !== 'miva-category-html') {
+      continue;
+    }
+    totalChecked++;
+
+    let items;
+    let json;
+    if (method === 'shopify-collection') {
+      // Pagination: fetch all pages (up to 10) when first page returns exactly `limit` products
+      const baseUrl = new URL(watch.check.url);
+      const limit = Number(baseUrl.searchParams.get('limit') || '250');
+      const allProducts = [];
+      const seenProductIds = new Set();
+      let page = 1;
+      let fetchError = null;
+      let invalidShape = false;
+      let lastPageCount = 0;
+
+      const maxPages = Number(watch.check.max_pages) > 0 ? Number(watch.check.max_pages) : 10;
+      for (page = 1; page <= maxPages; page++) {
+        const pageUrl = new URL(baseUrl);
+        pageUrl.searchParams.set('page', String(page));
+        // Pin a market when the shop's other markets hide the catalog. Shopify
+        // otherwise picks the market from the runner's IP, and a near-empty
+        // market looks like every variant sold out.
+        if (watch.check.country) pageUrl.searchParams.set('country', String(watch.check.country));
+        if (page > 1) await sleep(400);
+        let pageJson;
+        try {
+          pageJson = await fetchWithTimeout(pageUrl.toString(), watch.check.user_agent
+            ? { headers: { 'User-Agent': String(watch.check.user_agent), 'Accept': 'application/json' } }
+            : {});
+        } catch (e) {
+          fetchError = e;
+          break;
+        }
+        // allow_empty: treat missing/non-array products as invalid shape (error), not empty
+        if (!Array.isArray(pageJson?.products)) {
+          if (page === 1) invalidShape = true;
+          break;
+        }
+        const pageProducts = pageJson.products;
+        lastPageCount = pageProducts.length;
+        if (pageProducts.length === 0) {
+          break;
+        }
+        for (const p of pageProducts) {
+          const pid = String(p.id);
+          if (!seenProductIds.has(pid)) {
+            seenProductIds.add(pid);
+            allProducts.push(p);
+          }
+        }
+        if (pageProducts.length < limit) {
+          break;
+        }
+      }
+      if (page > maxPages && lastPageCount >= limit) {
+        errors.push({ watch: watchId, message: 'Shopify pagination exceeded max_pages' });
+        continue;
+      }
+
+      if (fetchError) {
+        errors.push({ watch: watchId, message: fetchError.message });
+        continue;
+      }
+      // allow_empty: only error on invalid shape, or truly empty when allow_empty !== true
+      if (invalidShape || (allProducts.length === 0 && watch.check?.allow_empty !== true)) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+      items = allProducts;
+    } else if (method === 'ack-search-html') {
+      // Arizona Custom Knives advanced-search HTML (server-rendered cards)
+      let fetchError = null;
+      items = [];
+      const seen = new Set();
+      let totalExpected = null;
+      for (let page = 1; page <= 10; page++) {
+        const pageUrl = new URL(watch.check.url);
+        pageUrl.searchParams.set('page', String(page));
+        if (page > 1) await sleep(1000);
+        let html;
+        try {
+          html = await fetchTextWithTimeout(pageUrl.toString());
+        } catch (e) {
+          fetchError = e;
+          break;
+        }
+        const cards = html.match(/<article class="item[\s\S]*?<\/article>/g) || [];
+        if (page === 1) {
+          const totalMatch = html.match(/OF ([\d,]+)/);
+          if (totalMatch) {
+            totalExpected = parseInt(totalMatch[1].replace(/,/g, ''), 10);
+          }
+        }
+        if (cards.length === 0) {
+          break;
+        }
+        for (const card of cards) {
+          const idMatch = card.match(/data-product-id="(\d+)"/);
+          if (!idMatch) continue;
+          const id = idMatch[1];
+          if (seen.has(id)) continue;
+          seen.add(id);
+          const nameMatch = card.match(/<h3[^>]*>\s*<a\b[^>]*>([\s\S]*?)<\/a>/i);
+          const name = nameMatch ? decodeEntities(nameMatch[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()) : '';
+          const url = 'https://www.arizonacustomknives.com/products/' + id + '/';
+          const brandMatch = card.match(/<p class="author">[\s\S]*?<a\b[^>]*>([\s\S]*?)<\/a>/i);
+          const brand = brandMatch ? decodeEntities(brandMatch[1].replace(/<[^>]+>/g, '').trim()) : '';
+          const priceMatch = card.match(/aria-label="Price: ([\d.,]+)"/);
+          const priceValue = priceMatch ? parseFloat(priceMatch[1].replace(/,/g, '')) : NaN;
+          const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
+          const available = /Buy Now/i.test(card);
+          items.push({ id, name, url, category: '', price, available, brand });
+        }
+        if (items.length >= (totalExpected || Infinity)) break;
+      }
+      if (fetchError) {
+        errors.push({ watch: watchId, message: fetchError.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+      if (totalExpected !== null && items.length < totalExpected) {
+        errors.push({ watch: watchId, message: 'Incomplete listing: expected ' + totalExpected + ' items, got ' + items.length });
+        continue;
+      }
+    } else if (method === 'bigcommerce-category' && watch.check?.card_style === 'edc') {
+      try {
+        items = await fetchEdcStyleItems(watch);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+    } else if (method === 'bigcommerce-category' && watch.check?.card_style === 'eknives') {
+      try {
+        items = await fetchEknivesStyleItems(watch);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+    } else if (method === 'dlt-pens-json') {
+      try {
+        items = await fetchDltPensItems(watch);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+    } else if (method === 'miva-category-html') {
+      try {
+        items = await fetchMivaCategoryItems(watch);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+    } else if (method === 'bigcommerce-category') {
+      // BigCommerce category page HTML scraping
+      const baseUrl = new URL(watch.check.url);
+      const allProducts = [];
+      const seenProductIds = new Set();
+      let fetchError = null;
+      let invalidShape = false;
+      let prevPageHadNext = false;
+      let bcRequests = 0;
+
+      for (let page = 1; page <= 15; page++) {
+        const pageUrl = new URL(baseUrl);
+        if (page > 1) pageUrl.searchParams.set('page', String(page));
+        let html;
+        try {
+          if (bcRequests > 0) { const d = bcPageDelayMs(watch); if (d > 0) await sleep(d); }
+          bcRequests++;
+          html = await fetchTextWithTimeout(pageUrl.toString());
+        } catch (e) {
+          fetchError = e;
+          break;
+        }
+        // Split into product cards
+        const cardRegex = /<li class="product"[\s\S]*?<\/li>/g;
+        const cards = html.match(cardRegex) || [];
+        // Strict pagination: card count must match opening tag count
+        const openingTagCount = (html.match(/<li class="product"/g) || []).length;
+        if (cards.length !== openingTagCount) {
+          fetchError = new Error('Card count mismatch on page ' + page);
+          break;
+        }
+        if (cards.length === 0) {
+          if (page === 1) {
+            invalidShape = true;
+          } else if (prevPageHadNext) {
+            fetchError = new Error('Unexpected empty page ' + page);
+          }
+          break;
+        }
+        let newIdsOnPage = 0;
+        for (const card of cards) {
+          // Extract id from data-entity-id on <article>
+          const idMatch = card.match(/<article[^>]*data-entity-id="(\d+)"/i);
+          const id = idMatch ? idMatch[1] : null;
+          if (!id) continue;
+          if (seenProductIds.has(id)) continue;
+          seenProductIds.add(id);
+          newIdsOnPage++;
+
+          // Extract name from data-name on <article>
+          const nameMatch = card.match(/<article[^>]*data-name="([^"]*)"/i);
+          const name = nameMatch ? decodeEntities(nameMatch[1]) : '';
+
+          // Extract url from <a ... card-figure__link ...> (href may come before class)
+          let url = '';
+          const aTagMatch = card.match(/<a\b[^>]*card-figure__link[^>]*>/i);
+          if (aTagMatch) {
+            const hrefMatch = aTagMatch[0].match(/href="([^"]*)"/i);
+            if (hrefMatch) {
+              url = decodeEntities(hrefMatch[1]);
+            }
+          }
+          // Fallback: href from <h4 class="card-title"> <a>
+          if (!url) {
+            const h4Match = card.match(/<h4[^>]*class="[^"]*card-title[^"]*"[^>]*>[\s\S]*?<a\b[^>]*href="([^"]*)"/i);
+            if (h4Match) {
+              url = decodeEntities(h4Match[1]);
+            }
+          }
+          if (url) {
+            try {
+              const resolved = new URL(url, baseUrl);
+              resolved.search = '';
+              resolved.hash = '';
+              url = resolved.toString();
+            } catch {
+              url = '';
+            }
+          }
+          if (!url) {
+            fetchError = new Error('Monkey Edge card without URL ' + id);
+            break;
+          }
+
+          // Extract category from data-product-category on <article>
+          const catMatch = card.match(/<article[^>]*data-product-category="([^"]*)"/i);
+          const category = catMatch ? decodeEntities(catMatch[1]) : '';
+
+          // Extract price from data-product-price on <article>
+          const priceMatch = card.match(/<article[^>]*data-product-price="([^"]*)"/i);
+          const priceValue = priceMatch ? parseFloat(priceMatch[1].trim()) : NaN;
+          const price = (priceValue > 0) ? { amount: priceValue, currency: 'USD' } : null;
+
+          // Extract brand from data-product-brand on <article>
+          const brandMatch = card.match(/<article[^>]*data-product-brand="([^"]*)"/i);
+          const brand = brandMatch ? decodeEntities(brandMatch[1]).trim() : '';
+
+          // Collect ALL card-figcaption-button elements (PVK has "Quick view" + "Add to Cart"),
+          // drop "Quick view", and join the rest. A single-button card gives the same text as before.
+          const buttonTexts = [...card.matchAll(/class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/gi)]
+            .map(m => decodeEntities(m[1].replace(/<[^>]+>/g, '').trim()))
+            .filter(t => t && !/quick view/i.test(t));
+          const buttonText = buttonTexts.join(' ');
+          let available;
+          if (/add to cart|choose options|pre-?order/i.test(buttonText)) {
+            available = true;
+          } else if (/sold out|out of stock|unavailable|notify/i.test(buttonText)) {
+            available = false;
+          } else {
+            fetchError = new Error('Unrecognized card button on page ' + page);
+            break;
+          }
+
+          allProducts.push({ id, name, url, category, price, available, brand });
+        }
+        if (fetchError) break;
+        if (newIdsOnPage === 0) break;
+        // Check for next pagination link
+        const hasNext = /pagination-item--next/i.test(html);
+        if (page === 15 && hasNext) {
+          fetchError = new Error('Pagination exceeded 15 pages');
+          break;
+        }
+        prevPageHadNext = hasNext;
+        if (!hasNext) break;
+      }
+
+      if (fetchError) {
+        errors.push({ watch: watchId, message: fetchError.message });
+        continue;
+      }
+      if (invalidShape || (allProducts.length === 0 && watch.check?.allow_empty !== true)) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+      items = allProducts;
+    } else {
+      try {
+        json = await fetchWithTimeout(watch.check.url);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
+      items = method === 'shopify-product-js' ? json?.variants : json?.items;
+      if (!Array.isArray(items) || items.length === 0) {
+        errors.push({ watch: watchId, message: 'Empty or invalid items array' });
+        continue;
+      }
+    }
+
+    const savedWatch = state[watchId];
+    const isBaseline = !savedWatch;
+    const now = new Date();
+    const checkedAt = now.toISOString();
+    const detectedAt = checkedAt;
+    const detectedAtCompact = compactDateISO(now);
+
+    const shopifyHandles = new Map();
+    const products = {};
+    let inStockCount = 0;
+    const excludedIds = new Set();
+
+    // Optional watch.exclude: case-insensitive substrings of the title to skip.
+    // Optional watch.exclude_types: list of Shopify product_type values (case-insensitive exact match) to skip.
+    // Special rule for exclude entry "pencil": excludes only when text contains pencil/pencils AND does not contain pen/pens.
+    const exclude = (watch.exclude || []).map(s => String(s).toLowerCase());
+    const excludeTypes = (watch.exclude_types || []).map(s => String(s).toLowerCase());
+    // Optional watch.include_types: list of Shopify product_type values (case-insensitive exact match) to keep; others are skipped.
+    const includeTypes = (watch.include_types || []).map(s => String(s).toLowerCase().trim());
+    // Optional watch.title_include: if set, a title must contain at least one of these (case-insensitive) or it is skipped.
+    const titleInclude = (watch.title_include || []).map(s => String(s).toLowerCase());
+    const failsInclude = (text) => titleInclude.length > 0 && !titleInclude.some(k => String(text || '').toLowerCase().includes(k));
+    const pencilRegex = /\bpencils?\b/i;
+    const penRegex = /\bpens?\b/i;
+
+    function checkExclude(text, productType = null) {
+      if (!passesIncludeTypes(includeTypes, productType)) return true;
+      if (failsInclude(text)) return true;
+      if (!text) return false;
+      const lowerText = String(text).toLowerCase();
+      for (const x of exclude) {
+        if (x === 'pencil') {
+          if (pencilRegex.test(text) && !penRegex.test(text)) return true;
+        } else {
+          if (lowerText.includes(x)) return true;
+        }
+      }
+      if (productType && excludeTypes.length > 0) {
+        const lowerType = String(productType).toLowerCase();
+        if (excludeTypes.includes(lowerType)) return true;
+      }
+      return false;
+    }
+
+    const isExcluded = (title) => failsInclude(title) || exclude.some(x => {
+      if (x === 'pencil') return pencilRegex.test(title) && !penRegex.test(title);
+      return String(title || '').toLowerCase().includes(x);
+    });
+
+    if (method === 'shopify-collection') {
+      // Shopify collection: json.products array, each with variants
+      const base = watch.check.product_base || new URL(watch.check.url).origin;
+      for (const product of items) {
+        const handle = product.handle;
+        const productTitle = product.title;
+        const productType = product.product_type || '';
+        const listedAt = product.published_at || product.created_at || null;
+        const brand = watch.retailer ? retailerBrand(watch, product.vendor, product.tags) : '';
+        for (const variant of product.variants || []) {
+          const productId = String(variant.id);
+          const variantTitle = variant.title;
+          const name = variantTitle && variantTitle !== 'Default Title'
+            ? `${productTitle} – ${variantTitle}`
+            : productTitle;
+          // Exclude if product type matches, or product title matches, or full item name matches
+          if (checkExclude(productTitle, productType) || checkExclude(name, productType)) {
+            excludedIds.add(productId);
+            continue;
+          }
+          const url = `${base}/products/${handle}`;
+          const available = variant.available === true;
+          const priceValue = Number(variant.price);
+          const price = priceValue > 0 ? { amount: priceValue, currency: watch.currency || 'USD' } : null;
+          const productRecord = { name, url, available, price, product: productTitle, product_url: url, listed_at: listedAt };
+          if (watch.collapse_variants === true) productRecord._pid = String(product.id ?? handle);
+          if (watch.retailer && brand) productRecord.brand = brand;
+          products[productId] = productRecord;
+          if (watch.shopify_qty === true && handle) shopifyHandles.set(productId, handle);
+          if (available) inStockCount++;
+        }
+      }
+    } else if (method === 'shopify-product-js') {
+      // Shopify product .js: each variant is an item; prices are in cents.
+      const base = watch.check.product_base || new URL(watch.check.url).origin;
+      const productTitle = json.title;
+      const productType = json.product_type || '';
+      const listedAt = json.published_at || json.created_at || null;
+      const brand = watch.retailer ? retailerBrand(watch, json.vendor, json.tags) : '';
+      for (const v of items) {
+        const productId = String(v.id);
+        const title = v.public_title || v.title;
+        const name = title && title !== 'Default Title' ? `${json.title} - ${title}` : json.title;
+        // Exclude if product type matches, or product title matches, or full item name matches
+        if (checkExclude(productTitle, productType) || checkExclude(name, productType)) {
+          excludedIds.add(productId);
+          continue;
+        }
+        const url = `${base}${json.url || ''}?variant=${productId}`;
+        const available = v.available === true;
+        const cents = Number(v.price);
+        const price = cents > 0 ? { amount: cents / 100, currency: watch.currency || 'USD' } : null;
+        const productRecord = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}`, listed_at: listedAt };
+        if (watch.collapse_variants === true) productRecord._pid = String(json.id);
+        if (watch.retailer && brand) productRecord.brand = brand;
+        products[productId] = productRecord;
+        if (available) inStockCount++;
+      }
+    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json' || method === 'ack-search-html' || method === 'miva-category-html') {
+      // BigCommerce category: items are {id,name,url,category,price,available,brand}
+      for (const item of items) {
+        const productId = String(item.id);
+        const name = item.name;
+        const category = item.category || '';
+        // Exclude if name matches, or require_category is set and category doesn't match
+        if (checkExclude(name, null) || (watch.check?.require_category && !category.toLowerCase().includes(String(watch.check.require_category).toLowerCase()))) {
+          excludedIds.add(productId);
+          continue;
+        }
+        const url = item.url;
+        const available = item.available === true;
+        const price = item.price;
+        const productRecord = { name, url, available, price, product: name, product_url: url, listed_at: null };
+        if (watch.retailer && item.brand) productRecord.brand = item.brand;
+        products[productId] = productRecord;
+        if (available) inStockCount++;
+      }
+    } else {
+      for (const item of items) {
+        if (item.workflowState !== undefined && item.workflowState !== 1) {
+          continue;
+        }
+        const productId = String(item.id);
+        const name = item.title;
+        // Exclude if item title matches (no product_type for squarespace)
+        if (checkExclude(name, null)) {
+          excludedIds.add(productId);
+          continue;
+        }
+        const url = watch.check.product_base + item.fullUrl;
+        const variants = item.structuredContent?.variants || [];
+        const available = variants.some(v => v.unlimited === true || Number(v.qtyInStock) > 0);
+        const price = extractPrice(variants);
+
+        const productRecord = { name, url, available, price, product: name, product_url: url };
+        // Squarespace: optional inventory quantity (only when available, no unlimited variants, and sum > 0)
+        if (available && !variants.some(v => v.unlimited === true)) {
+          let sum = 0, nvar = 0;
+          for (const v of variants) {
+            const q = Number(v.qtyInStock);
+            if (Number.isFinite(q) && q > 0) { sum += q; nvar++; }
+          }
+          if (sum > 0) {
+            productRecord.qty = sum;
+            productRecord.qty_variants = nvar;
+          }
+        }
+        products[productId] = productRecord;
+        if (available) inStockCount++;
+      }
+    }
+
+    // Shopify exact quantities (opt-in via watch.shopify_qty): one /products/<handle>.js per in-stock product.
+    // Failures here never fail the watch and never change availability or events.
+    if (method === 'shopify-collection' && watch.shopify_qty === true && shopifyHandles.size > 0) {
+      const origin = new URL(watch.check.url).origin;
+      const handles = [];
+      const seenHandles = new Set();
+      for (const [pid, h] of shopifyHandles) {
+        if (products[pid]?.available === true && !seenHandles.has(h)) {
+          seenHandles.add(h);
+          handles.push(h);
+        }
+      }
+      let consecutiveFailures = 0;
+      for (let i = 0; i < handles.length; i++) {
+        if (consecutiveFailures >= 3) break;
+        if (i > 0) await sleep(250);
+        let pj;
+        try {
+          pj = await fetchWithTimeout(`${origin}/products/${encodeURIComponent(handles[i])}.js`);
+        } catch (e) {
+          consecutiveFailures++;
+          continue;
+        }
+        if (!Array.isArray(pj?.variants)) {
+          consecutiveFailures++;
+          continue;
+        }
+        consecutiveFailures = 0;
+        for (const v of pj.variants) {
+          const rec = products[String(v.id)];
+          if (!rec || rec.available !== true) continue;
+          if (shopifyHandles.get(String(v.id)) !== handles[i]) continue;
+          const q = v.inventory_quantity;
+          if (v.inventory_management && v.inventory_policy !== 'continue' && Number.isInteger(q) && q > 0) {
+            rec.qty = q;
+            rec.qty_variants = 1;
+          }
+        }
+      }
+    }
+
+    if (watch.collapse_variants === true && (method === 'shopify-collection' || method === 'shopify-product-js')) {
+      const collapsed = collapseVariantRecords(products);
+      for (const k of Object.keys(products)) delete products[k];
+      Object.assign(products, collapsed);
+      inStockCount = Object.values(products).filter(p => p.available === true).length;
+    } else {
+      for (const p of Object.values(products)) delete p._pid;
+    }
+
+    inStockNow[watchId] = inStockCount;
+
+    // known_makers_only: drop products that don't resolve to a mapped maker (retailer watches only)
+    if (watch.retailer && watch.known_makers_only === true) {
+      for (const [pid, p] of Object.entries(products)) {
+        const mf = makerFields(aliases, p, null, watch);
+        if (!mf.maker) {
+          excludedIds.add(pid);
+          if (p.available === true) inStockCount = Math.max(0, inStockCount - 1);
+          delete products[pid];
+        }
+      }
+      inStockNow[watchId] = inStockCount;
+    }
+
+    if (needsCollapseRebaseline(watch, savedWatch)) {
+      for (const p of Object.values(products)) {
+        p.first_seen = checkedAt;
+        p.baseline = true;
+      }
+      state[watchId] = {
+        baselined_at: checkedAt,
+        checked_at: checkedAt,
+        products
+      };
+      baselined.push(watchId);
+      continue;
+    }
+
+    // Wrong market or a truncated page: do not mark the missing variants sold.
+    // A second poll in a row with the same shrink is accepted, so a shop that
+    // really unpublished most of its catalog is not stuck on the old snapshot.
+    if (!isBaseline) {
+      const shrink = catalogShrinkAction(savedWatch.products, new Set(Object.keys(products)), savedWatch.catalog_suspect === true);
+      if (shrink === 'skip') {
+        const savedCount = Object.keys(savedWatch.products || {}).length;
+        errors.push({
+          watch: watchId,
+          message: `Incomplete catalog: ${Object.keys(products).length} variants vs ${savedCount} saved. Skipping so in-stock items are not marked sold.`
+        });
+        inStockNow[watchId] = Object.values(savedWatch.products || {}).filter(p => p.available === true).length;
+        state[watchId] = {
+          ...savedWatch,
+          catalog_suspect: true,
+          checked_at: checkedAt
+        };
+        continue;
+      }
+    }
+
+    // Cached HTML quantities (opt-in via watch.qty_source): carry the cached counts forward, a later pass refreshes a few pages per run.
+    if (watch.qty_source) {
+      carryOverQty(products, savedWatch?.products, Date.now());
+      qtyJobs.push({ watchId, watch, products, savedProducts: savedWatch?.products || {}, meta: { ...(savedWatch?.qty_meta || {}) } });
+    }
+
+    // A) first_seen / baseline flags on every product record
+    for (const [pid, p] of Object.entries(products)) {
+      if (isBaseline) {
+        p.first_seen = checkedAt;
+        p.baseline = true;
+      } else {
+        const saved = savedWatch?.products?.[pid];
+        if (saved) {
+          p.first_seen = saved.first_seen || savedWatch.baselined_at;
+          const isBaselineFlag = saved.baseline === true || !saved.first_seen;
+          if (isBaselineFlag) p.baseline = true;
+        } else {
+          p.first_seen = checkedAt;
+        }
+      }
+    }
+
+    if (isBaseline) {
+      state[watchId] = {
+        baselined_at: checkedAt,
+        checked_at: checkedAt,
+        products
+      };
+      baselined.push(watchId);
+      continue;
+    }
+
+    // Compare with saved state
+    const savedProducts = { ...(savedWatch.products || {}) };
+    // Drop excluded items from saved state quietly (no sold-out event).
+    // Drop if id was excluded in current feed, or if saved name matches exclude substrings (without product type).
+    for (const [pid, sp] of Object.entries(savedProducts)) {
+      if (excludedIds.has(pid) || isExcluded(sp.name)) delete savedProducts[pid];
+    }
+    // Normalise old saved entries: ensure first_seen and baseline
+    for (const sp of Object.values(savedProducts)) {
+      if (!sp.first_seen) {
+        sp.first_seen = savedWatch.baselined_at;
+        sp.baseline = true;
+      }
+    }
+    const updatedProducts = { ...savedProducts };
+
+    // Mark vanished products as unavailable
+    for (const [pid, savedProduct] of Object.entries(savedProducts)) {
+      if (!(pid in products)) {
+        const wasAvailable = savedProduct?.available === true;
+        if (wasAvailable) {
+          // Sold-out event for vanished product
+          const eventId = `soldout-${watchId}-${pid}-${detectedAtCompact}`;
+          const event = {
+            id: eventId,
+            type: 'sold_out',
+            maker_slug: watch.maker_slug || null,
+            ...(watch.retailer ? makerFields(aliases, savedProduct, null, watch) : {}),
+            watch_id: watchId,
+            product_name: savedProduct.name,
+            product_url: savedProduct.url,
+            detected_at: detectedAt,
+            price: savedProduct.price,
+            source_url: watch.url,
+            product: savedProduct.product
+          };
+          const dur = soldOutDuration(savedProduct, detectedAt);
+          if (dur) Object.assign(event, dur);
+          newSoldOuts.unshift(event); // newest first
+        }
+        updatedProducts[pid] = { ...savedProduct, available: false };
+        delete updatedProducts[pid].in_stock_since;
+        delete updatedProducts[pid].qty;
+        delete updatedProducts[pid].qty_variants;
+        delete updatedProducts[pid].qty_cart;
+        delete updatedProducts[pid].qty_cart_status;
+        delete updatedProducts[pid].cart_pending;
+      }
+    }
+
+    // B) Build knownProductUrls set for 'new' vs 'restock' distinction
+    const knownProductUrls = new Set();
+    for (const sp of Object.values(savedProducts)) {
+      if (sp.product_url) knownProductUrls.add(sp.product_url);
+    }
+
+    // Build fastEmittedUrls set from saved products that already emitted fast sold-out
+    const fastEmittedUrls = new Set();
+    for (const sp of Object.values(savedProducts)) {
+      if (sp.fast_emitted && sp.product_url) fastEmittedUrls.add(sp.product_url);
+    }
+
+    // Check for restocks, sold-outs, and new products, and update products
+    for (const [pid, product] of Object.entries(products)) {
+      const savedProduct = savedProducts[pid];
+      const wasAvailable = savedProduct?.available === true;
+      const isAvailable = product.available === true;
+
+      if (!savedProduct) {
+        // Variant never seen before
+        if (isAvailable) {
+          const isNewProduct = !knownProductUrls.has(product.product_url);
+          const eventType = isNewProduct ? 'new' : 'restock';
+          const eventId = `${eventType}-${watchId}-${pid}-${detectedAtCompact}`;
+          const event = {
+            id: eventId,
+            type: eventType,
+            maker_slug: watch.maker_slug || null,
+            ...(watch.retailer ? makerFields(aliases, product, null, watch) : {}),
+            watch_id: watchId,
+            product_name: product.name,
+            product_url: product.url,
+            detected_at: detectedAt,
+            price: product.price,
+            source_url: watch.url,
+            product: product.product
+          };
+          newRestocks.unshift(event); // newest first
+          product.in_stock_since = detectedAt;
+          if (eventType === 'new' && product.listed_at && savedWatch.baselined_at) {
+            const lt = Date.parse(product.listed_at);
+            if (!isNaN(lt) && lt > Date.parse(savedWatch.baselined_at) && lt <= Date.parse(detectedAt)) {
+              product.in_stock_since = new Date(lt).toISOString();
+            }
+          }
+        } else {
+          // Fast sold-out detection for newly seen unavailable variants
+          const listedAt = product.listed_at;
+          if (listedAt && savedWatch?.baselined_at) {
+            const t = Date.parse(listedAt);
+            const baselineTime = Date.parse(savedWatch.baselined_at);
+            const nowTime = now.getTime();
+            const windowStart = Math.max(baselineTime, nowTime - 48 * 3600 * 1000);
+            if (!isNaN(t) && t <= nowTime && t > windowStart) {
+              // Check if any variant of this product is available in current poll
+              const productUrl = product.product_url;
+              let anyAvailable = false;
+              for (const p of Object.values(products)) {
+                if (p.product_url === productUrl && p.available === true) {
+                  anyAvailable = true;
+                  break;
+                }
+              }
+              if (!anyAvailable) {
+                const price = product.price;
+                const name = product.name || '';
+                const productName = product.product || '';
+                const excludeFast = /coming soon|preview|placeholder|draft/i;
+                if (price && price.amount > 0 && !excludeFast.test(name) && !excludeFast.test(productName)) {
+                  if (!fastEmittedUrls.has(productUrl)) {
+                    const eventId = `soldout-${watchId}-${pid}-${detectedAtCompact}`;
+                    const event = {
+                      id: eventId,
+                      type: 'sold_out',
+                      maker_slug: watch.maker_slug || null,
+                      ...(watch.retailer ? makerFields(aliases, product, null, watch) : {}),
+                      watch_id: watchId,
+                      product_name: product.name,
+                      product_url: product.url,
+                      detected_at: detectedAt,
+                      price: product.price,
+                      source_url: watch.url,
+                      product: product.product,
+                      fast: true,
+                      listed_at: new Date(t).toISOString()
+                    };
+                    newSoldOuts.unshift(event); // newest first
+                    product.fast_emitted = true;
+                    fastEmittedUrls.add(productUrl);
+                  }
+                }
+              }
+            }
+          }
+        }
+      } else {
+        // Existing variant: existing restock / sold_out logic
+        if (!wasAvailable && isAvailable) {
+          // Restock event
+          const eventId = `restock-${watchId}-${pid}-${detectedAtCompact}`;
+          const event = {
+            id: eventId,
+            type: 'restock',
+            maker_slug: watch.maker_slug || null,
+            ...(watch.retailer ? makerFields(aliases, product, null, watch) : {}),
+            watch_id: watchId,
+            product_name: product.name,
+            product_url: product.url,
+            detected_at: detectedAt,
+            price: product.price,
+            source_url: watch.url,
+            product: product.product
+          };
+          newRestocks.unshift(event); // newest first
+          product.in_stock_since = detectedAt;
+        } else if (wasAvailable && !isAvailable) {
+          // Sold-out event
+          const eventId = `soldout-${watchId}-${pid}-${detectedAtCompact}`;
+          const event = {
+            id: eventId,
+            type: 'sold_out',
+            maker_slug: watch.maker_slug || null,
+            ...(watch.retailer ? makerFields(aliases, product, null, watch) : {}),
+            watch_id: watchId,
+            product_name: product.name,
+            product_url: product.url,
+            detected_at: detectedAt,
+            price: product.price,
+            source_url: watch.url,
+            product: product.product
+          };
+          const dur = soldOutDuration(savedProduct, detectedAt);
+          if (dur) Object.assign(event, dur);
+          newSoldOuts.unshift(event); // newest first
+        } else if (wasAvailable && isAvailable) {
+          // Stays in stock: preserve in_stock_since
+          if (savedProduct.in_stock_since) product.in_stock_since = savedProduct.in_stock_since;
+        }
+      }
+      if (savedProduct && savedProduct.qty_cart_at) product.qty_cart_at = savedProduct.qty_cart_at; // kept after sell-out for the 6h first-count dedupe
+      if (savedProduct && wasAvailable && isAvailable) {
+        for (const k of ['qty_cart', 'qty_cart_status', 'cart_pending']) if (savedProduct[k] !== undefined) product[k] = savedProduct[k];
+      }
+      // Preserve fast_emitted flag across polls
+      if (savedProduct && savedProduct.fast_emitted) {
+        product.fast_emitted = true;
+      }
+      updatedProducts[pid] = product;
+    }
+
+    const changed = JSON.stringify(updatedProducts) !== JSON.stringify(savedProducts);
+    state[watchId] = {
+      baselined_at: savedWatch.baselined_at,
+      checked_at: changed ? checkedAt : savedWatch.checked_at,
+      products: updatedProducts
+    };
+  }
+
+  // Polite cached HTML quantity pass. It never throws, never touches availability or events, and mutates the same product records already stored in state.
+  let qtyStats = null;
+  if (qtyJobs.length > 0 && !DRY_RUN) {
+    try {
+      qtyStats = await runHtmlQtyPass(qtyJobs, { log: (m) => console.error(m) });
+    } catch (e) {
+      console.error('qty pass failed: ' + e.message);
+    }
+  }
+  for (const job of qtyJobs) {
+    if (!state[job.watchId]) continue;
+    if (Object.keys(job.meta).length > 0) state[job.watchId].qty_meta = job.meta;
+    else delete state[job.watchId].qty_meta;
+  }
+
+  // Cart-based stock counts (opt-in per shop via watch.cart_qty; every shop is disabled by default).
+  // First count only on restock/new events, then a re-count every run while in stock. Never blocks alerts.
+  let cartStats = null;
+  if (!DRY_RUN) {
+    try {
+      cartStats = await runCartPass({ watches, state, events: newRestocks, log: (m) => console.error(m) });
+    } catch (e) {
+      console.error('cart pass failed: ' + e.message);
+    }
+  }
+
+  // Write state file unless nothing changed (keeps scheduled runs from committing every time)
+  const stateOut = JSON.stringify({ watches: state }, null, 2) + '\n';
+  const statePrev = await readFile(STATE_FILE, 'utf8').catch(() => null);
+  if (stateOut !== statePrev) {
+    await writeJSON(STATE_FILE, { watches: state });
+  }
+
+  // Build stock_now snapshot for all watches
+  const previousRestocksData = await readJSON(RESTOCKS_FILE, { updated: todayISO(), watch: [], restocks: [], stock_now: {} });
+  const previousStockNow = previousRestocksData.stock_now || {};
+  
+  const stockNow = {};
+  const nowISO = new Date().toISOString();
+    
+  for (const watch of watches) {
+    const watchId = watch.id;
+    const finalProducts = state[watchId]?.products || {};
+    const inStockEntries = Object.entries(finalProducts).filter(([, p]) => p.available === true);
+    let inStockItems = inStockEntries
+      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}), ...(typeof p.qty === 'number' ? { qty: p.qty } : {}), ...(typeof p.qty_variants === 'number' ? { qty_variants: p.qty_variants } : {}), ...(typeof p.variants_in_stock === 'number' ? { variants_in_stock: p.variants_in_stock } : {}), ...(typeof p.variants_total === 'number' ? { variants_total: p.variants_total } : {}), ...(typeof p.qty !== 'number' && typeof p.qty_cart === 'number' ? { qty: p.qty_cart, qty_variants: 1, qty_source: 'cart', qty_at: p.qty_cart_at } : {}) }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    // Modern Fuel deduplication: same physical fountain pens listed under multiple product URLs.
+    // Keep one row per pen, preferring the "/products/the-fountain-pen" product URL.
+    if (watchId === 'modern-fuel') {
+      const aluminumColors = ['Black', 'Orange', 'Purple', 'Red'];
+      const metalNames = ['Studio Bronze', 'Titanium'];
+      const kept = new Map(); // key -> item (the one we keep)
+      const droppedUrls = new Set(); // product_urls of items we drop
+
+      for (const item of inStockItems) {
+        const url = item.product_url || item.url || '';
+        const name = item.name || '';
+        const product = item.product || name;
+
+        // Detect aluminum color edition variants: variant title is just the color (e.g., "Black")
+        // and product title contains "Aluminum Modern Fuel Fountain Pen Anodized Color Edition"
+        const isAluminumColorEdition = /Aluminum Modern Fuel Fountain Pen Anodized Color Edition/i.test(product);
+        // Detect "The Fountain Pen" aluminum variants: variant title like "Aluminum Black"
+        const isTheFountainPenAluminum = /The Fountain Pen/i.test(product) && /Aluminum (Black|Orange|Purple|Red)/i.test(name);
+        // Detect Studio Bronze / Titanium on "The Fountain Pen", "Fountain Pen", or "Modern Fuel Fountain Pen"
+        const isMetalVariant = (/(The Fountain Pen|Fountain Pen|Modern Fuel Fountain Pen)/i.test(product) || /(The Fountain Pen|Fountain Pen|Modern Fuel Fountain Pen)/i.test(name))
+          && (metalNames.some(m => new RegExp('\\b' + m.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&') + '\\b', 'i').test(name) || new RegExp('\\b' + m.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&') + '\\b', 'i').test(product)));
+
+        let key = null;
+        let isPreferred = false;
+
+        if (isAluminumColorEdition) {
+          // Match by color: variant title is the color
+          const color = aluminumColors.find(c => new RegExp('\\b' + c + '\\b', 'i').test(name));
+          if (color) key = 'aluminum-' + color.toLowerCase();
+        } else if (isTheFountainPenAluminum) {
+          // Match by color in "Aluminum Black" etc.
+          const color = aluminumColors.find(c => new RegExp('Aluminum\\s+' + c, 'i').test(name));
+          if (color) {
+            key = 'aluminum-' + color.toLowerCase();
+            isPreferred = /\/products\/the-fountain-pen/i.test(url);
+          }
+        } else if (isMetalVariant) {
+          const metal = metalNames.find(m => new RegExp('\\b' + m.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&') + '\\b', 'i').test(name) || new RegExp('\\b' + m.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&') + '\\b', 'i').test(product));
+          if (metal) {
+            key = 'metal-' + metal.toLowerCase().replace(/\s+/g, '-');
+            isPreferred = /\/products\/the-fountain-pen/i.test(url);
+          }
+        }
+
+        if (key) {
+          const existing = kept.get(key);
+          if (!existing) {
+            kept.set(key, item);
+          } else if (isPreferred && !/\/products\/the-fountain-pen/i.test(existing.product_url || existing.url || '')) {
+            // New item is preferred (has the-fountain-pen URL), drop the old one
+            droppedUrls.add(existing.product_url || existing.url);
+            kept.set(key, item);
+          } else {
+            // Keep existing, drop this one
+            droppedUrls.add(url);
+          }
+        }
+      }
+
+      if (droppedUrls.size > 0) {
+        inStockItems = inStockItems.filter(item => {
+          const url = item.product_url || item.url || '';
+          return !droppedUrls.has(url);
+        });
+      }
+    }
+      
+    const prevSnapshot = previousStockNow[watchId];
+    // Determine changed_at: keep previous if stock unchanged, else use current checked_at
+    // We'll compare the new items (without changed_at) with previous items to detect stock changes
+    const prevItems = prevSnapshot?.items || [];
+    const stripQty = (arr) => (arr || []).map(({ qty, qty_variants, ...rest }) => rest);
+    const itemsChanged = JSON.stringify(stripQty(inStockItems)) !== JSON.stringify(stripQty(prevItems));
+    // Stock changed since the last saved snapshot -> stamp this check's time.
+    const changedAt = !prevSnapshot || itemsChanged
+      ? nowISO
+      : (prevSnapshot.changed_at || nowISO);
+      
+    stockNow[watchId] = {
+      label: watch.label,
+      maker_slug: watch.maker_slug || null,
+      retailer: !!watch.retailer,
+      url: watch.url,
+      baselined_at: state[watchId]?.baselined_at,
+      ...(watch.stock_label ? { stock_label: watch.stock_label } : {}),
+      ...(watch.short ? { short: watch.short } : {}),
+      ...(watch.short_label ? { short_label: watch.short_label } : {}),
+      ...(watch.hide_qty === true ? { hide_qty: true } : {}),
+      changed_at: changedAt,
+      in_stock: inStockItems.length,
+      total: Object.keys(finalProducts).length,
+      items: inStockItems
+    };
+  }
+  
+  // Also keep stock_now for watches that failed to fetch (not in state but in previous)
+  for (const [watchId, prevSnapshot] of Object.entries(previousStockNow)) {
+    if (!(watchId in stockNow)) {
+      stockNow[watchId] = prevSnapshot;
+    }
+  }
+  
+  // Append quantity points to data/qty-history.json on change or heartbeat (read-only sources and cart counts).
+  if (!DRY_RUN) {
+    try {
+      const history = await readJSON(HISTORY_FILE, {});
+      let historyChanged = false;
+      const nowMs = Date.now();
+      for (const watch of watches) {
+        if (!state[watch.id]) continue;
+        const snap = stockNow[watch.id];
+        if (!snap) continue;
+        const byProduct = new Map();
+        for (const item of snap.items) {
+          const key = item.product || item.name;
+          const g = byProduct.get(key) || { qty: 0, missing: false, cart: false };
+          if (typeof item.qty === 'number' && item.qty > 0) g.qty += item.qty; else g.missing = true;
+          if (item.qty_source === 'cart') g.cart = true;
+          byProduct.set(key, g);
+        }
+        const method = watch.check?.method;
+        for (const [key, g] of byProduct) {
+          if (g.missing) continue;
+          const src = g.cart ? 'c' : method === 'squarespace-collection-json' ? 'f' : watch.qty_source ? 'h' : 'j';
+          if (appendQtyHistory(history, watch.id, key, g.qty, src, nowMs, HEARTBEAT_MS[src])) historyChanged = true;
+        }
+      }
+      if (historyChanged) await writeFile(HISTORY_FILE, JSON.stringify(history) + '\n');
+    } catch (e) {
+      console.error('qty history failed: ' + e.message);
+    }
+  }
+  
+  // Check if stock_now content changed (comparing full objects including changed_at)
+  const stockNowChanged = JSON.stringify(stockNow) !== JSON.stringify(previousStockNow);
+
+  // C) Compute tracking_since (minimum baselined_at across all watches)
+  let trackingSince = null;
+  for (const w of Object.values(state)) {
+    if (w.baselined_at) {
+      if (!trackingSince || w.baselined_at < trackingSince) {
+        trackingSince = w.baselined_at;
+      }
+    }
+  }
+  const trackingSinceChanged = trackingSince !== previousRestocksData.tracking_since;
+
+  // Determine if we need to write restocks.json
+  const hasNewEvents = newRestocks.length > 0 || newSoldOuts.length > 0;
+  const shouldWriteRestocks = hasNewEvents || stockNowChanged || trackingSinceChanged;
+  
+  if (shouldWriteRestocks) {
+    // Prune events older than RETENTION_DAYS
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - RETENTION_DAYS);
+    const cutoffISO = cutoff.toISOString();
+    const allRestocks = [...newRestocks, ...newSoldOuts, ...existingRestocks]
+      .filter(e => e.detected_at >= cutoffISO);
+    const updatedDate = hasNewEvents ? todayISO() : restocksData.updated;
+    await writeJSON(RESTOCKS_FILE, {
+      updated: updatedDate,
+      tracking_since: trackingSince,
+      watch: restocksData.watch,
+      stock_now: stockNow,
+      restocks: allRestocks
+    });
+  }
+
+  if (matchStats.total > 0) {
+    console.log('Retailer brand match: ' + matchStats.matched + '/' + matchStats.total + ' items matched to Maker Map makers');
+    if (matchStats.unreviewed.size > 0) {
+      console.log('Unreviewed retailer brands (add to the alias JSON): ' + [...matchStats.unreviewed].map(([b,n]) => b + ' (' + n + ')').join(', '));
+    }
+  }
+
+  // Prepare output
+  const output = {
+    checked: totalChecked,
+    baselined,
+    new_restocks: newRestocks.map(e => ({
+      type: e.type,
+      maker_slug: e.maker_slug,
+      product_name: e.product_name,
+      product_url: e.product_url
+    })),
+    new_sold_outs: newSoldOuts.map(e => ({
+      maker_slug: e.maker_slug,
+      product_name: e.product_name,
+      product_url: e.product_url
+    })),
+    in_stock_now: inStockNow,
+    errors,
+    qty_pass: qtyStats,
+    cart_pass: cartStats
+  };
+
+  console.log(JSON.stringify(output));
+  process.exit(0);
+}
+
+function isDirectRun() {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(entry)).href;
+  } catch {
+    return false;
+  }
+}
+
+if (isDirectRun()) {
+  main().catch(e => {
+    console.error(e);
+    process.exit(1);
+  });
+}
