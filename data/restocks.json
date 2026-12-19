@@ -6361,7 +6361,9 @@
             "currency": "USD"
           },
           "product": "Side Effects",
-          "product_url": "https://fellhoelter.com/products/side-effects"
+          "product_url": "https://fellhoelter.com/products/side-effects",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Side Effects – Kiss",
@@ -6371,7 +6373,9 @@
             "currency": "USD"
           },
           "product": "Side Effects",
-          "product_url": "https://fellhoelter.com/products/side-effects"
+          "product_url": "https://fellhoelter.com/products/side-effects",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Side Effects – Orb",
@@ -6381,7 +6385,9 @@
             "currency": "USD"
           },
           "product": "Side Effects",
-          "product_url": "https://fellhoelter.com/products/side-effects"
+          "product_url": "https://fellhoelter.com/products/side-effects",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Side Effects – Spike",
@@ -6391,7 +6397,9 @@
             "currency": "USD"
           },
           "product": "Side Effects",
-          "product_url": "https://fellhoelter.com/products/side-effects"
+          "product_url": "https://fellhoelter.com/products/side-effects",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "TiBolt Pen the \"Original Bolt Action Pen\"",
@@ -6401,7 +6409,9 @@
             "currency": "USD"
           },
           "product": "TiBolt Pen the \"Original Bolt Action Pen\"",
-          "product_url": "https://fellhoelter.com/products/fellhoelter-tibolt-pen-standard"
+          "product_url": "https://fellhoelter.com/products/fellhoelter-tibolt-pen-standard",
+          "qty": 8,
+          "qty_variants": 1
         }
       ]
     },
@@ -8595,7 +8605,9 @@
             "currency": "USD"
           },
           "product": "Contrail Pocket Pen",
-          "product_url": "https://aerocrafted.com/products/contrail-pocket-pen"
+          "product_url": "https://aerocrafted.com/products/contrail-pocket-pen",
+          "qty": 28,
+          "qty_variants": 1
         },
         {
           "name": "Retract Click Pen – Titanium/Bronze / Large (Parker)",
@@ -8605,7 +8617,9 @@
             "currency": "USD"
           },
           "product": "Retract Click Pen",
-          "product_url": "https://aerocrafted.com/products/retract-click-pen"
+          "product_url": "https://aerocrafted.com/products/retract-click-pen",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Retract Click Pen – Titanium/Bronze / Small (G2 Mini)",
@@ -8615,7 +8629,9 @@
             "currency": "USD"
           },
           "product": "Retract Click Pen",
-          "product_url": "https://aerocrafted.com/products/retract-click-pen"
+          "product_url": "https://aerocrafted.com/products/retract-click-pen",
+          "qty": 30,
+          "qty_variants": 1
         }
       ]
     },
@@ -9192,6 +9208,8 @@
           },
           "product": "Classic Pen - Brass",
           "product_url": "https://www.ajoto.com/products/classic-pen-brass",
+          "qty": 50,
+          "qty_variants": 1,
           "variants_in_stock": 4,
           "variants_total": 4
         },
@@ -9204,6 +9222,8 @@
           },
           "product": "Classic Pen - Stainless Steel",
           "product_url": "https://www.ajoto.com/products/classic-pen-stainless-steel",
+          "qty": 55,
+          "qty_variants": 1,
           "variants_in_stock": 4,
           "variants_total": 4
         }
@@ -10760,6 +10780,8 @@
           },
           "product": "Assegai Bolt Action Titanium Pen",
           "product_url": "https://arnobernardpens.com/products/assegai-bolt-action-pen",
+          "qty": 15,
+          "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
         }
@@ -14320,7 +14342,9 @@
           },
           "product": "Cptn Axel Full Size TiCkler Pen - Titanium UMS Distressed",
           "product_url": "https://recon1.com/products/cptn-axel-full-size-tickler-pen-titanium-ums-distressed",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Cptn Axel G2 TiBolt Pen - Titanium/Micarta",
@@ -14331,7 +14355,9 @@
           },
           "product": "Cptn Axel G2 TiBolt Pen - Titanium/Micarta",
           "product_url": "https://recon1.com/products/cptn-axel-g2-tibolt-pen-titanium-micarta",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Cptn Axel TinyBolt Pen – Damasteel Dragon Black Nickel Mokume Tip & Hardware",
@@ -14643,7 +14669,9 @@
           },
           "product": "Dmitry Streltsov Skulls Engraved Titanium Pen",
           "product_url": "https://ncblade.com/products/dmitry-streltsov-skulls-engraved-titanium-pen",
-          "maker": "dmitry-streltsov"
+          "maker": "dmitry-streltsov",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Dmitry Streltsov Spooky Amelia Titanium Pen",
@@ -14856,7 +14884,9 @@
           "product": "Marfione Custom Siphon Pen II Titanium Galactic Gold Slab Side w/ Brass Cartridge Tube & Blue Accents",
           "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-galactic-gold-slab-side-w-brass-cartridge-tube-blue-accents",
           "maker": null,
-          "brand": "Marfione Custom Knives"
+          "brand": "Marfione Custom Knives",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon Pen II Titanium Ice Blue Frag w/ Blue Accents",
@@ -17389,7 +17419,9 @@
           },
           "product": "Tactile Turn KnifeJoy Exclusive Standard Bolt Action Pen with Bright Red Bolt and Reindeer Brown Cerakote",
           "product_url": "https://www.knifejoy.com/products/tactile-turn-knifejoy-exclusive-standard-bolt-action-pen-with-bright-red-bolt-and-reindeer-brown-cerakote",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn KnifeJoy Exclusive Standard Side Click Pen with M81 Camo Cerakote",
@@ -17400,7 +17432,9 @@
           },
           "product": "Tactile Turn KnifeJoy Exclusive Standard Side Click Pen with M81 Camo Cerakote",
           "product_url": "https://www.knifejoy.com/products/tactile-turn-knifejoy-exclusive-standard-side-click-pen-with-m81-camo-cerakote",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Short DLC Titanium Clip Action Pen",
@@ -24440,7 +24474,9 @@
           "product": "Microtech Siphon II Pen 401-SS-BB Stainless Steel Beadblast",
           "product_url": "https://pvk.com/microtech-siphon-ii-pen-beadblast-p/1mt-401-ss-bb.htm",
           "maker": null,
-          "brand": "Microtech"
+          "brand": "Microtech",
+          "qty": 13,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Siphon II Pen 401-SS-BKAP Stainless Steel Black, Apocalyptic Internals",
@@ -24452,7 +24488,9 @@
           "product": "Microtech Siphon II Pen 401-SS-BKAP Stainless Steel Black, Apocalyptic Internals",
           "product_url": "https://pvk.com/microtech-siphon-ii-black-pen-apocalyptic-internal-p/1mt-401-ss-bkap.htm",
           "maker": null,
-          "brand": "Microtech"
+          "brand": "Microtech",
+          "qty": 20,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Siphon II Pen 401-SS-GY Stainless Steel Gray, Silver Hardware",
@@ -25149,7 +25187,9 @@
           },
           "product": "Nottingham Tactical Custom TiButton DarkTi - Double Lock Pen - Right Hand - Parker - Partially Digital - Fully Build",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-darkti-double-lock-pen-right-hand-parker-partially-digital-fully-build",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - FDE & Black Distressed Cerakote - Marksman",
@@ -25303,7 +25343,9 @@
           },
           "product": "Nottingham Tactical Custom TiButton Single Lock Pen #655 - Right Hand - Parker - Zirconium - Full Carved Machined Clip - Oil Slick Finish",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-zirconium-full-carved-machined-clip-oil-slick-finish",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Leadslinger 7MM - Old School Standard Tumbled Brass",
@@ -25713,7 +25755,9 @@
           },
           "product": "Blackside Customs Pen Titanium Matte Finish",
           "product_url": "https://southernblades.com/products/blackside-customs-pen-titanium-matte-finish",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs Pen Titanium Polished Finish",
@@ -25724,7 +25768,9 @@
           },
           "product": "Blackside Customs Pen Titanium Polished Finish",
           "product_url": "https://southernblades.com/products/blackside-customs-pen-titanium-polished-finish",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 3,
+          "qty_variants": 1
         }
       ]
     }
