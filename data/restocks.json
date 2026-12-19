@@ -3532,7 +3532,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 17,
+          "qty": 23,
           "qty_variants": 1
         },
         {
@@ -14319,7 +14319,9 @@
           },
           "product": "Cptn Axel Full Size TiBolt Pen - Twisted Flute Tuxedo CrystalTi W CrystalTi Fap Cap Monochrome ZircuTi Clip",
           "product_url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-twisted-flute-tuxedo-crystalti-w-crystalti-fap-cap-monochrome-zircuti-clip",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Cptn Axel Full Size TiCkler Pen - \"Hibiskull\" Blue Titanium",
@@ -14330,7 +14332,9 @@
           },
           "product": "Cptn Axel Full Size TiCkler Pen - \"Hibiskull\" Blue Titanium",
           "product_url": "https://recon1.com/products/cptn-axel-full-size-tickler-pen-hibiskull-blue-titanium",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Cptn Axel Full Size TiCkler Pen - \"Hibiskull\" Teal W/ Milled Titanium Clip and Damasteel Parts",
@@ -14341,7 +14345,9 @@
           },
           "product": "Cptn Axel Full Size TiCkler Pen - \"Hibiskull\" Teal W/ Milled Titanium Clip and Damasteel Parts",
           "product_url": "https://recon1.com/products/cptn-axel-full-size-tickler-pen-hibiskull-teal-w-milled-titanium-clip-and-damasteel-parts",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Cptn Axel Full Size TiCkler Pen - Titanium UMS Distressed",
@@ -14707,7 +14713,9 @@
           },
           "product": "Fellhoelter Bolt Action Titanium Wilson Pen 5.5\"",
           "product_url": "https://ncblade.com/products/fellhoelter-bolt-action-titanium-celtic-pen",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiNyBolt Titanium WWIII M22 Pen 4\"",
@@ -14718,7 +14726,9 @@
           },
           "product": "Fellhoelter TiNyBolt Titanium WWIII M22 Pen 4\"",
           "product_url": "https://ncblade.com/products/fellhoelter-tinybolt-titanium-wwiii-m22-pen-4",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Heretic Knives Maverick Customs Scribe Flipper Black w/ Green Splatter Pen H083-BLK-GRNSP",
@@ -14730,7 +14740,9 @@
           "product": "Heretic Knives Maverick Customs Scribe Flipper Black w/ Green Splatter Pen H083-BLK-GRNSP",
           "product_url": "https://ncblade.com/products/heretic-knives-maverick-customs-scribe-flipper-black-w-green-splatter-pen-h083-blk-grnsp",
           "maker": null,
-          "brand": "Heretic Knives"
+          "brand": "Heretic Knives",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Heretic Knives Maverick Customs Scribe Flipper Green w/ Black Splatter Pen H083-GRN-BLKSP",
@@ -16753,7 +16765,9 @@
           },
           "product": "Fellhoelter Tibolt Anarchy Full Engraved Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-anarchy-full-engraved-titanium-pen",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Butt Cap Copper Star of David",
@@ -16900,7 +16914,9 @@
           },
           "product": "Fellhoelter Tibolt Full Wilson Engraved Pen",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-full-wilson-engraved-pen",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter Tibolt Full Wilson Engraved Pen Tumbled",
@@ -24148,7 +24164,9 @@
           },
           "product": "Blackside Customs Pen - Aircraft Aluminum, Midnight Blue, Ti Clip",
           "product_url": "https://pvk.com/blackside-customs-pen-aircraft-aluminum-midnigh-p/bc-bsc-p-almb.htm",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs Pen - Hydra Black And Red Cerakote Copper",
@@ -24159,7 +24177,9 @@
           },
           "product": "Blackside Customs Pen - Hydra Black And Red Cerakote Copper",
           "product_url": "https://pvk.com/blackside-customs-black-and-red-hydra-pen-cerako-p/bc-bsc-p-hydra.htm",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs Pen - Matte Blue Titanium",
@@ -25252,7 +25272,9 @@
           },
           "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Honey Badger FDE & Black Cerakote",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-honey-badger-fde-black-cerakote",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Flat Dark Earth & Black Cerakote",
@@ -25263,7 +25285,9 @@
           },
           "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Flat Dark Earth & Black Cerakote",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-rip-flat-dark-earth-black-cerakote",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Green & Black Distressed Cerakote",
