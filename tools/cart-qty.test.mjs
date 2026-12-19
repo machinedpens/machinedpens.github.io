@@ -342,7 +342,7 @@ describe('appendQtyHistory', () => {
 });
 
 describe('historyLine', () => {
-  test('formats 3-point series', () => {
+  test('shows where the sell-down started on an earlier day', () => {
     const nowMs = new Date('2024-12-14T12:00:00-05:00').getTime(); // Dec 14 in NY
     const points = [
       [Math.floor(new Date('2024-12-10T12:00:00-05:00').getTime() / 60000), 40, 'c'],
@@ -350,10 +350,10 @@ describe('historyLine', () => {
       [Math.floor(new Date('2024-12-14T12:00:00-05:00').getTime() / 60000), 3, 'c']
     ];
     const line = historyLine(points, nowMs);
-    assert.match(line, /was 40 on Dec 10, 12 on Dec 14, 3 today/);
+    assert.equal(line, 'started at 40 on Dec 10');
   });
 
-  test('formats 3-point series where last point is not today', () => {
+  test('uses on <date> when the start day is not today', () => {
     const nowMs = new Date('2024-12-15T12:00:00-05:00').getTime(); // Dec 15 in NY
     const points = [
       [Math.floor(new Date('2024-12-10T12:00:00-05:00').getTime() / 60000), 40, 'c'],
@@ -361,7 +361,7 @@ describe('historyLine', () => {
       [Math.floor(new Date('2024-12-14T12:00:00-05:00').getTime() / 60000), 3, 'c']
     ];
     const line = historyLine(points, nowMs);
-    assert.match(line, /was 40 on Dec 10, 12 on Dec 14, 3 on Dec 14/);
+    assert.equal(line, 'started at 40 on Dec 10');
   });
 
   test('returns empty for fewer than 2 distinct points', () => {
@@ -373,6 +373,56 @@ describe('historyLine', () => {
       [Math.floor(nowMs / 60000) + 1, 10, 'c']
     ];
     assert.equal(historyLine(points2, nowMs), '');
+  });
+
+  test('shows started at N today for a same-day sell-down', () => {
+    const nowMs = new Date('2026-12-18T23:00:00-05:00').getTime();
+    const points = [
+      [Math.floor(new Date('2026-12-18T09:47:00-05:00').getTime() / 60000), 28, 'c'],
+      [Math.floor(new Date('2026-12-18T13:32:00-05:00').getTime() / 60000), 14, 'c'],
+      [Math.floor(new Date('2026-12-18T14:48:00-05:00').getTime() / 60000), 13, 'c'],
+      [Math.floor(new Date('2026-12-18T16:02:00-05:00').getTime() / 60000), 12, 'c'],
+      [Math.floor(new Date('2026-12-18T17:17:00-05:00').getTime() / 60000), 9, 'c'],
+      [Math.floor(new Date('2026-12-18T19:47:00-05:00').getTime() / 60000), 7, 'c'],
+      [Math.floor(new Date('2026-12-18T22:02:00-05:00').getTime() / 60000), 6, 'c']
+    ];
+    const line = historyLine(points, nowMs);
+    assert.equal(line, 'started at 28 today');
+  });
+
+  test('shows restocked to N after a mid-history restock', () => {
+    const nowMs = new Date('2026-12-18T23:00:00-05:00').getTime();
+    const points = [
+      [Math.floor(new Date('2026-12-17T18:32:00-05:00').getTime() / 60000), 11, 'c'],
+      [Math.floor(new Date('2026-12-18T12:18:00-05:00').getTime() / 60000), 43, 'c'],
+      [Math.floor(new Date('2026-12-18T18:33:00-05:00').getTime() / 60000), 42, 'c']
+    ];
+    const line = historyLine(points, nowMs);
+    assert.equal(line, 'restocked to 43 today');
+  });
+
+  test('ignores +1 bumps when finding the run start', () => {
+    const nowMs = new Date('2026-12-18T23:00:00-05:00').getTime();
+    const points = [
+      [Math.floor(new Date('2026-12-16T17:47:00-05:00').getTime() / 60000), 52, 'c'],
+      [Math.floor(new Date('2026-12-18T02:17:00-05:00').getTime() / 60000), 51, 'c'],
+      [Math.floor(new Date('2026-12-18T21:17:00-05:00').getTime() / 60000), 52, 'c'],
+      [Math.floor(new Date('2026-12-18T23:47:00-05:00').getTime() / 60000), 51, 'c']
+    ];
+    const line = historyLine(points, nowMs);
+    assert.equal(line, 'started at 52 on Dec 16');
+  });
+
+  test('returns empty when the latest quantity is at or above the run start', () => {
+    const nowMs = new Date('2026-12-18T23:00:00-05:00').getTime();
+    const points = [
+      [Math.floor(new Date('2026-12-16T00:00:00-05:00').getTime() / 60000), 13, 'c'],
+      [Math.floor(new Date('2026-12-17T00:00:00-05:00').getTime() / 60000), 24, 'c'],
+      [Math.floor(new Date('2026-12-17T00:00:00-05:00').getTime() / 60000), 30, 'c'],
+      [Math.floor(new Date('2026-12-18T00:00:00-05:00').getTime() / 60000), 30, 'c']
+    ];
+    const line = historyLine(points, nowMs);
+    assert.equal(line, '');
   });
 });
 
