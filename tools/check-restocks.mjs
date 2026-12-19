@@ -1073,14 +1073,8 @@ async function main() {
       for (let i = 0; i < handles.length; i++) {
         if (consecutiveFailures >= 3) break;
         if (i > 0) await sleep(250);
-        let pj;
-        try {
-          pj = await fetchWithTimeout(`${origin}/products/${encodeURIComponent(handles[i])}.js`);
-        } catch (e) {
-          consecutiveFailures++;
-          continue;
-        }
-        if (!Array.isArray(pj?.variants)) {
+        const pj = await fetchShopifyQtyJson(origin, handles[i]);
+        if (!pj) {
           consecutiveFailures++;
           continue;
         }
@@ -1644,6 +1638,27 @@ async function main() {
 
   console.log(JSON.stringify(output));
   process.exit(0);
+}
+
+// Shopify quantity JSON for one product: try /products/<handle>.js, and if that fails
+// (non-OK such as 404, network error, invalid JSON) or has no variants array, fall back to
+// /products/<handle>.json (which wraps the product as { product: { variants: [...] } }).
+// Returns the product object with a variants array, or null if both fail.
+export async function fetchShopifyQtyJson(origin, handle, fetchJson = fetchWithTimeout) {
+  const h = encodeURIComponent(handle);
+  try {
+    const pj = await fetchJson(`${origin}/products/${h}.js`);
+    if (Array.isArray(pj?.variants)) return pj;
+  } catch {
+    // fall through to .json
+  }
+  try {
+    const pj = await fetchJson(`${origin}/products/${h}.json`);
+    if (Array.isArray(pj?.product?.variants)) return pj.product;
+  } catch {
+    // both failed
+  }
+  return null;
 }
 
 function isDirectRun() {
