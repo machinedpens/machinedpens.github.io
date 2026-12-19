@@ -13327,8 +13327,8 @@
       "baselined_at": "2026-12-12T15:27:25.356Z",
       "short": "BB",
       "short_label": "BB",
-      "changed_at": "2026-12-17T15:17:25.312Z",
-      "in_stock": 71,
+      "changed_at": "2026-12-19T06:47:30.907Z",
+      "in_stock": 70,
       "total": 158,
       "items": [
         {
@@ -14099,17 +14099,6 @@
           },
           "product": "TiCkler - Titanium Dragon",
           "product_url": "https://www.bladeandbeam.com/products/tickler-dragon",
-          "maker": "fellhoelter"
-        },
-        {
-          "name": "TiCkler - Titanium Spiral Fluted + Fap Cap",
-          "url": "https://www.bladeandbeam.com/products/tickler-spiral-fluted",
-          "price": {
-            "amount": 350,
-            "currency": "USD"
-          },
-          "product": "TiCkler - Titanium Spiral Fluted + Fap Cap",
-          "product_url": "https://www.bladeandbeam.com/products/tickler-spiral-fluted",
           "maker": "fellhoelter"
         }
       ]
@@ -25767,6 +25756,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-bladeandbeam-68161039040808-20261219T064627",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "bladeandbeam",
+      "product_name": "TiCkler - Titanium Spiral Fluted + Fap Cap",
+      "product_url": "https://www.bladeandbeam.com/products/tickler-spiral-fluted",
+      "detected_at": "2026-12-19T06:46:27.385Z",
+      "price": {
+        "amount": 350,
+        "currency": "USD"
+      },
+      "source_url": "https://www.bladeandbeam.com/collections/pens",
+      "product": "TiCkler - Titanium Spiral Fluted + Fap Cap"
+    },
     {
       "id": "soldout-eknives-40542-20261219T024654",
       "type": "sold_out",
