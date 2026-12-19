@@ -2055,8 +2055,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-19T03:32:56.825Z",
-      "in_stock": 103,
+      "changed_at": "2026-12-19T22:47:51.101Z",
+      "in_stock": 102,
       "total": 179,
       "items": [
         {
@@ -2361,18 +2361,6 @@
         },
         {
           "name": "Blue Bolt Pen – Dragonskin - Blue / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/blue-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Blue Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/blue-bolt-pen",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Blue Bolt Pen – Dragonskin - Blue / Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/blue-bolt-pen",
           "price": {
             "amount": 70,
@@ -26661,6 +26649,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-67679286296676-20261219T224527",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Blue Bolt Pen – Dragonskin - Blue / Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/blue-bolt-pen",
+      "detected_at": "2026-12-19T22:45:27.154Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Blue Bolt Pen"
+    },
     {
       "id": "new-magnus-pens-72422544015613-20261219T223042",
       "type": "new",
