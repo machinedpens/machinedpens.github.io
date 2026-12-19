@@ -7254,7 +7254,7 @@
           },
           "product": "The Lil Sancho Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
-          "qty": 19,
+          "qty": 18,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 5
@@ -8648,7 +8648,7 @@
           },
           "product": "Retract Click Pen",
           "product_url": "https://aerocrafted.com/products/retract-click-pen",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -9116,7 +9116,7 @@
           },
           "product": "Squire Classic Precious Metals Pens",
           "product_url": "https://baronfig.com/products/squire-precious-metals",
-          "qty": 287,
+          "qty": 286,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 3
@@ -15183,7 +15183,9 @@
           },
           "product": "Nottingham Tactical TIBUTTON Titanium G2 Full Size RIP Right Hand Single Lock Tumbled",
           "product_url": "https://ncblade.com/products/nottingham-tactical-tibutton-titanium-g2-full-size-rip-rh-sl-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TIBUTTON Titanium Parker Full Digital Right Hand Single Lock Blasted Tumbled",
@@ -15216,7 +15218,9 @@
           },
           "product": "Tactile Turn Abstract Seasonal Release w/ Black Top Titanium Bolt Action Standard (5.6”)",
           "product_url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-black-top-titanium-bolt-action-standard-5-6",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Abstract Seasonal Release w/ Blue Top Titanium Bolt Action Standard (5.6”)",
@@ -15696,7 +15700,9 @@
           },
           "product": "Tuff Writer MK2 MOD 1 Special Mission Pen Ti/Copper Bronze Ano",
           "product_url": "https://ncblade.com/products/tuff-writer-mk2-mod-1-special-mission-pen-ti-copper-bronze-ano",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Precision Press Pen Netrunner V-Spec",
@@ -16879,7 +16885,9 @@
           "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Ball Glass Breaker",
           "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-ball-glass-breaker",
           "maker": null,
-          "brand": "Demko Knives"
+          "brand": "Demko Knives",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Spike Glass Breaker",
@@ -16902,7 +16910,9 @@
           },
           "product": "Fellhoelter Tibolt 2 Tone Anarchy Engraved Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-2-tone-anarchy-engraved-titanium-pen",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter Tibolt 2 Tone ISO Engraved Titanium Pen",
@@ -24996,7 +25006,9 @@
           },
           "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Blue Back Piece",
           "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-blue-back-piece/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Red Back Piece",
@@ -25007,7 +25019,9 @@
           },
           "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Red Back Piece",
           "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-red-back-piece/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Yellow Back Piece",
@@ -26177,7 +26191,9 @@
           },
           "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Blue)",
           "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-blue",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Red)",
@@ -26188,7 +26204,9 @@
           },
           "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Red)",
           "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-red",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Yellow)",
