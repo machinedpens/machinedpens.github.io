@@ -1755,7 +1755,7 @@
           "qty": 80,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Bronze Side Click Pen",
@@ -1771,7 +1771,7 @@
           "qty": 40,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Bronze Slim Bolt Action Pen",
@@ -1787,7 +1787,7 @@
           "qty": 12,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Camo Bolt Action Pen",
@@ -1803,7 +1803,7 @@
           "qty": 18,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Camo Side Click Pen",
@@ -1819,7 +1819,7 @@
           "qty": 17,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Clip Action Grab Bag [Short]",
@@ -1835,7 +1835,7 @@
           "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Clip Action Grab Bag [Standard]",
@@ -1851,7 +1851,7 @@
           "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Clip Action Pen",
@@ -1864,10 +1864,10 @@
           "product_url": "https://tactileturn.com/products/clip-action-pen",
           "variants_in_stock": 5,
           "variants_total": 6,
-          "qty": 171,
+          "qty": 170,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Copper Bolt Action Pen",
@@ -1883,7 +1883,7 @@
           "qty": 80,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Copper Side Click Pen",
@@ -1899,7 +1899,7 @@
           "qty": 40,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Copper Slim Bolt Action Pen",
@@ -1912,10 +1912,10 @@
           "product_url": "https://tactileturn.com/products/copper-slim-bolt-action-pen",
           "variants_in_stock": 1,
           "variants_total": 3,
-          "qty": 12,
+          "qty": 11,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Eco Brass Bolt Action Pen",
@@ -2007,7 +2007,7 @@
           "qty": 12,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Titanium Side Click Pen",
@@ -2023,7 +2023,7 @@
           "qty": 188,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Titanium Slim Bolt Action Pen",
@@ -2036,10 +2036,10 @@
           "product_url": "https://tactileturn.com/products/slim-bolt-action-pen",
           "variants_in_stock": 2,
           "variants_total": 9,
-          "qty": 74,
+          "qty": 71,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:06:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         }
       ]
     },
@@ -5075,7 +5075,11 @@
             "currency": "USD"
           },
           "product": "Precision Press Pen - Aluminum",
-          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "qty": 3,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Precision Press Pen - Aluminum – Black",
@@ -5085,7 +5089,11 @@
             "currency": "USD"
           },
           "product": "Precision Press Pen - Aluminum",
-          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "qty": 3,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Precision Press Pen - Aluminum – OD Green",
@@ -5095,7 +5103,11 @@
             "currency": "USD"
           },
           "product": "Precision Press Pen - Aluminum",
-          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "qty": 3,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Precision Press Pen - Aluminum – Overload Blue",
@@ -5105,7 +5117,11 @@
             "currency": "USD"
           },
           "product": "Precision Press Pen - Aluminum",
-          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "qty": 3,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Precision Press Pen - Aluminum – Plasma Purple",
@@ -5115,7 +5131,11 @@
             "currency": "USD"
           },
           "product": "Precision Press Pen - Aluminum",
-          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "qty": 3,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Precision Press Pen - Aluminum – Slate Gray",
@@ -5125,7 +5145,11 @@
             "currency": "USD"
           },
           "product": "Precision Press Pen - Aluminum",
-          "product_url": "https://tuffwriter.com/products/precision-press-pen"
+          "product_url": "https://tuffwriter.com/products/precision-press-pen",
+          "qty": 3,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         }
       ]
     },
@@ -5621,7 +5645,11 @@
             "currency": "USD"
           },
           "product": "ROTA 0484 - Pencil",
-          "product_url": "https://machinewise.com/products/rota-0484-pencil"
+          "product_url": "https://machinewise.com/products/rota-0484-pencil",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         }
       ]
     },
@@ -5660,7 +5688,7 @@
           },
           "product": "Brass TechLiner Die Cap Pen -- (Acid Washed)",
           "product_url": "https://ti2design.com/products/brass-techliner-die-cap-pen-acid-washed-copy",
-          "qty": 7,
+          "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -5691,7 +5719,7 @@
           "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Brass TechLiner Grid Pen -- Checkered Paisley (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -5719,7 +5747,7 @@
           "qty": 1,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Brass TechLiner Grid Pen -- Inverse Robot Heart (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -5761,7 +5789,7 @@
           "qty": 1,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Brass TechLiner Grid Pen -- Sakura (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -5803,7 +5831,7 @@
           "qty": 4,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Copper TechLiner Grid Pen --  Tech Pirate LE (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -5817,7 +5845,7 @@
           "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Copper TechLiner Grid Pen -- Celtic Clover (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -5831,7 +5859,7 @@
           "qty": 1,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Copper TechLiner Grid Pen -- Checkered Paisley (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -5845,7 +5873,7 @@
           "qty": 1,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Copper TechLiner Grid Pen -- Galaxy LE (Acid Washed / Burnished) – Shorty 5.0\" (Pilot G2)",
@@ -5873,7 +5901,7 @@
           "qty": 1,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Copper TechLiner Grid Pen -- Sakura (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -5985,7 +6013,7 @@
           "qty": 5,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Titanium TechLiner Grid Pen --  Hawaiian Skulls (iwi po'o) (Tumbled) – Shorty 5.0\" (Pilot G2)",
@@ -5999,7 +6027,7 @@
           "qty": 8,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Titanium TechLiner Grid Pen --  Mech Operator LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -6013,7 +6041,7 @@
           "qty": 10,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Titanium TechLiner Grid Pen --  Mech Operator LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
@@ -6027,7 +6055,7 @@
           "qty": 4,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Titanium TechLiner Grid Pen --  Mech Operator LE (Tumbled) – Shorty 5.0\" (Pilot G2)",
@@ -6041,7 +6069,7 @@
           "qty": 8,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-18T18:51:00.000Z"
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
@@ -6079,7 +6107,11 @@
             "currency": "USD"
           },
           "product": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled)",
-          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled"
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
+          "qty": 9,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled) – Shorty 5.0\" (Pilot G2)",
@@ -6089,7 +6121,11 @@
             "currency": "USD"
           },
           "product": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled)",
-          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled"
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
+          "qty": 9,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Titanium TechLiner Grid Pen -- (Burnished) – Regular 5.75\" (Pilot G2)",
@@ -6100,7 +6136,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Burnished)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-burnished",
-          "qty": 2,
+          "qty": 3,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -6128,7 +6164,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Space Gray)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-space-gray",
-          "qty": 6,
+          "qty": 1,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -6156,7 +6192,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-anodized-blue-bronze",
-          "qty": 12,
+          "qty": 5,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -23644,7 +23680,11 @@
           },
           "product": "*Consignment* Big Design Ti Arto EDC Adjustable Pen",
           "product_url": "https://www.penchetta.com/products/consignment-big-design-ti-arto-edc-adjustable-pen",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "*Consignment* Tactile Turn Fallout Side-Click Mini Ballpoint Pen",
@@ -23688,7 +23728,11 @@
           },
           "product": "Big Idea Design EDC Click Ballpoint Pen",
           "product_url": "https://www.penchetta.com/products/big-idea-design-edc-click-ballpoint-pen",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Big Idea Design EDC Slim Click Ballpoint Pen – Copper",
@@ -23699,7 +23743,11 @@
           },
           "product": "Big Idea Design EDC Slim Click Ballpoint Pen",
           "product_url": "https://www.penchetta.com/products/big-idea-design-edc-slim-click-ballpoint-pen",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "MachineWise ROTA Titanium Ballpoint Pen – Click - Rose Pink Fluted - 381",
@@ -23710,7 +23758,11 @@
           },
           "product": "MachineWise ROTA Titanium Ballpoint Pen",
           "product_url": "https://www.penchetta.com/products/machinewise-rota-click-titanium-ballpoint-pen",
-          "maker": "machinewise"
+          "maker": "machinewise",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Magnus ClickShift Titanium \"Small Worm\" Ballpoint Pen",
@@ -23721,7 +23773,11 @@
           },
           "product": "Magnus ClickShift Titanium \"Small Worm\" Ballpoint Pen",
           "product_url": "https://www.penchetta.com/products/magnus-clickshift-titanium-small-worm-ballpoint-pen",
-          "maker": "magnus-pens"
+          "maker": "magnus-pens",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Magnus ClickShift Titanium Tumbled Ice Blue Grip \"Small Frag\" Ballpoint Pen",
@@ -23732,7 +23788,11 @@
           },
           "product": "Magnus ClickShift Titanium Tumbled Ice Blue Grip \"Small Frag\" Ballpoint Pen",
           "product_url": "https://www.penchetta.com/products/magnus-clickshift-titanium-tumbled-ice-blue-grip-small-frag-ballpoint-pen",
-          "maker": "magnus-pens"
+          "maker": "magnus-pens",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Maverick Custom Flipper Universal Pen – Brass / Milled Clip / Mokume",
@@ -23886,7 +23946,11 @@
           },
           "product": "Tactile Turn ANSØ Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-anso-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Tactile Turn ANSØ Pen – Titanium",
@@ -23897,7 +23961,11 @@
           },
           "product": "Tactile Turn ANSØ Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-anso-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Tactile Turn Bolt Action Pen – Amethyst Tonal / Standard",
@@ -23996,7 +24064,11 @@
           },
           "product": "Tactile Turn Camo Bolt Action Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Tactile Turn Camo Bolt Action Pen – Desert / Standard",
@@ -24007,7 +24079,11 @@
           },
           "product": "Tactile Turn Camo Bolt Action Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Tactile Turn Camo Bolt Action Pen – Space / Short",
@@ -24018,7 +24094,11 @@
           },
           "product": "Tactile Turn Camo Bolt Action Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Tactile Turn Camo Bolt Action Pen – Space / Standard",
@@ -24029,7 +24109,11 @@
           },
           "product": "Tactile Turn Camo Bolt Action Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-camo-bolt-action-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Tactile Turn Clip Action Pen – DLC Titanium",
@@ -24040,7 +24124,11 @@
           },
           "product": "Tactile Turn Clip Action Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-clip-action-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Tactile Turn Clip Action Pen – Raw Titanium",
@@ -24051,7 +24139,11 @@
           },
           "product": "Tactile Turn Clip Action Pen",
           "product_url": "https://www.penchetta.com/products/tactile-turn-clip-action-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "Tactile Turn Slim Bolt Action Pen – Titanium / Mini",
@@ -25318,7 +25410,11 @@
           },
           "product": "NT Pen & Pencil Set Topo TAD Edition",
           "product_url": "https://tripleaughtdesign.com/products/nt-pen-pencil-set-topo-tad-edition",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 7,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "NT Ti Clicker TB360 Topo TAD Edition – Stonewash",
@@ -25329,7 +25425,11 @@
           },
           "product": "NT Ti Clicker TB360 Topo TAD Edition",
           "product_url": "https://tripleaughtdesign.com/products/nt-ti-clicker-tb360-topo-tad-edition",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 12,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         },
         {
           "name": "TiButton Pen RH SL Topo TAD Edition – Midnight Bronze",
@@ -25340,7 +25440,11 @@
           },
           "product": "TiButton Pen RH SL Topo TAD Edition",
           "product_url": "https://tripleaughtdesign.com/products/tibutton-pen-rh-sl-topo-tad-edition",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 13,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-19T12:53:37.234Z"
         }
       ]
     },
