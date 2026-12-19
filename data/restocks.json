@@ -3318,7 +3318,7 @@
           },
           "product": "Field Pen | Bolt",
           "product_url": "https://www.machine-era.com/products/bolt",
-          "qty": 28,
+          "qty": 27,
           "qty_variants": 1
         },
         {
@@ -3560,7 +3560,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 100,
+          "qty": 99,
           "qty_variants": 1
         }
       ]
@@ -4509,7 +4509,7 @@
           },
           "product": "Clickshift™ \"Skelly Hex\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-hex-custom-titanium-pen-matte",
-          "qty": 85,
+          "qty": 84,
           "qty_variants": 1
         },
         {
@@ -15227,7 +15227,9 @@
           },
           "product": "Tactile Turn Abstract Seasonal Release w/ Blue Top Titanium Bolt Action Standard (5.6”)",
           "product_url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-blue-top-titanium-bolt-action-standard-5-6",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Abstract Seasonal Release w/ Red Top Titanium Bolt Action Standard (5.6”)",
@@ -15249,7 +15251,9 @@
           },
           "product": "Tactile Turn Abstract Seasonal Release w/ Yellow Top Titanium Bolt Action Standard (5.6”)",
           "product_url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-yellow-top-titanium-bolt-action-standard-5-6",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn All Star Seasonal Release Titanium Bolt Action Mini (4.6”)",
@@ -15361,7 +15365,9 @@
           },
           "product": "Tactile Turn Titanium Abstract Seasonal Release w/ Blue Top Bolt Action Short (5.1”) Pen",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-blue-top-bolt-action-short-5-1-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Abstract Seasonal Release w/ Red Top Bolt Action Short (5.1”) Pen",
@@ -17210,7 +17216,9 @@
           },
           "product": "Fellhoelter TiBolt Tiny Pen Engraved Dot TinyBolt",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-engraved-dot-full-tinybolt",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Tiny Pen Iso Brass Full Engraved TinyBolt",
@@ -17398,7 +17406,9 @@
           },
           "product": "Nottingham Tactical TiButton 360 Right Hand Double Lock Parker Full Size Smoothie",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-360-right-hand-double-lock-parker-full-size-smoothie",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock Blackened Killer Beez Pilot G2 Full-Size Pen",
@@ -17764,7 +17774,9 @@
           },
           "product": "Tactile Turn Standard Stonewash Titanium Clip Action Pen",
           "product_url": "https://www.knifejoy.com/products/tactile-turn-standard-stonewash-titanium-clip-action-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Standard Stonewash Titanium Switch Pen",
@@ -24684,7 +24696,9 @@
           },
           "product": "Maverick Customs Full Size FU Flipper Universal Pen Orange & White Cerakoted Aluminum,  SW Titanium Clip, Black & Purple G10 Flipper",
           "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-orange-white-cerakoted-aluminum-sw-titanium-clip-black-purple-g10-flipper/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Full Size FU Flipper Universal Pen Plain Timascus,  Timascus Flipper & Timascus Pocket Clip",
@@ -24747,7 +24761,9 @@
           },
           "product": "Maverick Customs Full Size FU Flipper Universal Pen Red & White Cerakoted Aluminum,  SW Titanium Clip, Black & Gray G10 Flipper",
           "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-red-white-cerakoted-aluminum-sw-titanium-clip-black-gray-g10-flipper/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Full Size FU Flipper Universal Pen Red & White Cerakoted Aluminum,  SW Titanium Clip, Tan G10 Flipper",
@@ -26078,7 +26094,9 @@
           },
           "product": "Tactile Turn Short Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
           "product_url": "https://northwestknives.com/products/tactile-turn-short-bolt-action-pen-roswell-seasonal-edition-2026-release",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Side Click Standard Pen - Off Grid 2026 Seasonal Release",
@@ -26089,7 +26107,9 @@
           },
           "product": "Tactile Turn Side Click Standard Pen - Off Grid 2026 Seasonal Release",
           "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-off-grid-2026-seasonal-release",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Side Click Standard Pen - Stonewashed Titanium Handle / Titanium Clip",
