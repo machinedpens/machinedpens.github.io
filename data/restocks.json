@@ -7282,7 +7282,7 @@
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
           "product_url": "https://bigidesign.com/products/ti-mini-pen",
-          "qty": 12,
+          "qty": 11,
           "qty_variants": 2,
           "variants_in_stock": 2,
           "variants_total": 5
@@ -14922,7 +14922,9 @@
           "product": "Heretic Knives Thoth Pen w/ Green Barrel & Titanium H038-GRN",
           "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-w-green-barrel-titanium-h038-grn",
           "maker": null,
-          "brand": "Heretic Knives"
+          "brand": "Heretic Knives",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Marfione Custom Siphon II Pen Copper w/ Naval Brass Lever & Tube",
@@ -15499,7 +15501,9 @@
           },
           "product": "Tactile Turn Titanium Ember Seasonal Release Mini Bolt Action Pen (4.4\")",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-ember-seasonal-release-mini-bolt-action-pen-4-4",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Ember Seasonal Release Slim Bolt Action Mini 4.4” Pen",
@@ -15510,7 +15514,9 @@
           },
           "product": "Tactile Turn Titanium Ember Seasonal Release Slim Bolt Action Mini 4.4” Pen",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-ember-seasonal-release-slim-bolt-action-mini-4-4-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Icefall Seasonal Release  Side Click Pen Mini (4.6”)",
@@ -17020,7 +17026,9 @@
           },
           "product": "Fellhoelter TiBolt Butt Cap Copper Star of David",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-butt-cap-copper-star-of-david",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Butt Cap Titanium Wilson",
@@ -17044,7 +17052,9 @@
           },
           "product": "Fellhoelter TiBolt Butt Cap Zirconium Star of David",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-butt-cap-zirconium-star-of-david",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Full Deluxe Standard Titanium Pen",
@@ -17250,7 +17260,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen Titanium Wilson Engraved",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-g2-pen-titanium-wilson-engraved",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Tiny Pen Anarchy Full Engraved TinyBolt",
@@ -25343,7 +25355,9 @@
           },
           "product": "Tactile Turn Clip Action Pen, Machined Titanium, Short Size 5.1\"",
           "product_url": "https://pvk.com/tactile-turn-clip-action-pen-machined-titanium-short-size-5-1/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Clip Action Pen, Machined Titanium, Standard Size 5.6\"",
@@ -25380,7 +25394,9 @@
           },
           "product": "Tactile Turn Clip Action Pen, Stonewashed Titanium, Standard Size 5.6\"",
           "product_url": "https://pvk.com/tactile-turn-clip-action-pen-stonewashed-titanium-standard-size-5-6/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Slim Bolt Action Pen, Black DLC Titanium, Short Size 5.1\"",
@@ -25391,7 +25407,9 @@
           },
           "product": "Tactile Turn Slim Bolt Action Pen, Black DLC Titanium, Short Size 5.1\"",
           "product_url": "https://pvk.com/tactile-turn-slim-bolt-action-pen-black-dlc-titanium-short-size-5-1/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Slim Bolt Action Pen, Black DLC Titanium, Standard Size 5.6\"",
