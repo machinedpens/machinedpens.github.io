@@ -3452,7 +3452,7 @@
           },
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
-          "qty": 21,
+          "qty": 20,
           "qty_variants": 1
         },
         {
@@ -14878,7 +14878,9 @@
           "product": "Heretic Knives Thoth Pen Miami Vice Cel Shade H038-CS-MV",
           "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-miami-vice-cel-shade-h038-cs-mv",
           "maker": null,
-          "brand": "Heretic Knives"
+          "brand": "Heretic Knives",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Heretic Knives Thoth Pen Red Cel Shade H038-CS-RD",
@@ -14890,7 +14892,9 @@
           "product": "Heretic Knives Thoth Pen Red Cel Shade H038-CS-RD",
           "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-red-cel-shade-h038-cs-rd",
           "maker": null,
-          "brand": "Heretic Knives"
+          "brand": "Heretic Knives",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Heretic Knives Thoth Pen Turquoise Cel Shade H038-CS-TQ",
@@ -16895,7 +16899,9 @@
           },
           "product": "Fellhoelter Tibolt 2 Tone ISO Engraved Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-2-tone-iso-engraved-titanium-pen",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter Tibolt 2 Tone Pentagram Engraved Titanium Pen",
@@ -17528,7 +17534,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock Pilot G2 Full-Size RIP Tumbled Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-pilot-g2-full-size-rip-titanium-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock Pilot G2 Full-Size YKNOTT Blackened and Tumbled Titanium Pen",
@@ -25304,7 +25312,9 @@
           },
           "product": "Tactile Turn Ultem Bolt Action Pen Mini Size 4.4\", Blue",
           "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-mini-size-4-4-blue/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Ultem Bolt Action Pen Mini Size 4.4\", Green",
@@ -25315,7 +25325,9 @@
           },
           "product": "Tactile Turn Ultem Bolt Action Pen Mini Size 4.4\", Green",
           "product_url": "https://pvk.com/tactile-turn-ultem-bolt-action-pen-mini-size-4-4-green/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Ultem Bolt Action Pen Short Size 5.1\", Blue",
@@ -25936,7 +25948,9 @@
           },
           "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Partially Digital Tumbled",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-partially-digital-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn  Switch Short Pen - Titanium Handle / Stainless Steel Clip",
@@ -25947,7 +25961,9 @@
           },
           "product": "Tactile Turn  Switch Short Pen - Titanium Handle / Stainless Steel Clip",
           "product_url": "https://northwestknives.com/products/tactile-turn-switch-short-pen-titanium-handle-titanium-clip",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Anso Standard Pen - Brass Handle / Milled Titanium Clip",
