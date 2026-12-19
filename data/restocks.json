@@ -3488,7 +3488,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 272,
+          "qty": 271,
           "qty_variants": 1
         },
         {
@@ -3500,7 +3500,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 272,
+          "qty": 271,
           "qty_variants": 1
         },
         {
@@ -3524,7 +3524,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 67,
+          "qty": 66,
           "qty_variants": 1
         },
         {
@@ -15240,7 +15240,9 @@
           },
           "product": "Tactile Turn Abstract Seasonal Release w/ Red Top Titanium Bolt Action Standard (5.6”)",
           "product_url": "https://ncblade.com/products/tactile-turn-abstract-seasonal-release-w-red-top-titanium-bolt-action-standard-5-6",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Abstract Seasonal Release w/ Yellow Top Titanium Bolt Action Standard (5.6”)",
@@ -15354,7 +15356,9 @@
           },
           "product": "Tactile Turn Titanium Abstract Seasonal Release w/ Black Top Bolt Action Short (5.1”) Pen",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-black-top-bolt-action-short-5-1-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Abstract Seasonal Release w/ Blue Top Bolt Action Short (5.1”) Pen",
@@ -15378,7 +15382,9 @@
           },
           "product": "Tactile Turn Titanium Abstract Seasonal Release w/ Red Top Bolt Action Short (5.1”) Pen",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-red-top-bolt-action-short-5-1-pen",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium Abstract Seasonal Release w/ Yellow Top Bolt Action Short (5.1”) Pen",
@@ -17279,7 +17285,9 @@
           },
           "product": "Fellhoelter TiBolt Tiny Pen TinyBolt Zirconium Anarchy",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-tinybolt-zirconium-anarchy",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Tiny Pen WILSON Brass Full Engraved TinyBolt",
@@ -17469,7 +17477,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock Parker Full Carved Blasted Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-full-carved-blasted-titanium-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock Parker Full Carved Titanium Pen",
@@ -17545,7 +17555,9 @@
           },
           "product": "Nottingham Tactical TiButton Right Hand Double Lock Pilot G2 Full-Size Full Carved Titanium Pen",
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-pilot-g2-full-size-full-carved-titanium-pen",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Right Hand Double Lock Pilot G2 Full-Size RIP Tumbled Titanium Pen",
@@ -24800,7 +24812,9 @@
           },
           "product": "Maverick Customs Mini FU Flipper Universal Pen Damasteel Body, Timascus Clip & Flipper",
           "product_url": "https://pvk.com/maverick-customs-mini-fu-flipper-universal-pen-damasteel-body-timascus-clip-flipper/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Mini FU Flipper Universal Pen Damasteel Body, Zirconium Clip & Flipper",
@@ -24811,7 +24825,9 @@
           },
           "product": "Maverick Customs Mini FU Flipper Universal Pen Damasteel Body, Zirconium Clip & Flipper",
           "product_url": "https://pvk.com/maverick-customs-mini-fu-flipper-universal-pen-damasteel-body-zirconium-clip-flipper/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Mini FU Flipper Universal Pen Mokume Body With Timascus Clip & Flipper",
@@ -24967,7 +24983,9 @@
           },
           "product": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Black Back Piece",
           "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-black-back-piece/",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Abstract Seasonal Release Bolt Action Pen Titanium Short Size 5.1\", Blue Back Piece",
@@ -26120,7 +26138,9 @@
           },
           "product": "Tactile Turn Side Click Standard Pen - Stonewashed Titanium Handle / Titanium Clip",
           "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-stonewashed-titanium-handle-titanium-clip",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Side Click Standard Pen Limited Edition - Camo Grey",
@@ -26131,7 +26151,9 @@
           },
           "product": "Tactile Turn Side Click Standard Pen Limited Edition - Camo Grey",
           "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-limited-edition-camo-grey",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Black)",
@@ -26142,7 +26164,9 @@
           },
           "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Black)",
           "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Blue)",
