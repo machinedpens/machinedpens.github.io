@@ -14217,7 +14217,9 @@
           },
           "product": "Bolt Action – Short – Copper",
           "product_url": "https://recon1.com/products/tactile-turn-bolt-action-short-copper",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Bolt Action – Standard – Copper",
@@ -14228,7 +14230,9 @@
           },
           "product": "Bolt Action – Standard – Copper",
           "product_url": "https://recon1.com/products/tactile-turn-bolt-action-standard-copper",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Chonk Fountain Pen",
@@ -15392,7 +15396,9 @@
           },
           "product": "Tactile Turn Titanium DLC Clip Action Pen Short",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-dlc-clip-action-pen-short",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Titanium DLC Clip Action Pen Standard",
@@ -15583,7 +15589,9 @@
           },
           "product": "Tactile Turn Titanium Stonewashed Switch Pen Short",
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-stonewashed-switch-pen-short",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Tonal Bolt Action Pen Amethyst Short",
@@ -17092,7 +17100,9 @@
           },
           "product": "Fellhoelter TiBolt G2 Pen Titanium DOTS Engraved",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-g2-pen-titanium-dots-engraved",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt G2 Pen Titanium ISO Engraved",
@@ -17195,7 +17205,9 @@
           },
           "product": "Fellhoelter TiBolt Tiny Pen Pentagram Full Engraved TinyBolt",
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tibolt-tiny-pen-pentagram-full-engraved-tinybolt",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiBolt Tiny Pen Straight Fluted TinyBolt",
@@ -24575,7 +24587,9 @@
           },
           "product": "Maverick Customs Full Size FU Flipper Universal Pen Crystalized Ringed Titanium,  Timascus Flipper & Pocket Clip",
           "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-crystalized-ringed-titanium-timascus-flipper-pocket-clip/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Full Size FU Flipper Universal Pen Frag Pattern Timascus,  Timascus Clip & Flipper",
@@ -24632,7 +24646,9 @@
           },
           "product": "Maverick Customs Full Size FU Flipper Universal Pen Plain Timascus,  Timascus Pocket Clip & Timascus Flipper",
           "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-plain-timascus-timascus-pocket-clip-timascus-flipper/",
-          "maker": "maverick-customs"
+          "maker": "maverick-customs",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Full Size FU Flipper Universal Pen Plain Zirconium,  Zirconium Flipper & Pocket Clip",
@@ -25796,7 +25812,9 @@
           },
           "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Tumbled",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Trifecta Tumbled",
@@ -25807,7 +25825,9 @@
           },
           "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Trifecta Tumbled",
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-trifecta-tumbled",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Matte Finish",
