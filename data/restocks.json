@@ -5038,21 +5038,10 @@
       "baselined_at": "2026-12-12T03:56:41.867Z",
       "short": "AUT",
       "short_label": "AUT",
-      "changed_at": "2026-12-20T06:47:33.241Z",
-      "in_stock": 1,
+      "changed_at": "2026-12-20T07:32:48.886Z",
+      "in_stock": 0,
       "total": 150,
-      "items": [
-        {
-          "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
-          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
-          "price": {
-            "amount": 221,
-            "currency": "CAD"
-          },
-          "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
-          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5"
-        }
-      ]
+      "items": []
     },
     "tuff-writer": {
       "label": "Tuff Writer",
@@ -26482,6 +26471,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-autmog-68865339392187-20261220T073043",
+      "type": "sold_out",
+      "maker_slug": "autmog",
+      "watch_id": "autmog",
+      "product_name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+      "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
+      "detected_at": "2026-12-20T07:30:43.203Z",
+      "price": {
+        "amount": 221,
+        "currency": "CAD"
+      },
+      "source_url": "https://www.autmog.com/collections/currently-available",
+      "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+      "in_stock_since": "2026-12-20T06:34:02.000Z",
+      "sold_out_in_ms": 3401203
+    },
     {
       "id": "new-autmog-68865339392187-20261220T064539",
       "type": "new",
