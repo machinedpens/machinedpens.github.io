@@ -3464,7 +3464,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 269,
+          "qty": 267,
           "qty_variants": 1
         },
         {
@@ -3476,7 +3476,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 269,
+          "qty": 267,
           "qty_variants": 1
         },
         {
@@ -3488,7 +3488,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 269,
+          "qty": 267,
           "qty_variants": 1
         },
         {
@@ -3500,7 +3500,7 @@
           },
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
-          "qty": 132,
+          "qty": 131,
           "qty_variants": 1
         },
         {
@@ -17907,8 +17907,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-19T08:03:09.440Z",
-      "in_stock": 281,
+      "changed_at": "2026-12-20T04:02:42.626Z",
+      "in_stock": 280,
       "total": 520,
       "items": [
         {
@@ -18082,19 +18082,6 @@
           "product_url": "https://www.dlttrading.com/big-idea-design-bolt-action-marker-dlc-black-titanium",
           "maker": "big-idea-design",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Big Idea Design Bolt Action Marker - Machined Raw Titanium",
-          "url": "https://www.dlttrading.com/big-idea-design-bolt-action-marker-machined-raw-titanium",
-          "price": {
-            "amount": 120,
-            "currency": "USD"
-          },
-          "product": "Big Idea Design Bolt Action Marker - Machined Raw Titanium",
-          "product_url": "https://www.dlttrading.com/big-idea-design-bolt-action-marker-machined-raw-titanium",
-          "maker": "big-idea-design",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -26583,6 +26570,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-dlttrading-174969-20261220T040156",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "big-idea-design",
+      "watch_id": "dlttrading",
+      "product_name": "Big Idea Design Bolt Action Marker - Machined Raw Titanium",
+      "product_url": "https://www.dlttrading.com/big-idea-design-bolt-action-marker-machined-raw-titanium",
+      "detected_at": "2026-12-20T04:01:56.200Z",
+      "price": {
+        "amount": 120,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Big Idea Design Bolt Action Marker - Machined Raw Titanium"
+    },
     {
       "id": "soldout-magnus-pens-72422555910397-20261220T015532",
       "type": "sold_out",
