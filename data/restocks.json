@@ -4406,8 +4406,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-20T01:57:31.398Z",
-      "in_stock": 29,
+      "changed_at": "2026-12-20T21:32:47.103Z",
+      "in_stock": 28,
       "total": 577,
       "items": [
         {
@@ -4667,16 +4667,6 @@
           },
           "product": "PL-793-W: Bolty™ - Grip - \"Smooth\"",
           "product_url": "https://magnuspens.com/products/pl-793-w-bolty™-smooth"
-        },
-        {
-          "name": "PL-794-X: Clickshift™ \"Augar\"",
-          "url": "https://magnuspens.com/products/pl-794-x-clickshift™-augar",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-794-X: Clickshift™ \"Augar\"",
-          "product_url": "https://magnuspens.com/products/pl-794-x-clickshift™-augar"
         },
         {
           "name": "PL-795-X: Clickshift™ \"Intake\"",
@@ -26441,6 +26431,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72422513934589-20261220T213043",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-794-X: Clickshift™ \"Augar\"",
+      "product_url": "https://magnuspens.com/products/pl-794-x-clickshift™-augar",
+      "detected_at": "2026-12-20T21:30:43.591Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-794-X: Clickshift™ \"Augar\"",
+      "in_stock_since": "2026-12-19T22:19:14.000Z",
+      "sold_out_in_ms": 83489591
+    },
     {
       "id": "soldout-spoke-design-48700252389588-20261220T163101",
       "type": "sold_out",
