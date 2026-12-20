@@ -1433,8 +1433,8 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-18T08:02:44.559Z",
-      "in_stock": 29,
+      "changed_at": "2026-12-20T13:33:06.712Z",
+      "in_stock": 28,
       "total": 576,
       "items": [
         {
@@ -1702,16 +1702,6 @@
           "url": "https://focusworksedc.com/products/sideswipe-tips",
           "price": {
             "amount": 40,
-            "currency": "USD"
-          },
-          "product": "Sideswipe Tips",
-          "product_url": "https://focusworksedc.com/products/sideswipe-tips"
-        },
-        {
-          "name": "Sideswipe Tips – Zirc / Polished / Energel",
-          "url": "https://focusworksedc.com/products/sideswipe-tips",
-          "price": {
-            "amount": 56,
             "currency": "USD"
           },
           "product": "Sideswipe Tips",
@@ -3416,7 +3406,7 @@
           },
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
-          "qty": 290,
+          "qty": 289,
           "qty_variants": 1
         },
         {
@@ -9176,7 +9166,7 @@
           },
           "product": "Journeyman Pen - Brass",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-brass",
-          "qty": 17,
+          "qty": 16,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -26471,6 +26461,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-focusworks-sideswipe-67820244992132-20261220T133033",
+      "type": "sold_out",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Tips – Zirc / Polished / Energel",
+      "product_url": "https://focusworksedc.com/products/sideswipe-tips",
+      "detected_at": "2026-12-20T13:30:33.374Z",
+      "price": {
+        "amount": 56,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Tips",
+      "in_stock_since": "2026-12-17T18:00:31.367Z",
+      "sold_out_in_ms": 243002007
+    },
     {
       "id": "soldout-autmog-68865339392187-20261220T081540",
       "type": "sold_out",
