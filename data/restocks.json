@@ -1321,8 +1321,8 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-18T16:17:56.793Z",
-      "in_stock": 7,
+      "changed_at": "2026-12-20T21:47:50.180Z",
+      "in_stock": 6,
       "total": 34,
       "items": [
         {
@@ -1347,18 +1347,6 @@
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
           "qty": 8,
-          "qty_variants": 1
-        },
-        {
-          "name": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
-          "url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
-          "price": {
-            "amount": 180,
-            "currency": "USD"
-          },
-          "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
-          "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -5648,7 +5636,7 @@
           },
           "product": "Brass TechLiner Die Cap Pen -- (Acid Washed)",
           "product_url": "https://ti2design.com/products/brass-techliner-die-cap-pen-acid-washed-copy",
-          "qty": 2,
+          "qty": 7,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-20T21:34:24.132Z"
@@ -6026,7 +6014,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
-          "qty": 9,
+          "qty": 13,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
@@ -6054,7 +6042,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Burnished)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-burnished",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -6082,7 +6070,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Space Gray)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-space-gray",
-          "qty": 1,
+          "qty": 6,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -6110,7 +6098,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-anodized-blue-bronze",
-          "qty": 5,
+          "qty": 12,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -26431,6 +26419,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-billetspin-fusion-6afb54f53c6da86fa2202180-20261220T214525",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/energe-ringed-thunderstorm-titanium",
+      "detected_at": "2026-12-20T21:45:25.844Z",
+      "price": {
+        "amount": 180,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium"
+    },
     {
       "id": "soldout-magnus-pens-72422513934589-20261220T213043",
       "type": "sold_out",
