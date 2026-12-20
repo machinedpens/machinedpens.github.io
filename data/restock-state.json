@@ -39624,8 +39624,9 @@
         }
       },
       "cart_meta": {
-        "backoff_until": "2026-12-20T12:53:37.234Z",
-        "blocks": 1
+        "backoff_until": "2026-12-21T17:19:27.922Z",
+        "blocks": 2,
+        "disabled_reason": "auto-disabled after 2 consecutive blocks"
       }
     },
     "q3d": {
@@ -86954,7 +86955,7 @@
           "listed_at": "2026-12-09T08:47:20-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T12:10:50.129Z",
+          "qty_cart_at": "2026-12-20T17:19:27.922Z",
           "qty_cart": 7,
           "qty_cart_status": "ok"
         },
@@ -86999,7 +87000,7 @@
           "listed_at": "2026-11-20T08:52:10-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T12:10:50.129Z",
+          "qty_cart_at": "2026-12-20T17:19:27.922Z",
           "qty_cart": 12,
           "qty_cart_status": "ok"
         },
@@ -87016,7 +87017,7 @@
           "listed_at": "2026-09-11T08:56:36-07:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T12:10:50.129Z",
+          "qty_cart_at": "2026-12-20T17:19:27.922Z",
           "qty_cart": 13,
           "qty_cart_status": "ok"
         },
