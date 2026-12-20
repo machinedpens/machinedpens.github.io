@@ -24299,7 +24299,7 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-20T04:32:34.645Z",
+      "changed_at": "2026-12-20T12:02:51.395Z",
       "in_stock": 9,
       "total": 80,
       "items": [
@@ -24327,19 +24327,6 @@
           "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
           "maker": "nottingham-tactical",
           "qty": 10,
-          "qty_variants": 1
-        },
-        {
-          "name": "Drop Date (12/23): URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
-          "url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
-          "price": {
-            "amount": 249,
-            "currency": "USD"
-          },
-          "product": "Drop Date (12/23): URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
-          "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
-          "maker": "magnus-pens",
-          "qty": 20,
           "qty_variants": 1
         },
         {
@@ -24381,6 +24368,19 @@
           "maker": null,
           "brand": "Blank Forces",
           "qty": 5,
+          "qty_variants": 1
+        },
+        {
+          "name": "URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
+          "url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
+          "price": {
+            "amount": 249,
+            "currency": "USD"
+          },
+          "product": "URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
+          "maker": "magnus-pens",
+          "qty": 20,
           "qty_variants": 1
         },
         {
