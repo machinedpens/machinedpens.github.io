@@ -3548,7 +3548,7 @@
           },
           "product": "Titanium Wallet",
           "product_url": "https://modernfuel.com/products/titanium-wallet",
-          "qty": 96,
+          "qty": 95,
           "qty_variants": 1
         }
       ]
@@ -25058,7 +25058,9 @@
           "product": "Microtech Siphon II Pen 401-GGTIBR-MCK, Galactic Green Slab Side W/Blue Hardware",
           "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-ggtibr-mck-galactic-green-slab-side-w-blue-hardware/",
           "maker": null,
-          "brand": "Microtech"
+          "brand": "Microtech",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Siphon II Pen 401-GPFRTIBR-MCK, Galactic Purple Frag Pattern W/Blue Hardware",
@@ -25070,7 +25072,9 @@
           "product": "Microtech Siphon II Pen 401-GPFRTIBR-MCK, Galactic Purple Frag Pattern W/Blue Hardware",
           "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-gpfrtibr-mck-galactic-purple-frag-pattern-w-blue-hardware/",
           "maker": null,
-          "brand": "Microtech"
+          "brand": "Microtech",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Siphon II Pen 401-GPTIBR-MCK, Galactic Purple Slab Side W/Blue Hardware",
@@ -25082,7 +25086,9 @@
           "product": "Microtech Siphon II Pen 401-GPTIBR-MCK, Galactic Purple Slab Side W/Blue Hardware",
           "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-gptibr-mck-galactic-purple-slab-side-w-blue-hardware/",
           "maker": null,
-          "brand": "Microtech"
+          "brand": "Microtech",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Siphon II Pen 401-RPTIBZSW-MCK, Royal Purple Slab Side W/Bronze Hardware",
