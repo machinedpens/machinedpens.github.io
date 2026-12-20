@@ -4436,8 +4436,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-20T00:03:16.337Z",
-      "in_stock": 35,
+      "changed_at": "2026-12-20T00:17:54.715Z",
+      "in_stock": 33,
       "total": 577,
       "items": [
         {
@@ -4487,16 +4487,6 @@
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-hex-custom-titanium-pen-matte",
           "qty": 84,
           "qty_variants": 1
-        },
-        {
-          "name": "PL-701-Y: Clickshift™ \"Mesh\" *BLEM*",
-          "url": "https://magnuspens.com/products/pl-701-y-clickshift™-augar",
-          "price": {
-            "amount": 277,
-            "currency": "USD"
-          },
-          "product": "PL-701-Y: Clickshift™ \"Mesh\" *BLEM*",
-          "product_url": "https://magnuspens.com/products/pl-701-y-clickshift™-augar"
         },
         {
           "name": "PL-712-W: \"Clickshift™ \"Viking\"",
@@ -4637,16 +4627,6 @@
           },
           "product": "PL-762-X: Clickshift™ \"Suppressor\"",
           "product_url": "https://magnuspens.com/products/pl-762-x-clickshift™-suppressor"
-        },
-        {
-          "name": "PL-767-X: Clickshift™ \"Golf Ball\"",
-          "url": "https://magnuspens.com/products/pl-767-x-clickshift™-golf-ball",
-          "price": {
-            "amount": 247,
-            "currency": "USD"
-          },
-          "product": "PL-767-X: Clickshift™ \"Golf Ball\"",
-          "product_url": "https://magnuspens.com/products/pl-767-x-clickshift™-golf-ball"
         },
         {
           "name": "PL-777-W: Clickshift™ \"Viking\"",
@@ -26599,6 +26579,40 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72295475871997-20261220T001537",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-767-X: Clickshift™ \"Golf Ball\"",
+      "product_url": "https://magnuspens.com/products/pl-767-x-clickshift™-golf-ball",
+      "detected_at": "2026-12-20T00:15:37.389Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-767-X: Clickshift™ \"Golf Ball\"",
+      "in_stock_since": "2026-12-12T18:14:58.000Z",
+      "sold_out_in_ms": 626439389
+    },
+    {
+      "id": "soldout-magnus-pens-72422452330749-20261220T001537",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-701-Y: Clickshift™ \"Mesh\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-701-y-clickshift™-augar",
+      "detected_at": "2026-12-20T00:15:37.389Z",
+      "price": {
+        "amount": 277,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-701-Y: Clickshift™ \"Mesh\" *BLEM*",
+      "in_stock_since": "2026-12-19T22:19:16.000Z",
+      "sold_out_in_ms": 6981389
+    },
     {
       "id": "soldout-magnus-pens-72422450594045-20261220T000047",
       "type": "sold_out",
