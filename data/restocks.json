@@ -5200,7 +5200,7 @@
           },
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
           "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1
         },
         {
@@ -7253,8 +7253,8 @@
       "baselined_at": "2026-12-12T06:49:00.949Z",
       "short": "SPOKE",
       "short_label": "SPOKE",
-      "changed_at": "2026-12-20T04:47:42.087Z",
-      "in_stock": 69,
+      "changed_at": "2026-12-20T16:32:46.581Z",
+      "in_stock": 68,
       "total": 179,
       "items": [
         {
@@ -7970,18 +7970,6 @@
           "product": "Roady XL (v3) - Silver Accents",
           "product_url": "https://spokedesign.com/products/roady-xl-v3-silver-hardware",
           "qty": 15,
-          "qty_variants": 1
-        },
-        {
-          "name": "Spoke Click Model A - Prototypes – Spoke Steel",
-          "url": "https://spokedesign.com/products/spoke-click-model-a-prototypes",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Spoke Click Model A - Prototypes",
-          "product_url": "https://spokedesign.com/products/spoke-click-model-a-prototypes",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -26461,6 +26449,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-spoke-design-48700252389588-20261220T163101",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "Spoke Click Model A - Prototypes – Spoke Steel",
+      "product_url": "https://spokedesign.com/products/spoke-click-model-a-prototypes",
+      "detected_at": "2026-12-20T16:31:01.676Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "Spoke Click Model A - Prototypes"
+    },
     {
       "id": "soldout-focusworks-sideswipe-67820244992132-20261220T133033",
       "type": "sold_out",
