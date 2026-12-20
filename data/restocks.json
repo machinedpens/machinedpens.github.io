@@ -3440,7 +3440,7 @@
           },
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
-          "qty": 19,
+          "qty": 18,
           "qty_variants": 1
         },
         {
@@ -4436,8 +4436,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-20T00:17:54.715Z",
-      "in_stock": 33,
+      "changed_at": "2026-12-20T00:33:22.602Z",
+      "in_stock": 32,
       "total": 577,
       "items": [
         {
@@ -4647,16 +4647,6 @@
           },
           "product": "PL-786-W: Bolty - Grip \"Fine Golf\"",
           "product_url": "https://magnuspens.com/products/pl-786-w-bolty-grip-fine-golf"
-        },
-        {
-          "name": "PL-787-X: Clickshift™ \"Mort\" *BLEM*",
-          "url": "https://magnuspens.com/products/pl-787-x-clickshift™-mort-blem",
-          "price": {
-            "amount": 357,
-            "currency": "USD"
-          },
-          "product": "PL-787-X: Clickshift™ \"Mort\" *BLEM*",
-          "product_url": "https://magnuspens.com/products/pl-787-x-clickshift™-mort-blem"
         },
         {
           "name": "PL-788-W: Bolty - Grip \"Fine Golf\"",
@@ -26579,6 +26569,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72383428559101-20261220T003043",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-787-X: Clickshift™ \"Mort\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-787-x-clickshift™-mort-blem",
+      "detected_at": "2026-12-20T00:30:43.134Z",
+      "price": {
+        "amount": 357,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-787-X: Clickshift™ \"Mort\" *BLEM*",
+      "in_stock_since": "2026-12-19T22:30:07.000Z",
+      "sold_out_in_ms": 7236134
+    },
     {
       "id": "soldout-magnus-pens-72295475871997-20261220T001537",
       "type": "sold_out",
