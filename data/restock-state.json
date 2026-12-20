@@ -32556,7 +32556,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T04:56:36.027Z",
+          "qty_cart_at": "2026-12-20T12:10:50.129Z",
           "qty_cart": 19,
           "qty_cart_status": "ok"
         },
@@ -32573,7 +32573,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T04:56:36.027Z",
+          "qty_cart_at": "2026-12-20T12:10:50.129Z",
           "qty_cart": 2,
           "qty_cart_status": "ok"
         },
@@ -32604,7 +32604,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T04:56:36.027Z",
+          "qty_cart_at": "2026-12-20T12:10:50.129Z",
           "qty_cart": 25,
           "qty_cart_status": "ok"
         },
@@ -32621,7 +32621,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T04:56:36.027Z",
+          "qty_cart_at": "2026-12-20T12:10:50.129Z",
           "qty_cart": 23,
           "qty_cart_status": "ok"
         },
@@ -32640,7 +32640,7 @@
           "baseline": true,
           "qty_cart_at": "2026-12-20T04:56:36.027Z",
           "qty_cart": 25,
-          "qty_cart_status": "ok"
+          "qty_cart_status": "blocked"
         },
         "43247050883123": {
           "name": "Precision Press Pen - Aluminum – Plutonium Orange",
@@ -32829,7 +32829,8 @@
         }
       },
       "cart_meta": {
-        "blocks": 0
+        "blocks": 1,
+        "backoff_until": "2026-12-21T12:10:50.129Z"
       }
     },
     "ensso": {
@@ -86930,7 +86931,7 @@
           "listed_at": "2026-12-09T08:47:20-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T04:56:36.027Z",
+          "qty_cart_at": "2026-12-20T12:10:50.129Z",
           "qty_cart": 7,
           "qty_cart_status": "ok"
         },
@@ -86975,7 +86976,7 @@
           "listed_at": "2026-11-20T08:52:10-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T04:56:36.027Z",
+          "qty_cart_at": "2026-12-20T12:10:50.129Z",
           "qty_cart": 12,
           "qty_cart_status": "ok"
         },
@@ -86992,7 +86993,7 @@
           "listed_at": "2026-09-11T08:56:36-07:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T04:56:36.027Z",
+          "qty_cart_at": "2026-12-20T12:10:50.129Z",
           "qty_cart": 13,
           "qty_cart_status": "ok"
         },
