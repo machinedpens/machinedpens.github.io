@@ -25871,8 +25871,8 @@
       "baselined_at": "2026-12-15T00:47:12.599Z",
       "short": "NWK",
       "short_label": "NWK",
-      "changed_at": "2026-12-18T17:48:00.221Z",
-      "in_stock": 50,
+      "changed_at": "2026-12-20T00:47:46.838Z",
+      "in_stock": 49,
       "total": 65,
       "items": [
         {
@@ -26266,19 +26266,6 @@
           "qty_variants": 1
         },
         {
-          "name": "Tactile Turn  Switch Short Pen - Titanium Handle / Stainless Steel Clip",
-          "url": "https://northwestknives.com/products/tactile-turn-switch-short-pen-titanium-handle-titanium-clip",
-          "price": {
-            "amount": 129,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn  Switch Short Pen - Titanium Handle / Stainless Steel Clip",
-          "product_url": "https://northwestknives.com/products/tactile-turn-switch-short-pen-titanium-handle-titanium-clip",
-          "maker": "tactile-turn",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
           "name": "Tactile Turn Anso Standard Pen - Brass Handle / Milled Titanium Clip",
           "url": "https://northwestknives.com/products/tactile-turn-anso-standard-pen-brass-handle-milled-titanium-clip",
           "price": {
@@ -26569,6 +26556,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-northwestknives-42388371406933-20261220T004740",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "northwestknives",
+      "product_name": "Tactile Turn  Switch Short Pen - Titanium Handle / Stainless Steel Clip",
+      "product_url": "https://northwestknives.com/products/tactile-turn-switch-short-pen-titanium-handle-titanium-clip",
+      "detected_at": "2026-12-20T00:47:40.542Z",
+      "price": {
+        "amount": 129,
+        "currency": "USD"
+      },
+      "source_url": "https://northwestknives.com/collections/pens-pencils",
+      "product": "Tactile Turn  Switch Short Pen - Titanium Handle / Stainless Steel Clip"
+    },
     {
       "id": "soldout-magnus-pens-72383428559101-20261220T003043",
       "type": "sold_out",
