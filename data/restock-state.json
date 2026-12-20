@@ -9030,9 +9030,9 @@
           "variants_total": 3,
           "first_seen": "2026-12-15T01:30:27.652Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-19T12:53:37.234Z",
+          "qty_cart_at": "2026-12-20T21:34:24.132Z",
           "qty_cart": 40,
-          "qty_cart_status": "blocked"
+          "qty_cart_status": "ok"
         },
         "p:15116931170672": {
           "name": "Titanium Side Click Pen",
@@ -9051,7 +9051,7 @@
           "baseline": true,
           "qty_cart_at": "2026-12-19T12:53:37.234Z",
           "qty_cart": 188,
-          "qty_cart_status": "ok"
+          "qty_cart_status": "blocked"
         },
         "p:15116852003184": {
           "name": "Zirconium Slim Bolt Action Pen",
@@ -11988,7 +11988,7 @@
       },
       "cart_meta": {
         "blocks": 1,
-        "backoff_until": "2026-12-20T19:06:46.924Z"
+        "backoff_until": "2026-12-21T21:34:24.132Z"
       }
     },
     "karas-pen-co": {
@@ -33967,9 +33967,9 @@
           "listed_at": "2026-10-19T14:35:50-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-18T18:51:00.000Z",
+          "qty_cart_at": "2026-12-20T21:34:24.132Z",
           "qty_cart": 7,
-          "qty_cart_status": "error"
+          "qty_cart_status": "ok"
         },
         "52717437714648": {
           "name": "Brass TechLiner Die Cap Pen -- (Acid Washed) – Regular 5.75\" (Pilot G2)",
@@ -33984,9 +33984,9 @@
           "listed_at": "2026-10-19T14:35:50-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-18T18:51:00.000Z",
+          "qty_cart_at": "2026-12-20T21:34:24.132Z",
           "qty_cart": 2,
-          "qty_cart_status": "blocked"
+          "qty_cart_status": "ok"
         },
         "52308664287448": {
           "name": "Titanium TechLiner Grid Pen -- Hanzō LE (Blue Ano / Hand Sanded) – Shorty 5.0\" (Pilot G2)",
@@ -34001,7 +34001,7 @@
           "listed_at": "2026-08-26T16:22:53-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-18T18:51:00.000Z",
+          "qty_cart_at": "2026-12-20T21:34:24.132Z",
           "qty_cart": 3,
           "qty_cart_status": "ok"
         },
@@ -34018,8 +34018,8 @@
           "listed_at": "2026-05-29T16:10:43-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-18T18:51:00.000Z",
-          "qty_cart": 3,
+          "qty_cart_at": "2026-12-20T21:34:24.132Z",
+          "qty_cart": 2,
           "qty_cart_status": "ok"
         },
         "51652243816664": {
@@ -34064,7 +34064,7 @@
           "listed_at": "2026-04-22T16:18:06-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-18T18:51:00.000Z",
+          "qty_cart_at": "2026-12-20T21:34:24.132Z",
           "qty_cart": 1,
           "qty_cart_status": "ok"
         },
@@ -34081,7 +34081,7 @@
           "listed_at": "2026-03-17T15:38:39-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-18T18:51:00.000Z",
+          "qty_cart_at": "2026-12-20T21:34:24.132Z",
           "qty_cart": 5,
           "qty_cart_status": "ok"
         },
@@ -34098,7 +34098,7 @@
           "listed_at": "2026-03-17T15:34:01-10:00",
           "first_seen": "2026-12-12T06:37:42.184Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-18T18:51:00.000Z",
+          "qty_cart_at": "2026-12-20T21:34:24.132Z",
           "qty_cart": 4,
           "qty_cart_status": "ok"
         },
@@ -34117,7 +34117,7 @@
           "baseline": true,
           "qty_cart_at": "2026-12-18T18:51:00.000Z",
           "qty_cart": 2,
-          "qty_cart_status": "ok"
+          "qty_cart_status": "blocked"
         },
         "51038478794968": {
           "name": "Titanium TechLiner Grid Pen --  Galaga LE (Matte TRD / Bronze Ano) – Shorty 5.0\" (Pilot G2)",
@@ -34625,7 +34625,7 @@
       },
       "cart_meta": {
         "blocks": 1,
-        "backoff_until": "2026-12-20T19:06:46.924Z"
+        "backoff_until": "2026-12-21T21:34:24.132Z"
       }
     },
     "oz-long-john": {
@@ -86918,7 +86918,7 @@
           "listed_at": "2026-12-09T08:47:20-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T17:19:27.922Z",
+          "qty_cart_at": "2026-12-20T21:34:24.132Z",
           "qty_cart": 7,
           "qty_cart_status": "ok"
         },
@@ -86963,7 +86963,7 @@
           "listed_at": "2026-11-20T08:52:10-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T17:19:27.922Z",
+          "qty_cart_at": "2026-12-20T21:34:24.132Z",
           "qty_cart": 12,
           "qty_cart_status": "ok"
         },
@@ -86980,7 +86980,7 @@
           "listed_at": "2026-09-11T08:56:36-07:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-20T17:19:27.922Z",
+          "qty_cart_at": "2026-12-20T21:34:24.132Z",
           "qty_cart": 13,
           "qty_cart_status": "ok"
         },
