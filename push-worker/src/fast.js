@@ -199,6 +199,13 @@ function pruneAlerted(state, now) {
   }
 }
 
+function pruneDelivered(state, now) {
+  if (!state.delivered || typeof state.delivered !== "object" || Array.isArray(state.delivered)) state.delivered = {};
+  for (const [k, v] of Object.entries(state.delivered)) {
+    if (!v || typeof v !== "object" || !Number.isFinite(Number(v.t)) || now - Number(v.t) > 86400) delete state.delivered[k];
+  }
+}
+
 function parseIndexEntryLocal(entry) {
   if (Array.isArray(entry)) return { id: entry[0], r: entry[1] === 1, t: entry[2] || "p" };
   if (entry && typeof entry === "object") return { id: entry.id, r: entry.r === 1 || entry.r === true, t: entry.t || "p" };
