@@ -426,65 +426,148 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
   const newDelivered = {};
 
   if (st.pending && st.pending.mode === "retry") {
-    // Retry mode: iterate over retryIds only
+    // Retry mode: send retry items only to retry ids, then new items to all eligible
     const retryIds = st.pending.retryIds;
+    const retryItemIds = new Set(Array.isArray(st.pending.retryItems) && st.pending.retryItems.length > 0
+      ? st.pending.retryItems.map(String)
+      : toAlert.map((v) => v.id));
+    const retryVariants = toAlert.filter((v) => retryItemIds.has(String(v.id)));
+    const newVariants = toAlert.filter((v) => !retryItemIds.has(String(v.id)));
+
+    const retryPayload = buildFastPayload(watch || {}, retryVariants);
     const newFailedIds = [];
+    let retrySent = 0;
+    let retryFailed = 0;
+    let retrySkipped = 0;
+    let retryDead = 0;
+    const retryDelivered = {};
+
     for (const subId of retryIds) {
       lastProcessedId = subId;
 
-      // Skip if already delivered for all variants in toAlert
-      let alreadyDelivered = toAlert.every((v) => {
+      let alreadyDelivered = retryVariants.every((v) => {
         const d = st.delivered && st.delivered[v.id];
         return d && d.ids.includes(String(subId));
       });
-      if (alreadyDelivered) { skipped++; continue; }
+      if (alreadyDelivered) { retrySkipped++; continue; }
 
       let record = null;
       try {
         record = typeof safeDeps.readSub === "function" ? await safeDeps.readSub(env, subId) : await readSubLocal(env, subId);
       } catch { record = null; }
-      if (!record) { skipped++; continue; }
-      if (watch && watch.source === "retailer" && record.retailers !== true) { skipped++; continue; }
-      if (typeof safeDeps.allowRecord === "function" && !safeDeps.allowRecord(record)) { skipped++; continue; }
-      if (!isLive(record, keys, nowSec)) { skipped++; continue; }
+      if (!record) { retrySkipped++; continue; }
+      if (watch && watch.source === "retailer" && record.retailers !== true) { retrySkipped++; continue; }
+      if (typeof safeDeps.allowRecord === "function" && !safeDeps.allowRecord(record)) { retrySkipped++; continue; }
+      if (!isLive(record, keys, nowSec)) { retrySkipped++; continue; }
 
       let result;
       try {
-        result = await sender(env, record, payload, budget, fetchImpl);
+        result = await sender(env, record, retryPayload, budget, fetchImpl);
       } catch { result = "failed"; }
 
       if (result === "sent") {
-        sent++;
-        for (const v of toAlert) {
-          if (!newDelivered[v.id]) newDelivered[v.id] = { ids: [], t: nowSec };
-          newDelivered[v.id].ids.push(String(subId));
+        retrySent++;
+        for (const v of retryVariants) {
+          if (!retryDelivered[v.id]) retryDelivered[v.id] = { ids: [], t: nowSec };
+          retryDelivered[v.id].ids.push(String(subId));
         }
       } else if (result === "dead") {
-        dead++;
+        retryDead++;
       } else {
-        failed++;
+        retryFailed++;
         newFailedIds.push(String(subId));
       }
+    }
+
+    for (const [vId, rec] of Object.entries(retryDelivered)) {
+      if (!newDelivered[vId]) newDelivered[vId] = { ids: [], t: nowSec };
+      newDelivered[vId].ids = [...new Set([...newDelivered[vId].ids, ...rec.ids])];
+    }
+
+    sent += retrySent;
+    failed += retryFailed;
+    skipped += retrySkipped;
+    dead += retryDead;
+
+    // Send queued new items to all eligible subscribers
+    let newItemsFailedIds = [];
+    if (newVariants.length > 0) {
+      const newPayload = buildFastPayload(watch || {}, newVariants);
+      const newBudget = { used: 0, max: Math.max(uniqRecipients.length, 45 - 6 - uniqRecipients.length) };
+      let newSent = 0;
+      let newFailed = 0;
+      let newSkipped = 0;
+      let newDead = 0;
+      const newDeliveredMap = {};
+
+      for (const subId of uniqRecipients) {
+        lastProcessedId = subId;
+
+        let alreadyDelivered = newVariants.every((v) => {
+          const d = st.delivered && st.delivered[v.id];
+          return d && d.ids.includes(String(subId));
+        });
+        if (alreadyDelivered) { newSkipped++; continue; }
+
+        let record = null;
+        try {
+          record = typeof safeDeps.readSub === "function" ? await safeDeps.readSub(env, subId) : await readSubLocal(env, subId);
+        } catch { record = null; }
+        if (!record) { newSkipped++; continue; }
+        if (watch && watch.source === "retailer" && record.retailers !== true) { newSkipped++; continue; }
+        if (typeof safeDeps.allowRecord === "function" && !safeDeps.allowRecord(record)) { newSkipped++; continue; }
+        if (!isLive(record, keys, nowSec)) { newSkipped++; continue; }
+
+        let result;
+        try {
+          result = await sender(env, record, newPayload, newBudget, fetchImpl);
+        } catch { result = "failed"; }
+
+        if (result === "sent") {
+          newSent++;
+          for (const v of newVariants) {
+            if (!newDeliveredMap[v.id]) newDeliveredMap[v.id] = { ids: [], t: nowSec };
+            newDeliveredMap[v.id].ids.push(String(subId));
+          }
+        } else if (result === "dead") {
+          newDead++;
+        } else {
+          newFailed++;
+          newItemsFailedIds.push(String(subId));
+        }
+      }
+
+      for (const [vId, rec] of Object.entries(newDeliveredMap)) {
+        if (!newDelivered[vId]) newDelivered[vId] = { ids: [], t: nowSec };
+        newDelivered[vId].ids = [...new Set([...newDelivered[vId].ids, ...rec.ids])];
+      }
+
+      sent += newSent;
+      failed += newFailed;
+      skipped += newSkipped;
+      dead += newDead;
     }
 
     const newAttempts = (st.pending.attempts || 0) + 1;
     const remainingRetryIds = newFailedIds.filter(id => retryIds.includes(id));
 
     if (remainingRetryIds.length > 0 && newAttempts < 3) {
+      const allFailedIds = [...new Set([...remainingRetryIds, ...newItemsFailedIds])];
+      const allFailedItems = [...new Set([...Array.from(retryItemIds), ...newVariants.map(v => String(v.id))])];
       st.pending = {
         mode: "retry",
-        retryIds: remainingRetryIds,
+        retryIds: allFailedIds,
+        retryItems: allFailedItems,
+        variants: st.pending.variants,
         attempts: newAttempts,
-        variants: st.pending.variants
+        failedIds: [...new Set([...(st.pending.failedIds || []), ...newFailedIds, ...newItemsFailedIds])],
       };
     } else {
-      delete st.pending;
-      const hasFailures = remainingRetryIds.length > 0;
-      if (newAttempts >= 3 && hasFailures) {
-        // dropped: do not write alerted timestamps
-      } else {
+      const hasAnyFailures = remainingRetryIds.length > 0 || newItemsFailedIds.length > 0;
+      if (!hasAnyFailures) {
         for (const v of toAlert) st.alerted[v.id] = nowSec;
       }
+      delete st.pending;
     }
   } else {
     // Chunk mode
@@ -677,6 +760,7 @@ function normalizeState(raw) {
     state.pending = {
       mode: obj.pending.mode === "retry" ? "retry" : "chunk",
       variants: obj.pending.variants,
+      retryItems: Array.isArray(obj.pending.retryItems) ? obj.pending.retryItems.map(String) : [],
       cursor: typeof obj.pending.cursor === "string" ? obj.pending.cursor : null,
       attempts: Number.isFinite(Number(obj.pending.attempts)) ? Math.floor(Number(obj.pending.attempts)) : 0,
       failedIds: Array.isArray(obj.pending.failedIds) ? obj.pending.failedIds.map(String) : [],
