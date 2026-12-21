@@ -2450,7 +2450,7 @@
       } else if (built.decks === 0) {
         if (searching) {
           swStock.innerHTML = '<p class="restocks-empty">No pens match \u201c' + escapeHtml(swState.q) + '\u201d.</p>' +
-            '<p class="sw-empty-actions"><button type="button" class="sw-linkbtn" data-sw-clear">Clear search</button></p>' +
+            '<p class="sw-empty-actions"><button type="button" class="sw-linkbtn" data-sw-clear>Clear search</button></p>' +
             (favOnly && hasFavs ? '<p class="restocks-empty">Favorites is on. Turn it off to search all makers.</p>' : '');
         } else {
           var emptyMsg = preorderActive(filteredWatchList, stockNow) ? 'Nothing on preorder right now.' : 'Nothing in stock right now.';
@@ -2631,7 +2631,7 @@
       var shopEl = document.getElementById(id);
       var isHeadline = shopEl && shopEl.classList.contains('pen-card--headline');
       var isShop = shopEl && shopEl.classList.contains('restock-shop');
-      var retailerEl = document.querySelector('#sw-stock [data-watch-id="' + id + '"]');
+      var retailerEl = findStockWatchEl(id);
       if (isShop || isHeadline || retailerEl) setTab('in-stock', false);
       scrollToHashSoon();
       setTimeout(function () { highlightHashTarget(hash); }, 0);
@@ -2678,6 +2678,16 @@
     setTimeout(function () { card.classList.remove('pen-card-alert'); }, 4000);
   }
 
+  // Safe lookup of an In stock element by watch id (the hash may contain selector characters).
+  function findStockWatchEl(id) {
+    if (!swStock) return null;
+    var els = swStock.querySelectorAll('[data-watch-id]');
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].getAttribute('data-watch-id') === id) return els[i];
+    }
+    return null;
+  }
+
   function highlightHashTarget(hash) {
     var parts = hash.split('/');
     var id = parts[0];
@@ -2689,7 +2699,7 @@
       el.scrollIntoView({ block: 'start' });
       return;
     }
-    var target = document.querySelector('#sw-stock [data-watch-id="' + id + '"]');
+    var target = findStockWatchEl(id);
     if (target) {
       var details = target.closest('details.sw-maker-more');
       if (details) {
