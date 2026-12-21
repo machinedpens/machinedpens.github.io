@@ -237,6 +237,7 @@ html.alerts-open { overflow: hidden; }
 .sw-feed-chips .sw-chip { min-height: 40px; padding: 4px 16px; }
 .sw-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .sw-chip.sold-out-chip[aria-pressed="true"] { background:#9f1239; border-color:#9f1239; color:#fff; }
+.sw-chip.sold-out-chip[aria-pressed="true"] .sw-chip-n { color: inherit; opacity: .85; }
 .sw-filter-hidden { display: none !important; }
 
 .st-period { display: flex; gap: 6px; margin: 12px 0 4px; }

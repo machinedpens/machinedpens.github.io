@@ -1076,6 +1076,27 @@
       models += filtered.length;
     });
 
+    // Compute sold-out count for the chip (same rules as the sold-out view)
+    var soldGroups = computeRecentGroups(data, Date.now()).sold;
+    if (favSet) {
+      soldGroups = soldGroups.filter(function (g) {
+        var mk = g.maker || g.maker_slug || g.brand || 'other';
+        return favSet[mk.toLowerCase()] === true;
+      });
+    }
+    if (searching) {
+      soldGroups = soldGroups.filter(function (g) {
+        var w = null;
+        for (var i = 0; i < (data.watch || []).length; i++) {
+          if (data.watch[i].id === g.watch_id) { w = data.watch[i]; break; }
+        }
+        var shopLabel = w ? w.label : '';
+        var mk = g.maker || g.maker_slug || g.brand || 'other';
+        return matchesTokens(g.title + ' ' + makerDisplayName(mk) + ' ' + mk + ' ' + shopLabel, tokens);
+      });
+    }
+    swDeckCounts.sold = soldGroups.length;
+
     html += '</ul>';
     return { html: html, models: models, decks: decks, counts: swDeckCounts };
   }
@@ -1087,8 +1108,11 @@
     var searching = tokens.length > 0;
     var favSet = null;
     if (favOnly) {
-      favSet = {};
-      readFavorites().forEach(function (s) { favSet[s] = true; });
+      var favs = readFavorites();
+      if (favs.length > 0) {
+        favSet = {};
+        favs.forEach(function (s) { favSet[s] = true; });
+      }
     }
 
     var groups = computeRecentGroups(data, nowMs).sold;
@@ -1233,7 +1257,7 @@
         html += '</li>';
 
         if (more > 0) {
-          var isOpen = openState['sold-' + m.key] === true;
+          var isOpen = searching || openState['sold-' + m.key] === true;
           var deckClass = more === 1 ? 'sw-deck-1' : 'sw-deck-2';
           var labelText = '+ ' + more + ' more sold out';
           var hideHtml = '<span class="sw-deck-hide">Hide ' + more + ' more</span>';
@@ -2585,11 +2609,12 @@
   }
 
   function renderPageMode(groups) {
+    var soldOutResult = null;
     // Sold out filter: replace in-stock decks with sold-out decks
     if (swState.stockFilter === 'sold') {
       var nowMs = Date.now();
-      var soldOut = buildSoldOutDecksHtml(nowMs);
-      swStock.innerHTML = soldOut.html;
+      soldOutResult = buildSoldOutDecksHtml(nowMs);
+      swStock.innerHTML = soldOutResult.html;
       renderStockChips();
       var heading = document.getElementById('stock-h');
       if (heading) {
@@ -2602,10 +2627,9 @@
           heading.parentNode.insertBefore(note, heading.nextSibling);
         }
       }
-      return;
     }
     var heading = document.getElementById('stock-h');
-    if (heading) {
+    if (heading && swState.stockFilter !== 'sold') {
       heading.textContent = 'In stock now';
       var existing = heading.nextElementSibling;
       if (existing && existing.classList.contains('sold-note')) existing.remove();
@@ -2702,10 +2726,11 @@
         filteredWatchList = byFav(watchList);
       }
       computeSellingFast();
-      var built = buildMakerDecksHtml(filteredWatchList, stockNow, hasFavs);
-      if (stockCountEl) stockCountEl.textContent = String(built.models);
-      var searching = tokens.length > 0;
-      if (favOnly && hasFavs && filteredWatchList.length === 0) {
+      if (swState.stockFilter !== 'sold') {
+        var built = buildMakerDecksHtml(filteredWatchList, stockNow, hasFavs);
+        if (stockCountEl) stockCountEl.textContent = String(built.models);
+        var searching = tokens.length > 0;
+        if (favOnly && hasFavs && filteredWatchList.length === 0) {
         swStock.innerHTML = '<p class="restocks-empty">None of your favorite makers are watched yet.</p>';
       } else if (built.decks === 0) {
         if (searching) {
@@ -2729,8 +2754,32 @@
         resultEl.textContent = resultText;
         resultEl.hidden = !resultText;
       }
-      updateToggleAllLabel();
-      updateFastChip();
+    } else {
+      // Sold out filter active: keep In stock tab count showing in-stock total
+      var totalInStock = 0;
+      filteredWatchList.forEach(function (w) {
+        var snap = stockNow[w.id] || {};
+        var items = Array.isArray(snap.items) ? snap.items : [];
+        var groups = groupByProduct(items);
+        if (!isPreorder(w, snap)) {
+          totalInStock += groups.length;
+        }
+      });
+      if (stockCountEl) stockCountEl.textContent = String(totalInStock);
+      renderStockChips();
+      var searching = tokens.length > 0;
+      var resultEl = document.getElementById('sw-result');
+      if (resultEl) {
+        var resultText = '';
+        if (searching && soldOutResult) {
+          resultText = soldOutResult.models === 0 ? 'No matches' : soldOutResult.models + (soldOutResult.models === 1 ? ' model' : ' models') + ' in ' + soldOutResult.decks + (soldOutResult.decks === 1 ? ' maker' : ' makers');
+        }
+        resultEl.textContent = resultText;
+        resultEl.hidden = !resultText;
+      }
+    }
+    updateToggleAllLabel();
+    updateFastChip();
     }
     renderHeadline(groups.sold);
     computeSellingFast();
