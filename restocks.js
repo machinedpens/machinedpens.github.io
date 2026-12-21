@@ -200,7 +200,7 @@
   var BIG_SHOP = 40;      // shops with more models than this start with maker groups collapsed
   var SMALL_GROUP = 8;    // maker groups with this many models or fewer always start open
   var swState = { q: '', sort: 'default', stockFilter: 'all' };
-  var swDeckCounts = { all: 0, makers: 0, retailers: 0, low: 0, preorder: 0 };
+  var swDeckCounts = { all: 0, makers: 0, retailers: 0, low: 0, preorder: 0, sold: 0 };
   var openState = {};     // data-key -> true/false: manual open/closed choices (recorded only while no search query)
 
   function norm(s) {
@@ -750,7 +750,7 @@
     var makers = {}; // slug -> { slug, name, groups: [], watch: null }
     var models = 0;
     var decks = 0;
-    swDeckCounts = { all: 0, makers: 0, retailers: 0, low: 0, preorder: 0 };
+    swDeckCounts = { all: 0, makers: 0, retailers: 0, low: 0, preorder: 0, sold: 0 };
 
     watchList.forEach(function (w) {
       var snap = stockNow[w.id] || {};
@@ -1080,6 +1080,240 @@
     return { html: html, models: models, decks: decks, counts: swDeckCounts };
   }
 
+  // Build sold-out maker decks for the In stock tab when the "Sold out" chip is active.
+  function buildSoldOutDecksHtml(nowMs) {
+    cardMode = true;
+    var tokens = queryTokens();
+    var searching = tokens.length > 0;
+    var favSet = null;
+    if (favOnly) {
+      favSet = {};
+      readFavorites().forEach(function (s) { favSet[s] = true; });
+    }
+
+    var groups = computeRecentGroups(data, nowMs).sold;
+
+    // Favorites filter
+    if (favSet) {
+      groups = groups.filter(function (g) {
+        var mk = g.maker || g.maker_slug || g.brand || 'other';
+        return favSet[mk.toLowerCase()] === true;
+      });
+    }
+
+    // Search filter
+    if (searching) {
+      groups = groups.filter(function (g) {
+        var w = null;
+        for (var i = 0; i < (data.watch || []).length; i++) {
+          if (data.watch[i].id === g.watch_id) { w = data.watch[i]; break; }
+        }
+        var shopLabel = w ? w.label : '';
+        var mk = g.maker || g.maker_slug || g.brand || 'other';
+        return matchesTokens(g.title + ' ' + makerDisplayName(mk) + ' ' + mk + ' ' + shopLabel, tokens);
+      });
+    }
+
+    // Group by maker
+    var makers = {};
+    groups.forEach(function (g) {
+      var key = g.maker || g.maker_slug || g.brand || 'other';
+      if (!makers[key]) makers[key] = [];
+      makers[key].push(g);
+    });
+
+    // Resolve maker names and sort A-Z
+    var makerList = Object.keys(makers).map(function (key) {
+      var mw = null;
+      for (var i = 0; i < (data.watch || []).length; i++) {
+        var x = data.watch[i];
+        if (x.maker_slug === key && !x.retailer) { mw = x; break; }
+      }
+      var name = mw ? mw.label : (makersMap[key] || makerDisplayName(key));
+      return { key: key, name: name, groups: makers[key] };
+    });
+    makerList.sort(function (a, b) {
+      return String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase());
+    });
+
+    // Sort within each maker: most recent sold out first
+    makerList.forEach(function (m) {
+      m.groups.sort(function (a, b) {
+        return Date.parse(b.detected_at) - Date.parse(a.detected_at);
+      });
+    });
+
+    var count = 0;
+    makerList.forEach(function (m) { count += m.groups.length; });
+    swDeckCounts.sold = count;
+
+    var html = '';
+    if (count === 0) {
+      html = '<p class="restocks-empty">No pens sold out in the last 3 days.</p>';
+    } else {
+      html = '<ul class="sw-list pen-cards">';
+      makerList.forEach(function (m) {
+        var mg = m.groups;
+        var lead = mg[0];
+        var more = mg.length - 1;
+
+        // Resolve lead watch
+        var leadWatch = null;
+        for (var i = 0; i < (data.watch || []).length; i++) {
+          if (data.watch[i].id === lead.watch_id) { leadWatch = data.watch[i]; break; }
+        }
+        var isRetailer = leadWatch ? !!(leadWatch.retailer || !leadWatch.maker_slug) : false;
+        var isPrivate = leadWatch ? /^private-/.test(leadWatch.id) : false;
+
+        // Maker link (same resolution as in-stock decks)
+        var makerHtml = '';
+        var mw = null;
+        for (var i = 0; i < (data.watch || []).length; i++) {
+          var x = data.watch[i];
+          if (x.maker_slug === m.key && !x.retailer) { mw = x; break; }
+        }
+        if (mw) {
+          makerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(mw.id) + '/">' + escapeHtml(m.name) + '</a>';
+        } else if (makersMap[m.key]) {
+          makerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(m.key) + '/">' + escapeHtml(m.name) + '</a>';
+        } else {
+          makerHtml = '<span class="pen-card-maker">' + escapeHtml(m.name) + '</span>';
+        }
+
+        // @ retailer tag
+        var atHtml = '';
+        if (isRetailer && leadWatch) {
+          var atUrl = isPrivate ? (leadWatch.url || '') : ('/retailers/' + escapeHtml(leadWatch.id) + '/');
+          var atRel = isPrivate ? ' rel="noopener"' : '';
+          if (atUrl) atHtml = '<a class="sw-at" href="' + escapeHtml(atUrl) + '"' + atRel + '>@ ' + escapeHtml(leadWatch.label) + '</a>';
+        }
+
+        // Price
+        var price = priceText(lead.price);
+
+        // Duration text
+        var durText = '';
+        if (typeof lead.sold_out_in_ms === 'number' && isFinite(lead.sold_out_in_ms) && lead.sold_out_in_ms >= 0) {
+          durText = 'Sold out in ' + formatDuration(lead.sold_out_in_ms);
+        }
+
+        // Relative time
+        var timeStr = timeAgo(new Date(Date.parse(lead.detected_at)));
+
+        // Meta parts in order: @ retailer, "Sold out in X", relative time
+        var metaParts = [];
+        if (atHtml) metaParts.push(atHtml);
+        if (durText) {
+          if (typeof lead.sold_out_in_ms === 'number' && isFinite(lead.sold_out_in_ms) && lead.sold_out_in_ms < 86400000) {
+            metaParts.push('<span class="sw-sellfast">' + escapeHtml(durText) + '</span>');
+          } else {
+            metaParts.push(escapeHtml(durText));
+          }
+        }
+        metaParts.push(timeStr);
+
+        // Lead card name
+        var leadName = stripMakerName(lead.title, m.name);
+        var leadUrl = lead.url || '';
+        var leadAttrs = ' title="' + escapeHtml(lead.title) + '" data-product="' + escapeHtml(lead.title) + '"';
+        if (leadWatch && !isPrivate) {
+          leadAttrs += ' data-watch-id="' + escapeHtml(leadWatch.id) + '"';
+          leadAttrs += ' data-shop="' + escapeHtml((leadWatch.retailer || !leadWatch.maker_slug) ? leadWatch.id : leadWatch.maker_slug) + '"';
+        }
+
+        html += '<li class="pen-card pen-card--out is-sold pen-card--headline" data-maker-slug="' + escapeHtml(m.key) + '" data-maker="' + escapeHtml(m.name) + '" data-key="sold-' + escapeHtml(m.key) + '">';
+        html += '<div class="pen-card-main">';
+        html += '<div class="pen-card-head">';
+        html += '<span class="mk-makerwrap">' + makerHtml + '</span>';
+        html += '<span class="pen-card-head-side"><span class="pen-card-price">' + escapeHtml(price) + '</span></span>';
+        html += '</div>';
+        html += '<a class="pen-card-name restock-link" href="' + escapeHtml(leadUrl) + '"' + leadAttrs + '>' + escapeHtml(leadName) + '</a>';
+        html += '<div class="pen-card-meta">' + metaParts.join(' \u00b7 ') + '</div>';
+        html += '</div>';
+        html += '</li>';
+
+        if (more > 0) {
+          var isOpen = openState['sold-' + m.key] === true;
+          var deckClass = more === 1 ? 'sw-deck-1' : 'sw-deck-2';
+          var labelText = '+ ' + more + ' more sold out';
+          var hideHtml = '<span class="sw-deck-hide">Hide ' + more + ' more</span>';
+
+          html += '<li class="sw-more-li sw-deck sw-deck-out ' + deckClass + ' sw-edge1-out sw-edge2-out">';
+          html += '<details class="sw-maker-more sw-deck-details" data-key="sold-' + escapeHtml(m.key) + '"' + (isOpen ? ' open' : '') + '>';
+          html += '<summary>';
+          html += '<span class="sw-deck-label">' + escapeHtml(labelText) + '</span>';
+          html += hideHtml;
+          html += '<span class="sw-deck-chev" aria-hidden="true"></span>';
+          html += '</summary>';
+          html += '<ul class="sw-list pen-cards">';
+
+          mg.slice(1).forEach(function (g) {
+            var gw = null;
+            for (var i = 0; i < (data.watch || []).length; i++) {
+              if (data.watch[i].id === g.watch_id) { gw = data.watch[i]; break; }
+            }
+            var gIsRetailer = gw ? !!(gw.retailer || !gw.maker_slug) : false;
+            var gIsPrivate = gw ? /^private-/.test(gw.id) : false;
+
+            var gAtHtml = '';
+            if (gIsRetailer && gw) {
+              var gAtUrl = gIsPrivate ? (gw.url || '') : ('/retailers/' + escapeHtml(gw.id) + '/');
+              var gAtRel = gIsPrivate ? ' rel="noopener"' : '';
+              if (gAtUrl) gAtHtml = '<a class="sw-at" href="' + escapeHtml(gAtUrl) + '"' + gAtRel + '>@ ' + escapeHtml(gw.label) + '</a>';
+            }
+
+            var gPrice = priceText(g.price);
+            var gDurText = '';
+            if (typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
+              gDurText = 'Sold out in ' + formatDuration(g.sold_out_in_ms);
+            }
+            var gTimeStr = timeAgo(new Date(Date.parse(g.detected_at)));
+
+            var gMetaParts = [];
+            if (gAtHtml) gMetaParts.push(gAtHtml);
+            if (gDurText) {
+              if (typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms < 86400000) {
+                gMetaParts.push('<span class="sw-sellfast">' + escapeHtml(gDurText) + '</span>');
+              } else {
+                gMetaParts.push(escapeHtml(gDurText));
+              }
+            }
+            gMetaParts.push(gTimeStr);
+
+            var gName = stripMakerName(g.title, m.name);
+            var gUrl = g.url || '';
+            var gAttrs = ' title="' + escapeHtml(g.title) + '" data-product="' + escapeHtml(g.title) + '"';
+            if (gw && !gIsPrivate) {
+              gAttrs += ' data-watch-id="' + escapeHtml(gw.id) + '"';
+              gAttrs += ' data-shop="' + escapeHtml((gw.retailer || !gw.maker_slug) ? gw.id : gw.maker_slug) + '"';
+            }
+
+            var PC = (typeof PenCard !== 'undefined') ? PenCard : require('./pen-card.js');
+            html += PC.html({
+              state: 'out',
+              cls: 'restock-item',
+              name: gName,
+              url: gUrl,
+              nameClass: 'restock-link',
+              nameAttrs: gAttrs,
+              metaHtml: gMetaParts.join(' \u00b7 '),
+              pillHtml: '',
+              priceHtml: gPrice ? escapeHtml(gPrice) : '',
+              makerHtml: ''
+            });
+          });
+
+          html += '</ul>';
+          html += '</details>';
+          html += '</li>';
+        }
+      });
+      html += '</ul>';
+    }
+
+    return { html: html, models: count, decks: makerList.length, counts: swDeckCounts };
+  }
+
   // Render stock filter chips into #sw-feed-chips (replaces Latest chips while In stock tab is active)
   function renderStockChips() {
     var chipsEl = document.getElementById('sw-feed-chips');
@@ -1095,7 +1329,8 @@
       '<button class="sw-chip" data-sw-chip="makers" aria-pressed="' + (f === 'makers' ? 'true' : 'false') + '">Maker shops <span class="sw-chip-n">' + c.makers + '</span></button>' +
       '<button class="sw-chip" data-sw-chip="retailers" aria-pressed="' + (f === 'retailers' ? 'true' : 'false') + '">At retailers <span class="sw-chip-n">' + c.retailers + '</span></button>' +
       '<button class="sw-chip" data-sw-chip="low" aria-pressed="' + (f === 'low' ? 'true' : 'false') + '">Low stock <span class="sw-chip-n">' + c.low + '</span></button>' +
-      '<button class="sw-chip" data-sw-chip="preorder" aria-pressed="' + (f === 'preorder' ? 'true' : 'false') + '">Preorder <span class="sw-chip-n">' + c.preorder + '</span></button>';
+      '<button class="sw-chip" data-sw-chip="preorder" aria-pressed="' + (f === 'preorder' ? 'true' : 'false') + '">Preorder <span class="sw-chip-n">' + c.preorder + '</span></button>' +
+      '<button class="sw-chip sold-out-chip" data-sw-chip="sold" aria-pressed="' + (f === 'sold' ? 'true' : 'false') + '">Sold out <span class="sw-chip-n">' + (c.sold || 0) + '</span></button>';
   }
 
   // Restore the original Latest feed chips
@@ -2350,6 +2585,31 @@
   }
 
   function renderPageMode(groups) {
+    // Sold out filter: replace in-stock decks with sold-out decks
+    if (swState.stockFilter === 'sold') {
+      var nowMs = Date.now();
+      var soldOut = buildSoldOutDecksHtml(nowMs);
+      swStock.innerHTML = soldOut.html;
+      renderStockChips();
+      var heading = document.getElementById('stock-h');
+      if (heading) {
+        heading.textContent = 'Sold out · last 3 days';
+        var note = document.querySelector('.sold-note');
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'sold-note';
+          note.textContent = 'Pens that sold out in the last 3 days, grouped by maker A–Z, most recently sold out first.';
+          heading.parentNode.insertBefore(note, heading.nextSibling);
+        }
+      }
+      return;
+    }
+    var heading = document.getElementById('stock-h');
+    if (heading) {
+      heading.textContent = 'In stock now';
+      var existing = heading.nextElementSibling;
+      if (existing && existing.classList.contains('sold-note')) existing.remove();
+    }
     var favs = readFavorites();
     var hasFavs = favs.length > 0;
 
