@@ -4929,7 +4929,7 @@
           },
           "product": "basik.003 rollerball pen",
           "product_url": "https://everydaykaras.com/products/basik-003-rollerball-pen",
-          "qty": 23,
+          "qty": 22,
           "qty_variants": 1
         },
         {
@@ -7097,8 +7097,8 @@
       "baselined_at": "2026-12-15T01:30:46.588Z",
       "short": "BID",
       "short_label": "BID",
-      "changed_at": "2026-12-21T20:03:23.972Z",
-      "in_stock": 16,
+      "changed_at": "2026-12-21T20:29:46.523Z",
+      "in_stock": 17,
       "total": 27,
       "items": [
         {
@@ -7280,6 +7280,20 @@
           "qty_variants": 4,
           "variants_in_stock": 4,
           "variants_total": 6
+        },
+        {
+          "name": "The Lil Sancho Bolt Action Pen",
+          "url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "The Lil Sancho Bolt Action Pen",
+          "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
+          "qty": 2,
+          "qty_variants": 1,
+          "variants_in_stock": 1,
+          "variants_total": 5
         },
         {
           "name": "Ti Arto EDC : The Ultimate Refill Friendly Everyday Carry Pen",
@@ -26483,6 +26497,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-big-idea-design-p:10389761753402-20261221T202746",
+      "type": "restock",
+      "maker_slug": "big-idea-design",
+      "watch_id": "big-idea-design",
+      "product_name": "The Lil Sancho Bolt Action Pen",
+      "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
+      "detected_at": "2026-12-21T20:27:46.112Z",
+      "price": {
+        "amount": 100,
+        "currency": "USD"
+      },
+      "source_url": "https://bigidesign.com/collections/pens",
+      "product": "The Lil Sancho Bolt Action Pen"
+    },
     {
       "id": "restock-billetspin-fusion-6b254d10d65668778d0640d8-20261221T194525",
       "type": "restock",
