@@ -7133,8 +7133,8 @@
       "baselined_at": "2026-12-15T01:30:46.588Z",
       "short": "BID",
       "short_label": "BID",
-      "changed_at": "2026-12-21T12:47:39.394Z",
-      "in_stock": 17,
+      "changed_at": "2026-12-21T18:17:48.038Z",
+      "in_stock": 16,
       "total": 27,
       "items": [
         {
@@ -7316,20 +7316,6 @@
           "qty_variants": 4,
           "variants_in_stock": 4,
           "variants_total": 6
-        },
-        {
-          "name": "The Lil Sancho Bolt Action Pen",
-          "url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
-          "price": {
-            "amount": 100,
-            "currency": "USD"
-          },
-          "product": "The Lil Sancho Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
-          "qty": 1,
-          "qty_variants": 1,
-          "variants_in_stock": 1,
-          "variants_total": 5
         },
         {
           "name": "Ti Arto EDC : The Ultimate Refill Friendly Everyday Carry Pen",
@@ -10497,7 +10483,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-21T17:17:38.298Z",
+      "changed_at": "2026-12-21T18:17:48.038Z",
       "in_stock": 13,
       "total": 19,
       "items": [
@@ -10613,7 +10599,7 @@
           "name": "Nova Pocket Ultem",
           "url": "https://www.namisu.com/products/nova-pocket-ultem",
           "price": {
-            "amount": 76,
+            "amount": 77,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem",
@@ -26533,6 +26519,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-big-idea-design-p:10389761753402-20261221T181556",
+      "type": "sold_out",
+      "maker_slug": "big-idea-design",
+      "watch_id": "big-idea-design",
+      "product_name": "The Lil Sancho Bolt Action Pen",
+      "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
+      "detected_at": "2026-12-21T18:15:56.391Z",
+      "price": {
+        "amount": 100,
+        "currency": "USD"
+      },
+      "source_url": "https://bigidesign.com/collections/pens",
+      "product": "The Lil Sancho Bolt Action Pen"
+    },
     {
       "id": "restock-dlttrading-182135-20261221T180200",
       "type": "restock",
