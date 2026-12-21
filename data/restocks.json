@@ -9291,7 +9291,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-21T08:17:41.906Z",
+      "changed_at": "2026-12-21T09:17:39.397Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9397,7 +9397,7 @@
           "name": "Mechanical Pen - World Explorer",
           "url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
           "price": {
-            "amount": 323,
+            "amount": 324,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - World Explorer",
@@ -18859,9 +18859,7 @@
           },
           "product": "Fellhoelter TinyBolt Pen - Warthog Engraved Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tiny-bolt-pen-titanium-warthog-engraved",
-          "maker": "fellhoelter",
-          "qty": 9,
-          "qty_variants": 1
+          "maker": "fellhoelter"
         },
         {
           "name": "Griffin Mini Click Pen - Aged Titanium",
@@ -18939,9 +18937,7 @@
           "product": "Griffin Mini Click Pen - Vintage Brass",
           "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-vintage-brass",
           "maker": null,
-          "brand": "Griffin Co.",
-          "qty": 9,
-          "qty_variants": 1
+          "brand": "Griffin Co."
         },
         {
           "name": "Heretic Thoth Titanium Pen - Miami Vice Cel Shading",
@@ -20720,9 +20716,7 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Abstract - Yellow",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-abstract-yellow",
-          "maker": "tactile-turn",
-          "qty": 8,
-          "qty_variants": 1
+          "maker": "tactile-turn"
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Arcade Pen",
