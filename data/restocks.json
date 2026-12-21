@@ -4870,7 +4870,7 @@
       "baselined_at": "2026-12-12T03:56:41.454Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-21T12:47:39.394Z",
+      "changed_at": "2026-12-21T22:48:05.949Z",
       "in_stock": 21,
       "total": 31,
       "items": [
@@ -4958,7 +4958,7 @@
           "name": "Blue Titanium COMPAKT.bxx1 Limited Release",
           "url": "https://everydaykaras.com/products/blue-titanium-compakt-bxx1-limited-release",
           "price": {
-            "amount": 55,
+            "amount": 59,
             "currency": "USD"
           },
           "product": "Blue Titanium COMPAKT.bxx1 Limited Release",
@@ -5782,7 +5782,7 @@
           },
           "product": "Brass TechLiner Die Cap Pen -- (Acid Washed)",
           "product_url": "https://ti2design.com/products/brass-techliner-die-cap-pen-acid-washed-copy",
-          "qty": 2,
+          "qty": 7,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-20T21:34:24.132Z"
@@ -6160,7 +6160,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
-          "qty": 9,
+          "qty": 13,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
@@ -6188,7 +6188,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Burnished)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-burnished",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -6216,7 +6216,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Space Gray)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-space-gray",
-          "qty": 1,
+          "qty": 6,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -6244,7 +6244,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-anodized-blue-bronze",
-          "qty": 5,
+          "qty": 12,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-18T18:51:00.000Z"
@@ -10827,9 +10827,9 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-21T22:03:03.475Z",
-      "in_stock": 201,
-      "total": 209,
+      "changed_at": "2026-12-21T22:48:05.949Z",
+      "in_stock": 202,
+      "total": 210,
       "items": [
         {
           "name": "Blackside Customs Pen - Titanium Blasted/Tumbled",
@@ -11193,6 +11193,19 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-safari-titanium-lion-engraved/",
           "maker": "dmitry-streltsov",
           "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Fellhoelter 9TiBolt Prototype Pen - Titanium Tumbled Monkey Edge FRAG Pattern",
+          "url": "https://monkeyedge.com/fellhoelter-9tibolt-prototype-pen-titanium-tumbled-monkey-edge-frag-pattern/",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter 9TiBolt Prototype Pen - Titanium Tumbled Monkey Edge FRAG Pattern",
+          "product_url": "https://monkeyedge.com/fellhoelter-9tibolt-prototype-pen-titanium-tumbled-monkey-edge-frag-pattern/",
+          "maker": "fellhoelter",
+          "qty": 13,
           "qty_variants": 1
         },
         {
@@ -26497,6 +26510,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-monkey-edge-58965-20261221T224644",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter 9TiBolt Prototype Pen - Titanium Tumbled Monkey Edge FRAG Pattern",
+      "product_url": "https://monkeyedge.com/fellhoelter-9tibolt-prototype-pen-titanium-tumbled-monkey-edge-frag-pattern/",
+      "detected_at": "2026-12-21T22:46:44.695Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter 9TiBolt Prototype Pen - Titanium Tumbled Monkey Edge FRAG Pattern"
+    },
     {
       "id": "new-dlttrading-183542-20261221T220209",
       "type": "new",
