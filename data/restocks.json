@@ -3194,7 +3194,7 @@
           },
           "product": "Field Pen | Bolt",
           "product_url": "https://www.machine-era.com/products/bolt",
-          "qty": 21,
+          "qty": 20,
           "qty_variants": 1
         },
         {
@@ -9295,7 +9295,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-21T20:17:49.342Z",
+      "changed_at": "2026-12-21T21:18:00.149Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9415,7 +9415,7 @@
           "name": "Pocket Pen - Black Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-black-steel",
           "price": {
-            "amount": 277,
+            "amount": 276,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Black Steel",
@@ -9429,7 +9429,7 @@
           "name": "Pocket Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/pocket-pen-jet-fuel",
           "price": {
-            "amount": 277,
+            "amount": 276,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Jet Fuel",
@@ -10449,7 +10449,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-21T18:17:48.038Z",
+      "changed_at": "2026-12-21T21:18:00.149Z",
       "in_stock": 13,
       "total": 19,
       "items": [
@@ -10565,7 +10565,7 @@
           "name": "Nova Pocket Ultem",
           "url": "https://www.namisu.com/products/nova-pocket-ultem",
           "price": {
-            "amount": 77,
+            "amount": 76,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem",
