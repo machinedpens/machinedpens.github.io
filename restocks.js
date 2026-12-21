@@ -2755,16 +2755,8 @@
         resultEl.hidden = !resultText;
       }
     } else {
-      // Sold out filter active: keep In stock tab count showing in-stock total
-      var totalInStock = 0;
-      filteredWatchList.forEach(function (w) {
-        var snap = stockNow[w.id] || {};
-        var items = Array.isArray(snap.items) ? snap.items : [];
-        var groups = groupByProduct(items);
-        if (!isPreorder(w, snap)) {
-          totalInStock += groups.length;
-        }
-      });
+      // Sold out filter active: keep In stock tab count showing the in-stock total
+      var totalInStock = buildMakerDecksHtml(filteredWatchList, stockNow, hasFavs).models;
       if (stockCountEl) stockCountEl.textContent = String(totalInStock);
       renderStockChips();
       var searching = tokens.length > 0;
