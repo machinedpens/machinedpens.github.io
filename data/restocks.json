@@ -3267,8 +3267,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-21T12:47:39.394Z",
-      "in_stock": 39,
+      "changed_at": "2026-12-21T16:03:02.658Z",
+      "in_stock": 38,
       "total": 173,
       "items": [
         {
@@ -3476,16 +3476,6 @@
           "url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
           "price": {
             "amount": 29,
-            "currency": "USD"
-          },
-          "product": "Carbon Fiber RFID Blocking Card",
-          "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card"
-        },
-        {
-          "name": "Carbon Fiber RFID Blocking Card – 2-pack",
-          "url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-          "price": {
-            "amount": 49,
             "currency": "USD"
           },
           "product": "Carbon Fiber RFID Blocking Card",
@@ -9380,7 +9370,7 @@
           },
           "product": "Journeyman Pen - Titanium",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-titanium",
-          "qty": 18,
+          "qty": 17,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -17986,8 +17976,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-20T22:02:52.250Z",
-      "in_stock": 279,
+      "changed_at": "2026-12-21T16:03:02.658Z",
+      "in_stock": 278,
       "total": 520,
       "items": [
         {
@@ -19054,19 +19044,6 @@
           },
           "product": "MachineWise ROTA Pen - Polished Raw Dimple Titanium - Parker Length Tip - Twist Mechanism #0498",
           "product_url": "https://www.dlttrading.com/machinewise-rota-pen-polished-raw-dimple-titanium-parker-length-tip-twist-mechanism-0498-1116",
-          "maker": "machinewise",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "MachineWise ROTA Pen - Raw Stonewash Dimple Titanium - G2 Length Tip - Twist Mechanism #0495",
-          "url": "https://www.dlttrading.com/machinewise-rota-pen-raw-stonewash-dimple-titanium-g2-length-tip-twist-mechanism-0495-1116",
-          "price": {
-            "amount": 300,
-            "currency": "USD"
-          },
-          "product": "MachineWise ROTA Pen - Raw Stonewash Dimple Titanium - G2 Length Tip - Twist Mechanism #0495",
-          "product_url": "https://www.dlttrading.com/machinewise-rota-pen-raw-stonewash-dimple-titanium-g2-length-tip-twist-mechanism-0495-1116",
           "maker": "machinewise",
           "qty": 1,
           "qty_variants": 1
@@ -26554,6 +26531,39 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-dlttrading-182622-20261221T160208",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "machinewise",
+      "watch_id": "dlttrading",
+      "product_name": "MachineWise ROTA Pen - Raw Stonewash Dimple Titanium - G2 Length Tip - Twist Mechanism #0495",
+      "product_url": "https://www.dlttrading.com/machinewise-rota-pen-raw-stonewash-dimple-titanium-g2-length-tip-twist-mechanism-0495-1116",
+      "detected_at": "2026-12-21T16:02:08.806Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "MachineWise ROTA Pen - Raw Stonewash Dimple Titanium - G2 Length Tip - Twist Mechanism #0495"
+    },
+    {
+      "id": "soldout-modern-fuel-56406552052003-20261221T160041",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Carbon Fiber RFID Blocking Card – 2-pack",
+      "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+      "detected_at": "2026-12-21T16:00:41.141Z",
+      "price": {
+        "amount": 49,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Carbon Fiber RFID Blocking Card",
+      "in_stock_since": "2026-12-14T04:53:39.000Z",
+      "sold_out_in_ms": 644822141
+    },
     {
       "id": "restock-spoke-design-48700252389588-20261221T151605",
       "type": "restock",
