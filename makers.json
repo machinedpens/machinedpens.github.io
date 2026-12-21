@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-21",
   "lists": [
     {
       "id": "lyfls-favs",
@@ -2154,6 +2154,29 @@
       "mechanisms": ["bolt-action"],
       "materials": ["titanium", "zirconium", "titanium-damascus", "steel-damascus", "carbon-fiber", "heavy-metals"],
       "attrs_source": "EDC Lifestyle listings, rogovets.com and BladeReviews interview 2026-12-12"
+    },
+    {
+      "name": "Paweł Pilnik Pilecki",
+      "slug": "pawel-pilnik-pilecki",
+      "website": "https://www.instagram.com/pawelpilnikpilecki/",
+      "city": "Katowice",
+      "region": "Śląskie",
+      "region_name": "Śląskie",
+      "country": "PL",
+      "est_year": null,
+      "shop_founded": null,
+      "priceLow": 130,
+      "priceHigh": 140,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 50.2137,
+      "lon": 19.0059,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": ["regular"],
+      "mechanisms": ["bolt-action"],
+      "materials": ["heavy-metals", "titanium", "carbon-fiber"],
+      "attrs_source": "retailer listings and Instagram 2026-12-21"
     }
   ],
   "attrs_source": "catalog 2026-11-27"
