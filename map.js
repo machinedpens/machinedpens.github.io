@@ -99,7 +99,7 @@
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261221d"),
+    d3.json("makers.json?v=20261221e"),
     d3.json("data/us-canada.topo.json?v=20261209b"),
     d3.json("data/world-110m.topo.json?v=20261209b"),
     dropsPromise
