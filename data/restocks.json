@@ -5547,8 +5547,8 @@
       "baselined_at": "2026-12-12T06:33:42.944Z",
       "short": "PL",
       "short_label": "PL",
-      "changed_at": "2026-12-12T06:33:42.981Z",
-      "in_stock": 16,
+      "changed_at": "2026-12-21T21:03:02.733Z",
+      "in_stock": 15,
       "total": 28,
       "items": [
         {
@@ -5645,18 +5645,6 @@
           "product": "Alpha pen special edition",
           "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
           "qty": 9,
-          "qty_variants": 1
-        },
-        {
-          "name": "Alpha pen special edition – Protocol Droid",
-          "url": "https://darksucks.com/products/makers-choice-alpha-pens",
-          "price": {
-            "amount": 327,
-            "currency": "USD"
-          },
-          "product": "Alpha pen special edition",
-          "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -26497,6 +26485,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-prometheus-writes-51594412687650-20261221T210051",
+      "type": "sold_out",
+      "maker_slug": "prometheus-writes",
+      "watch_id": "prometheus-writes",
+      "product_name": "Alpha pen special edition – Protocol Droid",
+      "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
+      "detected_at": "2026-12-21T21:00:51.292Z",
+      "price": {
+        "amount": 327,
+        "currency": "USD"
+      },
+      "source_url": "https://darksucks.com/collections/alpha-executive-pens",
+      "product": "Alpha pen special edition"
+    },
     {
       "id": "restock-big-idea-design-p:10389761753402-20261221T202746",
       "type": "restock",
