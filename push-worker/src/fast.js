@@ -298,19 +298,27 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
   const nowSec = Number.isFinite(Number(now)) ? Math.floor(Number(now)) : Math.floor(Date.now() / 1000);
   const st = state && typeof state === "object" ? state : defaultFastState();
   if (!st.alerted || typeof st.alerted !== "object" || Array.isArray(st.alerted)) st.alerted = {};
+  if (!st.delivered || typeof st.delivered !== "object" || Array.isArray(st.delivered)) st.delivered = {};
   pruneAlerted(st, nowSec);
+  pruneDelivered(st, nowSec);
+
   let isContinuation = false;
-  let pendingAttempts = 0;
-  let pendingFailed = false;
-  let cursor = null;
   let rawInput = restockVariants;
-  if (st.pending && Array.isArray(st.pending.variants) && st.pending.variants.length > 0) {
+  let dropped = false;
+  let lastProcessedId = null;
+  let failedIds = [];
+
+  // 1️⃣ Retry mode: pending has mode === "retry" with non-empty retryIds
+  if (st.pending && st.pending.mode === "retry" && Array.isArray(st.pending.retryIds) && st.pending.retryIds.length > 0) {
     isContinuation = true;
     rawInput = st.pending.variants;
-    cursor = typeof st.pending.cursor === "string" ? st.pending.cursor : null;
-    pendingAttempts = Number.isFinite(Number(st.pending.attempts)) ? Math.floor(Number(st.pending.attempts)) : 0;
-    pendingFailed = st.pending.failed === true;
   }
+  // 2️⃣ Chunk continuation: pending exists with variants (old format, no mode)
+  else if (!isContinuation && st.pending && Array.isArray(st.pending.variants) && st.pending.variants.length > 0) {
+    isContinuation = true;
+    rawInput = st.pending.variants;
+  }
+
   const normalizedAll = normalizeVariants(rawInput);
   const seen = new Set();
   const deduped = [];
@@ -319,52 +327,67 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
     seen.add(v.id);
     deduped.push(v);
   }
-  const toAlert = [];
-  for (const v of deduped) {
-    const t = st.alerted[v.id];
-    if (typeof t === "number" && nowSec >= t && nowSec - t < 21600) continue;
-    toAlert.push(v);
+
+  let toAlert;
+  if (isContinuation && st.pending && st.pending.mode === "retry") {
+    // Retry mode: do not filter against legacy alerted timestamps
+    toAlert = deduped;
+  } else {
+    toAlert = [];
+    for (const v of deduped) {
+      const t = st.alerted[v.id];
+      if (typeof t === "number" && nowSec >= t && nowSec - t < 21600) continue;
+      toAlert.push(v);
+    }
   }
+
   if (toAlert.length === 0) {
     if (isContinuation) delete st.pending;
     return { sent: 0, failed: 0, skipped: 0, dead: 0, pruned: 0, remaining: 0, pending: null, dropped: false, deduped: true, total: 0, variants: [] };
   }
+
   let indexEntries = [];
   try {
-    indexEntries = typeof safeDeps.readIndex === "function" ? await safeDeps.readIndex(env, watch.maker) : await readIndexLocal(env, watch.maker);
-  } catch {
-    indexEntries = [];
-  }
+    indexEntries = typeof safeDeps.readIndex === "function"
+      ? await safeDeps.readIndex(env, watch.maker)
+      : await readIndexLocal(env, watch.maker);
+  } catch { }
   if (!Array.isArray(indexEntries)) indexEntries = [];
-  const recipientIds = [];
-  for (const entry of indexEntries) {
-    const parsed = parseIndexEntryLocal(entry);
-    if (!parsed.id) continue;
-    recipientIds.push(String(parsed.id));
-  }
-  recipientIds.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  const parsed = indexEntries.map(e => parseIndexEntryLocal(e)).filter(e => e.id);
+  const recipientIds = parsed.map(e => String(e.id)).sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
   const uniqRecipients = [...new Set(recipientIds)];
+
   let keys = null;
   try {
     keys = typeof safeDeps.loadKeys === "function" ? await safeDeps.loadKeys(env) : await loadKeysLocal(env);
-  } catch {
-    keys = null;
-  }
+  } catch { keys = null; }
+
   let chunkSize = parseInt((env && env.CHUNK_SIZE) || "30", 10);
   if (!Number.isFinite(chunkSize)) chunkSize = 30;
   chunkSize = Math.min(Math.max(chunkSize, 1), 40);
   let limit = Math.min(chunkSize, 19);
   if (Number.isFinite(Number(safeDeps.chunkSize))) limit = Math.min(Math.max(Math.floor(Number(safeDeps.chunkSize)), 1), 19);
   if (Number.isFinite(Number(safeDeps.limit))) limit = Math.min(Math.max(Math.floor(Number(safeDeps.limit)), 1), 19);
+
   let startIdx = 0;
-  if (cursor) {
-    startIdx = uniqRecipients.length;
-    for (let i = 0; i < uniqRecipients.length; i++) {
-      if (uniqRecipients[i] > cursor) { startIdx = i; break; }
+  let chunkIds = [];
+  let remainingAfter = 0;
+
+  if (st.pending && st.pending.mode === "retry") {
+    chunkIds = [...st.pending.retryIds];
+    remainingAfter = 0;
+  } else {
+    const cursor = st.pending && typeof st.pending.cursor === "string" ? st.pending.cursor : null;
+    if (cursor) {
+      startIdx = uniqRecipients.length;
+      for (let i = 0; i < uniqRecipients.length; i++) {
+        if (uniqRecipients[i] > cursor) { startIdx = i; break; }
+      }
     }
+    chunkIds = uniqRecipients.slice(startIdx, startIdx + limit);
+    remainingAfter = uniqRecipients.length - startIdx - chunkIds.length;
   }
-  const chunkIds = uniqRecipients.slice(startIdx, startIdx + limit);
-  const remainingAfter = uniqRecipients.length - startIdx - chunkIds.length;
+
   let sender = safeDeps.sendOne || safeDeps.sendPush || safeDeps.sender || safeDeps.send || null;
   const fetchImpl = safeDeps.fetch || null;
   let senderIsImported = false;
@@ -385,56 +408,189 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
       return "failed";
     };
   }
+
   const payload = buildFastPayload(watch || {}, toAlert);
   const budget = { used: 0, max: Math.max(chunkIds.length, 45 - 6 - chunkIds.length) };
   let sent = 0;
   let failed = 0;
   let skipped = 0;
   let dead = 0;
-  let failedThisTick = false;
-  let lastProcessedId = cursor;
-  for (const id of chunkIds) {
-    lastProcessedId = id;
-    let record = null;
-    try {
-      record = typeof safeDeps.readSub === "function" ? await safeDeps.readSub(env, id) : await readSubLocal(env, id);
-    } catch {
-      record = null;
+  const newDelivered = {};
+
+  if (st.pending && st.pending.mode === "retry") {
+    // Retry mode: iterate over retryIds only
+    const retryIds = st.pending.retryIds;
+    const newFailedIds = [];
+    for (const subId of retryIds) {
+      lastProcessedId = subId;
+
+      // Fix #3: skip if already delivered for any variant in toAlert
+      let alreadyDelivered = false;
+      for (const v of toAlert) {
+        const d = st.delivered && st.delivered[v.id];
+        if (d && d.ids.includes(String(subId))) { alreadyDelivered = true; break; }
+      }
+      if (alreadyDelivered) { skipped++; continue; }
+
+      let record = null;
+      try {
+        record = typeof safeDeps.readSub === "function" ? await safeDeps.readSub(env, subId) : await readSubLocal(env, subId);
+      } catch { record = null; }
+      if (!record) { skipped++; continue; }
+      if (watch && watch.source === "retailer" && record.retailers !== true) { skipped++; continue; }
+      if (typeof safeDeps.allowRecord === "function" && !safeDeps.allowRecord(record)) { skipped++; continue; }
+      if (!isLive(record, keys, nowSec)) { skipped++; continue; }
+
+      let result;
+      try {
+        result = await sender(env, record, payload, budget, fetchImpl);
+      } catch { result = "failed"; }
+
+      if (result === "sent") {
+        sent++;
+        for (const v of toAlert) {
+          if (!newDelivered[v.id]) newDelivered[v.id] = { ids: [], t: nowSec };
+          newDelivered[v.id].ids.push(String(subId));
+        }
+      } else if (result === "dead") {
+        dead++;
+      } else {
+        failed++;
+        newFailedIds.push(String(subId));
+      }
     }
-    if (!record) { skipped++; continue; }
-    if (watch && watch.source === "retailer" && record.retailers !== true) { skipped++; continue; }
-    if (typeof safeDeps.allowRecord === "function" && !safeDeps.allowRecord(record)) { skipped++; continue; }
-    if (!isLive(record, keys, nowSec)) { skipped++; continue; }
-    let result;
-    try {
-      result = await sender(env, record, payload, budget, fetchImpl);
-    } catch {
-      result = "failed";
-    }
-    if (result === "sent") sent++;
-    else if (result === "dead") dead++;
-    else { failed++; failedThisTick = true; }
-  }
-  const attempts = pendingAttempts + 1;
-  const accumulatedFailed = pendingFailed || failedThisTick;
-  let pendingOut = null;
-  let dropped = false;
-  if (remainingAfter > 0) {
-    if (attempts >= 3) {
-      dropped = true;
-      delete st.pending;
+
+    const newAttempts = (st.pending.attempts || 0) + 1;
+    const remainingRetryIds = newFailedIds.filter(id => retryIds.includes(id));
+
+    if (remainingRetryIds.length > 0 && newAttempts < 3) {
+      st.pending = {
+        mode: "retry",
+        retryIds: remainingRetryIds,
+        attempts: newAttempts,
+        variants: st.pending.variants
+      };
     } else {
-      pendingOut = { variants: toAlert.map((v) => v.raw), cursor: lastProcessedId, attempts, failed: accumulatedFailed };
-      st.pending = pendingOut;
+      delete st.pending;
+      if (newAttempts >= 3) {
+        // dropped: do not write alerted timestamps
+      } else {
+        for (const v of toAlert) st.alerted[v.id] = nowSec;
+      }
     }
   } else {
-    delete st.pending;
-    if (!accumulatedFailed) {
-      for (const v of toAlert) st.alerted[v.id] = nowSec;
+    // Chunk mode
+    for (const id of chunkIds) {
+      lastProcessedId = id;
+
+      let record = null;
+      try {
+        record = typeof safeDeps.readSub === "function" ? await safeDeps.readSub(env, id) : await readSubLocal(env, id);
+      } catch { record = null; }
+      if (!record) { skipped++; continue; }
+      if (watch && watch.source === "retailer" && record.retailers !== true) { skipped++; continue; }
+      if (typeof safeDeps.allowRecord === "function" && !safeDeps.allowRecord(record)) { skipped++; continue; }
+      if (!isLive(record, keys, nowSec)) { skipped++; continue; }
+
+      let result;
+      try {
+        result = await sender(env, record, payload, budget, fetchImpl);
+      } catch { result = "failed"; }
+
+      if (result === "sent") {
+        sent++;
+        for (const v of toAlert) {
+          if (!newDelivered[v.id]) newDelivered[v.id] = { ids: [], t: nowSec };
+          newDelivered[v.id].ids.push(String(id));
+        }
+      } else if (result === "dead") {
+        dead++;
+      } else {
+        failed++;
+        failedIds.push(String(id));
+      }
+    }
+
+    const attempts = (st.pending ? st.pending.attempts : 0) + 1;
+    const accumulatedFailed = (st.pending && st.pending.failedIds)
+      ? [...new Set([...st.pending.failedIds, ...failedIds])]
+      : [...new Set(failedIds)];
+
+    if (remainingAfter > 0) {
+      if (attempts >= 3) {
+        dropped = true;
+        if (accumulatedFailed.length > 0) {
+          st.pending = {
+            mode: "retry",
+            retryIds: accumulatedFailed,
+            attempts: 0,
+            variants: toAlert.map(v => v.raw)
+          };
+        } else {
+          delete st.pending;
+        }
+      } else {
+        st.pending = {
+          mode: "chunk",
+          variants: toAlert.map(v => v.raw),
+          cursor: lastProcessedId,
+          attempts,
+          failedIds: accumulatedFailed
+        };
+      }
+    } else {
+      if (accumulatedFailed.length > 0) {
+        st.pending = {
+          mode: "retry",
+          retryIds: accumulatedFailed,
+          attempts: 0,
+          variants: toAlert.map(v => v.raw)
+        };
+      } else {
+        delete st.pending;
+        for (const v of toAlert) st.alerted[v.id] = nowSec;
+      }
     }
   }
+
+  // Merge delivered records into st.delivered
+  for (const [vId, rec] of Object.entries(newDelivered)) {
+    if (!st.delivered) st.delivered = {};
+    const existing = st.delivered[vId];
+    if (existing) {
+      const mergedIds = [...new Set([...existing.ids, ...rec.ids])];
+      const mergedT = existing.t < rec.t ? existing.t : rec.t;
+      st.delivered[vId] = { ids: mergedIds, t: mergedT };
+    } else {
+      st.delivered[vId] = { ids: rec.ids, t: rec.t };
+    }
+  }
+
+  // Alert history entry
+  if (toAlert.length > 0 || (st.pending && Array.isArray(st.pending.retryIds) && st.pending.retryIds.length > 0)) {
+    const entry = {
+      time: nowSec,
+      itemIds: toAlert.map(v => v.id),
+      sent,
+      failed,
+      skipped,
+      dead
+    };
+    st.alertHistory = st.alertHistory.slice(-9).concat(entry);
+  }
+
   pruneAlerted(st, nowSec);
-  return { sent, failed, skipped, dead, pruned: 0, remaining: remainingAfter, pending: pendingOut, dropped, total: uniqRecipients.length, recipients: chunkIds.length, variants: toAlert.map((v) => v.id), cursor: lastProcessedId };
+  pruneDelivered(st, nowSec);
+
+  return {
+    sent, failed, skipped, dead,
+    pending: st.pending,
+    dropped,
+    total: uniqRecipients.length,
+    recipients: chunkIds.length,
+    variants: toAlert.map(v => v.id),
+    cursor: lastProcessedId
+  };
 }
 
 function defaultFastState() {
@@ -447,7 +603,9 @@ function defaultFastState() {
     robots: { checked: 0, ok: true },
     disabled: false,
     alerted: {},
+    delivered: {},
     events: [],
+    alertHistory: [],
   };
 }
 
@@ -481,6 +639,8 @@ function normalizeState(raw) {
   state.disabled = obj.disabled === true;
   state.alerted =
     obj.alerted && typeof obj.alerted === "object" && !Array.isArray(obj.alerted) ? obj.alerted : {};
+  state.delivered =
+    obj.delivered && typeof obj.delivered === "object" && !Array.isArray(obj.delivered) ? obj.delivered : {};
   state.events = Array.isArray(obj.events)
     ? obj.events
         .filter((e) => e && typeof e === "object")
@@ -490,12 +650,19 @@ function normalizeState(raw) {
         }))
         .slice(-10)
     : [];
+  state.alertHistory = Array.isArray(obj.alertHistory)
+    ? obj.alertHistory
+        .filter((e) => e && typeof e === "object" && typeof e.time === "number" && Array.isArray(e.itemIds))
+        .slice(-10)
+    : [];
   if (obj.pending && typeof obj.pending === "object" && !Array.isArray(obj.pending) && Array.isArray(obj.pending.variants)) {
     state.pending = {
+      mode: obj.pending.mode === "retry" ? "retry" : "chunk",
       variants: obj.pending.variants,
       cursor: typeof obj.pending.cursor === "string" ? obj.pending.cursor : null,
       attempts: Number.isFinite(Number(obj.pending.attempts)) ? Math.floor(Number(obj.pending.attempts)) : 0,
-      failed: obj.pending.failed === true,
+      failedIds: Array.isArray(obj.pending.failedIds) ? obj.pending.failedIds.map(String) : [],
+      retryIds: Array.isArray(obj.pending.retryIds) ? obj.pending.retryIds.map(String) : [],
     };
   } else {
     delete state.pending;
@@ -514,6 +681,7 @@ async function writeState(env, id, state, now) {
   state.events = Array.isArray(state.events) ? state.events.slice(-10) : [];
   const pruneNow = Number.isFinite(Number(now)) ? Number(now) : Number.isFinite(Number(state.lastOk)) ? Number(state.lastOk) : 0;
   if (pruneNow) pruneAlerted(state, pruneNow);
+  if (pruneNow) pruneDelivered(state, pruneNow);
   if (state.pending && !(Array.isArray(state.pending.variants) && state.pending.variants.length > 0)) delete state.pending;
   await env.SUBS.put(`fast:${id}`, JSON.stringify(state));
 }
