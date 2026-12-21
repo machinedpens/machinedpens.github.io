@@ -40,6 +40,7 @@ const COUNTRY_NAMES = {
   MK: "North Macedonia", NO: "Norway", PL: "Poland", PT: "Portugal",
   RO: "Romania", RU: "Russia", SM: "San Marino", RS: "Serbia", SK: "Slovakia", SI: "Slovenia",
   ES: "Spain", SE: "Sweden", CH: "Switzerland", UA: "Ukraine", VA: "Vatican City",
+  CN: "China",
   unknown: "Location unknown",
 };
 function possessive(name) {
