@@ -9308,7 +9308,7 @@
           },
           "product": "Journeyman Pen - Titanium",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-titanium",
-          "qty": 17,
+          "qty": 16,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -10435,7 +10435,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-21T21:18:00.149Z",
+      "changed_at": "2026-12-21T23:17:53.708Z",
       "in_stock": 13,
       "total": 19,
       "items": [
@@ -10551,7 +10551,7 @@
           "name": "Nova Pocket Ultem",
           "url": "https://www.namisu.com/products/nova-pocket-ultem",
           "price": {
-            "amount": 76,
+            "amount": 77,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem",
@@ -10827,9 +10827,9 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-21T22:48:05.949Z",
-      "in_stock": 202,
-      "total": 210,
+      "changed_at": "2026-12-21T23:17:53.708Z",
+      "in_stock": 203,
+      "total": 211,
       "items": [
         {
           "name": "Blackside Customs Pen - Titanium Blasted/Tumbled",
@@ -11791,6 +11791,19 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-damasteel-straight-fluted-w-zirc-fap-cap/",
           "maker": "fellhoelter",
           "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Deluxe",
+          "url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-deluxe/",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Deluxe",
+          "product_url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-deluxe/",
+          "maker": "fellhoelter",
+          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -25825,8 +25838,8 @@
       "baselined_at": "2026-12-15T00:47:12.599Z",
       "short": "NWK",
       "short_label": "NWK",
-      "changed_at": "2026-12-20T00:47:46.838Z",
-      "in_stock": 49,
+      "changed_at": "2026-12-21T23:17:53.708Z",
+      "in_stock": 48,
       "total": 65,
       "items": [
         {
@@ -26048,19 +26061,6 @@
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-g2-full-size-tumbled",
           "maker": "nottingham-tactical",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TB360 Single Lock Pen - Right Hand - Parker - Tumbled Partially Digital",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tb360-single-lock-pen-right-hand-parker-tumbled-partially-digital",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TB360 Single Lock Pen - Right Hand - Parker - Tumbled Partially Digital",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-single-lock-pen-right-hand-parker-tumbled-partially-digital",
-          "maker": "nottingham-tactical",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -26510,6 +26510,38 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-monkey-edge-58961-20261221T231644",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Deluxe",
+      "product_url": "https://monkeyedge.com/fellhoelter-tickler-g2-pen-titanium-tumbled-deluxe/",
+      "detected_at": "2026-12-21T23:16:44.060Z",
+      "price": {
+        "amount": 275,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiCkler G2 Pen - Titanium Tumbled Deluxe"
+    },
+    {
+      "id": "soldout-northwestknives-42980506927189-20261221T231746",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "northwestknives",
+      "product_name": "Nottingham Tactical TB360 Single Lock Pen - Right Hand - Parker - Tumbled Partially Digital",
+      "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-single-lock-pen-right-hand-parker-tumbled-partially-digital",
+      "detected_at": "2026-12-21T23:17:46.860Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://northwestknives.com/collections/pens-pencils",
+      "product": "Nottingham Tactical TB360 Single Lock Pen - Right Hand - Parker - Tumbled Partially Digital"
+    },
     {
       "id": "new-monkey-edge-58965-20261221T224644",
       "type": "new",
