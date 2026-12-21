@@ -3279,8 +3279,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-21T22:03:03.475Z",
-      "in_stock": 37,
+      "changed_at": "2026-12-21T23:33:19.305Z",
+      "in_stock": 36,
       "total": 173,
       "items": [
         {
@@ -3522,16 +3522,6 @@
           },
           "product": "THE BOLT ACTION WITH LEGENDS",
           "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends"
-        },
-        {
-          "name": "The Fountain Pen – Aluminum Black",
-          "url": "https://modernfuel.com/products/the-fountain-pen",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "The Fountain Pen",
-          "product_url": "https://modernfuel.com/products/the-fountain-pen"
         },
         {
           "name": "The Fountain Pen – Aluminum Orange",
@@ -10827,9 +10817,9 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-21T23:17:53.708Z",
-      "in_stock": 203,
-      "total": 211,
+      "changed_at": "2026-12-21T23:33:19.305Z",
+      "in_stock": 204,
+      "total": 212,
       "items": [
         {
           "name": "Blackside Customs Pen - Titanium Blasted/Tumbled",
@@ -13159,6 +13149,19 @@
           "product": "Nottingham Tactical Pen: Standard - Titanium w/Carved Grip",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-w-carved-grip/",
           "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-reverse-milled-monkey-edge-frag-pattern-single-lock/",
+          "price": {
+            "amount": 1110,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-reverse-milled-monkey-edge-frag-pattern-single-lock/",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled Smoothie",
@@ -26510,6 +26513,52 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-monkey-edge-58956-20261221T233151",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "monkey-edge",
+      "product_name": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock",
+      "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-reverse-milled-monkey-edge-frag-pattern-single-lock/",
+      "detected_at": "2026-12-21T23:31:51.791Z",
+      "price": {
+        "amount": 1110,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock"
+    },
+    {
+      "id": "soldout-modern-fuel-54675365495075-20261221T233038",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition – Black",
+      "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
+      "detected_at": "2026-12-21T23:30:38.598Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition"
+    },
+    {
+      "id": "soldout-modern-fuel-54965846933795-20261221T233038",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "The Fountain Pen – Aluminum Black",
+      "product_url": "https://modernfuel.com/products/the-fountain-pen",
+      "detected_at": "2026-12-21T23:30:38.598Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "The Fountain Pen"
+    },
     {
       "id": "new-monkey-edge-58961-20261221T231644",
       "type": "new",
