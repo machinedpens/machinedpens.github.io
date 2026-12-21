@@ -8743,7 +8743,7 @@
       "baselined_at": "2026-12-15T00:45:59.650Z",
       "short": "CWT",
       "short_label": "CWT",
-      "changed_at": "2026-12-21T12:47:39.394Z",
+      "changed_at": "2026-12-21T15:04:44.378Z",
       "in_stock": 3,
       "total": 4,
       "items": [
@@ -8765,14 +8765,14 @@
           "name": "Pen Type-C",
           "url": "https://cwandt.com/products/pen-type-c",
           "price": {
-            "amount": 70,
+            "amount": 60,
             "currency": "USD"
           },
           "product": "Pen Type-C",
           "product_url": "https://cwandt.com/products/pen-type-c",
-          "qty": 81,
-          "qty_variants": 8,
-          "variants_in_stock": 8,
+          "qty": 95,
+          "qty_variants": 9,
+          "variants_in_stock": 9,
           "variants_total": 22
         },
         {
@@ -23283,7 +23283,7 @@
       "baselined_at": "2026-12-13T04:43:59.097Z",
       "short": "ACK",
       "short_label": "ACK",
-      "changed_at": "2026-12-18T17:48:00.221Z",
+      "changed_at": "2026-12-21T15:04:44.378Z",
       "in_stock": 49,
       "total": 53,
       "items": [
@@ -23731,7 +23731,7 @@
           "name": "TiBolt G2 Damasteel - All Special Hardware",
           "url": "https://www.arizonacustomknives.com/products/1146856/",
           "price": {
-            "amount": 2475,
+            "amount": 2445,
             "currency": "USD"
           },
           "product": "TiBolt G2 Damasteel - All Special Hardware",
@@ -23753,7 +23753,7 @@
           "name": "TiBolt Pen - Engraved Big Sine",
           "url": "https://www.arizonacustomknives.com/products/1140992/",
           "price": {
-            "amount": 165,
+            "amount": 150,
             "currency": "USD"
           },
           "product": "TiBolt Pen - Engraved Big Sine",
@@ -23775,7 +23775,7 @@
           "name": "TiBolt Pen - Fluted",
           "url": "https://www.arizonacustomknives.com/products/1140988/",
           "price": {
-            "amount": 215,
+            "amount": 205,
             "currency": "USD"
           },
           "product": "TiBolt Pen - Fluted",
