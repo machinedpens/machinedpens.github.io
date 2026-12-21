@@ -2200,6 +2200,29 @@
       "mechanisms": ["bolt-action"],
       "materials": ["titanium"],
       "attrs_source": "store.novelcarry.com pens collection 2026-12-21"
+    },
+    {
+      "name": "Lautie",
+      "slug": "lautie",
+      "website": "https://lautie.com",
+      "city": "Kunming",
+      "region": "Yunnan",
+      "region_name": "Yunnan",
+      "country": "CN",
+      "est_year": 2017,
+      "shop_founded": "2017",
+      "priceLow": 80,
+      "priceHigh": 250,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 25.0399,
+      "lon": 102.7169,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": ["regular"],
+      "mechanisms": ["bolt-action", "twist"],
+      "materials": ["titanium", "stainless-steel", "aluminum", "zirconium"],
+      "attrs_source": "lautie.com product catalog 2026-12-21"
     }
   ],
   "attrs_source": "catalog 2026-11-27"
