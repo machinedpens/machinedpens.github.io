@@ -562,8 +562,17 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
         attempts: newAttempts,
         failedIds: [...new Set([...(st.pending.failedIds || []), ...newFailedIds, ...newItemsFailedIds])],
       };
+    } else if (newItemsFailedIds.length > 0) {
+      st.pending = {
+        mode: "retry",
+        retryIds: newItemsFailedIds,
+        retryItems: newVariants.map(v => String(v.id)),
+        attempts: 0,
+        variants: newVariants.map(v => v.raw),
+        failedIds: [...new Set(newItemsFailedIds)],
+      };
     } else {
-      const hasAnyFailures = remainingRetryIds.length > 0 || newItemsFailedIds.length > 0;
+      const hasAnyFailures = remainingRetryIds.length > 0;
       if (!hasAnyFailures) {
         for (const v of toAlert) st.alerted[v.id] = nowSec;
       }
@@ -623,6 +632,7 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
           st.pending = {
             mode: "retry",
             retryIds: accumulatedFailed,
+            retryItems: toAlert.map(v => String(v.id)),
             attempts: 0,
             variants: toAlert.map(v => v.raw)
           };
@@ -643,6 +653,7 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
         st.pending = {
           mode: "retry",
           retryIds: accumulatedFailed,
+          retryItems: toAlert.map(v => String(v.id)),
           attempts: 0,
           variants: toAlert.map(v => v.raw)
         };
