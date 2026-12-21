@@ -2443,13 +2443,14 @@
       if (favOnly && hasFavs && filteredWatchList.length === 0) {
         swStock.innerHTML = '<p class="restocks-empty">None of your favorite makers are watched yet.</p>';
       } else if (built.decks === 0) {
-        var emptyMsg = preorderActive(filteredWatchList, stockNow) ? 'Nothing on preorder right now.' : 'Nothing in stock right now.';
         if (searching) {
-          emptyMsg = 'No pens match \u201c' + escapeHtml(swState.q) + '\u201d.</p>' +
-            '<p class="sw-empty-actions"><button type="button" class="sw-linkbtn" data-sw-clear">Clear search</button></p>';
-          if (favOnly && hasFavs) emptyMsg += '<p class="restocks-empty">Favorites is on. Turn it off to search all makers.</p>';
+          swStock.innerHTML = '<p class="restocks-empty">No pens match \u201c' + escapeHtml(swState.q) + '\u201d.</p>' +
+            '<p class="sw-empty-actions"><button type="button" class="sw-linkbtn" data-sw-clear">Clear search</button></p>' +
+            (favOnly && hasFavs ? '<p class="restocks-empty">Favorites is on. Turn it off to search all makers.</p>' : '');
+        } else {
+          var emptyMsg = preorderActive(filteredWatchList, stockNow) ? 'Nothing on preorder right now.' : 'Nothing in stock right now.';
+          swStock.innerHTML = '<p class="restocks-empty">' + escapeHtml(emptyMsg) + '</p>';
         }
-        swStock.innerHTML = '<p class="restocks-empty">' + escapeHtml(emptyMsg) + '</p>';
       } else {
         swStock.innerHTML = built.html;
         renderStockChips();
