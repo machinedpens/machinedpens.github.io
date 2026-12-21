@@ -6451,58 +6451,10 @@
       "baselined_at": "2026-12-12T06:48:59.772Z",
       "short": "FELL",
       "short_label": "FELL",
-      "changed_at": "2026-12-21T12:47:39.394Z",
-      "in_stock": 5,
+      "changed_at": "2026-12-21T19:32:45.915Z",
+      "in_stock": 1,
       "total": 271,
       "items": [
-        {
-          "name": "Side Effects – Full Set, Micro, Kiss, Spike, Orb (4 side effects)",
-          "url": "https://fellhoelter.com/products/side-effects",
-          "price": {
-            "amount": 120,
-            "currency": "USD"
-          },
-          "product": "Side Effects",
-          "product_url": "https://fellhoelter.com/products/side-effects",
-          "qty": 9,
-          "qty_variants": 1
-        },
-        {
-          "name": "Side Effects – Kiss",
-          "url": "https://fellhoelter.com/products/side-effects",
-          "price": {
-            "amount": 35,
-            "currency": "USD"
-          },
-          "product": "Side Effects",
-          "product_url": "https://fellhoelter.com/products/side-effects",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Side Effects – Orb",
-          "url": "https://fellhoelter.com/products/side-effects",
-          "price": {
-            "amount": 35,
-            "currency": "USD"
-          },
-          "product": "Side Effects",
-          "product_url": "https://fellhoelter.com/products/side-effects",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Side Effects – Spike",
-          "url": "https://fellhoelter.com/products/side-effects",
-          "price": {
-            "amount": 35,
-            "currency": "USD"
-          },
-          "product": "Side Effects",
-          "product_url": "https://fellhoelter.com/products/side-effects",
-          "qty": 5,
-          "qty_variants": 1
-        },
         {
           "name": "TiBolt Pen the \"Original Bolt Action Pen\"",
           "url": "https://fellhoelter.com/products/fellhoelter-tibolt-pen-standard",
@@ -26519,6 +26471,66 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-fellhoelter-45351524335869-20261221T193050",
+      "type": "sold_out",
+      "maker_slug": "fellhoelter",
+      "watch_id": "fellhoelter",
+      "product_name": "Side Effects – Full Set, Micro, Kiss, Spike, Orb (4 side effects)",
+      "product_url": "https://fellhoelter.com/products/side-effects",
+      "detected_at": "2026-12-21T19:30:50.001Z",
+      "price": {
+        "amount": 120,
+        "currency": "USD"
+      },
+      "source_url": "https://fellhoelter.com",
+      "product": "Side Effects"
+    },
+    {
+      "id": "soldout-fellhoelter-45326040531197-20261221T193050",
+      "type": "sold_out",
+      "maker_slug": "fellhoelter",
+      "watch_id": "fellhoelter",
+      "product_name": "Side Effects – Orb",
+      "product_url": "https://fellhoelter.com/products/side-effects",
+      "detected_at": "2026-12-21T19:30:50.001Z",
+      "price": {
+        "amount": 35,
+        "currency": "USD"
+      },
+      "source_url": "https://fellhoelter.com",
+      "product": "Side Effects"
+    },
+    {
+      "id": "soldout-fellhoelter-45326040498429-20261221T193050",
+      "type": "sold_out",
+      "maker_slug": "fellhoelter",
+      "watch_id": "fellhoelter",
+      "product_name": "Side Effects – Spike",
+      "product_url": "https://fellhoelter.com/products/side-effects",
+      "detected_at": "2026-12-21T19:30:50.001Z",
+      "price": {
+        "amount": 35,
+        "currency": "USD"
+      },
+      "source_url": "https://fellhoelter.com",
+      "product": "Side Effects"
+    },
+    {
+      "id": "soldout-fellhoelter-45326040432893-20261221T193050",
+      "type": "sold_out",
+      "maker_slug": "fellhoelter",
+      "watch_id": "fellhoelter",
+      "product_name": "Side Effects – Kiss",
+      "product_url": "https://fellhoelter.com/products/side-effects",
+      "detected_at": "2026-12-21T19:30:50.001Z",
+      "price": {
+        "amount": 35,
+        "currency": "USD"
+      },
+      "source_url": "https://fellhoelter.com",
+      "product": "Side Effects"
+    },
     {
       "id": "soldout-big-idea-design-p:10389761753402-20261221T181556",
       "type": "sold_out",
