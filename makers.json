@@ -2223,6 +2223,29 @@
       "mechanisms": ["bolt-action", "twist"],
       "materials": ["titanium", "stainless-steel", "aluminum", "zirconium"],
       "attrs_source": "lautie.com product catalog 2026-12-21"
+    },
+    {
+      "name": "Umburry",
+      "slug": "umburry",
+      "website": "https://umburry.com",
+      "city": "Jefferson",
+      "region": "NJ",
+      "region_name": "New Jersey",
+      "country": "US",
+      "est_year": null,
+      "shop_founded": null,
+      "priceLow": 190,
+      "priceHigh": 300,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 40.9936,
+      "lon": -74.5626,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": ["regular", "fountain"],
+      "mechanisms": ["unique"],
+      "materials": ["titanium"],
+      "attrs_source": "umburry.com pens collection 2026-12-21"
     }
   ],
   "attrs_source": "catalog 2026-11-27"
