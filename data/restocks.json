@@ -1346,7 +1346,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1
         },
         {
@@ -5181,7 +5181,7 @@
       "baselined_at": "2026-12-12T06:30:28.508Z",
       "short": "TW",
       "short_label": "TW",
-      "changed_at": "2026-12-20T12:17:47.777Z",
+      "changed_at": "2026-12-21T15:17:45.569Z",
       "in_stock": 6,
       "total": 46,
       "items": [
@@ -5194,7 +5194,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 19,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-21T15:12:13.846Z"
@@ -5208,7 +5208,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-21T15:12:13.846Z"
@@ -5222,7 +5222,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 25,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-21T15:12:13.846Z"
@@ -5236,10 +5236,10 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 23,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-21T15:12:13.846Z"
+          "qty_at": "2026-12-20T12:10:50.129Z"
         },
         {
           "name": "Precision Press Pen - Aluminum – Plasma Purple",
@@ -5250,7 +5250,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 25,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-21T15:12:13.846Z"
@@ -7393,8 +7393,8 @@
       "baselined_at": "2026-12-12T06:49:00.949Z",
       "short": "SPOKE",
       "short_label": "SPOKE",
-      "changed_at": "2026-12-21T12:47:39.394Z",
-      "in_stock": 73,
+      "changed_at": "2026-12-21T15:17:45.569Z",
+      "in_stock": 74,
       "total": 179,
       "items": [
         {
@@ -8170,6 +8170,18 @@
           "product": "Roady XL (v3) - Silver Accents",
           "product_url": "https://spokedesign.com/products/roady-xl-v3-silver-hardware",
           "qty": 15,
+          "qty_variants": 1
+        },
+        {
+          "name": "Spoke Click Model A - Prototypes – Spoke Steel",
+          "url": "https://spokedesign.com/products/spoke-click-model-a-prototypes",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Spoke Click Model A - Prototypes",
+          "product_url": "https://spokedesign.com/products/spoke-click-model-a-prototypes",
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -9341,7 +9353,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-21T14:17:40.247Z",
+      "changed_at": "2026-12-21T15:17:45.569Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9489,7 +9501,7 @@
           "name": "Pocket Pen - Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-steel",
           "price": {
-            "amount": 150,
+            "amount": 151,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Steel",
@@ -26544,6 +26556,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-spoke-design-48700252389588-20261221T151605",
+      "type": "restock",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "Spoke Click Model A - Prototypes – Spoke Steel",
+      "product_url": "https://spokedesign.com/products/spoke-click-model-a-prototypes",
+      "detected_at": "2026-12-21T15:16:05.294Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "Spoke Click Model A - Prototypes"
+    },
     {
       "id": "soldout-namisu-p:15420686467455-20261221T131628",
       "type": "sold_out",
