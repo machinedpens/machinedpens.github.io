@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <header class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <div id="auth-box">
+      <input type="password" id="access-code" placeholder="Admin access code">
+      <button id="verify-btn">Verify</button>
+      <button id="lock-btn" style="display:none">Lock</button>
+      <div id="auth-status"></div>
+    </div>
+  </header>
+
+  <div class="admin-content">
+    <section id="panel-health" class="panel health-panel hidden">
+      <h2>System health</h2>
+      <div id="health-content">Verifying...</div>
+    </section>
+
+    <section id="panel-not-health" class="panel not-health-panel hidden">
+      <h2>Not health</h2>
+      <div class="subsections">
+        <div class="subsection" id="subsection-analytics">
+          <h3>Analytics (GoatCounter)</h3>
+          <div id="analytics-controls">
+            <label>Range: </label>
+            <button class="range-btn active" data-range="7d">7 days</button>
+            <button class="range-btn" data-range="today">Today</button>
+            <button class="range-btn" data-range="30d">30 days</button>
+            <button class="range-btn" data-range="all">All</button>
+            <button class="range-btn" data-range="custom">Custom</button>
+            <input type="date" id="analytics-start" style="display:none;margin-left:8px">
+            <input type="date" id="analytics-end" style="display:none;margin-left:8px">
+            <button id="analytics-apply" style="display:none;margin-left:8px">Apply</button>
+            <input type="text" id="analytics-search" placeholder="Search tables..." style="margin-left:16px">
+          </div>
+          <div id="analytics-content">Loading...</div>
+        </div>
+        <div class="subsection" id="subsection-sales">
+          <h3>Sales (estimates)</h3>
+          <div id="sales-controls">
+            <label>Range: </label>
+            <button class="range-btn active" data-range="7d">7 days</button>
+            <button class="range-btn" data-range="today">Today</button>
+            <button class="range-btn" data-range="30d">30 days</button>
+            <button class="range-btn" data-range="all">All</button>
+            <input type="text" id="sales-search" placeholder="Search tables..." style="margin-left:16px">
+          </div>
+          <div id="sales-content">Loading...</div>
+        </div>
+        <div class="subsection" id="subsection-subscribers">
+          <h3>Subscribers</h3>
+          <div id="subscribers-content">Loading...</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

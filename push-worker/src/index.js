@@ -26,6 +26,7 @@ import { DEFAULT_CONFIG, TIER_NAMES, validateConfig, buildAccess, canonKey, gene
 import { fastTick, FAST_REGISTRY, fastProbe, remoteFetchFromReport } from "./fast.js";
 import { loadSigner } from "./wba.mjs";
 import { loadSources, sourcesForTier, validateSources, PSRC_LIST_KEY, dueSources, ingestPrivate, rowsForTier, adminStatus, resumeSource } from "./private.js";
+import { handleDashboardData } from "./dashboard.js";
 
 const ALLOWED_PUSH_HOSTS = [
   "fcm.googleapis.com",
@@ -43,7 +44,7 @@ const MAX_MAKERS = 70;
 const MAX_URL_LEN = 500;
 const MAX_TAG_LEN = 80;
 const TEST_COOLDOWN_SEC = 30;
-const ACCESS_FAIL_MAX = 10;
+export const ACCESS_FAIL_MAX = 10;
 const ACCESS_FAIL_WINDOW_SEC = 3600;
 const DEFAULT_CHUNK_SIZE = 30;
 const MAX_CHUNK_SIZE = 40;
@@ -191,7 +192,7 @@ function accessCodeConfigured(env) {
   return typeof env.ACCESS_CODE === "string" && env.ACCESS_CODE.length > 0;
 }
 
-async function loadConfig(env) {
+export async function loadConfig(env) {
   const raw = await env.SUBS.get("cfg");
   if (!raw) return { config: DEFAULT_CONFIG, source: "default" };
   try {
@@ -204,7 +205,7 @@ async function loadConfig(env) {
   }
 }
 
-async function readKeys(env) {
+export async function readKeys(env) {
   const raw = await env.SUBS.get("keys");
   if (raw === null || raw === undefined) return { keys: null, raw: null };
   let parsed;
@@ -234,7 +235,7 @@ export async function loadKeys(env) {
   return keys === false || keys === null ? null : keys;
 }
 
-async function ensureKeys(env, config, now, preReadKeys) {
+export async function ensureKeys(env, config, now, preReadKeys) {
   const { keys } = preReadKeys !== undefined ? { keys: preReadKeys } : await readKeys(env);
   if (keys === false) return false;
   if (keys !== null) return keys;
@@ -261,7 +262,7 @@ function noKeyUsable(env, keys) {
   return true;
 }
 
-async function resolveTier(env, keys, provided, now) {
+export async function resolveTier(env, keys, provided, now) {
   if (provided === "") return null;
   if (!keys || keys === false) return null;
   const c = canonKey(provided);
@@ -339,7 +340,7 @@ async function requireAdmin(request, env) {
   return null;
 }
 
-function clientIp(request) {
+export function clientIp(request) {
   const ip = request.headers.get("CF-Connecting-IP");
   if (typeof ip === "string") {
     const trimmed = ip.trim();
@@ -353,7 +354,7 @@ async function accessFailKey(ip) {
   return "fail:" + digest.slice(0, 32);
 }
 
-async function readAccessFailures(env, ip) {
+export async function readAccessFailures(env, ip) {
   const key = await accessFailKey(ip);
   const now = Math.floor(Date.now() / 1000);
   const raw = await env.SUBS.get(key);
@@ -376,7 +377,7 @@ async function readAccessFailures(env, ip) {
   return { key, count: 0, exp: 0, now };
 }
 
-async function recordAccessFailure(env, state) {
+export async function recordAccessFailure(env, state) {
   const exp = state.count === 0 ? state.now + ACCESS_FAIL_WINDOW_SEC : state.exp;
   const count = state.count + 1;
   const ttl = Math.max(60, exp - state.now);
@@ -551,7 +552,7 @@ export default {
     const method = request.method;
 
     // CORS preflight for browser endpoints
-    const browserEndpoints = ["/vapid-public-key", "/subscribe", "/unsubscribe", "/test", "/private/sources"];
+    const browserEndpoints = ["/vapid-public-key", "/subscribe", "/unsubscribe", "/test", "/private/sources", "/dashboard/data"];
     const isBrowserEndpoint = browserEndpoints.includes(path);
     const cors = corsHeaders(request, env);
 
@@ -980,6 +981,10 @@ export default {
           next_cursor: nextCursor,
           total: deduped.length
         });
+      }
+
+      if (method === "POST" && path === "/dashboard/data") {
+        return await handleDashboardData(request, env, ctx);
       }
 
       if (path.startsWith("/admin/")) {
