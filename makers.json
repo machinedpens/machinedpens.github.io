@@ -2246,6 +2246,39 @@
       "mechanisms": ["unique"],
       "materials": ["titanium"],
       "attrs_source": "umburry.com pens collection 2026-12-21"
+    },
+    {
+      "name": "Blank Forces",
+      "slug": "blank-forces",
+      "website": "https://www.blankforces.com",
+      "city": "Santa Monica",
+      "region": "CA",
+      "region_name": "California",
+      "country": "US",
+      "est_year": 2014,
+      "shop_founded": "2014",
+      "first_pen": "2014",
+      "priceLow": 70,
+      "priceHigh": 160,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 34.0195,
+      "lon": -118.4912,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": [
+        "regular"
+      ],
+      "mechanisms": [
+        "bolt-action",
+        "capped"
+      ],
+      "materials": [
+        "titanium",
+        "stainless-steel",
+        "heavy-metals"
+      ],
+      "attrs_source": "blankforces.com pens collection 2026-12-21"
     }
   ],
   "attrs_source": "catalog 2026-11-27"
