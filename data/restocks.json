@@ -7274,7 +7274,7 @@
           },
           "product": "The Lil Sancho Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 2,
           "variants_in_stock": 2,
           "variants_total": 5
@@ -10837,9 +10837,9 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-20T01:02:55.880Z",
-      "in_stock": 201,
-      "total": 208,
+      "changed_at": "2026-12-21T21:47:37.524Z",
+      "in_stock": 202,
+      "total": 209,
       "items": [
         {
           "name": "Blackside Customs Pen - Titanium Blasted/Tumbled",
@@ -13143,6 +13143,19 @@
           "product": "Nottingham Tactical Pen: Standard - Titanium w/Carved Grip",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-w-carved-grip/",
           "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Zirconium Polished - Monkey Edge FRAG Pattern - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-polished-monkey-edge-frag-pattern-single-lock/",
+          "price": {
+            "amount": 1085,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Zirconium Polished - Monkey Edge FRAG Pattern - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-polished-monkey-edge-frag-pattern-single-lock/",
+          "maker": "nottingham-tactical",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled Smoothie",
@@ -16645,7 +16658,7 @@
           "product": "Sergey Rogovets Bolt Action Pen Brass Carbon Fiber V3",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-brass-carbon-fiber-v3/",
           "maker": "sergey-rogovets",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -26481,6 +26494,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-monkey-edge-58954-20261221T214631",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "monkey-edge",
+      "product_name": "Nottingham Tactical Pen: Standard - Zirconium Polished - Monkey Edge FRAG Pattern - Single Lock",
+      "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-polished-monkey-edge-frag-pattern-single-lock/",
+      "detected_at": "2026-12-21T21:46:31.344Z",
+      "price": {
+        "amount": 1085,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Nottingham Tactical Pen: Standard - Zirconium Polished - Monkey Edge FRAG Pattern - Single Lock"
+    },
     {
       "id": "soldout-prometheus-writes-51594412687650-20261221T210051",
       "type": "sold_out",
