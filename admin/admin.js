@@ -42,8 +42,10 @@
     document.getElementById("analytics-content").innerHTML = "";
     document.getElementById("sales-content").innerHTML = "";
     document.getElementById("subscribers-content").innerHTML = "";
-    document.getElementById("stock-freshness").innerHTML = "";
-    document.getElementById("watch-table").innerHTML = "";
+    const freshClear = document.getElementById("stock-freshness");
+    const watchClear = document.getElementById("watch-table");
+    if (freshClear) freshClear.innerHTML = "";
+    if (watchClear) watchClear.innerHTML = "";
   });
 
   const saved = sessionStorage.getItem(ACCESS_CODE_KEY);
@@ -383,6 +385,8 @@
         for (let i = 1; i < sorted.length; i++) {
           const prev = sorted[i - 1][1];
           const curr = sorted[i][1];
+          const pointMs = Number(sorted[i][0]) * 60 * 1000;
+          if (pointMs < cutoff) continue;
           if (curr < prev) unitsSold += prev - curr;
         }
       }
@@ -411,7 +415,8 @@
     }
     html += `</table></div>`;
 
-    // Append after existing content
+    const previous = salesEl.querySelector(".sales-aggregate");
+    if (previous) previous.remove();
     const container = document.createElement("div");
     container.innerHTML = html;
     salesEl.appendChild(container);
@@ -473,7 +478,10 @@
       body.start = start.toISOString();
       body.end = end.toISOString();
     } else if (range === "all") {
-      // no start/end
+      const end = new Date();
+      end.setUTCHours(23, 59, 59, 999);
+      body.start = "2020-01-01T00:00:00.000Z";
+      body.end = end.toISOString();
     } else if (range === "custom" && start && end) {
       body.start = new Date(start + "T00:00:00Z").toISOString();
       body.end = new Date(end + "T23:59:59Z").toISOString();
