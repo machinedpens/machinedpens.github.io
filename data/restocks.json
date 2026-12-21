@@ -3279,8 +3279,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-21T16:03:02.658Z",
-      "in_stock": 38,
+      "changed_at": "2026-12-21T22:03:03.475Z",
+      "in_stock": 37,
       "total": 173,
       "items": [
         {
@@ -3482,16 +3482,6 @@
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
-        },
-        {
-          "name": "Carbon Fiber RFID Blocking Card – 1 card",
-          "url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-          "price": {
-            "amount": 29,
-            "currency": "USD"
-          },
-          "product": "Carbon Fiber RFID Blocking Card",
-          "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card"
         },
         {
           "name": "Money Clip – Stainless Steel",
@@ -10837,8 +10827,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-21T21:47:37.524Z",
-      "in_stock": 202,
+      "changed_at": "2026-12-21T22:03:03.475Z",
+      "in_stock": 201,
       "total": 209,
       "items": [
         {
@@ -13143,19 +13133,6 @@
           "product": "Nottingham Tactical Pen: Standard - Titanium w/Carved Grip",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-titanium-w-carved-grip/",
           "maker": "nottingham-tactical"
-        },
-        {
-          "name": "Nottingham Tactical Pen: Standard - Zirconium Polished - Monkey Edge FRAG Pattern - Single Lock",
-          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-polished-monkey-edge-frag-pattern-single-lock/",
-          "price": {
-            "amount": 1085,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Pen: Standard - Zirconium Polished - Monkey Edge FRAG Pattern - Single Lock",
-          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-polished-monkey-edge-frag-pattern-single-lock/",
-          "maker": "nottingham-tactical",
-          "qty": 5,
-          "qty_variants": 1
         },
         {
           "name": "Nottingham Tactical Pen: Standard TB 360 - Titanium Tumbled Smoothie",
@@ -17937,9 +17914,9 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-21T18:02:44.165Z",
-      "in_stock": 279,
-      "total": 520,
+      "changed_at": "2026-12-21T22:03:03.475Z",
+      "in_stock": 281,
+      "total": 522,
       "items": [
         {
           "name": "Bestechman Scribe - Blue Titanium with Glass Breaker & Carabiner",
@@ -18662,6 +18639,32 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-mini-dragon-engraved-titanium-618",
           "maker": "fellhoelter",
           "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Brass",
+          "url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-random-aliens-engraved-brass-1221",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Brass",
+          "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-random-aliens-engraved-brass-1221",
+          "maker": "fellhoelter",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Copper",
+          "url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-random-aliens-engraved-copper-1221",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Copper",
+          "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-random-aliens-engraved-copper-1221",
+          "maker": "fellhoelter",
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -26494,6 +26497,73 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-dlttrading-183542-20261221T220209",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "dlttrading",
+      "product_name": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Brass",
+      "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-random-aliens-engraved-brass-1221",
+      "detected_at": "2026-12-21T22:02:09.598Z",
+      "price": {
+        "amount": 250,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Brass"
+    },
+    {
+      "id": "new-dlttrading-183541-20261221T220209",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "dlttrading",
+      "product_name": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Copper",
+      "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-random-aliens-engraved-copper-1221",
+      "detected_at": "2026-12-21T22:02:09.598Z",
+      "price": {
+        "amount": 250,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Copper"
+    },
+    {
+      "id": "soldout-monkey-edge-58954-20261221T220146",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "monkey-edge",
+      "product_name": "Nottingham Tactical Pen: Standard - Zirconium Polished - Monkey Edge FRAG Pattern - Single Lock",
+      "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-polished-monkey-edge-frag-pattern-single-lock/",
+      "detected_at": "2026-12-21T22:01:46.199Z",
+      "price": {
+        "amount": 1085,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Nottingham Tactical Pen: Standard - Zirconium Polished - Monkey Edge FRAG Pattern - Single Lock",
+      "in_stock_since": "2026-12-21T21:46:31.344Z",
+      "sold_out_in_ms": 914855
+    },
+    {
+      "id": "soldout-modern-fuel-56406552019235-20261221T220039",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Carbon Fiber RFID Blocking Card – 1 card",
+      "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+      "detected_at": "2026-12-21T22:00:39.415Z",
+      "price": {
+        "amount": 29,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Carbon Fiber RFID Blocking Card",
+      "in_stock_since": "2026-12-14T04:53:39.000Z",
+      "sold_out_in_ms": 666420415
+    },
     {
       "id": "new-monkey-edge-58954-20261221T214631",
       "type": "new",
