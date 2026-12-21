@@ -236,6 +236,8 @@ html.alerts-open { overflow: hidden; }
 .sw-feed-chips { display: flex; gap: 6px; margin: 14px 0 0; }
 .sw-feed-chips .sw-chip { min-height: 40px; padding: 4px 16px; }
 .sw-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.sw-chip.sold-out-chip[aria-pressed="true"] { background:#9f1239; border-color:#9f1239; color:#fff; }
+.sw-chip.sold-out-chip[aria-pressed="true"] .sw-chip-n { color: inherit; opacity: .85; }
 .sw-filter-hidden { display: none !important; }
 
 .st-period { display: flex; gap: 6px; margin: 12px 0 4px; }
@@ -264,6 +266,13 @@ html.alerts-open { overflow: hidden; }
 :root[data-mode="dark"] .st-pill-sold { background: rgba(252,165,165,.10); border-color: rgba(252,165,165,.45); color: #fca5a5; }
 .st-pill-good { background: rgba(22,101,52,.10); border-color: rgba(22,101,52,.45); color: #166534; }
 :root[data-mode="dark"] .st-pill-good { background: rgba(74,222,128,.10); border-color: rgba(74,222,128,.45); color: #86efac; }
+
+.mk-chips{flex-wrap:wrap}
+@media (max-width:600px){
+  .sw-controls:has(.mk-chips){flex-wrap:wrap}
+  .mk-chips{flex:1 1 100%;flex-wrap:wrap;row-gap:6px}
+  .mk-chips .sw-chip{padding:4px 11px}
+}
 
 
 /* Stock Watch header redesign: fastest card, flat controls row, tabs */
