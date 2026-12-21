@@ -2177,6 +2177,29 @@
       "mechanisms": ["bolt-action"],
       "materials": ["heavy-metals", "titanium", "carbon-fiber"],
       "attrs_source": "retailer listings and Instagram 2026-12-21"
+    },
+    {
+      "name": "Novel Carry",
+      "slug": "novel-carry",
+      "website": "https://store.novelcarry.com",
+      "city": "Charlotte",
+      "region": "NC",
+      "region_name": "North Carolina",
+      "country": "US",
+      "est_year": null,
+      "shop_founded": null,
+      "priceLow": 90,
+      "priceHigh": 200,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 35.2272,
+      "lon": -80.8431,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": ["regular"],
+      "mechanisms": ["bolt-action"],
+      "materials": ["titanium"],
+      "attrs_source": "store.novelcarry.com pens collection 2026-12-21"
     }
   ],
   "attrs_source": "catalog 2026-11-27"
