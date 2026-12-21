@@ -1030,8 +1030,10 @@
           var metaParts = [];
           if (atHtml) metaParts.push(atHtml);
           if (qtyHtml) metaParts.push(qtyHtml);
-          if (g.modelListings > 1) metaParts.push('<span class="sw-opts">' + g.modelListings + ' listings</span>');
-          else if (g.count > 1) metaParts.push('<span class="sw-opts">' + g.count + ' options</span>');
+          if (!qtyHtml || qtyHtml.indexOf(' options') === -1) {
+            if (g.modelListings > 1) metaParts.push('<span class="sw-opts">' + g.modelListings + ' listings</span>');
+            else if (g.count > 1) metaParts.push('<span class="sw-opts">' + g.count + ' options</span>');
+          }
           if (qtyHistory && gw && qtyHistory[gw.id] && qtyHistory[gw.id][g.product]) {
             var line = qtyHistoryLine(qtyHistory[gw.id][g.product]);
             if (line) metaParts.push('<span class="sw-hist">' + escapeHtml(line) + '</span>');
@@ -2330,7 +2332,10 @@
     var el = document.getElementById(id);
     if (el && el.classList.contains('restock-shop')) return 'in-stock';
     if (el && el.classList.contains('pen-card--headline')) return 'in-stock';
-    if (document.querySelector('#sw-stock [data-watch-id="' + id + '"]')) return 'in-stock';
+    var els = document.querySelectorAll('#sw-stock [data-watch-id]');
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].getAttribute('data-watch-id') === id) return 'in-stock';
+    }
     return null;
   }
 
