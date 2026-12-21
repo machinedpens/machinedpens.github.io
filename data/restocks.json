@@ -3049,9 +3049,7 @@
             "currency": "USD"
           },
           "product": "Tumbled Brass EDK",
-          "product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
-          "qty": 8,
-          "qty_variants": 1
+          "product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy"
         },
         {
           "name": "Typhoon Vertex Cerakote Release",
@@ -3061,9 +3059,7 @@
             "currency": "USD"
           },
           "product": "Typhoon Vertex Cerakote Release",
-          "product_url": "https://karaskustoms.com/products/typhoon-vertex-cerakote-release",
-          "qty": 7,
-          "qty_variants": 1
+          "product_url": "https://karaskustoms.com/products/typhoon-vertex-cerakote-release"
         },
         {
           "name": "Ultra Black Wide-Boy Bolt Experimental Limited Release",
@@ -3240,7 +3236,7 @@
           },
           "product": "Field Pen | Bolt",
           "product_url": "https://www.machine-era.com/products/bolt",
-          "qty": 25,
+          "qty": 24,
           "qty_variants": 1
         },
         {
