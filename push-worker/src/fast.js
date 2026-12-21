@@ -306,6 +306,7 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
   const st = state && typeof state === "object" ? state : defaultFastState();
   if (!st.alerted || typeof st.alerted !== "object" || Array.isArray(st.alerted)) st.alerted = {};
   if (!st.delivered || typeof st.delivered !== "object" || Array.isArray(st.delivered)) st.delivered = {};
+  if (!Array.isArray(st.alertHistory)) st.alertHistory = [];
   pruneAlerted(st, nowSec);
   pruneDelivered(st, nowSec);
 
@@ -479,7 +480,8 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
       };
     } else {
       delete st.pending;
-      if (newAttempts >= 3) {
+      const hasFailures = remainingRetryIds.length > 0;
+      if (newAttempts >= 3 && hasFailures) {
         // dropped: do not write alerted timestamps
       } else {
         for (const v of toAlert) st.alerted[v.id] = nowSec;
@@ -495,6 +497,15 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
         record = typeof safeDeps.readSub === "function" ? await safeDeps.readSub(env, id) : await readSubLocal(env, id);
       } catch { record = null; }
       if (!record) { skipped++; continue; }
+      // Skip if already delivered for all items in toAlert
+      let alreadyDelivered = false;
+      if (toAlert.length > 0) {
+        alreadyDelivered = toAlert.every((v) => {
+          const d = st.delivered && st.delivered[v.id];
+          return d && d.ids.includes(String(id));
+        });
+      }
+      if (alreadyDelivered) { skipped++; continue; }
       if (watch && watch.source === "retailer" && record.retailers !== true) { skipped++; continue; }
       if (typeof safeDeps.allowRecord === "function" && !safeDeps.allowRecord(record)) { skipped++; continue; }
       if (!isLive(record, keys, nowSec)) { skipped++; continue; }
@@ -574,7 +585,8 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
   }
 
   // Alert history entry
-  if (toAlert.length > 0 || (st.pending && Array.isArray(st.pending.retryIds) && st.pending.retryIds.length > 0)) {
+  const attempted = (sent + failed + skipped + dead > 0) || toAlert.length > 0;
+  if (attempted) {
     const entry = {
       time: nowSec,
       itemIds: toAlert.map(v => v.id),
@@ -863,10 +875,16 @@ export async function fastTick(env, now, deps = {}) {
         if (etag304) etagMap.set(id, etag304);
         const heartbeatDue = nowSec - state.lastHeartbeat >= 3600;
         const needsReset = state.pause.n !== 0;
+        let alertCounts304 = { sent: 0, failed: 0, skipped: 0, dead: 0 };
+        let alertAttempted304 = false;
         if (state.pending && Array.isArray(state.pending.variants) && state.pending.variants.length > 0) {
           try {
             const sender304 = safeDeps.sendFastAlert || sendFastAlert;
-            await sender304(env, watch, state.pending.variants, nowSec, state, safeDeps);
+            const r304 = await sender304(env, watch, state.pending.variants, nowSec, state, safeDeps);
+            if (r304) {
+              alertCounts304 = { sent: r304.sent || 0, failed: r304.failed || 0, skipped: r304.skipped || 0, dead: r304.dead || 0 };
+              alertAttempted304 = true;
+            }
           } catch {
             addEvent(state, nowSec, "alert_error");
           }
@@ -880,7 +898,14 @@ export async function fastTick(env, now, deps = {}) {
           if (heartbeatDue) state.lastHeartbeat = nowSec;
           await writeState(env, id, state, nowSec);
         }
-        results.push({ id, status: 304, restocks: [] });
+        const res304 = { id, status: 304, restocks: [] };
+        if (alertAttempted304) {
+          res304.alertSent = alertCounts304.sent;
+          res304.alertFailed = alertCounts304.failed;
+          res304.alertSkipped = alertCounts304.skipped;
+          res304.alertDead = alertCounts304.dead;
+        }
+        results.push(res304);
         continue;
       }
       let parsedFeed = null;
@@ -932,6 +957,11 @@ export async function fastTick(env, now, deps = {}) {
       state.pause.n = 0;
       pruneAlerted(state, nowSec);
       const sender = safeDeps.sendFastAlert || sendFastAlert;
+      let alertSent = 0;
+      let alertFailed = 0;
+      let alertSkipped = 0;
+      let alertDead = 0;
+      let alertAttempted = false;
       const alertVariantsFor = (ids) => {
         if (typeof safeDeps.sendFastAlert === "function") return ids;
         const byId = new Map();
@@ -949,30 +979,55 @@ export async function fastTick(env, now, deps = {}) {
         return ids.map((vid) => byId.get(String(vid)) || String(vid));
       };
       if (prevPending) {
+        let rPrev = null;
         try {
-          await sender(env, watch, prevPending.variants, nowSec, state, safeDeps);
+          rPrev = await sender(env, watch, prevPending.variants, nowSec, state, safeDeps);
         } catch {
           addEvent(state, nowSec, "alert_error");
         }
+        if (rPrev) {
+          alertSent += rPrev.sent || 0;
+          alertFailed += rPrev.failed || 0;
+          alertSkipped += rPrev.skipped || 0;
+          alertDead += rPrev.dead || 0;
+          alertAttempted = true;
+        }
+        const savedPending = state.pending;
         if (restocks.length > 0) {
           const newVariants = alertVariantsFor(restocks);
-          if (state.pending && Array.isArray(state.pending.variants)) {
-            const existingIds = new Set(state.pending.variants.map((x) => String(x && typeof x === "object" ? x.id : x)));
-            for (const nv of newVariants) {
-              const nid = String(nv && typeof nv === "object" ? nv.id : nv);
-              if (!existingIds.has(nid)) state.pending.variants.push(nv);
-            }
-          } else {
-            state.pending = { variants: newVariants, cursor: null, attempts: 0, failed: false };
+          let rNew = null;
+          try {
+            rNew = await sender(env, watch, newVariants, nowSec, state, safeDeps);
+          } catch {
+            addEvent(state, nowSec, "alert_error");
+          }
+          if (rNew) {
+            alertSent += rNew.sent || 0;
+            alertFailed += rNew.failed || 0;
+            alertSkipped += rNew.skipped || 0;
+            alertDead += rNew.dead || 0;
+            alertAttempted = true;
+          }
+          // If the retry left a pending (retry failed), keep it; it takes precedence
+          if (savedPending && (savedPending.mode === "retry" || savedPending.mode === "chunk")) {
+            state.pending = savedPending;
           }
         }
         if (heartbeatDue) state.lastHeartbeat = nowSec;
         await writeState(env, id, state, nowSec);
       } else if (restocks.length > 0) {
+        let rRestock = null;
         try {
-          await sender(env, watch, alertVariantsFor(restocks), nowSec, state, safeDeps);
+          rRestock = await sender(env, watch, alertVariantsFor(restocks), nowSec, state, safeDeps);
         } catch {
           addEvent(state, nowSec, "alert_error");
+        }
+        if (rRestock) {
+          alertSent += rRestock.sent || 0;
+          alertFailed += rRestock.failed || 0;
+          alertSkipped += rRestock.skipped || 0;
+          alertDead += rRestock.dead || 0;
+          alertAttempted = true;
         }
         if (heartbeatDue) state.lastHeartbeat = nowSec;
         await writeState(env, id, state, nowSec);
@@ -980,7 +1035,14 @@ export async function fastTick(env, now, deps = {}) {
         if (heartbeatDue) state.lastHeartbeat = nowSec;
         await writeState(env, id, state, nowSec);
       }
-      results.push({ id, status: 200, restocks, avail: nowAvail, baseline: isBaseline });
+      const res200 = { id, status: 200, restocks, avail: nowAvail, baseline: isBaseline };
+      if (alertAttempted) {
+        res200.alertSent = alertSent;
+        res200.alertFailed = alertFailed;
+        res200.alertSkipped = alertSkipped;
+        res200.alertDead = alertDead;
+      }
+      results.push(res200);
     } catch {
       try {
         if (state && env && env.SUBS && typeof env.SUBS.put === "function") {
