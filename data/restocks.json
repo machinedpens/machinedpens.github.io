@@ -1321,8 +1321,8 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-20T21:47:50.180Z",
-      "in_stock": 6,
+      "changed_at": "2026-12-21T08:02:56.075Z",
+      "in_stock": 5,
       "total": 34,
       "items": [
         {
@@ -1350,18 +1350,6 @@
           "qty_variants": 1
         },
         {
-          "name": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
-          "url": "https://www.billetspin.com/fusion-pen/p/energel-titanium",
-          "price": {
-            "amount": 170,
-            "currency": "USD"
-          },
-          "product": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
-          "product_url": "https://www.billetspin.com/fusion-pen/p/energel-titanium",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
           "name": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
           "url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
           "price": {
@@ -1370,7 +1358,7 @@
           },
           "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -26562,6 +26550,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-billetspin-fusion-6b254d10d65668778d0640d8-20261221T080034",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/energel-titanium",
+      "detected_at": "2026-12-21T08:00:34.565Z",
+      "price": {
+        "amount": 170,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
+      "in_stock_since": "2026-12-18T16:15:29.481Z",
+      "sold_out_in_ms": 229505084
+    },
     {
       "id": "new-magnus-pens-72422426968317-20261221T044540",
       "type": "new",
