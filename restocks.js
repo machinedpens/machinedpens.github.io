@@ -798,12 +798,30 @@
       });
     });
 
+    // Selling fast filter (same as buildStockHtml)
+    if (fastOnly && sellingFastOrder.length > 0) {
+      Object.keys(makers).forEach(function (slug) {
+        var m = makers[slug];
+        m.groups = m.groups.filter(function (g) {
+          var w = g._watch;
+          if (!w) return false;
+          if (w.hide_qty === true) return false;
+          var snap = stockNow[w.id] || {};
+          if (snap.hide_qty === true) return false;
+          return isSellingFast(w.id, g.product);
+        });
+      });
+      Object.keys(makers).forEach(function (slug) {
+        if (!makers[slug].groups.length) delete makers[slug];
+      });
+    }
+
     // Resolve maker names
     Object.keys(makers).forEach(function (slug) {
       var m = makers[slug];
       var w = m.watch;
       if (w) {
-        m.name = makersMap[slug] || w.label || makerDisplayName(slug) || 'Other';
+        m.name = w.label || makersMap[slug] || makerDisplayName(slug) || 'Other';
       } else {
         m.name = makersMap[slug] || makerDisplayName(slug) || 'Other';
       }
@@ -824,6 +842,16 @@
       groups.sort(function (a, b) {
         if (a._src === b._src) return 0;
         return a._src === 'own' ? -1 : 1;
+      });
+
+      // Chip counts: computed before stockFilter, after search and favorites
+      swDeckCounts.all += groups.length;
+      groups.forEach(function (g) {
+        if (g._src === 'own') swDeckCounts.makers++;
+        else if (g._src === 'retail') swDeckCounts.retailers++;
+        if (typeof g.qty === 'number' && g.qtyMissing !== true && g.qty <= 2) swDeckCounts.low++;
+        var w = g._watch;
+        if (w && isPreorder(w, stockNow[w.id])) swDeckCounts.preorder++;
       });
 
       // Apply stock filter
@@ -901,6 +929,13 @@
       var leadSnap = leadWatch ? stockNow[leadWatch.id] : null;
       var preorder = isPreorder(leadWatch, leadSnap);
       var hideQty = leadWatch && (leadWatch.hide_qty === true || (leadSnap && leadSnap.hide_qty === true));
+      var leadAtHtml = '';
+      if (lead._src === 'retail' && leadWatch) {
+        var leadIsPrivate = /^private-/.test(leadWatch.id);
+        var leadAtUrl = leadIsPrivate ? (leadWatch.url || '') : ('/retailers/' + escapeHtml(leadWatch.id) + '/');
+        var leadAtRel = leadIsPrivate ? ' rel="noopener"' : '';
+        if (leadAtUrl) leadAtHtml = '<a class="sw-at" href="' + escapeHtml(leadAtUrl) + '"' + leadAtRel + '>@ ' + escapeHtml(leadWatch.label) + '</a>';
+      }
 
       // Maker link / headline id
       var makerHtml = '';
@@ -937,7 +972,10 @@
       html += '<span class="pen-card-head-side"><span class="sw-tag sw-tag-back">' + escapeHtml(preorder ? 'Preorder' : 'In stock') + '</span><span class="pen-card-price">' + escapeHtml(leadPrice) + '</span></span>';
       html += '</div>';
       html += '<a class="pen-card-name restock-link" href="' + escapeHtml(leadUrl) + '"' + leadAttrs + '>' + escapeHtml(leadName) + '</a>';
-      html += '<div class="pen-card-meta">' + leadQtyHtml + '</div>';
+      var leadMetaParts = [];
+      if (leadAtHtml) leadMetaParts.push(leadAtHtml);
+      if (leadQtyHtml) leadMetaParts.push(leadQtyHtml);
+      html += '<div class="pen-card-meta">' + leadMetaParts.join(' \u00b7 ') + '</div>';
       html += '</div>';
       html += '</li>';
 
@@ -948,7 +986,7 @@
         if (retailMore > 0) {
           labelText += ' · ' + retailMore + ' at retailers';
         }
-        var hideHtml = isOpen ? '<span class="sw-deck-hide">Hide ' + moreItems + ' more</span>' : '';
+        var hideHtml = '<span class="sw-deck-hide">Hide ' + moreItems + ' more</span>';
 
         html += '<li class="sw-more-li sw-deck sw-deck-in ' + deckClass + ' sw-edge1-in sw-edge2-in">';
         html += '<details class="sw-maker-more sw-deck-details" data-key="maker-' + escapeHtml(m.slug) + '"' + (isOpen ? ' open' : '') + '>';
@@ -962,16 +1000,31 @@
         filtered.slice(1).forEach(function (g) {
           var gw = g._watch;
           var isPrivate = gw && /^private-/.test(gw.id);
-          var atUrl = isPrivate ? (gw.url || '') : ('/retailers/' + escapeHtml(gw.id) + '/');
-          var atRel = isPrivate ? ' rel="noopener"' : '';
-          var atHtml = atUrl ? '<a class="sw-at" href="' + escapeHtml(atUrl) + '"' + atRel + '>@ ' + escapeHtml(gw.label) + '</a>' : '';
+          var atHtml = '';
+          if (g._src === 'retail' && gw) {
+            var atUrl = isPrivate ? (gw.url || '') : ('/retailers/' + escapeHtml(gw.id) + '/');
+            var atRel = isPrivate ? ' rel="noopener"' : '';
+            if (atUrl) atHtml = '<a class="sw-at" href="' + escapeHtml(atUrl) + '"' + atRel + '>@ ' + escapeHtml(gw.label) + '</a>';
+          }
 
           var gHideQty = gw && (gw.hide_qty === true || (stockNow[gw.id] && stockNow[gw.id].hide_qty === true));
           var qtyHtml = '';
           if (!gHideQty && g.qtyMissing === false && typeof g.qty === 'number' && g.qty > 0) {
             var qText = String(g.qty) + ' left';
+            if (g.qtyVariants > 1) qText += ' \u00b7 ' + g.qtyVariants + ' options';
             var qCls = 'sw-qty' + (g.qty <= 2 ? ' sw-qty--low' : '');
-            qtyHtml = '<span class="' + qCls + '">' + escapeHtml(qText) + '</span>';
+            var titleAttr = '';
+            if (g.qtyVariants > 1) {
+              titleAttr = ' title="Summed across in-stock options"';
+            }
+            if (g.qtySource === 'cart' && g.qtyAt) {
+              var cartDate = new Date(g.qtyAt);
+              if (!isNaN(cartDate.getTime())) {
+                var cartStr = cartDate.toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
+                titleAttr = ' title="Counted via cart, ' + escapeHtml(cartStr) + '"';
+              }
+            }
+            qtyHtml = '<span class="' + qCls + '"' + titleAttr + '>' + escapeHtml(qText) + '</span>';
           }
 
           var metaParts = [];
@@ -993,9 +1046,23 @@
             nameAttrs += ' data-shop="' + escapeHtml((gw.retailer || !gw.maker_slug) ? gw.id : gw.maker_slug) + '"';
           }
 
-          html += '<li class="restock-item"><a class="restock-link" href="' + escapeHtml(g.url) + '" rel="noopener"' + nameAttrs + '><span class="sw-t">' + escapeHtml(g.product) + '</span></a>';
-          if (metaParts.length) html += '<span class="sw-meta">' + metaParts.join(' \u00b7 ') + '</span>';
-          html += '</li>';
+          var PC = (typeof PenCard !== 'undefined') ? PenCard : require('./pen-card.js');
+          var price = groupPriceText(g);
+          var gPreorder = gw && isPreorder(gw, stockNow[gw.id]);
+          var pillHtml = '<span class="sw-tag sw-tag-back">' + escapeHtml(gPreorder ? 'Preorder' : 'In stock') + '</span>';
+
+          html += PC.html({
+            state: 'in',
+            cls: 'restock-item',
+            name: g.product,
+            url: g.url,
+            nameClass: 'restock-link',
+            nameAttrs: nameAttrs,
+            metaHtml: metaParts.join(' \u00b7 '),
+            pillHtml: pillHtml,
+            priceHtml: price ? escapeHtml(price) : '',
+            makerHtml: ''
+          });
         });
 
         html += '</ul>';
@@ -1005,14 +1072,6 @@
 
       decks++;
       models += filtered.length;
-      swDeckCounts.all += filtered.length;
-      if (m.watch) swDeckCounts.makers += filtered.length;
-      else swDeckCounts.retailers += filtered.length;
-      filtered.forEach(function (g) {
-        if (typeof g.qty === 'number' && g.qtyMissing !== true && g.qty <= 2) swDeckCounts.low++;
-        var w = g._watch;
-        if (w && isPreorder(w, stockNow[w.id])) swDeckCounts.preorder++;
-      });
     });
 
     html += '</ul>';
@@ -2267,8 +2326,12 @@
     var h = (location.hash || '').slice(1);
     if (h === 'in-stock') return 'in-stock';
     if (!h || h === 'latest' || h === 'landed' || h === 'sold' || h === 'drops') return 'latest';
-    var el = document.getElementById(h.split('/')[0]);
-    return el && el.classList.contains('restock-shop') ? 'in-stock' : null;
+    var id = h.split('/')[0];
+    var el = document.getElementById(id);
+    if (el && el.classList.contains('restock-shop')) return 'in-stock';
+    if (el && el.classList.contains('pen-card--headline')) return 'in-stock';
+    if (document.querySelector('#sw-stock [data-watch-id="' + id + '"]')) return 'in-stock';
+    return null;
   }
 
   // The Expand all / Collapse all button reads "Collapse all" only when every group in the stock list is open.
@@ -2558,9 +2621,12 @@
     deepLinkHandled = key;
     if (penUrl && findAndHighlightPen(penUrl)) return;
     if (hash) {
-      // Shop hashes (#<watch_id> or #<retailer>/<maker>) live in the In stock list, which may be on a hidden tab.
-      var shopEl = document.getElementById(hash.split('/')[0]);
-      if (shopEl && shopEl.classList.contains('restock-shop')) setTab('in-stock', false);
+      var id = hash.split('/')[0];
+      var shopEl = document.getElementById(id);
+      var isHeadline = shopEl && shopEl.classList.contains('pen-card--headline');
+      var isShop = shopEl && shopEl.classList.contains('restock-shop');
+      var retailerEl = document.querySelector('#sw-stock [data-watch-id="' + id + '"]');
+      if (isShop || isHeadline || retailerEl) setTab('in-stock', false);
       scrollToHashSoon();
       setTimeout(function () { highlightHashTarget(hash); }, 0);
     }
@@ -2608,19 +2674,38 @@
 
   function highlightHashTarget(hash) {
     var parts = hash.split('/');
-    var shopId = parts[0];
-    var makerKey = parts[1] || '';
-    var el = document.getElementById(shopId);
+    var id = parts[0];
+    var el = document.getElementById(id);
+    if (el && el.classList.contains('pen-card--headline')) {
+      openAncestors(el);
+      el.classList.add('sw-alert-flash');
+      setTimeout(function () { el.classList.remove('sw-alert-flash'); }, 4000);
+      el.scrollIntoView({ block: 'start' });
+      return;
+    }
+    var target = document.querySelector('#sw-stock [data-watch-id="' + id + '"]');
+    if (target) {
+      var details = target.closest('details.sw-maker-more');
+      if (details) {
+        openAncestors(details);
+        details.open = true;
+      }
+      target.classList.add('sw-alert-flash');
+      setTimeout(function () { target.classList.remove('sw-alert-flash'); }, 4000);
+      target.scrollIntoView({ block: 'start' });
+      return;
+    }
+    el = document.getElementById(id);
     if (!el || !el.classList.contains('restock-shop')) return;
-    var target = el;
-    if (makerKey) {
+    var target2 = el;
+    if (parts[1]) {
       var mgs = el.querySelectorAll('details.sw-maker-group');
       for (var i = 0; i < mgs.length; i++) {
-        if (mgs[i].getAttribute('data-key') === shopId + '/' + makerKey) { target = mgs[i]; break; }
+        if (mgs[i].getAttribute('data-key') === id + '/' + parts[1]) { target2 = mgs[i]; break; }
       }
     }
-    target.classList.add('sw-alert-flash');
-    setTimeout(function () { target.classList.remove('sw-alert-flash'); }, 4000);
+    target2.classList.add('sw-alert-flash');
+    setTimeout(function () { target2.classList.remove('sw-alert-flash'); }, 4000);
   }
 
   // Stale home-screen app: a resumed app window may keep an old page. When it comes back after
