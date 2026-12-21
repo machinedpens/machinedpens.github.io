@@ -559,6 +559,33 @@
     return groups;
   }
 
+  // Round 1 — latest timestamp index
+  var itemTsMap = {}; // watchId + "\n" + productUrl -> epoch ms
+
+  function parseTs(s){ var t = s ? Date.parse(s) : NaN; return isNaN(t) ? null : t; }
+
+  function buildItemTsMap(evts){
+    itemTsMap = {};
+    if (!Array.isArray(evts)) return;
+    for (var i=0;i<evts.length;i++){
+      var e = evts[i];
+      if (!e || (e.type !== 'new' && e.type !== 'restock')) continue;
+      var key = (e.watch_id || '') + '\n' + (e.product_url || '');
+      if (!key) continue;
+      var c = parseTs(e.in_stock_since);
+      if (c === null) c = parseTs(e.listed_at);
+      if (c === null) c = parseTs(e.detected_at);
+      if (c === null) continue;
+      var prev = itemTsMap[key];
+      itemTsMap[key] = (prev === null || c > prev) ? c : prev;
+    }
+  }
+
+  function itemTimestamp(item, w){
+    var key = w.id + '\n' + (item.product_url || item.url || '');
+    return itemTsMap.hasOwnProperty(key) ? itemTsMap[key] : null;
+  }
+
   function groupPriceText(g) {
     if (g.min === null || g.max === null) return '';
     if (g.min === g.max) return priceText({ amount: g.min, currency: g.currency });
@@ -591,6 +618,19 @@
       var shownItems = items.length;
       var allGroups = groupByProduct(items);
       allGroups = groupRetailerModels(allGroups, isRetailer);
+      var productTs = {};
+      items.forEach(function(it){
+        var t = itemTimestamp(it, w);
+        if (t === null) return;
+        var k = it.product_url || it.url;
+        if (k === '') return;
+        if (!productTs.hasOwnProperty(k) || t > productTs[k]) productTs[k] = t;
+      });
+      allGroups.forEach(function(g, i){
+        g._ts = productTs.hasOwnProperty(g.url) ? productTs[g.url] : null;
+        g._src = isRetailer ? 'retail' : 'own';
+        g._seq = i;
+      });
       var groups = allGroups;
       if (searching) {
         groups = allGroups.filter(function (g) {
@@ -2316,6 +2356,7 @@
       rawData = restocksData;
       data = mergePrivate(restocksData);
       if (makerFilter) data = makerFilter.filterData(data);
+      buildItemTsMap(data.restocks);
       loaded = true;
       lastFetchTime = Date.now();
       if (swFeed && swStock && document.getElementById('sw-tabs')) { swTab = tabFromHash() || 'latest'; setTab(swTab, false); }
