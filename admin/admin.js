@@ -6,14 +6,50 @@
 
   const accessCodeInput = document.getElementById("access-code");
   const verifyBtn = document.getElementById("verify-btn");
+  const lockBtn = document.getElementById("lock-btn");
   const authStatus = document.getElementById("auth-status");
+  const panelHealth = document.getElementById("panel-health");
+  const panelNotHealth = document.getElementById("panel-not-health");
+
+  function escapeHtml(text) {
+    if (text == null) return "";
+    const div = document.createElement("div");
+    div.textContent = String(text);
+    return div.innerHTML;
+  }
+
+  function showPanels(show) {
+    if (show) {
+      panelHealth.classList.remove("hidden");
+      panelNotHealth.classList.remove("hidden");
+      lockBtn.style.display = "inline-block";
+      verifyBtn.style.display = "none";
+      accessCodeInput.style.display = "none";
+    } else {
+      panelHealth.classList.add("hidden");
+      panelNotHealth.classList.add("hidden");
+      lockBtn.style.display = "none";
+      verifyBtn.style.display = "inline-block";
+      accessCodeInput.style.display = "inline-block";
+    }
+  }
+
+  lockBtn.addEventListener("click", () => {
+    sessionStorage.removeItem(ACCESS_CODE_KEY);
+    showPanels(false);
+    authStatus.textContent = "Locked.";
+    document.getElementById("health-content").innerHTML = "";
+    document.getElementById("analytics-content").innerHTML = "";
+    document.getElementById("sales-content").innerHTML = "";
+    document.getElementById("subscribers-content").innerHTML = "";
+    document.getElementById("stock-freshness").innerHTML = "";
+    document.getElementById("watch-table").innerHTML = "";
+  });
 
   const saved = sessionStorage.getItem(ACCESS_CODE_KEY);
   if (saved) {
     accessCodeInput.value = saved;
-    accessCodeInput.disabled = true;
-    verifyBtn.disabled = true;
-    verifyBtn.textContent = "Verified";
+    showPanels(true);
     loadDashboard(saved);
   }
 
@@ -44,9 +80,7 @@
       }
       const data = await res.json();
       sessionStorage.setItem(ACCESS_CODE_KEY, code);
-      accessCodeInput.disabled = true;
-      verifyBtn.disabled = true;
-      verifyBtn.textContent = "Verified";
+      showPanels(true);
       authStatus.textContent = "";
       renderDashboard(data);
     } catch (e) {
@@ -63,14 +97,14 @@
       });
       if (!res.ok) {
         sessionStorage.removeItem(ACCESS_CODE_KEY);
-        location.reload();
+        showPanels(false);
         return;
       }
       const data = await res.json();
       renderDashboard(data);
     } catch {
       sessionStorage.removeItem(ACCESS_CODE_KEY);
-      location.reload();
+      showPanels(false);
     }
   }
 
@@ -86,7 +120,7 @@
   function badgeHtml(status) {
     const cls = "badge-" + (status || "unknown");
     const label = (status || "unknown").charAt(0).toUpperCase() + (status || "unknown").slice(1);
-    return `<span class="badge ${cls}">${label}</span>`;
+    return `<span class="badge ${cls}">${escapeHtml(label)}</span>`;
   }
 
   function renderHealth(h) {
@@ -97,14 +131,14 @@
 
     let html = `<h3>GitHub Actions</h3><table><tr><th>Workflow</th><th>Status</th><th>Detail</th></tr>`;
     for (const [key, val] of Object.entries(ga)) {
-      html += `<tr><td>${key.replace(/_/g, " ")}</td><td>${badgeHtml(val.status)}</td><td>${val.detail || ""}</td></tr>`;
+      html += `<tr><td>${escapeHtml(key.replace(/_/g, " "))}</td><td>${badgeHtml(val.status)}</td><td>${escapeHtml(val.detail || "")}</td></tr>`;
     }
     html += `</table>`;
 
-    html += `<h3>Fast checker</h3>${badgeHtml(fc.status)} ${fc.detail || ""}<br>`;
-    html += `<h3>Restricted source</h3>${badgeHtml(rs.status)} ${rs.detail || ""}<br>`;
-    html += `<h3>Alert sending</h3>${h.alert_sending?.note || "not recorded"}<br>`;
-    html += `<h3>Site deploy</h3>${h.site_deploy?.note || ""}<br>`;
+    html += `<h3>Fast checker</h3>${badgeHtml(fc.status)} ${escapeHtml(fc.detail || "")}<br>`;
+    html += `<h3>Restricted source</h3>${badgeHtml(rs.status)} ${escapeHtml(rs.detail || "")}<br>`;
+    html += `<h3>Alert sending</h3>${escapeHtml(h.alert_sending?.note || "not recorded")}<br>`;
+    html += `<h3>Site deploy</h3>${escapeHtml(h.site_deploy?.note || "")}<br>`;
     html += `<h3>Stock data freshness</h3><div id="stock-freshness">Loading...</div>`;
     html += `<h3>Per-watch changed_at</h3><div id="watch-table">Loading...</div>`;
 
@@ -113,17 +147,31 @@
 
   function renderSubscribers(s) {
     const el = document.getElementById("subscribers-content");
-    let html = `<p>Total: <strong>${s.total}</strong></p>`;
-    html += `<p>By tier: public ${s.by_tier?.public ?? 0}, friend ${s.by_tier?.friend ?? 0}, admin ${s.by_tier?.admin ?? 0}</p>`;
+    let html = `<p>Total: <strong>${escapeHtml(String(s.total ?? 0))}</strong></p>`;
+    html += `<p>By tier: public ${escapeHtml(String(s.by_tier?.public ?? 0))}, friend ${escapeHtml(String(s.by_tier?.friend ?? 0))}, admin ${escapeHtml(String(s.by_tier?.admin ?? 0))}</p>`;
     if (s.follows && s.follows.length) {
-      html += `<table><tr><th>Maker/Shop</th><th>Followers</th></tr>`;
-      for (const f of s.follows) {
-        html += `<tr><td>${f.name}</td><td>${f.count}</td></tr>`;
+      const sorted = [...s.follows].sort((a, b) => b.count - a.count);
+      html += `<table><tr><th onclick="sortFollows()">Maker/Shop</th><th>Followers</th></tr>`;
+      for (const f of sorted) {
+        html += `<tr><td>${escapeHtml(f.name)}</td><td>${escapeHtml(String(f.count))}</td></tr>`;
       }
       html += `</table>`;
     }
     el.innerHTML = html;
   }
+
+  window.sortFollows = function () {
+    const el = document.getElementById("subscribers-content");
+    const table = el.querySelector("table");
+    if (!table) return;
+    const rows = Array.from(table.rows).slice(1);
+    rows.sort((a, b) => {
+      const av = parseInt(a.cells[1].textContent, 10) || 0;
+      const bv = parseInt(b.cells[1].textContent, 10) || 0;
+      return bv - av;
+    });
+    rows.forEach(r => table.appendChild(r));
+  };
 
   function renderAnalytics(a) {
     const el = document.getElementById("analytics-content");
@@ -131,25 +179,94 @@
       el.innerHTML = "<p>GoatCounter not connected.</p>";
       return;
     }
-    let html = `<p>Total views: <strong>${a.total?.total ?? 0}</strong></p>`;
-    html += `<p>Total events: <strong>${a.total?.total_events ?? 0}</strong></p>`;
+
+    let html = `<div class="card"><span class="value">${escapeHtml(String(a.total?.total ?? 0))}</span><span class="label">Total views</span></div>`;
+    html += `<div class="card"><span class="value">${escapeHtml(String(a.total?.total_events ?? 0))}</span><span class="label">Total events</span></div>`;
+
+    html += `<h3>Views over time</h3>`;
+    if (a.views_over_time && a.views_over_time.length) {
+      html += `<table><tr><th>Date</th><th>Count</th></tr>`;
+      for (const d of a.views_over_time) {
+        html += `<tr><td>${escapeHtml(d.date)}</td><td>${escapeHtml(String(d.count))}</td></tr>`;
+      }
+      html += `</table>`;
+    } else {
+      html += `<p>No views-over-time data.</p>`;
+    }
+
     html += `<h3>Top pages</h3><table><tr><th>Path</th><th>Count</th></tr>`;
-    for (const p of (a.top_pages || []).slice(0, 20)) {
-      html += `<tr><td>${p.path}</td><td>${p.count}</td></tr>`;
+    for (const p of (a.top_pages || []).slice(0, 50)) {
+      html += `<tr><td>${escapeHtml(p.path)}</td><td>${escapeHtml(String(p.count))}</td></tr>`;
     }
     html += `</table>`;
+
+    html += `<h3>Events</h3><table><tr><th>Event</th><th>Count</th></tr>`;
+    for (const e of (a.events || []).slice(0, 50)) {
+      html += `<tr><td>${escapeHtml(e.event)}</td><td>${escapeHtml(String(e.count))}</td></tr>`;
+    }
+    html += `</table>`;
+
+    html += `<h3>Events by prefix</h3><table><tr><th>Prefix</th><th>Count</th></tr>`;
+    const prefixes = a.events_by_prefix || {};
+    for (const [k, v] of Object.entries(prefixes)) {
+      html += `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(String(v))}</td></tr>`;
+    }
+    html += `</table>`;
+
+    html += `<h3>Referrers</h3><table><tr><th>Referrer</th><th>Count</th></tr>`;
+    for (const r of (a.referrers || []).slice(0, 30)) {
+      html += `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(String(r.count))}</td></tr>`;
+    }
+    html += `</table>`;
+
+    html += `<h3>Locations</h3><table><tr><th>Location</th><th>Count</th></tr>`;
+    for (const r of (a.locations || []).slice(0, 30)) {
+      html += `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(String(r.count))}</td></tr>`;
+    }
+    html += `</table>`;
+
+    html += `<h3>Languages</h3><table><tr><th>Language</th><th>Count</th></tr>`;
+    for (const r of (a.languages || []).slice(0, 30)) {
+      html += `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(String(r.count))}</td></tr>`;
+    }
+    html += `</table>`;
+
+    html += `<h3>Browsers</h3><table><tr><th>Browser</th><th>Count</th></tr>`;
+    for (const r of (a.browsers || []).slice(0, 30)) {
+      html += `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(String(r.count))}</td></tr>`;
+    }
+    html += `</table>`;
+
+    html += `<h3>Systems</h3><table><tr><th>System</th><th>Count</th></tr>`;
+    for (const r of (a.systems || []).slice(0, 30)) {
+      html += `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(String(r.count))}</td></tr>`;
+    }
+    html += `</table>`;
+
+    html += `<h3>Screen sizes</h3><table><tr><th>Size</th><th>Count</th></tr>`;
+    for (const r of (a.sizes || []).slice(0, 30)) {
+      html += `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(String(r.count))}</td></tr>`;
+    }
+    html += `</table>`;
+
+    html += `<h3>Campaigns</h3><table><tr><th>Campaign</th><th>Count</th></tr>`;
+    for (const r of (a.campaigns || []).slice(0, 30)) {
+      html += `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(String(r.count))}</td></tr>`;
+    }
+    html += `</table>`;
+
     el.innerHTML = html;
   }
 
   function renderSalesPrivate(s) {
     const el = document.getElementById("sales-content");
     const rs = s.restricted_source || {};
-    let html = `<p><strong>Estimated sales (restricted source, 3-day window)</strong></p>`;
-    html += `<p>Sold out: ${rs.sold_out ?? 0}, Restock: ${rs.restock ?? 0}, New: ${rs.new ?? 0}</p>`;
+    let html = `<p class="estimate-note"><strong>Estimated sales (Restricted source, 3-day window)</strong> &mdash; stock changes are not confirmed orders.</p>`;
+    html += `<p>Sold out: ${escapeHtml(String(rs.sold_out ?? 0))}, Restock: ${escapeHtml(String(rs.restock ?? 0))}, New: ${escapeHtml(String(rs.new ?? 0))}</p>`;
     if (rs.items && rs.items.length) {
       html += `<table><tr><th>Type</th><th>Time</th><th>Title</th><th>Price</th></tr>`;
       for (const it of rs.items.slice(0, 50)) {
-        html += `<tr><td>${it.type}</td><td>${it.t}</td><td>${it.title}</td><td>${it.price}</td></tr>`;
+        html += `<tr><td>${escapeHtml(it.type)}</td><td>${escapeHtml(it.t)}</td><td>${escapeHtml(it.title)}</td><td>${escapeHtml(it.price)}</td></tr>`;
       }
       html += `</table>`;
     }
@@ -159,6 +276,7 @@
   async function loadPublicSales() {
     const freshEl = document.getElementById("stock-freshness");
     const tableEl = document.getElementById("watch-table");
+    const salesEl = document.getElementById("sales-content");
 
     try {
       const [restocksRes, qtyRes] = await Promise.all([
@@ -166,27 +284,232 @@
         fetch("https://machinedpens.github.io/data/qty-history.json")
       ]);
       const restocks = await restocksRes.json();
+      const qtyHistory = await qtyRes.json();
 
-      const updated = restocks.updated ? new Date(restocks.updated).getTime() : 0;
+      // Stock data freshness: use newest detected_at among restocks events
+      let newestDetected = 0;
+      const events = restocks.restocks || [];
+      for (const ev of events) {
+        if (ev.detected_at) {
+          const t = new Date(ev.detected_at).getTime();
+          if (t > newestDetected) newestDetected = t;
+        }
+      }
       const now = Date.now();
-      const hours = (now - updated) / 3600000;
       let status = "unknown";
-      if (hours <= 2) status = "ok";
-      else if (hours <= 6) status = "warning";
-      else status = "problem";
-      freshEl.innerHTML = `${badgeHtml(status)} Updated ${restocks.updated || "unknown"} (${Math.round(hours)}h ago)`;
+      let hours = 0;
+      if (newestDetected > 0) {
+        hours = (now - newestDetected) / 3600000;
+        if (hours <= 2) status = "ok";
+        else if (hours <= 6) status = "warning";
+        else status = "problem";
+      }
+      freshEl.innerHTML = `${badgeHtml(status)} Stock data newest detected_at ${newestDetected ? new Date(newestDetected).toISOString() : "unknown"} (${Math.round(hours)}h ago)`;
 
+      // Per-watch changed_at table
       let rows = "";
       const watch = restocks.watch || [];
       for (const w of watch) {
         const sn = restocks.stock_now?.[w.id];
         const changed = sn ? sn.changed_at : "n/a";
-        rows += `<tr><td>${w.label || w.id}</td><td>${changed}</td></tr>`;
+        rows += `<tr><td>${escapeHtml(w.label || w.id)}</td><td>${escapeHtml(changed)}</td></tr>`;
       }
       tableEl.innerHTML = `<table><tr><th>Watch</th><th>Changed at (last stock change, not last check)</th></tr>${rows}</table>`;
+
+      // Sales aggregation from public files
+      const rangeBtns = document.querySelectorAll("#sales-controls .range-btn");
+      let rangeDays = 7;
+      rangeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          rangeBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const r = btn.getAttribute("data-range");
+          if (r === "today") rangeDays = 1;
+          else if (r === "7d") rangeDays = 7;
+          else if (r === "30d") rangeDays = 30;
+          else rangeDays = Infinity;
+          renderSalesAggregation(restocks, qtyHistory, rangeDays);
+        });
+      });
+
+      renderSalesAggregation(restocks, qtyHistory, rangeDays);
+
     } catch (e) {
       freshEl.textContent = "Unable to load public stock data.";
       tableEl.textContent = "Unable to load watch data.";
     }
   }
+
+  function renderSalesAggregation(restocks, qtyHistory, rangeDays) {
+    const salesEl = document.getElementById("sales-content");
+    const existingPrivate = salesEl.querySelector(".estimate-note, table, p");
+    // Find where to insert: after existing private content
+    const now = Date.now();
+    const rangeMs = rangeDays === Infinity ? Infinity : rangeDays * 24 * 3600000;
+    const cutoff = rangeDays === Infinity ? 0 : now - rangeMs;
+
+    let soldOutCount = 0;
+    let usdValue = 0;
+    let nonUsd = {};
+    let unitsSold = 0;
+    const byMaker = {};
+    const byShop = {};
+
+    const events = restocks.restocks || [];
+    for (const ev of events) {
+      if (ev.type !== "sold_out") continue;
+      const t = ev.detected_at ? new Date(ev.detected_at).getTime() : 0;
+      if (t < cutoff) continue;
+      soldOutCount++;
+      if (ev.price && ev.price.currency === "USD" && typeof ev.price.amount === "number") {
+        usdValue += ev.price.amount;
+      } else if (ev.price && ev.price.currency) {
+        nonUsd[ev.price.currency] = (nonUsd[ev.price.currency] || 0) + (ev.price.amount || 0);
+      }
+      const maker = ev.maker || ev.maker_slug || "unknown";
+      const shop = ev.watch_id || "unknown";
+      byMaker[maker] = (byMaker[maker] || 0) + 1;
+      byShop[shop] = (byShop[shop] || 0) + 1;
+    }
+
+    // Units sold estimate from qty-history
+    for (const makerKey of Object.keys(qtyHistory)) {
+      const products = qtyHistory[makerKey];
+      if (typeof products !== "object") continue;
+      for (const productName of Object.keys(products)) {
+        const points = products[productName];
+        if (!Array.isArray(points)) continue;
+        const sorted = [...points].sort((a, b) => a[0] - b[0]);
+        for (let i = 1; i < sorted.length; i++) {
+          const prev = sorted[i - 1][1];
+          const curr = sorted[i][1];
+          if (curr < prev) unitsSold += prev - curr;
+        }
+      }
+    }
+
+    let html = `<div class="sales-aggregate"><h3>Public sales estimates (last ${rangeDays === Infinity ? "all time" : rangeDays + " days"})</h3>`;
+    html += `<p class="estimate-note">All values are estimates from public stock data; not confirmed orders.</p>`;
+    html += `<div class="card"><span class="value">${soldOutCount}</span><span class="label">Sold-out events</span></div>`;
+    html += `<div class="card"><span class="value">$${usdValue.toLocaleString()}</span><span class="label">Estimated USD value (sold out)</span></div>`;
+    if (Object.keys(nonUsd).length) {
+      html += `<div class="card"><span class="value">${Object.entries(nonUsd).map(([c, v]) => v.toLocaleString() + " " + c).join(", ")}</span><span class="label">Non-USD value</span></div>`;
+    }
+    html += `<div class="card"><span class="value">${unitsSold.toLocaleString()}</span><span class="label">Estimated units sold (qty drops)</span></div>`;
+
+    html += `<h4>By maker</h4><table><tr><th>Maker</th><th>Sold-out events</th></tr>`;
+    const makerSorted = Object.entries(byMaker).sort((a, b) => b[1] - a[1]);
+    for (const [m, c] of makerSorted) {
+      html += `<tr><td>${escapeHtml(m)}</td><td>${c}</td></tr>`;
+    }
+    html += `</table>`;
+
+    html += `<h4>By shop/watch</h4><table><tr><th>Shop/Watch</th><th>Sold-out events</th></tr>`;
+    const shopSorted = Object.entries(byShop).sort((a, b) => b[1] - a[1]);
+    for (const [s, c] of shopSorted) {
+      html += `<tr><td>${escapeHtml(s)}</td><td>${c}</td></tr>`;
+    }
+    html += `</table></div>`;
+
+    // Append after existing content
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    salesEl.appendChild(container);
+  }
+
+  // Analytics range picker
+  const analyticsRangeBtns = document.querySelectorAll("#analytics-controls .range-btn");
+  const startInput = document.getElementById("analytics-start");
+  const endInput = document.getElementById("analytics-end");
+  const applyBtn = document.getElementById("analytics-apply");
+  let analyticsRange = "7d";
+
+  analyticsRangeBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      analyticsRangeBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const r = btn.getAttribute("data-range");
+      analyticsRange = r;
+      startInput.style.display = r === "custom" ? "inline-block" : "none";
+      endInput.style.display = r === "custom" ? "inline-block" : "none";
+      applyBtn.style.display = r === "custom" ? "inline-block" : "none";
+      if (r !== "custom") {
+        loadAnalyticsRange(r);
+      }
+    });
+  });
+
+  applyBtn.addEventListener("click", () => {
+    if (startInput.value && endInput.value) {
+      loadAnalyticsRange("custom", startInput.value, endInput.value);
+    }
+  });
+
+  async function loadAnalyticsRange(range, start, end) {
+    const code = sessionStorage.getItem(ACCESS_CODE_KEY);
+    if (!code) return;
+    const body = { accessCode: code, sections: ["analytics"] };
+    if (range === "today") {
+      const today = new Date();
+      today.setUTCHours(0, 0, 0, 0);
+      const endToday = new Date(today);
+      endToday.setUTCHours(23, 59, 59, 999);
+      body.start = today.toISOString();
+      body.end = endToday.toISOString();
+    } else if (range === "7d") {
+      const end = new Date();
+      end.setUTCHours(23, 59, 59, 999);
+      const start = new Date(end);
+      start.setUTCDate(start.getUTCDate() - 6);
+      start.setUTCHours(0, 0, 0, 0);
+      body.start = start.toISOString();
+      body.end = end.toISOString();
+    } else if (range === "30d") {
+      const end = new Date();
+      end.setUTCHours(23, 59, 59, 999);
+      const start = new Date(end);
+      start.setUTCDate(start.getUTCDate() - 29);
+      start.setUTCHours(0, 0, 0, 0);
+      body.start = start.toISOString();
+      body.end = end.toISOString();
+    } else if (range === "all") {
+      // no start/end
+    } else if (range === "custom" && start && end) {
+      body.start = new Date(start + "T00:00:00Z").toISOString();
+      body.end = new Date(end + "T23:59:59Z").toISOString();
+    }
+    try {
+      const res = await fetch(`${API_BASE}/dashboard/data`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Origin: "https://machinedpens.github.io" },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.sections && data.sections.analytics) {
+        renderAnalytics(data.sections.analytics);
+      }
+    } catch (e) {}
+  }
+
+  // Simple table search filter
+  const analyticsSearch = document.getElementById("analytics-search");
+  const salesSearch = document.getElementById("sales-search");
+
+  function filterTable(inputId, tableSelector) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    input.addEventListener("input", () => {
+      const term = input.value.toLowerCase();
+      const table = document.querySelector(tableSelector);
+      if (!table) return;
+      for (const row of table.rows) {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(term) ? "" : "none";
+      }
+    });
+  }
+
+  filterTable("analytics-search", "#analytics-content table");
+  filterTable("sales-search", "#sales-content table");
 })();

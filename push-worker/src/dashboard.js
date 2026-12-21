@@ -69,7 +69,7 @@ async function healthFastChecker(env) {
     if (!raw) return { status: "unknown", detail: "No fast checker state" };
     const state = JSON.parse(raw);
     const now = Date.now();
-    const hb = state.lastHeartbeat ? now - state.lastHeartbeat : Infinity;
+    const hb = state.lastHeartbeat ? now - state.lastHeartbeat * 1000 : Infinity;
     if (state.disabled) return { status: "problem", detail: "Disabled" };
     if (state.pause && state.pause.until && now < state.pause.until) return { status: "warning", detail: "Paused" };
     const hbHours = hb / 3600000;
@@ -93,8 +93,8 @@ async function healthRestrictedSource(env) {
     const state = JSON.parse(raw);
     const now = Date.now();
     if (state.disabled) return { status: "problem", detail: "Disabled" };
-    if (state.pauseUntil && now < state.pauseUntil) return { status: "warning", detail: "Paused" };
-    const lastOk = state.lastOk ? now - state.lastOk : Infinity;
+    if (state.pauseUntil && now < state.pauseUntil * 1000) return { status: "warning", detail: "Paused" };
+    const lastOk = state.lastOk ? now - state.lastOk * 1000 : Infinity;
     const threeHours = 3 * 3600000;
     if (lastOk <= threeHours) return { status: "ok", detail: `Last OK ${Math.round(lastOk / 3600000)}h ago` };
     return { status: "problem", detail: `Last OK ${Math.round(lastOk / 3600000)}h ago` };
@@ -212,8 +212,9 @@ async function analyticsSection(env, start, end) {
   const events = [];
   const eventsByPrefix = {};
 
-  if (hitsRes && Array.isArray(hitsRes)) {
-    for (const hit of hitsRes) {
+  const hits = hitsRes && hitsRes.hits ? hitsRes.hits : [];
+  if (hits && Array.isArray(hits)) {
+    for (const hit of hits) {
       const isEvent = hit.event === true || hit.event === "true";
       if (!isEvent) {
         topPages.push({ path: hit.path || "/", count: hit.count || 0, path_id: hit.path_id });
@@ -234,13 +235,13 @@ async function analyticsSection(env, start, end) {
     top_pages: topPages,
     events: events,
     events_by_prefix: eventsByPrefix,
-    referrers: breakdown(toprefsRes),
-    browsers: breakdown(browsersRes),
-    systems: breakdown(systemsRes),
-    locations: breakdown(locationsRes),
-    languages: breakdown(languagesRes),
-    sizes: breakdown(sizesRes),
-    campaigns: breakdown(campaignsRes)
+    referrers: breakdown(toprefsRes ? toprefsRes.stats : null),
+    browsers: breakdown(browsersRes ? browsersRes.stats : null),
+    systems: breakdown(systemsRes ? systemsRes.stats : null),
+    locations: breakdown(locationsRes ? locationsRes.stats : null),
+    languages: breakdown(languagesRes ? languagesRes.stats : null),
+    sizes: breakdown(sizesRes ? sizesRes.stats : null),
+    campaigns: breakdown(campaignsRes ? campaignsRes.stats : null)
   };
 }
 
@@ -381,10 +382,6 @@ export async function handleDashboardData(request, env, ctx) {
 
   return json(result, 200, cors);
 }
-/**
- * Worker module for POST /dashboard/data
- * Private admin dashboard data endpoint.
- */
 
 import { loadSources } from "./private.js";
 

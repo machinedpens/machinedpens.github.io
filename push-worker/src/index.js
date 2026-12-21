@@ -27,7 +27,6 @@ import { fastTick, FAST_REGISTRY, fastProbe, remoteFetchFromReport } from "./fas
 import { loadSigner } from "./wba.mjs";
 import { loadSources, sourcesForTier, validateSources, PSRC_LIST_KEY, dueSources, ingestPrivate, rowsForTier, adminStatus, resumeSource } from "./private.js";
 import { handleDashboardData } from "./dashboard.js";
-import { handleDashboardData } from "./dashboard.js";
 
 const ALLOWED_PUSH_HOSTS = [
   "fcm.googleapis.com",
@@ -982,10 +981,6 @@ export default {
           next_cursor: nextCursor,
           total: deduped.length
         });
-      }
-
-      if (method === "POST" && path === "/dashboard/data") {
-        return await handleDashboardData(request, env, ctx);
       }
 
       if (method === "POST" && path === "/dashboard/data") {
