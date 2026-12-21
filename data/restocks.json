@@ -7097,7 +7097,7 @@
       "baselined_at": "2026-12-15T01:30:46.588Z",
       "short": "BID",
       "short_label": "BID",
-      "changed_at": "2026-12-21T18:17:48.038Z",
+      "changed_at": "2026-12-21T20:03:23.972Z",
       "in_stock": 16,
       "total": 27,
       "items": [
@@ -7304,9 +7304,9 @@
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
           "product_url": "https://bigidesign.com/products/ti-mini-pen",
-          "qty": 4,
-          "qty_variants": 2,
-          "variants_in_stock": 2,
+          "qty": 3,
+          "qty_variants": 1,
+          "variants_in_stock": 1,
           "variants_total": 5
         },
         {
@@ -24392,7 +24392,7 @@
           "product": "URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
           "maker": "magnus-pens",
-          "qty": 19,
+          "qty": 18,
           "qty_variants": 1
         },
         {
