@@ -463,6 +463,33 @@ function variantsAllAlerted(variants, state, now) {
   });
 }
 
+function shouldSkipSubscriber(subscriberId, variantId, fastState, nowS) {
+  const vid = String(variantId);
+  const sid = String(subscriberId);
+  const delivered = fastState && fastState.delivered;
+  if (delivered && typeof delivered === "object" && !Array.isArray(delivered)) {
+    const rec = delivered[vid];
+    if (rec && Array.isArray(rec.ids) && rec.ids.includes(sid)) {
+      return true;
+    }
+  }
+  const alerted = fastState && fastState.alerted;
+  if (alerted) {
+    if (Array.isArray(alerted) && alerted.includes(vid)) return true;
+    if (typeof alerted === "object") {
+      const ts = alerted[vid];
+      if (ts === true) return true;
+      if (typeof ts === "number" && ts > nowS - 21600) return true;
+    }
+  }
+  const pending = fastState && fastState.pending;
+  if (pending && typeof pending === "object" && !Array.isArray(pending) && pending.mode !== "retry") {
+    const pendingIds = pendingVariantIds(fastState);
+    if (pendingIds.has(vid)) return true;
+  }
+  return false;
+}
+
 export async function readSub(env, id) {
   const val = await env.SUBS.get(`sub:${id}`);
   return val ? JSON.parse(val) : null;
@@ -767,7 +794,7 @@ export default {
         try { signer = await loadSigner(env.WEB_BOT_AUTH_PRIVATE_KEY); } catch { signer = null; }
         const result = await fastTick(env, now, { fetch: remoteFetchFromReport(watch, body), signer, only: body.watch });
         const r = result && Array.isArray(result.results) ? result.results[0] || null : result;
-        return json({ ok: true, result: r ? { status: r.status, skipped: r.skipped, refused: r.refused, disabled: r.disabled, pauseUntil: r.pauseUntil, baseline: r.baseline, restocks: Array.isArray(r.restocks) ? r.restocks.length : undefined, avail: Array.isArray(r.avail) ? r.avail.length : undefined, error: r.error } : null });
+        return json({ ok: true, result: r ? { status: r.status, skipped: r.skipped, refused: r.refused, disabled: r.disabled, pauseUntil: r.pauseUntil, baseline: r.baseline, restocks: Array.isArray(r.restocks) ? r.restocks.length : undefined, avail: Array.isArray(r.avail) ? r.avail.length : undefined, alertSent: r.alertSent, alertFailed: r.alertFailed, alertSkipped: r.alertSkipped, alertDead: r.alertDead, error: r.error } : null });
       }
 
       if (method === "POST" && path === "/notify") {
@@ -877,12 +904,35 @@ export default {
           if (!record) return { id: delivery.id, result: "skipped" };
           if (!isLive(record, keys, nowS)) return { id: delivery.id, result: "skippedLive" };
           const batch = batches[delivery.batchIndex];
-          if (batchFastDeduped.get(delivery.batchIndex)) {
-            const indexTier = delivery.t === "f" ? "friend" : delivery.t === "a" ? "admin" : "public";
-            const effectiveTier = record.tier || indexTier;
-            if (effectiveTier) {
-              return { id: delivery.id, result: "skippedFast" };
+          const batchVariants = Array.isArray(batch.variants) ? batch.variants : [];
+          let skipFast = false;
+          if (batchVariants.length > 0) {
+            const fastState = fastCache.get(batch.maker);
+            if (fastState) {
+              if (!fastState.delivered || typeof fastState.delivered !== "object" || Array.isArray(fastState.delivered)) {
+                if (batchFastDeduped.get(delivery.batchIndex)) {
+                  const indexTier = delivery.t === "f" ? "friend" : delivery.t === "a" ? "admin" : "public";
+                  const effectiveTier = record.tier || indexTier;
+                  if (effectiveTier) {
+                    skipFast = true;
+                  }
+                }
+              } else {
+                const allSkipped = batchVariants.every(function (variantId) {
+                  return shouldSkipSubscriber(delivery.id, variantId, fastState, nowS);
+                });
+                if (allSkipped) {
+                  const indexTier = delivery.t === "f" ? "friend" : delivery.t === "a" ? "admin" : "public";
+                  const effectiveTier = record.tier || indexTier;
+                  if (effectiveTier) {
+                    skipFast = true;
+                  }
+                }
+              }
             }
+          }
+          if (skipFast) {
+            return { id: delivery.id, result: "skippedFast" };
           }
           const result = await sendOne(env, record, {
             title: batch.title.slice(0, 120),
