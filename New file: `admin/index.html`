@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <header class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <div id="auth-box">
+      <input type="password" id="access-code" placeholder="Admin access code">
+      <button id="verify-btn">Verify</button>
+      <div id="auth-status"></div>
+    </div>
+  </header>
+
+  <div class="admin-content">
+    <section id="panel-health" class="panel health-panel">
+      <h2>System health</h2>
+      <div id="health-content">Verifying...</div>
+    </section>
+
+    <section id="panel-not-health" class="panel not-health-panel">
+      <h2>Not health</h2>
+      <div class="subsections">
+        <div class="subsection" id="subsection-analytics">
+          <h3>Analytics (GoatCounter)</h3>
+          <div id="analytics-content">Loading...</div>
+        </div>
+        <div class="subsection" id="subsection-sales">
+          <h3>Sales (estimates)</h3>
+          <div id="sales-content">Loading...</div>
+        </div>
+        <div class="subsection" id="subsection-subscribers">
+          <h3>Subscribers</h3>
+          <div id="subscribers-content">Loading...</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
