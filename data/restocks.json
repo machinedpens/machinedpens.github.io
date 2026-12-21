@@ -10469,7 +10469,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-21T05:17:49.773Z",
+      "changed_at": "2026-12-21T06:17:35.126Z",
       "in_stock": 14,
       "total": 19,
       "items": [
@@ -10585,7 +10585,7 @@
           "name": "Nova Pocket Ultem",
           "url": "https://www.namisu.com/products/nova-pocket-ultem",
           "price": {
-            "amount": 76,
+            "amount": 77,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem",
@@ -18361,9 +18361,7 @@
           },
           "product": "Big Idea Design Ti Mini Pen - Machined Raw Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-mini-pen-machined-raw-titanium",
-          "maker": "big-idea-design",
-          "qty": 10,
-          "qty_variants": 1
+          "maker": "big-idea-design"
         },
         {
           "name": "Big Idea Design USA Ti Pocket Pro Pen - Stonewashed Titanium",
@@ -20821,9 +20819,7 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Darkwash Titanium - Blue Accents",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-darkwash-titanium-blue-accents",
-          "maker": "tactile-turn",
-          "qty": 49,
-          "qty_variants": 1
+          "maker": "tactile-turn"
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Desert Camo Cerakote Titanium",
