@@ -5342,7 +5342,7 @@
           },
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
           "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1
         },
         {
@@ -21420,8 +21420,8 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-19T02:47:36.351Z",
-      "in_stock": 165,
+      "changed_at": "2026-12-21T16:48:11.600Z",
+      "in_stock": 164,
       "total": 170,
       "items": [
         {
@@ -22190,17 +22190,6 @@
           },
           "product": "Nottingham Tactical TiButton Exotic Pen Partially Carved Zircuti 5\" Parker RHSL",
           "product_url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-partially-carved-zircuti-5-parker-rhsl/",
-          "maker": "nottingham-tactical"
-        },
-        {
-          "name": "Nottingham Tactical Tibutton Exotic Pen Partially Digital Mokuti 5\" Parker RHSL",
-          "url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-partially-digital-mokuti-5-parker-rhsl/",
-          "price": {
-            "amount": 1560,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Tibutton Exotic Pen Partially Digital Mokuti 5\" Parker RHSL",
-          "product_url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-partially-digital-mokuti-5-parker-rhsl/",
           "maker": "nottingham-tactical"
         },
         {
@@ -26531,6 +26520,19 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-eknives-37318-20261221T164711",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "eknives",
+      "product_name": "Nottingham Tactical Tibutton Exotic Pen Partially Digital Mokuti 5\" Parker RHSL",
+      "product_url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-partially-digital-mokuti-5-parker-rhsl/",
+      "detected_at": "2026-12-21T16:47:11.411Z",
+      "price": null,
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Nottingham Tactical Tibutton Exotic Pen Partially Digital Mokuti 5\" Parker RHSL"
+    },
     {
       "id": "soldout-dlttrading-182622-20261221T160208",
       "type": "sold_out",
