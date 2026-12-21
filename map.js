@@ -32,6 +32,7 @@
     PT: "Portugal", RO: "Romania", RU: "Russia", SM: "San Marino", RS: "Serbia", SK: "Slovakia",
     SI: "Slovenia", ES: "Spain", SE: "Sweden", CH: "Switzerland", UA: "Ukraine",
     VA: "Vatican City",
+    CN: "China",
     unknown: "Location unknown"
   };
   var COUNTRY_ORDER = ["US", "CA", "EU", "HU", "TR", "JP", "PH", "ZA", "AU", "NZ"];
@@ -98,7 +99,7 @@
   });
 
   Promise.all([
-    d3.json("makers.json?v=20261221b"),
+    d3.json("makers.json?v=20261221c"),
     d3.json("data/us-canada.topo.json?v=20261209b"),
     d3.json("data/world-110m.topo.json?v=20261209b"),
     dropsPromise
