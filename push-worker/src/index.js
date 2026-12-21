@@ -864,9 +864,9 @@ export default {
         const nowS = Math.floor(Date.now() / 1000);
 
         const batchFastDeduped = new Map();
+        const fastCache = new Map();
         if (batches.some(function (b) { return Array.isArray(b.variants) && b.variants.length > 0; })) {
           const fastCfg = await loadConfig(env);
-          const fastCache = new Map();
           for (let batchIndex = 0; batchIndex < batches.length; batchIndex++) {
             const batch = batches[batchIndex];
             if (!Array.isArray(batch.variants) || batch.variants.length === 0) continue;

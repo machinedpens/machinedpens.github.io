@@ -167,11 +167,26 @@ export async function ingestPrivate(env, body, now, deps = {}) {
   const wasBaseline = !st.baseline;
   st.baseline = true;
   let alert = null;
-  if (restocks.length > 0 || (st.pending && Array.isArray(st.pending.variants) && st.pending.variants.length > 0)) {
+  const hasPending = st.pending && Array.isArray(st.pending.variants) && st.pending.variants.length > 0;
+  if (restocks.length > 0 || hasPending) {
     const allowed = new Set(src.tiers);
     const watch = { maker: src.slug, origin: src.url, pageUrlBase: src.url };
-    alert = await sendFastAlert(env, watch, restocks, now, st, { ...deps, allowRecord: (rec) => allowed.has(rec.tier || "public") });
-    st.events.push({ t: now, kind: "alert", n: restocks.length, sent: alert.sent });
+    if (hasPending) {
+      alert = await sendFastAlert(env, watch, st.pending.variants, now, st, { ...deps, allowRecord: (rec) => allowed.has(rec.tier || "public") });
+      if (restocks.length > 0 && st.pending && Array.isArray(st.pending.variants)) {
+        const existingIds = new Set(st.pending.variants.map((v) => String(v && v.id ? v.id : v)));
+        for (const v of restocks) {
+          const vid = String(v && v.id ? v.id : v);
+          if (!existingIds.has(vid)) {
+            st.pending.variants.push(v);
+            existingIds.add(vid);
+          }
+        }
+      }
+    } else {
+      alert = await sendFastAlert(env, watch, restocks, now, st, { ...deps, allowRecord: (rec) => allowed.has(rec.tier || "public") });
+    }
+    st.events.push({ t: now, kind: "alert", n: restocks.length, sent: alert ? alert.sent : 0 });
   }
   await writeState(env, src.slug, st);
   return { status: "ok", items: items.length, available: items.filter((i) => i.available).length, baseline: wasBaseline, restocks: restocks.length, sent: alert ? alert.sent : 0 };

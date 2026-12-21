@@ -432,12 +432,11 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
     for (const subId of retryIds) {
       lastProcessedId = subId;
 
-      // Fix #3: skip if already delivered for any variant in toAlert
-      let alreadyDelivered = false;
-      for (const v of toAlert) {
+      // Skip if already delivered for all variants in toAlert
+      let alreadyDelivered = toAlert.every((v) => {
         const d = st.delivered && st.delivered[v.id];
-        if (d && d.ids.includes(String(subId))) { alreadyDelivered = true; break; }
-      }
+        return d && d.ids.includes(String(subId));
+      });
       if (alreadyDelivered) { skipped++; continue; }
 
       let record = null;
@@ -992,25 +991,33 @@ export async function fastTick(env, now, deps = {}) {
           alertDead += rPrev.dead || 0;
           alertAttempted = true;
         }
-        const savedPending = state.pending;
         if (restocks.length > 0) {
           const newVariants = alertVariantsFor(restocks);
-          let rNew = null;
-          try {
-            rNew = await sender(env, watch, newVariants, nowSec, state, safeDeps);
-          } catch {
-            addEvent(state, nowSec, "alert_error");
-          }
-          if (rNew) {
-            alertSent += rNew.sent || 0;
-            alertFailed += rNew.failed || 0;
-            alertSkipped += rNew.skipped || 0;
-            alertDead += rNew.dead || 0;
-            alertAttempted = true;
-          }
-          // If the retry left a pending (retry failed), keep it; it takes precedence
-          if (savedPending && (savedPending.mode === "retry" || savedPending.mode === "chunk")) {
-            state.pending = savedPending;
+          // If pending still exists after continuation, append new variants so they are not lost.
+          // Otherwise send them as a fresh alert right away.
+          if (state.pending && typeof state.pending === "object" && !Array.isArray(state.pending) && Array.isArray(state.pending.variants)) {
+            const existingIds = new Set(state.pending.variants.map((v) => String(v && v.id ? v.id : v)));
+            for (const v of newVariants) {
+              const vid = String(v && v.id ? v.id : v);
+              if (!existingIds.has(vid)) {
+                state.pending.variants.push(v);
+                existingIds.add(vid);
+              }
+            }
+          } else {
+            let rNew = null;
+            try {
+              rNew = await sender(env, watch, newVariants, nowSec, state, safeDeps);
+            } catch {
+              addEvent(state, nowSec, "alert_error");
+            }
+            if (rNew) {
+              alertSent += rNew.sent || 0;
+              alertFailed += rNew.failed || 0;
+              alertSkipped += rNew.skipped || 0;
+              alertDead += rNew.dead || 0;
+              alertAttempted = true;
+            }
           }
         }
         if (heartbeatDue) state.lastHeartbeat = nowSec;
