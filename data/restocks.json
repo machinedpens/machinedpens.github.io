@@ -9226,7 +9226,7 @@
           },
           "product": "Squire Hex Pen",
           "product_url": "https://baronfig.com/products/squire-hex-pen",
-          "qty": 679,
+          "qty": 678,
           "qty_variants": 8,
           "variants_in_stock": 8,
           "variants_total": 8
@@ -24384,7 +24384,7 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-21T12:47:39.394Z",
+      "changed_at": "2026-12-21T15:35:36.965Z",
       "in_stock": 9,
       "total": 80,
       "items": [
@@ -24436,8 +24436,7 @@
           },
           "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™",
           "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
-          "maker": null,
-          "brand": "Blank Forces",
+          "maker": "blank-forces",
           "qty": 2,
           "qty_variants": 1
         },
@@ -24450,8 +24449,7 @@
           },
           "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™",
           "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
-          "maker": null,
-          "brand": "Blank Forces",
+          "maker": "blank-forces",
           "qty": 5,
           "qty_variants": 1
         },
