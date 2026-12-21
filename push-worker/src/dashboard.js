@@ -449,7 +449,6 @@ async function healthFastChecker(env) {
     if (!raw) return { status: "unknown", detail: "No fast checker state" };
     const state = JSON.parse(raw);
     const now = Date.now();
-    const hb = state.lastHeartbeat ? now - state.lastHeartbeat : Infinity;
     if (state.disabled) return { status: "problem", detail: "Disabled" };
     if (state.pause && state.pause.until && now < state.pause.until) return { status: "warning", detail: "Paused" };
     const hbHours = hb / 3600000;
