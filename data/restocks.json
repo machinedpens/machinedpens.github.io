@@ -7146,7 +7146,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 144,
+          "qty": 143,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -17976,8 +17976,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-21T16:03:02.658Z",
-      "in_stock": 278,
+      "changed_at": "2026-12-21T18:02:44.165Z",
+      "in_stock": 279,
       "total": 520,
       "items": [
         {
@@ -18701,6 +18701,19 @@
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-mini-dragon-engraved-titanium-618",
           "maker": "fellhoelter",
           "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Titanium",
+          "url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-random-aliens-engraved-titanium-1030",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Titanium",
+          "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-random-aliens-engraved-titanium-1030",
+          "maker": "fellhoelter",
+          "qty": 15,
           "qty_variants": 1
         },
         {
@@ -26520,6 +26533,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-dlttrading-182135-20261221T180200",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "dlttrading",
+      "product_name": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Titanium",
+      "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-random-aliens-engraved-titanium-1030",
+      "detected_at": "2026-12-21T18:02:00.523Z",
+      "price": {
+        "amount": 250,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Titanium"
+    },
     {
       "id": "soldout-eknives-37318-20261221T164711",
       "type": "sold_out",
