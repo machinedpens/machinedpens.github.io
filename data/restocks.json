@@ -1321,8 +1321,8 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-21T08:02:56.075Z",
-      "in_stock": 5,
+      "changed_at": "2026-12-21T19:47:46.917Z",
+      "in_stock": 6,
       "total": 34,
       "items": [
         {
@@ -1347,6 +1347,18 @@
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
           "qty": 7,
+          "qty_variants": 1
+        },
+        {
+          "name": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
+          "url": "https://www.billetspin.com/fusion-pen/p/energel-titanium",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/energel-titanium",
+          "qty": 5,
           "qty_variants": 1
         },
         {
@@ -7497,7 +7509,7 @@
           },
           "product": "LeadStream / Aluminum - 0.5mm",
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7509,7 +7521,7 @@
           },
           "product": "LeadStream / Aluminum - 0.5mm",
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7521,7 +7533,7 @@
           },
           "product": "LeadStream / Aluminum - 0.5mm",
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7533,7 +7545,7 @@
           },
           "product": "LeadStream / Aluminum - 0.5mm",
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7545,7 +7557,7 @@
           },
           "product": "LeadStream / Aluminum - 0.5mm",
           "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -26471,6 +26483,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-billetspin-fusion-6b254d10d65668778d0640d8-20261221T194525",
+      "type": "restock",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/energel-titanium",
+      "detected_at": "2026-12-21T19:45:25.678Z",
+      "price": {
+        "amount": 170,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Energel Titanium with Titanium Clip"
+    },
     {
       "id": "soldout-fellhoelter-45351524335869-20261221T193050",
       "type": "sold_out",
