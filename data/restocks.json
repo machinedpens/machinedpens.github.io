@@ -1382,7 +1382,7 @@
           },
           "product": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
           "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -3639,8 +3639,8 @@
       "baselined_at": "2026-12-10T20:29:27.497Z",
       "short": "INV",
       "short_label": "INV",
-      "changed_at": "2026-12-22T11:32:42.305Z",
-      "in_stock": 57,
+      "changed_at": "2026-12-22T20:03:04.944Z",
+      "in_stock": 56,
       "total": 154,
       "items": [
         {
@@ -3962,18 +3962,6 @@
           "url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6",
           "price": {
             "amount": 325,
-            "currency": "USD"
-          },
-          "product": "Bolt Action Pen v.03 - Shop Series 6",
-          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Bolt Action Pen v.03 - Shop Series 6 – 08",
-          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6",
-          "price": {
-            "amount": 300,
             "currency": "USD"
           },
           "product": "Bolt Action Pen v.03 - Shop Series 6",
@@ -7173,7 +7161,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 135,
+          "qty": 134,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -7423,7 +7411,7 @@
           },
           "product": "USA Bronze Pocket Pro",
           "product_url": "https://bigidesign.com/products/usa-bronze-pocket-pro",
-          "qty": 10,
+          "qty": 9,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -7688,7 +7676,7 @@
           },
           "product": "LeadStream / Aluminum - 0.7mm",
           "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -7712,7 +7700,7 @@
           },
           "product": "LeadStream / Aluminum - 0.7mm",
           "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -7724,7 +7712,7 @@
           },
           "product": "LeadStream / Aluminum - 0.7mm",
           "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -7736,7 +7724,7 @@
           },
           "product": "LeadStream / Aluminum - 0.7mm",
           "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -26575,6 +26563,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-inventery-48614093848748-20261222T200036",
+      "type": "sold_out",
+      "maker_slug": "inventery",
+      "watch_id": "inventery",
+      "product_name": "Bolt Action Pen v.03 - Shop Series 6 – 08",
+      "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-shop-series-6",
+      "detected_at": "2026-12-22T20:00:36.748Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://www.inventery.co/",
+      "product": "Bolt Action Pen v.03 - Shop Series 6"
+    },
     {
       "id": "new-grimsmo-68915926368344-20261222T191547",
       "type": "new",
