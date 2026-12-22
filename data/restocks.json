@@ -7357,7 +7357,7 @@
           },
           "product": "USA Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "qty": 50,
+          "qty": 49,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -11264,7 +11264,7 @@
           "product": "Fellhoelter 9TiBolt Prototype Pen - Titanium Tumbled Monkey Edge FRAG Pattern",
           "product_url": "https://monkeyedge.com/fellhoelter-9tibolt-prototype-pen-titanium-tumbled-monkey-edge-frag-pattern/",
           "maker": "fellhoelter",
-          "qty": 13,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -24408,8 +24408,8 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-22T19:17:46.750Z",
-      "in_stock": 8,
+      "changed_at": "2026-12-22T23:03:04.770Z",
+      "in_stock": 10,
       "total": 80,
       "items": [
         {
@@ -24514,6 +24514,32 @@
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-rainbow-ti-chaos-seigaiha",
           "maker": "magnus-pens",
           "qty": 23,
+          "qty_variants": 1
+        },
+        {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – G2 Full Size",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+          "price": {
+            "amount": 1085,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – Parker",
+          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+          "price": {
+            "amount": 1085,
+            "currency": "USD"
+          },
+          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™",
+          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+          "maker": "nottingham-tactical",
+          "qty": 1,
           "qty_variants": 1
         }
       ]
@@ -26552,6 +26578,38 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-urbanedc-44211405291613-20261222T230241",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – G2 Full Size",
+      "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+      "detected_at": "2026-12-22T23:02:41.104Z",
+      "price": {
+        "amount": 1085,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™"
+    },
+    {
+      "id": "restock-urbanedc-44211405258845-20261222T230241",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – Parker",
+      "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+      "detected_at": "2026-12-22T23:02:41.104Z",
+      "price": {
+        "amount": 1085,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™"
+    },
     {
       "id": "soldout-big-idea-design-p:4466970525750-20261222T224601",
       "type": "sold_out",
