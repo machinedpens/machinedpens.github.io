@@ -7399,7 +7399,7 @@
           },
           "product": "USA Ti Pocket Pro",
           "product_url": "https://bigidesign.com/products/usa-bronze-pocket-pro-copy",
-          "qty": 22,
+          "qty": 21,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -25132,7 +25132,9 @@
           "product": "Microtech Siphon II Pen 401-SS-SW Stainless Steel Stonewash",
           "product_url": "https://pvk.com/microtech-siphon-ii-ss-stonewash-p/mmt-401-ss-sw.htm",
           "maker": null,
-          "brand": "Microtech"
+          "brand": "Microtech",
+          "qty": 41,
+          "qty_variants": 1
         },
         {
           "name": "TACTICAL GEEK Tactuator 12 Pen",
