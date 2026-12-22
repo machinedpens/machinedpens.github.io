@@ -4982,7 +4982,9 @@
             "currency": "USD"
           },
           "product": "basik.001 rollerball pen",
-          "product_url": "https://everydaykaras.com/products/basik-001-rollerball-pen"
+          "product_url": "https://everydaykaras.com/products/basik-001-rollerball-pen",
+          "qty": 35,
+          "qty_variants": 1
         },
         {
           "name": "basik.001+COMPAKT.bxx1 Bundle",
