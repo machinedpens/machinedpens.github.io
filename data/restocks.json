@@ -4528,9 +4528,9 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-21T11:17:45.035Z",
-      "in_stock": 31,
-      "total": 581,
+      "changed_at": "2026-12-22T03:47:39.611Z",
+      "in_stock": 45,
+      "total": 595,
       "items": [
         {
           "name": "Clickshift™ \"Skelly 1000\" - Custom Titanium Pen (Matte)",
@@ -4581,6 +4581,26 @@
           "qty_variants": 1
         },
         {
+          "name": "PL-711-Y: Clickshift™ \"Hypercar R3\"",
+          "url": "https://magnuspens.com/products/pl-711-y-clickshift™-hypercar-r2",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-711-Y: Clickshift™ \"Hypercar R3\"",
+          "product_url": "https://magnuspens.com/products/pl-711-y-clickshift™-hypercar-r2"
+        },
+        {
+          "name": "PL-712-Y: Clickshift™ \"Hyper Torque\"",
+          "url": "https://magnuspens.com/products/pl-712-y-clickshift™-hyper-torque",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-712-Y: Clickshift™ \"Hyper Torque\"",
+          "product_url": "https://magnuspens.com/products/pl-712-y-clickshift™-hyper-torque"
+        },
+        {
           "name": "PL-713-W: \"Clickshift™ \"Viking\"",
           "url": "https://magnuspens.com/products/pl-778-l-clickshift™-viking",
           "price": {
@@ -4589,6 +4609,56 @@
           },
           "product": "PL-713-W: \"Clickshift™ \"Viking\"",
           "product_url": "https://magnuspens.com/products/pl-778-l-clickshift™-viking"
+        },
+        {
+          "name": "PL-713-Y: Clickshift™ \"Weave\"",
+          "url": "https://magnuspens.com/products/pl-713-y-clickshift™",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-713-Y: Clickshift™ \"Weave\"",
+          "product_url": "https://magnuspens.com/products/pl-713-y-clickshift™"
+        },
+        {
+          "name": "PL-714-Y: Clickshift™ \"Sine Twist R2\" *BLEM*",
+          "url": "https://magnuspens.com/products/pl-714-y-clickshift™-sine-twist-r2",
+          "price": {
+            "amount": 357,
+            "currency": "USD"
+          },
+          "product": "PL-714-Y: Clickshift™ \"Sine Twist R2\" *BLEM*",
+          "product_url": "https://magnuspens.com/products/pl-714-y-clickshift™-sine-twist-r2"
+        },
+        {
+          "name": "PL-715-Y: Clickshift™ \"Hybrid Crystal\"",
+          "url": "https://magnuspens.com/products/pl-715-y-clickshift™-hybrid-crystal",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-715-Y: Clickshift™ \"Hybrid Crystal\"",
+          "product_url": "https://magnuspens.com/products/pl-715-y-clickshift™-hybrid-crystal"
+        },
+        {
+          "name": "PL-716-Y: Clickshift™ \"Blade Clean\"",
+          "url": "https://magnuspens.com/products/pl-716-y-clickshift™-blade-clean",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-716-Y: Clickshift™ \"Blade Clean\"",
+          "product_url": "https://magnuspens.com/products/pl-716-y-clickshift™-blade-clean"
+        },
+        {
+          "name": "PL-718-Y: Clickshift™ \"Blade Clean\"",
+          "url": "https://magnuspens.com/products/pl-718-y-clickshift™-blade-clean",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-718-Y: Clickshift™ \"Blade Clean\"",
+          "product_url": "https://magnuspens.com/products/pl-718-y-clickshift™-blade-clean"
         },
         {
           "name": "PL-720-W: Bolty \"Box\"",
@@ -4601,6 +4671,46 @@
           "product_url": "https://magnuspens.com/products/pl-7185-l-bolty-box"
         },
         {
+          "name": "PL-720-Y: Clickshift™ \"Extreme Hedgehog\"",
+          "url": "https://magnuspens.com/products/pl-720-y-clickshift™-extreme-hedgehog",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-720-Y: Clickshift™ \"Extreme Hedgehog\"",
+          "product_url": "https://magnuspens.com/products/pl-720-y-clickshift™-extreme-hedgehog"
+        },
+        {
+          "name": "PL-721-Y: Clickshift™ \"Hybrid Crystal\"",
+          "url": "https://magnuspens.com/products/pl-721-y-clickshift™-hybrid-crystal",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-721-Y: Clickshift™ \"Hybrid Crystal\"",
+          "product_url": "https://magnuspens.com/products/pl-721-y-clickshift™-hybrid-crystal"
+        },
+        {
+          "name": "PL-722-Y: Clickshift™ \"Hypercar R3\"",
+          "url": "https://magnuspens.com/products/pl-722-y-clickshift™-hypercar-r3",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-722-Y: Clickshift™ \"Hypercar R3\"",
+          "product_url": "https://magnuspens.com/products/pl-722-y-clickshift™-hypercar-r3"
+        },
+        {
+          "name": "PL-723-Y: Clickshift™ \"Blades\"",
+          "url": "https://magnuspens.com/products/pl-723-y-clickshift™-blades",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-723-Y: Clickshift™ \"Blades\"",
+          "product_url": "https://magnuspens.com/products/pl-723-y-clickshift™-blades"
+        },
+        {
           "name": "PL-724-W: Clickshift™ \"Silencer\"",
           "url": "https://magnuspens.com/products/pl-790-l-clickshift™-silencer",
           "price": {
@@ -4611,6 +4721,16 @@
           "product_url": "https://magnuspens.com/products/pl-790-l-clickshift™-silencer"
         },
         {
+          "name": "PL-724-Y: Clickshift™ \"Ribcage Machinist\"",
+          "url": "https://magnuspens.com/products/pl-724-y-clickshift™-ribcage-machinist",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-724-Y: Clickshift™ \"Ribcage Machinist\"",
+          "product_url": "https://magnuspens.com/products/pl-724-y-clickshift™-ribcage-machinist"
+        },
+        {
           "name": "PL-725-W: Clickshift™ \"Suppressor\"",
           "url": "https://magnuspens.com/products/pl-791-l-clickshift™-suppressor",
           "price": {
@@ -4619,6 +4739,26 @@
           },
           "product": "PL-725-W: Clickshift™ \"Suppressor\"",
           "product_url": "https://magnuspens.com/products/pl-791-l-clickshift™-suppressor"
+        },
+        {
+          "name": "PL-731-Y: Clickshift™ \"Smiley A\"",
+          "url": "https://magnuspens.com/products/pl-704-y-clickshift™-smiley-a",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-731-Y: Clickshift™ \"Smiley A\"",
+          "product_url": "https://magnuspens.com/products/pl-704-y-clickshift™-smiley-a"
+        },
+        {
+          "name": "PL-732-Y: Clickshift™ \"Sine Twist R2\"",
+          "url": "https://magnuspens.com/products/pl-732-y-clickshift™-sine-twist-r2",
+          "price": {
+            "amount": 377,
+            "currency": "USD"
+          },
+          "product": "PL-732-Y: Clickshift™ \"Sine Twist R2\"",
+          "product_url": "https://magnuspens.com/products/pl-732-y-clickshift™-sine-twist-r2"
         },
         {
           "name": "PL-736-X: Clickshift™ \"Maze\"",
@@ -26488,6 +26628,216 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-magnus-pens-72504410767613-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-731-Y: Clickshift™ \"Smiley A\"",
+      "product_url": "https://magnuspens.com/products/pl-704-y-clickshift™-smiley-a",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-731-Y: Clickshift™ \"Smiley A\""
+    },
+    {
+      "id": "new-magnus-pens-72504513855741-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-732-Y: Clickshift™ \"Sine Twist R2\"",
+      "product_url": "https://magnuspens.com/products/pl-732-y-clickshift™-sine-twist-r2",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-732-Y: Clickshift™ \"Sine Twist R2\""
+    },
+    {
+      "id": "new-magnus-pens-72504525586685-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-724-Y: Clickshift™ \"Ribcage Machinist\"",
+      "product_url": "https://magnuspens.com/products/pl-724-y-clickshift™-ribcage-machinist",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-724-Y: Clickshift™ \"Ribcage Machinist\""
+    },
+    {
+      "id": "new-magnus-pens-72504549802237-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-723-Y: Clickshift™ \"Blades\"",
+      "product_url": "https://magnuspens.com/products/pl-723-y-clickshift™-blades",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-723-Y: Clickshift™ \"Blades\""
+    },
+    {
+      "id": "new-magnus-pens-72504583454973-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-722-Y: Clickshift™ \"Hypercar R3\"",
+      "product_url": "https://magnuspens.com/products/pl-722-y-clickshift™-hypercar-r3",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-722-Y: Clickshift™ \"Hypercar R3\""
+    },
+    {
+      "id": "new-magnus-pens-72504614453501-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-721-Y: Clickshift™ \"Hybrid Crystal\"",
+      "product_url": "https://magnuspens.com/products/pl-721-y-clickshift™-hybrid-crystal",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-721-Y: Clickshift™ \"Hybrid Crystal\""
+    },
+    {
+      "id": "new-magnus-pens-72504701518077-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-720-Y: Clickshift™ \"Extreme Hedgehog\"",
+      "product_url": "https://magnuspens.com/products/pl-720-y-clickshift™-extreme-hedgehog",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-720-Y: Clickshift™ \"Extreme Hedgehog\""
+    },
+    {
+      "id": "new-magnus-pens-72505201262845-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-712-Y: Clickshift™ \"Hyper Torque\"",
+      "product_url": "https://magnuspens.com/products/pl-712-y-clickshift™-hyper-torque",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-712-Y: Clickshift™ \"Hyper Torque\""
+    },
+    {
+      "id": "new-magnus-pens-72505206702333-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-713-Y: Clickshift™ \"Weave\"",
+      "product_url": "https://magnuspens.com/products/pl-713-y-clickshift™",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-713-Y: Clickshift™ \"Weave\""
+    },
+    {
+      "id": "new-magnus-pens-72505723945213-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-716-Y: Clickshift™ \"Blade Clean\"",
+      "product_url": "https://magnuspens.com/products/pl-716-y-clickshift™-blade-clean",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-716-Y: Clickshift™ \"Blade Clean\""
+    },
+    {
+      "id": "new-magnus-pens-72504976703741-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-711-Y: Clickshift™ \"Hypercar R3\"",
+      "product_url": "https://magnuspens.com/products/pl-711-y-clickshift™-hypercar-r2",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-711-Y: Clickshift™ \"Hypercar R3\""
+    },
+    {
+      "id": "new-magnus-pens-72505472057597-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-714-Y: Clickshift™ \"Sine Twist R2\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-714-y-clickshift™-sine-twist-r2",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 357,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-714-Y: Clickshift™ \"Sine Twist R2\" *BLEM*"
+    },
+    {
+      "id": "new-magnus-pens-72505554403581-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-715-Y: Clickshift™ \"Hybrid Crystal\"",
+      "product_url": "https://magnuspens.com/products/pl-715-y-clickshift™-hybrid-crystal",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-715-Y: Clickshift™ \"Hybrid Crystal\""
+    },
+    {
+      "id": "new-magnus-pens-72505623380221-20261222T034536",
+      "type": "new",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-718-Y: Clickshift™ \"Blade Clean\"",
+      "product_url": "https://magnuspens.com/products/pl-718-y-clickshift™-blade-clean",
+      "detected_at": "2026-12-22T03:45:36.782Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-718-Y: Clickshift™ \"Blade Clean\""
+    },
     {
       "id": "restock-modern-fuel-56178551587107-20261222T010036",
       "type": "restock",
