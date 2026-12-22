@@ -7111,8 +7111,8 @@
       "baselined_at": "2026-12-15T01:30:46.588Z",
       "short": "BID",
       "short_label": "BID",
-      "changed_at": "2026-12-22T03:02:55.240Z",
-      "in_stock": 17,
+      "changed_at": "2026-12-22T16:33:14.230Z",
+      "in_stock": 20,
       "total": 27,
       "items": [
         {
@@ -7350,6 +7350,48 @@
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 2
+        },
+        {
+          "name": "USA Bolt Action Pen",
+          "url": "https://bigidesign.com/products/usa-bolt-action-pen",
+          "price": {
+            "amount": 140,
+            "currency": "USD"
+          },
+          "product": "USA Bolt Action Pen",
+          "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
+          "qty": 50,
+          "qty_variants": 1,
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "USA Bronze Pocket Pro",
+          "url": "https://bigidesign.com/products/usa-bronze-pocket-pro",
+          "price": {
+            "amount": 120,
+            "currency": "USD"
+          },
+          "product": "USA Bronze Pocket Pro",
+          "product_url": "https://bigidesign.com/products/usa-bronze-pocket-pro",
+          "qty": 15,
+          "qty_variants": 1,
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "USA Ti Pocket Pro",
+          "url": "https://bigidesign.com/products/usa-bronze-pocket-pro-copy",
+          "price": {
+            "amount": 120,
+            "currency": "USD"
+          },
+          "product": "USA Ti Pocket Pro",
+          "product_url": "https://bigidesign.com/products/usa-bronze-pocket-pro-copy",
+          "qty": 23,
+          "qty_variants": 1,
+          "variants_in_stock": 1,
+          "variants_total": 1
         }
       ]
     },
@@ -26526,6 +26568,51 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-big-idea-design-p:10065599496506-20261222T163103",
+      "type": "restock",
+      "maker_slug": "big-idea-design",
+      "watch_id": "big-idea-design",
+      "product_name": "USA Ti Pocket Pro",
+      "product_url": "https://bigidesign.com/products/usa-bronze-pocket-pro-copy",
+      "detected_at": "2026-12-22T16:31:03.247Z",
+      "price": {
+        "amount": 120,
+        "currency": "USD"
+      },
+      "source_url": "https://bigidesign.com/collections/pens",
+      "product": "USA Ti Pocket Pro"
+    },
+    {
+      "id": "restock-big-idea-design-p:9742581662010-20261222T163103",
+      "type": "restock",
+      "maker_slug": "big-idea-design",
+      "watch_id": "big-idea-design",
+      "product_name": "USA Bronze Pocket Pro",
+      "product_url": "https://bigidesign.com/products/usa-bronze-pocket-pro",
+      "detected_at": "2026-12-22T16:31:03.247Z",
+      "price": {
+        "amount": 120,
+        "currency": "USD"
+      },
+      "source_url": "https://bigidesign.com/collections/pens",
+      "product": "USA Bronze Pocket Pro"
+    },
+    {
+      "id": "restock-big-idea-design-p:10322752209210-20261222T163103",
+      "type": "restock",
+      "maker_slug": "big-idea-design",
+      "watch_id": "big-idea-design",
+      "product_name": "USA Bolt Action Pen",
+      "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
+      "detected_at": "2026-12-22T16:31:03.247Z",
+      "price": {
+        "amount": 140,
+        "currency": "USD"
+      },
+      "source_url": "https://bigidesign.com/collections/pens",
+      "product": "USA Bolt Action Pen"
+    },
     {
       "id": "restock-everyday-karas-48457980084473-20261222T161540",
       "type": "restock",
