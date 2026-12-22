@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -10805,8 +10805,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-21T23:48:07.946Z",
-      "in_stock": 206,
+      "changed_at": "2026-12-22T00:03:04.228Z",
+      "in_stock": 205,
       "total": 213,
       "items": [
         {
@@ -13162,19 +13162,6 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-polished-monkey-edge-frag-pattern-single-lock/",
           "maker": "nottingham-tactical",
           "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock",
-          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-reverse-milled-monkey-edge-frag-pattern-single-lock/",
-          "price": {
-            "amount": 1110,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock",
-          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-reverse-milled-monkey-edge-frag-pattern-single-lock/",
-          "maker": "nottingham-tactical",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -21083,9 +21070,7 @@
           },
           "product": "Tactile Turn Side Click Standard - DLC Titanium",
           "product_url": "https://www.dlttrading.com/tactile-turn-side-click-standard-dlc-titanium-819",
-          "maker": "tactile-turn",
-          "qty": 4,
-          "qty_variants": 1
+          "maker": "tactile-turn"
         },
         {
           "name": "Tactile Turn Side Click Standard - Gray Camo Cerakote Titanium",
@@ -21162,9 +21147,7 @@
           },
           "product": "Tactile Turn Slim Bolt Action Standard - DLC Titanium",
           "product_url": "https://www.dlttrading.com/tactile-turn-slim-bolt-action-standard-dlc-titanium-819",
-          "maker": "tactile-turn",
-          "qty": 4,
-          "qty_variants": 1
+          "maker": "tactile-turn"
         },
         {
           "name": "Tactile Turn Slim Bolt Action Standard - Stonewashed Titanium",
@@ -26527,6 +26510,24 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-monkey-edge-58956-20261222T000147",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "monkey-edge",
+      "product_name": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock",
+      "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-reverse-milled-monkey-edge-frag-pattern-single-lock/",
+      "detected_at": "2026-12-22T00:01:47.111Z",
+      "price": {
+        "amount": 1110,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock",
+      "in_stock_since": "2026-12-21T23:31:51.791Z",
+      "sold_out_in_ms": 1795320
+    },
     {
       "id": "restock-monkey-edge-58954-20261221T234644",
       "type": "restock",
