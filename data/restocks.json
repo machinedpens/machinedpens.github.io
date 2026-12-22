@@ -2661,9 +2661,7 @@
             "currency": "USD"
           },
           "product": "Prospector Modal Pen Special Release",
-          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-          "qty": 9,
-          "qty_variants": 1
+          "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release"
         },
         {
           "name": "Ranger Galaxie XL Cerakote Release",
@@ -3218,7 +3216,7 @@
           },
           "product": "Field Pen Bolt | Draftsman",
           "product_url": "https://www.machine-era.com/products/field-pen-bolt-draftsman-edition",
-          "qty": 21,
+          "qty": 20,
           "qty_variants": 1
         },
         {
@@ -4528,8 +4526,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-22T04:03:04.834Z",
-      "in_stock": 44,
+      "changed_at": "2026-12-22T04:32:42.208Z",
+      "in_stock": 43,
       "total": 595,
       "items": [
         {
@@ -4609,16 +4607,6 @@
           },
           "product": "PL-713-W: \"Clickshift™ \"Viking\"",
           "product_url": "https://magnuspens.com/products/pl-778-l-clickshift™-viking"
-        },
-        {
-          "name": "PL-713-Y: Clickshift™ \"Weave\"",
-          "url": "https://magnuspens.com/products/pl-713-y-clickshift™",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-713-Y: Clickshift™ \"Weave\"",
-          "product_url": "https://magnuspens.com/products/pl-713-y-clickshift™"
         },
         {
           "name": "PL-715-Y: Clickshift™ \"Hybrid Crystal\"",
@@ -26618,6 +26606,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72505206702333-20261222T043042",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-713-Y: Clickshift™ \"Weave\"",
+      "product_url": "https://magnuspens.com/products/pl-713-y-clickshift™",
+      "detected_at": "2026-12-22T04:30:42.288Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-713-Y: Clickshift™ \"Weave\"",
+      "in_stock_since": "2026-12-22T03:42:47.000Z",
+      "sold_out_in_ms": 2875288
+    },
     {
       "id": "soldout-magnus-pens-72505472057597-20261222T040045",
       "type": "sold_out",
