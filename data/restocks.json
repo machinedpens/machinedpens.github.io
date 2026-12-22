@@ -4526,8 +4526,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-22T04:32:42.208Z",
-      "in_stock": 43,
+      "changed_at": "2026-12-22T05:03:02.984Z",
+      "in_stock": 42,
       "total": 595,
       "items": [
         {
@@ -4787,16 +4787,6 @@
           },
           "product": "PL-743-W :  Clickshift™ \"Double Hex\"",
           "product_url": "https://magnuspens.com/products/pl-743-w-clickshift™-double-hex"
-        },
-        {
-          "name": "PL-749-X: Clickshift™ \"Mort\"",
-          "url": "https://magnuspens.com/products/pl-749-x-clickshift™-mort-martin",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-749-X: Clickshift™ \"Mort\"",
-          "product_url": "https://magnuspens.com/products/pl-749-x-clickshift™-mort-martin"
         },
         {
           "name": "PL-753-W : Clickshift™ \"Shard\"",
@@ -18553,9 +18543,7 @@
           },
           "product": "Fellhoelter G2 TiBolt Pen - Deluxe Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-deluxe-pen-tibolt",
-          "maker": "fellhoelter",
-          "qty": 4,
-          "qty_variants": 1
+          "maker": "fellhoelter"
         },
         {
           "name": "Fellhoelter G2 TiBolt Pen - Green G-10",
@@ -26604,6 +26592,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72295797260541-20261222T050045",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-749-X: Clickshift™ \"Mort\"",
+      "product_url": "https://magnuspens.com/products/pl-749-x-clickshift™-mort-martin",
+      "detected_at": "2026-12-22T05:00:45.377Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-749-X: Clickshift™ \"Mort\"",
+      "in_stock_since": "2026-12-21T04:44:55.000Z",
+      "sold_out_in_ms": 87350377
+    },
     {
       "id": "soldout-magnus-pens-72505206702333-20261222T043042",
       "type": "sold_out",
