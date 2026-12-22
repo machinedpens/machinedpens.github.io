@@ -7156,7 +7156,7 @@
           },
           "product": "Fountain EDC Pen",
           "product_url": "https://bigidesign.com/products/fountain-edc",
-          "qty": 268,
+          "qty": 267,
           "qty_variants": 6,
           "variants_in_stock": 6,
           "variants_total": 6
@@ -9259,7 +9259,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-21T21:18:00.149Z",
+      "changed_at": "2026-12-22T02:17:39.848Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9267,7 +9267,7 @@
           "name": "Journeyman Pen - Brass",
           "url": "https://wingback.co.uk/products/journeyman-pen-brass",
           "price": {
-            "amount": 308,
+            "amount": 307,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Brass",
@@ -9295,7 +9295,7 @@
           "name": "Mechanical Pen - Black Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
           "price": {
-            "amount": 371,
+            "amount": 370,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Black Steel",
@@ -9309,7 +9309,7 @@
           "name": "Mechanical Pen - Brass",
           "url": "https://wingback.co.uk/products/mechanical-pen-brass",
           "price": {
-            "amount": 253,
+            "amount": 252,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Brass",
@@ -9323,7 +9323,7 @@
           "name": "Mechanical Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "price": {
-            "amount": 371,
+            "amount": 370,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -9337,7 +9337,7 @@
           "name": "Mechanical Pen - Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-steel",
           "price": {
-            "amount": 253,
+            "amount": 252,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Steel",
@@ -9351,7 +9351,7 @@
           "name": "Mechanical Pen - Titanium",
           "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
           "price": {
-            "amount": 371,
+            "amount": 370,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Titanium",
@@ -9365,7 +9365,7 @@
           "name": "Mechanical Pen - World Explorer",
           "url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
           "price": {
-            "amount": 324,
+            "amount": 323,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - World Explorer",
@@ -10413,7 +10413,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-21T23:17:53.708Z",
+      "changed_at": "2026-12-22T02:17:39.848Z",
       "in_stock": 13,
       "total": 19,
       "items": [
@@ -10481,7 +10481,7 @@
           "name": "N2 Titanium",
           "url": "https://www.namisu.com/products/n2-ti",
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "N2 Titanium",
@@ -10493,7 +10493,7 @@
           "name": "N2 Titanium - Rollerball",
           "url": "https://www.namisu.com/products/n2-rollerball",
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "N2 Titanium - Rollerball",
@@ -10505,7 +10505,7 @@
           "name": "Nova Pocket Titanium",
           "url": "https://www.namisu.com/products/nova-pocket-fountain-pen",
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "Nova Pocket Titanium",
@@ -10517,7 +10517,7 @@
           "name": "Nova Pocket Titanium Ballpoint",
           "url": "https://www.namisu.com/products/nova-pocket-titanium-ballpoint",
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "Nova Pocket Titanium Ballpoint",
@@ -10529,7 +10529,7 @@
           "name": "Nova Pocket Ultem",
           "url": "https://www.namisu.com/products/nova-pocket-ultem",
           "price": {
-            "amount": 77,
+            "amount": 76,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem",
@@ -18557,9 +18557,7 @@
           },
           "product": "Fellhoelter G2 TiCkler Pen - Sterile Titanium - Partially Ribbed Top",
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tickler-sterile-titanium-partially-ribbed-top-618",
-          "maker": "fellhoelter",
-          "qty": 7,
-          "qty_variants": 1
+          "maker": "fellhoelter"
         },
         {
           "name": "Fellhoelter G2 TiCkler Pen - Sterile Titanium - Ribbed Top",
@@ -20831,9 +20829,7 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Titanium - UFO Bolt - Roswell",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-titanium-ufo-bolt-roswell-822",
-          "maker": "tactile-turn",
-          "qty": 15,
-          "qty_variants": 1
+          "maker": "tactile-turn"
         },
         {
           "name": "Tactile Turn Clip Action Pen Short - DLC Titanium",
@@ -20896,9 +20892,7 @@
           },
           "product": "Tactile Turn Clip Action Pen Standard - Machined Titanium",
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-standard-machined-titanium-626",
-          "maker": "tactile-turn",
-          "qty": 7,
-          "qty_variants": 1
+          "maker": "tactile-turn"
         },
         {
           "name": "Tactile Turn Clip Action Pen Standard - Stonewash Titanium",
@@ -20909,9 +20903,7 @@
           },
           "product": "Tactile Turn Clip Action Pen Standard - Stonewash Titanium",
           "product_url": "https://www.dlttrading.com/tactile-turn-clip-action-pen-standard-stonewash-titanium-626",
-          "maker": "tactile-turn",
-          "qty": 8,
-          "qty_variants": 1
+          "maker": "tactile-turn"
         },
         {
           "name": "Tactile Turn Divot Switch Pen - Dual Tone Titanium",
