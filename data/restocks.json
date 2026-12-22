@@ -1321,8 +1321,8 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-21T19:47:46.917Z",
-      "in_stock": 6,
+      "changed_at": "2026-12-22T21:57:09.205Z",
+      "in_stock": 5,
       "total": 34,
       "items": [
         {
@@ -1371,18 +1371,6 @@
           "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
           "qty": 5,
-          "qty_variants": 1
-        },
-        {
-          "name": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
-          "url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
-          "price": {
-            "amount": 170,
-            "currency": "USD"
-          },
-          "product": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
-          "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -10924,8 +10912,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-22T21:48:02.078Z",
-      "in_stock": 206,
+      "changed_at": "2026-12-22T21:57:09.205Z",
+      "in_stock": 207,
       "total": 214,
       "items": [
         {
@@ -12683,6 +12671,17 @@
           },
           "product": "Nottingham Tactical Pen: G2 Mini - Titanium - Carved",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-carved/",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical Pen: G2 Mini - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-afterburn-monkey-edge-frag-pattern/",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: G2 Mini - Titanium Afterburn - Monkey Edge FRAG Pattern",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-afterburn-monkey-edge-frag-pattern/",
           "maker": "nottingham-tactical"
         },
         {
@@ -24566,7 +24565,9 @@
           },
           "product": "Blackside Customs Pen - Aircraft Aluminum, Black , Ti Clip",
           "product_url": "https://pvk.com/blackside-customs-pen-aircraft-aluminum-black-p/bc-bsc-p-alblk.htm",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs Pen - Aircraft Aluminum, Midnight Blue, Ti Clip",
@@ -24577,7 +24578,9 @@
           },
           "product": "Blackside Customs Pen - Aircraft Aluminum, Midnight Blue, Ti Clip",
           "product_url": "https://pvk.com/blackside-customs-pen-aircraft-aluminum-midnigh-p/bc-bsc-p-almb.htm",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs Pen - Hydra Black And Red Cerakote Copper",
@@ -24588,7 +24591,9 @@
           },
           "product": "Blackside Customs Pen - Hydra Black And Red Cerakote Copper",
           "product_url": "https://pvk.com/blackside-customs-black-and-red-hydra-pen-cerako-p/bc-bsc-p-hydra.htm",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs Pen - Matte Blue Titanium",
@@ -24599,7 +24604,9 @@
           },
           "product": "Blackside Customs Pen - Matte Blue Titanium",
           "product_url": "https://pvk.com/blackside-customs-matte-blue-titanium-pen-p/bc-mbtp.htm",
-          "maker": "blackside-customs"
+          "maker": "blackside-customs",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Blackside Customs Pen - Mudhorn Finish Copper",
@@ -26555,6 +26562,39 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-monkey-edge-57638-20261222T215554",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "monkey-edge",
+      "product_name": "Nottingham Tactical Pen: G2 Mini - Titanium Afterburn - Monkey Edge FRAG Pattern",
+      "product_url": "https://monkeyedge.com/nottingham-tactical-pen-g2-mini-titanium-afterburn-monkey-edge-frag-pattern/",
+      "detected_at": "2026-12-22T21:55:54.270Z",
+      "price": {
+        "amount": 400,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Nottingham Tactical Pen: G2 Mini - Titanium Afterburn - Monkey Edge FRAG Pattern"
+    },
+    {
+      "id": "soldout-billetspin-fusion-6a7c718286596b540366fb22-20261222T215447",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
+      "detected_at": "2026-12-22T21:54:47.309Z",
+      "price": {
+        "amount": 170,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
+      "in_stock_since": "2026-12-18T15:15:30.525Z",
+      "sold_out_in_ms": 369556784
+    },
     {
       "id": "new-pvk-24555-20261222T214748",
       "type": "new",
