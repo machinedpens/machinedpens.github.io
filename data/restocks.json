@@ -4528,8 +4528,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-22T03:47:39.611Z",
-      "in_stock": 45,
+      "changed_at": "2026-12-22T04:03:04.834Z",
+      "in_stock": 44,
       "total": 595,
       "items": [
         {
@@ -4619,16 +4619,6 @@
           },
           "product": "PL-713-Y: Clickshift™ \"Weave\"",
           "product_url": "https://magnuspens.com/products/pl-713-y-clickshift™"
-        },
-        {
-          "name": "PL-714-Y: Clickshift™ \"Sine Twist R2\" *BLEM*",
-          "url": "https://magnuspens.com/products/pl-714-y-clickshift™-sine-twist-r2",
-          "price": {
-            "amount": 357,
-            "currency": "USD"
-          },
-          "product": "PL-714-Y: Clickshift™ \"Sine Twist R2\" *BLEM*",
-          "product_url": "https://magnuspens.com/products/pl-714-y-clickshift™-sine-twist-r2"
         },
         {
           "name": "PL-715-Y: Clickshift™ \"Hybrid Crystal\"",
@@ -9230,7 +9220,7 @@
           },
           "product": "Squire Classic Pen",
           "product_url": "https://baronfig.com/products/squire",
-          "qty": 231,
+          "qty": 229,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 4
@@ -26628,6 +26618,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72505472057597-20261222T040045",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-714-Y: Clickshift™ \"Sine Twist R2\" *BLEM*",
+      "product_url": "https://magnuspens.com/products/pl-714-y-clickshift™-sine-twist-r2",
+      "detected_at": "2026-12-22T04:00:45.529Z",
+      "price": {
+        "amount": 357,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-714-Y: Clickshift™ \"Sine Twist R2\" *BLEM*",
+      "in_stock_since": "2026-12-22T03:42:56.000Z",
+      "sold_out_in_ms": 1069529
+    },
     {
       "id": "new-magnus-pens-72504410767613-20261222T034536",
       "type": "new",
