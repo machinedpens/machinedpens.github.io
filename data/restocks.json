@@ -2033,8 +2033,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-20T04:17:47.656Z",
-      "in_stock": 101,
+      "changed_at": "2026-12-22T14:02:46.135Z",
+      "in_stock": 100,
       "total": 179,
       "items": [
         {
@@ -2992,18 +2992,6 @@
           },
           "product": "Snow Flurry Pocket Modal Limited Release",
           "product_url": "https://karaskustoms.com/products/snow-flurry-pocket-modal-limited-release"
-        },
-        {
-          "name": "Tumbled Aluminum Bolt – Schmidt EasyFlow 9000 - Black",
-          "url": "https://karaskustoms.com/products/tumbled-aluminum-bolt",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Tumbled Aluminum Bolt",
-          "product_url": "https://karaskustoms.com/products/tumbled-aluminum-bolt",
-          "qty": 3,
-          "qty_variants": 1
         },
         {
           "name": "Tumbled Brass EDK – Monteverde P41BK Extra Fine Gel - Black",
@@ -26556,6 +26544,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-48629050409060-20261222T140038",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Tumbled Aluminum Bolt – Schmidt EasyFlow 9000 - Black",
+      "product_url": "https://karaskustoms.com/products/tumbled-aluminum-bolt",
+      "detected_at": "2026-12-22T14:00:38.402Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Tumbled Aluminum Bolt"
+    },
     {
       "id": "soldout-magnus-pens-72504410767613-20261222T120048",
       "type": "sold_out",
