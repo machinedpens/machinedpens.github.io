@@ -6451,10 +6451,59 @@
       "baselined_at": "2026-12-12T06:48:59.579Z",
       "short": "GRI",
       "short_label": "GRI",
-      "changed_at": "2026-12-19T09:32:45.806Z",
-      "in_stock": 0,
-      "total": 5,
-      "items": []
+      "changed_at": "2026-12-22T19:17:46.750Z",
+      "in_stock": 4,
+      "total": 9,
+      "items": [
+        {
+          "name": "Saga #8483",
+          "url": "https://grimsmoknives.com/products/saga-8483",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Saga #8483",
+          "product_url": "https://grimsmoknives.com/products/saga-8483",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Saga #8487",
+          "url": "https://grimsmoknives.com/products/saga-8487",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Saga #8487",
+          "product_url": "https://grimsmoknives.com/products/saga-8487",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Saga #8498",
+          "url": "https://grimsmoknives.com/products/saga-8498",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Saga #8498",
+          "product_url": "https://grimsmoknives.com/products/saga-8498",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Saga #8504",
+          "url": "https://grimsmoknives.com/products/saga-8504",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Saga #8504",
+          "product_url": "https://grimsmoknives.com/products/saga-8504",
+          "qty": 1,
+          "qty_variants": 1
+        }
+      ]
     },
     "confounded-machine": {
       "label": "Confounded Machine",
@@ -7124,7 +7173,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 136,
+          "qty": 135,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -8780,7 +8829,7 @@
           },
           "product": "Pen Type-C",
           "product_url": "https://cwandt.com/products/pen-type-c",
-          "qty": 125,
+          "qty": 124,
           "qty_variants": 9,
           "variants_in_stock": 9,
           "variants_total": 22
@@ -9343,7 +9392,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-22T17:17:46.939Z",
+      "changed_at": "2026-12-22T19:17:46.750Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9379,7 +9428,7 @@
           "name": "Mechanical Pen - Black Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
           "price": {
-            "amount": 371,
+            "amount": 372,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Black Steel",
@@ -9407,7 +9456,7 @@
           "name": "Mechanical Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "price": {
-            "amount": 371,
+            "amount": 372,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -9435,7 +9484,7 @@
           "name": "Mechanical Pen - Titanium",
           "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
           "price": {
-            "amount": 371,
+            "amount": 372,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Titanium",
@@ -23861,25 +23910,10 @@
       "baselined_at": "2026-12-13T04:42:28.700Z",
       "short": "PEN",
       "short_label": "PEN",
-      "changed_at": "2026-12-19T13:02:48.233Z",
-      "in_stock": 42,
+      "changed_at": "2026-12-22T19:17:46.750Z",
+      "in_stock": 41,
       "total": 179,
       "items": [
-        {
-          "name": "*Consignment* Big Design Ti Arto EDC Adjustable Pen",
-          "url": "https://www.penchetta.com/products/consignment-big-design-ti-arto-edc-adjustable-pen",
-          "price": {
-            "amount": 99.99,
-            "currency": "USD"
-          },
-          "product": "*Consignment* Big Design Ti Arto EDC Adjustable Pen",
-          "product_url": "https://www.penchetta.com/products/consignment-big-design-ti-arto-edc-adjustable-pen",
-          "maker": "big-idea-design",
-          "qty": 1,
-          "qty_variants": 1,
-          "qty_source": "cart",
-          "qty_at": "2026-12-19T12:53:37.234Z"
-        },
         {
           "name": "*Consignment* Tactile Turn Fallout Side-Click Mini Ballpoint Pen",
           "url": "https://www.penchetta.com/products/tactile-turn-fallout-side-click-mini-ballpoint-pen",
@@ -24397,8 +24431,8 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-21T15:35:36.965Z",
-      "in_stock": 9,
+      "changed_at": "2026-12-22T19:17:46.750Z",
+      "in_stock": 8,
       "total": 80,
       "items": [
         {
@@ -24503,19 +24537,6 @@
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-rainbow-ti-chaos-seigaiha",
           "maker": "magnus-pens",
           "qty": 23,
-          "qty_variants": 1
-        },
-        {
-          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™ – G2 Full Size",
-          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-odins-eye-damasteel-w-chaos-seigaiha",
-          "price": {
-            "amount": 2775,
-            "currency": "USD"
-          },
-          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™",
-          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-odins-eye-damasteel-w-chaos-seigaiha",
-          "maker": "nottingham-tactical",
-          "qty": 1,
           "qty_variants": 1
         }
       ]
@@ -26554,6 +26575,100 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-grimsmo-68915926368344-20261222T191547",
+      "type": "new",
+      "maker_slug": "grimsmo",
+      "watch_id": "grimsmo",
+      "product_name": "Saga #8483",
+      "product_url": "https://grimsmoknives.com/products/saga-8483",
+      "detected_at": "2026-12-22T19:15:47.207Z",
+      "price": {
+        "amount": 400,
+        "currency": "USD"
+      },
+      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
+      "product": "Saga #8483"
+    },
+    {
+      "id": "new-grimsmo-68915928694872-20261222T191547",
+      "type": "new",
+      "maker_slug": "grimsmo",
+      "watch_id": "grimsmo",
+      "product_name": "Saga #8504",
+      "product_url": "https://grimsmoknives.com/products/saga-8504",
+      "detected_at": "2026-12-22T19:15:47.207Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
+      "product": "Saga #8504"
+    },
+    {
+      "id": "new-grimsmo-68915934462040-20261222T191547",
+      "type": "new",
+      "maker_slug": "grimsmo",
+      "watch_id": "grimsmo",
+      "product_name": "Saga #8498",
+      "product_url": "https://grimsmoknives.com/products/saga-8498",
+      "detected_at": "2026-12-22T19:15:47.207Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
+      "product": "Saga #8498"
+    },
+    {
+      "id": "new-grimsmo-68915936133208-20261222T191547",
+      "type": "new",
+      "maker_slug": "grimsmo",
+      "watch_id": "grimsmo",
+      "product_name": "Saga #8487",
+      "product_url": "https://grimsmoknives.com/products/saga-8487",
+      "detected_at": "2026-12-22T19:15:47.207Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
+      "product": "Saga #8487"
+    },
+    {
+      "id": "soldout-urbanedc-44211425280093-20261222T191725",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™ – G2 Full Size",
+      "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-odins-eye-damasteel-w-chaos-seigaiha",
+      "detected_at": "2026-12-22T19:17:25.308Z",
+      "price": {
+        "amount": 2775,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Odin's Eye Damasteel w/ Chaos Seigaiha™",
+      "in_stock_since": "2026-12-14T23:02:07.536Z",
+      "sold_out_in_ms": 677717772
+    },
+    {
+      "id": "soldout-penchetta-52612319183137-20261222T191725",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "big-idea-design",
+      "watch_id": "penchetta",
+      "product_name": "*Consignment* Big Design Ti Arto EDC Adjustable Pen",
+      "product_url": "https://www.penchetta.com/products/consignment-big-design-ti-arto-edc-adjustable-pen",
+      "detected_at": "2026-12-22T19:17:25.027Z",
+      "price": {
+        "amount": 99.99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.penchetta.com/collections/writing-all",
+      "product": "*Consignment* Big Design Ti Arto EDC Adjustable Pen"
+    },
     {
       "id": "soldout-dlttrading-133210-20261222T180208",
       "type": "sold_out",
