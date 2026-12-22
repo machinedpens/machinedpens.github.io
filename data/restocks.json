@@ -7282,7 +7282,7 @@
           },
           "product": "Ti Mini Pen & Brass / Copper Mini Pen",
           "product_url": "https://bigidesign.com/products/ti-mini-pen",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 5
@@ -18239,9 +18239,7 @@
           },
           "product": "Big Idea Design Sancho Pen - KNAFS Collab - Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-sancho-pen-knafs-collab-titanium-623",
-          "maker": "big-idea-design",
-          "qty": 5,
-          "qty_variants": 1
+          "maker": "big-idea-design"
         },
         {
           "name": "Big Idea Design Slim Click Pen - Machined Raw Titanium",
@@ -18502,9 +18500,7 @@
           },
           "product": "Fellhoelter G2 TiBolt Pen - Stonewash Twist Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tibolt-pen-stonewash-twist-titanium-1030",
-          "maker": "fellhoelter",
-          "qty": 4,
-          "qty_variants": 1
+          "maker": "fellhoelter"
         },
         {
           "name": "Fellhoelter G2 TiBolt Pen - Warthog Engraved Titanium",
@@ -26506,6 +26502,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-modern-fuel-56178551587107-20261222T010036",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Fountain Pen, Polymer and Titanium – Frosted Polycarbonate",
+      "product_url": "https://modernfuel.com/products/polymer-titanium-fountain-pen",
+      "detected_at": "2026-12-22T01:00:36.034Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Fountain Pen, Polymer and Titanium"
+    },
     {
       "id": "soldout-monkey-edge-58956-20261222T000147",
       "type": "sold_out",
