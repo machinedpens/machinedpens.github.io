@@ -4502,8 +4502,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-22T14:17:43.066Z",
-      "in_stock": 39,
+      "changed_at": "2026-12-22T15:47:45.292Z",
+      "in_stock": 38,
       "total": 595,
       "items": [
         {
@@ -4613,16 +4613,6 @@
           },
           "product": "PL-720-W: Bolty \"Box\"",
           "product_url": "https://magnuspens.com/products/pl-7185-l-bolty-box"
-        },
-        {
-          "name": "PL-720-Y: Clickshift™ \"Extreme Hedgehog\"",
-          "url": "https://magnuspens.com/products/pl-720-y-clickshift™-extreme-hedgehog",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-720-Y: Clickshift™ \"Extreme Hedgehog\"",
-          "product_url": "https://magnuspens.com/products/pl-720-y-clickshift™-extreme-hedgehog"
         },
         {
           "name": "PL-721-Y: Clickshift™ \"Hybrid Crystal\"",
@@ -26534,6 +26524,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72504701518077-20261222T154540",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-720-Y: Clickshift™ \"Extreme Hedgehog\"",
+      "product_url": "https://magnuspens.com/products/pl-720-y-clickshift™-extreme-hedgehog",
+      "detected_at": "2026-12-22T15:45:40.804Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-720-Y: Clickshift™ \"Extreme Hedgehog\"",
+      "in_stock_since": "2026-12-22T03:42:45.000Z",
+      "sold_out_in_ms": 43375804
+    },
     {
       "id": "soldout-magnus-pens-72505201262845-20261222T141541",
       "type": "sold_out",
