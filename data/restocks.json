@@ -9219,7 +9219,7 @@
           },
           "product": "Squire Classic Pen",
           "product_url": "https://baronfig.com/products/squire",
-          "qty": 233,
+          "qty": 232,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 4
@@ -9380,7 +9380,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-22T19:17:46.750Z",
+      "changed_at": "2026-12-22T20:18:09.922Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9528,7 +9528,7 @@
           "name": "Pocket Pen - Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-steel",
           "price": {
-            "amount": 150,
+            "amount": 151,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Steel",
@@ -18065,8 +18065,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-22T18:03:06.291Z",
-      "in_stock": 280,
+      "changed_at": "2026-12-22T20:18:09.922Z",
+      "in_stock": 281,
       "total": 522,
       "items": [
         {
@@ -20472,6 +20472,20 @@
           "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-bronze-hardware",
           "maker": null,
           "brand": "Spartan Blades"
+        },
+        {
+          "name": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware",
+          "url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-ti-damascus-hardware",
+          "price": {
+            "amount": 565,
+            "currency": "USD"
+          },
+          "product": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware",
+          "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-ti-damascus-hardware",
+          "maker": null,
+          "brand": "Spartan Blades",
+          "qty": 1,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn  - Bolt Action Mini - Bronze - Damascus Bolt",
@@ -26563,6 +26577,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-dlttrading-133210-20261222T201708",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Spartan Blades",
+      "watch_id": "dlttrading",
+      "product_name": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware",
+      "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-ti-damascus-hardware",
+      "detected_at": "2026-12-22T20:17:08.780Z",
+      "price": {
+        "amount": 565,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware"
+    },
     {
       "id": "soldout-inventery-48614093848748-20261222T200036",
       "type": "sold_out",
