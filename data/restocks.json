@@ -9354,7 +9354,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-22T20:18:09.922Z",
+      "changed_at": "2026-12-22T22:18:11.936Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9502,7 +9502,7 @@
           "name": "Pocket Pen - Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-steel",
           "price": {
-            "amount": 151,
+            "amount": 150,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Steel",
@@ -24701,7 +24701,9 @@
           "product": "Heretic Knives Modular Pen Thoth Titanium Copper Barrel",
           "product_url": "https://pvk.com/heretic-knives-modular-pen-thoth-titanium-copper-b-p/ht-h038-ticu.htm",
           "maker": null,
-          "brand": "Heretic Knives"
+          "brand": "Heretic Knives",
+          "qty": 21,
+          "qty_variants": 1
         },
         {
           "name": "Heretic Knives Modular Thoth Pen Titanium Aluminum Barrel",
@@ -25767,7 +25769,9 @@
           "product": "TPX22 Titanium Tactical Pen",
           "product_url": "https://pvk.com/tpx22-titanium-tactical-pen-p/ma-tpx22.htm",
           "maker": null,
-          "brand": "MecArmy Gear"
+          "brand": "MecArmy Gear",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "TPX33 Titanium Tactical Pen",
@@ -25779,7 +25783,9 @@
           "product": "TPX33 Titanium Tactical Pen",
           "product_url": "https://pvk.com/tpx33-titanium-tactical-pen-p/ma-tpx33.htm",
           "maker": null,
-          "brand": "MecArmy Gear"
+          "brand": "MecArmy Gear",
+          "qty": 10,
+          "qty_variants": 1
         }
       ]
     },
