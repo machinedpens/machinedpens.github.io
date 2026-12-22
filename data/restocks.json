@@ -10926,8 +10926,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-22T00:03:04.228Z",
-      "in_stock": 205,
+      "changed_at": "2026-12-22T21:03:10.987Z",
+      "in_stock": 206,
       "total": 213,
       "items": [
         {
@@ -13283,6 +13283,19 @@
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-polished-monkey-edge-frag-pattern-single-lock/",
           "maker": "nottingham-tactical",
           "qty": 4,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock",
+          "url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-reverse-milled-monkey-edge-frag-pattern-single-lock/",
+          "price": {
+            "amount": 1110,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock",
+          "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-reverse-milled-monkey-edge-frag-pattern-single-lock/",
+          "maker": "nottingham-tactical",
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -26577,6 +26590,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-monkey-edge-58956-20261222T210153",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "monkey-edge",
+      "product_name": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock",
+      "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-reverse-milled-monkey-edge-frag-pattern-single-lock/",
+      "detected_at": "2026-12-22T21:01:53.145Z",
+      "price": {
+        "amount": 1110,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock"
+    },
     {
       "id": "restock-dlttrading-133210-20261222T201708",
       "type": "restock",
