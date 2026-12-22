@@ -5037,7 +5037,7 @@
           },
           "product": "COMPAKT.002 ballpoint pen",
           "product_url": "https://everydaykaras.com/products/dafsde2-938dn",
-          "qty": 24,
+          "qty": 25,
           "qty_variants": 1
         },
         {
@@ -6425,8 +6425,8 @@
       "baselined_at": "2026-12-12T06:48:59.579Z",
       "short": "GRI",
       "short_label": "GRI",
-      "changed_at": "2026-12-22T19:17:46.750Z",
-      "in_stock": 4,
+      "changed_at": "2026-12-22T22:02:53.972Z",
+      "in_stock": 3,
       "total": 9,
       "items": [
         {
@@ -6438,18 +6438,6 @@
           },
           "product": "Saga #8483",
           "product_url": "https://grimsmoknives.com/products/saga-8483",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Saga #8487",
-          "url": "https://grimsmoknives.com/products/saga-8487",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Saga #8487",
-          "product_url": "https://grimsmoknives.com/products/saga-8487",
           "qty": 1,
           "qty_variants": 1
         },
@@ -24657,7 +24645,9 @@
           "product": "CRKT Techliner Magnetic Pen Aluminum - Blue",
           "product_url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond2.htm",
           "maker": null,
-          "brand": "CRKT"
+          "brand": "CRKT",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "CRKT Techliner Magnetic Pen Aluminum Fisher Space Pen",
@@ -24669,7 +24659,9 @@
           "product": "CRKT Techliner Magnetic Pen Aluminum Fisher Space Pen",
           "product_url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond.htm",
           "maker": null,
-          "brand": "CRKT"
+          "brand": "CRKT",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "CRKT/Williams Tactical Defense Pen TPENWK, Black Aluminum Pen",
@@ -24721,7 +24713,9 @@
           "product": "Heretic Knives Modular Thoth Pen Titanium Aluminum Barrel",
           "product_url": "https://pvk.com/heretic-knives-tool-kit-green-stainless-with-dee-p/ht-h038-tial.htm",
           "maker": null,
-          "brand": "Heretic Knives"
+          "brand": "Heretic Knives",
+          "qty": 4,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs Full Size FU Flipper Univeral Pen Ring Grip Timascus, Timascus Flipper",
@@ -25108,7 +25102,9 @@
           "product": "Microtech Siphon II Pen 401-SS-GY Stainless Steel Gray, Silver Hardware",
           "product_url": "https://pvk.com/microtech-siphon-ii-gray-w-silver-hardware-p/cmt-401-ss-gy.htm",
           "maker": null,
-          "brand": "Microtech"
+          "brand": "Microtech",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Microtech Siphon II Pen 401-SS-LGSW Stainless Steel Lime Green , Stonewashed Internals & Hardware",
@@ -26562,6 +26558,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-grimsmo-68915936133208-20261222T220052",
+      "type": "sold_out",
+      "maker_slug": "grimsmo",
+      "watch_id": "grimsmo",
+      "product_name": "Saga #8487",
+      "product_url": "https://grimsmoknives.com/products/saga-8487",
+      "detected_at": "2026-12-22T22:00:52.028Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
+      "product": "Saga #8487",
+      "in_stock_since": "2026-12-22T19:06:18.000Z",
+      "sold_out_in_ms": 10474028
+    },
     {
       "id": "restock-monkey-edge-57638-20261222T215554",
       "type": "restock",
