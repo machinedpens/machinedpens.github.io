@@ -4526,8 +4526,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-22T05:03:02.984Z",
-      "in_stock": 42,
+      "changed_at": "2026-12-22T05:47:46.576Z",
+      "in_stock": 41,
       "total": 595,
       "items": [
         {
@@ -4737,16 +4737,6 @@
           },
           "product": "PL-732-Y: Clickshift™ \"Sine Twist R2\"",
           "product_url": "https://magnuspens.com/products/pl-732-y-clickshift™-sine-twist-r2"
-        },
-        {
-          "name": "PL-736-X: Clickshift™ \"Maze\"",
-          "url": "https://magnuspens.com/products/pl-736-x-clickshift™-maze",
-          "price": {
-            "amount": 247,
-            "currency": "USD"
-          },
-          "product": "PL-736-X: Clickshift™ \"Maze\"",
-          "product_url": "https://magnuspens.com/products/pl-736-x-clickshift™-maze"
         },
         {
           "name": "PL-739-W : Clickshift™ \"Shard\"",
@@ -26592,6 +26582,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72350421582077-20261222T054537",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-736-X: Clickshift™ \"Maze\"",
+      "product_url": "https://magnuspens.com/products/pl-736-x-clickshift™-maze",
+      "detected_at": "2026-12-22T05:45:37.270Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-736-X: Clickshift™ \"Maze\"",
+      "in_stock_since": "2026-12-21T04:44:54.000Z",
+      "sold_out_in_ms": 90043270
+    },
     {
       "id": "soldout-magnus-pens-72295797260541-20261222T050045",
       "type": "sold_out",
