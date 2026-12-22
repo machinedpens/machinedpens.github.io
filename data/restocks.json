@@ -7122,8 +7122,8 @@
       "baselined_at": "2026-12-15T01:30:46.588Z",
       "short": "BID",
       "short_label": "BID",
-      "changed_at": "2026-12-22T16:33:14.230Z",
-      "in_stock": 20,
+      "changed_at": "2026-12-22T22:48:06.241Z",
+      "in_stock": 19,
       "total": 27,
       "items": [
         {
@@ -7333,20 +7333,6 @@
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 3
-        },
-        {
-          "name": "Ti Mini Pen & Brass / Copper Mini Pen",
-          "url": "https://bigidesign.com/products/ti-mini-pen",
-          "price": {
-            "amount": 35,
-            "currency": "USD"
-          },
-          "product": "Ti Mini Pen & Brass / Copper Mini Pen",
-          "product_url": "https://bigidesign.com/products/ti-mini-pen",
-          "qty": 1,
-          "qty_variants": 1,
-          "variants_in_stock": 1,
-          "variants_total": 5
         },
         {
           "name": "Ti Ultra Pen",
@@ -26566,6 +26552,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-big-idea-design-p:4466970525750-20261222T224601",
+      "type": "sold_out",
+      "maker_slug": "big-idea-design",
+      "watch_id": "big-idea-design",
+      "product_name": "Ti Mini Pen & Brass / Copper Mini Pen",
+      "product_url": "https://bigidesign.com/products/ti-mini-pen",
+      "detected_at": "2026-12-22T22:46:01.960Z",
+      "price": {
+        "amount": 35,
+        "currency": "USD"
+      },
+      "source_url": "https://bigidesign.com/collections/pens",
+      "product": "Ti Mini Pen & Brass / Copper Mini Pen"
+    },
     {
       "id": "soldout-grimsmo-68915936133208-20261222T220052",
       "type": "sold_out",
