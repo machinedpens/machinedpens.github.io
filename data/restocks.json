@@ -15923,8 +15923,8 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-23T13:33:04.579Z",
-      "in_stock": 79,
+      "changed_at": "2026-12-23T22:03:03.937Z",
+      "in_stock": 78,
       "total": 180,
       "items": [
         {
@@ -16770,19 +16770,6 @@
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v1/",
           "maker": "sergey-rogovets",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Sergey Rogovets Bolt Action Pen Damasteel V2",
-          "url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v2/",
-          "price": {
-            "amount": 900,
-            "currency": "USD"
-          },
-          "product": "Sergey Rogovets Bolt Action Pen Damasteel V2",
-          "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v2/",
-          "maker": "sergey-rogovets",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -17983,8 +17970,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-22T20:18:09.922Z",
-      "in_stock": 281,
+      "changed_at": "2026-12-23T22:03:03.937Z",
+      "in_stock": 279,
       "total": 522,
       "items": [
         {
@@ -19103,19 +19090,6 @@
           "qty_variants": 1
         },
         {
-          "name": "Maverick Customs FU Pen - Antique Brass #16",
-          "url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-16-616",
-          "price": {
-            "amount": 125,
-            "currency": "USD"
-          },
-          "product": "Maverick Customs FU Pen - Antique Brass #16",
-          "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-16-616",
-          "maker": "maverick-customs",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
           "name": "Maverick Customs FU Pen - Antique Brass #17",
           "url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-17-616",
           "price": {
@@ -19657,19 +19631,6 @@
           },
           "product": "Maverick Customs FU Pen - Shipwreck Brass #18",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-shipwreck-brass-18-616",
-          "maker": "maverick-customs",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Maverick Customs FU Pen - Shipwreck Brass #19",
-          "url": "https://www.dlttrading.com/maverick-customs-fu-pen-shipwreck-brass-19-616",
-          "price": {
-            "amount": 125,
-            "currency": "USD"
-          },
-          "product": "Maverick Customs FU Pen - Shipwreck Brass #19",
-          "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-shipwreck-brass-19-616",
           "maker": "maverick-customs",
           "qty": 1,
           "qty_variants": 1
@@ -26591,6 +26552,54 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-dlttrading-177970-20261223T220210",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "maverick-customs",
+      "watch_id": "dlttrading",
+      "product_name": "Maverick Customs FU Pen - Shipwreck Brass #19",
+      "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-shipwreck-brass-19-616",
+      "detected_at": "2026-12-23T22:02:10.200Z",
+      "price": {
+        "amount": 125,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Maverick Customs FU Pen - Shipwreck Brass #19"
+    },
+    {
+      "id": "soldout-dlttrading-177967-20261223T220210",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "maverick-customs",
+      "watch_id": "dlttrading",
+      "product_name": "Maverick Customs FU Pen - Antique Brass #16",
+      "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-16-616",
+      "detected_at": "2026-12-23T22:02:10.200Z",
+      "price": {
+        "amount": 125,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Maverick Customs FU Pen - Antique Brass #16"
+    },
+    {
+      "id": "soldout-edclifestyle-13396-20261223T220209",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "sergey-rogovets",
+      "watch_id": "edclifestyle",
+      "product_name": "Sergey Rogovets Bolt Action Pen Damasteel V2",
+      "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v2/",
+      "detected_at": "2026-12-23T22:02:09.077Z",
+      "price": {
+        "amount": 900,
+        "currency": "USD"
+      },
+      "source_url": "https://www.edclifestyle.com/edc-gear/",
+      "product": "Sergey Rogovets Bolt Action Pen Damasteel V2"
+    },
     {
       "id": "soldout-penchetta-54594630025505-20261223T213230",
       "type": "sold_out",
