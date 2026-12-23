@@ -1358,7 +1358,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-titanium",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7110,8 +7110,8 @@
       "baselined_at": "2026-12-15T01:30:46.588Z",
       "short": "BID",
       "short_label": "BID",
-      "changed_at": "2026-12-22T22:48:06.241Z",
-      "in_stock": 19,
+      "changed_at": "2026-12-23T03:47:45.756Z",
+      "in_stock": 18,
       "total": 27,
       "items": [
         {
@@ -7123,7 +7123,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 132,
+          "qty": 131,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -7295,20 +7295,6 @@
           "variants_total": 6
         },
         {
-          "name": "The Lil Sancho Bolt Action Pen",
-          "url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
-          "price": {
-            "amount": 100,
-            "currency": "USD"
-          },
-          "product": "The Lil Sancho Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
-          "qty": 1,
-          "qty_variants": 1,
-          "variants_in_stock": 1,
-          "variants_total": 5
-        },
-        {
           "name": "Ti Arto EDC : The Ultimate Refill Friendly Everyday Carry Pen",
           "url": "https://bigidesign.com/products/ti-arto-edc-pen",
           "price": {
@@ -7345,7 +7331,7 @@
           },
           "product": "USA Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "qty": 44,
+          "qty": 43,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -7359,7 +7345,7 @@
           },
           "product": "USA Bronze Pocket Pro",
           "product_url": "https://bigidesign.com/products/usa-bronze-pocket-pro",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -7373,7 +7359,7 @@
           },
           "product": "USA Ti Pocket Pro",
           "product_url": "https://bigidesign.com/products/usa-bronze-pocket-pro-copy",
-          "qty": 21,
+          "qty": 20,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -26675,6 +26661,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-big-idea-design-p:10389761753402-20261223T034550",
+      "type": "sold_out",
+      "maker_slug": "big-idea-design",
+      "watch_id": "big-idea-design",
+      "product_name": "The Lil Sancho Bolt Action Pen",
+      "product_url": "https://bigidesign.com/products/the-lil-sancho-bolt-action-pen",
+      "detected_at": "2026-12-23T03:45:50.834Z",
+      "price": {
+        "amount": 100,
+        "currency": "USD"
+      },
+      "source_url": "https://bigidesign.com/collections/pens",
+      "product": "The Lil Sancho Bolt Action Pen",
+      "in_stock_since": "2026-12-21T20:27:46.112Z",
+      "sold_out_in_ms": 112684722
+    },
     {
       "id": "soldout-monkey-edge-49316-20261223T014646",
       "type": "sold_out",
