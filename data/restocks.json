@@ -3226,7 +3226,7 @@
           },
           "product": "Machine Era Pen | Stainless Steel",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -15917,8 +15917,8 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-17T16:47:33.756Z",
-      "in_stock": 80,
+      "changed_at": "2026-12-23T13:33:04.579Z",
+      "in_stock": 79,
       "total": 180,
       "items": [
         {
@@ -16294,19 +16294,6 @@
           },
           "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Deluxe",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe/",
-          "maker": "fellhoelter",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Deluxe Grooved Cap",
-          "url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe-grooved-cap/",
-          "price": {
-            "amount": 250,
-            "currency": "USD"
-          },
-          "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Deluxe Grooved Cap",
-          "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe-grooved-cap/",
           "maker": "fellhoelter",
           "qty": 1,
           "qty_variants": 1
@@ -26624,6 +26611,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-edclifestyle-9669-20261223T133205",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "edclifestyle",
+      "product_name": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Deluxe Grooved Cap",
+      "product_url": "https://www.edclifestyle.com/fellhoelter-tickler-titanium-clicker-pen-4-6-deluxe-grooved-cap/",
+      "detected_at": "2026-12-23T13:32:05.916Z",
+      "price": {
+        "amount": 250,
+        "currency": "USD"
+      },
+      "source_url": "https://www.edclifestyle.com/edc-gear/",
+      "product": "Fellhoelter TiCkler Titanium Clicker Pen 4.6\" - Deluxe Grooved Cap"
+    },
     {
       "id": "soldout-grimsmo-68915926368344-20261223T123048",
       "type": "sold_out",
