@@ -15,7 +15,16 @@ import {
   resolveTier
 } from "./index.js";
 
-const GITHUB_API = "https://api.github.com/repos/machinedpens/machinedpens.github.io/actions/runs?per_page=100";
+const GITHUB_WORKFLOWS_BASE = "https://api.github.com/repos/machinedpens/machinedpens.github.io/actions/workflows";
+
+const GITHUB_HEALTH_WORKFLOWS = [
+  { key: "restocks_check", ref: "restocks.yml", fragment: "restocks" },
+  { key: "cart_stock_counts", ref: "cart-qty-3h.yml", fragment: "cart" },
+  { key: "drops_scan", ref: "drops-scan.yml", fragment: "drop" },
+  { key: "build_maker_pages", ref: "build-maker-pages.yml", fragment: "maker" },
+  { key: "pages_build_deployment", ref: "423143173", fragment: "pages" },
+];
+
 const GOATCOUNTER_BASE = "https://machinedpens.goatcounter.com/api/v0";
 
 function json(data, status = 200, extraHeaders = {}) {
@@ -47,9 +56,9 @@ function corsHeaders(request, env) {
   };
 }
 
-async function fetchGitHubRuns() {
+async function fetchWorkflowRuns(workflowRef, perPage = 5) {
   try {
-    const resp = await fetch(GITHUB_API, {
+    const resp = await fetch(`${GITHUB_WORKFLOWS_BASE}/${encodeURIComponent(workflowRef)}/runs?per_page=${perPage}`, {
       headers: { "User-Agent": "machinedpens-admin-dashboard" }
     });
     if (!resp.ok) return null;
@@ -63,14 +72,11 @@ function githubStatus(runs, nameFragment) {
   if (!runs || !Array.isArray(runs.workflow_runs)) {
     return { status: "unknown", detail: "GitHub API unavailable" };
   }
-  const run = runs.workflow_runs.find(r => r.name && r.name.toLowerCase().includes(nameFragment.toLowerCase()));
-  if (!run) return { status: "unknown", detail: "No matching run found" };
-  if (run.status === "completed") {
-    if (run.conclusion === "success") return { status: "ok", detail: "Last run succeeded" };
-    if (run.conclusion === "failure" || run.conclusion === "cancelled") return { status: "problem", detail: `Last run ${run.conclusion}` };
-    return { status: "unknown", detail: `Last run ${run.conclusion}` };
-  }
-  return { status: "unknown", detail: `Run status: ${run.status}` };
+  const run = runs.workflow_runs.find(r => r.status === "completed");
+  if (!run) return { status: "unknown", detail: "No finished run found" };
+  if (run.conclusion === "success") return { status: "ok", detail: "Last run succeeded" };
+  if (run.conclusion === "failure" || run.conclusion === "cancelled") return { status: "problem", detail: `Last run ${run.conclusion}` };
+  return { status: "unknown", detail: `Last run ${run.conclusion}` };
 }
 
 async function healthFastChecker(env) {
@@ -368,15 +374,17 @@ export async function handleDashboardData(request, env, ctx) {
   const result = { ok: true, tier: "admin", sections: {} };
 
   if (sections.includes("health")) {
-    const runs = await fetchGitHubRuns();
+    const workflowResults = await Promise.all(
+      GITHUB_HEALTH_WORKFLOWS.map(w =>
+        fetchWorkflowRuns(w.ref, 5).then(runs => ({ key: w.key, runs, fragment: w.fragment }))
+      )
+    );
+    const github_actions = {};
+    for (const { key, runs, fragment } of workflowResults) {
+      github_actions[key] = githubStatus(runs, fragment);
+    }
     result.sections.health = {
-      github_actions: {
-        restocks_check: githubStatus(runs, "restocks"),
-        cart_stock_counts: githubStatus(runs, "cart"),
-        drops_scan: githubStatus(runs, "drop"),
-        build_maker_pages: githubStatus(runs, "maker"),
-        pages_build_deployment: githubStatus(runs, "pages")
-      },
+      github_actions,
       fast_checker: await healthFastChecker(env),
       restricted_source: await healthRestrictedSource(env),
       alert_sending: {
