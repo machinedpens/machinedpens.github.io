@@ -23881,8 +23881,8 @@
       "baselined_at": "2026-12-13T04:42:28.700Z",
       "short": "PEN",
       "short_label": "PEN",
-      "changed_at": "2026-12-22T21:33:28.653Z",
-      "in_stock": 40,
+      "changed_at": "2026-12-23T19:32:59.325Z",
+      "in_stock": 39,
       "total": 179,
       "items": [
         {
@@ -24183,17 +24183,6 @@
         },
         {
           "name": "Tactile Turn Bolt Action Pen – Bronze / Short",
-          "url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
-          "price": {
-            "amount": 99,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Pen",
-          "product_url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Bolt Action Pen – Bronze / Standard",
           "url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
           "price": {
             "amount": 99,
@@ -26617,6 +26606,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-penchetta-50896331440417-20261223T193236",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "penchetta",
+      "product_name": "Tactile Turn Bolt Action Pen – Bronze / Standard",
+      "product_url": "https://www.penchetta.com/products/tactile-turn-copper-slim-bolt-action-pen",
+      "detected_at": "2026-12-23T19:32:36.141Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.penchetta.com/collections/writing-all",
+      "product": "Tactile Turn Bolt Action Pen"
+    },
     {
       "id": "new-inventery-49045385117868-20261223T190040",
       "type": "new",
