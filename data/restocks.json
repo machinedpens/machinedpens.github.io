@@ -3251,8 +3251,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-23T10:33:42.720Z",
-      "in_stock": 36,
+      "changed_at": "2026-12-23T11:33:05.019Z",
+      "in_stock": 35,
       "total": 173,
       "items": [
         {
@@ -3460,16 +3460,6 @@
           "url": "https://modernfuel.com/products/money-clip",
           "price": {
             "amount": 39,
-            "currency": "USD"
-          },
-          "product": "Money Clip",
-          "product_url": "https://modernfuel.com/products/money-clip"
-        },
-        {
-          "name": "Money Clip – Titanium",
-          "url": "https://modernfuel.com/products/money-clip",
-          "price": {
-            "amount": 69,
             "currency": "USD"
           },
           "product": "Money Clip",
@@ -26646,6 +26636,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-modern-fuel-56407045701923-20261223T113051",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Money Clip – Titanium",
+      "product_url": "https://modernfuel.com/products/money-clip",
+      "detected_at": "2026-12-23T11:30:51.060Z",
+      "price": {
+        "amount": 69,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Money Clip",
+      "in_stock_since": "2026-12-14T05:51:55.000Z",
+      "sold_out_in_ms": 797936060
+    },
     {
       "id": "soldout-eknives-38196-20261223T063219",
       "type": "sold_out",
