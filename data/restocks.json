@@ -3190,7 +3190,7 @@
           },
           "product": "Field Pen Bolt | Draftsman",
           "product_url": "https://www.machine-era.com/products/field-pen-bolt-draftsman-edition",
-          "qty": 33,
+          "qty": 32,
           "qty_variants": 1
         },
         {
@@ -5083,7 +5083,7 @@
           },
           "product": "COMPAKT.bxx1 limited release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx1-limited-release",
-          "qty": 33,
+          "qty": 31,
           "qty_variants": 1
         },
         {
@@ -5131,7 +5131,7 @@
           },
           "product": "tactical turkey basik.cstm rollerball pen limited edition",
           "product_url": "https://everydaykaras.com/products/tactical-turkey-basik-cstm-rollerball-pen-limited-edition",
-          "qty": 32,
+          "qty": 30,
           "qty_variants": 1
         },
         {
@@ -23881,8 +23881,8 @@
       "baselined_at": "2026-12-13T04:42:28.700Z",
       "short": "PEN",
       "short_label": "PEN",
-      "changed_at": "2026-12-23T19:32:59.325Z",
-      "in_stock": 39,
+      "changed_at": "2026-12-23T21:32:52.835Z",
+      "in_stock": 38,
       "total": 179,
       "items": [
         {
@@ -23958,21 +23958,6 @@
           "product": "MachineWise ROTA Titanium Ballpoint Pen",
           "product_url": "https://www.penchetta.com/products/machinewise-rota-click-titanium-ballpoint-pen",
           "maker": "machinewise",
-          "qty": 1,
-          "qty_variants": 1,
-          "qty_source": "cart",
-          "qty_at": "2026-12-19T12:53:37.234Z"
-        },
-        {
-          "name": "Magnus ClickShift Titanium \"Small Worm\" Ballpoint Pen",
-          "url": "https://www.penchetta.com/products/magnus-clickshift-titanium-small-worm-ballpoint-pen",
-          "price": {
-            "amount": 349,
-            "currency": "USD"
-          },
-          "product": "Magnus ClickShift Titanium \"Small Worm\" Ballpoint Pen",
-          "product_url": "https://www.penchetta.com/products/magnus-clickshift-titanium-small-worm-ballpoint-pen",
-          "maker": "magnus-pens",
           "qty": 1,
           "qty_variants": 1,
           "qty_source": "cart",
@@ -26606,6 +26591,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-penchetta-54594630025505-20261223T213230",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "magnus-pens",
+      "watch_id": "penchetta",
+      "product_name": "Magnus ClickShift Titanium \"Small Worm\" Ballpoint Pen",
+      "product_url": "https://www.penchetta.com/products/magnus-clickshift-titanium-small-worm-ballpoint-pen",
+      "detected_at": "2026-12-23T21:32:30.024Z",
+      "price": {
+        "amount": 349,
+        "currency": "USD"
+      },
+      "source_url": "https://www.penchetta.com/collections/writing-all",
+      "product": "Magnus ClickShift Titanium \"Small Worm\" Ballpoint Pen"
+    },
     {
       "id": "soldout-penchetta-50896331440417-20261223T193236",
       "type": "sold_out",
