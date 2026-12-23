@@ -7345,7 +7345,7 @@
           },
           "product": "USA Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "qty": 46,
+          "qty": 45,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -7359,7 +7359,7 @@
           },
           "product": "USA Bronze Pocket Pro",
           "product_url": "https://bigidesign.com/products/usa-bronze-pocket-pro",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -10874,8 +10874,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-22T21:57:09.205Z",
-      "in_stock": 207,
+      "changed_at": "2026-12-23T01:48:08.893Z",
+      "in_stock": 206,
       "total": 214,
       "items": [
         {
@@ -11539,19 +11539,6 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-anarchy-kw0257/",
           "maker": "fellhoelter",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon",
-          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-baby-dragon/",
-          "price": {
-            "amount": 250,
-            "currency": "USD"
-          },
-          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon",
-          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-baby-dragon/",
-          "maker": "fellhoelter",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -26688,6 +26675,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-monkey-edge-49316-20261223T014646",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon",
+      "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-baby-dragon/",
+      "detected_at": "2026-12-23T01:46:46.529Z",
+      "price": {
+        "amount": 250,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Baby Dragon"
+    },
     {
       "id": "restock-eknives-40626-20261223T004658",
       "type": "restock",
