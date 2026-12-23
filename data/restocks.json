@@ -5620,7 +5620,7 @@
           },
           "product": "Alpha pen special edition",
           "product_url": "https://darksucks.com/products/makers-choice-alpha-pens",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 1
         },
         {
@@ -6425,8 +6425,8 @@
       "baselined_at": "2026-12-12T06:48:59.579Z",
       "short": "GRI",
       "short_label": "GRI",
-      "changed_at": "2026-12-22T22:02:53.972Z",
-      "in_stock": 3,
+      "changed_at": "2026-12-23T00:33:03.470Z",
+      "in_stock": 2,
       "total": 9,
       "items": [
         {
@@ -6438,18 +6438,6 @@
           },
           "product": "Saga #8483",
           "product_url": "https://grimsmoknives.com/products/saga-8483",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Saga #8498",
-          "url": "https://grimsmoknives.com/products/saga-8498",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Saga #8498",
-          "product_url": "https://grimsmoknives.com/products/saga-8498",
           "qty": 1,
           "qty_variants": 1
         },
@@ -13255,7 +13243,7 @@
           "product": "Nottingham Tactical Pen: Standard - Zirconium Polished - Monkey Edge FRAG Pattern - Single Lock",
           "product_url": "https://monkeyedge.com/nottingham-tactical-pen-standard-zirconium-polished-monkey-edge-frag-pattern-single-lock/",
           "maker": "nottingham-tactical",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -14981,7 +14969,7 @@
           "product_url": "https://ncblade.com/products/heretic-knives-maverick-customs-scribe-flipper-green-w-black-splatter-pen-h083-grn-blksp",
           "maker": null,
           "brand": "Heretic Knives",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -24552,9 +24540,9 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-23T00:18:07.013Z",
-      "in_stock": 97,
-      "total": 98,
+      "changed_at": "2026-12-23T00:33:03.470Z",
+      "in_stock": 98,
+      "total": 99,
       "items": [
         {
           "name": "Blackside Customs Pen - Aircraft Aluminum, Black , Ti Clip",
@@ -24698,6 +24686,20 @@
           },
           "product": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Ball Glass Breaker",
           "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker/",
+          "maker": null,
+          "brand": "Demko Knives",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Spike Glass Breaker",
+          "url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Spike Glass Breaker",
+          "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker/",
           "maker": null,
           "brand": "Demko Knives",
           "qty": 3,
@@ -26620,6 +26622,40 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-pvk-42321-20261223T003249",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "pvk",
+      "product_name": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Spike Glass Breaker",
+      "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker/",
+      "detected_at": "2026-12-23T00:32:49.113Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://pvk.com/custom-pens-s/728.htm",
+      "product": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Spike Glass Breaker"
+    },
+    {
+      "id": "soldout-grimsmo-68915934462040-20261223T003053",
+      "type": "sold_out",
+      "maker_slug": "grimsmo",
+      "watch_id": "grimsmo",
+      "product_name": "Saga #8498",
+      "product_url": "https://grimsmoknives.com/products/saga-8498",
+      "detected_at": "2026-12-23T00:30:53.510Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
+      "product": "Saga #8498",
+      "in_stock_since": "2026-12-22T19:06:04.000Z",
+      "sold_out_in_ms": 19489510
+    },
     {
       "id": "new-pvk-42323-20261223T001754",
       "type": "new",
