@@ -1321,8 +1321,8 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS Fusion",
-      "changed_at": "2026-12-22T21:57:09.205Z",
-      "in_stock": 5,
+      "changed_at": "2026-12-23T18:17:55.724Z",
+      "in_stock": 6,
       "total": 34,
       "items": [
         {
@@ -1371,6 +1371,18 @@
           "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
           "qty": 4,
+          "qty_variants": 1
+        },
+        {
+          "name": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
+          "url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
+          "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -10413,7 +10425,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-23T14:18:02.747Z",
+      "changed_at": "2026-12-23T18:17:55.724Z",
       "in_stock": 13,
       "total": 19,
       "items": [
@@ -10421,7 +10433,7 @@
           "name": "Ixion Pocket Aluminium",
           "url": "https://www.namisu.com/products/ixion-pocket-aluminium",
           "price": {
-            "amount": 39,
+            "amount": 40,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Aluminium",
@@ -10433,7 +10445,7 @@
           "name": "Ixion Pocket Aluminium Ballpoint",
           "url": "https://www.namisu.com/products/ixion-pocket-aluminium-ballpoint",
           "price": {
-            "amount": 39,
+            "amount": 40,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Aluminium Ballpoint",
@@ -10469,7 +10481,7 @@
           "name": "N2 Al & Steel",
           "url": "https://www.namisu.com/products/n2-al-steel",
           "price": {
-            "amount": 65,
+            "amount": 66,
             "currency": "GBP"
           },
           "product": "N2 Al & Steel",
@@ -26565,6 +26577,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-billetspin-fusion-6a7c718286596b540366fb22-20261223T181530",
+      "type": "restock",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
+      "detected_at": "2026-12-23T18:15:30.539Z",
+      "price": {
+        "amount": 170,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip"
+    },
     {
       "id": "soldout-magnus-pens-72504513855741-20261223T174540",
       "type": "sold_out",

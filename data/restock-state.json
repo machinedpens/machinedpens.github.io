@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-23T03:45:26.504Z",
+      "checked_at": "2026-12-23T18:15:30.539Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -336,15 +336,18 @@
         "6a7c718286596b540366fb22": {
           "name": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
           "url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
-          "available": false,
+          "available": true,
           "price": {
             "amount": 170,
             "currency": "USD"
           },
           "product": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
           "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
+          "qty": 3,
+          "qty_variants": 1,
           "first_seen": "2026-12-09T21:44:22.519Z",
-          "baseline": true
+          "baseline": true,
+          "in_stock_since": "2026-12-23T18:15:30.539Z"
         },
         "6a72067e936363599160a365": {
           "name": "BilletSPIN Fusion - Pilot G2 Zirc/Brass Stepped Nose",
@@ -12255,8 +12258,8 @@
           "product": "Bankers \"Illuminated\" Dragonskin Bolt",
           "product_url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
           "listed_at": "2026-11-19T07:23:56-07:00",
-          "qty_checked_at": "2026-12-23T17:47:48.556Z",
-          "qty_ok_at": "2026-12-23T17:47:48.556Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 6,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -12273,8 +12276,8 @@
           "product": "Bankers \"Illuminated\" Dragonskin Bolt",
           "product_url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
           "listed_at": "2026-11-19T07:23:56-07:00",
-          "qty_checked_at": "2026-12-23T17:47:48.556Z",
-          "qty_ok_at": "2026-12-23T17:47:48.556Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -13331,8 +13334,8 @@
           "product": "Blue Bolt Pen",
           "product_url": "https://karaskustoms.com/products/blue-bolt-pen",
           "listed_at": "2026-10-09T14:53:48-07:00",
-          "qty_checked_at": "2026-12-23T17:47:48.556Z",
-          "qty_ok_at": "2026-12-23T17:47:48.556Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -13503,8 +13506,8 @@
           "product": "Blue Bolt Pen",
           "product_url": "https://karaskustoms.com/products/blue-bolt-pen",
           "listed_at": "2026-10-09T14:53:48-07:00",
-          "qty_checked_at": "2026-12-23T17:47:48.556Z",
-          "qty_ok_at": "2026-12-23T17:47:48.556Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -13521,8 +13524,8 @@
           "product": "Blue Bolt Pen",
           "product_url": "https://karaskustoms.com/products/blue-bolt-pen",
           "listed_at": "2026-10-09T14:53:48-07:00",
-          "qty_checked_at": "2026-12-23T17:47:48.556Z",
-          "qty_ok_at": "2026-12-23T17:47:48.556Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -15588,8 +15591,8 @@
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
           "listed_at": "2026-04-30T21:02:36-05:00",
-          "qty_checked_at": "2026-12-23T16:47:37.538Z",
-          "qty_ok_at": "2026-12-23T16:47:37.538Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
@@ -15646,8 +15649,8 @@
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
           "listed_at": "2026-04-30T21:02:36-05:00",
-          "qty_checked_at": "2026-12-23T16:47:37.538Z",
-          "qty_ok_at": "2026-12-23T16:47:37.538Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
@@ -15676,8 +15679,8 @@
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
           "listed_at": "2026-04-30T21:02:36-05:00",
-          "qty_checked_at": "2026-12-23T16:47:37.538Z",
-          "qty_ok_at": "2026-12-23T16:47:37.538Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
@@ -15692,8 +15695,8 @@
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
           "listed_at": "2026-04-30T21:02:36-05:00",
-          "qty_checked_at": "2026-12-23T16:47:37.538Z",
-          "qty_ok_at": "2026-12-23T16:47:37.538Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
@@ -15708,8 +15711,8 @@
           "product": "The Fountain Pen",
           "product_url": "https://modernfuel.com/products/the-fountain-pen",
           "listed_at": "2026-04-30T21:02:36-05:00",
-          "qty_checked_at": "2026-12-23T16:47:37.538Z",
-          "qty_ok_at": "2026-12-23T16:47:37.538Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
@@ -15738,8 +15741,8 @@
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
           "listed_at": "2026-01-23T00:01:38-06:00",
-          "qty_checked_at": "2026-12-23T16:47:37.538Z",
-          "qty_ok_at": "2026-12-23T16:47:37.538Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
@@ -15754,8 +15757,8 @@
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
           "listed_at": "2026-01-23T00:01:38-06:00",
-          "qty_checked_at": "2026-12-23T16:47:37.538Z",
-          "qty_ok_at": "2026-12-23T16:47:37.538Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
@@ -15770,8 +15773,8 @@
           "product": "Aluminum Modern Fuel Fountain Pen Anodized Color Edition",
           "product_url": "https://modernfuel.com/products/aluminum-modern-fuel-fountain-pen-anodized-color-edition",
           "listed_at": "2026-01-23T00:01:38-06:00",
-          "qty_checked_at": "2026-12-23T16:47:37.538Z",
-          "qty_ok_at": "2026-12-23T16:47:37.538Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true
         },
@@ -28303,8 +28306,8 @@
           "product": "PL-743-W :  Clickshift™ \"Double Hex\"",
           "product_url": "https://magnuspens.com/products/pl-743-w-clickshift™-double-hex",
           "listed_at": "2026-12-13T07:29:13+13:00",
-          "qty_checked_at": "2026-12-23T12:47:36.220Z",
-          "qty_ok_at": "2026-12-23T12:47:36.220Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "first_seen": "2026-12-12T18:30:30.068Z",
           "in_stock_since": "2026-12-12T18:29:13.000Z"
         },
@@ -28319,8 +28322,8 @@
           "product": "PL-762-X: Clickshift™ \"Suppressor\"",
           "product_url": "https://magnuspens.com/products/pl-762-x-clickshift™-suppressor",
           "listed_at": "2026-12-13T07:29:11+13:00",
-          "qty_checked_at": "2026-12-23T13:17:36.177Z",
-          "qty_ok_at": "2026-12-23T13:17:36.177Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "first_seen": "2026-12-12T18:30:30.068Z",
           "in_stock_since": "2026-12-12T18:29:11.000Z"
         },
@@ -29098,8 +29101,8 @@
           "product": "Caped Crusader basik.003 Cerakote Limited Edition",
           "product_url": "https://everydaykaras.com/products/caped-crusader-basik-003-cerakote-release",
           "listed_at": "2026-10-31T11:48:09-07:00",
-          "qty_checked_at": "2026-12-23T16:33:23.930Z",
-          "qty_ok_at": "2026-12-23T16:33:23.930Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 5,
           "qty_variants": 1,
           "first_seen": "2026-12-12T03:56:41.454Z",
@@ -29243,8 +29246,8 @@
           "product": "Festive Fuchsia basik.009 Cerakote release",
           "product_url": "https://everydaykaras.com/products/festive-fuchsia-basik-009-cerakote-release",
           "listed_at": "2026-12-14T12:48:30-07:00",
-          "qty_checked_at": "2026-12-23T17:47:48.556Z",
-          "qty_ok_at": "2026-12-23T17:47:48.556Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-14T20:00:38.767Z",
@@ -30242,14 +30245,14 @@
     },
     "autmog": {
       "baselined_at": "2026-12-12T03:56:41.867Z",
-      "checked_at": "2026-12-23T17:15:44.094Z",
+      "checked_at": "2026-12-23T18:15:41.801Z",
       "products": {
         "68584882831547": {
           "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
           "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-ohto-pg-m05np-needlepoint-refill",
           "available": false,
           "price": {
-            "amount": 218,
+            "amount": 219,
             "currency": "CAD"
           },
           "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
@@ -30305,7 +30308,7 @@
           "url": "https://www.autmog.com/products/48-clipless-click-pen-6al-4v-titanium-round-nose-uni-ball-zento",
           "available": false,
           "price": {
-            "amount": 208,
+            "amount": 209,
             "currency": "CAD"
           },
           "product": "48 Clipless Click Pen - 6Al-4V Titanium - Round Nose - Uni-Ball Zento",
@@ -30389,7 +30392,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-round-nose-grip-lines-pilot-acro-0-5mm",
           "available": false,
           "price": {
-            "amount": 191,
+            "amount": 192,
             "currency": "CAD"
           },
           "product": "38 Clipless Click Pen - 6Al-4V Titanium Round Nose - Grip Lines - Pilot Acro 0.5mm",
@@ -30515,7 +30518,7 @@
           "url": "https://www.autmog.com/products/40-grip-38-mechanism-clipless-click-pen-6061-aluminum-triple-bevel-nose-ohto-ceramic-iso-g2",
           "available": false,
           "price": {
-            "amount": 142,
+            "amount": 143,
             "currency": "CAD"
           },
           "product": "40 Grip - 38 Mechanism Clipless Click Pen - 6061 Aluminum - Triple Bevel Nose - OHTO Ceramic ISO G2",
@@ -30571,7 +30574,7 @@
           "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-recessed-body-step-nose-grip-lines-c63000-bronze-mechanism-pilot-g2",
           "available": false,
           "price": {
-            "amount": 159,
+            "amount": 160,
             "currency": "CAD"
           },
           "product": "38 Clipless Click Pen - 6Al-4V Titanium Recessed Body - Step Nose Grip Lines - C63000 Bronze Mechanism - Pilot G2",
@@ -30711,7 +30714,7 @@
           "url": "https://www.autmog.com/products/45-clipless-click-pen-x-kvr-finishing-6al-4v-titanium-conical-nose-pentel-energel",
           "available": false,
           "price": {
-            "amount": 196,
+            "amount": 197,
             "currency": "CAD"
           },
           "product": "45 Clipless Click Pen x KVR Finishing - 6Al-4V Titanium  - Conical Nose  - Pentel EnerGel",
@@ -30767,7 +30770,7 @@
           "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-round-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 169,
+            "amount": 170,
             "currency": "CAD"
           },
           "product": "40 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pilot G2",
@@ -30823,7 +30826,7 @@
           "url": "https://www.autmog.com/products/40-click-clipped-pen-6al-4v-titanium-round-nose-pentel-energel",
           "available": false,
           "price": {
-            "amount": 159,
+            "amount": 160,
             "currency": "CAD"
           },
           "product": "40 Click Clipped Pen - 6Al-4V Titanium - Round Nose -  Pentel EnerGel",
@@ -31005,7 +31008,7 @@
           "url": "https://www.autmog.com/products/40-clipless-click-pen-x-kvr-finishing-polished-6al-4v-titanium-6061-aluminum-mechanism-step-nose-pentel-energel-needle-nose",
           "available": false,
           "price": {
-            "amount": 159,
+            "amount": 160,
             "currency": "CAD"
           },
           "product": "40 Clipless Click Pen x KVR Finishing Polished - 6Al-4V Titanium - 6061 Aluminum Mechanism - Step Nose - Pentel EnerGel Needle Nose",
@@ -31173,7 +31176,7 @@
           "url": "https://www.autmog.com/products/40-click-pen-6al-4v-titanium-cone-nose-grip-lines-pilot-g2",
           "available": false,
           "price": {
-            "amount": 127,
+            "amount": 128,
             "currency": "CAD"
           },
           "product": "40 Click Pen - 6Al-4V Titanium - Cone Nose - Grip Lines - Pilot G2",
@@ -31411,7 +31414,7 @@
           "url": "https://www.autmog.com/products/42-click-pen-6061-aluminum-round-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 83,
+            "amount": 84,
             "currency": "CAD"
           },
           "product": "42 Click Pen - 6061 Aluminum - Round Nose - Pilot G2",
@@ -31453,7 +31456,7 @@
           "url": "https://www.autmog.com/products/44-click-pen-6al-4v-titanium-round-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 115,
+            "amount": 116,
             "currency": "CAD"
           },
           "product": "44 Click Pen - 6Al-4V Titanium - Round Nose - Pilot G2",
@@ -31509,7 +31512,7 @@
           "url": "https://www.autmog.com/products/39-click-pen-6al-4v-titanium-pilot-g2",
           "available": false,
           "price": {
-            "amount": 115,
+            "amount": 116,
             "currency": "CAD"
           },
           "product": "39 Click Pen - 6Al-4V Titanium - Pilot G2",
@@ -31551,7 +31554,7 @@
           "url": "https://www.autmog.com/products/38-click-pen-6al-4v-titanium-stepped-nose-pilot-g2",
           "available": false,
           "price": {
-            "amount": 110,
+            "amount": 111,
             "currency": "CAD"
           },
           "product": "38 Click Pen - 6Al-4V Titanium - Stepped Nose - Pilot G2",
@@ -31761,7 +31764,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-6al-4v-titanium-iso-g2-parker-step-nose-6al-4v-titanium-clip",
           "available": false,
           "price": {
-            "amount": 83,
+            "amount": 84,
             "currency": "CAD"
           },
           "product": "36 Click Pen - 6Al-4V Titanium - ISO G2 (Parker) Refill - Step Nose - 6Al-4V Titanium Clip",
@@ -31943,7 +31946,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-6al-4v-iso-g2-parker-step-nose",
           "available": false,
           "price": {
-            "amount": 83,
+            "amount": 84,
             "currency": "CAD"
           },
           "product": "36 Click Pen - 6Al-4V - ISO G2 (Parker) - Step Nose - 464 Brass Clip",
@@ -31985,7 +31988,7 @@
           "url": "https://www.autmog.com/products/36-click-pen-with-clip-464-brass-rollerball-pilot-g2-step-nose",
           "available": false,
           "price": {
-            "amount": 66,
+            "amount": 67,
             "currency": "CAD"
           },
           "product": "36 Click Pen With Clip - Step Nose - 464 Brass - Rollerball (Pilot G2)",
@@ -32139,7 +32142,7 @@
           "url": "https://www.autmog.com/products/38-copper-top-brass-body-brass-clip-rollerball-pilot-g2",
           "available": false,
           "price": {
-            "amount": 44,
+            "amount": 45,
             "currency": "CAD"
           },
           "product": "38 Copper Top - Brass Body - Brass Clip - Rollerball Pilot G2",
@@ -44124,14 +44127,14 @@
     },
     "mig-shed": {
       "baselined_at": "2026-12-12T06:49:01.318Z",
-      "checked_at": "2026-12-23T12:16:20.212Z",
+      "checked_at": "2026-12-23T18:16:08.739Z",
       "products": {
         "29607965491244": {
           "name": "+61 MIG Bolt Pen (Stainless Steel - Polish with black grooves)",
           "url": "https://migshed.com.au/products/61-mig-bolt-pen-stainless-black-grooves",
           "available": false,
           "price": {
-            "amount": 53,
+            "amount": 54,
             "currency": "AUD"
           },
           "product": "+61 MIG Bolt Pen (Stainless Steel - Polish with black grooves)",
@@ -44341,7 +44344,7 @@
           "url": "https://migshed.com.au/products/mig-bfp-basic-fountain-pen-in-titanium",
           "available": false,
           "price": {
-            "amount": 116,
+            "amount": 117,
             "currency": "AUD"
           },
           "product": "MIG BFP (Basic Fountain Pen) in Titanium",
@@ -44369,7 +44372,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus-gold-plated-hardware-1",
           "available": false,
           "price": {
-            "amount": 265,
+            "amount": 266,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -44383,7 +44386,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus-gold-plated-hardware",
           "available": false,
           "price": {
-            "amount": 265,
+            "amount": 266,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -44397,7 +44400,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-timascus",
           "available": false,
           "price": {
-            "amount": 265,
+            "amount": 266,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Timascus) - Gold Plated Hardware",
@@ -44467,7 +44470,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-anodised-as-pictured-2",
           "available": false,
           "price": {
-            "amount": 116,
+            "amount": 117,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Anodised as pictured",
@@ -44523,7 +44526,7 @@
           "url": "https://migshed.com.au/products/mini-mig-pen-copper-knurled",
           "available": false,
           "price": {
-            "amount": 106,
+            "amount": 107,
             "currency": "AUD"
           },
           "product": "Mini Mig Pen (Copper - Knurled)",
@@ -44551,7 +44554,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-anodised-as-pictured-4",
           "available": false,
           "price": {
-            "amount": 116,
+            "amount": 117,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Anodised as pictured",
@@ -44579,7 +44582,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-anodised-as-pictured-1",
           "available": false,
           "price": {
-            "amount": 116,
+            "amount": 117,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Anodised as pictured",
@@ -44593,7 +44596,7 @@
           "url": "https://migshed.com.au/products/mig-fountain-pen-titanium-anodised-as-pictured",
           "available": false,
           "price": {
-            "amount": 116,
+            "amount": 117,
             "currency": "AUD"
           },
           "product": "MIG Fountain Pen (Titanium) - Anodised as pictured",
@@ -45312,8 +45315,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-straight-fluted/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-23T06:17:48.993Z",
-          "qty_ok_at": "2026-12-23T06:17:48.993Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -46087,8 +46090,8 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tinybolt-pen-copper-wwiii/",
           "listed_at": null,
           "brand": "Fellhoelter ToolWerks",
-          "qty_checked_at": "2026-12-22T17:05:36.582Z",
-          "qty_ok_at": "2026-12-22T17:05:36.582Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 7,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -48897,8 +48900,8 @@
           "product_url": "https://monkeyedge.com/tuff-writer-mini-press-pen-stainless-steel-deluxe/",
           "listed_at": null,
           "brand": "Tuff Writer Pens",
-          "qty_checked_at": "2026-12-22T17:05:36.582Z",
-          "qty_ok_at": "2026-12-22T17:05:36.582Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 5,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -53631,8 +53634,8 @@
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-abstract-seasonal-release-w-black-top-bolt-action-short-5-1-pen",
           "listed_at": "2026-03-03T12:01:52-05:00",
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-23T05:47:27.649Z",
-          "qty_ok_at": "2026-12-23T05:47:27.649Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:26.317Z",
@@ -54645,8 +54648,8 @@
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-bolt-action-standard-5-6",
           "listed_at": "2024-04-30T13:00:14-04:00",
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-23T06:17:48.993Z",
-          "qty_ok_at": "2026-12-23T06:17:48.993Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:26.317Z",
@@ -54709,8 +54712,8 @@
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-sprout-seasonal-release-slim-side-click-pen-mini-4-6",
           "listed_at": "2024-04-30T13:00:12-04:00",
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-23T06:17:48.993Z",
-          "qty_ok_at": "2026-12-23T06:17:48.993Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:26.317Z",
@@ -58153,8 +58156,8 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Anarchy",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-anarchy/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-23T06:17:48.993Z",
-          "qty_ok_at": "2026-12-23T06:17:48.993Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -58235,8 +58238,8 @@
           "product": "Fellhoelter TiNyBolt Titanium Bolt Action Pen 4.0\" - Celtic",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tinybolt-titanium-bolt-action-pen-4-0-celtic/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-23T06:17:48.993Z",
-          "qty_ok_at": "2026-12-23T06:17:48.993Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -63495,8 +63498,8 @@
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-full-carved-blasted-titanium-pen",
           "listed_at": "2023-12-13T08:25:42-06:00",
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-23T05:47:27.649Z",
-          "qty_ok_at": "2026-12-23T05:47:27.649Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:48.899Z",
@@ -64167,8 +64170,8 @@
           "product_url": "https://www.knifejoy.com/products/fellhoelter-tickler-teardrop-texture",
           "listed_at": "2026-02-27T17:09:18-06:00",
           "brand": "Fellhoelter",
-          "qty_checked_at": "2026-12-23T06:17:48.993Z",
-          "qty_ok_at": "2026-12-23T06:17:48.993Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:48.899Z",
@@ -64205,8 +64208,8 @@
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-custom-cerakote-tibutton-right-hand-single-lock-parker-full-size-straight-flute-fde-and-black-cerakote",
           "listed_at": "2025-10-17T14:32:41-05:00",
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-23T06:17:48.993Z",
-          "qty_ok_at": "2026-12-23T06:17:48.993Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:48.899Z",
@@ -72865,8 +72868,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-parker-spiral-flute-250th-flag-right-hand-single-lock-copper-patina-cerakote-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-23T05:47:27.649Z",
-          "qty_ok_at": "2026-12-23T05:47:27.649Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -72884,8 +72887,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-g2-full-size-straight-flute-with-dots-right-hand-single-lock-brushed-camo-cerakote-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-23T06:02:54.877Z",
-          "qty_ok_at": "2026-12-23T06:02:54.877Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -72903,8 +72906,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-g2-full-size-spiral-flute-250th-flag-right-hand-single-lock-copper-patina-cerakote-1021",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-23T06:02:54.877Z",
-          "qty_ok_at": "2026-12-23T06:02:54.877Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -81773,8 +81776,8 @@
           "product_url": "https://pvk.com/tactile-turn-abstract-seasonal-release-bolt-action-pen-titanium-short-size-5-1-black-back-piece/",
           "listed_at": null,
           "brand": "Tactile",
-          "qty_checked_at": "2026-12-22T17:17:39.937Z",
-          "qty_ok_at": "2026-12-22T17:17:39.937Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 5,
           "qty_variants": 1,
           "first_seen": "2026-12-14T19:32:10.421Z",
@@ -82039,8 +82042,8 @@
           "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-tonal-forest-cerakoted-titanium-standard-size-5-6/",
           "listed_at": null,
           "brand": "Tactile",
-          "qty_checked_at": "2026-12-23T06:17:48.993Z",
-          "qty_ok_at": "2026-12-23T06:17:48.993Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-14T19:32:10.421Z",
@@ -82058,8 +82061,8 @@
           "product_url": "https://pvk.com/tactile-turn-bolt-action-pen-tonal-forest-cerakoted-titanium-short-size-5-1/",
           "listed_at": null,
           "brand": "Tactile",
-          "qty_checked_at": "2026-12-23T06:17:48.993Z",
-          "qty_ok_at": "2026-12-23T06:17:48.993Z",
+          "qty_checked_at": "2026-12-23T18:17:49.008Z",
+          "qty_ok_at": "2026-12-23T18:17:49.008Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-14T19:32:10.421Z",
@@ -86701,14 +86704,14 @@
     },
     "namisu": {
       "baselined_at": "2026-12-15T00:46:02.366Z",
-      "checked_at": "2026-12-23T14:16:36.706Z",
+      "checked_at": "2026-12-23T18:16:29.679Z",
       "products": {
         "p:15417035096447": {
           "name": "Ixion Pocket Aluminium Ballpoint",
           "url": "https://www.namisu.com/products/ixion-pocket-aluminium-ballpoint",
           "available": true,
           "price": {
-            "amount": 39,
+            "amount": 40,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Aluminium Ballpoint",
@@ -86724,7 +86727,7 @@
           "url": "https://www.namisu.com/products/ixion-pocket-aluminium",
           "available": true,
           "price": {
-            "amount": 39,
+            "amount": 40,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Aluminium",
@@ -86772,7 +86775,7 @@
           "url": "https://www.namisu.com/products/nova-titanium-with-clip",
           "available": false,
           "price": {
-            "amount": 104,
+            "amount": 105,
             "currency": "GBP"
           },
           "product": "Nova Titanium with Clip",
@@ -86804,7 +86807,7 @@
           "url": "https://www.namisu.com/products/pulsar-titanium-bolt-action-pen",
           "available": false,
           "price": {
-            "amount": 91,
+            "amount": 92,
             "currency": "GBP"
           },
           "product": "Pulsar Titanium Bolt-Action Pen",
@@ -86852,7 +86855,7 @@
           "url": "https://www.namisu.com/products/pulsar-titanium",
           "available": false,
           "price": {
-            "amount": 91,
+            "amount": 92,
             "currency": "GBP"
           },
           "product": "Pulsar Titanium",
@@ -86980,7 +86983,7 @@
           "url": "https://www.namisu.com/products/n2-al-steel",
           "available": true,
           "price": {
-            "amount": 65,
+            "amount": 66,
             "currency": "GBP"
           },
           "product": "N2 Al & Steel",
