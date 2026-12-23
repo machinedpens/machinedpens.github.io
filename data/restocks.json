@@ -6415,23 +6415,10 @@
       "baselined_at": "2026-12-12T06:48:59.579Z",
       "short": "GRI",
       "short_label": "GRI",
-      "changed_at": "2026-12-23T12:32:42.084Z",
-      "in_stock": 1,
+      "changed_at": "2026-12-23T16:47:45.679Z",
+      "in_stock": 0,
       "total": 9,
-      "items": [
-        {
-          "name": "Saga #8504",
-          "url": "https://grimsmoknives.com/products/saga-8504",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Saga #8504",
-          "product_url": "https://grimsmoknives.com/products/saga-8504",
-          "qty": 1,
-          "qty_variants": 1
-        }
-      ]
+      "items": []
     },
     "confounded-machine": {
       "label": "Confounded Machine",
@@ -8729,7 +8716,7 @@
           },
           "product": "Pen Type-C",
           "product_url": "https://cwandt.com/products/pen-type-c",
-          "qty": 124,
+          "qty": 123,
           "qty_variants": 9,
           "variants_in_stock": 9,
           "variants_total": 22
@@ -26611,6 +26598,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-grimsmo-68915928694872-20261223T164548",
+      "type": "sold_out",
+      "maker_slug": "grimsmo",
+      "watch_id": "grimsmo",
+      "product_name": "Saga #8504",
+      "product_url": "https://grimsmoknives.com/products/saga-8504",
+      "detected_at": "2026-12-23T16:45:48.352Z",
+      "price": {
+        "amount": 390,
+        "currency": "USD"
+      },
+      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
+      "product": "Saga #8504",
+      "in_stock_since": "2026-12-22T19:05:52.000Z",
+      "sold_out_in_ms": 77996352
+    },
     {
       "id": "soldout-edclifestyle-9669-20261223T133205",
       "type": "sold_out",
