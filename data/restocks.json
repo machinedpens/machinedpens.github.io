@@ -4466,8 +4466,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-22T16:17:43.101Z",
-      "in_stock": 37,
+      "changed_at": "2026-12-23T17:47:55.193Z",
+      "in_stock": 35,
       "total": 595,
       "items": [
         {
@@ -4559,16 +4559,6 @@
           "product_url": "https://magnuspens.com/products/pl-716-y-clickshift™-blade-clean"
         },
         {
-          "name": "PL-718-Y: Clickshift™ \"Blade Clean\"",
-          "url": "https://magnuspens.com/products/pl-718-y-clickshift™-blade-clean",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-718-Y: Clickshift™ \"Blade Clean\"",
-          "product_url": "https://magnuspens.com/products/pl-718-y-clickshift™-blade-clean"
-        },
-        {
           "name": "PL-720-W: Bolty \"Box\"",
           "url": "https://magnuspens.com/products/pl-7185-l-bolty-box",
           "price": {
@@ -4637,16 +4627,6 @@
           },
           "product": "PL-725-W: Clickshift™ \"Suppressor\"",
           "product_url": "https://magnuspens.com/products/pl-791-l-clickshift™-suppressor"
-        },
-        {
-          "name": "PL-732-Y: Clickshift™ \"Sine Twist R2\"",
-          "url": "https://magnuspens.com/products/pl-732-y-clickshift™-sine-twist-r2",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-732-Y: Clickshift™ \"Sine Twist R2\"",
-          "product_url": "https://magnuspens.com/products/pl-732-y-clickshift™-sine-twist-r2"
         },
         {
           "name": "PL-739-W : Clickshift™ \"Shard\"",
@@ -7296,7 +7276,7 @@
           },
           "product": "USA Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "qty": 35,
+          "qty": 34,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -8716,7 +8696,7 @@
           },
           "product": "Pen Type-C",
           "product_url": "https://cwandt.com/products/pen-type-c",
-          "qty": 123,
+          "qty": 121,
           "qty_variants": 9,
           "variants_in_stock": 9,
           "variants_total": 22
@@ -9104,7 +9084,7 @@
           },
           "product": "Oracle Squire Hex Pen",
           "product_url": "https://baronfig.com/products/oracle-squire-pen",
-          "qty": 39,
+          "qty": 37,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -26585,6 +26565,40 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72504513855741-20261223T174540",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-732-Y: Clickshift™ \"Sine Twist R2\"",
+      "product_url": "https://magnuspens.com/products/pl-732-y-clickshift™-sine-twist-r2",
+      "detected_at": "2026-12-23T17:45:40.035Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-732-Y: Clickshift™ \"Sine Twist R2\"",
+      "in_stock_since": "2026-12-22T03:42:39.000Z",
+      "sold_out_in_ms": 136981035
+    },
+    {
+      "id": "soldout-magnus-pens-72505623380221-20261223T174540",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-718-Y: Clickshift™ \"Blade Clean\"",
+      "product_url": "https://magnuspens.com/products/pl-718-y-clickshift™-blade-clean",
+      "detected_at": "2026-12-23T17:45:40.035Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-718-Y: Clickshift™ \"Blade Clean\"",
+      "in_stock_since": "2026-12-22T03:42:59.000Z",
+      "sold_out_in_ms": 136961035
+    },
     {
       "id": "soldout-monkey-edge-58956-20261223T173142",
       "type": "sold_out",
