@@ -3238,7 +3238,7 @@
           },
           "product": "Machine Era Pen | Stainless Steel",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 1
         },
         {
@@ -8671,7 +8671,7 @@
       "baselined_at": "2026-12-15T00:45:59.442Z",
       "short": "AERO",
       "short_label": "AERO",
-      "changed_at": "2026-12-15T00:47:13.092Z",
+      "changed_at": "2026-12-23T20:03:26.410Z",
       "in_stock": 3,
       "total": 3,
       "items": [
@@ -8679,7 +8679,7 @@
           "name": "Contrail Pocket Pen – Titanium/Ultem",
           "url": "https://aerocrafted.com/products/contrail-pocket-pen",
           "price": {
-            "amount": 98,
+            "amount": 128,
             "currency": "USD"
           },
           "product": "Contrail Pocket Pen",
@@ -8691,7 +8691,7 @@
           "name": "Retract Click Pen – Titanium/Bronze / Large (Parker)",
           "url": "https://aerocrafted.com/products/retract-click-pen",
           "price": {
-            "amount": 108,
+            "amount": 128,
             "currency": "USD"
           },
           "product": "Retract Click Pen",
@@ -8703,7 +8703,7 @@
           "name": "Retract Click Pen – Titanium/Bronze / Small (G2 Mini)",
           "url": "https://aerocrafted.com/products/retract-click-pen",
           "price": {
-            "amount": 98,
+            "amount": 118,
             "currency": "USD"
           },
           "product": "Retract Click Pen",
@@ -24459,7 +24459,7 @@
           "product": "URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
           "maker": "magnus-pens",
-          "qty": 39,
+          "qty": 40,
           "qty_variants": 1
         },
         {
