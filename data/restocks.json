@@ -23842,8 +23842,8 @@
       "baselined_at": "2026-12-13T04:42:28.700Z",
       "short": "PEN",
       "short_label": "PEN",
-      "changed_at": "2026-12-23T21:32:52.835Z",
-      "in_stock": 38,
+      "changed_at": "2026-12-23T23:33:08.740Z",
+      "in_stock": 37,
       "total": 179,
       "items": [
         {
@@ -24271,17 +24271,6 @@
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
-        },
-        {
-          "name": "Tactile Turn Slim Bolt Action Pen – Titanium / Mini",
-          "url": "https://www.penchetta.com/products/tactile-turn-slim-bolt-action-pen",
-          "price": {
-            "amount": 119,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Slim Bolt Action Pen",
-          "product_url": "https://www.penchetta.com/products/tactile-turn-slim-bolt-action-pen",
-          "maker": "tactile-turn"
         },
         {
           "name": "Tactile Turn Slim Bolt Action Pen – Titanium / Standard",
@@ -26552,6 +26541,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-penchetta-50896356049185-20261223T233229",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "penchetta",
+      "product_name": "Tactile Turn Slim Bolt Action Pen – Titanium / Mini",
+      "product_url": "https://www.penchetta.com/products/tactile-turn-slim-bolt-action-pen",
+      "detected_at": "2026-12-23T23:32:29.476Z",
+      "price": {
+        "amount": 119,
+        "currency": "USD"
+      },
+      "source_url": "https://www.penchetta.com/collections/writing-all",
+      "product": "Tactile Turn Slim Bolt Action Pen"
+    },
     {
       "id": "soldout-dlttrading-177970-20261223T220210",
       "type": "sold_out",
