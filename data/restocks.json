@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -9340,7 +9340,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-22T22:18:11.936Z",
+      "changed_at": "2026-12-23T00:18:07.013Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9488,7 +9488,7 @@
           "name": "Pocket Pen - Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-steel",
           "price": {
-            "amount": 150,
+            "amount": 151,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Steel",
@@ -24552,9 +24552,9 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-22T21:48:02.078Z",
-      "in_stock": 94,
-      "total": 95,
+      "changed_at": "2026-12-23T00:18:07.013Z",
+      "in_stock": 97,
+      "total": 98,
       "items": [
         {
           "name": "Blackside Customs Pen - Aircraft Aluminum, Black , Ti Clip",
@@ -24687,6 +24687,48 @@
           "maker": null,
           "brand": "CRKT",
           "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Ball Glass Breaker",
+          "url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Ball Glass Breaker",
+          "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker/",
+          "maker": null,
+          "brand": "Demko Knives",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Ball Glass Breaker",
+          "url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-ball-glass-breaker/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Ball Glass Breaker",
+          "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-ball-glass-breaker/",
+          "maker": null,
+          "brand": "Demko Knives",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Spike Glass Breaker",
+          "url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-spike-glass-breaker/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Spike Glass Breaker",
+          "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-spike-glass-breaker/",
+          "maker": null,
+          "brand": "Demko Knives",
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -26578,6 +26620,57 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-pvk-42323-20261223T001754",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "pvk",
+      "product_name": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Spike Glass Breaker",
+      "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-spike-glass-breaker/",
+      "detected_at": "2026-12-23T00:17:54.001Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://pvk.com/custom-pens-s/728.htm",
+      "product": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Spike Glass Breaker"
+    },
+    {
+      "id": "new-pvk-42322-20261223T001754",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "pvk",
+      "product_name": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Ball Glass Breaker",
+      "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-ball-glass-breaker/",
+      "detected_at": "2026-12-23T00:17:54.001Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://pvk.com/custom-pens-s/728.htm",
+      "product": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Ball Glass Breaker"
+    },
+    {
+      "id": "new-pvk-42320-20261223T001754",
+      "type": "new",
+      "maker_slug": null,
+      "maker": null,
+      "brand": "Demko Knives",
+      "watch_id": "pvk",
+      "product_name": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Ball Glass Breaker",
+      "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker/",
+      "detected_at": "2026-12-23T00:17:54.001Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://pvk.com/custom-pens-s/728.htm",
+      "product": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Ball Glass Breaker"
+    },
     {
       "id": "restock-urbanedc-44211405291613-20261222T230241",
       "type": "restock",
