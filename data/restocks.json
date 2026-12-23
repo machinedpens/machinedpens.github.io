@@ -1382,7 +1382,7 @@
           },
           "product": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
           "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -3627,9 +3627,9 @@
       "baselined_at": "2026-12-10T20:29:27.497Z",
       "short": "INV",
       "short_label": "INV",
-      "changed_at": "2026-12-23T10:33:42.720Z",
-      "in_stock": 56,
-      "total": 154,
+      "changed_at": "2026-12-23T19:03:25.114Z",
+      "in_stock": 60,
+      "total": 158,
       "items": [
         {
           "name": "Bolt Action Pen v.03 - Damascus Steel – Damascus Steel",
@@ -4216,6 +4216,46 @@
           },
           "product": "Bolt Action Pen V.03",
           "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03"
+        },
+        {
+          "name": "Digital Gift Card – Brass",
+          "url": "https://www.inventery.co/products/digital-gift-card",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Digital Gift Card",
+          "product_url": "https://www.inventery.co/products/digital-gift-card"
+        },
+        {
+          "name": "Digital Gift Card – Copper",
+          "url": "https://www.inventery.co/products/digital-gift-card",
+          "price": {
+            "amount": 50,
+            "currency": "USD"
+          },
+          "product": "Digital Gift Card",
+          "product_url": "https://www.inventery.co/products/digital-gift-card"
+        },
+        {
+          "name": "Digital Gift Card – Stainless",
+          "url": "https://www.inventery.co/products/digital-gift-card",
+          "price": {
+            "amount": 265,
+            "currency": "USD"
+          },
+          "product": "Digital Gift Card",
+          "product_url": "https://www.inventery.co/products/digital-gift-card"
+        },
+        {
+          "name": "Digital Gift Card – Titanium",
+          "url": "https://www.inventery.co/products/digital-gift-card",
+          "price": {
+            "amount": 315,
+            "currency": "USD"
+          },
+          "product": "Digital Gift Card",
+          "product_url": "https://www.inventery.co/products/digital-gift-card"
         }
       ]
     },
@@ -7302,7 +7342,7 @@
           },
           "product": "USA Bronze Pocket Pro",
           "product_url": "https://bigidesign.com/products/usa-bronze-pocket-pro",
-          "qty": 5,
+          "qty": 4,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -7567,7 +7607,7 @@
           },
           "product": "LeadStream / Aluminum - 0.7mm",
           "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7579,7 +7619,7 @@
           },
           "product": "LeadStream / Aluminum - 0.7mm",
           "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7591,7 +7631,7 @@
           },
           "product": "LeadStream / Aluminum - 0.7mm",
           "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7603,7 +7643,7 @@
           },
           "product": "LeadStream / Aluminum - 0.7mm",
           "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7615,7 +7655,7 @@
           },
           "product": "LeadStream / Aluminum - 0.7mm",
           "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -26577,6 +26617,66 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-inventery-49045385117868-20261223T190040",
+      "type": "new",
+      "maker_slug": "inventery",
+      "watch_id": "inventery",
+      "product_name": "Digital Gift Card – Titanium",
+      "product_url": "https://www.inventery.co/products/digital-gift-card",
+      "detected_at": "2026-12-23T19:00:40.402Z",
+      "price": {
+        "amount": 315,
+        "currency": "USD"
+      },
+      "source_url": "https://www.inventery.co/",
+      "product": "Digital Gift Card"
+    },
+    {
+      "id": "new-inventery-49045385085100-20261223T190040",
+      "type": "new",
+      "maker_slug": "inventery",
+      "watch_id": "inventery",
+      "product_name": "Digital Gift Card – Stainless",
+      "product_url": "https://www.inventery.co/products/digital-gift-card",
+      "detected_at": "2026-12-23T19:00:40.402Z",
+      "price": {
+        "amount": 265,
+        "currency": "USD"
+      },
+      "source_url": "https://www.inventery.co/",
+      "product": "Digital Gift Card"
+    },
+    {
+      "id": "new-inventery-49045385052332-20261223T190040",
+      "type": "new",
+      "maker_slug": "inventery",
+      "watch_id": "inventery",
+      "product_name": "Digital Gift Card – Brass",
+      "product_url": "https://www.inventery.co/products/digital-gift-card",
+      "detected_at": "2026-12-23T19:00:40.402Z",
+      "price": {
+        "amount": 100,
+        "currency": "USD"
+      },
+      "source_url": "https://www.inventery.co/",
+      "product": "Digital Gift Card"
+    },
+    {
+      "id": "new-inventery-49045385019564-20261223T190040",
+      "type": "new",
+      "maker_slug": "inventery",
+      "watch_id": "inventery",
+      "product_name": "Digital Gift Card – Copper",
+      "product_url": "https://www.inventery.co/products/digital-gift-card",
+      "detected_at": "2026-12-23T19:00:40.402Z",
+      "price": {
+        "amount": 50,
+        "currency": "USD"
+      },
+      "source_url": "https://www.inventery.co/",
+      "product": "Digital Gift Card"
+    },
     {
       "id": "restock-billetspin-fusion-6a7c718286596b540366fb22-20261223T181530",
       "type": "restock",
