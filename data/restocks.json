@@ -1358,7 +1358,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-titanium",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -21492,8 +21492,8 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-21T16:48:11.600Z",
-      "in_stock": 164,
+      "changed_at": "2026-12-23T00:47:43.912Z",
+      "in_stock": 170,
       "total": 176,
       "items": [
         {
@@ -22485,6 +22485,28 @@
           "maker": "nottingham-tactical"
         },
         {
+          "name": "Sergey Rogovets Custom Bolt Action Pen Brass/Copper 5.5\" Parker",
+          "url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-brass-copper-5-5-parker-zsh4/",
+          "price": {
+            "amount": 345,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Custom Bolt Action Pen Brass/Copper 5.5\" Parker",
+          "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-brass-copper-5-5-parker-zsh4/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Custom Bolt Action Pen Brass/Copper 5.5\" Parker",
+          "url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-brass-copper-5-5-parker-6bvk/",
+          "price": {
+            "amount": 345,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Custom Bolt Action Pen Brass/Copper 5.5\" Parker",
+          "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-brass-copper-5-5-parker-6bvk/",
+          "maker": "sergey-rogovets"
+        },
+        {
           "name": "Sergey Rogovets Custom Bolt Action Pen Timascus 5.5\" Parker",
           "url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-timascus-5-5-parker/",
           "price": {
@@ -22537,6 +22559,50 @@
           },
           "product": "Sergey Rogovets Custom Bolt Action Pen Timascus 5.5\" Parker",
           "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-timascus-5-5-parker-7qpd/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Custom Bolt Action Pen Titanium 5.5\" Parker",
+          "url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-5-5-parker-lvwl/",
+          "price": {
+            "amount": 360,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Custom Bolt Action Pen Titanium 5.5\" Parker",
+          "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-5-5-parker-lvwl/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Custom Bolt Action Pen Titanium 5.5\" Parker",
+          "url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-5-5-parker-gdwx/",
+          "price": {
+            "amount": 360,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Custom Bolt Action Pen Titanium 5.5\" Parker",
+          "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-5-5-parker-gdwx/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Custom Bolt Action Pen Titanium/Brass 5.5\" Parker",
+          "url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-brass-5-5-parker/",
+          "price": {
+            "amount": 360,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Custom Bolt Action Pen Titanium/Brass 5.5\" Parker",
+          "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-brass-5-5-parker/",
+          "maker": "sergey-rogovets"
+        },
+        {
+          "name": "Sergey Rogovets Custom Bolt Action Pen Titanium/Mokume 5.5\" Parker",
+          "url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-mokume-5-5-parker/",
+          "price": {
+            "amount": 375,
+            "currency": "USD"
+          },
+          "product": "Sergey Rogovets Custom Bolt Action Pen Titanium/Mokume 5.5\" Parker",
+          "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-mokume-5-5-parker/",
           "maker": "sergey-rogovets"
         },
         {
@@ -26622,6 +26688,102 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-eknives-40626-20261223T004658",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "sergey-rogovets",
+      "watch_id": "eknives",
+      "product_name": "Sergey Rogovets Custom Bolt Action Pen Titanium 5.5\" Parker",
+      "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-5-5-parker-gdwx/",
+      "detected_at": "2026-12-23T00:46:58.683Z",
+      "price": {
+        "amount": 360,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Sergey Rogovets Custom Bolt Action Pen Titanium 5.5\" Parker"
+    },
+    {
+      "id": "restock-eknives-40625-20261223T004658",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "sergey-rogovets",
+      "watch_id": "eknives",
+      "product_name": "Sergey Rogovets Custom Bolt Action Pen Titanium 5.5\" Parker",
+      "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-5-5-parker-lvwl/",
+      "detected_at": "2026-12-23T00:46:58.683Z",
+      "price": {
+        "amount": 360,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Sergey Rogovets Custom Bolt Action Pen Titanium 5.5\" Parker"
+    },
+    {
+      "id": "restock-eknives-40624-20261223T004658",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "sergey-rogovets",
+      "watch_id": "eknives",
+      "product_name": "Sergey Rogovets Custom Bolt Action Pen Titanium/Mokume 5.5\" Parker",
+      "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-mokume-5-5-parker/",
+      "detected_at": "2026-12-23T00:46:58.683Z",
+      "price": {
+        "amount": 375,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Sergey Rogovets Custom Bolt Action Pen Titanium/Mokume 5.5\" Parker"
+    },
+    {
+      "id": "restock-eknives-40623-20261223T004658",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "sergey-rogovets",
+      "watch_id": "eknives",
+      "product_name": "Sergey Rogovets Custom Bolt Action Pen Titanium/Brass 5.5\" Parker",
+      "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-brass-5-5-parker/",
+      "detected_at": "2026-12-23T00:46:58.683Z",
+      "price": {
+        "amount": 360,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Sergey Rogovets Custom Bolt Action Pen Titanium/Brass 5.5\" Parker"
+    },
+    {
+      "id": "restock-eknives-40622-20261223T004658",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "sergey-rogovets",
+      "watch_id": "eknives",
+      "product_name": "Sergey Rogovets Custom Bolt Action Pen Brass/Copper 5.5\" Parker",
+      "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-brass-copper-5-5-parker-6bvk/",
+      "detected_at": "2026-12-23T00:46:58.683Z",
+      "price": {
+        "amount": 345,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Sergey Rogovets Custom Bolt Action Pen Brass/Copper 5.5\" Parker"
+    },
+    {
+      "id": "restock-eknives-40621-20261223T004658",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "sergey-rogovets",
+      "watch_id": "eknives",
+      "product_name": "Sergey Rogovets Custom Bolt Action Pen Brass/Copper 5.5\" Parker",
+      "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-brass-copper-5-5-parker-zsh4/",
+      "detected_at": "2026-12-23T00:46:58.683Z",
+      "price": {
+        "amount": 345,
+        "currency": "USD"
+      },
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Sergey Rogovets Custom Bolt Action Pen Brass/Copper 5.5\" Parker"
+    },
     {
       "id": "new-pvk-42321-20261223T003249",
       "type": "new",
