@@ -215,7 +215,8 @@ async function main() {
     if (e.watch_id) batch.watchIds.add(e.watch_id);
     if (watch && watch.label) batch.retailerLabels.add(watch.label);
     
-    const productName = e.product || e.product_name;
+    // Some shop feeds put the literal word "undefined" in front of a title; don't show it.
+    const productName = String(e.product || e.product_name || '').replace(/^undefined\s+-\s+/i, '') || (e.product || e.product_name);
     if (productName && !batch.productNames.has(productName)) {
       batch.productNames.set(productName, {
         type: e.type,

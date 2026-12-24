@@ -266,7 +266,7 @@
             currQty: info.currQty,
             startQty: info.startQty,
             maker: makerName,
-            title: makerName ? stripMakerName(product, makerName) : product,
+            title: cleanPenTitle(makerName ? stripMakerName(product, makerName) : product),
             url: item.product_url || item.url || ''
           });
         }
@@ -307,6 +307,95 @@
     for (var i = 0; i < tokens.length; i++) if (t.indexOf(tokens[i]) === -1) return false;
     return true;
   }
+  // ---- Fuzzy search (stock-search.js, page mode only) ----
+  var swFuzzy = { parsed: null, raw: null, soldChip: false, feed: null, stock: null, cache: typeof WeakMap === 'function' ? new WeakMap() : null };
+  function fuzzyOn() {
+    return !!(swFeed && swStock) && typeof StockSearch !== 'undefined' && !!StockSearch;
+  }
+  function fuzzyParsed() {
+    if (swFuzzy.raw !== swState.q) { swFuzzy.raw = swState.q; swFuzzy.parsed = StockSearch.parseQuery(swState.q); }
+    return swFuzzy.parsed;
+  }
+  // True while a search is active (text or a price phrase).
+  // Fuse.js (the map's vendor/fuse.min.js) is loaded only when the search box is first used,
+  // then the word list it searches is built from the pens on the page.
+  var fuseState = { loading: false, loaded: false, vocabData: null };
+  function ensureFuse() {
+    if (!fuzzyOn() || fuseState.loading || fuseState.loaded) { if (fuseState.loaded) ensureVocab(); return; }
+    fuseState.loading = true;
+    function ready() {
+      fuseState.loading = false;
+      fuseState.loaded = true;
+      ensureVocab();
+      if (searchActive()) render();
+      var input = document.getElementById('sw-q');
+      if (input && document.activeElement === input && input.value) renderSwSuggestions();
+    }
+    if (typeof Fuse === 'function') { ready(); return; }
+    var sc = document.createElement('script');
+    sc.src = '/vendor/fuse.min.js?v=20261209b';
+    sc.onload = ready;
+    sc.onerror = function () { fuseState.loading = false; };
+    document.head.appendChild(sc);
+  }
+  function ensureVocab() {
+    if (!fuseState.loaded || !data || fuseState.vocabData === data || typeof Fuse !== 'function') return;
+    var texts = [];
+    var watchById = {};
+    (data.watch || []).forEach(function (w) { watchById[w.id] = w; });
+    Object.keys(data.stock_now || {}).forEach(function (id) {
+      var w = watchById[id] || {};
+      (data.stock_now[id].items || []).forEach(function (it) {
+        var mk = it.maker || w.maker_slug || '';
+        texts.push((it.product || it.name || '') + ' ' + (mk ? makerDisplayName(mk) + ' ' + mk.replace(/-/g, ' ') : '') + ' ' + (it.brand || '') + ' ' + (w.label || ''));
+      });
+    });
+    (data.restocks || []).forEach(function (e) {
+      var mk = makersOf(e) || '';
+      texts.push((e.product_name || e.title || '') + ' ' + (mk ? makerDisplayName(mk) + ' ' + mk.replace(/-/g, ' ') : ''));
+    });
+    Object.keys(makersMap).forEach(function (slug) { texts.push(makersMap[slug] + ' ' + slug.replace(/-/g, ' ')); });
+    StockSearch.setFuse(Fuse);
+    StockSearch.buildVocabulary(texts);
+    fuseState.vocabData = data;
+    swFuzzy.cache = typeof WeakMap === 'function' ? new WeakMap() : null;
+  }
+
+  function searchActive() {
+    if (fuzzyOn()) return !fuzzyParsed().empty;
+    return queryTokens().length > 0;
+  }
+  function priceRangeOf(g) {
+    var amt = g.price && typeof g.price.amount === 'number' && g.price.amount > 0 ? g.price.amount : null;
+    var lo = typeof g.min === 'number' ? g.min : (typeof g.min_price === 'number' ? g.min_price : amt);
+    var hi = typeof g.max === 'number' ? g.max : (typeof g.max_price === 'number' ? g.max_price : amt);
+    if (typeof lo !== 'number' && typeof hi !== 'number') return null;
+    if (typeof lo !== 'number') lo = hi;
+    if (typeof hi !== 'number') hi = lo;
+    return { min: lo, max: hi };
+  }
+  function searchDoc(g, text) {
+    var c = swFuzzy.cache;
+    var hit = c && c.get(g);
+    if (hit && hit.text === text && hit.q === swState.q) return hit.doc;
+    var doc = StockSearch.prep(text);
+    doc.price = priceRangeOf(g);
+    if (c) c.set(g, { text: text, q: swState.q, doc: doc });
+    return doc;
+  }
+  // 2 = exact match, 1 = close (typo) match, 0 = no match.
+  function searchLevel(g, text) {
+    return StockSearch.matchDoc(searchDoc(g, text), fuzzyParsed());
+  }
+  // Keep exact matches; add close matches only when exact ones are none or few (StockSearch.FEW).
+  // Returns { list, exact, close, fuzzy }.
+  function pickSearchMatches(cands) {
+    var exact = [], close = [];
+    cands.forEach(function (c) { if (c.lvl === 2) exact.push(c.g); else if (c.lvl === 1) close.push(c.g); });
+    var useClose = close.length > 0 && exact.length <= StockSearch.FEW;
+    return { list: useClose ? exact.concat(close) : exact, exact: exact.length, close: close.length, fuzzy: useClose, exactItems: exact };
+  }
+
   function titleCaseSlug(slug) {
     return String(slug || '').split('-').filter(Boolean).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
   }
@@ -396,7 +485,7 @@
     return list;
   }
   function modelRowHtml(g, stripName, hideQty, shop, watchId) {
-    var shortTitle = stripName ? stripPrefix(g.product, stripName) : g.product;
+    var shortTitle = cleanPenTitle(stripName ? stripPrefix(g.product, stripName) : g.product);
     var price = groupPriceText(g);
     var qtyHtml = '';
     if (typeof hideQty === 'boolean' && !hideQty && g.qtyMissing === false && typeof g.qty === 'number' && g.qty > 0) {
@@ -456,7 +545,7 @@
       meta.push('<span class="sw-selling-fast">Selling fast</span>');
     }
     var makerHtml = '';
-    var displayName = g.product;
+    var displayName = cleanPenTitle(g.product);
     var headlineMaker = '';
     if (stripName) {
       makerHtml = '<span class="pen-card-maker">' + escapeHtml(stripName) + '</span>';
@@ -468,7 +557,7 @@
       headlineMaker = makerDisplayName(shop);
     }
     if (headlineMaker) {
-      displayName = stripMakerName(g.product, headlineMaker);
+      displayName = cleanPenTitle(stripMakerName(g.product, headlineMaker));
     }
     return PC.html({
       state: 'in',
@@ -727,7 +816,8 @@
       if (searching) {
         groups = allGroups.filter(function (g) {
           var mk = g.maker || w.maker_slug || '';
-          return matchesTokens(g.product + ' ' + (mk ? makerDisplayName(mk) + ' ' + mk : '') + ' ' + (g.brand || '') + ' ' + w.label, tokens);
+          var text = g.product + ' ' + (mk ? makerDisplayName(mk) + ' ' + mk : '') + ' ' + (g.brand || '') + ' ' + w.label;
+          return fuzzyOn() ? searchLevel(g, text) > 0 : matchesTokens(text, tokens);
         });
         if (!groups.length) return;
       }
@@ -838,6 +928,7 @@
       readFavorites().forEach(function (s) { favSet[s] = true; });
     }
 
+    var stockCands = [];
     var makers = {}; // slug -> { slug, name, groups: [], watch: null }
     var models = 0;
     var decks = 0;
@@ -869,6 +960,14 @@
       });
 
       if (searching) {
+        if (fuzzyOn()) {
+          allGroups.forEach(function (g) {
+            var mk = g.maker || w.maker_slug || '';
+            var lvl = searchLevel(g, g.product + ' ' + (mk ? makerDisplayName(mk) + ' ' + mk : '') + ' ' + (g.brand || '') + ' ' + w.label);
+            if (lvl) stockCands.push({ g: g, lvl: lvl, w: w, isRetailer: isRetailer });
+          });
+          return;
+        }
         allGroups = allGroups.filter(function (g) {
           var mk = g.maker || w.maker_slug || '';
           return matchesTokens(g.product + ' ' + (mk ? makerDisplayName(mk) + ' ' + mk : '') + ' ' + (g.brand || '') + ' ' + w.label, tokens);
@@ -887,6 +986,20 @@
         }
       });
     });
+
+    if (searching && fuzzyOn()) {
+      var picked = pickSearchMatches(stockCands);
+      swFuzzy.stock = picked;
+      var keep = picked.list;
+      stockCands.forEach(function (c) {
+        if (keep.indexOf(c.g) === -1) return;
+        var g = c.g, w = c.w;
+        var slug = g.maker || w.maker_slug || g.brand || 'other';
+        if (!makers[slug]) makers[slug] = { slug: slug, name: '', groups: [], watch: null };
+        makers[slug].groups.push(g);
+        if (!c.isRetailer && w.maker_slug === slug) makers[slug].watch = w;
+      });
+    }
 
     // Selling fast filter (same as buildStockHtml)
     if (fastOnly && sellingFastOrder.length > 0) {
@@ -1047,7 +1160,7 @@
         var cls = 'sw-qty' + (lead.qty <= 2 ? ' sw-qty--low' : '');
         leadQtyHtml = '<span class="' + cls + '">' + escapeHtml(qtyText) + '</span>';
       }
-      var leadName = stripMakerName(lead.product, m.name);
+      var leadName = cleanPenTitle(stripMakerName(lead.product, m.name));
       var leadUrl = lead.url || '';
       var leadAttrs = ' title="' + escapeHtml(lead.product) + '" data-product="' + escapeHtml(lead.product) + '"';
       if (leadWatch && !/^private-/.test(leadWatch.id)) {
@@ -1222,20 +1335,35 @@
       });
     }
     if (searching) {
-      soldGroups = soldGroups.filter(function (g) {
-        var w = null;
-        for (var i = 0; i < (data.watch || []).length; i++) {
-          if (data.watch[i].id === g.watch_id) { w = data.watch[i]; break; }
-        }
-        var shopLabel = w ? w.label : '';
-        var mk = g.maker || g.maker_slug || g.brand || 'other';
-        return matchesTokens(g.title + ' ' + makerDisplayName(mk) + ' ' + mk + ' ' + shopLabel, tokens);
-      });
+      soldGroups = filterSoldGroupsBySearch(soldGroups, tokens);
     }
     swDeckCounts.sold = soldGroups.length;
 
     html += '</ul>';
     return { html: html, models: models, decks: decks, counts: swDeckCounts };
+  }
+
+  function soldGroupText(g) {
+    var w = null;
+    for (var i = 0; i < (data.watch || []).length; i++) {
+      if (data.watch[i].id === g.watch_id) { w = data.watch[i]; break; }
+    }
+    var shopLabel = w ? w.label : '';
+    var mk = g.maker || g.maker_slug || g.brand || 'other';
+    return g.title + ' ' + makerDisplayName(mk) + ' ' + mk + ' ' + shopLabel;
+  }
+  function filterSoldGroupsBySearch(groups, tokens) {
+    if (!fuzzyOn()) {
+      return groups.filter(function (g) { return matchesTokens(soldGroupText(g), tokens); });
+    }
+    var cands = [];
+    groups.forEach(function (g) {
+      var lvl = searchLevel(g, soldGroupText(g));
+      if (lvl) cands.push({ g: g, lvl: lvl });
+    });
+    var picked = pickSearchMatches(cands);
+    if (swFuzzy.soldChip || swState.stockFilter === 'sold') swFuzzy.stock = picked;
+    return picked.list;
   }
 
   // Build sold-out maker decks for the In stock tab when the "Sold out" chip is active.
@@ -1264,15 +1392,7 @@
 
     // Search filter
     if (searching) {
-      groups = groups.filter(function (g) {
-        var w = null;
-        for (var i = 0; i < (data.watch || []).length; i++) {
-          if (data.watch[i].id === g.watch_id) { w = data.watch[i]; break; }
-        }
-        var shopLabel = w ? w.label : '';
-        var mk = g.maker || g.maker_slug || g.brand || 'other';
-        return matchesTokens(g.title + ' ' + makerDisplayName(mk) + ' ' + mk + ' ' + shopLabel, tokens);
-      });
+      groups = filterSoldGroupsBySearch(groups, tokens);
     }
 
     // Group by maker
@@ -1310,7 +1430,9 @@
 
     var html = '';
     if (count === 0) {
-      html = '<p class="restocks-empty">No pens sold out in the last 3 days.</p>';
+      html = searching
+        ? '<p class="restocks-empty">No sold-out pens match ' + quotedQuery() + '.</p><p class="sw-empty-actions"><button type="button" class="sw-linkbtn" data-sw-clear>Clear search</button></p>'
+        : '<p class="restocks-empty">No pens sold out in the last 3 days.</p>';
     } else {
       html = '<ul class="sw-list pen-cards">';
       makerList.forEach(function (m) {
@@ -1377,7 +1499,7 @@
         metaParts.push(timeStr);
 
         // Lead card name
-        var leadName = stripMakerName(lead.title, m.name);
+        var leadName = cleanPenTitle(stripMakerName(lead.title, m.name));
         var leadUrl = lead.url || '';
         var leadAttrs = ' title="' + escapeHtml(lead.title) + '" data-product="' + escapeHtml(lead.title) + '"';
         if (leadWatch && !isPrivate) {
@@ -1762,9 +1884,15 @@
   function isTrpcWatch(g) {
     return !!(g && g.watch_id === TRCPC_WATCH_ID);
   }
+  // Some shop feeds put the literal word "undefined" in front of a title; don't show it.
+  function cleanPenTitle(t) {
+    var s = String(t == null ? '' : t);
+    var out = s.replace(/^undefined\s+-\s+/i, '');
+    return out || s;
+  }
   function trpcVariantName(source) {
     source = source || {};
-    var raw = String(source.product_name || source.name || source.product || '');
+    var raw = cleanPenTitle(String(source.product_name || source.name || source.product || ''));
     var stripped = raw.replace(/^\s*Titanium bolt pens\s*[\-\u2013\u2014:]?\s*/i, '').replace(/^\s+|\s+$/g, '');
     if (stripped.length < 2) return productTitle(source);
     return stripped;
@@ -2121,7 +2249,7 @@
     var fastHref = best.url || best.product_url || '/stock-watch/stats/';
     el.setAttribute('href', fastHref);
     if (/^https?:/.test(fastHref)) el.setAttribute('rel', 'noopener');
-    el.innerHTML = '<span class="sw-fast-text"><span class="sw-fast-label">Fastest today</span><span class="sw-fast-name">' + escapeHtml(best.title) + '</span></span>' +
+    el.innerHTML = '<span class="sw-fast-text"><span class="sw-fast-label">Fastest today</span><span class="sw-fast-name">' + escapeHtml(cleanPenTitle(best.title)) + '</span></span>' +
       '<span class="sw-fast-dur"><b>' + escapeHtml(formatDuration(best.sold_out_in_ms)) + '</b><span>sold out</span></span>';
     el.hidden = false;
   }
@@ -2132,7 +2260,7 @@
       var href = c.url || '/stock-watch/';
       return '<a class="sw-fast sw-fast--live" href="' + escapeHtml(href) + '"' + (/^https?:/.test(href) ? ' rel="noopener"' : '') + '>' +
         '<span class="sw-fast-text"><span class="sw-fast-label">Selling fast' + (c.maker ? ' \u00b7 ' + escapeHtml(c.maker) : '') + '</span>' +
-        '<span class="sw-fast-name">' + escapeHtml(c.title) + '</span></span>' +
+        '<span class="sw-fast-name">' + escapeHtml(cleanPenTitle(c.title)) + '</span></span>' +
         '<span class="sw-fast-dur"><b>' + escapeHtml(String(c.currQty)) + '</b><span>left of ' + escapeHtml(String(c.startQty)) + '</span></span>' +
         '</a>';
     }).join('');
@@ -2263,7 +2391,7 @@
     var rowClass = 'sw-row' + (g.kind === 'sold' ? ' is-sold' : '') + ((g.kind === 'new' || g.kind === 'back') && g.soldAfter ? ' is-gone' : '');
     var html = '<li class="' + rowClass + '">' +
       labelHtml +
-      '<a class="sw-name" href="' + escapeHtml(g.url) + '" rel="noopener" data-shop="' + escapeHtml(shopSlugFor(g)) + '" data-product="' + escapeHtml(g.title || '') + '">' + escapeHtml(g.title) + '</a>' +
+      '<a class="sw-name" href="' + escapeHtml(g.url) + '" rel="noopener" data-shop="' + escapeHtml(shopSlugFor(g)) + '" data-product="' + escapeHtml(g.title || '') + '">' + escapeHtml(cleanPenTitle(g.title)) + '</a>' +
       '<p class="sw-meta">' + tag + ' ' + meta + '</p>' +
       '<span class="sw-chev" aria-hidden="true">&#8250;</span>' +
       '</li>';
@@ -2296,14 +2424,14 @@
     var rw = !g.maker_slug ? retailerWatch(g.watch_id) : null;
     var meta = [];
     var makerHtml = '';
-    var displayName = g.title;
+    var displayName = cleanPenTitle(g.title);
     if (!opts.hideMaker && mk) {
       makerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(mk)) + '</a>';
-      displayName = stripMakerName(g.title, makerDisplayName(mk));
+      displayName = cleanPenTitle(stripMakerName(g.title, makerDisplayName(mk)));
     } else if (!opts.hideMaker && rw) {
       makerHtml = '<a class="pen-card-maker" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>';
     } else if (opts.hideMaker && mk) {
-      displayName = stripMakerName(g.title, makerDisplayName(mk));
+      displayName = cleanPenTitle(stripMakerName(g.title, makerDisplayName(mk)));
     }
     if (rw && mk) {
       meta.push('<a class="sw-at" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '">@ ' + escapeHtml(rw.label) + '</a>');
@@ -2936,7 +3064,7 @@
     var latest = document.getElementById('latest');
     var stock = document.getElementById('in-stock');
     var drops = document.getElementById('drops');
-    var searching = queryTokens().length > 0;
+    var searching = searchActive();
     // While searching, show both lists so search still covers everything.
     if (latest) latest.hidden = !searching && swTab !== 'latest';
     if (stock) stock.hidden = !searching && swTab !== 'in-stock';
@@ -3027,20 +3155,36 @@
 
     // Search filter for the landed and sold feeds (text: title + maker name + shop label)
     var tokens = queryTokens();
-    if (tokens.length) {
-      var feedMatch = function (g) {
+    swFuzzy.feed = null;
+    swFuzzy.stock = null;
+    if (searchActive()) {
+      var feedText = function (g) {
         var shop = '';
         (data && data.watch || []).forEach(function (w) { if (w.id === g.watch_id) shop = w.label || ''; });
         var mk = makersOf(g);
-        return matchesTokens(g.title + ' ' + (mk ? makerDisplayName(mk) + ' ' + mk : '') + ' ' + shop, tokens);
+        return g.title + ' ' + (mk ? makerDisplayName(mk) + ' ' + mk : '') + ' ' + shop;
       };
-      landed = landed.filter(feedMatch);
-      sold = sold.filter(feedMatch);
+      if (fuzzyOn()) {
+        // Exact and close matches are decided over both feeds together (New/Sold chips apply after).
+        var feedCands = [];
+        landed.concat(sold).forEach(function (g) {
+          var lvl = searchLevel(g, feedText(g));
+          if (lvl) feedCands.push({ g: g, lvl: lvl });
+        });
+        var fp = pickSearchMatches(feedCands);
+        swFuzzy.feed = fp;
+        landed = landed.filter(function (g) { return fp.list.indexOf(g) !== -1; });
+        sold = sold.filter(function (g) { return fp.list.indexOf(g) !== -1; });
+      } else {
+        var feedMatch = function (g) { return matchesTokens(feedText(g), tokens); };
+        landed = landed.filter(feedMatch);
+        sold = sold.filter(feedMatch);
+      }
     }
 
     // "New since your last visit": count the same landed entries the feed shows (after favorites/search).
     var sinceRes = renderSince(landed);
-    if (sinceOnly && sinceRes && sinceRes.total && !tokens.length && swTab === 'latest') {
+    if (sinceOnly && sinceRes && sinceRes.total && !searchActive() && swTab === 'latest') {
       var sinceSet = sinceRes.items;
       landed = landed.filter(function (g) { return sinceSet.indexOf(g) !== -1; });
       sold = [];
@@ -3066,7 +3210,7 @@
       } else {
         var msg;
         if (tokens.length) {
-          msg = 'No matches in this section.';
+          msg = fuzzyOn() ? 'No matches in the last 3 days.' : 'No matches in this section.';
         } else if (favOnly && hasFavs) {
           msg = 'No activity from your favorite makers in the last 3 days.';
         } else if (feedFilter === 'sold') {
@@ -3155,9 +3299,48 @@
     updateFastChip();
     updateFilterButton();
     }
+    if (fuzzyOn()) renderSearchNote();
     computeSellingFast();
     renderSellingFastTop();
     setTab(swTab, false);
+  }
+
+  // Plain note above the results when close (typo) matches are shown, and a clear no-results message.
+  function quotedQuery() {
+    return '\u201c' + String(swState.q || '').replace(/^\s+|\s+$/g, '') + '\u201d';
+  }
+  function fuzzyNoteText(p) {
+    if (!p || !p.fuzzy) return '';
+    if (p.exact === 0) return 'No exact match for ' + quotedQuery() + '. Showing close matches.';
+    return 'Also showing close matches for ' + quotedQuery() + '.';
+  }
+  function renderSearchNote() {
+    var el = document.getElementById('sw-search-note');
+    if (!el) return;
+    var text = '';
+    if (searchActive()) {
+      var parts = [];
+      var latest = document.getElementById('latest');
+      var stock = document.getElementById('in-stock');
+      var f = swFuzzy.feed, st = swFuzzy.stock;
+      var feedShown = f ? f.list.length : 0;
+      var stockShown = st ? st.list.length : 0;
+      if (f && f.fuzzy) parts.push(fuzzyNoteText(f));
+      if (st && st.fuzzy && fuzzyNoteText(st) !== parts[0]) parts.push(fuzzyNoteText(st));
+      text = parts.join(' ');
+      var price = fuzzyParsed().price;
+      if (price && (feedShown || stockShown)) {
+        text += (text ? ' ' : '') + 'Price ' + price.label + ', in each pen\u2019s listed currency.';
+      }
+      if (!feedShown && !stockShown) {
+        text = 'No pens match ' + quotedQuery() + '. Check the spelling, or try fewer words or a maker name.';
+      }
+    }
+    el.textContent = text;
+    el.hidden = !text;
+    // The note already says nothing matched, so drop the repeated "No matches" line above it.
+    var resultEl = document.getElementById('sw-result');
+    if (resultEl && text && resultEl.textContent === 'No matches') resultEl.hidden = true;
   }
 
   function renderHomepageMode(groups) {
@@ -3412,6 +3595,317 @@
     setTimeout(function () { target2.classList.remove('sw-alert-flash'); }, 4000);
   }
 
+
+  // ---- Fuzzy search UI: clear button and suggestions (same behaviour as the Maker Map search) ----
+  var swSuggest = { items: [], index: -1, index_: null, indexData: null };
+  function makerOnMap(slug) {
+    if (!slug) return false;
+    return Object.prototype.hasOwnProperty.call(makersMap, slug);
+  }
+  function suggestIndex() {
+    if (swSuggest.indexData === data && swSuggest.index_) return swSuggest.index_;
+    var makers = {};
+    var pens = [];
+    var seenPen = {};
+    function makerEntry(slug) {
+      if (!makers[slug]) makers[slug] = { slug: slug, name: makerDisplayName(slug), stock: 0, any: 0, doc: null };
+      return makers[slug];
+    }
+    var watchById = {};
+    (data && data.watch || []).forEach(function (w) { watchById[w.id] = w; });
+    Object.keys(data && data.stock_now || {}).forEach(function (id) {
+      var w = watchById[id] || {};
+      var snap = data.stock_now[id] || {};
+      var items = Array.isArray(snap.items) ? snap.items : [];
+      var isRetailer = !!(w.retailer || !w.maker_slug);
+      var groups = groupRetailerModels(groupByProduct(items), isRetailer);
+      groups.forEach(function (g) {
+        var slug = g.maker || w.maker_slug || '';
+        if (!makerOnMap(slug)) return;
+        var m = makerEntry(slug);
+        m.stock++;
+        var price = groupPriceText(g);
+        pens.push({ kind: 'stock', title: g.product, maker: slug, makerName: m.name, url: g.url, price: price, g: g,
+          text: g.product + ' ' + m.name + ' ' + slug + ' ' + (g.brand || '') + ' ' + (w.label || '') });
+      });
+    });
+    var recent = computeRecentGroups(data, Date.now());
+    [['latest', recent.landed], ['sold', recent.sold]].forEach(function (pair) {
+      (pair[1] || []).forEach(function (g) {
+        var slug = makersOf(g) || '';
+        if (!makerOnMap(slug)) return;
+        var url = g.product_url || g.url || '';
+        var key = slug + '|' + normPenUrl(url || g.title);
+        if (seenPen[key]) return;
+        seenPen[key] = true;
+        var m = makerEntry(slug);
+        pens.push({ kind: pair[0], title: g.title, maker: slug, makerName: m.name, url: url, price: g.price ? priceText(g.price) : '', g: g,
+          text: soldGroupText(g) });
+      });
+    });
+    Object.keys(makers).forEach(function (slug) {
+      var m = makers[slug];
+      m.doc = StockSearch.prep(m.name + ' ' + slug.replace(/-/g, ' '));
+    });
+    pens.forEach(function (p) {
+      p.doc = StockSearch.prep(p.text);
+      p.doc.price = priceRangeOf(p.g);
+      p.key = p.maker + '|' + StockSearch.norm(p.title);
+    });
+    // A pen in stock and in the feed: keep the in-stock one.
+    var byKey = {}, out = [];
+    pens.forEach(function (p) {
+      if (byKey[p.key] != null) {
+        if (p.kind === 'stock' && out[byKey[p.key]].kind !== 'stock') out[byKey[p.key]] = p;
+        return;
+      }
+      byKey[p.key] = out.length;
+      out.push(p);
+    });
+    swSuggest.index_ = { makers: Object.keys(makers).map(function (k) { return makers[k]; }), pens: out };
+    swSuggest.indexData = data;
+    return swSuggest.index_;
+  }
+  // Some shop feeds put the literal word "undefined" in front of a title; don't show it.
+  function cleanSuggestTitle(t) {
+    var out = String(t || '').replace(/^undefined\s*[-:–]?\s*/i, '').replace(/^\s+|\s+$/g, '');
+    return out || String(t || '');
+  }
+  function buildSuggestions(q) {
+    var parsed = StockSearch.parseQuery(q);
+    if (parsed.empty) return [];
+    var idx = suggestIndex();
+    // Favorites on: suggest only favorite makers and their pens, like the lists below.
+    var favSet = null;
+    if (favOnly) {
+      var favs = readFavorites();
+      if (favs.length) { favSet = {}; favs.forEach(function (f) { favSet[String(f).toLowerCase()] = true; }); }
+    }
+    function favOk(slug) { return !favSet || favSet[String(slug || '').toLowerCase()] === true; }
+    var items = [];
+    if (parsed.terms.length) {
+      var mc = [];
+      idx.makers.forEach(function (m) {
+        if (!favOk(m.slug)) return;
+        var lvl = StockSearch.matchDoc(m.doc, { terms: parsed.terms, price: null, empty: false });
+        if (lvl) mc.push({ g: m, lvl: lvl });
+      });
+      var mp = pickSearchMatches(mc);
+      mp.list.sort(function (a, b) {
+        var ea = mp.exactItems.indexOf(a) !== -1 ? 0 : 1, eb = mp.exactItems.indexOf(b) !== -1 ? 0 : 1;
+        if (ea !== eb) return ea - eb;
+        if (a.stock !== b.stock) return b.stock - a.stock;
+        return a.name.localeCompare(b.name);
+      });
+      mp.list.slice(0, 4).forEach(function (m) { items.push({ kind: 'maker', m: m }); });
+    }
+    var pc = [];
+    idx.pens.forEach(function (p) {
+      if (!favOk(p.maker)) return;
+      var lvl = StockSearch.matchDoc(p.doc, parsed);
+      if (lvl) pc.push({ g: p, lvl: lvl });
+    });
+    var pp = pickSearchMatches(pc);
+    var pens = pp.list;
+    // In-stock pens first, then recent activity.
+    pens = pens.filter(function (p) { return p.kind === 'stock'; }).concat(pens.filter(function (p) { return p.kind !== 'stock'; }));
+    pens.slice(0, 6).forEach(function (p) { items.push({ kind: 'pen', p: p }); });
+    return items;
+  }
+  function hideSwSuggestions() {
+    var list = document.getElementById('sw-suggest');
+    var input = document.getElementById('sw-q');
+    swSuggest.index = -1;
+    swSuggest.items = [];
+    if (list) { list.hidden = true; list.innerHTML = ''; }
+    var noteEl = document.getElementById('sw-search-note');
+    if (noteEl) noteEl.classList.remove('sw-note-covered');
+    if (input) {
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+    }
+  }
+  function renderSwSuggestions() {
+    var list = document.getElementById('sw-suggest');
+    var input = document.getElementById('sw-q');
+    if (!list || !input || !fuzzyOn() || !data) return;
+    var items = buildSuggestions(input.value);
+    swSuggest.items = items;
+    swSuggest.index = -1;
+    list.innerHTML = '';
+    if (!items.length) { hideSwSuggestions(); return; }
+    var lastKind = '';
+    items.forEach(function (item, i) {
+      if (item.kind !== lastKind) {
+        var h = document.createElement('li');
+        h.className = 'sw-suggest-head';
+        h.setAttribute('role', 'presentation');
+        h.textContent = item.kind === 'maker' ? 'Makers' : 'Pens';
+        list.appendChild(h);
+        lastKind = item.kind;
+      }
+      var li = document.createElement('li');
+      li.id = 'sw-suggest-' + i;
+      li.setAttribute('role', 'option');
+      li.setAttribute('data-sw-suggest', String(i));
+      var name = document.createElement('span');
+      name.className = 'filter-suggest-name';
+      var place = document.createElement('span');
+      place.className = 'filter-suggest-place';
+      if (item.kind === 'maker') {
+        name.textContent = item.m.name;
+        place.textContent = item.m.stock ? item.m.stock + ' in stock' : 'Nothing in stock now';
+      } else {
+        name.textContent = cleanSuggestTitle(stripPrefix(item.p.title, item.p.makerName) || item.p.title);
+        var bits = [item.p.makerName];
+        if (item.p.kind === 'sold') bits.push('Sold out');
+        else if (item.p.kind === 'latest') bits.push('Last 3 days');
+        if (item.p.price) bits.push(item.p.price);
+        place.textContent = bits.join(' \u00b7 ');
+      }
+      li.appendChild(name);
+      li.appendChild(place);
+      li.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+      li.addEventListener('click', function (ev) { ev.preventDefault(); pickSwSuggestion(i); });
+      list.appendChild(li);
+    });
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    var note = document.getElementById('sw-search-note');
+    if (note) note.classList.add('sw-note-covered');
+  }
+  function moveSwSuggest(dir) {
+    var list = document.getElementById('sw-suggest');
+    if (!list || list.hidden) return;
+    var opts = list.querySelectorAll('[role="option"]');
+    if (!opts.length) return;
+    swSuggest.index += dir;
+    if (swSuggest.index < 0) swSuggest.index = opts.length - 1;
+    if (swSuggest.index >= opts.length) swSuggest.index = opts.length - 1;
+    for (var i = 0; i < opts.length; i++) opts[i].setAttribute('aria-selected', i === swSuggest.index ? 'true' : 'false');
+    var input = document.getElementById('sw-q');
+    if (input) input.setAttribute('aria-activedescendant', opts[swSuggest.index].id);
+    opts[swSuggest.index].scrollIntoView({ block: 'nearest' });
+  }
+  function findPenCardByUrl(url) {
+    if (!url) return null;
+    var target = normPenUrl(url);
+    var order = swTab === 'latest' ? [swFeed, swStock] : [swStock, swFeed];
+    for (var i = 0; i < order.length; i++) {
+      var c = findPenCard(order[i], target);
+      if (c) return { card: c, where: order[i] === swFeed ? 'latest' : 'in-stock' };
+      // headline cards use the pen name link too
+      var links = order[i] ? order[i].querySelectorAll('a[href]') : [];
+      for (var j = 0; j < links.length; j++) {
+        if (normPenUrl(links[j].href) === target) {
+          var li = links[j].closest('li');
+          if (li) return { card: li, where: order[i] === swFeed ? 'latest' : 'in-stock' };
+        }
+      }
+    }
+    return null;
+  }
+  function syncClearButton() {
+    var btn = document.getElementById('sw-search-clear');
+    var input = document.getElementById('sw-q');
+    if (btn && input) btn.hidden = !input.value;
+  }
+  function applyQueryNow(value) {
+    var input = document.getElementById('sw-q');
+    if (input) input.value = value;
+    swState.q = value;
+    syncClearButton();
+    render();
+  }
+  function pickSwSuggestion(i) {
+    var item = swSuggest.items[i];
+    if (!item) return;
+    hideSwSuggestions();
+    var input = document.getElementById('sw-q');
+    if (item.kind === 'maker') {
+      // Filter to that maker with the page's existing search.
+      applyQueryNow(item.m.name);
+      mpTrack('stock-search/maker', 'Stock Watch search maker');
+      if (input) input.blur();
+      return;
+    }
+    var p = item.p;
+    // Make sure the pen is listed: keep the query if it already shows the pen, else search its title.
+    var found = findPenCardByUrl(p.url);
+    if (!found) {
+      applyQueryNow(p.title);
+      found = findPenCardByUrl(p.url);
+    }
+    if (!found && p.makerName) {
+      applyQueryNow(p.makerName);
+      found = findPenCardByUrl(p.url);
+    }
+    if (found) {
+      if (found.where === 'latest' && swTab !== 'latest') setTab('latest', false);
+      if (found.where === 'in-stock' && swTab !== 'in-stock' && swFeed && swFeed.contains(found.card) === false) { /* both visible while searching */ }
+      openAncestors(found.card);
+      highlightCard(found.card);
+    }
+    mpTrack('stock-search/pen', 'Stock Watch search pen');
+    if (input) input.blur();
+  }
+  function bindFuzzySearchUI() {
+    if (!fuzzyOn()) return;
+    var input = document.getElementById('sw-q');
+    var box = document.getElementById('sw-search-box');
+    if (!input || !box) return;
+    var clearBtn = document.getElementById('sw-search-clear');
+    syncClearButton();
+    input.addEventListener('input', function () {
+      syncClearButton();
+      ensureFuse();
+      renderSwSuggestions();
+    });
+    input.addEventListener('focus', function () {
+      ensureFuse();
+      if (input.value) renderSwSuggestions();
+    });
+    if (input.value) ensureFuse();
+    input.addEventListener('keydown', function (ev) {
+      var list = document.getElementById('sw-suggest');
+      var open = list && !list.hidden;
+      if (ev.key === 'ArrowDown') {
+        if (!open && input.value) renderSwSuggestions();
+        if (list && !list.hidden) { ev.preventDefault(); moveSwSuggest(1); }
+      } else if (ev.key === 'ArrowUp') {
+        if (open) { ev.preventDefault(); moveSwSuggest(-1); }
+      } else if (ev.key === 'Enter') {
+        if (open && swSuggest.index >= 0) {
+          ev.preventDefault();
+          pickSwSuggestion(swSuggest.index);
+        } else {
+          hideSwSuggestions();
+          swState.q = input.value;
+          render();
+          input.blur();
+        }
+      } else if (ev.key === 'Escape') {
+        if (open) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          hideSwSuggestions();
+        }
+      }
+    });
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        hideSwSuggestions();
+        applyQueryNow('');
+        input.focus();
+      });
+    }
+    document.addEventListener('click', function (ev) {
+      if (!ev.target.closest || !ev.target.closest('#sw-search-box')) hideSwSuggestions();
+    });
+    input.addEventListener('search', function () { syncClearButton(); });
+  }
+
   // Stale home-screen app: a resumed app window may keep an old page. When it comes back after
   // 60s+ hidden, fetch the page fresh and reload if it references a newer restocks.js version.
   var hiddenSince = null;
@@ -3480,6 +3974,7 @@
       setPageData(restocksData);
       loaded = true;
       lastFetchTime = Date.now();
+      if (fuseState.loaded) ensureVocab();
       if (swFeed && swStock && document.getElementById('sw-tabs')) { swTab = tabFromHash() || 'latest'; setTab(swTab, false); }
       scrollToHashSoon();
       render();
@@ -3637,7 +4132,7 @@
           var all = swStock.querySelectorAll('details');
           var anyClosed = false;
           for (var i = 0; i < all.length; i++) if (!all[i].open) anyClosed = true;
-          if (swTab !== 'in-stock' && !queryTokens().length) { setTab('in-stock', true); anyClosed = true; }
+          if (swTab !== 'in-stock' && !searchActive()) { setTab('in-stock', true); anyClosed = true; }
           for (var j = 0; j < all.length; j++) all[j].open = anyClosed;
           updateToggleAllLabel();
         });
@@ -3657,6 +4152,7 @@
         if (qEl) { qEl.value = ''; qEl.focus(); }
         render();
       });
+      bindFuzzySearchUI();
     }
 
     // Homepage mode event listeners

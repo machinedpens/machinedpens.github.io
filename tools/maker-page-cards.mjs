@@ -103,6 +103,13 @@ function dropLinePrefix(full, slug, line) {
 
 const LINK_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 1 0-5.66-5.66l-1 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 1 0 5.66 5.66l1-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
+// Some shop feeds put the literal word "undefined" in front of a title; don't show it.
+// Display only: card keys and link aliases keep using the stored name.
+export function cleanPenTitle(t) {
+  const s = String(t == null ? "" : t);
+  return s.replace(/^undefined\s+-\s+/i, "") || s;
+}
+
 function shareButton(key, fullName) {
   return '<button type="button" class="mp-share" data-key="' + esc(key) + '" data-title="' + esc(fullName) + '" aria-label="Share link to ' + esc(fullName) + '" title="Share link">' + LINK_ICON + "</button>";
 }
@@ -112,13 +119,13 @@ function cardHtml(c) {
     ? '<span class="pen-card-price">' + c.priceHtml + "</span>"
     : '<span class="pen-card-price pen-card-noprice" aria-label="No price">\u2014</span>';
   const meta = (c.metaParts || []).filter(Boolean);
-  const titleAttr = c.display !== c.full ? ' title="' + esc(c.full) + '"' : "";
+  const titleAttr = c.display !== c.full ? ' title="' + esc(cleanPenTitle(c.full)) + '"' : "";
   return '<li class="pen-card pen-card--' + c.state + ' mp-card" data-key="' + esc(c.key) + '">' +
-    '<div class="pen-card-main"><a class="pen-card-name" href="' + esc(c.url || "#") + '" rel="noopener"' + titleAttr + ">" + esc(c.display) + "</a>" +
+    '<div class="pen-card-main"><a class="pen-card-name" href="' + esc(c.url || "#") + '" rel="noopener"' + titleAttr + ">" + esc(cleanPenTitle(c.display)) + "</a>" +
     (meta.length ? '<div class="pen-card-meta">' + meta.join(" \u00b7 ") + "</div>" : "") +
     (c.extraHtml || "") +
     "</div>" +
-    '<div class="pen-card-side">' + (c.pillHtml || "") + price + shareButton(c.key, c.full) + "</div>" +
+    '<div class="pen-card-side">' + (c.pillHtml || "") + price + shareButton(c.key, cleanPenTitle(c.full)) + "</div>" +
     "</li>";
 }
 
@@ -420,6 +427,26 @@ export function renderCardsSection(opts) {
 
   const map = {};
   for (const c of reg.cards) map[c.key] = c.key;
+  // Old shared links used ids made from the broken "undefined - ..." titles. Point them at the
+  // card that shows that pen now, by its variant id (v-<id>), or at the card with the cleaned title.
+  for (const wid of ownWatchIds) {
+    const w = stateWatches[wid];
+    if (!w || !w.products) continue;
+    for (const [pid, p] of Object.entries(w.products)) {
+      const nm = String(p.name || "");
+      let broken = null;
+      if (/^undefined\s+-\s+/i.test(nm)) broken = nm;
+      else {
+        const m = nm.match(/^Titanium bolt pens\s+-\s+(.+)$/i);
+        if (m) broken = "undefined - " + m[1];
+      }
+      if (!broken) continue;
+      const va = reg.alias.get("v-" + pid);
+      const target = map["v-" + pid] || (va && va.key) || null;
+      if (!target) continue;
+      for (const a of ["p-" + urlSlug("", broken), urlSlug("", broken)]) if (!(a in map)) map[a] = target;
+    }
+  }
   for (const [a, v] of reg.alias) if (!(a in map)) map[a] = v.key;
   const json = JSON.stringify(map).replace(/</g, "\\u003c");
 

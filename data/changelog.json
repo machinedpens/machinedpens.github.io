@@ -7,6 +7,11 @@
       "date": "2026-12-24",
       "entries": [
         {
+          "title": "Smarter search on Stock Watch.",
+          "text": "The Stock Watch search now forgives typos, so \"titanum\" still finds titanium pens. As you type, it suggests makers and pens to tap. You can also search by price, like \"titanium under 200\".",
+          "tag": "Stock Watch"
+        },
+        {
           "title": "Maker pages now show pen cards.",
           "text": "Maker pages now show in-stock pens as cards, with a sold-out history going back to when tracking began for each maker. Each pen has its own link you can share, and tapping a card still opens the shop page.",
           "tag": "Map"

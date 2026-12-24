@@ -14938,6 +14938,23 @@
    },
    "in_stock_since": "2026-12-23T18:15:30.539Z",
    "sold_out_in_ms": 85501394
+  },
+  {
+   "id": "soldout-penchetta-52944611606817-20261224T193441",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "machinewise",
+   "watch_id": "penchetta",
+   "product_name": "MachineWise ROTA Titanium Ballpoint Pen – Click - Rose Pink Fluted - 381",
+   "product": "MachineWise ROTA Titanium Ballpoint Pen",
+   "product_url": "https://www.penchetta.com/products/machinewise-rota-click-titanium-ballpoint-pen",
+   "detected_at": "2026-12-24T19:34:41.109Z",
+   "price": {
+    "amount": 350,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-17T15:31:56.966Z",
+   "sold_out_in_ms": 619364143
   }
  ]
 }
