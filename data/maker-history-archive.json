@@ -14983,6 +14983,20 @@
     "amount": 90,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-autmog-68584882831547-20261224T220044",
+   "type": "restock",
+   "maker_slug": "autmog",
+   "watch_id": "autmog",
+   "product_name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
+   "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
+   "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-ohto-pg-m05np-needlepoint-refill",
+   "detected_at": "2026-12-24T22:00:44.690Z",
+   "price": {
+    "amount": 219,
+    "currency": "CAD"
+   }
   }
  ]
 }
