@@ -86,6 +86,8 @@ export function dropMakerPrefix(full, makerName) {
   if (!re || !re.test(s)) return s;
   const rest = s.replace(re, "").replace(/^[\s:\-\u2013]+/, "").trim();
   if (/^pens?\b/i.test(rest) && !/^pens?\s*[:\-\u2013]/i.test(rest)) return s;
+  // A collaboration name keeps both makers: "Tactile Turn x Carryology ..." stays whole.
+  if (/^(x|×)\s/i.test(rest)) return s;
   if (rest.length < 4 || GENERIC_REST.test(rest) || !/[a-z]/i.test(rest)) return s;
   return rest;
 }

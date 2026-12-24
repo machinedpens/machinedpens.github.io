@@ -89,3 +89,8 @@ test("generated maker pages: cards, combined history and a link map", async () =
   const plain = await rf(join(ROOT, "makers", "maxmadco", "index.html"), "utf8");
   assert.ok(!plain.includes("data-maker-cards"), "maker with no stock data keeps today's page");
 });
+
+test("name shortening keeps collaboration names whole", () => {
+  assert.equal(dropMakerPrefix("Big Idea Design x Chaves Fountain EDC Pen", "Big Idea Design"), "Big Idea Design x Chaves Fountain EDC Pen");
+  assert.equal(dropMakerPrefix("Tactile Turn x Carryology Essentials Slim Bolt Action Pen", "Tactile Turn"), "Tactile Turn x Carryology Essentials Slim Bolt Action Pen");
+});
