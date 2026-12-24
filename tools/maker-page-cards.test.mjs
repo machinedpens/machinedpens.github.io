@@ -94,3 +94,32 @@ test("name shortening keeps collaboration names whole", () => {
   assert.equal(dropMakerPrefix("Big Idea Design x Chaves Fountain EDC Pen", "Big Idea Design"), "Big Idea Design x Chaves Fountain EDC Pen");
   assert.equal(dropMakerPrefix("Tactile Turn x Carryology Essentials Slim Bolt Action Pen", "Tactile Turn"), "Tactile Turn x Carryology Essentials Slim Bolt Action Pen");
 });
+
+test("sold-out history section is left out when a maker has no recorded sell-outs", () => {
+  const base = { slug: "ajoto", makerName: "Ajoto" };
+  const empty = renderCardsSection({ ...base, history: [], trackingStart: "2026-12-09T00:00:00Z" });
+  assert.ok(!empty.includes("sold-out-history"), "no heading anchor");
+  assert.ok(!empty.includes("Sold-out history"), "no heading");
+  assert.ok(!empty.includes("Sold-outs seen since"), "no note");
+  assert.ok(!empty.includes("No sold-outs recorded yet"), "no empty message");
+  assert.ok(empty.includes('id="mp-linkmap"'), "rest of the section still renders");
+  const h = buildHistory({ slug: "billetspin", ownWatchIds: ["billetspin-fusion"], retailerWatchIds: [], events: [ev("soldout-billetspin-fusion-aaa-20261210T102127", "sold_out", "2026-12-10T10:21:27Z")], stateWatches: {} });
+  const withOne = renderCardsSection({ ...base, slug: "billetspin", makerName: "Billetspin", history: h, trackingStart: "2026-12-09T00:00:00Z" });
+  assert.ok(withOne.includes("Sold-out history (1 pen)"), "section appears once there is a sell-out");
+  assert.ok(withOne.includes("Sold-outs seen since"));
+});
+
+test("generated maker pages never show an empty sold-out history", async () => {
+  const { readdir } = await import("node:fs/promises");
+  const slugs = await readdir(join(ROOT, "makers"));
+  let pages = 0, withHistory = 0;
+  for (const slug of slugs) {
+    let s;
+    try { s = await rf(join(ROOT, "makers", slug, "index.html"), "utf8"); } catch { continue; }
+    if (!s.includes("data-maker-cards")) continue;
+    pages++;
+    assert.ok(!s.includes("Sold-out history (0 pens)") && !s.includes("No sold-outs recorded yet"), slug + " shows an empty sold-out history");
+    if (s.includes('id="sold-out-history"')) withHistory++;
+  }
+  assert.ok(pages > 0 && withHistory > 0);
+});
