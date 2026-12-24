@@ -8,6 +8,10 @@ import { gateRestocks, MapOnlyError } from './map-only.mjs';
 import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
 import { runCartPass, appendQtyHistory, HEARTBEAT_MS } from './cart-qty.mjs';
 import { loadSigner, signRequest } from '../push-worker/src/wba.mjs';
+import { createRequire } from 'node:module';
+
+// Gift cards are never pens: one shared rule for every watch (maker-filter.js), also applied by the publish gate.
+const { isGiftCard } = createRequire(import.meta.url)('../maker-filter.js');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -532,7 +536,7 @@ export async function fetchMivaCategoryItems(watch) {
   const ex = (watch.exclude || []).map((s) => String(s).toLowerCase());
   const html = await fetchTextWithTimeout(catUrl);
   const tiles = parseMivaCategory(html, catUrl)
-    .filter((t) => !ex.some((s) => t.title.toLowerCase().includes(s)));
+    .filter((t) => !isGiftCard(t.title) && !ex.some((s) => t.title.toLowerCase().includes(s)));
   if (tiles.length > maxProducts) {
     throw new Error('Miva category lists ' + tiles.length + ' products, over max_products ' + maxProducts);
   }
@@ -584,6 +588,7 @@ async function main() {
   // Past events of listings a watch excludes (e.g. OG Brad items that are not pens for sale) are dropped too.
   function eventExcluded(e) {
     const w = watchByIdAll[e.watch_id];
+    if (isGiftCard(e.product_name) || isGiftCard(e.product)) return true;
     if (!w) return false;
     const name = String(e.product_name || '').toLowerCase();
     return (w.exclude || []).some(x => String(x).toLowerCase() !== 'pencil' && name.includes(String(x).toLowerCase()));
@@ -993,6 +998,7 @@ async function main() {
     function checkExclude(text, productType = null) {
       if (!passesIncludeTypes(includeTypes, productType)) return true;
       if (failsInclude(text)) return true;
+      if (isGiftCard(text)) return true;
       if (!text) return false;
       const lowerText = String(text).toLowerCase();
       for (const x of exclude) {
@@ -1009,7 +1015,7 @@ async function main() {
       return false;
     }
 
-    const isExcluded = (title) => failsInclude(title) || exclude.some(x => {
+    const isExcluded = (title) => isGiftCard(title) || failsInclude(title) || exclude.some(x => {
       if (x === 'pencil') return pencilRegex.test(title) && !penRegex.test(title);
       return String(title || '').toLowerCase().includes(x);
     });
