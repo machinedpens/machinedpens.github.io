@@ -108,6 +108,11 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
   function savePrefs(prefs) {
     if (prefs && typeof prefs === "object") prefs.retailerSources = selectedRetailerSources.slice();
+    // Keyword alerts: a save that does not mention keywords keeps the stored ones.
+    if (prefs && typeof prefs === "object" && prefs.keywords === undefined) {
+      var prevPrefs = loadPrefs();
+      if (prevPrefs && prevPrefs.keywords && typeof prevPrefs.keywords === "object") prefs.keywords = prevPrefs.keywords;
+    }
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
     } catch (e) {
@@ -260,18 +265,22 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     return String(loadAccessCode() || "").trim();
   }
 
+  // KW_SEND_TO_SERVER stays false in the preview: the server does not store keywords yet.
+  var KW_SEND_TO_SERVER = false;
   function subscribeRequest(sub, makers, retailers, accessCode) {
     var payload = sub && sub.toJSON ? sub.toJSON() : sub;
-    return fetch(PUSH_WORKER_URL + "/subscribe", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    var body = {
         subscription: payload,
         makers: makers,
         retailers: retailers,
         retailerSources: selectedRetailerSources.filter(function (s) { return privateSlugs().indexOf(s) !== -1 || !privateLoaded; }),
         accessCode: accessCode
-      })
+    };
+    if (KW_SEND_TO_SERVER && KW_ENABLED) body.keywords = currentKeywordsMap();
+    return fetch(PUSH_WORKER_URL + "/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (res.ok) return { ok: true, access: (data && data.access) || null };
@@ -415,6 +424,428 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         throw err;
       });
     return makersPromise;
+  }
+
+  // ---------- KEYWORD ALERTS (preview) ----------
+  // Per chosen maker: optional keywords. No keywords = "All pens" (today's behaviour).
+  // Saved on this device under prefs.keywords = { slug: [words] }. The preview does
+  // not send them to the server yet; see specs/keyword-alerts.md.
+  var KM = window.MPKeywordMatch || null;
+  var KW_ENABLED = !!KM;
+  var makerKeywords = {};   // slug -> [words]
+  var kwLoaded = false;
+  var kwOpenSlug = null;    // maker whose keyword editor is open
+  var kwDrafts = {};        // slug -> text typed but not added yet
+  var kwNotes = {};         // slug -> short message under the editor
+  var kwData = null;        // { events: [], names: { slug: [names] } }
+  var kwDataPromise = null;
+
+  function loadKeywords() {
+    if (kwLoaded || !KW_ENABLED) return;
+    kwLoaded = true;
+    var prefs = loadPrefs();
+    var k = prefs && prefs.keywords;
+    if (k && typeof k === "object" && !Array.isArray(k)) {
+      for (var slug in k) {
+        if (!Object.prototype.hasOwnProperty.call(k, slug)) continue;
+        var list = KM.cleanList(k[slug]);
+        if (list.length) makerKeywords[slug] = list;
+      }
+    }
+  }
+
+  function currentKeywordsMap() {
+    var out = {};
+    for (var i = 0; i < selectedMakers.length; i++) {
+      var slug = selectedMakers[i];
+      if (makerKeywords[slug] && makerKeywords[slug].length) out[slug] = makerKeywords[slug].slice();
+    }
+    return out;
+  }
+
+  function saveKeywordsLocal() {
+    var prefs = loadPrefs() || {};
+    prefs.keywords = currentKeywordsMap();
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+  }
+
+  function makerNameOf(slug) {
+    for (var i = 0; i < makersList.length; i++) {
+      if (makersList[i].slug === slug) return makersList[i].name || slug;
+    }
+    return slug;
+  }
+
+  function possessive(name) {
+    return /s$/i.test(name) ? name + "'" : name + "'s";
+  }
+
+  function loadKeywordData() {
+    if (kwDataPromise) return kwDataPromise;
+    var getJson = function (url) {
+      return fetch(url).then(function (res) { return res.ok ? res.json() : null; }).catch(function () { return null; });
+    };
+    kwDataPromise = Promise.all([
+      getJson("/data/maker-history-archive.json"),
+      getJson("/data/restocks.json")
+    ]).then(function (got) {
+      var archive = got[0], restocks = got[1];
+      var byId = {};
+      var events = [];
+      var addEvent = function (e) {
+        if (!e || !e.id || byId[e.id]) return;
+        byId[e.id] = 1;
+        events.push(e);
+      };
+      if (archive && Array.isArray(archive.events)) archive.events.forEach(addEvent);
+      if (restocks && Array.isArray(restocks.restocks)) restocks.restocks.forEach(addEvent);
+      var names = {};
+      var addName = function (slug, n) {
+        if (!slug || !n) return;
+        (names[slug] = names[slug] || []).push(String(n));
+      };
+      events.forEach(function (e) { addName(e.maker_slug, KM.eventName(e)); });
+      var stock = restocks && restocks.stock_now;
+      if (stock && typeof stock === "object") {
+        for (var wid in stock) {
+          if (!Object.prototype.hasOwnProperty.call(stock, wid)) continue;
+          var w = stock[wid];
+          if (!w || !Array.isArray(w.items)) continue;
+          w.items.forEach(function (it) { addName(w.maker_slug, it && it.name); });
+        }
+      }
+      kwData = { events: events, names: names, ok: !!(archive || restocks) };
+      return kwData;
+    });
+    return kwDataPromise;
+  }
+
+  function keywordsOf(slug) {
+    return makerKeywords[slug] || [];
+  }
+
+  function setKeywords(slug, list) {
+    if (list && list.length) makerKeywords[slug] = list.slice();
+    else delete makerKeywords[slug];
+    saveKeywordsLocal();
+  }
+
+  function updateRowSummary(slug) {
+    if (!sheet) return;
+    var el = sheet.querySelector('.alerts-kw-sum[data-slug="' + slug + '"]');
+    if (!el) return;
+    var kws = keywordsOf(slug);
+    el.textContent = kws.length ? KM.summary(kws, 2) : "";
+    el.hidden = !kws.length;
+  }
+
+  function matchLineText(slug, kws, draft) {
+    var name = makerNameOf(slug);
+    if (!kwData || !kwData.ok) return "";
+    var words = kws.slice();
+    var typing = KM.cleanKeyword(draft || "");
+    if (typing && KM.normalize(typing).length >= KM.MIN_LEN) {
+      var r = KM.addKeyword(words, typing);
+      if (!r.error) words = r.keywords;
+    }
+    if (!words.length) return "";
+    var st = KM.matchStats(kwData.events, slug, words);
+    if (!st.total) return "No recent " + name + " alerts to compare yet.";
+    var of = "of " + possessive(name) + " last " + st.total + (st.total === 1 ? " alert" : " alerts");
+    if (st.matched === 0) return "None " + of + " would match. Check the spelling, or try another word.";
+    return st.matched + " " + of + " would match.";
+  }
+
+  function buildKeywordBlock(slug) {
+    var wrap = document.createElement("div");
+    wrap.className = "alerts-kw";
+    wrap.setAttribute("data-slug", slug);
+    renderKeywordBlock(wrap, slug);
+    return wrap;
+  }
+
+  function renderKeywordBlock(wrap, slug, focusSel) {
+    var name = makerNameOf(slug);
+    var kws = keywordsOf(slug);
+    var open = kwOpenSlug === slug;
+    wrap.innerHTML = "";
+
+    // Compact row: "All pens" or chips, plus "Add keywords" / "Edit".
+    var bar = document.createElement("div");
+    bar.className = "alerts-kw-bar";
+    if (!kws.length) {
+      var all = document.createElement("span");
+      all.className = "alerts-kw-all";
+      all.textContent = "All pens";
+      bar.appendChild(all);
+    } else {
+      var chips = document.createElement("div");
+      chips.className = "alerts-kw-chips";
+      chips.setAttribute("role", "list");
+      chips.setAttribute("aria-label", "Keywords for " + name);
+      kws.forEach(function (word, idx) {
+        var chip = document.createElement("span");
+        chip.className = "alerts-kw-chip";
+        chip.setAttribute("role", "listitem");
+        var t = document.createElement("span");
+        t.className = "alerts-kw-chip-text";
+        t.textContent = word;
+        chip.appendChild(t);
+        var x = document.createElement("button");
+        x.type = "button";
+        x.className = "alerts-kw-x";
+        x.setAttribute("aria-label", "Remove keyword " + word);
+        x.setAttribute("data-kw-index", String(idx));
+        x.textContent = "\u00D7";
+        x.addEventListener("click", function () {
+          var next = keywordsOf(slug).slice();
+          next.splice(idx, 1);
+          setKeywords(slug, next);
+          kwNotes[slug] = next.length ? "" : "No keywords left, so you'll get alerts for all " + name + " pens again.";
+          renderKeywordBlock(wrap, slug, next.length ? ".alerts-kw-toggle" : ".alerts-kw-toggle");
+          updateRowSummary(slug);
+          announce(kwNotes[slug] || ("Removed " + word + "."));
+        });
+        chip.appendChild(x);
+        chips.appendChild(chip);
+      });
+      bar.appendChild(chips);
+    }
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "alerts-kw-toggle";
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Done" : (kws.length ? "Edit" : "Add keywords");
+    toggle.setAttribute("aria-label", (open ? "Done editing keywords for " : (kws.length ? "Edit keywords for " : "Add keywords for ")) + name);
+    toggle.addEventListener("click", function () {
+      if (open) {
+        kwOpenSlug = null;
+        kwNotes[slug] = "";
+        renderKeywordBlock(wrap, slug, ".alerts-kw-toggle");
+      } else {
+        var prev = kwOpenSlug;
+        kwOpenSlug = slug;
+        if (prev && prev !== slug && sheet) {
+          var pw = sheet.querySelector('.alerts-kw[data-slug="' + prev + '"]');
+          if (pw) renderKeywordBlock(pw, prev);
+        }
+        renderKeywordBlock(wrap, slug, ".alerts-kw-input");
+        loadKeywordData().then(function () {
+          if (wrap.isConnected && kwOpenSlug === slug) refreshKeywordLive(wrap, slug);
+        });
+      }
+      updateFocusable();
+    });
+    bar.appendChild(toggle);
+    wrap.appendChild(bar);
+
+    if (open) {
+      var ed = document.createElement("div");
+      ed.className = "alerts-kw-editor";
+
+      var form = document.createElement("div");
+      form.className = "alerts-kw-form";
+      var input = document.createElement("input");
+      input.type = "text";
+      input.className = "alerts-kw-input";
+      input.placeholder = "Word in the pen name";
+      input.setAttribute("aria-label", "Keyword for " + name);
+      input.setAttribute("autocomplete", "off");
+      input.setAttribute("autocapitalize", "none");
+      input.setAttribute("enterkeyhint", "done");
+      input.spellcheck = false;
+      input.maxLength = KM.MAX_LEN + 5;
+      input.value = kwDrafts[slug] || "";
+      var addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "alerts-kw-add";
+      addBtn.textContent = "Add";
+      addBtn.setAttribute("aria-label", "Add keyword for " + name);
+      form.appendChild(input);
+      form.appendChild(addBtn);
+      ed.appendChild(form);
+
+      var tryAdd = function (raw, fromSuggestion) {
+        var res = KM.addKeyword(keywordsOf(slug), raw);
+        if (res.error === "empty") { input.focus(); return; }
+        if (res.error) {
+          kwNotes[slug] =
+            res.error === "short" ? "Use at least " + KM.MIN_LEN + " letters." :
+            res.error === "long" ? "Use " + KM.MAX_LEN + " characters or fewer." :
+            res.error === "duplicate" ? "\u201C" + KM.cleanKeyword(raw) + "\u201D is already added." :
+            "Up to " + KM.MAX_KEYWORDS + " keywords per maker.";
+          var noteEl = wrap.querySelector(".alerts-kw-note");
+          if (noteEl) { noteEl.textContent = kwNotes[slug]; noteEl.hidden = false; }
+          announce(kwNotes[slug]);
+          if (!fromSuggestion) input.focus();
+          return;
+        }
+        setKeywords(slug, res.keywords);
+        kwDrafts[slug] = "";
+        kwNotes[slug] = "";
+        renderKeywordBlock(wrap, slug, fromSuggestion ? ".alerts-kw-input" : ".alerts-kw-input");
+        updateRowSummary(slug);
+        announce("Added " + KM.cleanKeyword(raw) + ".");
+      };
+      addBtn.addEventListener("click", function () { tryAdd(input.value, false); });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); tryAdd(input.value, false); }
+      });
+      input.addEventListener("input", function () {
+        kwDrafts[slug] = input.value;
+        refreshKeywordLive(wrap, slug);
+      });
+      input.addEventListener("focus", function () { keepVisible(input); });
+
+      var sug = document.createElement("div");
+      sug.className = "alerts-kw-sugs";
+      ed.appendChild(sug);
+
+      var live = document.createElement("p");
+      live.className = "alerts-kw-live";
+      live.setAttribute("aria-live", "polite");
+      ed.appendChild(live);
+
+      var hint = document.createElement("p");
+      hint.className = "alerts-kw-hint";
+      hint.textContent = "Any word matches. Capitals, spaces and hyphens don't matter.";
+      ed.appendChild(hint);
+
+      wrap.appendChild(ed);
+    }
+
+    var note = document.createElement("p");
+    note.className = "alerts-kw-note";
+    note.setAttribute("role", "status");
+    note.textContent = kwNotes[slug] || "";
+    note.hidden = !kwNotes[slug];
+    wrap.appendChild(note);
+
+    if (open) refreshKeywordLive(wrap, slug);
+
+    if (focusSel) {
+      var f = wrap.querySelector(focusSel);
+      if (f) {
+        try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); }
+        if (focusSel === ".alerts-kw-input") keepVisible(f);
+      }
+    }
+  }
+
+  function refreshKeywordLive(wrap, slug) {
+    var name = makerNameOf(slug);
+    var kws = keywordsOf(slug);
+    var input = wrap.querySelector(".alerts-kw-input");
+    var draft = input ? input.value : "";
+    var sug = wrap.querySelector(".alerts-kw-sugs");
+    if (sug) {
+      sug.innerHTML = "";
+      if (kwData && kws.length < KM.MAX_KEYWORDS) {
+        var recent = KM.recentAlerts(kwData.events, slug, KM.RECENT_ALERTS).map(KM.eventName);
+        var list = KM.suggestKeywords(kwData.names[slug] || [], name, slug, kws, 5, recent);
+        if (list.length) {
+          var lbl = document.createElement("span");
+          lbl.className = "alerts-kw-sug-label";
+          lbl.textContent = "Suggestions";
+          sug.appendChild(lbl);
+          list.forEach(function (word) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "alerts-kw-sug";
+            b.textContent = "+ " + word;
+            b.setAttribute("aria-label", "Add keyword " + word);
+            // Keep focus in the input so the phone keyboard stays open.
+            b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+            b.addEventListener("click", function () {
+              var res = KM.addKeyword(keywordsOf(slug), word);
+              if (res.error) return;
+              setKeywords(slug, res.keywords);
+              kwNotes[slug] = "";
+              renderKeywordBlock(wrap, slug, input && document.activeElement === input ? ".alerts-kw-input" : null);
+              updateRowSummary(slug);
+              announce("Added " + word + ".");
+              updateFocusable();
+            });
+            sug.appendChild(b);
+          });
+        }
+      }
+    }
+    var live = wrap.querySelector(".alerts-kw-live");
+    if (live) {
+      var text = matchLineText(slug, kws, draft);
+      live.textContent = text;
+      live.hidden = !text;
+      live.classList.toggle("is-none", /^None /.test(text));
+    }
+  }
+
+  var kwLiveRegion = null;
+  function announce(text) {
+    if (!sheet || !text) return;
+    if (!kwLiveRegion || !kwLiveRegion.isConnected) {
+      kwLiveRegion = document.createElement("span");
+      kwLiveRegion.className = "alerts-kw-sr";
+      kwLiveRegion.setAttribute("aria-live", "polite");
+      sheet.appendChild(kwLiveRegion);
+    }
+    kwLiveRegion.textContent = "";
+    setTimeout(function () { if (kwLiveRegion) kwLiveRegion.textContent = text; }, 30);
+  }
+
+  // Keep the keyword input (and its match line) above the on-screen keyboard.
+  // Scrolls the maker list and the sheet by hand. Never moves the page behind the sheet.
+  function scrollWithin(box, el, topPad, bottomPad) {
+    if (!box || !el) return;
+    var r = el.getBoundingClientRect();
+    var b = box.getBoundingClientRect();
+    if (r.bottom > b.bottom - bottomPad) box.scrollTop += r.bottom - (b.bottom - bottomPad);
+    else if (r.top < b.top + topPad) box.scrollTop -= (b.top + topPad - r.top);
+  }
+
+  function keepVisible(el) {
+    setTimeout(function () {
+      if (!el || !el.isConnected || !sheet) return;
+      var item = el.closest ? el.closest('.alerts-item') : null;
+      var list = el.closest ? el.closest('.alerts-list') : null;
+      var block = el.closest ? el.closest('.alerts-kw') : null;
+      var row = item ? item.querySelector('.alerts-row') : null;
+      // Show the maker's own row above the editor when it fits.
+      if (list && row && block) {
+        var lr = list.getBoundingClientRect();
+        var need = block.getBoundingClientRect().bottom - row.getBoundingClientRect().top;
+        if (need <= lr.height - 8) scrollWithin(list, row, 4, 0);
+        scrollWithin(list, block, 48, 6);
+        // Short list (small phone): keep the input and the match line in view, even if suggestions scroll.
+        var liveEl = block.querySelector('.alerts-kw-live:not([hidden])') || block.querySelector('.alerts-kw-hint');
+        if (liveEl && item.getBoundingClientRect().height > lr.height - 8) {
+          var lb = liveEl.getBoundingClientRect().bottom;
+          var ib = el.getBoundingClientRect().top;
+          if (lb - ib <= lr.height - 12) {
+            var over = lb - (list.getBoundingClientRect().bottom - 6);
+            if (over > 0) list.scrollTop += over;
+          }
+        }
+        // The input itself always stays in view.
+        var ir = el.getBoundingClientRect();
+        var lnow = list.getBoundingClientRect();
+        if (ir.top < lnow.top + 4) list.scrollTop -= (lnow.top + 4 - ir.top);
+      }
+      var vv = window.visualViewport;
+      if (vv && sheet) {
+        var viewBottom = vv.offsetTop + vv.height;
+        var target = block || el;
+        var rect = target.getBoundingClientRect();
+        if (rect.bottom > viewBottom - 12) sheet.scrollTop += rect.bottom - (viewBottom - 12);
+      }
+    }, 250);
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", function () {
+      var a = document.activeElement;
+      if (a && a.classList && a.classList.contains("alerts-kw-input")) keepVisible(a);
+    });
   }
 
   // ---------- SHEET MANAGEMENT ----------
@@ -798,7 +1229,10 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         var f = (filter || "").toLowerCase();
         return name.indexOf(f) !== -1 || slug.indexOf(f) !== -1;
       });
+      loadKeywords();
       filtered.forEach(function (maker) {
+        var item = document.createElement("li");
+        item.className = "alerts-item";
         var row = document.createElement("label");
         row.className = "alerts-row";
         var checkbox = document.createElement("input");
@@ -817,21 +1251,45 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
           updateCount();
           updateLimitState();
           updateActions();
+          if (KW_ENABLED) syncKeywordBlock(item, maker.slug, checkbox.checked);
         });
         row.appendChild(checkbox);
         var nameSpan = document.createElement("span");
         nameSpan.textContent = maker.name;
         row.appendChild(nameSpan);
+        if (KW_ENABLED) {
+          var sum = document.createElement("span");
+          sum.className = "alerts-kw-sum";
+          sum.setAttribute("data-slug", maker.slug);
+          var kws0 = keywordsOf(maker.slug);
+          sum.textContent = kws0.length ? KM.summary(kws0, 2) : "";
+          sum.hidden = !kws0.length || !checkbox.checked;
+          row.appendChild(sum);
+        }
         if (RETAILER_ONLY.indexOf(maker.slug) !== -1) {
           var hint = document.createElement("span");
           hint.className = "alerts-hint";
           hint.textContent = "via retailers";
           row.appendChild(hint);
         }
-        list.appendChild(row);
+        item.appendChild(row);
+        if (KW_ENABLED && checkbox.checked) item.appendChild(buildKeywordBlock(maker.slug));
+        list.appendChild(item);
       });
       updateCount();
       updateLimitState();
+    }
+
+    function syncKeywordBlock(item, slug, checked) {
+      var block = item.querySelector(".alerts-kw");
+      if (checked && !block) item.appendChild(buildKeywordBlock(slug));
+      if (!checked && block) {
+        block.remove();
+        if (kwOpenSlug === slug) kwOpenSlug = null;
+      }
+      var sum = item.querySelector(".alerts-kw-sum");
+      if (sum) sum.hidden = !checked || !keywordsOf(slug).length;
+      updateFocusable();
     }
 
     function updateCount() {
