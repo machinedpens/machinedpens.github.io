@@ -27,6 +27,8 @@ import { fastTick, FAST_REGISTRY, fastProbe, remoteFetchFromReport } from "./fas
 import { loadSigner } from "./wba.mjs";
 import { loadSources, sourcesForTier, validateSources, PSRC_LIST_KEY, dueSources, ingestPrivate, rowsForTier, adminStatus, resumeSource } from "./private.js";
 import { handleDashboardData } from "./dashboard.js";
+import { readStoredKeywords, validateKeywordsInput, ruleForRecord, penPasses } from "./keywords.js";
+import { filterBatchForRule, filterFastVariantsForRule } from "./kwfilter.js";
 
 const ALLOWED_PUSH_HOSTS = [
   "fcm.googleapis.com",
@@ -630,12 +632,28 @@ export default {
           }
         }
 
+        // Keyword rules. Missing "keywords" (older pages, daily resync) keeps the stored
+        // ones; an explicit object replaces them ({} clears). Words for makers no longer
+        // chosen are dropped.
+        let keywords;
+        if (body.keywords === undefined) {
+          keywords = readStoredKeywords(existing?.keywords);
+        } else {
+          const kv = validateKeywordsInput(body.keywords);
+          if (kv.error) return json({ error: kv.error }, 400, cors);
+          keywords = kv.keywords;
+        }
+        const chosenSlugs = new Set([...makers, ...retailerSources]);
+        for (const slug of Object.keys(keywords)) if (!chosenSlugs.has(slug)) delete keywords[slug];
+        const hasKeywords = Object.keys(keywords).length > 0;
+
         const newRecord = {
           id,
           endpoint,
           keys,
           makers,
           retailers,
+          ...(hasKeywords ? { keywords } : {}),
           ...(retailerSources.length ? { retailerSources } : {}),
           tier,
           kver: version,
@@ -654,6 +672,7 @@ export default {
             existing.keys?.auth === keys.auth &&
             JSON.stringify(existing.makers) === JSON.stringify(makers) &&
             JSON.stringify(existing.retailerSources || []) === JSON.stringify(retailerSources) &&
+            JSON.stringify(readStoredKeywords(existing.keywords)) === JSON.stringify(keywords) &&
             existing.retailers === retailers) {
           return json({ ok: true, id, changed: false, access }, 200, cors);
         }
@@ -904,7 +923,14 @@ export default {
           const record = await readSub(env, delivery.id);
           if (!record) return { id: delivery.id, result: "skipped" };
           if (!isLive(record, keys, nowS)) return { id: delivery.id, result: "skippedLive" };
-          const batch = batches[delivery.batchIndex];
+          let batch = batches[delivery.batchIndex];
+          // Keyword rules: keep only the pens that pass this subscriber's words for the maker.
+          const kwRule = ruleForRecord(record, batch.maker);
+          if (kwRule) {
+            const kwBatch = filterBatchForRule(batch, kwRule);
+            if (!kwBatch) return { id: delivery.id, result: 'skippedKeywords' };
+            batch = kwBatch;
+          }
           const batchVariants = Array.isArray(batch.variants) ? batch.variants : [];
           let skipFast = false;
           if (batchVariants.length > 0) {
@@ -951,7 +977,7 @@ export default {
         for (const r of results) {
           if (r.result === "sent") sent++;
           else if (r.result === "failed") failed++;
-          else if (r.result === "skippedLive" || r.result === "skippedFast") skipped++;
+          else if (r.result === "skippedLive" || r.result === "skippedFast" || r.result === "skippedKeywords") skipped++;
           else if (r.result === "dead") prunedIds.add(r.id);
         }
 

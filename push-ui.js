@@ -265,8 +265,24 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     return String(loadAccessCode() || "").trim();
   }
 
-  // KW_SEND_TO_SERVER stays false in the preview: the server does not store keywords yet.
-  var KW_SEND_TO_SERVER = false;
+  // Keyword words are sent with every save once the matching helper is loaded.
+  var KW_SEND_TO_SERVER = true;
+  // Words for the makers in this save, read from this device's stored prefs.
+  // null = matching helper missing: send no keywords field, so the server keeps its stored words.
+  function keywordsForSave(makers) {
+    if (!KW_ENABLED) return null;
+    loadKeywords();
+    var out = {};
+    var list = Array.isArray(makers) ? makers : [];
+    for (var i = 0; i < list.length; i++) {
+      var slug = list[i];
+      if (makerRules[slug] && !KM.ruleIsAll(makerRules[slug])) {
+        var r = ruleOf(slug);
+        out[slug] = { only: r.only, skip: r.skip };
+      }
+    }
+    return out;
+  }
   function subscribeRequest(sub, makers, retailers, accessCode) {
     var payload = sub && sub.toJSON ? sub.toJSON() : sub;
     var body = {
@@ -276,7 +292,10 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         retailerSources: selectedRetailerSources.filter(function (s) { return privateSlugs().indexOf(s) !== -1 || !privateLoaded; }),
         accessCode: accessCode
     };
-    if (KW_SEND_TO_SERVER && KW_ENABLED) body.keywords = currentKeywordsMap();
+    if (KW_SEND_TO_SERVER) {
+      var kw = keywordsForSave((makers || []).concat(body.retailerSources || []));
+      if (kw) body.keywords = kw;
+    }
     return fetch(PUSH_WORKER_URL + "/subscribe", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -469,10 +488,64 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     return out;
   }
 
+  function allKeywordsMap() {
+    var out = {};
+    for (var slug in makerRules) {
+      if (!Object.prototype.hasOwnProperty.call(makerRules, slug)) continue;
+      if (makerRules[slug] && !KM.ruleIsAll(makerRules[slug])) {
+        var r = ruleOf(slug);
+        out[slug] = { only: r.only, skip: r.skip };
+      }
+    }
+    return out;
+  }
+
   function saveKeywordsLocal() {
     var prefs = loadPrefs() || {};
-    prefs.keywords = currentKeywordsMap();
+    prefs.keywords = allKeywordsMap();
     try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+  }
+
+  // Words are saved on the server as soon as the maker screen is left, so alerts follow
+  // them right away. Only for people already getting alerts; otherwise Save or Turn on sends them.
+  var kwSyncFailed = false;
+  var kwSyncSeq = 0;
+  function syncKeywordsToServer() {
+    if (!KW_SEND_TO_SERVER || !KW_ENABLED) return;
+    if (!isSubscribed || !currentSubscription) return;
+    var code = loadAccessCode();
+    if (!code) return;
+    var prefs = loadPrefs() || {};
+    var makers = Array.isArray(prefs.makers) ? prefs.makers.slice() : selectedMakers.slice();
+    var seq = ++kwSyncSeq;
+    subscribeRequest(currentSubscription, makers, prefs.retailers !== false, code).then(function (result) {
+      if (seq !== kwSyncSeq) return;
+      kwSyncFailed = !result.ok;
+      if (result.ok) {
+        var p2 = loadPrefs() || {};
+        p2.synced = Date.now();
+        if (result.access) p2.access = result.access;
+        savePrefs(p2);
+      }
+      showKeywordSyncState();
+    }).catch(function () {
+      if (seq !== kwSyncSeq) return;
+      kwSyncFailed = true;
+      showKeywordSyncState();
+    });
+  }
+  function showKeywordSyncState() {
+    if (!sheet) return;
+    var el = sheet.querySelector('.alerts-kw-sync');
+    if (!kwSyncFailed) { if (el && el.parentNode) el.parentNode.removeChild(el); return; }
+    if (!el) {
+      el = document.createElement('p');
+      el.className = 'alerts-kw-sync';
+      el.setAttribute('role', 'alert');
+      var body = sheet.querySelector('.alerts-body') || sheet;
+      body.insertBefore(el, body.firstChild);
+    }
+    el.textContent = "Your words are saved on this phone, but couldn't be saved for alerts. Tap Save to try again.";
   }
 
   function makerNameOf(slug) {
@@ -619,6 +692,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     if (KM.ruleIsAll(ms.draft)) delete makerRules[slug];
     else makerRules[slug] = KM.readRule(ms.draft);
     saveKeywordsLocal();
+    syncKeywordsToServer();
     makerScreen = null;
     if (ms.pushed && !fromPop) {
       ms.skipNextPop = true;
@@ -1077,6 +1151,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       if (KM.ruleIsAll(msClose.draft)) delete makerRules[msClose.slug];
       else makerRules[msClose.slug] = KM.readRule(msClose.draft);
       saveKeywordsLocal();
+      syncKeywordsToServer();
       makerScreen = null;
       if (msClose.pushed) { pendingSkipPop = true; try { history.back(); } catch (e) { pendingSkipPop = false; } }
     }
@@ -1163,6 +1238,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     lastStatusP = statusP;
     // Clear body
     body.innerHTML = "";
+    if (kwSyncFailed) setTimeout(showKeywordSyncState, 0);
 
     // State 1: Not supported and not iOS
     if (!pushSupported() && !isIOS()) {

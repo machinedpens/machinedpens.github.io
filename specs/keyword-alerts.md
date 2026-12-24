@@ -1,7 +1,8 @@
-# Keyword alerts per maker (preview v2 + server plan)
+# Keyword alerts per maker (v2 screen + sending)
 
-Status: local preview on branch \`keyword-alerts\`. The server side is planned here and not built.
-The preview never sends keywords to the server (\`KW_SEND_TO_SERVER = false\` in \`push-ui.js\`).
+Status: v2 screen approved (Dec 24, 2:26 PM ET). The sending side is built on branch keyword-alerts:
+the page sends the words, /subscribe stores them, and /notify and the Autmog fast path filter per person.
+Not live yet: the Worker is deployed with Wrangler, and the box has no Cloudflare login or API token.
 
 ## Preview v2 (after "Rethink ux" and the request for negative keywords)
 
@@ -37,7 +38,10 @@ The preview never sends keywords to the server (\`KW_SEND_TO_SERVER = false\` in
 - Words are kept on the device as soon as you leave the maker screen, whichever way you leave it
   (Done, back arrow, Escape, phone back, or closing the sheet). A word typed but not added yet is added too.
 - Nothing is discarded, so no words are lost silently. To undo, remove the word with its ×.
-- The main **Save** still saves which makers are ticked, as before. In the preview the words stay on the device only.
+- The main **Save** still saves which makers are ticked, as before.
+- For someone already getting alerts, leaving the maker screen also saves the words to the server straight away.
+  If that save fails, a red note at the top of the sheet says the words are saved on this phone but not for alerts, and to tap Save to try again.
+- Words of an unticked maker stay on the phone; the server drops words for makers not chosen, and they are sent again when the maker is ticked.
 
 ## Server plan (checked against the current code)
 
@@ -94,3 +98,10 @@ Unchanged; words don't count toward the maker limit.
 2. Deploy \`notify-push.mjs\` and the fast path sending per-pen names.
 3. Deploy the site with the maker screen and \`KW_SEND_TO_SERVER = true\`.
 4. Rollback: site first, then Worker. Stored words keep filtering until the Worker is rolled back or the words are cleared.
+
+## Built (sending side)
+- `push-worker/src/keywords.js`: server copy of the matching rule (same as `keyword-match.js`; a test compares them), strict validation.
+- `push-worker/src/kwfilter.js`: filters a batch's `items` and rebuilds title, body and link with the notify-push wording; `items` with any missing name count as no per-pen names.
+- `tools/notify-push.mjs`: adds `items` (name, type, price, url, watch id, variant, preorder), `maker_name` and `where`. More than 50 pens: no `items`, so people with words get the full alert.
+- Fast path: each of the three send loops filters per recipient; delivered is recorded only for the pens actually sent to that person.
+- Tests: `tools/keyword-alerts.test.mjs` (in-memory KV, mocked push service, decrypts payloads to compare with the code before this change).

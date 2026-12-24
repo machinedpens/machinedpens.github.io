@@ -222,7 +222,9 @@ async function main() {
         price: e.price,
         product_url: e.product_url,
         source_url: e.source_url,
-        watch_id: e.watch_id
+        watch_id: e.watch_id,
+        preorder: e.preorder === true || /\bpre[\s-]?orders?\b/i.test(String(e.product_name || '')),
+        variant: (new RegExp('^(?:new|restock)-' + maker + '-(\\d{1,20})-').exec(String(e.id || '')) || [])[1] || ''
       });
     }
   }
@@ -325,7 +327,22 @@ async function main() {
       url,
       tag,
       event_ids: eventIds,
-      ...(variants.length ? { variants: variants.slice(0, 100) } : {})
+      ...(variants.length ? { variants: variants.slice(0, 100) } : {}),
+      // Per-pen details so the Worker can name only the pens that match a
+      // subscriber's words. Older Workers ignore this field.
+      // More than 50 pens: no per-pen list, so subscribers with words get the full alert.
+      ...(distinctProducts.length && distinctProducts.length <= 50 ? {
+        items: distinctProducts.slice(0, 50).map(([name, d]) => ({
+          name: String(name).slice(0, 300),
+          type: d.type === 'new' ? 'new' : 'restock',
+          ...(d.price && typeof d.price.amount === 'number' ? { price: { amount: d.price.amount, currency: d.price.currency || 'USD' } } : {}),
+          url: safePushUrl(d.product_url || d.source_url || '/stock-watch/#landed'),
+          ...(d.watch_id ? { watch_id: String(d.watch_id).slice(0, 120) } : {}),
+          ...(d.variant ? { variant: d.variant } : {}),
+          ...(d.preorder ? { preorder: true } : {})
+        })),
+        where
+      } : {})
     });
   }
 

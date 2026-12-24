@@ -90,7 +90,9 @@ test('makers without alert history fall back to in-stock names', () => {
   assert.equal(K.recentPens(archive, 'nobody-here', [], 12).source, 'none');
 });
 
-test('preview never sends keywords to the server', () => {
+test('the page sends keywords to the server', () => {
   const ui = readFileSync(path.join(ROOT, 'push-ui.js'), 'utf8');
-  assert.match(ui, /var KW_SEND_TO_SERVER = false;/);
+  assert.match(ui, /var KW_SEND_TO_SERVER = true;/);
+  // helper missing -> no keywords field, so the server keeps stored words
+  assert.match(ui, /if \(kw\) body\.keywords = kw;/);
 });
