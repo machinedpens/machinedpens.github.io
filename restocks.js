@@ -762,6 +762,29 @@
       }
 
       var allGroups = groupRetailerModels(groupByProduct(items), isRetailer);
+      var trpcSplit = w.id === TRCPC_WATCH_ID;
+      if (trpcSplit) {
+        allGroups = items.map(function (it) {
+          var amt = it.price && typeof it.price.amount === 'number' && it.price.amount > 0 ? it.price.amount : null;
+          var hasQty = typeof it.qty === 'number' && it.qty > 0;
+          return {
+            product: trpcVariantName(it),
+            url: it.url || it.product_url,
+            count: 1,
+            min: amt,
+            max: amt,
+            currency: (it.price && it.price.currency) || null,
+            maker: it.maker || w.maker_slug || null,
+            brand: it.brand || '',
+            qty: hasQty ? it.qty : 0,
+            qtyMissing: !hasQty,
+            qtyVariants: hasQty ? 1 : 0,
+            qtySource: it.qty_source === 'cart' ? 'cart' : null,
+            qtyAt: it.qty_source === 'cart' ? (it.qty_at || null) : null,
+            _tsKey: it.product_url || it.url
+          };
+        });
+      }
 
       var productTs = {};
       items.forEach(function (it) {
@@ -772,7 +795,9 @@
         if (!productTs.hasOwnProperty(k) || t > productTs[k]) productTs[k] = t;
       });
       allGroups.forEach(function (g, i) {
-        g._ts = productTs.hasOwnProperty(g.url) ? productTs[g.url] : null;
+        var tsKey = trpcSplit ? g._tsKey : g.url;
+        g._ts = productTs.hasOwnProperty(tsKey) ? productTs[tsKey] : null;
+        if (trpcSplit) delete g._tsKey;
         g._src = isRetailer ? 'retail' : 'own';
         g._seq = i;
         g._watch = w;
@@ -920,6 +945,37 @@
     prepared.forEach(function (entry) {
       var m = entry.m;
       var filtered = entry.groups;
+      // TRCPC: one visible card per option, no stacked deck.
+      if (m.slug === 'the-right-choice-painting-company' && filtered.length && filtered.every(function (g) { return g._watch && g._watch.id === TRCPC_WATCH_ID; })) {
+        var trpcMakerName = makerDisplayName(m.slug);
+        filtered.forEach(function (g, gi) {
+          var gw = g._watch;
+          var gSnap = stockNow[gw.id] || null;
+          var gPreorder = isPreorder(gw, gSnap);
+          var gHideQty = gw.hide_qty === true || (gSnap && gSnap.hide_qty === true);
+          var gMakerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(gw.id) + '/">' + escapeHtml(trpcMakerName) + '</a>';
+          var gId = gi === 0 ? ' id="' + escapeHtml(gw.id) + '"' : '';
+          var gPrice = groupPriceText(g);
+          var gMeta = [];
+          if (!gHideQty && g.qtyMissing === false && typeof g.qty === 'number' && g.qty > 0) {
+            gMeta.push('<span class="sw-qty' + (g.qty <= 2 ? ' sw-qty--low' : '') + '">' + escapeHtml(String(g.qty) + ' left') + '</span>');
+          }
+          var gName = stripMakerName(g.product, trpcMakerName);
+          html += '<li class="pen-card pen-card--in pen-card--headline"' + gId + ' data-maker-slug="' + escapeHtml(m.slug) + '" data-maker="' + escapeHtml(m.name) + '" data-key="maker-' + escapeHtml(m.slug) + '">';
+          html += '<div class="pen-card-main">';
+          html += '<div class="pen-card-head">';
+          html += '<span class="mk-makerwrap">' + gMakerHtml + '</span>';
+          html += '<span class="pen-card-head-side"><span class="sw-tag sw-tag-back">' + escapeHtml(gPreorder ? 'Preorder' : 'In stock') + '</span><span class="pen-card-price">' + escapeHtml(gPrice) + '</span></span>';
+          html += '</div>';
+          html += '<a class="pen-card-name restock-link" href="' + escapeHtml(g.url || '') + '" title="' + escapeHtml(g.product) + '" data-product="' + escapeHtml(g.product) + '" data-watch-id="' + escapeHtml(gw.id) + '" data-shop="' + escapeHtml(gw.maker_slug) + '">' + escapeHtml(gName) + '</a>';
+          html += '<div class="pen-card-meta">' + gMeta.join(' \u00b7 ') + '</div>';
+          html += '</div>';
+          html += '</li>';
+        });
+        decks++;
+        models += filtered.length;
+        return;
+      }
       var lead = filtered[0];
       var moreItems = filtered.length - 1;
       var retailMore = 0;
@@ -1597,6 +1653,19 @@
     return s;
   }
 
+  // TRCPC sells different kinds of pens as options of one Shopify listing; show each option as its own card.
+  var TRCPC_WATCH_ID = 'trc-titanium-bolt-action-pens';
+  function isTrpcWatch(g) {
+    return !!(g && g.watch_id === TRCPC_WATCH_ID);
+  }
+  function trpcVariantName(source) {
+    source = source || {};
+    var raw = String(source.product_name || source.name || source.product || '');
+    var stripped = raw.replace(/^\s*Titanium bolt pens\s*[\-\u2013\u2014:]?\s*/i, '').replace(/^\s+|\s+$/g, '');
+    if (stripped.length < 2) return productTitle(source);
+    return stripped;
+  }
+
   function groupSerialized(list) {
     var input = Array.isArray(list) ? list : [];
     var output = [];
@@ -1604,6 +1673,10 @@
     var bucketMembers = {};
     input.forEach(function (g) {
       if (g.batch || g.serialGroup) {
+        output.push(g);
+        return;
+      }
+      if (isTrpcWatch(g)) {
         output.push(g);
         return;
       }
@@ -1808,7 +1881,7 @@
 
       if (landEvents.length > 0) {
         landedEntry = {
-          title: productTitle(latestLand),
+          title: isTrpcWatch(latestLand) ? trpcVariantName(latestLand) : productTitle(latestLand),
           url: latestLand.product_url,
           maker_slug: latestLand.maker_slug,
           maker: latestLand.maker || null,
@@ -1844,7 +1917,7 @@
 
       if (latestIsSold && !stock) {
         var g = {
-          title: productTitle(latest),
+          title: isTrpcWatch(latest) ? trpcVariantName(latest) : productTitle(latest),
           url: latest.product_url,
           maker_slug: latest.maker_slug,
           maker: latest.maker || null,
@@ -2208,6 +2281,7 @@
     var bucketMap = {};
     groups.forEach(function (g) {
       var key = makersOf(g) || g.watch_id || '';
+      if (isTrpcWatch(g)) key = 'trpc-' + (g.url || '') + '|' + (g.detected_at || '') + '|' + (g.kind || '');
       if (!bucketMap[key]) {
         bucketMap[key] = [];
         buckets.push(bucketMap[key]);
