@@ -20,6 +20,16 @@
           "title": "OZ Machine Company combined.",
           "text": "OZ Machine Company Long John and Little John now appear as one OZ Machine Company, with Long John and Little John kept in the pen names.",
           "tag": "Stock Watch"
+        },
+        {
+          "title": "Sold out pens show piece counts.",
+          "text": "In the In stock tab, the Sold out filter now shows counts like \"0 of 15 left\", the same as the Latest tab.",
+          "tag": "Stock Watch"
+        },
+        {
+          "title": "Gift cards no longer shown.",
+          "text": "Gift cards, such as the Inventery Digital Gift Card, are no longer listed on Stock Watch or maker pages.",
+          "tag": "Stock Watch"
         }
       ]
     },
