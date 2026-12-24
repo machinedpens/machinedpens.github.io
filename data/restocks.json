@@ -2545,8 +2545,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-24T03:17:44.950Z",
-      "in_stock": 99,
+      "changed_at": "2026-12-24T20:32:55.036Z",
+      "in_stock": 97,
       "total": 179,
       "items": [
         {
@@ -3174,18 +3174,6 @@
           "product_url": "https://karaskustoms.com/products/ranger-galaxie-xl-cerakote-release"
         },
         {
-          "name": "Ranger Vertex Cerakote Release",
-          "url": "https://karaskustoms.com/products/ranger-vertex-cerakote-release",
-          "price": {
-            "amount": 90,
-            "currency": "USD"
-          },
-          "product": "Ranger Vertex Cerakote Release",
-          "product_url": "https://karaskustoms.com/products/ranger-vertex-cerakote-release",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
           "name": "Red Bolt Pen – Fluted - Red / Monteverde P42BK Fine Gel - Black",
           "url": "https://karaskustoms.com/products/red-bolt-pen",
           "price": {
@@ -3502,16 +3490,6 @@
           },
           "product": "Tumbled Brass EDK",
           "product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy"
-        },
-        {
-          "name": "Typhoon Vertex Cerakote Release",
-          "url": "https://karaskustoms.com/products/typhoon-vertex-cerakote-release",
-          "price": {
-            "amount": 90,
-            "currency": "USD"
-          },
-          "product": "Typhoon Vertex Cerakote Release",
-          "product_url": "https://karaskustoms.com/products/typhoon-vertex-cerakote-release"
         },
         {
           "name": "Ultra Black Wide-Boy Bolt Experimental Limited Release",
@@ -15107,7 +15085,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-24T20:23:54.772Z",
+      "changed_at": "2026-12-24T20:32:55.036Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15994,7 +15972,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-24T20:23:54.772Z",
+      "changed_at": "2026-12-24T20:32:55.036Z",
       "in_stock": 59,
       "total": 180,
       "items": [
@@ -16775,7 +16753,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-24T20:23:54.772Z",
+      "changed_at": "2026-12-24T20:32:55.036Z",
       "in_stock": 73,
       "total": 310,
       "items": [
@@ -17738,7 +17716,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-24T20:23:54.772Z",
+      "changed_at": "2026-12-24T20:32:55.036Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20763,7 +20741,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-24T20:23:54.772Z",
+      "changed_at": "2026-12-24T20:32:55.036Z",
       "in_stock": 147,
       "total": 176,
       "items": [
@@ -23518,7 +23496,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-24T20:23:54.772Z",
+      "changed_at": "2026-12-24T20:32:55.036Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -25222,6 +25200,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-49230545649764-20261224T203032",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Typhoon Vertex Cerakote Release",
+      "product_url": "https://karaskustoms.com/products/typhoon-vertex-cerakote-release",
+      "detected_at": "2026-12-24T20:30:32.828Z",
+      "price": {
+        "amount": 90,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Typhoon Vertex Cerakote Release"
+    },
+    {
+      "id": "soldout-karas-pen-co-49267096027236-20261224T203032",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Ranger Vertex Cerakote Release",
+      "product_url": "https://karaskustoms.com/products/ranger-vertex-cerakote-release",
+      "detected_at": "2026-12-24T20:30:32.828Z",
+      "price": {
+        "amount": 90,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Ranger Vertex Cerakote Release"
+    },
     {
       "id": "soldout-penchetta-52944611606817-20261224T193441",
       "type": "sold_out",
@@ -34841,62 +34849,6 @@
       },
       "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
       "product": "Olive & Black Modal Pen Special Release"
-    },
-    {
-      "id": "restock-karas-pen-co-68476589375588-20261210T202926",
-      "type": "restock",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Wide-Boy Copper Bolt Experimental Release",
-      "product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release",
-      "detected_at": "2026-12-10T20:29:26.581Z",
-      "price": {
-        "amount": 125,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending"
-    },
-    {
-      "id": "restock-billetspin-fusion-6a8da74a0a85fb63b4129347-20261210T202924",
-      "type": "restock",
-      "maker_slug": "billetspin",
-      "watch_id": "billetspin-fusion",
-      "product_name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
-      "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-      "detected_at": "2026-12-10T20:29:24.808Z",
-      "price": {
-        "amount": 180,
-        "currency": "USD"
-      },
-      "source_url": "https://www.billetspin.com/fusion"
-    },
-    {
-      "id": "soldout-tactile-turn-53793564295536-20261210T202926",
-      "type": "sold_out",
-      "maker_slug": "tactile-turn",
-      "watch_id": "tactile-turn",
-      "product_name": "Titanium Bolt Action Pen – Machined / Short",
-      "product_url": "https://tactileturn.com/products/bolt-action-pen",
-      "detected_at": "2026-12-10T20:29:26.214Z",
-      "price": {
-        "amount": 99,
-        "currency": "USD"
-      },
-      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending"
-    },
-    {
-      "id": "soldout-billetspin-fusion-6afb543cb054f81e1248447a-20261210T202924",
-      "type": "sold_out",
-      "maker_slug": "billetspin",
-      "watch_id": "billetspin-fusion",
-      "product_name": "BilletSPIN Fusion - Parker Ringed Satin Titanium",
-      "product_url": "https://www.billetspin.com/fusion-pen/p/parker-ringed-satin-titanium",
-      "detected_at": "2026-12-10T20:29:24.808Z",
-      "price": {
-        "amount": 170,
-        "currency": "USD"
-      },
-      "source_url": "https://www.billetspin.com/fusion"
     }
   ]
 }

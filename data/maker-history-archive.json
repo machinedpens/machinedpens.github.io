@@ -14955,6 +14955,34 @@
    },
    "in_stock_since": "2026-12-17T15:31:56.966Z",
    "sold_out_in_ms": 619364143
+  },
+  {
+   "id": "soldout-karas-pen-co-49230545649764-20261224T203032",
+   "type": "sold_out",
+   "maker_slug": "karas-pen-co",
+   "watch_id": "karas-pen-co",
+   "product_name": "Typhoon Vertex Cerakote Release",
+   "product": "Typhoon Vertex Cerakote Release",
+   "product_url": "https://karaskustoms.com/products/typhoon-vertex-cerakote-release",
+   "detected_at": "2026-12-24T20:30:32.828Z",
+   "price": {
+    "amount": 90,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "soldout-karas-pen-co-49267096027236-20261224T203032",
+   "type": "sold_out",
+   "maker_slug": "karas-pen-co",
+   "watch_id": "karas-pen-co",
+   "product_name": "Ranger Vertex Cerakote Release",
+   "product": "Ranger Vertex Cerakote Release",
+   "product_url": "https://karaskustoms.com/products/ranger-vertex-cerakote-release",
+   "detected_at": "2026-12-24T20:30:32.828Z",
+   "price": {
+    "amount": 90,
+    "currency": "USD"
+   }
   }
  ]
 }
