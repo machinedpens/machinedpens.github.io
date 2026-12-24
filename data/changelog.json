@@ -50,6 +50,36 @@
           "title": "Stock Watch puts pens first.",
           "text": "Stock Watch has a shorter header, with the Latest, In stock and Stats tabs right at the top and the filters and sorting behind one Filter button. \"Fastest today\" moved to the Stats page. When you come back, a line at the top of Latest shows how many pens are new or back in stock since your last visit, and tapping it shows just those.",
           "tag": "Stock Watch"
+        },
+        {
+          "title": "Piece counts on the Latest tab.",
+          "text": "Pens on the Latest tab now show how many are left, like \"3 of 12 left\", when the shop's count is known.",
+          "tag": "Counts"
+        },
+        {
+          "title": "The Right Choice Painting Company options in one place.",
+          "text": "Its titanium bolt pens now show as one card. Tap \"options\" under it to see each version on its own card.",
+          "tag": "Stock Watch"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "entries": [
+        {
+          "title": "New makers on the map:",
+          "text": "Novel Carry, Paweł Pilnik Pilecki, Lautie, Umburry and Blank Forces.",
+          "tag": "Map"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "entries": [
+        {
+          "title": "In stock is grouped by maker.",
+          "text": "The In stock tab now groups pens by maker, and tapping a group shows the rest of that maker's pens. A new Sold out filter shows the pens that have sold out.",
+          "tag": "Stock Watch"
         }
       ]
     },
