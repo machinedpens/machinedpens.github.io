@@ -30,6 +30,36 @@
           "title": "Gift cards no longer shown.",
           "text": "Gift cards, such as the Inventery Digital Gift Card, are no longer listed on Stock Watch or maker pages.",
           "tag": "Stock Watch"
+        },
+        {
+          "title": "Stock counts on Latest.",
+          "text": "Cards on the Latest tab, and the Recent lists on maker and retailer pages, now show counts like \"1 of 3 left\" or \"N left\", the same way the In stock cards do.",
+          "tag": "Counts"
+        },
+        {
+          "title": "The Right Choice Painting Company options open on tap.",
+          "text": "Titanium bolt pens stays as one card. Tapping it opens the separate options underneath.",
+          "tag": "Stock Watch"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "entries": [
+        {
+          "title": "New makers on the map:",
+          "text": "Blank Forces, Lautie, Novel Carry, Paweł Pilnik Pilecki and Umburry.",
+          "tag": "Stock Watch"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "entries": [
+        {
+          "title": "In stock tab grouped by maker.",
+          "text": "The In stock tab now shows maker cards, with a Sold out filter.",
+          "tag": "Stock Watch"
         }
       ]
     },
