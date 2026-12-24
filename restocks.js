@@ -82,12 +82,13 @@
   }
 
   function stockQtyPeak(points) {
-    if (!points || points.length < 2) return null;
+    if (!points || points.length === 0) return null;
     var collapsed = [];
     for (var i = 0; i < points.length; i++) {
       if (collapsed.length === 0 || collapsed[collapsed.length - 1][1] !== points[i][1]) collapsed.push(points[i]);
     }
-    if (collapsed.length < 2) return null;
+    var n = collapsed[collapsed.length - 1][1];
+    if (collapsed.length < 2) return { n: n, m: null, hasM: false };
     var runStart = 0;
     for (var k = 1; k < collapsed.length; k++) {
       var up = collapsed[k][1] - collapsed[k - 1][1];
@@ -97,7 +98,6 @@
     for (var m = runStart + 1; m < collapsed.length; m++) {
       if (collapsed[m][1] > collapsed[peak][1]) peak = m;
     }
-    var n = collapsed[collapsed.length - 1][1];
     var startQty = collapsed[peak][1];
     var hasM = n < startQty;
     return { n: n, m: hasM ? startQty : null, hasM: hasM };
