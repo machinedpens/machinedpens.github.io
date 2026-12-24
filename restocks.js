@@ -1501,6 +1501,11 @@
     if (chipsEl.dataset.swOriginal !== undefined) {
       chipsEl.innerHTML = chipsEl.dataset.swOriginal;
     }
+    // Keep the chosen Latest filter marked after the chips are put back.
+    var chips = chipsEl.querySelectorAll('[data-sw-filter]');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-sw-filter') === feedFilter ? 'true' : 'false');
+    }
   }
 
   // Item-level preorder: the checker marks items whose title says preorder ("PREORDER - ...").
@@ -1676,6 +1681,8 @@
     var els = document.querySelectorAll('[data-sw-checked]');
     if (!els.length) return;
     var text = lastCheckedIso ? formatLastChecked(lastCheckedIso) : 'Checked every 15 minutes';
+    // Compact Stock Watch header: "6m ago" instead of "Checked 6m ago" so the one row fits on a phone.
+    if (document.querySelector('.sw-compact')) text = lastCheckedIso ? text.replace(/^Checked (.*)$/, 'Checked\u00a0$1') : 'every 15 min';
     var title = lastCheckedIso ? new Date(lastCheckedIso).toLocaleString() : '';
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
@@ -2546,6 +2553,164 @@
     return;
   }
 
+  // ---- Pens first: one Filter button, and "new since your last visit" ----
+  // Visit rule: the last visit is kept on this device only (localStorage). The page saves the time you were
+  // last here; if you come back within 30 minutes (a refresh, a quick switch away), it still counts as the
+  // same visit and the "since" line keeps the same starting point. After 30+ minutes away, a new visit
+  // starts and the line counts from the end of the previous visit.
+  var VISIT_KEY = 'sw-last-visit';
+  var VISIT_GAP_MS = 30 * 60000;
+  var visit = null; // { since: ms|null, first: bool }
+  var sinceOnly = false;
+  var sinceInfo = null;
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function initVisit() {
+    var now = Date.now();
+    var saved = null;
+    try { saved = JSON.parse(lsGet(VISIT_KEY) || 'null'); } catch (e) { saved = null; }
+    if (!saved || typeof saved.last !== 'number') {
+      visit = { since: null, first: true };
+      lsSet(VISIT_KEY, JSON.stringify({ last: now, since: null }));
+      return;
+    }
+    var since = (typeof saved.since === 'number') ? saved.since : null;
+    if (now - saved.last >= VISIT_GAP_MS) since = saved.last; // new visit: count from the end of the last one
+    visit = { since: since, first: since === null };
+    lsSet(VISIT_KEY, JSON.stringify({ last: now, since: since }));
+  }
+  function touchVisit() {
+    if (!visit) return;
+    lsSet(VISIT_KEY, JSON.stringify({ last: Date.now(), since: visit.since }));
+  }
+
+  function dayStart(ms) { var d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function sinceWhenText(since, now) {
+    if (since < now - RECENT_DAYS * 86400000) return 'in the last 3 days';
+    var days = Math.round((dayStart(now) - dayStart(since)) / 86400000);
+    if (days <= 0) return 'since your last visit';
+    if (days === 1) return 'since yesterday';
+    if (days < 7) return 'since ' + new Date(since).toLocaleDateString(undefined, { weekday: 'long' });
+    return 'in the last 3 days';
+  }
+  function pens(n) { return n + (n === 1 ? ' pen' : ' pens'); }
+
+  // Landed entries (new + back in stock) after the previous visit. Sold-outs are never counted.
+  function computeSince(landedAll) {
+    if (!visit || visit.first || visit.since === null) return null;
+    var now = Date.now();
+    var from = Math.max(visit.since, now - RECENT_DAYS * 86400000);
+    var items = landedAll.filter(function (g) { return Date.parse(g.detected_at) > from; });
+    var nNew = 0, nBack = 0;
+    items.forEach(function (g) { if (g.kind === 'new') nNew++; else nBack++; });
+    return { items: items, nNew: nNew, nBack: nBack, total: items.length, when: sinceWhenText(visit.since, now) };
+  }
+
+  function sinceText(info) {
+    var t;
+    if (info.nNew && info.nBack) t = pens(info.total) + ' new or back in stock ' + info.when;
+    else if (info.nBack) t = info.total + (info.total === 1 ? ' pen' : ' pens') + ' back in stock ' + info.when;
+    else t = pens(info.total) + ' new ' + info.when;
+    return t;
+  }
+
+  function favFirst(list) {
+    var favs = readFavorites();
+    if (!favs.length) return list;
+    var set = {};
+    favs.forEach(function (s) { set[s] = true; });
+    var a = [], b = [];
+    list.forEach(function (g) { var mk = makersOf(g); (mk && set[String(mk).toLowerCase()] ? a : b).push(g); });
+    return a.concat(b);
+  }
+
+  function renderSince(landedAll) {
+    var box = document.getElementById('sw-since');
+    if (!box) return null;
+    var btn = document.getElementById('sw-since-btn');
+    var x = document.getElementById('sw-since-x');
+    var info = computeSince(landedAll);
+    sinceInfo = info;
+    if (!info) { box.hidden = true; sinceOnly = false; return null; }
+    box.hidden = false;
+    if (!info.total) {
+      sinceOnly = false;
+      box.classList.add('sw-since--quiet');
+      btn.disabled = true;
+      btn.textContent = 'Nothing new ' + info.when;
+      btn.setAttribute('aria-pressed', 'false');
+      x.hidden = true;
+      return info;
+    }
+    box.classList.remove('sw-since--quiet');
+    btn.disabled = false;
+    btn.textContent = (sinceOnly ? '\u2713 ' : '') + sinceText(info) + (sinceOnly ? '' : ' \u203a');
+    btn.setAttribute('aria-pressed', sinceOnly ? 'true' : 'false');
+    x.hidden = !sinceOnly;
+    return info;
+  }
+
+  function activeFilterCount() {
+    var n = 0;
+    if (swTab === 'in-stock') { if (swState.stockFilter !== 'all') n++; }
+    else if (feedFilter !== 'all') n++;
+    if (swState.sort !== 'default') n++;
+    return n;
+  }
+  function updateFilterButton() {
+    var btn = document.getElementById('sw-filter-btn');
+    if (!btn) return;
+    var n = activeFilterCount();
+    btn.classList.toggle('is-active', n > 0);
+    var badge = document.getElementById('sw-filter-n');
+    if (badge) { badge.hidden = n === 0; badge.textContent = n ? String(n) : ''; }
+    btn.setAttribute('aria-label', n ? 'Filter and sort, ' + n + ' active' : 'Filter and sort');
+    var clr = document.getElementById('sw-filter-clear');
+    if (clr) clr.hidden = n === 0;
+  }
+
+  function setupPensFirst() {
+    var btn = document.getElementById('sw-filter-btn');
+    var panel = document.getElementById('sw-filter-panel');
+    if (btn && panel) {
+      btn.addEventListener('click', function () {
+        var open = panel.hidden;
+        panel.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      panel.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+      });
+    }
+    var clr = document.getElementById('sw-filter-clear');
+    if (clr) {
+      clr.addEventListener('click', function () {
+        feedFilter = 'all';
+        swState.stockFilter = 'all';
+        swState.sort = 'default';
+        try { sessionStorage.setItem(SORT_KEY, 'default'); } catch (e) {}
+        var sortEl = document.getElementById('sw-sort');
+        if (sortEl) sortEl.value = 'default';
+        var chips = document.querySelectorAll('[data-sw-filter]');
+        for (var i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-sw-filter') === 'all' ? 'true' : 'false');
+        render();
+      });
+    }
+    var sb = document.getElementById('sw-since-btn');
+    if (sb) sb.addEventListener('click', function () {
+      if (sb.disabled) return;
+      sinceOnly = !sinceOnly;
+      render();
+    });
+    var sx = document.getElementById('sw-since-x');
+    if (sx) sx.addEventListener('click', function () { sinceOnly = false; render(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') touchVisit(); });
+    window.addEventListener('pagehide', touchVisit);
+    setInterval(function () { if (document.visibilityState !== 'hidden') touchVisit(); }, 60000);
+  }
+
   // UI elements
   var panel = document.getElementById('restocks-panel');
   var toggle = document.getElementById('restocks-toggle');
@@ -2858,6 +3023,14 @@
       sold = sold.filter(feedMatch);
     }
 
+    // "New since your last visit": count the same landed entries the feed shows (after favorites/search).
+    var sinceRes = renderSince(landed);
+    if (sinceOnly && sinceRes && sinceRes.total && !tokens.length && swTab === 'latest') {
+      var sinceSet = sinceRes.items;
+      landed = landed.filter(function (g) { return sinceSet.indexOf(g) !== -1; });
+      sold = [];
+    }
+
     landed = groupSerialized(landed);
     sold = groupSerialized(sold);
 
@@ -2871,6 +3044,7 @@
     // Merged feed
     var feed = (feedFilter === 'sold' ? [] : landed).concat(feedFilter === 'new' ? [] : sold);
     feed.sort(function (a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); });
+    if (sinceOnly && sinceRes && sinceRes.total) feed = favFirst(feed);
     if (swFeed) {
       if (feed.length > 0) {
         swFeed.innerHTML = groupedListHtml(feed, SHOW_CAP, { cards: true });
@@ -2964,8 +3138,8 @@
     }
     updateToggleAllLabel();
     updateFastChip();
+    updateFilterButton();
     }
-    renderHeadline(groups.sold);
     computeSellingFast();
     renderSellingFastTop();
     setTab(swTab, false);
@@ -3084,6 +3258,12 @@
       renderMakerMode(groups);
     }
     // If none of the above, we still have data loaded for API (forMaker, etc.)
+    if (!(swFeed && swStock && swNote) && document.getElementById('sw-headline')) {
+      // Stats page: the "Fastest today" headline (and Selling fast cards) moved here from Stock Watch.
+      renderHeadline(groups.sold);
+      computeSellingFast();
+      renderSellingFastTop();
+    }
   }
 
   // Pages without the alerts bell (push-ui.js) load restricted retailers themselves.
@@ -3300,6 +3480,11 @@
         });
       }
     });
+
+    if (isPageMode && document.getElementById('sw-since')) {
+      initVisit();
+      setupPensFirst();
+    }
 
     // Last-checked indicator for homepage and page mode
     if (isHomepageMode || isPageMode) {

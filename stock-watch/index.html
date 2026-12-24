@@ -277,13 +277,19 @@
     })();
   </script>
   <link rel="stylesheet" href="/style.css?v=20261209b">
-  <link rel="stylesheet" href="/restocks.css?v=20261220b">
+  <link rel="stylesheet" href="/restocks.css?v=20261224p1">
   <link rel="stylesheet" href="/pen-card.css?v=20261218c">
 </head>
 <body class="maker-page">
-<header class="site-header maker-header">
-    <div class="header-row">
-      <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+<header class="site-header maker-header sw-compact">
+    <div class="header-row sw-c-row">
+      <a class="maker-back sw-c-back" href="/"><span aria-hidden="true">&#8592;</span> Map</a>
+      <h1 class="sw-c-title">Stock Watch</h1>
+      <div class="sw-checked-row sw-c-checked">
+        <p class="restocks-empty sw-checked" data-sw-checked>every 15 min</p>
+        <button type="button" class="sw-linkbtn sw-refresh" data-sw-refresh aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="title sw-c-hide"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
       <button type="button" class="theme-toggle alerts-toggle" id="alerts-toggle" aria-label="Stock Watch alerts" aria-haspopup="dialog" aria-expanded="false" title="Stock Watch alerts"><svg class="alerts-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 17h12l-1.6-2.4V10.5a4.4 4.4 0 0 0-8.8 0v4.1L6 17z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
@@ -311,41 +317,41 @@
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
       </div>
     </div>
-    <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
   </header>
 
   <main class="maker-wrap dr-wrap" id="main">
-    <a class="maker-back" href="/"><span aria-hidden="true">←</span> Maker Map</a>
-    <h1 class="maker-name">Stock Watch</h1>
-    <div class="sw-checked-row">
-      <p class="restocks-empty sw-checked" data-sw-checked>Checked every 15 minutes</p>
-      <button type="button" class="sw-linkbtn sw-refresh" data-sw-refresh>Refresh</button>
-    </div>
-    <div class="sw-fast-stack" id="sw-selling-fast-top" hidden></div>
-    <a class="sw-fast" id="sw-headline" hidden></a>
     <p class="restocks-empty sw-drops-none" id="sw-drops-none" hidden><a href="#drops"></a></p>
-    <div class="sw-toolbar sw-toolbar--flat" id="sw-toolbar">
-      <input type="search" id="sw-q" class="sw-search" placeholder="Search pens, makers, shops, finishes…" autocomplete="off" enterkeyhint="search" aria-label="Search stock">
-      <div class="sw-controls">
-        <div class="sw-feed-chips" id="sw-feed-chips" role="group" aria-label="Filter the feed"><button type="button" class="sw-chip" data-sw-filter="all" aria-pressed="true">All</button><button type="button" class="sw-chip" data-sw-filter="new" aria-pressed="false">New</button><button type="button" class="sw-chip" data-sw-filter="sold" aria-pressed="false">Sold</button></div>
-        <label class="sw-sort-c"><span class="sw-hidden">Sort</span><select id="sw-sort" aria-label="Sort">
-          <option value="default">Default</option>
-          <option value="price-asc">Price: low → high</option>
-          <option value="price-desc">Price: high → low</option>
-          <option value="az">A–Z</option>
-          <option value="count">Most models</option></select></label>
-        <button type="button" class="sw-expand-link" id="sw-toggle-all">Expand all</button>
-      </div>
-      <p class="restocks-empty sw-result" id="sw-result" aria-live="polite"></p>
-    </div>
+    <p class="restocks-empty sw-fav-hint" id="sw-fav-hint" hidden></p>
+
+
     <nav class="sw-tabs" id="sw-tabs" aria-label="Stock Watch sections">
       <a class="sw-tab" href="#latest" data-sw-tab="latest" aria-current="page">Latest</a>
       <a class="sw-tab" href="#in-stock" data-sw-tab="in-stock">In stock <span class="sw-tab-n" data-sw-count="stock"></span></a>
       <button type="button" class="sw-chip sw-chip-fav sw-tab-fav" id="sw-fav-toggle" aria-pressed="false" hidden>&#9733; Favorites</button>
       <a class="sw-tab" href="/stock-watch/stats/">Stats</a>
     </nav>
-    <p class="restocks-empty sw-fav-hint" id="sw-fav-hint" hidden></p>
-
+    <div class="sw-toolbar sw-toolbar--flat" id="sw-toolbar">
+      <div class="sw-search-row">
+        <input type="search" id="sw-q" class="sw-search" placeholder="Search pens, makers…" autocomplete="off" enterkeyhint="search" aria-label="Search stock">
+        <button type="button" class="sw-filter-btn" id="sw-filter-btn" aria-expanded="false" aria-controls="sw-filter-panel"><svg class="sw-filter-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sw-filter-label">Filter</span><span class="sw-filter-n" id="sw-filter-n" hidden></span></button>
+      </div>
+      <div class="sw-filter-panel" id="sw-filter-panel" hidden>
+        <div class="sw-controls">
+          <div class="sw-feed-chips" id="sw-feed-chips" role="group" aria-label="Filter the feed"><button type="button" class="sw-chip" data-sw-filter="all" aria-pressed="true">All</button><button type="button" class="sw-chip" data-sw-filter="new" aria-pressed="false">New</button><button type="button" class="sw-chip" data-sw-filter="sold" aria-pressed="false">Sold</button></div>
+          <div class="sw-filter-row2">
+            <label class="sw-sort-c"><span class="sw-hidden">Sort</span><select id="sw-sort" aria-label="Sort">
+              <option value="default">Default</option>
+              <option value="price-asc">Price: low → high</option>
+              <option value="price-desc">Price: high → low</option>
+              <option value="az">A–Z</option>
+              <option value="count">Most models</option></select></label>
+            <button type="button" class="sw-expand-link" id="sw-toggle-all">Expand all</button>
+            <button type="button" class="sw-linkbtn sw-filter-clear" id="sw-filter-clear" hidden>Clear filters</button>
+          </div>
+        </div>
+      </div>
+      <p class="restocks-empty sw-result" id="sw-result" aria-live="polite"></p>
+    </div>
 
     <section class="maker-section dr-drops" id="drops" aria-labelledby="drops-h">
       <h2 class="maker-kicker" id="drops-h">Drops</h2>
@@ -353,7 +359,7 @@
       <p class="restocks-empty" id="drops-none" hidden>No upcoming drops right now.</p>
     </section>
 
-    <section class="maker-section sw-section" id="latest" aria-labelledby="latest-h"><span id="landed"></span><span id="sold"></span><h2 class="maker-kicker" id="latest-h">Last 3 days</h2><p class="restocks-empty" id="sw-note" hidden></p><div id="sw-feed"></div></section>
+    <section class="maker-section sw-section" id="latest" aria-labelledby="latest-h"><span id="landed"></span><span id="sold"></span><h2 class="maker-kicker" id="latest-h">Last 3 days</h2><div class="sw-since" id="sw-since" hidden><button type="button" class="sw-since-btn" id="sw-since-btn" aria-pressed="false"></button><button type="button" class="sw-since-x" id="sw-since-x" hidden>Show all</button></div><p class="restocks-empty" id="sw-note" hidden></p><div id="sw-feed"></div></section>
 
     <section class="maker-section sw-section" id="in-stock" aria-labelledby="stock-h">
       <h2 class="maker-kicker" id="stock-h">In stock now</h2>
@@ -367,7 +373,7 @@
   <script src="/maker-filter.js?v=20261224b" defer></script>
   <script src="/drops-restocks.js?v=20261224d" defer></script>
   <script src="/pen-card.js?v=20261218b" defer></script>
-  <script src="/restocks.js?v=20261224d" defer></script>
+  <script src="/restocks.js?v=20261224p1" defer></script>
   <script src="/push-ui.js?v=20261215m" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
   <script>

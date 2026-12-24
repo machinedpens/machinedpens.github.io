@@ -669,8 +669,9 @@ test('Selling fast rule: Snow Flurry 28 -> 5 qualifies with startQty 28 and curr
   assert.equal(sw.sellingFastInfo([[base, 10, 'h'], [base + 60, 9, 'h']], Date.parse('2026-12-19T00:30:00-05:00')), null);
 });
 
-test('Stock Watch page has the top Selling fast container above the Fastest today headline', function () {
-  const page = fs.readFileSync(new URL('../stock-watch/index.html', import.meta.url), 'utf8');
+test('Stats page has the top Selling fast container above the Fastest today headline', function () {
+  // Pens first: these cards moved from Stock Watch to the Stats page.
+  const page = fs.readFileSync(new URL('../stock-watch/stats/index.html', import.meta.url), 'utf8');
   const top = page.indexOf('<div class="sw-fast-stack" id="sw-selling-fast-top" hidden></div>');
   const head = page.indexOf('id="sw-headline"');
   assert.ok(top !== -1 && head !== -1 && top < head);

@@ -277,7 +277,7 @@
     })();
   </script>
   <link rel="stylesheet" href="/style.css?v=20261209b">
-  <link rel="stylesheet" href="/restocks.css?v=20261216s">
+  <link rel="stylesheet" href="/restocks.css?v=20261224p1">
 </head>
 <body class="maker-page">
 <header class="site-header maker-header">
@@ -317,12 +317,15 @@
     <a class="maker-back" href="/stock-watch/"><span aria-hidden="true">←</span> Stock Watch</a>
     <h1 class="maker-name">Stats</h1>
     <div class="st-period" role="group" aria-label="Period"><button type="button" class="sw-chip" data-st-period="today" aria-pressed="true">Today</button><button type="button" class="sw-chip" data-st-period="week" aria-pressed="false">This week</button><button type="button" class="sw-chip" data-st-period="all" aria-pressed="false">All time</button></div>
+    <div class="sw-fast-stack" id="sw-selling-fast-top" hidden></div>
+    <a class="sw-fast" id="sw-headline" hidden></a>
     <div class="st-grid" id="st-grid"><p class="restocks-empty">Loading…</p></div>
   </main>
 <footer class="site-footer maker-foot">
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   <script src="/maker-filter.js?v=20261224b" defer></script>
+  <script src="/restocks.js?v=20261224p1" defer></script>
   <script src="/stats.js?v=20261224b" defer></script>
   <script src="/push-ui.js?v=20261215m" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
