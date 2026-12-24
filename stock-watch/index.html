@@ -279,6 +279,7 @@
   <link rel="stylesheet" href="/style.css?v=20261209b">
   <link rel="stylesheet" href="/restocks.css?v=20261224f">
   <link rel="stylesheet" href="/pen-card.css?v=20261218c">
+  <link rel="stylesheet" href="/stock-search.css?v=20261224s">
 </head>
 <body class="maker-page">
 <header class="site-header maker-header sw-compact">
@@ -332,7 +333,12 @@
     </nav>
     <div class="sw-toolbar sw-toolbar--flat" id="sw-toolbar">
       <div class="sw-search-row">
-        <input type="search" id="sw-q" class="sw-search" placeholder="Search pens, makers…" autocomplete="off" enterkeyhint="search" aria-label="Search stock">
+        <div class="discover-search-box sw-search-box" id="sw-search-box">
+          <svg class="discover-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="sw-q" class="sw-search discover-search-input" placeholder="Search pens, makers…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search stock" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sw-suggest">
+          <button type="button" class="discover-search-clear" id="sw-search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+          <ul class="filter-suggest" id="sw-suggest" role="listbox" aria-label="Search suggestions" hidden></ul>
+        </div>
         <button type="button" class="sw-filter-btn" id="sw-filter-btn" aria-expanded="false" aria-controls="sw-filter-panel"><svg class="sw-filter-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sw-filter-label">Filter</span><span class="sw-filter-n" id="sw-filter-n" hidden></span></button>
       </div>
       <div class="sw-filter-panel" id="sw-filter-panel" hidden>
@@ -351,6 +357,7 @@
         </div>
       </div>
       <p class="restocks-empty sw-result" id="sw-result" aria-live="polite"></p>
+      <p class="sw-search-note" id="sw-search-note" aria-live="polite" hidden></p>
     </div>
 
     <section class="maker-section dr-drops" id="drops" aria-labelledby="drops-h">
@@ -373,6 +380,7 @@
   <script src="/maker-filter.js?v=20261224c" defer></script>
   <script src="/drops-restocks.js?v=20261224d" defer></script>
   <script src="/pen-card.js?v=20261218b" defer></script>
+  <script src="/stock-search.js?v=20261224s" defer></script>
   <script src="/restocks.js?v=20261224f" defer></script>
   <script src="/push-ui.js?v=20261215m" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
