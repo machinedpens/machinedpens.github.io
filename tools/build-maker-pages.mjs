@@ -17,9 +17,16 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadAliases, validateAliasSlugs } from "./brand-match.mjs";
 const { gateRestocks } = await import("./map-only.mjs");
 import { historyLine } from "./cart-qty.mjs";
+import { CARD_PAGE_MAKERS, buildHistory, renderCardsSection } from "./maker-page-cards.mjs";
 
 // Quantity history (data/qty-history.json), loaded in main(). Shape: watchId -> productKey -> [[unixMinutes, qty, src], ...]
 let QTY_HISTORY = {};
+// Maker page cards mock-up: archived events and saved per-shop state, loaded in main().
+let HISTORY_ARCHIVE = [];
+let STATE_WATCHES = {};
+let TRACKING_SINCE = null;
+let allRestocksForCards = [];
+let restocksData0 = { watch: [] };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
@@ -712,6 +719,21 @@ ${itemsHtml}
       <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
 ${sections.join("\n")}
     </section>`;
+    // Maker page cards mock-up: one-maker switch.
+    if (CARD_PAGE_MAKERS.has(m.slug) && stockSnapshots.length) {
+      const watchIds = [...new Set([
+        ...stockSnapshots.map((x) => x.watch_id),
+        ...(restocksData0.watch || []).filter((w) => w.maker_slug === m.slug).map((w) => w.id),
+      ])];
+      const retailerSummaryHtml = sections.find((x) => x.includes("maker-stock-summary")) || "";
+      const retailerDetailsHtml = sections.find((x) => x.includes("maker-retailer-stock")) || "";
+      restocksHtml = renderCardsSection({
+        slug: m.slug, makerName: m.name, snapshots: stockSnapshots,
+        retailerSummaryHtml, retailerDetailsHtml, drLink,
+        history: buildHistory(m.slug, watchIds, allRestocksForCards, HISTORY_ARCHIVE, STATE_WATCHES),
+        qtyHistory: QTY_HISTORY, trackingSince: TRACKING_SINCE,
+      });
+    }
   }
 
   return `<!doctype html>
@@ -733,7 +755,7 @@ ${sections.join("\n")}
   ${themeScript}
   <link rel="stylesheet" href="../../style.css?v=${VERSION}">
 ${restocksHtml ? `<link rel="stylesheet" href="/restocks.css?v=${STOCK_ASSET_V}">` : ""}
-</head>
+${cardsAssets(m, restocksHtml, "css")}</head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
   ${header}
@@ -762,7 +784,7 @@ ${about}
   </footer>
   ${upcoming.length ? STATE_SCRIPT : ""}
   ${restocksHtml ? `<script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>` : ""}
-  <script src="/track.js?v=20261214e" defer><\/script>
+  ${cardsAssets(m, restocksHtml, "js")}<script src="/track.js?v=20261214e" defer><\/script>
   <script>
     (function () {
       if (/[?&]still=1\\b/.test(location.search)) return;
@@ -776,6 +798,13 @@ ${about}
 </body>
 </html>
 `;
+}
+
+function cardsAssets(m, restocksHtml, kind) {
+  if (!restocksHtml || !CARD_PAGE_MAKERS.has(m.slug) || !restocksHtml.includes("data-maker-cards")) return "";
+  return kind === "css"
+    ? `<link rel="stylesheet" href="/pen-card.css?v=20261218c">\n<link rel="stylesheet" href="/maker-cards.css?v=20261224a">\n`
+    : `<script src="/maker-cards.js?v=20261224a" defer><\/script>\n  `;
 }
 
 function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerNames = new Map(), qtyHistory = {}) {
@@ -959,8 +988,15 @@ async function main() {
     }
   }
 
+  TRACKING_SINCE = restocksData.tracking_since || null;
+  // Maker page cards mock-up inputs (optional files).
+  try { HISTORY_ARCHIVE = JSON.parse(await readFile(join(ROOT, "data", "maker-history-archive.json"), "utf8")).events || []; } catch { HISTORY_ARCHIVE = []; }
+  try { STATE_WATCHES = JSON.parse(await readFile(join(ROOT, "data", "restock-state.json"), "utf8")).watches || {}; } catch { STATE_WATCHES = {}; }
+
   const watchSet = new Set((restocksData.watch || []).filter((w) => w.maker_slug).map((w) => w.maker_slug));
   const allRestocks = restocksData.restocks || [];
+  allRestocksForCards = allRestocks;
+  restocksData0 = restocksData;
 
   // Public pages: read only gated data (same publish gate as data/restocks.json). Fails closed.
   try {
