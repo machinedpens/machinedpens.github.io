@@ -367,15 +367,15 @@ export function renderCardsSection(opts) {
   }
 
   const sinceText = trackingStart ? nyDate(trackingStart, true) : "";
+  // No recorded sell-outs yet: leave the whole sold-out history section out; it appears after the first one.
+  if (history.length) {
   sections.push('      <p class="maker-stock-label mp-label" id="sold-out-history">Sold-out history (' + history.length + (history.length === 1 ? " pen" : " pens") + ")</p>");
   const noteBits = [];
   if (sinceText) noteBits.push("Sold-outs seen since tracking began on " + sinceText + ".");
   if (trackingNote) noteBits.push(trackingNote);
   if (LINE_TRACKING_NOTES[slug]) noteBits.push(LINE_TRACKING_NOTES[slug]);
   if (noteBits.length) sections.push('      <p class="mp-note">' + esc(noteBits.join(" ")) + "</p>");
-  if (!history.length) {
-    sections.push('      <p class="maker-empty">No sold-outs recorded yet.</p>');
-  } else {
+  {
     const cardsHtml = history.map((h) => {
       const e = h.latest;
       const full = h.name;
@@ -413,6 +413,7 @@ export function renderCardsSection(opts) {
       return cardHtml({ state: h.backInStock ? "in" : "out", key, display, full, url: h.url, priceHtml: price, metaParts: meta, extraHtml });
     });
     sections.push(listWithMore(cardsHtml, HISTORY_PREVIEW, "earlier", true).replace('<ul class="pen-cards mp-cards">', '<ul class="pen-cards mp-cards mp-history">'));
+  }
   }
 
   if (drLink) sections.push(drLink);
