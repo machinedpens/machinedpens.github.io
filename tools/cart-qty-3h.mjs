@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { gateRestocks } from './map-only.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
@@ -721,7 +722,15 @@ async function main() {
       stateChanged = true;
     }
     if (stockNowChanged) {
-      await writeFile(RESTOCKS_FILE, JSON.stringify(restocksData, null, 2) + '\n');
+      // Same publish gate as the restock check; fails closed (keeps the last good public file).
+      let gated = null;
+      try {
+        gated = await gateRestocks(restocksData);
+      } catch (e) {
+        console.error('Map-only gate failed, public data/restocks.json not written: ' + (e && e.message));
+        process.exitCode = 1;
+      }
+      if (gated) await writeFile(RESTOCKS_FILE, JSON.stringify(gated, null, 2) + '\n');
     }
     if (historyChanged) {
       await writeFile(HISTORY_FILE, JSON.stringify(history) + '\n');

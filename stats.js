@@ -233,7 +233,7 @@
 
   function init() {
     var filterPromise = Promise.resolve(null);
-    if (window.MakerFilter) filterPromise = MakerFilter.load();
+    if (window.MakerFilter) filterPromise = MakerFilter.load().catch(function () { return null; });
     Promise.all([
       fetch('/data/restocks.json', { cache: 'no-store' }).then(function (r) { return r.json(); }),
       filterPromise
@@ -241,7 +241,9 @@
     .then(function (res) {
       var d = res[0];
       var filter = res[1];
-      dataCache = filter ? filter.filterData(d) : d;
+      // Map-only: fail closed. Without a ready filter, show the error state, never unfiltered data.
+      if (!filter || !filter.ready) throw new Error('Maker filter unavailable');
+      dataCache = filter.filterData(d);
       render(currentPeriod);
     })
     .catch(function () {

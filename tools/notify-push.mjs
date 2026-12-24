@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gateRestocks } from './map-only.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -99,7 +100,14 @@ async function main() {
     process.exit(0);
   }
 
-  const restocksData = loadJson(RESTOCKS_FILE) || { watch: [], restocks: [] };
+  let restocksData = loadJson(RESTOCKS_FILE) || { watch: [], restocks: [] };
+  // Alerts use the same map-only publish gate as the public data. If the gate fails, send nothing.
+  try {
+    restocksData = await gateRestocks(restocksData);
+  } catch (e) {
+    console.error('Map-only gate failed, no alerts sent: ' + (e && e.message));
+    return;
+  }
   const makersData = loadJson(MAKERS_FILE) || [];
   const makers = Array.isArray(makersData) ? makersData : (makersData.makers || []);
 

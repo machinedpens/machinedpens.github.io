@@ -14703,7 +14703,7 @@
       "short": "NCB",
       "short_label": "NCB",
       "changed_at": "2026-12-19T21:47:45.510Z",
-      "in_stock": 90,
+      "in_stock": 67,
       "total": 305,
       "items": [
         {
@@ -14767,22 +14767,8 @@
           },
           "product": "Chaves Big Idea Design Fountain Titanium Pen",
           "product_url": "https://ncblade.com/products/chaves-fountain-titanium-pen",
-          "maker": null,
+          "maker": "big-idea-design",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Custom Knife Factory Tool Pen BULAVVA-2 Blue Ano Titanium w/ Carbon Fiber & Wiha Bits",
-          "url": "https://ncblade.com/products/custom-knife-factory-tool-pen-bulavva-2-blue-ano-titanium-w-carfbon-fiber",
-          "price": {
-            "amount": 185,
-            "currency": "USD"
-          },
-          "product": "Custom Knife Factory Tool Pen BULAVVA-2 Blue Ano Titanium w/ Carbon Fiber & Wiha Bits",
-          "product_url": "https://ncblade.com/products/custom-knife-factory-tool-pen-bulavva-2-blue-ano-titanium-w-carfbon-fiber",
-          "maker": null,
-          "brand": "Custom Knife Factory",
-          "qty": 17,
           "qty_variants": 1
         },
         {
@@ -14898,7 +14884,7 @@
           },
           "product": "Heretic Knives Maverick Customs Scribe Flipper Black w/ Green Splatter Pen H083-BLK-GRNSP",
           "product_url": "https://ncblade.com/products/heretic-knives-maverick-customs-scribe-flipper-black-w-green-splatter-pen-h083-blk-grnsp",
-          "maker": null,
+          "maker": "maverick-customs",
           "brand": "Heretic Knives",
           "qty": 2,
           "qty_variants": 1
@@ -14912,317 +14898,9 @@
           },
           "product": "Heretic Knives Maverick Customs Scribe Flipper Green w/ Black Splatter Pen H083-GRN-BLKSP",
           "product_url": "https://ncblade.com/products/heretic-knives-maverick-customs-scribe-flipper-green-w-black-splatter-pen-h083-grn-blksp",
-          "maker": null,
+          "maker": "maverick-customs",
           "brand": "Heretic Knives",
           "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Heretic Knives Thoth Pen",
-          "url": "https://ncblade.com/products/coming-soon-heretic-thoth-pen",
-          "price": {
-            "amount": 275,
-            "currency": "USD"
-          },
-          "product": "Heretic Knives Thoth Pen",
-          "product_url": "https://ncblade.com/products/coming-soon-heretic-thoth-pen",
-          "maker": null,
-          "brand": "Heretic Knives",
-          "qty": 5,
-          "qty_variants": 1
-        },
-        {
-          "name": "Heretic Knives Thoth Pen Miami Vice Cel Shade H038-CS-MV",
-          "url": "https://ncblade.com/products/heretic-knives-thoth-pen-miami-vice-cel-shade-h038-cs-mv",
-          "price": {
-            "amount": 350,
-            "currency": "USD"
-          },
-          "product": "Heretic Knives Thoth Pen Miami Vice Cel Shade H038-CS-MV",
-          "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-miami-vice-cel-shade-h038-cs-mv",
-          "maker": null,
-          "brand": "Heretic Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Heretic Knives Thoth Pen Red Cel Shade H038-CS-RD",
-          "url": "https://ncblade.com/products/heretic-knives-thoth-pen-red-cel-shade-h038-cs-rd",
-          "price": {
-            "amount": 350,
-            "currency": "USD"
-          },
-          "product": "Heretic Knives Thoth Pen Red Cel Shade H038-CS-RD",
-          "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-red-cel-shade-h038-cs-rd",
-          "maker": null,
-          "brand": "Heretic Knives",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Heretic Knives Thoth Pen Turquoise Cel Shade H038-CS-TQ",
-          "url": "https://ncblade.com/products/heretic-knives-thoth-pen-turquoise-cel-shade-h038-cs-tq",
-          "price": {
-            "amount": 350,
-            "currency": "USD"
-          },
-          "product": "Heretic Knives Thoth Pen Turquoise Cel Shade H038-CS-TQ",
-          "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-turquoise-cel-shade-h038-cs-tq",
-          "maker": null,
-          "brand": "Heretic Knives",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Heretic Knives Thoth Pen w/ Green Barrel & Titanium H038-GRN",
-          "url": "https://ncblade.com/products/heretic-knives-thoth-pen-w-green-barrel-titanium-h038-grn",
-          "price": {
-            "amount": 245,
-            "currency": "USD"
-          },
-          "product": "Heretic Knives Thoth Pen w/ Green Barrel & Titanium H038-GRN",
-          "product_url": "https://ncblade.com/products/heretic-knives-thoth-pen-w-green-barrel-titanium-h038-grn",
-          "maker": null,
-          "brand": "Heretic Knives",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Pen Copper w/ Naval Brass Lever & Tube",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-copper-w-naval-brass-lever-tube",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Pen Copper w/ Naval Brass Lever & Tube",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-copper-w-naval-brass-lever-tube",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Antique Green Frag Titanium w/ Bronze Ti Lever & Copper Accents",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-frag-titanium-w-bronze-ti-lever-copper-accents",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Antique Green Frag Titanium w/ Bronze Ti Lever & Copper Accents",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-frag-titanium-w-bronze-ti-lever-copper-accents",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Satin Ti Lever & Bronze Polished Ti Hardware",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-titanium-w-bronze-satin-ti-lever-bronze-polished-ti-hardware",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Satin Ti Lever & Bronze Polished Ti Hardware",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-titanium-w-bronze-satin-ti-lever-bronze-polished-ti-hardware",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Ti Lever & Copper Accents",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-titanium-w-bronze-ti-lever-copper-accents",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Antique Green Titanium w/ Bronze Ti Lever & Copper Accents",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-antique-green-titanium-w-bronze-ti-lever-copper-accents",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Naval Brass w/ Stonewash Copper Lever & Tube",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-naval-brass-w-stonewash-copper-lever-tube",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Naval Brass w/ Stonewash Copper Lever & Tube",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-naval-brass-w-stonewash-copper-lever-tube",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Titanium Antique Blue Frag w/ Blue Accents",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-antique-blue-frag-w-blue-accents",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Titanium Antique Blue Frag w/ Blue Accents",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-antique-blue-frag-w-blue-accents",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 10,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Titanium Antique Blue Slab Side w/ Blue Accents",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-antique-blue-slab-side-w-blue-accents",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Titanium Antique Blue Slab Side w/ Blue Accents",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-antique-blue-slab-side-w-blue-accents",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Titanium Galactic Gold Slab Side w/ Brass Cartridge Tube & Blue Accents",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-galactic-gold-slab-side-w-brass-cartridge-tube-blue-accents",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Titanium Galactic Gold Slab Side w/ Brass Cartridge Tube & Blue Accents",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-galactic-gold-slab-side-w-brass-cartridge-tube-blue-accents",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Titanium Ice Blue Frag w/ Blue Accents",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-ice-blue-frag-w-blue-accents",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Titanium Ice Blue Frag w/ Blue Accents",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-ice-blue-frag-w-blue-accents",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Titanium Ice Blue Frag w/ Blue Stippled Cartridge Tube & Blue Accents",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-ice-blue-frag-w-blue-stippled-cartridge-tube-blue-accents",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Titanium Ice Blue Frag w/ Blue Stippled Cartridge Tube & Blue Accents",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-ice-blue-frag-w-blue-stippled-cartridge-tube-blue-accents",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Titanium Ice Blue Slab Side w/ Blue Stippled Cartridge Tube & Blue Accents",
-          "url": "https://ncblade.com/products/pre-owned-marfione-custom-siphon-pen-ii-titanium-ice-blue-slab-side-w-blue-stippled-cartridge-tube-blue-accents",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Titanium Ice Blue Slab Side w/ Blue Stippled Cartridge Tube & Blue Accents",
-          "product_url": "https://ncblade.com/products/pre-owned-marfione-custom-siphon-pen-ii-titanium-ice-blue-slab-side-w-blue-stippled-cartridge-tube-blue-accents",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 9,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Titanium Purple Haze Frag w/ Purple Accents",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-purple-haze-frag-w-purple-accents",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Titanium Purple Haze Frag w/ Purple Accents",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-purple-haze-frag-w-purple-accents",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon Pen II Titanium Purple Haze Slab Side w/ Purple Stippled Cartridge Tube & Purple Accents",
-          "url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-purple-haze-slab-side-w-purple-stippled-cartridge-tube-purple-accents",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon Pen II Titanium Purple Haze Slab Side w/ Purple Stippled Cartridge Tube & Purple Accents",
-          "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-purple-haze-slab-side-w-purple-stippled-cartridge-tube-purple-accents",
-          "maker": null,
-          "brand": "Marfione Custom Knives",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon Pen II Stainless Steel Apocalyptic Claw Signature Series 401-SS-APCS",
-          "url": "https://ncblade.com/products/microtech-siphon-pen-ii-stainless-steel-apocalyptic-claw-signature-series-401-ss-apcs",
-          "price": {
-            "amount": 194.48,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon Pen II Stainless Steel Apocalyptic Claw Signature Series 401-SS-APCS",
-          "product_url": "https://ncblade.com/products/microtech-siphon-pen-ii-stainless-steel-apocalyptic-claw-signature-series-401-ss-apcs",
-          "maker": null,
-          "brand": "Microtech Knives",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon Pen II Stainless Steel Apocalyptic Skull Frag Signature Series 401-TIFR-APSS",
-          "url": "https://ncblade.com/products/microtech-siphon-pen-ii-stainless-steel-apocalyptic-skull-frag-signature-series-401-ssfr-apss",
-          "price": {
-            "amount": 286,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon Pen II Stainless Steel Apocalyptic Skull Frag Signature Series 401-TIFR-APSS",
-          "product_url": "https://ncblade.com/products/microtech-siphon-pen-ii-stainless-steel-apocalyptic-skull-frag-signature-series-401-ssfr-apss",
-          "maker": null,
-          "brand": "Microtech Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon Pen II Titanium Claw Apocalyptic 401-TI-APCS",
-          "url": "https://ncblade.com/products/microtech-siphon-pen-ii-titanium-claw-apocalyptic-401-ti-apcs",
-          "price": {
-            "amount": 286,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon Pen II Titanium Claw Apocalyptic 401-TI-APCS",
-          "product_url": "https://ncblade.com/products/microtech-siphon-pen-ii-titanium-claw-apocalyptic-401-ti-apcs",
-          "maker": null,
-          "brand": "Microtech Knives",
-          "qty": 5,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon Pen II Titanium Frag Claw Apocalyptic 401-TIFR-APCS",
-          "url": "https://ncblade.com/products/microtech-siphon-pen-ii-titanium-frag-claw-apocalyptic-401-tifr-apcs",
-          "price": {
-            "amount": 286,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon Pen II Titanium Frag Claw Apocalyptic 401-TIFR-APCS",
-          "product_url": "https://ncblade.com/products/microtech-siphon-pen-ii-titanium-frag-claw-apocalyptic-401-tifr-apcs",
-          "maker": null,
-          "brand": "Microtech Knives",
-          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -15912,22 +15590,9 @@
       "short": "EDC",
       "short_label": "EDC",
       "changed_at": "2026-12-23T22:03:03.937Z",
-      "in_stock": 78,
+      "in_stock": 58,
       "total": 180,
       "items": [
-        {
-          "name": "Daily Carry Co TiPen Titanium Bolt Action",
-          "url": "https://www.edclifestyle.com/daily-carry-co-tipen-titanium-bolt-action/",
-          "price": {
-            "amount": 59,
-            "currency": "USD"
-          },
-          "product": "Daily Carry Co TiPen Titanium Bolt Action",
-          "product_url": "https://www.edclifestyle.com/daily-carry-co-tipen-titanium-bolt-action/",
-          "maker": null,
-          "qty": 5,
-          "qty_variants": 1
-        },
         {
           "name": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Anarchy",
           "url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-anarchy/",
@@ -16366,7 +16031,7 @@
           },
           "product": "Heretic / Maverick Customs Scribe Flipper Pen Black W/ Green Splatter H083-BLK-GRNSP",
           "product_url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-black-w-green-splatter-h083-blk-grnsp/",
-          "maker": null,
+          "maker": "maverick-customs",
           "qty": 2,
           "qty_variants": 1
         },
@@ -16379,7 +16044,7 @@
           },
           "product": "Heretic / Maverick Customs Scribe Flipper Pen Black/Green Fade W/ Green Splatter H083-BGF-GRNSP",
           "product_url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-black-green-fade-w-green-splatter-h083-bgf-grnsp/",
-          "maker": null,
+          "maker": "maverick-customs",
           "qty": 2,
           "qty_variants": 1
         },
@@ -16392,255 +16057,8 @@
           },
           "product": "Heretic / Maverick Customs Scribe Flipper Pen Green W/ Black Splatter H083-GRN-BLKSP",
           "product_url": "https://www.edclifestyle.com/heretic-maverick-customs-scribe-flipper-pen-green-w-black-splatter-h083-grn-blksp/",
-          "maker": null,
+          "maker": "maverick-customs",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Antique Blue Frag Titanium w/Blue Ti Lever 401-ABFRBLTI-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-frag-titanium-w-blue-ti-lever-401-abfrblti-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Antique Blue Frag Titanium w/Blue Ti Lever 401-ABFRBLTI-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-frag-titanium-w-blue-ti-lever-401-abfrblti-mck/",
-          "maker": null,
-          "qty": 9,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever 401-ABSSTIBL-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-slab-titanium-w-blue-ti-lever-401-absstibl-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever 401-ABSSTIBL-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-slab-titanium-w-blue-ti-lever-401-absstibl-mck/",
-          "maker": null,
-          "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever Dagger Logo 401-ABTIBLAP-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-slab-titanium-w-blue-ti-lever-dagger-logo-401-abtiblap-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Antique Blue Slab Titanium w/Blue Ti Lever Dagger Logo 401-ABTIBLAP-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-blue-slab-titanium-w-blue-ti-lever-dagger-logo-401-abtiblap-mck/",
-          "maker": null,
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGFRTIBZCP-MCK",
-          "url": "https://www.edclifestyle.com/copy-of-marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGFRTIBZCP-MCK",
-          "product_url": "https://www.edclifestyle.com/copy-of-marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
-          "maker": null,
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronzed Accents 401-ATGFRTIBRZ-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-frag-titanium-w-bronzed-accents-401-atgfrtibrz-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Antique Green Frag Titanium w/Bronzed Accents 401-ATGFRTIBRZ-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-frag-titanium-w-bronzed-accents-401-atgfrtibrz-mck/",
-          "maker": null,
-          "qty": 5,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever 401-AGSSTIBZ-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-401-agsstibz-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever 401-AGSSTIBZ-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-401-agsstibz-mck/",
-          "maker": null,
-          "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGTIBZCP-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Antique Green Slab Titanium w/Bronze Ti Lever Copper Cartridge Tube 401-AGTIBZCP-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-antique-green-slab-titanium-w-bronze-ti-lever-copper-cartridge-tube-401-agtibzcp-mck/",
-          "maker": null,
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Copper w/Stonewash Naval Brass Lever 401-CPBRBZTI-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-copper-w-stonewash-naval-brass-lever-401-cpbrbzti-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Copper w/Stonewash Naval Brass Lever 401-CPBRBZTI-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-copper-w-stonewash-naval-brass-lever-401-cpbrbzti-mck/",
-          "maker": null,
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Ice Blue Frag Titanium w/Blue Ti Lever 401-ICFRTIBL-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-ice-blue-frag-titanium-w-blue-ti-lever-401-icfrtibl-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Ice Blue Frag Titanium w/Blue Ti Lever 401-ICFRTIBL-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-ice-blue-frag-titanium-w-blue-ti-lever-401-icfrtibl-mck/",
-          "maker": null,
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Ice Blue Slab Side Titanium w/Blue Ti Lever 401-IBSSTIBL-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-ice-blue-slab-side-titanium-w-blue-ti-lever-401-ibsstibl-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Ice Blue Slab Side Titanium w/Blue Ti Lever 401-IBSSTIBL-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-ice-blue-slab-side-titanium-w-blue-ti-lever-401-ibsstibl-mck/",
-          "maker": null,
-          "qty": 10,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Naval Brass w/Stonewash Copper Lever 401-BRCPBZTI-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-naval-brass-w-stonewash-copper-lever-401-brcpbzti-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Naval Brass w/Stonewash Copper Lever 401-BRCPBZTI-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-naval-brass-w-stonewash-copper-lever-401-brcpbzti-mck/",
-          "maker": null,
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Purple Haze Frag Titanium w/Purple Ti Lever 401-PHFRTIPU-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-purple-haze-frag-titanium-w-purple-ti-lever-401-phfrtipu-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Purple Haze Frag Titanium w/Purple Ti Lever 401-PHFRTIPU-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-purple-haze-frag-titanium-w-purple-ti-lever-401-phfrtipu-mck/",
-          "maker": null,
-          "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Purple Haze Slab Titanium w/Purple Ti Lever 401-PHSSTIPU-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-purple-haze-slab-titanium-w-purple-ti-lever-401-phsstipu-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Purple Haze Slab Titanium w/Purple Ti Lever 401-PHSSTIPU-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-purple-haze-slab-titanium-w-purple-ti-lever-401-phsstipu-mck/",
-          "maker": null,
-          "qty": 11,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Royal Purple Frag Titanium w/Bronze Ti Lever 401-RPFRTIBZSW-WCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-frag-titanium-w-bronze-ti-lever-401-rpfrtibzsw-wck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Royal Purple Frag Titanium w/Bronze Ti Lever 401-RPFRTIBZSW-WCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-frag-titanium-w-bronze-ti-lever-401-rpfrtibzsw-wck/",
-          "maker": null,
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Marfione Custom Siphon II Royal Purple Slab Titanium w/Bronze Ti Lever 401-RPTIBZSW-MCK",
-          "url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-slab-titanium-w-bronze-ti-lever-401-rptibzsw-mck/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Marfione Custom Siphon II Royal Purple Slab Titanium w/Bronze Ti Lever 401-RPTIBZSW-MCK",
-          "product_url": "https://www.edclifestyle.com/marfione-custom-siphon-ii-royal-purple-slab-titanium-w-bronze-ti-lever-401-rptibzsw-mck/",
-          "maker": null,
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Frag Titanium 401-TIFR-APCS",
-          "url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-frag-titanium-401-tifr-apcs/",
-          "price": {
-            "amount": 286,
-            "currency": "USD"
-          },
-          "product": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Frag Titanium 401-TIFR-APCS",
-          "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-frag-titanium-401-tifr-apcs/",
-          "maker": null,
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Stainless Steel 401-SS-APCS",
-          "url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-stainless-steel-401-ss-apcs/",
-          "price": {
-            "amount": 193,
-            "currency": "USD"
-          },
-          "product": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Stainless Steel 401-SS-APCS",
-          "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-stainless-steel-401-ss-apcs/",
-          "maker": null,
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Titanium 401-TI-APCS",
-          "url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-titanium-401-ti-apcs/",
-          "price": {
-            "amount": 286,
-            "currency": "USD"
-          },
-          "product": "Microtech Knives Siphon II Claw Logo Engraved Apocalyptic Titanium 401-TI-APCS",
-          "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-claw-logo-engraved-apocalyptic-titanium-401-ti-apcs/",
-          "maker": null,
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Knives Siphon II Dagger Logo Engraved Apocalyptic Stainless Steel 401-SS-APDS",
-          "url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-dagger-logo-engraved-apocalyptic-stainless-steel-401-ss-apds/",
-          "price": {
-            "amount": 193,
-            "currency": "USD"
-          },
-          "product": "Microtech Knives Siphon II Dagger Logo Engraved Apocalyptic Stainless Steel 401-SS-APDS",
-          "product_url": "https://www.edclifestyle.com/microtech-knives-siphon-ii-dagger-logo-engraved-apocalyptic-stainless-steel-401-ss-apds/",
-          "maker": null,
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -16940,65 +16358,9 @@
       "short": "KJ",
       "short_label": "KJ",
       "changed_at": "2026-12-20T04:17:47.656Z",
-      "in_stock": 77,
+      "in_stock": 73,
       "total": 310,
       "items": [
-        {
-          "name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Ball Glass Breaker",
-          "url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-ball-glass-breaker",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Ball Glass Breaker",
-          "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-ball-glass-breaker",
-          "maker": null,
-          "brand": "Demko Knives",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Spike Glass Breaker",
-          "url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-spike-glass-breaker",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Spike Glass Breaker",
-          "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-spike-glass-breaker",
-          "maker": null,
-          "brand": "Demko Knives",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Ball Glass Breaker",
-          "url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-ball-glass-breaker",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Ball Glass Breaker",
-          "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-ball-glass-breaker",
-          "maker": null,
-          "brand": "Demko Knives",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Spike Glass Breaker",
-          "url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-spike-glass-breaker",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Spike Glass Breaker",
-          "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-spike-glass-breaker",
-          "maker": null,
-          "brand": "Demko Knives",
-          "qty": 3,
-          "qty_variants": 1
-        },
         {
           "name": "Fellhoelter Tibolt 2 Tone Anarchy Engraved Titanium Pen",
           "url": "https://www.knifejoy.com/products/fellhoelter-tibolt-2-tone-anarchy-engraved-titanium-pen",
@@ -17959,65 +17321,9 @@
       "short": "DLT",
       "short_label": "DLT",
       "changed_at": "2026-12-24T00:03:02.717Z",
-      "in_stock": 278,
+      "in_stock": 250,
       "total": 522,
       "items": [
-        {
-          "name": "Bestechman Scribe - Blue Titanium with Glass Breaker & Carabiner",
-          "url": "https://www.dlttrading.com/bestechman-scribe-blue-titanium-with-glass-breaker-carabiner-76",
-          "price": {
-            "amount": 69.9,
-            "currency": "USD"
-          },
-          "product": "Bestechman Scribe - Blue Titanium with Glass Breaker & Carabiner",
-          "product_url": "https://www.dlttrading.com/bestechman-scribe-blue-titanium-with-glass-breaker-carabiner-76",
-          "maker": null,
-          "brand": "Bestechman",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Bestechman Scribe - Bronze & Black Titanium with Carabiner",
-          "url": "https://www.dlttrading.com/bestechman-scribe-bronze-black-titanium-with-carabiner-76",
-          "price": {
-            "amount": 69.9,
-            "currency": "USD"
-          },
-          "product": "Bestechman Scribe - Bronze & Black Titanium with Carabiner",
-          "product_url": "https://www.dlttrading.com/bestechman-scribe-bronze-black-titanium-with-carabiner-76",
-          "maker": null,
-          "brand": "Bestechman",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Bestechman Scribe - Bronze Titanium with Carabiner",
-          "url": "https://www.dlttrading.com/bestechman-scribe-bronze-titanium-with-carabiner-76",
-          "price": {
-            "amount": 69.9,
-            "currency": "USD"
-          },
-          "product": "Bestechman Scribe - Bronze Titanium with Carabiner",
-          "product_url": "https://www.dlttrading.com/bestechman-scribe-bronze-titanium-with-carabiner-76",
-          "maker": null,
-          "brand": "Bestechman",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Bestechman Scribe - Grey Titanium with Glass Breaker & Carabiner",
-          "url": "https://www.dlttrading.com/bestechman-scribe-grey-titanium-with-glass-breaker-carabiner-76",
-          "price": {
-            "amount": 69.9,
-            "currency": "USD"
-          },
-          "product": "Bestechman Scribe - Grey Titanium with Glass Breaker & Carabiner",
-          "product_url": "https://www.dlttrading.com/bestechman-scribe-grey-titanium-with-glass-breaker-carabiner-76",
-          "maker": null,
-          "brand": "Bestechman",
-          "qty": 2,
-          "qty_variants": 1
-        },
         {
           "name": "Big Idea Design - Lil Sancho Bolt Action Pen - Brass",
           "url": "https://www.dlttrading.com/big-idea-design-lil-sancho-bolt-action-pen-brass-819",
@@ -18340,90 +17646,6 @@
           "product": "Big Idea Design Ti Mini Pen - Machined Raw Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-mini-pen-machined-raw-titanium",
           "maker": "big-idea-design"
-        },
-        {
-          "name": "CIVIVI Knives C-Quill Bolt Action Pen CP01A - Gray Aluminum",
-          "url": "https://www.dlttrading.com/civivi-knives-c-quill-bolt-action-pen-cp01a-gray-aluminum",
-          "price": {
-            "amount": 39.95,
-            "currency": "USD"
-          },
-          "product": "CIVIVI Knives C-Quill Bolt Action Pen CP01A - Gray Aluminum",
-          "product_url": "https://www.dlttrading.com/civivi-knives-c-quill-bolt-action-pen-cp01a-gray-aluminum",
-          "maker": null,
-          "brand": "Civivi Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "CIVIVI Knives C-Quill Bolt Action Pen CP01B - Black Aluminum",
-          "url": "https://www.dlttrading.com/civivi-knives-c-quill-bolt-action-pen-cp01b-black-aluminum",
-          "price": {
-            "amount": 39.95,
-            "currency": "USD"
-          },
-          "product": "CIVIVI Knives C-Quill Bolt Action Pen CP01B - Black Aluminum",
-          "product_url": "https://www.dlttrading.com/civivi-knives-c-quill-bolt-action-pen-cp01b-black-aluminum",
-          "maker": null,
-          "brand": "Civivi Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "CIVIVI Knives Coronet Pen CP-02A - Plain Titanium - Spinner Bearing Top",
-          "url": "https://www.dlttrading.com/civivi-knives-coronet-pen-cp-02a-plain-titanium-spinner-bearing-top",
-          "price": {
-            "amount": 65.45,
-            "currency": "USD"
-          },
-          "product": "CIVIVI Knives Coronet Pen CP-02A - Plain Titanium - Spinner Bearing Top",
-          "product_url": "https://www.dlttrading.com/civivi-knives-coronet-pen-cp-02a-plain-titanium-spinner-bearing-top",
-          "maker": null,
-          "brand": "Civivi Knives",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "CIVIVI Knives Coronet Pen CP-02B - Black Titanium - Spinner Bearing Top",
-          "url": "https://www.dlttrading.com/civivi-knives-coronet-pen-cp-02b-black-titanium-spinner-bearing-top",
-          "price": {
-            "amount": 65.45,
-            "currency": "USD"
-          },
-          "product": "CIVIVI Knives Coronet Pen CP-02B - Black Titanium - Spinner Bearing Top",
-          "product_url": "https://www.dlttrading.com/civivi-knives-coronet-pen-cp-02b-black-titanium-spinner-bearing-top",
-          "maker": null,
-          "brand": "Civivi Knives",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Spike Glass Breaker",
-          "url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker-1216",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Spike Glass Breaker",
-          "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker-1216",
-          "maker": null,
-          "brand": "Demko Knives",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Spike Glass Breaker",
-          "url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-spike-glass-breaker-1216",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Spike Glass Breaker",
-          "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-spike-glass-breaker-1216",
-          "maker": null,
-          "brand": "Demko Knives",
-          "qty": 1,
-          "qty_variants": 1
         },
         {
           "name": "Fellhoelter G2 TiBolt Pen - Deluxe Titanium",
@@ -18886,122 +18108,6 @@
           "product": "Fellhoelter TinyBolt Pen - Warthog Engraved Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tiny-bolt-pen-titanium-warthog-engraved",
           "maker": "fellhoelter"
-        },
-        {
-          "name": "Griffin Mini Click Pen - Aged Titanium",
-          "url": "https://www.dlttrading.com/griffin-mini-click-pen-aged-titanium-625",
-          "price": {
-            "amount": 150,
-            "currency": "USD"
-          },
-          "product": "Griffin Mini Click Pen - Aged Titanium",
-          "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-aged-titanium-625",
-          "maker": null,
-          "brand": "Griffin Co.",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Griffin Mini Click Pen - Blackened Titanium",
-          "url": "https://www.dlttrading.com/griffin-mini-click-pen-blackened-titanium",
-          "price": {
-            "amount": 150,
-            "currency": "USD"
-          },
-          "product": "Griffin Mini Click Pen - Blackened Titanium",
-          "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-blackened-titanium",
-          "maker": null,
-          "brand": "Griffin Co."
-        },
-        {
-          "name": "Griffin Mini Click Pen - Blasted & Tumbled Titanium",
-          "url": "https://www.dlttrading.com/griffin-mini-click-pen-blasted-tumbled-titanium",
-          "price": {
-            "amount": 150,
-            "currency": "USD"
-          },
-          "product": "Griffin Mini Click Pen - Blasted & Tumbled Titanium",
-          "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-blasted-tumbled-titanium",
-          "maker": null,
-          "brand": "Griffin Co."
-        },
-        {
-          "name": "Griffin Mini Click Pen - Orange Peel Oil Slick Zirc",
-          "url": "https://www.dlttrading.com/griffin-mini-click-pen-orange-peel-oil-slick-zirc",
-          "price": {
-            "amount": 250,
-            "currency": "USD"
-          },
-          "product": "Griffin Mini Click Pen - Orange Peel Oil Slick Zirc",
-          "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-orange-peel-oil-slick-zirc",
-          "maker": null,
-          "brand": "Griffin Co.",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Griffin Mini Click Pen - Satin Titanium",
-          "url": "https://www.dlttrading.com/griffin-mini-click-pen-satin-titanium",
-          "price": {
-            "amount": 150,
-            "currency": "USD"
-          },
-          "product": "Griffin Mini Click Pen - Satin Titanium",
-          "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-satin-titanium",
-          "maker": null,
-          "brand": "Griffin Co."
-        },
-        {
-          "name": "Griffin Mini Click Pen - Vintage Brass",
-          "url": "https://www.dlttrading.com/griffin-mini-click-pen-vintage-brass",
-          "price": {
-            "amount": 150,
-            "currency": "USD"
-          },
-          "product": "Griffin Mini Click Pen - Vintage Brass",
-          "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-vintage-brass",
-          "maker": null,
-          "brand": "Griffin Co."
-        },
-        {
-          "name": "Heretic Thoth Titanium Pen - Miami Vice Cel Shading",
-          "url": "https://www.dlttrading.com/heretic-thoth-titanium-pen-miami-vice-cel-shading-68",
-          "price": {
-            "amount": 357,
-            "currency": "USD"
-          },
-          "product": "Heretic Thoth Titanium Pen - Miami Vice Cel Shading",
-          "product_url": "https://www.dlttrading.com/heretic-thoth-titanium-pen-miami-vice-cel-shading-68",
-          "maker": null,
-          "brand": "Heretic Knives",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Kunwu Timascus Pen",
-          "url": "https://www.dlttrading.com/kunwu-timascus-pen-513",
-          "price": {
-            "amount": 189,
-            "currency": "USD"
-          },
-          "product": "Kunwu Timascus Pen",
-          "product_url": "https://www.dlttrading.com/kunwu-timascus-pen-513",
-          "maker": null,
-          "brand": "Kunwu Knives"
-        },
-        {
-          "name": "LionSteel Nyala Pen - Bronze Shine - Carbon Fiber",
-          "url": "https://www.dlttrading.com/lionsteel-nyala-pen-bronze-shine-carbon-fiber",
-          "price": {
-            "amount": 162.99,
-            "currency": "USD"
-          },
-          "product": "LionSteel Nyala Pen - Bronze Shine - Carbon Fiber",
-          "product_url": "https://www.dlttrading.com/lionsteel-nyala-pen-bronze-shine-carbon-fiber",
-          "maker": null,
-          "brand": "LionSteel",
-          "qty": 1,
-          "qty_variants": 1
         },
         {
           "name": "MachineWise ROTA Pen - Aqua Fade Dimple Titanium - Click Mechanism - #0423",
@@ -19637,56 +18743,6 @@
           "qty_variants": 1
         },
         {
-          "name": "Microtech 401-SS-AP Siphon II Pen - Apocalyptic Stainless Steel",
-          "url": "https://www.dlttrading.com/microtech-401-ss-ap-siphon-ii-pen-apocalyptic-stainless-steel--426",
-          "price": {
-            "amount": 194,
-            "currency": "USD"
-          },
-          "product": "Microtech 401-SS-AP Siphon II Pen - Apocalyptic Stainless Steel",
-          "product_url": "https://www.dlttrading.com/microtech-401-ss-ap-siphon-ii-pen-apocalyptic-stainless-steel--426",
-          "maker": null,
-          "brand": "Microtech Knives"
-        },
-        {
-          "name": "Microtech 401-SS-BB Siphon II - Stainless Steel  - Bead Blasted",
-          "url": "https://www.dlttrading.com/microtech-401-ss-bb-siphon-ii-stainless-steel--bead-blasted-628",
-          "price": {
-            "amount": 194,
-            "currency": "USD"
-          },
-          "product": "Microtech 401-SS-BB Siphon II - Stainless Steel  - Bead Blasted",
-          "product_url": "https://www.dlttrading.com/microtech-401-ss-bb-siphon-ii-stainless-steel--bead-blasted-628",
-          "maker": null,
-          "brand": "Microtech Knives"
-        },
-        {
-          "name": "Microtech 401-SS-BKBZAP Siphon II - Black - Bronze Apocalyptic Hardware",
-          "url": "https://www.dlttrading.com/microtech-401-ss-bkbzap-siphon-ii-black-bronze-apocalyptic-hardware--615",
-          "price": {
-            "amount": 194,
-            "currency": "USD"
-          },
-          "product": "Microtech 401-SS-BKBZAP Siphon II - Black - Bronze Apocalyptic Hardware",
-          "product_url": "https://www.dlttrading.com/microtech-401-ss-bkbzap-siphon-ii-black-bronze-apocalyptic-hardware--615",
-          "maker": null,
-          "brand": "Microtech Knives"
-        },
-        {
-          "name": "Microtech 401-SS-SWCS Siphon II - Stainless Steel - Deep Engraved Claw Logo",
-          "url": "https://www.dlttrading.com/microtech-401-ss-swcs-siphon-ii-stainless-steel-deep-engraved-claw-logo-914",
-          "price": {
-            "amount": 288,
-            "currency": "USD"
-          },
-          "product": "Microtech 401-SS-SWCS Siphon II - Stainless Steel - Deep Engraved Claw Logo",
-          "product_url": "https://www.dlttrading.com/microtech-401-ss-swcs-siphon-ii-stainless-steel-deep-engraved-claw-logo-914",
-          "maker": null,
-          "brand": "Microtech Knives",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
           "name": "Nottingham Tactical Lead Slinger Copper 0.5mm - Safety Lock - Old School - Tumbled",
           "url": "https://www.dlttrading.com/nottingham-tactical-lead-slinger-copper-0-5mm-safety-lock-old-school-tumbled",
           "price": {
@@ -20282,58 +19338,6 @@
           "product": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - Yknott - Tumbled",
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-yknott-tumbled",
           "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Spartan Blades Grafi Titanium Pen",
-          "url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Spartan Blades Grafi Titanium Pen",
-          "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen",
-          "maker": null,
-          "brand": "Spartan Blades"
-        },
-        {
-          "name": "Spartan Blades Grafi Titanium Pen - Blue Hardware",
-          "url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-blue-hardware",
-          "price": {
-            "amount": 195,
-            "currency": "USD"
-          },
-          "product": "Spartan Blades Grafi Titanium Pen - Blue Hardware",
-          "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-blue-hardware",
-          "maker": null,
-          "brand": "Spartan Blades",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Spartan Blades Grafi Titanium Pen - Bronze Hardware",
-          "url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-bronze-hardware",
-          "price": {
-            "amount": 195,
-            "currency": "USD"
-          },
-          "product": "Spartan Blades Grafi Titanium Pen - Bronze Hardware",
-          "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-bronze-hardware",
-          "maker": null,
-          "brand": "Spartan Blades"
-        },
-        {
-          "name": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware",
-          "url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-ti-damascus-hardware",
-          "price": {
-            "amount": 565,
-            "currency": "USD"
-          },
-          "product": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware",
-          "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-ti-damascus-hardware",
-          "maker": null,
-          "brand": "Spartan Blades",
           "qty": 1,
           "qty_variants": 1
         },
@@ -21343,20 +20347,6 @@
           "product": "Tuff Writer Precision Press Pen - Slate Gray Aluminum",
           "product_url": "https://www.dlttrading.com/tuff-writer-precision-press-pen-gray",
           "maker": "tuff-writer"
-        },
-        {
-          "name": "WE Knife Baculus Tactical Pen TP-07A - Plain Titanium - Spinner Bearing Top",
-          "url": "https://www.dlttrading.com/we-knife-baculus-tactical-pen-tp-07a-plain-titanium-spinner-bearing-top",
-          "price": {
-            "amount": 76.5,
-            "currency": "USD"
-          },
-          "product": "WE Knife Baculus Tactical Pen TP-07A - Plain Titanium - Spinner Bearing Top",
-          "product_url": "https://www.dlttrading.com/we-knife-baculus-tactical-pen-tp-07a-plain-titanium-spinner-bearing-top",
-          "maker": null,
-          "brand": "We Knife Company",
-          "qty": 1,
-          "qty_variants": 1
         }
       ]
     },
@@ -21369,7 +20359,7 @@
       "short": "EK",
       "short_label": "EK",
       "changed_at": "2026-12-24T00:03:02.717Z",
-      "in_stock": 168,
+      "in_stock": 148,
       "total": 176,
       "items": [
         {
@@ -21590,7 +20580,7 @@
           },
           "product": "Big Idea Design x Chaves Fountain EDC Pen Titanium 4.25\" DLC",
           "product_url": "https://eknives.com/big-idea-design-x-chaves-fountain-edc-pen-titanium-4-25-dlc/",
-          "maker": null,
+          "maker": "big-idea-design",
           "brand": "Chaves Knives"
         },
         {
@@ -21602,7 +20592,7 @@
           },
           "product": "Big Idea Design x Chaves Fountain EDC Pen Titanium 4.25\" Stonewash",
           "product_url": "https://eknives.com/big-idea-design-x-chaves-fountain-edc-pen-titanium-4-25-stonewash/",
-          "maker": null,
+          "maker": "big-idea-design",
           "brand": "Chaves Knives"
         },
         {
@@ -21672,54 +20662,6 @@
           "maker": "blackside-customs"
         },
         {
-          "name": "CIVIVI C-Quill Pen Aluminum Tactical Gray 5\" CP-01A",
-          "url": "https://eknives.com/civivi-c-quill-pen-aluminum-tactical-gray-5-cp-01a/",
-          "price": {
-            "amount": 55,
-            "currency": "USD"
-          },
-          "product": "CIVIVI C-Quill Pen Aluminum Tactical Gray 5\" CP-01A",
-          "product_url": "https://eknives.com/civivi-c-quill-pen-aluminum-tactical-gray-5-cp-01a/",
-          "maker": null,
-          "brand": "CIVIVI"
-        },
-        {
-          "name": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
-          "url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-ball-titanium-5-5-schmidt-parker-g2/",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
-          "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-ball-titanium-5-5-schmidt-parker-g2/",
-          "maker": null,
-          "brand": "Demko Knives"
-        },
-        {
-          "name": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
-          "url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2/",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
-          "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2/",
-          "maker": null,
-          "brand": "Demko Knives"
-        },
-        {
-          "name": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
-          "url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2-tluo/",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
-          "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2-tluo/",
-          "maker": null,
-          "brand": "Demko Knives"
-        },
-        {
           "name": "Hypercut Knives Nakht Bolt Action Pen Silver/Blue Titanium 5.5\" Pilot G2",
           "url": "https://eknives.com/hypercut-knives-nakht-bolt-action-pen-silver-blue-titanium-5-5-pilot-g2/",
           "price": {
@@ -21729,162 +20671,6 @@
           "product": "Hypercut Knives Nakht Bolt Action Pen Silver/Blue Titanium 5.5\" Pilot G2",
           "product_url": "https://eknives.com/hypercut-knives-nakht-bolt-action-pen-silver-blue-titanium-5-5-pilot-g2/",
           "maker": "hypercut-mfg"
-        },
-        {
-          "name": "Kunwu Timascus Bolt Action Pen 5\" Black Ink",
-          "url": "https://eknives.com/kunwu-timascus-bolt-action-pen-5-black-ink/",
-          "price": {
-            "amount": 200,
-            "currency": "USD"
-          },
-          "product": "Kunwu Timascus Bolt Action Pen 5\" Black Ink",
-          "product_url": "https://eknives.com/kunwu-timascus-bolt-action-pen-5-black-ink/",
-          "maker": null,
-          "brand": "Kunwu Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Antique Blue Frag Titanium 401-ABFRTIBLAP",
-          "url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-blue-frag-titanium-401-abfrtiblap/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Antique Blue Frag Titanium 401-ABFRTIBLAP",
-          "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-blue-frag-titanium-401-abfrtiblap/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Antique Blue Titanium 401-ABSSTIBL",
-          "url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-blue-titanium-401-absstibl/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Antique Blue Titanium 401-ABSSTIBL",
-          "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-blue-titanium-401-absstibl/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Antique Denim Frag Titanium 401-ADFRTIBR",
-          "url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-denim-frag-titanium-401-adfrtibr/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Antique Denim Frag Titanium 401-ADFRTIBR",
-          "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-denim-frag-titanium-401-adfrtibr/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Antique Denim Slab Titanium/Bronze Accents 401-ADTIBR",
-          "url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-denim-slab-titanium-bronze-accents-401-adtibr/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Antique Denim Slab Titanium/Bronze Accents 401-ADTIBR",
-          "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-denim-slab-titanium-bronze-accents-401-adtibr/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Antique Green Frag Titanium/Bronze Accents 401-AGFRTIBZCP",
-          "url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-green-frag-titanium-bronze-accents-401-agfrtibzcp/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Antique Green Frag Titanium/Bronze Accents 401-AGFRTIBZCP",
-          "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-green-frag-titanium-bronze-accents-401-agfrtibzcp/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Antique Green Titanium/Bronze Accents 401-AGTIBZCP",
-          "url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-green-titanium-bronze-accents-401-agtibzcp/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Antique Green Titanium/Bronze Accents 401-AGTIBZCP",
-          "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-antique-green-titanium-bronze-accents-401-agtibzcp/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Ice Blue Frag Titanium 401-IBFRTIBLVB",
-          "url": "https://eknives.com/marfione-custom-siphon-ii-5-8-ice-blue-frag-titanium-401-ibfrtiblvb/",
-          "price": {
-            "amount": 425,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Ice Blue Frag Titanium 401-IBFRTIBLVB",
-          "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-ice-blue-frag-titanium-401-ibfrtiblvb/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Purple Haze Titanium 401-PHTIPUVB",
-          "url": "https://eknives.com/marfione-custom-siphon-ii-5-8-purple-haze-titanium-401-phtipuvb/",
-          "price": {
-            "amount": 425,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Purple Haze Titanium 401-PHTIPUVB",
-          "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-purple-haze-titanium-401-phtipuvb/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Royal Purple Frag Titanium/Bronze 401-RPFRTIBZSW",
-          "url": "https://eknives.com/marfione-custom-siphon-ii-5-8-royal-purple-frag-titanium-bronze-401-rpfrtibzsw/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Royal Purple Frag Titanium/Bronze 401-RPFRTIBZSW",
-          "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-royal-purple-frag-titanium-bronze-401-rpfrtibzsw/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II 5.8\" Royal Purple Slab Titanium/Bronze Accents 401-RPTIBZSW",
-          "url": "https://eknives.com/marfione-custom-siphon-ii-5-8-royal-purple-slab-titanium-bronze-accents-401-rptibzsw/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II 5.8\" Royal Purple Slab Titanium/Bronze Accents 401-RPTIBZSW",
-          "product_url": "https://eknives.com/marfione-custom-siphon-ii-5-8-royal-purple-slab-titanium-bronze-accents-401-rptibzsw/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II Galactic Green Frag Titanium 5.8\" Fisher 401-GGFRTIBR",
-          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-green-frag-titanium-5-8-fisher-401-ggfrtibr/",
-          "price": {
-            "amount": 430,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II Galactic Green Frag Titanium 5.8\" Fisher 401-GGFRTIBR",
-          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-green-frag-titanium-5-8-fisher-401-ggfrtibr/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
-        },
-        {
-          "name": "Microtech Marfione Custom Siphon II Galactic Green Titanium 5.8\" Fisher 401-GGTIBR",
-          "url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-green-titanium-5-8-fisher-401-ggtibr/",
-          "price": {
-            "amount": 430,
-            "currency": "USD"
-          },
-          "product": "Microtech Marfione Custom Siphon II Galactic Green Titanium 5.8\" Fisher 401-GGTIBR",
-          "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-green-titanium-5-8-fisher-401-ggtibr/",
-          "maker": null,
-          "brand": "Marfione Custom Knives"
         },
         {
           "name": "Mini-Nottingham Tactical Tibutton Exotic Pen Carved Mokuti 4.5\" G2 RHDL",
@@ -22457,42 +21243,6 @@
           "product": "Sergey Rogovets Custom Bolt Action Pen Titanium/Mokume 5.5\" Parker",
           "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-mokume-5-5-parker/",
           "maker": "sergey-rogovets"
-        },
-        {
-          "name": "Spartan Blades Custom Grafi Pen Storm Watch Titanium x Timascus 5.25\" Schmidt Easy Flow 9000M",
-          "url": "https://eknives.com/spartan-blades-custom-grafi-pen-storm-watch-titanium-x-timascus-5-25-schmidt-easy-flow-9000m/",
-          "price": {
-            "amount": 565,
-            "currency": "USD"
-          },
-          "product": "Spartan Blades Custom Grafi Pen Storm Watch Titanium x Timascus 5.25\" Schmidt Easy Flow 9000M",
-          "product_url": "https://eknives.com/spartan-blades-custom-grafi-pen-storm-watch-titanium-x-timascus-5-25-schmidt-easy-flow-9000m/",
-          "maker": null,
-          "brand": "Spartan Blades"
-        },
-        {
-          "name": "Spartan Blades Grafi Pen Satin Titanium 5.25\" Schmidt Easy Flow 9000M",
-          "url": "https://eknives.com/spartan-blades-grafi-pen-satin-titanium-5-25-schmidt-easy-flow-9000m/",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Spartan Blades Grafi Pen Satin Titanium 5.25\" Schmidt Easy Flow 9000M",
-          "product_url": "https://eknives.com/spartan-blades-grafi-pen-satin-titanium-5-25-schmidt-easy-flow-9000m/",
-          "maker": null,
-          "brand": "Spartan Blades"
-        },
-        {
-          "name": "Spartan Blades Grafi Pen Satin/Blue Titanium 5.25\" Schmidt Easy Flow 9000M",
-          "url": "https://eknives.com/spartan-blades-grafi-pen-satin-blue-titanium-5-25-schmidt-easy-flow-9000m/",
-          "price": {
-            "amount": 195,
-            "currency": "USD"
-          },
-          "product": "Spartan Blades Grafi Pen Satin/Blue Titanium 5.25\" Schmidt Easy Flow 9000M",
-          "product_url": "https://eknives.com/spartan-blades-grafi-pen-satin-blue-titanium-5-25-schmidt-easy-flow-9000m/",
-          "maker": null,
-          "brand": "Spartan Blades"
         },
         {
           "name": "Tactile Turn Abstract Titanium Pen Short 5.1\" White/Black Splatter Blue Accents EasyFlow",
@@ -24401,7 +23151,7 @@
       "short": "PVK",
       "short_label": "PVK",
       "changed_at": "2026-12-23T00:33:03.470Z",
-      "in_stock": 98,
+      "in_stock": 71,
       "total": 99,
       "items": [
         {
@@ -24493,146 +23243,6 @@
           "product_url": "https://pvk.com/blackside-customs-starlingear-bsc-p-pen-one-of-a-kind-chomper-distressed-copper-pen/",
           "maker": "blackside-customs",
           "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "CRKT Techliner Magnetic Pen Aluminum - Blue",
-          "url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond2.htm",
-          "price": {
-            "amount": 39.95,
-            "currency": "USD"
-          },
-          "product": "CRKT Techliner Magnetic Pen Aluminum - Blue",
-          "product_url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond2.htm",
-          "maker": null,
-          "brand": "CRKT",
-          "qty": 8,
-          "qty_variants": 1
-        },
-        {
-          "name": "CRKT Techliner Magnetic Pen Aluminum Fisher Space Pen",
-          "url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond.htm",
-          "price": {
-            "amount": 39.95,
-            "currency": "USD"
-          },
-          "product": "CRKT Techliner Magnetic Pen Aluminum Fisher Space Pen",
-          "product_url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond.htm",
-          "maker": null,
-          "brand": "CRKT",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "CRKT/Williams Tactical Defense Pen TPENWK, Black Aluminum Pen",
-          "url": "https://pvk.com/crkt-williams-tactical-defense-pen-tpenwk-black-aluminum-pen/",
-          "price": {
-            "amount": 58,
-            "currency": "USD"
-          },
-          "product": "CRKT/Williams Tactical Defense Pen TPENWK, Black Aluminum Pen",
-          "product_url": "https://pvk.com/crkt-williams-tactical-defense-pen-tpenwk-black-aluminum-pen/",
-          "maker": null,
-          "brand": "CRKT",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Ball Glass Breaker",
-          "url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker/",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Ball Glass Breaker",
-          "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker/",
-          "maker": null,
-          "brand": "Demko Knives",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Spike Glass Breaker",
-          "url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker/",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Spike Glass Breaker",
-          "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker/",
-          "maker": null,
-          "brand": "Demko Knives",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Ball Glass Breaker",
-          "url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-ball-glass-breaker/",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Ball Glass Breaker",
-          "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-ball-glass-breaker/",
-          "maker": null,
-          "brand": "Demko Knives",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Spike Glass Breaker",
-          "url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-spike-glass-breaker/",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Spike Glass Breaker",
-          "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-spike-glass-breaker/",
-          "maker": null,
-          "brand": "Demko Knives",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Enrique Pena Bolt Action Pen, Black Coated Titanium With A Mokuti  Pocket Clip",
-          "url": "https://pvk.com/enrique-pena-bolt-action-pen-black-coated-titaniu-p/pena-pe37.htm",
-          "price": {
-            "amount": 245,
-            "currency": "USD"
-          },
-          "product": "Enrique Pena Bolt Action Pen, Black Coated Titanium With A Mokuti  Pocket Clip",
-          "product_url": "https://pvk.com/enrique-pena-bolt-action-pen-black-coated-titaniu-p/pena-pe37.htm",
-          "maker": null,
-          "brand": "Enrique Pena",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Heretic Knives Modular Pen Thoth Titanium Copper Barrel",
-          "url": "https://pvk.com/heretic-knives-modular-pen-thoth-titanium-copper-b-p/ht-h038-ticu.htm",
-          "price": {
-            "amount": 315,
-            "currency": "USD"
-          },
-          "product": "Heretic Knives Modular Pen Thoth Titanium Copper Barrel",
-          "product_url": "https://pvk.com/heretic-knives-modular-pen-thoth-titanium-copper-b-p/ht-h038-ticu.htm",
-          "maker": null,
-          "brand": "Heretic Knives",
-          "qty": 21,
-          "qty_variants": 1
-        },
-        {
-          "name": "Heretic Knives Modular Thoth Pen Titanium Aluminum Barrel",
-          "url": "https://pvk.com/heretic-knives-tool-kit-green-stainless-with-dee-p/ht-h038-tial.htm",
-          "price": {
-            "amount": 275,
-            "currency": "USD"
-          },
-          "product": "Heretic Knives Modular Thoth Pen Titanium Aluminum Barrel",
-          "product_url": "https://pvk.com/heretic-knives-tool-kit-green-stainless-with-dee-p/ht-h038-tial.htm",
-          "maker": null,
-          "brand": "Heretic Knives",
-          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -24853,216 +23463,6 @@
           "product": "Maverick Customs Mini FU Flipper Universal Pen Mokume Body With Timascus Clip & Flipper",
           "product_url": "https://pvk.com/maverick-customs-mini-fu-flipper-universal-pen-mokume-body-with-timascus-clip-flipper/",
           "maker": "maverick-customs",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Kyroh Pen 403-TI-DLCTRI DLC Titanium, Tritium Insert",
-          "url": "https://pvk.com/microtech-kyroh-pen-dlc-titanium-tritium-insert-p/mtkr-403-ti-dlctri.htm",
-          "price": {
-            "amount": 215,
-            "currency": "USD"
-          },
-          "product": "Microtech Kyroh Pen 403-TI-DLCTRI DLC Titanium, Tritium Insert",
-          "product_url": "https://pvk.com/microtech-kyroh-pen-dlc-titanium-tritium-insert-p/mtkr-403-ti-dlctri.htm",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-ADFRTIBR-MCK, Antique Denim Frag W/Bronze Hardware",
-          "url": "https://pvk.com/microtech-siphon-ii-pen-401-adfrtibr-mck-antique-denim-frag-w-bronze-hardware/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-ADFRTIBR-MCK, Antique Denim Frag W/Bronze Hardware",
-          "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-adfrtibr-mck-antique-denim-frag-w-bronze-hardware/",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-ADTIBR-MCK, Antique Denim Slab Side W/Bronze Hardware",
-          "url": "https://pvk.com/microtech-siphon-ii-pen-401-adtibr-mck-antique-denim-slab-side-w-bronze-hardware/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-ADTIBR-MCK, Antique Denim Slab Side W/Bronze Hardware",
-          "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-adtibr-mck-antique-denim-slab-side-w-bronze-hardware/",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware",
-          "url": "https://pvk.com/microtech-siphon-ii-pen-401-agtibzcp-mck-antique-green-slab-side-w-bronze-hardware/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware",
-          "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-agtibzcp-mck-antique-green-slab-side-w-bronze-hardware/",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-GGFRTIBR-MCK, Galactic Green Frag Pattern W/Blue Hardware",
-          "url": "https://pvk.com/microtech-siphon-ii-pen-401-ggfrtibr-mck-galactic-green-frag-pattern-w-blue-hardware/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-GGFRTIBR-MCK, Galactic Green Frag Pattern W/Blue Hardware",
-          "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-ggfrtibr-mck-galactic-green-frag-pattern-w-blue-hardware/",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-GGTIBR-MCK, Galactic Green Slab Side W/Blue Hardware",
-          "url": "https://pvk.com/microtech-siphon-ii-pen-401-ggtibr-mck-galactic-green-slab-side-w-blue-hardware/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-GGTIBR-MCK, Galactic Green Slab Side W/Blue Hardware",
-          "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-ggtibr-mck-galactic-green-slab-side-w-blue-hardware/",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-GPFRTIBR-MCK, Galactic Purple Frag Pattern W/Blue Hardware",
-          "url": "https://pvk.com/microtech-siphon-ii-pen-401-gpfrtibr-mck-galactic-purple-frag-pattern-w-blue-hardware/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-GPFRTIBR-MCK, Galactic Purple Frag Pattern W/Blue Hardware",
-          "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-gpfrtibr-mck-galactic-purple-frag-pattern-w-blue-hardware/",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-GPTIBR-MCK, Galactic Purple Slab Side W/Blue Hardware",
-          "url": "https://pvk.com/microtech-siphon-ii-pen-401-gptibr-mck-galactic-purple-slab-side-w-blue-hardware/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-GPTIBR-MCK, Galactic Purple Slab Side W/Blue Hardware",
-          "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-gptibr-mck-galactic-purple-slab-side-w-blue-hardware/",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-RPTIBZSW-MCK, Royal Purple Slab Side W/Bronze Hardware",
-          "url": "https://pvk.com/microtech-siphon-ii-pen-401-rptibzsw-mck-royal-purple-slab-side-w-bronze-hardware/",
-          "price": {
-            "amount": 390,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-RPTIBZSW-MCK, Royal Purple Slab Side W/Bronze Hardware",
-          "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-rptibzsw-mck-royal-purple-slab-side-w-bronze-hardware/",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-SS-BB Stainless Steel Beadblast",
-          "url": "https://pvk.com/microtech-siphon-ii-pen-beadblast-p/1mt-401-ss-bb.htm",
-          "price": {
-            "amount": 194,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-SS-BB Stainless Steel Beadblast",
-          "product_url": "https://pvk.com/microtech-siphon-ii-pen-beadblast-p/1mt-401-ss-bb.htm",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 13,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-SS-BKAP Stainless Steel Black, Apocalyptic Internals",
-          "url": "https://pvk.com/microtech-siphon-ii-black-pen-apocalyptic-internal-p/1mt-401-ss-bkap.htm",
-          "price": {
-            "amount": 194,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-SS-BKAP Stainless Steel Black, Apocalyptic Internals",
-          "product_url": "https://pvk.com/microtech-siphon-ii-black-pen-apocalyptic-internal-p/1mt-401-ss-bkap.htm",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 20,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-SS-GY Stainless Steel Gray, Silver Hardware",
-          "url": "https://pvk.com/microtech-siphon-ii-gray-w-silver-hardware-p/cmt-401-ss-gy.htm",
-          "price": {
-            "amount": 194,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-SS-GY Stainless Steel Gray, Silver Hardware",
-          "product_url": "https://pvk.com/microtech-siphon-ii-gray-w-silver-hardware-p/cmt-401-ss-gy.htm",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 10,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-SS-LGSW Stainless Steel Lime Green , Stonewashed Internals & Hardware",
-          "url": "https://pvk.com/microtech-siphon-ii-pen-lime-green-stonewashed-i-p/2mt401-ss-lgsw.htm",
-          "price": {
-            "amount": 194,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-SS-LGSW Stainless Steel Lime Green , Stonewashed Internals & Hardware",
-          "product_url": "https://pvk.com/microtech-siphon-ii-pen-lime-green-stonewashed-i-p/2mt401-ss-lgsw.htm",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 7,
-          "qty_variants": 1
-        },
-        {
-          "name": "Microtech Siphon II Pen 401-SS-SW Stainless Steel Stonewash",
-          "url": "https://pvk.com/microtech-siphon-ii-ss-stonewash-p/mmt-401-ss-sw.htm",
-          "price": {
-            "amount": 194,
-            "currency": "USD"
-          },
-          "product": "Microtech Siphon II Pen 401-SS-SW Stainless Steel Stonewash",
-          "product_url": "https://pvk.com/microtech-siphon-ii-ss-stonewash-p/mmt-401-ss-sw.htm",
-          "maker": null,
-          "brand": "Microtech",
-          "qty": 41,
-          "qty_variants": 1
-        },
-        {
-          "name": "TACTICAL GEEK Tactuator 12 Pen",
-          "url": "https://pvk.com/tactical-geek-tactuator-12-p/th-12.htm",
-          "price": {
-            "amount": 295,
-            "currency": "USD"
-          },
-          "product": "TACTICAL GEEK Tactuator 12 Pen",
-          "product_url": "https://pvk.com/tactical-geek-tactuator-12-p/th-12.htm",
-          "maker": null,
-          "brand": "Tactical Geek",
           "qty": 1,
           "qty_variants": 1
         },
@@ -25675,34 +24075,6 @@
           "product_url": "https://pvk.com/tactile-turn-jens-anso-collaboration-side-click-pen-stonewashed-titanium-hexagonal-body-size-5-3/",
           "maker": "tactile-turn",
           "qty": 5,
-          "qty_variants": 1
-        },
-        {
-          "name": "TPX22 Titanium Tactical Pen",
-          "url": "https://pvk.com/tpx22-titanium-tactical-pen-p/ma-tpx22.htm",
-          "price": {
-            "amount": 74.9,
-            "currency": "USD"
-          },
-          "product": "TPX22 Titanium Tactical Pen",
-          "product_url": "https://pvk.com/tpx22-titanium-tactical-pen-p/ma-tpx22.htm",
-          "maker": null,
-          "brand": "MecArmy Gear",
-          "qty": 8,
-          "qty_variants": 1
-        },
-        {
-          "name": "TPX33 Titanium Tactical Pen",
-          "url": "https://pvk.com/tpx33-titanium-tactical-pen-p/ma-tpx33.htm",
-          "price": {
-            "amount": 89.9,
-            "currency": "USD"
-          },
-          "product": "TPX33 Titanium Tactical Pen",
-          "product_url": "https://pvk.com/tpx33-titanium-tactical-pen-p/ma-tpx33.htm",
-          "maker": null,
-          "brand": "MecArmy Gear",
-          "qty": 10,
           "qty_variants": 1
         }
       ]
@@ -26653,22 +25025,6 @@
       "product": "Maverick Custom Flipper Universal Pen"
     },
     {
-      "id": "soldout-eknives-40515-20261224T000211",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "eknives",
-      "product_name": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
-      "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-ball-titanium-5-5-schmidt-parker-g2-b9ec/",
-      "detected_at": "2026-12-24T00:02:11.374Z",
-      "price": null,
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
-      "in_stock_since": "2026-12-15T23:31:33.030Z",
-      "sold_out_in_ms": 693038344
-    },
-    {
       "id": "soldout-dlttrading-175099-20261224T000209",
       "type": "sold_out",
       "maker_slug": null,
@@ -27117,23 +25473,6 @@
       "product": "Sergey Rogovets Custom Bolt Action Pen Brass/Copper 5.5\" Parker"
     },
     {
-      "id": "new-pvk-42321-20261223T003249",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "pvk",
-      "product_name": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Spike Glass Breaker",
-      "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker/",
-      "detected_at": "2026-12-23T00:32:49.113Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Spike Glass Breaker"
-    },
-    {
       "id": "soldout-grimsmo-68915934462040-20261223T003053",
       "type": "sold_out",
       "maker_slug": "grimsmo",
@@ -27149,57 +25488,6 @@
       "product": "Saga #8498",
       "in_stock_since": "2026-12-22T19:06:04.000Z",
       "sold_out_in_ms": 19489510
-    },
-    {
-      "id": "new-pvk-42323-20261223T001754",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "pvk",
-      "product_name": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Spike Glass Breaker",
-      "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-spike-glass-breaker/",
-      "detected_at": "2026-12-23T00:17:54.001Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Spike Glass Breaker"
-    },
-    {
-      "id": "new-pvk-42322-20261223T001754",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "pvk",
-      "product_name": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Ball Glass Breaker",
-      "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-stonewashed-titanium-ball-glass-breaker/",
-      "detected_at": "2026-12-23T00:17:54.001Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Demko Knives Loligo Bolt Action Tactical Pen, Stonewashed Titanium, Ball Glass Breaker"
-    },
-    {
-      "id": "new-pvk-42320-20261223T001754",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "pvk",
-      "product_name": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Ball Glass Breaker",
-      "product_url": "https://pvk.com/demko-knives-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker/",
-      "detected_at": "2026-12-23T00:17:54.001Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Demko Knives Loligo Bolt Action Tactical Pen, Bronze PVD Titanium, Ball Glass Breaker"
     },
     {
       "id": "restock-urbanedc-44211405291613-20261222T230241",
@@ -27299,142 +25587,6 @@
       "sold_out_in_ms": 369556784
     },
     {
-      "id": "new-pvk-24555-20261222T214748",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-SS-SW Stainless Steel Stonewash",
-      "product_url": "https://pvk.com/microtech-siphon-ii-ss-stonewash-p/mmt-401-ss-sw.htm",
-      "detected_at": "2026-12-22T21:47:48.184Z",
-      "price": {
-        "amount": 194,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-SS-SW Stainless Steel Stonewash"
-    },
-    {
-      "id": "new-pvk-23950-20261222T214748",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "MecArmy Gear",
-      "watch_id": "pvk",
-      "product_name": "TPX33 Titanium Tactical Pen",
-      "product_url": "https://pvk.com/tpx33-titanium-tactical-pen-p/ma-tpx33.htm",
-      "detected_at": "2026-12-22T21:47:48.184Z",
-      "price": {
-        "amount": 89.9,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "TPX33 Titanium Tactical Pen"
-    },
-    {
-      "id": "new-pvk-23948-20261222T214748",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "MecArmy Gear",
-      "watch_id": "pvk",
-      "product_name": "TPX22 Titanium Tactical Pen",
-      "product_url": "https://pvk.com/tpx22-titanium-tactical-pen-p/ma-tpx22.htm",
-      "detected_at": "2026-12-22T21:47:48.184Z",
-      "price": {
-        "amount": 74.9,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "TPX22 Titanium Tactical Pen"
-    },
-    {
-      "id": "new-pvk-23252-20261222T214748",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Heretic Knives",
-      "watch_id": "pvk",
-      "product_name": "Heretic Knives Modular Pen Thoth Titanium Copper Barrel",
-      "product_url": "https://pvk.com/heretic-knives-modular-pen-thoth-titanium-copper-b-p/ht-h038-ticu.htm",
-      "detected_at": "2026-12-22T21:47:48.184Z",
-      "price": {
-        "amount": 315,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Heretic Knives Modular Pen Thoth Titanium Copper Barrel"
-    },
-    {
-      "id": "new-pvk-23251-20261222T214748",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Heretic Knives",
-      "watch_id": "pvk",
-      "product_name": "Heretic Knives Modular Thoth Pen Titanium Aluminum Barrel",
-      "product_url": "https://pvk.com/heretic-knives-tool-kit-green-stainless-with-dee-p/ht-h038-tial.htm",
-      "detected_at": "2026-12-22T21:47:48.184Z",
-      "price": {
-        "amount": 275,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Heretic Knives Modular Thoth Pen Titanium Aluminum Barrel"
-    },
-    {
-      "id": "new-pvk-22037-20261222T214748",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "CRKT",
-      "watch_id": "pvk",
-      "product_name": "CRKT Techliner Magnetic Pen Aluminum - Blue",
-      "product_url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond2.htm",
-      "detected_at": "2026-12-22T21:47:48.184Z",
-      "price": {
-        "amount": 39.95,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "CRKT Techliner Magnetic Pen Aluminum - Blue"
-    },
-    {
-      "id": "new-pvk-22036-20261222T214748",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "CRKT",
-      "watch_id": "pvk",
-      "product_name": "CRKT Techliner Magnetic Pen Aluminum Fisher Space Pen",
-      "product_url": "https://pvk.com/crkt-techliner-magnetic-pen-aluminum-fisher-space-p/crkt-tpenbond.htm",
-      "detected_at": "2026-12-22T21:47:48.184Z",
-      "price": {
-        "amount": 39.95,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "CRKT Techliner Magnetic Pen Aluminum Fisher Space Pen"
-    },
-    {
-      "id": "new-pvk-21986-20261222T214748",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-SS-GY Stainless Steel Gray, Silver Hardware",
-      "product_url": "https://pvk.com/microtech-siphon-ii-gray-w-silver-hardware-p/cmt-401-ss-gy.htm",
-      "detected_at": "2026-12-22T21:47:48.184Z",
-      "price": {
-        "amount": 194,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-SS-GY Stainless Steel Gray, Silver Hardware"
-    },
-    {
       "id": "new-pvk-21156-20261222T214748",
       "type": "new",
       "maker_slug": null,
@@ -27499,57 +25651,6 @@
       "product": "Blackside Customs Pen - Aircraft Aluminum, Black , Ti Clip"
     },
     {
-      "id": "new-pvk-20498-20261222T214748",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-SS-LGSW Stainless Steel Lime Green , Stonewashed Internals & Hardware",
-      "product_url": "https://pvk.com/microtech-siphon-ii-pen-lime-green-stonewashed-i-p/2mt401-ss-lgsw.htm",
-      "detected_at": "2026-12-22T21:47:48.184Z",
-      "price": {
-        "amount": 194,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-SS-LGSW Stainless Steel Lime Green , Stonewashed Internals & Hardware"
-    },
-    {
-      "id": "new-pvk-20080-20261222T214748",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-SS-BKAP Stainless Steel Black, Apocalyptic Internals",
-      "product_url": "https://pvk.com/microtech-siphon-ii-black-pen-apocalyptic-internal-p/1mt-401-ss-bkap.htm",
-      "detected_at": "2026-12-22T21:47:48.184Z",
-      "price": {
-        "amount": 194,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-SS-BKAP Stainless Steel Black, Apocalyptic Internals"
-    },
-    {
-      "id": "new-pvk-20079-20261222T214748",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-SS-BB Stainless Steel Beadblast",
-      "product_url": "https://pvk.com/microtech-siphon-ii-pen-beadblast-p/1mt-401-ss-bb.htm",
-      "detected_at": "2026-12-22T21:47:48.184Z",
-      "price": {
-        "amount": 194,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-SS-BB Stainless Steel Beadblast"
-    },
-    {
       "id": "new-monkey-edge-58960-20261222T214642",
       "type": "new",
       "maker_slug": null,
@@ -27612,23 +25713,6 @@
       },
       "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
       "product": "Nottingham Tactical Pen: Standard - Zirconium Reverse Milled - Monkey Edge FRAG Pattern - Single Lock"
-    },
-    {
-      "id": "restock-dlttrading-133210-20261222T201708",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Spartan Blades",
-      "watch_id": "dlttrading",
-      "product_name": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware",
-      "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-ti-damascus-hardware",
-      "detected_at": "2026-12-22T20:17:08.780Z",
-      "price": {
-        "amount": 565,
-        "currency": "USD"
-      },
-      "source_url": "https://www.dlttrading.com/pens",
-      "product": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware"
     },
     {
       "id": "soldout-inventery-48614093848748-20261222T200036",
@@ -27738,23 +25822,6 @@
       },
       "source_url": "https://www.penchetta.com/collections/writing-all",
       "product": "*Consignment* Big Design Ti Arto EDC Adjustable Pen"
-    },
-    {
-      "id": "soldout-dlttrading-133210-20261222T180208",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Spartan Blades",
-      "watch_id": "dlttrading",
-      "product_name": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware",
-      "product_url": "https://www.dlttrading.com/spartan-blades-grafi-titanium-pen-ti-damascus-hardware",
-      "detected_at": "2026-12-22T18:02:08.992Z",
-      "price": {
-        "amount": 565,
-        "currency": "USD"
-      },
-      "source_url": "https://www.dlttrading.com/pens",
-      "product": "Spartan Blades Grafi Titanium Pen - Ti Damascus Hardware"
     },
     {
       "id": "restock-big-idea-design-p:10065599496506-20261222T163103",
@@ -29582,108 +27649,6 @@
       "product": "Brass TechLiner Grid Pen -- Galaxy LE (Hand Sanded)"
     },
     {
-      "id": "new-pvk-42238-20261220T010246",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-GPTIBR-MCK, Galactic Purple Slab Side W/Blue Hardware",
-      "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-gptibr-mck-galactic-purple-slab-side-w-blue-hardware/",
-      "detected_at": "2026-12-20T01:02:46.266Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-GPTIBR-MCK, Galactic Purple Slab Side W/Blue Hardware"
-    },
-    {
-      "id": "new-pvk-42237-20261220T010246",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-GPFRTIBR-MCK, Galactic Purple Frag Pattern W/Blue Hardware",
-      "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-gpfrtibr-mck-galactic-purple-frag-pattern-w-blue-hardware/",
-      "detected_at": "2026-12-20T01:02:46.266Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-GPFRTIBR-MCK, Galactic Purple Frag Pattern W/Blue Hardware"
-    },
-    {
-      "id": "new-pvk-42235-20261220T010246",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-GGTIBR-MCK, Galactic Green Slab Side W/Blue Hardware",
-      "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-ggtibr-mck-galactic-green-slab-side-w-blue-hardware/",
-      "detected_at": "2026-12-20T01:02:46.266Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-GGTIBR-MCK, Galactic Green Slab Side W/Blue Hardware"
-    },
-    {
-      "id": "new-pvk-42234-20261220T010246",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-GGFRTIBR-MCK, Galactic Green Frag Pattern W/Blue Hardware",
-      "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-ggfrtibr-mck-galactic-green-frag-pattern-w-blue-hardware/",
-      "detected_at": "2026-12-20T01:02:46.266Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-GGFRTIBR-MCK, Galactic Green Frag Pattern W/Blue Hardware"
-    },
-    {
-      "id": "new-pvk-42215-20261220T010246",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-RPTIBZSW-MCK, Royal Purple Slab Side W/Bronze Hardware",
-      "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-rptibzsw-mck-royal-purple-slab-side-w-bronze-hardware/",
-      "detected_at": "2026-12-20T01:02:46.266Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-RPTIBZSW-MCK, Royal Purple Slab Side W/Bronze Hardware"
-    },
-    {
-      "id": "new-pvk-42213-20261220T010246",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-ADTIBR-MCK, Antique Denim Slab Side W/Bronze Hardware",
-      "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-adtibr-mck-antique-denim-slab-side-w-bronze-hardware/",
-      "detected_at": "2026-12-20T01:02:46.266Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-ADTIBR-MCK, Antique Denim Slab Side W/Bronze Hardware"
-    },
-    {
       "id": "soldout-monkey-edge-58740-20261220T010143",
       "type": "sold_out",
       "maker_slug": null,
@@ -30138,23 +28103,6 @@
       "product": "OG1 #304 - Triple Pink Anodized"
     },
     {
-      "id": "new-pvk-42212-20261219T171744",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-ADFRTIBR-MCK, Antique Denim Frag W/Bronze Hardware",
-      "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-adfrtibr-mck-antique-denim-frag-w-bronze-hardware/",
-      "detected_at": "2026-12-19T17:17:44.722Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-ADFRTIBR-MCK, Antique Denim Frag W/Bronze Hardware"
-    },
-    {
       "id": "soldout-magnus-pens-71969917599997-20261219T141538",
       "type": "sold_out",
       "maker_slug": "magnus-pens",
@@ -30235,22 +28183,6 @@
       },
       "source_url": "https://www.bladeandbeam.com/collections/pens",
       "product": "TiCkler - Titanium Spiral Fluted + Fap Cap"
-    },
-    {
-      "id": "soldout-eknives-40542-20261219T024654",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Marfione Custom Knives",
-      "watch_id": "eknives",
-      "product_name": "Microtech Marfione Custom Siphon II Galactic Gold Titanium 5.8\" Fisher 401-GOTIBR",
-      "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-galactic-gold-titanium-5-8-fisher-401-gotibr/",
-      "detected_at": "2026-12-19T02:46:54.751Z",
-      "price": null,
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Microtech Marfione Custom Siphon II Galactic Gold Titanium 5.8\" Fisher 401-GOTIBR",
-      "in_stock_since": "2026-12-15T23:31:33.030Z",
-      "sold_out_in_ms": 270921721
     },
     {
       "id": "new-monkey-edge-49515-20261219T003142",
@@ -30380,23 +28312,6 @@
       "listed_at": "2026-12-18T20:17:18.000Z"
     },
     {
-      "id": "restock-dlttrading-176225-20261218T201706",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Civivi Knives",
-      "watch_id": "dlttrading",
-      "product_name": "CIVIVI Knives Coronet Pen CP-02A - Plain Titanium - Spinner Bearing Top",
-      "product_url": "https://www.dlttrading.com/civivi-knives-coronet-pen-cp-02a-plain-titanium-spinner-bearing-top",
-      "detected_at": "2026-12-18T20:17:06.999Z",
-      "price": {
-        "amount": 65.45,
-        "currency": "USD"
-      },
-      "source_url": "https://www.dlttrading.com/pens",
-      "product": "CIVIVI Knives Coronet Pen CP-02A - Plain Titanium - Spinner Bearing Top"
-    },
-    {
       "id": "new-ensso-49365663056180-20261218T201546",
       "type": "new",
       "maker_slug": "ensso",
@@ -30501,23 +28416,6 @@
       },
       "source_url": "https://northwestknives.com/collections/pens-pencils",
       "product": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - Parker - Tumbled"
-    },
-    {
-      "id": "new-pvk-42214-20261218T170252",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware",
-      "product_url": "https://pvk.com/microtech-siphon-ii-pen-401-agtibzcp-mck-antique-green-slab-side-w-bronze-hardware/",
-      "detected_at": "2026-12-18T17:02:52.312Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Siphon II Pen 401-AGTIBZCP-MCK, Antique Green Slab Side W/Bronze Hardware"
     },
     {
       "id": "soldout-grimsmo-68251034517592-20261218T163048",
@@ -31175,7 +29073,7 @@
       "id": "soldout-urbanedc-45065192931421-20261218T120236",
       "type": "sold_out",
       "maker_slug": null,
-      "maker": null,
+      "maker": "blank-forces",
       "brand": "Blank Forces",
       "watch_id": "urbanedc",
       "product_name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™ – Blue",
@@ -31206,25 +29104,6 @@
       "sold_out_in_ms": 290711520
     },
     {
-      "id": "soldout-dlttrading-183473-20261218T060203",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "dlttrading",
-      "product_name": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker",
-      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-ball-glass-breaker-1216",
-      "detected_at": "2026-12-18T06:02:03.298Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://www.dlttrading.com/pens",
-      "product": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker",
-      "in_stock_since": "2026-12-16T22:01:34.851Z",
-      "sold_out_in_ms": 115228447
-    },
-    {
       "id": "soldout-ti2-design-50797515112664-20261218T051541",
       "type": "sold_out",
       "maker_slug": "ti2-design",
@@ -31240,25 +29119,6 @@
       "product": "Titanium TechLiner Grid Pen -- Galaxy LE (Blue Ano / Hand Sanded)"
     },
     {
-      "id": "soldout-dlttrading-183471-20261218T040159",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "dlttrading",
-      "product_name": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker",
-      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker-1216",
-      "detected_at": "2026-12-18T04:01:59.229Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://www.dlttrading.com/pens",
-      "product": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker",
-      "in_stock_since": "2026-12-16T22:01:34.851Z",
-      "sold_out_in_ms": 108024378
-    },
-    {
       "id": "soldout-focusworks-sideswipe-68367308226692-20261218T024521",
       "type": "sold_out",
       "maker_slug": "focusworks",
@@ -31272,23 +29132,6 @@
       },
       "source_url": "https://focusworksedc.com/collections/sideswipe",
       "product": "Sideswipe Slim EDC Pen - Titanium"
-    },
-    {
-      "id": "soldout-dlttrading-176101-20261218T020155",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Griffin Co.",
-      "watch_id": "dlttrading",
-      "product_name": "Griffin Mini Click Pen - Satin Brass",
-      "product_url": "https://www.dlttrading.com/griffin-mini-click-pen-satin-brass",
-      "detected_at": "2026-12-18T02:01:55.525Z",
-      "price": {
-        "amount": 150,
-        "currency": "USD"
-      },
-      "source_url": "https://www.dlttrading.com/pens",
-      "product": "Griffin Mini Click Pen - Satin Brass"
     },
     {
       "id": "soldout-knifejoy-51644472885611-20261217T231617",
@@ -31351,74 +29194,6 @@
       },
       "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
       "product": "Reaper Titanium Pen"
-    },
-    {
-      "id": "new-knifejoy-54941941006699-20261217T203133",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "knifejoy",
-      "product_name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Ball Glass Breaker",
-      "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-ball-glass-breaker",
-      "detected_at": "2026-12-17T20:31:33.126Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://www.knifejoy.com/collections/pens",
-      "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Ball Glass Breaker"
-    },
-    {
-      "id": "new-knifejoy-54941975773547-20261217T203133",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "knifejoy",
-      "product_name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Spike Glass Breaker",
-      "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-bronze-pvd-titanium-body-and-tungsten-carbide-spike-glass-breaker",
-      "detected_at": "2026-12-17T20:31:33.126Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://www.knifejoy.com/collections/pens",
-      "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Bronze PVD Titanium Body and Tungsten Carbide Spike Glass Breaker"
-    },
-    {
-      "id": "new-knifejoy-54941981245803-20261217T203133",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "knifejoy",
-      "product_name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Spike Glass Breaker",
-      "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-spike-glass-breaker",
-      "detected_at": "2026-12-17T20:31:33.126Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://www.knifejoy.com/collections/pens",
-      "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Spike Glass Breaker"
-    },
-    {
-      "id": "new-knifejoy-54942007263595-20261217T203133",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "knifejoy",
-      "product_name": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Ball Glass Breaker",
-      "product_url": "https://www.knifejoy.com/products/demko-knives-loligo-shark-fin-bolt-action-tactical-pen-with-titanium-body-and-tungsten-carbide-ball-glass-breaker",
-      "detected_at": "2026-12-17T20:31:33.126Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://www.knifejoy.com/collections/pens",
-      "product": "Demko Knives Loligo Shark Fin Bolt Action Tactical Pen with Titanium Body and Tungsten Carbide Ball Glass Breaker"
     },
     {
       "id": "soldout-nottingham-tactical-p:10549074166048-20261217T194536",
@@ -31776,22 +29551,6 @@
       "product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium"
     },
     {
-      "id": "soldout-edclifestyle-3615-20261217T164639",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": null,
-      "watch_id": "edclifestyle",
-      "product_name": "Chaves Knives Titanium Clicker Pen - Vertical Lines",
-      "product_url": "https://www.edclifestyle.com/chaves-knives-titanium-clicker-pen-vertical-lines/",
-      "detected_at": "2026-12-17T16:46:39.467Z",
-      "price": {
-        "amount": 101.5,
-        "currency": "USD"
-      },
-      "source_url": "https://www.edclifestyle.com/edc-gear/",
-      "product": "Chaves Knives Titanium Clicker Pen - Vertical Lines"
-    },
-    {
       "id": "soldout-billetspin-fusion-6b22a1c3527b1e00345649a7-20261217T164524",
       "type": "sold_out",
       "maker_slug": "billetspin",
@@ -32018,74 +29777,6 @@
       "product": "Tactile Turn SHORT Copper Bolt Action Pen / Short Bolt"
     },
     {
-      "id": "new-dlttrading-183474-20261216T220134",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "dlttrading",
-      "product_name": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Spike Glass Breaker",
-      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-spike-glass-breaker-1216",
-      "detected_at": "2026-12-16T22:01:34.851Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://www.dlttrading.com/pens",
-      "product": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Spike Glass Breaker"
-    },
-    {
-      "id": "new-dlttrading-183473-20261216T220134",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "dlttrading",
-      "product_name": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker",
-      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-stonewash-titanium-ball-glass-breaker-1216",
-      "detected_at": "2026-12-16T22:01:34.851Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://www.dlttrading.com/pens",
-      "product": "Demko Loligo Bolt Action Tactical Pen - Stonewash Titanium - Ball Glass Breaker"
-    },
-    {
-      "id": "new-dlttrading-183472-20261216T220134",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "dlttrading",
-      "product_name": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Spike Glass Breaker",
-      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-spike-glass-breaker-1216",
-      "detected_at": "2026-12-16T22:01:34.851Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://www.dlttrading.com/pens",
-      "product": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Spike Glass Breaker"
-    },
-    {
-      "id": "new-dlttrading-183471-20261216T220134",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "dlttrading",
-      "product_name": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker",
-      "product_url": "https://www.dlttrading.com/demko-loligo-bolt-action-tactical-pen-bronze-pvd-titanium-ball-glass-breaker-1216",
-      "detected_at": "2026-12-16T22:01:34.851Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://www.dlttrading.com/pens",
-      "product": "Demko Loligo Bolt Action Tactical Pen - Bronze PVD Titanium - Ball Glass Breaker"
-    },
-    {
       "id": "soldout-matthew-martin-makes-6b00b9424b5ce648fa660372-20261216T213039",
       "type": "sold_out",
       "maker_slug": "matthew-martin-makes",
@@ -32165,23 +29856,6 @@
       },
       "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
       "product": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)"
-    },
-    {
-      "id": "new-pvk-26600-20261216T200239",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Microtech",
-      "watch_id": "pvk",
-      "product_name": "Microtech Kyroh Pen 403-TI-DLCTRI DLC Titanium, Tritium Insert",
-      "product_url": "https://pvk.com/microtech-kyroh-pen-dlc-titanium-tritium-insert-p/mtkr-403-ti-dlctri.htm",
-      "detected_at": "2026-12-16T20:02:39.422Z",
-      "price": {
-        "amount": 215,
-        "currency": "USD"
-      },
-      "source_url": "https://pvk.com/custom-pens-s/728.htm",
-      "product": "Microtech Kyroh Pen 403-TI-DLCTRI DLC Titanium, Tritium Insert"
     },
     {
       "id": "restock-spoke-design-47597318471892-20261216T200119",
@@ -32497,23 +30171,6 @@
       },
       "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
       "product": "Black Widow Pocket Modal Special Release"
-    },
-    {
-      "id": "new-ncblade-69015309549796-20261216T171611",
-      "type": "new",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Marfione Custom Knives",
-      "watch_id": "ncblade",
-      "product_name": "Marfione Custom Siphon Pen II Titanium Galactic Gold Slab Side w/ Brass Cartridge Tube & Blue Accents",
-      "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-galactic-gold-slab-side-w-brass-cartridge-tube-blue-accents",
-      "detected_at": "2026-12-16T17:16:11.050Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://ncblade.com/collections/pens",
-      "product": "Marfione Custom Siphon Pen II Titanium Galactic Gold Slab Side w/ Brass Cartridge Tube & Blue Accents"
     },
     {
       "id": "restock-karas-pen-co-67694823276644-20261216T170040",
@@ -32972,22 +30629,6 @@
       "sold_out_in_ms": 24295872
     },
     {
-      "id": "soldout-eknives-40543-20261216T031625",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Marfione Custom Knives",
-      "watch_id": "eknives",
-      "product_name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Purple Titanium 401-GPTIBR",
-      "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-purple-titanium-401-gptibr/",
-      "detected_at": "2026-12-16T03:16:25.332Z",
-      "price": null,
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Purple Titanium 401-GPTIBR",
-      "in_stock_since": "2026-12-15T23:31:33.030Z",
-      "sold_out_in_ms": 13492302
-    },
-    {
       "id": "soldout-karas-pen-co-67695558819940-20261216T003029",
       "type": "sold_out",
       "maker_slug": "karas-pen-co",
@@ -33003,158 +30644,6 @@
       "product": "Prospector Modal Pen Special Release",
       "in_stock_since": "2026-12-15T17:00:36.783Z",
       "sold_out_in_ms": 26992487
-    },
-    {
-      "id": "restock-eknives-40543-20261215T233133",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Marfione Custom Knives",
-      "watch_id": "eknives",
-      "product_name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Purple Titanium 401-GPTIBR",
-      "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-purple-titanium-401-gptibr/",
-      "detected_at": "2026-12-15T23:31:33.030Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Purple Titanium 401-GPTIBR"
-    },
-    {
-      "id": "restock-eknives-40542-20261215T233133",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Marfione Custom Knives",
-      "watch_id": "eknives",
-      "product_name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Gold Titanium 401-GOTIBR",
-      "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-gold-titanium-401-gotibr/",
-      "detected_at": "2026-12-15T23:31:33.030Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Gold Titanium 401-GOTIBR"
-    },
-    {
-      "id": "restock-eknives-40541-20261215T233133",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Marfione Custom Knives",
-      "watch_id": "eknives",
-      "product_name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Titanium 401-GGTIBR",
-      "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-titanium-401-ggtibr/",
-      "detected_at": "2026-12-15T23:31:33.030Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Titanium 401-GGTIBR"
-    },
-    {
-      "id": "restock-eknives-40540-20261215T233133",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Marfione Custom Knives",
-      "watch_id": "eknives",
-      "product_name": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Frag Titanium 401-GGFRTIBR",
-      "product_url": "https://eknives.com/microtech-marfione-custom-siphon-ii-5-8-galactic-green-frag-titanium-401-ggfrtibr/",
-      "detected_at": "2026-12-15T23:31:33.030Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Microtech Marfione Custom Siphon II 5.8\" Galactic Green Frag Titanium 401-GGFRTIBR"
-    },
-    {
-      "id": "restock-eknives-40515-20261215T233133",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "eknives",
-      "product_name": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
-      "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-ball-titanium-5-5-schmidt-parker-g2-b9ec/",
-      "detected_at": "2026-12-15T23:31:33.030Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2"
-    },
-    {
-      "id": "restock-eknives-40514-20261215T233133",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "eknives",
-      "product_name": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2",
-      "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-ball-titanium-5-5-schmidt-parker-g2/",
-      "detected_at": "2026-12-15T23:31:33.030Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Demko Knives Loligo Bolt Action Pen/Ball Titanium 5.5\" Schmidt/Parker G2"
-    },
-    {
-      "id": "restock-eknives-40513-20261215T233133",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "eknives",
-      "product_name": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
-      "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2-tluo/",
-      "detected_at": "2026-12-15T23:31:33.030Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2"
-    },
-    {
-      "id": "restock-eknives-40512-20261215T233133",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Demko Knives",
-      "watch_id": "eknives",
-      "product_name": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2",
-      "product_url": "https://eknives.com/demko-knives-loligo-bolt-action-pen-spike-titanium-5-5-schmidt-parker-g2/",
-      "detected_at": "2026-12-15T23:31:33.030Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Demko Knives Loligo Bolt Action Pen/Spike Titanium 5.5\" Schmidt/Parker G2"
-    },
-    {
-      "id": "soldout-ncblade-49004483215588-20261215T223114",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": null,
-      "watch_id": "ncblade",
-      "product_name": "Kunwu Full Timascus Pen 5.1\" (In House Modified)",
-      "product_url": "https://ncblade.com/products/kunwu-full-timascus-pen-5-1-in-house-modified",
-      "detected_at": "2026-12-15T22:31:14.718Z",
-      "price": {
-        "amount": 189,
-        "currency": "USD"
-      },
-      "source_url": "https://ncblade.com/collections/pens",
-      "product": "Kunwu Full Timascus Pen 5.1\" (In House Modified)"
     },
     {
       "id": "soldout-modern-fuel-47441534779683-20261215T223031",
@@ -33671,23 +31160,6 @@
       },
       "source_url": "https://www.edclifestyle.com/edc-gear/",
       "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Standard"
-    },
-    {
-      "id": "soldout-ncblade-68537623478500-20261215T011600",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": null,
-      "brand": "Marfione Custom Knives",
-      "watch_id": "ncblade",
-      "product_name": "Marfione Custom Siphon Pen II Titanium Royal Purple Frag w/ Brass Cartridge Tube & Bronze Accents",
-      "product_url": "https://ncblade.com/products/marfione-custom-siphon-pen-ii-titanium-royal-purple-frag-w-brass-cartridge-tube-bronze-accents",
-      "detected_at": "2026-12-15T01:16:00.984Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://ncblade.com/collections/pens",
-      "product": "Marfione Custom Siphon Pen II Titanium Royal Purple Frag w/ Brass Cartridge Tube & Bronze Accents"
     },
     {
       "id": "soldout-penchetta-52944611606817-20261215T001650",

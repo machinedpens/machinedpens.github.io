@@ -15,8 +15,7 @@ import { existsSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadAliases, validateAliasSlugs } from "./brand-match.mjs";
-import { createRequire } from "node:module";
-const MakerFilter = createRequire(import.meta.url)("../maker-filter.js");
+const { gateRestocks } = await import("./map-only.mjs");
 import { historyLine } from "./cart-qty.mjs";
 
 // Quantity history (data/qty-history.json), loaded in main(). Shape: watchId -> productKey -> [[unixMinutes, qty, src], ...]
@@ -26,7 +25,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
 const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
-const STOCK_ASSET_V = "20261224a";
+const STOCK_ASSET_V = "20261224b";
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
@@ -950,12 +949,12 @@ async function main() {
   const watchSet = new Set((restocksData.watch || []).filter((w) => w.maker_slug).map((w) => w.maker_slug));
   const allRestocks = restocksData.restocks || [];
 
-  // Public pages: keep only pens whose maker is on the Maker Map (makers.json).
+  // Public pages: read only gated data (same publish gate as data/restocks.json). Fails closed.
   try {
-    const mapFilter = MakerFilter.create(makersData, { aliases: Object.fromEntries(aliases) });
-    if (mapFilter.ready) restocksData = mapFilter.filterData(restocksData);
+    restocksData = await gateRestocks(restocksData, { log: (m) => console.error(m) });
   } catch (e) {
-    console.error("build-maker-pages: map-only filter skipped: " + (e && e.message));
+    console.error("build-maker-pages: map-only gate failed, pages not rebuilt: " + (e && e.message));
+    process.exit(1);
   }
 
   // Build stockNowByMaker: maker_slug -> array of snapshots from stock_now

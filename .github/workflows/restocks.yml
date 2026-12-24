@@ -70,6 +70,9 @@ jobs:
         continue-on-error: true
         run: node tools/build-mogswipe.mjs
 
+      - name: Check only Maker Map makers are public
+        run: node tools/check-public-map-only.mjs
+
       - name: Commit and push if changed
         env:
           WEB_BOT_AUTH_PRIVATE_KEY: ${{ secrets.WEB_BOT_AUTH_PRIVATE_KEY }}

@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, rm } from 'node:fs/promises';
 import { realpathSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { loadAliases, resolveMaker } from './brand-match.mjs';
-import { createRequire } from 'node:module';
-const MakerFilter = createRequire(import.meta.url)('../maker-filter.js');
+import { gateRestocks, MapOnlyError } from './map-only.mjs';
 import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
 import { runCartPass, appendQtyHistory, HEARTBEAT_MS } from './cart-qty.mjs';
 import { loadSigner, signRequest } from '../push-worker/src/wba.mjs';
@@ -1602,19 +1601,25 @@ async function main() {
     const allRestocks = [...newRestocks, ...newSoldOuts, ...existingRestocks]
       .filter(e => e.detected_at >= cutoffISO);
     const updatedDate = hasNewEvents ? todayISO() : restocksData.updated;
-    // Public data: keep only pens whose maker is on the Maker Map (makers.json).
-    let publicData = {
-      updated: updatedDate,
-      tracking_since: trackingSince,
-      watch: restocksData.watch,
-      stock_now: stockNow,
-      restocks: allRestocks
-    };
+    // Public data: only pens whose maker is on the Maker Map (makers.json), via the single publish gate.
+    // Fails closed: if the policy can't load, nothing is written, the state saved above is put back, and
+    // the run exits with an error, so the next run detects the same restock events again.
+    let publicData;
     try {
-      const mapFilter = MakerFilter.create(JSON.parse(await readFile(resolve(DATA_DIR, '..', 'makers.json'), 'utf8')), { aliases: Object.fromEntries(aliases || []) });
-      if (mapFilter.ready) publicData = mapFilter.filterData(publicData);
+      publicData = await gateRestocks({
+        updated: updatedDate,
+        tracking_since: trackingSince,
+        watch: restocksData.watch,
+        stock_now: stockNow,
+        restocks: allRestocks
+      }, { log: (m) => console.error(m) });
     } catch (e) {
-      console.error('Map-only filter skipped: ' + (e && e.message));
+      if (!DRY_RUN) {
+        if (statePrev === null) await rm(STATE_FILE, { force: true });
+        else await writeFile(STATE_FILE, statePrev, 'utf8');
+      }
+      console.error('Map-only gate failed, public data/restocks.json not written: ' + (e && e.message));
+      process.exit(1);
     }
     await writeJSON(RESTOCKS_FILE, publicData);
   }

@@ -174,10 +174,9 @@
   ]).then(function (res) {
     makers = (res[1] && res[1].makers) || [];
     var drops = (res[0] && res[0].drops) || [];
-    if (window.MakerFilter) {
-      var filter = MakerFilter.create(res[1], res[2]);
-      drops = filter.filterDrops(drops);
-    }
+    // Map-only: fail closed. Without a ready filter, show no drops rather than unfiltered ones.
+    var filter = window.MakerFilter ? MakerFilter.create(res[1], res[2]) : null;
+    drops = filter && filter.ready ? filter.filterDrops(drops) : [];
     render(drops);
   });
 })();

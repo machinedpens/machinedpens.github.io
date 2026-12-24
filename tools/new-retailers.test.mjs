@@ -14,8 +14,8 @@ test('retailer-brand-aliases contains the 9 new keys from Step 1', () => {
   const expected = {
     magnusx: 'magnus-pens',
     mig: 'mig-shed',
-    'blank forces': null,
-    'novel carry': null,
+    'blank forces': 'blank-forces',
+    'novel carry': 'novel-carry',
     tactile: 'tactile-turn',
     'mecarmy gear': null,
     'tactical geek': null,

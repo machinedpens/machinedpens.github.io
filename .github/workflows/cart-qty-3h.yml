@@ -34,6 +34,9 @@ jobs:
       - name: Rebuild maker pages
         run: node tools/build-maker-pages.mjs
 
+      - name: Check only Maker Map makers are public
+        run: node tools/check-public-map-only.mjs
+
       - name: Commit and push if changed
         run: |
           if [ -n "$(git status --porcelain)" ]; then

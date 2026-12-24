@@ -36,6 +36,9 @@ jobs:
       - name: Generate maker pages
         run: node tools/build-maker-pages.mjs
 
+      - name: Check only Maker Map makers are public
+        run: node tools/check-public-map-only.mjs
+
       - name: Commit generated pages
         run: |
           if [ -n "$(git status --porcelain makers/ sitemap.xml)" ]; then

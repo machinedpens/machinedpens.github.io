@@ -633,10 +633,11 @@ test('Maker filter: retailer listings kept only for on-map makers; unknown maker
   assert.deepEqual(f.filterDrops([{ maker_slug: 'big-idea-design' }, { maker_slug: 'someone-else' }]), [{ maker_slug: 'big-idea-design' }]);
 });
 
-test('Maker filter: missing makers.json leaves data unchanged', function () {
+test('Maker filter: missing makers.json fails closed (throws instead of passing data through)', function () {
   const f = MF.create(null, null);
   const d = { watch: [], stock_now: {}, restocks: [{ maker_slug: 'x' }] };
-  assert.equal(f.filterData(d), d);
+  assert.throws(() => f.filterData(d), /not ready/);
+  assert.throws(() => f.filterDrops([]), /not ready/);
 });
 
 test('Selling fast top card: maker, title, current qty and left of start qty', function () {

@@ -2511,11 +2511,17 @@
     });
     return d;
   }
+  // The only place the page's data is set: merge private sources, apply the map-only policy, build maps.
+  // Every load path (initial load, refresh, private sources) goes through here. If the policy isn't
+  // loaded, nothing is shown (fail closed) rather than unfiltered items.
+  function setPageData(json) {
+    if (!makerFilter || !makerFilter.ready) throw new Error('Maker filter unavailable');
+    data = makerFilter.filterData(mergePrivate(json));
+    buildItemTsMap(data.restocks);
+  }
   window.addEventListener('mp:private-sources', function () {
     if (!rawData) return;
-    data = mergePrivate(rawData);
-    buildItemTsMap(data.restocks);
-    if (makerFilter) data = makerFilter.filterData(data);
+    try { setPageData(rawData); } catch (err) { console.error('Failed to load restocks data:', err); return; }
     render();
   });
   var loaded = false;
@@ -2547,9 +2553,7 @@
       .then(function (json) {
         restocksFileMs = restocksFreshMs(json.updated, json.__lastModified);
         rawData = json;
-        data = mergePrivate(json);
-        if (makerFilter) data = makerFilter.filterData(data);
-        buildItemTsMap(data.restocks);
+        setPageData(json);
         lastFetchTime = Date.now();
         loaded = true;
         render();
@@ -3149,8 +3153,8 @@
       // Map-only guard on every page that runs restocks.js (Stock Watch, maker and retailer pages).
       filterPromise = window.MakerFilter ? MakerFilter.load() : new Promise(function (resolve) {
         var sc = document.createElement('script');
-        sc.src = '/maker-filter.js?v=20261224a';
-        sc.onload = function () { resolve(window.MakerFilter ? MakerFilter.load() : null); };
+        sc.src = '/maker-filter.js?v=20261224b';
+        sc.onload = function () { if (!window.MakerFilter) { resolve(null); return; } MakerFilter.load().then(resolve, function () { resolve(null); }); };
         sc.onerror = function () { resolve(null); };
         document.head.appendChild(sc);
       });
@@ -3167,9 +3171,7 @@
       if (filter) makerFilter = filter;
       restocksFileMs = restocksFreshMs(restocksData.updated, lastMod);
       rawData = restocksData;
-      data = mergePrivate(restocksData);
-      if (makerFilter) data = makerFilter.filterData(data);
-      buildItemTsMap(data.restocks);
+      setPageData(restocksData);
       loaded = true;
       lastFetchTime = Date.now();
       if (swFeed && swStock && document.getElementById('sw-tabs')) { swTab = tabFromHash() || 'latest'; setTab(swTab, false); }
@@ -3179,6 +3181,13 @@
     })
     .catch(function (err) {
       console.error('Failed to load restocks data:', err);
+      // Fail closed: if nothing was shown yet, say so instead of leaving the page half-loaded.
+      if (!loaded) {
+        ['sw-feed', 'sw-stock'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && !el.children.length) el.innerHTML = '<p class="restocks-empty">Could not load stock data.</p>';
+        });
+      }
     });
 
     // Last-checked indicator for homepage and page mode

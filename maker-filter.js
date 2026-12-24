@@ -35,18 +35,47 @@
 
     function onMap(slug) { return !!(slug && slugs[slug]); }
 
-    // Collaboration with an on-map maker: an on-map maker name/alias (4+ chars) appears as whole words in the title.
-    function collab(x) {
-      var t = ' ' + norm(x.product_name || x.product || x.name) + ' ';
+    // Collaboration with an on-map maker. Tight rule, based on title structure only: the title names the
+    // off-map brand (its brand field, or a reviewed off-map brand at the start of the title) and the on-map
+    // maker right after it, optionally joined by " x " or " / ":
+    //   "Big Idea Design x Chaves ..." (brand Chaves Knives), "Chaves Big Idea Design ...",
+    //   "Heretic / Maverick Customs ...", "Heretic Knives Maverick Customs ..."
+    // An on-map name merely mentioned elsewhere ("compatible with ...", "for Tactile Turn", a pattern name)
+    // does not count.
+    var offNameKeys = Object.keys(aliases).filter(function (k) { return !aliases[k]; });
+    function collab(x, offBrandKey) {
+      var t = norm(x.product_name || x.product || x.name);
+      var offs = [];
+      if (offBrandKey) offs.push(offBrandKey);
+      offNameKeys.forEach(function (k) { if (t === k || t.indexOf(k + ' ') === 0) offs.push(k); });
       var best = null;
-      names.forEach(function (n) {
-        if (n.key && n.key.length >= 4 && t.indexOf(' ' + n.key + ' ') !== -1 && (!best || n.key.length > best.key.length)) best = n;
+      offs.forEach(function (o) {
+        if (!o) return;
+        // The off-map brand as written in the title may be shorter than the brand field ("Heretic" vs "Heretic Knives").
+        var forms = [o];
+        var first = o.split(' ')[0];
+        if (first.length >= 4 && first !== o) forms.push(first);
+        var rest = null;
+        forms.forEach(function (f) {
+          if (rest !== null) return;
+          if (t === f || t.indexOf(f + ' ') === 0) rest = t.slice(f.length + 1).replace(/^(x|and) /, '');
+          // On-map maker first, then " x " the off-map brand: "big idea design x chaves ..."
+          names.forEach(function (n) {
+            if (rest !== null || !n.key) return;
+            var pre = n.key + ' x ' + f;
+            if (t.indexOf(pre + ' ') === 0 || t === pre) rest = n.key;
+          });
+        });
+        if (rest === null) return;
+        names.forEach(function (n) {
+          if (n.key && n.key.length >= 4 && (rest === n.key || rest.indexOf(n.key + ' ') === 0) && (!best || n.key.length > best.key.length)) best = n;
+        });
       });
       return best ? best.slug : null;
     }
-    function offOrCollab(x, status) {
-      var c = collab(x);
-      return c ? { slug: c, status: 'on' } : { slug: null, status: status };
+    function offOrCollab(x, status, offBrandKey) {
+      var c = collab(x, offBrandKey);
+      return c ? { slug: c, status: 'on', collab: true } : { slug: null, status: status };
     }
 
     // -> { slug: on-map slug or null, status: 'on' | 'off' | 'unknown' }
@@ -57,33 +86,37 @@
         var ms = x.maker_slug || (watch && watch.maker_slug);
         return onMap(ms) ? { slug: ms, status: 'on' } : { slug: null, status: 'off' };
       }
-      if (x.maker) return onMap(x.maker) ? { slug: x.maker, status: 'on' } : offOrCollab(x, 'off');
+      if (x.maker) return onMap(x.maker) ? { slug: x.maker, status: 'on' } : offOrCollab(x, 'off', norm(x.brand));
       var brand = norm(x.brand);
       if (brand) {
         if (Object.prototype.hasOwnProperty.call(aliases, brand)) {
           var a = aliases[brand];
-          return onMap(a) ? { slug: a, status: 'on' } : offOrCollab(x, 'off');
+          return onMap(a) ? { slug: a, status: 'on' } : offOrCollab(x, 'off', brand);
         }
         for (var i = 0; i < names.length; i++) if (names[i].key === brand) return { slug: names[i].slug, status: 'on' };
-        return offOrCollab(x, 'off'); // a named brand that isn't on the map
+        return offOrCollab(x, 'off', brand); // a named brand that isn't on the map
       }
       var t = norm(x.product_name || x.name || x.product).replace(/^(pre owned|preowned|pre order|preorder) /, '');
       // Reviewed off-map brands at the start of the title: maker known, off the map.
-      var offKeys = Object.keys(aliases).filter(function (k) { return !aliases[k]; });
+      // Longest prefix wins: an on-map alias like "borka ti2design" beats the off-map brand "borka".
+      var offKeys = offNameKeys;
+      var offHit = null;
       for (var j = 0; j < offKeys.length; j++) {
-        if (t === offKeys[j] || t.indexOf(offKeys[j] + ' ') === 0) return offOrCollab(x, 'off');
+        if ((t === offKeys[j] || t.indexOf(offKeys[j] + ' ') === 0) && (!offHit || offKeys[j].length > offHit.length)) offHit = offKeys[j];
       }
       var best = null;
       names.forEach(function (n) {
         if (n.key && (t === n.key || t.indexOf(n.key + ' ') === 0) && (!best || n.key.length > best.key.length)) best = n;
       });
+      if (offHit && (!best || offHit.length >= best.key.length)) return offOrCollab(x, 'off', offHit);
       if (best) return { slug: best.slug, status: 'on' };
       return offOrCollab(x, 'unknown');
     }
 
     // Returns a filtered copy of data/restocks.json (watch, stock_now items, restocks events).
     function filterData(d) {
-      if (!d || !ready) return d;
+      if (!ready) throw new Error('Maker filter is not ready (makers.json missing, empty or invalid)');
+      if (!d) return d;
       var out = Object.assign({}, d);
       var watchById = {};
       (d.watch || []).forEach(function (w) { watchById[w.id] = w; });
@@ -115,19 +148,27 @@
     }
 
     function filterDrops(drops) {
-      if (!ready) return drops;
+      if (!ready) throw new Error('Maker filter is not ready');
       return (drops || []).filter(function (x) { return onMap(x && x.maker_slug); });
     }
 
-    return { ready: ready, resolve: resolve, filterData: filterData, filterDrops: filterDrops, onMap: onMap };
+    // Label used in logs for hidden brands: the brand field, else the first two words of the title.
+    function hiddenLabel(x) { return (x && (x.brand || '')) || String((x && (x.product_name || x.product || x.name)) || '').split(/\s+/).slice(0, 2).join(' '); }
+
+    return { ready: ready, resolve: resolve, filterData: filterData, filterDrops: filterDrops, onMap: onMap, hiddenLabel: hiddenLabel };
   }
 
-  // Loads makers.json + aliases and resolves to a filter (a pass-through filter if makers.json fails).
+  // Loads makers.json + aliases and resolves to a filter. Rejects if makers.json can't be loaded or is
+  // empty, so callers fail closed (show nothing) instead of showing unfiltered data.
   function load(fetchFn) {
     var f = fetchFn || root.fetch;
     function get(u) { return f(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
     return Promise.all([get('/makers.json?v=20261209g'), get('/data/retailer-brand-aliases.json?v=20261216t')])
-      .then(function (res) { return create(res[0], res[1]); });
+      .then(function (res) {
+        var f = create(res[0], res[1]);
+        if (!f.ready) throw new Error('makers.json missing, empty or invalid');
+        return f;
+      });
   }
 
   var api = { create: create, load: load, norm: norm };
