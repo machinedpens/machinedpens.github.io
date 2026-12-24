@@ -762,30 +762,6 @@
       }
 
       var allGroups = groupRetailerModels(groupByProduct(items), isRetailer);
-      var trpcSplit = w.id === TRCPC_WATCH_ID;
-      if (trpcSplit) {
-        allGroups = items.map(function (it) {
-          var amt = it.price && typeof it.price.amount === 'number' && it.price.amount > 0 ? it.price.amount : null;
-          var hasQty = typeof it.qty === 'number' && it.qty > 0;
-          return {
-            product: trpcVariantName(it),
-            url: it.url || it.product_url,
-            count: 1,
-            min: amt,
-            max: amt,
-            currency: (it.price && it.price.currency) || null,
-            maker: it.maker || w.maker_slug || null,
-            brand: it.brand || '',
-            qty: hasQty ? it.qty : 0,
-            qtyMissing: !hasQty,
-            qtyVariants: hasQty ? 1 : 0,
-            qtySource: it.qty_source === 'cart' ? 'cart' : null,
-            qtyAt: it.qty_source === 'cart' ? (it.qty_at || null) : null,
-            _tsKey: it.product_url || it.url
-          };
-        });
-      }
-
       var productTs = {};
       items.forEach(function (it) {
         var t = itemTimestamp(it, w);
@@ -795,9 +771,7 @@
         if (!productTs.hasOwnProperty(k) || t > productTs[k]) productTs[k] = t;
       });
       allGroups.forEach(function (g, i) {
-        var tsKey = trpcSplit ? g._tsKey : g.url;
-        g._ts = productTs.hasOwnProperty(tsKey) ? productTs[tsKey] : null;
-        if (trpcSplit) delete g._tsKey;
+        g._ts = productTs.hasOwnProperty(g.url) ? productTs[g.url] : null;
         g._src = isRetailer ? 'retail' : 'own';
         g._seq = i;
         g._watch = w;
@@ -945,37 +919,6 @@
     prepared.forEach(function (entry) {
       var m = entry.m;
       var filtered = entry.groups;
-      // TRCPC: one visible card per option, no stacked deck.
-      if (m.slug === 'the-right-choice-painting-company' && filtered.length && filtered.every(function (g) { return g._watch && g._watch.id === TRCPC_WATCH_ID; })) {
-        var trpcMakerName = makerDisplayName(m.slug);
-        filtered.forEach(function (g, gi) {
-          var gw = g._watch;
-          var gSnap = stockNow[gw.id] || null;
-          var gPreorder = isPreorder(gw, gSnap);
-          var gHideQty = gw.hide_qty === true || (gSnap && gSnap.hide_qty === true);
-          var gMakerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(gw.id) + '/">' + escapeHtml(trpcMakerName) + '</a>';
-          var gId = gi === 0 ? ' id="' + escapeHtml(gw.id) + '"' : '';
-          var gPrice = groupPriceText(g);
-          var gMeta = [];
-          if (!gHideQty && g.qtyMissing === false && typeof g.qty === 'number' && g.qty > 0) {
-            gMeta.push('<span class="sw-qty' + (g.qty <= 2 ? ' sw-qty--low' : '') + '">' + escapeHtml(String(g.qty) + ' left') + '</span>');
-          }
-          var gName = stripMakerName(g.product, trpcMakerName);
-          html += '<li class="pen-card pen-card--in pen-card--headline"' + gId + ' data-maker-slug="' + escapeHtml(m.slug) + '" data-maker="' + escapeHtml(m.name) + '" data-key="maker-' + escapeHtml(m.slug) + '">';
-          html += '<div class="pen-card-main">';
-          html += '<div class="pen-card-head">';
-          html += '<span class="mk-makerwrap">' + gMakerHtml + '</span>';
-          html += '<span class="pen-card-head-side"><span class="sw-tag sw-tag-back">' + escapeHtml(gPreorder ? 'Preorder' : 'In stock') + '</span><span class="pen-card-price">' + escapeHtml(gPrice) + '</span></span>';
-          html += '</div>';
-          html += '<a class="pen-card-name restock-link" href="' + escapeHtml(g.url || '') + '" title="' + escapeHtml(g.product) + '" data-product="' + escapeHtml(g.product) + '" data-watch-id="' + escapeHtml(gw.id) + '" data-shop="' + escapeHtml(gw.maker_slug) + '">' + escapeHtml(gName) + '</a>';
-          html += '<div class="pen-card-meta">' + gMeta.join(' \u00b7 ') + '</div>';
-          html += '</div>';
-          html += '</li>';
-        });
-        decks++;
-        models += filtered.length;
-        return;
-      }
       var lead = filtered[0];
       var moreItems = filtered.length - 1;
       var retailMore = 0;
@@ -1126,6 +1069,53 @@
         html += '</ul>';
         html += '</details>';
         html += '</li>';
+      }
+
+      // TRCPC: grouped card on top; its options sit in a stacked deck that opens on click.
+      if (m.slug === 'the-right-choice-painting-company') {
+        var trpcOpts = [];
+        filtered.forEach(function (g) {
+          var gw = g._watch;
+          if (!gw || gw.id !== TRCPC_WATCH_ID) return;
+          var snap = stockNow[gw.id] || {};
+          (Array.isArray(snap.items) ? snap.items : []).forEach(function (it) {
+            if ((it.product || it.name) === g.product) trpcOpts.push({ it: it, w: gw });
+          });
+        });
+        if (trpcOpts.length > 1) {
+          var trpcOpen = searching || openState['trpc-options-stock'] === true;
+          var trpcN = trpcOpts.length;
+          var trpcMakerName = makerDisplayName(m.slug);
+          html += '<li class="sw-more-li sw-deck sw-deck-in ' + (trpcN === 2 ? 'sw-deck-1' : 'sw-deck-2') + ' sw-edge1-in' + (trpcN === 2 ? '' : ' sw-edge2-in') + '">';
+          html += '<details class="sw-maker-more sw-deck-details" data-key="trpc-options-stock"' + (trpcOpen ? ' open' : '') + '>';
+          html += '<summary><span class="sw-deck-label">+ ' + trpcN + ' options</span><span class="sw-deck-hide">Hide ' + trpcN + ' options</span><span class="sw-deck-chev" aria-hidden="true"></span></summary>';
+          html += '<ul class="sw-list pen-cards">';
+          trpcOpts.forEach(function (o) {
+            var it = o.it;
+            var gw = o.w;
+            var gSnap = stockNow[gw.id] || null;
+            var gPreorder = isPreorder(gw, gSnap);
+            var gHideQty = gw.hide_qty === true || (gSnap && gSnap.hide_qty === true);
+            var optName = trpcVariantName(it);
+            var amt = it.price && typeof it.price.amount === 'number' && it.price.amount > 0 ? it.price.amount : null;
+            var optPrice = amt !== null ? priceText({ amount: amt, currency: (it.price && it.price.currency) || null }) : '';
+            var meta = [];
+            if (!gHideQty && typeof it.qty === 'number' && it.qty > 0) {
+              meta.push('<span class="sw-qty' + (it.qty <= 2 ? ' sw-qty--low' : '') + '">' + escapeHtml(String(it.qty) + ' left') + '</span>');
+            }
+            html += '<li class="pen-card pen-card--in pen-card--headline" data-maker-slug="' + escapeHtml(m.slug) + '" data-maker="' + escapeHtml(m.name) + '">';
+            html += '<div class="pen-card-main">';
+            html += '<div class="pen-card-head">';
+            html += '<span class="mk-makerwrap"><a class="pen-card-maker" href="/makers/' + escapeHtml(m.slug) + '/">' + escapeHtml(trpcMakerName) + '</a></span>';
+            html += '<span class="pen-card-head-side"><span class="sw-tag sw-tag-back">' + escapeHtml(gPreorder ? 'Preorder' : 'In stock') + '</span><span class="pen-card-price">' + escapeHtml(optPrice) + '</span></span>';
+            html += '</div>';
+            html += '<a class="pen-card-name restock-link" href="' + escapeHtml(it.url || it.product_url || '') + '" title="' + escapeHtml(optName) + '" data-product="' + escapeHtml(optName) + '" data-watch-id="' + escapeHtml(gw.id) + '" data-shop="' + escapeHtml(gw.maker_slug) + '">' + escapeHtml(optName) + '</a>';
+            html += '<div class="pen-card-meta">' + meta.join(' \u00b7 ') + '</div>';
+            html += '</div>';
+            html += '</li>';
+          });
+          html += '</ul></details></li>';
+        }
       }
 
       decks++;
@@ -1676,10 +1666,6 @@
         output.push(g);
         return;
       }
-      if (isTrpcWatch(g)) {
-        output.push(g);
-        return;
-      }
       var key = g.kind + '|' + (g.watch_id || '') + '|' + modelKey(makersOf(g) || g.watch_id, g.title);
       if (!Object.prototype.hasOwnProperty.call(bucketIndex, key)) {
         bucketIndex[key] = output.length;
@@ -1881,7 +1867,8 @@
 
       if (landEvents.length > 0) {
         landedEntry = {
-          title: isTrpcWatch(latestLand) ? trpcVariantName(latestLand) : productTitle(latestLand),
+          title: productTitle(latestLand),
+          trpcOption: isTrpcWatch(latestLand) ? trpcVariantName(latestLand) : undefined,
           url: latestLand.product_url,
           maker_slug: latestLand.maker_slug,
           maker: latestLand.maker || null,
@@ -1917,7 +1904,8 @@
 
       if (latestIsSold && !stock) {
         var g = {
-          title: isTrpcWatch(latest) ? trpcVariantName(latest) : productTitle(latest),
+          title: productTitle(latest),
+          trpcOption: isTrpcWatch(latest) ? trpcVariantName(latest) : undefined,
           url: latest.product_url,
           maker_slug: latest.maker_slug,
           maker: latest.maker || null,
@@ -2166,7 +2154,7 @@
     if (g.serialGroup) {
       html += '<li class="sw-more-li"><details class="sw-maker-more sw-serial"><summary>All ' + g.count + ' listings</summary><ul class="sw-list">';
       (g.items || []).forEach(function (member) {
-        html += rowHtml(member, { hideMaker: true });
+        html += rowHtml(member && member.trpcOption ? Object.assign({}, member, { title: member.trpcOption }) : member, { hideMaker: true });
       });
       html += '</ul></details></li>';
     }
@@ -2271,6 +2259,19 @@
     return html;
   }
 
+  // TRCPC: stacked deck under the grouped "Titanium bolt pens" card; opens on click to show each option as its own card.
+  function trpcOptionsDeckHtml(g) {
+    if (!g || !g.serialGroup || !isTrpcWatch(g) || !Array.isArray(g.items) || g.items.length < 2) return '';
+    var n = g.items.length;
+    var html = '<li class="sw-more-li sw-deck sw-deck-in ' + (n === 2 ? 'sw-deck-1' : 'sw-deck-2') + ' sw-edge1-in' + (n === 2 ? '' : ' sw-edge2-in') + '">';
+    html += '<details class="sw-maker-more sw-deck-details"><summary><span class="sw-deck-label">+ ' + n + ' options</span><span class="sw-deck-hide">Hide ' + n + ' options</span><span class="sw-deck-chev" aria-hidden="true"></span></summary><ul class="sw-list pen-cards">';
+    g.items.forEach(function (member) {
+      html += cardRowHtml(member && member.trpcOption ? Object.assign({}, member, { title: member.trpcOption }) : member, { hideMaker: false });
+    });
+    html += '</ul></details></li>';
+    return html;
+  }
+
   function groupedListHtml(groups, cap, opts) {
     cap = cap || Infinity;
     var cards = !!(opts && opts.cards);
@@ -2281,7 +2282,6 @@
     var bucketMap = {};
     groups.forEach(function (g) {
       var key = makersOf(g) || g.watch_id || '';
-      if (isTrpcWatch(g)) key = 'trpc-' + (g.url || '') + '|' + (g.detected_at || '') + '|' + (g.kind || '');
       if (!bucketMap[key]) {
         bucketMap[key] = [];
         buckets.push(bucketMap[key]);
@@ -2295,6 +2295,7 @@
     function renderBucket(bucket) {
       var first = bucket[0];
       var html = row(first, opts);
+      if (cards) html += trpcOptionsDeckHtml(first);
       if (bucket.length > 1) {
         var rw = !makersOf(first) ? retailerWatch(first.watch_id) : null;
         var name = rw ? escapeHtml(rw.label) : escapeHtml(makersMap[makersOf(first)] || makersOf(first) || 'this shop');
@@ -2357,6 +2358,7 @@
           html += '<li class="sw-more-li sw-deck ' + deckClass + ' ' + countClass + ' ' + edgeClasses + '"><details class="sw-maker-more sw-deck-details"><summary><span class="sw-deck-label">' + label + '</span><span class="sw-deck-hide">Hide ' + n + ' more</span><span class="sw-deck-chev" aria-hidden="true"></span></summary><ul class="' + ulCls + '">';
           for (var i = 1; i < bucket.length; i++) {
             html += row(bucket[i], Object.assign({}, opts, { hideMaker: true }));
+            html += trpcOptionsDeckHtml(bucket[i]);
           }
           html += '</ul></details></li>';
         } else {
