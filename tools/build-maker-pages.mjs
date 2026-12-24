@@ -818,8 +818,8 @@ ${about}
 function cardsAssets(m, restocksHtml, kind) {
   if (!restocksHtml || !restocksHtml.includes("data-maker-cards")) return "";
   return kind === "css"
-    ? `<link rel="stylesheet" href="/pen-card.css?v=20261218c">\n<link rel="stylesheet" href="/maker-cards.css?v=20261224a">\n`
-    : `<script src="/maker-cards.js?v=20261224a" defer><\/script>\n  `;
+    ? `<link rel="stylesheet" href="/pen-card.css?v=20261218c">\n<link rel="stylesheet" href="/maker-cards.css?v=20261224f">\n`
+    : `<script src="/maker-cards.js?v=20261224f" defer><\/script>\n  `;
 }
 
 function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerNames = new Map(), qtyHistory = {}) {
