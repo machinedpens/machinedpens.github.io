@@ -382,12 +382,12 @@ test('/test enforces the 30s cooldown and a retry stays inside the fetch budget'
 });
 
 function makersFile() {
-  return JSON.stringify([
+  return JSON.stringify({ makers: [
     { slug: 'billetspin', name: 'Billetspin' },
     { slug: 'tactile-turn', name: 'Tactile Turn' },
     { slug: 'blackside-customs', name: 'Blackside Customs' },
     { slug: 'focusworks', name: 'FocusWorks' },
-  ]);
+  ] });
 }
 
 function watch() {
@@ -418,6 +418,8 @@ async function stage(restocks, state) {
   await mkdir(path.join(dir, 'tools'), { recursive: true });
   await mkdir(path.join(dir, 'data'), { recursive: true });
   await cp(SCRIPT, path.join(dir, 'tools', 'notify-push.mjs'));
+  await cp(path.join(ROOT, 'tools', 'map-only.mjs'), path.join(dir, 'tools', 'map-only.mjs'));
+  await cp(path.join(ROOT, 'maker-filter.js'), path.join(dir, 'maker-filter.js'));
   await writeFile(path.join(dir, 'makers.json'), makersFile());
   await writeFile(path.join(dir, 'data', 'restocks.json'), JSON.stringify({ watch: watch(), restocks }));
   if (state) await writeFile(path.join(dir, 'data', 'push-state.json'), JSON.stringify(state));
@@ -503,7 +505,8 @@ test('grouping, silent skips, a chunked loop, and a failed post that can be retr
       product_url: 'http://insecure.example/pen',
     }),
     event({ id: 'sold', type: 'sold_out' }),
-    event({ id: 'unmap', maker_slug: null, maker: '' }),
+    event({ id: 'unmap', maker_slug: null, maker: '', watch_id: 'dlttrading' }),
+    { ...event({ id: 'off-map', maker_slug: null, watch_id: 'dlttrading', product: 'Bestechman Scribe' }), brand: 'Bestechman' },
     event({ id: 'bad-slug', maker_slug: 'Not A Slug' }),
     event({ id: 'old', detected_at: '2020-01-01T00:00:00.000Z' }),
     event({ id: 'blank', maker_slug: 'focusworks', watch_id: 'focusworks', product: '', product_name: '' }),
@@ -542,10 +545,13 @@ test('grouping, silent skips, a chunked loop, and a failed post that can be retr
   assert.equal(posts[0].auth, 'Bearer secret');
   assert.equal(posts[0].body.batches.length, 3);
   const state = await readState(dir);
-  for (const id of ['b1', 'b2', 'r1', 'unmap', 'bad-slug', 'old', 'blank']) {
+  for (const id of ['b1', 'b2', 'r1', 'old', 'blank']) {
     assert.ok(state.announced.includes(id), id);
   }
   assert.equal(state.announced.includes('sold'), false);
+  // Off-map and unknown makers never reach the alert code: the map-only gate drops them first.
+  for (const id of ['unmap', 'bad-slug', 'off-map']) assert.equal(state.announced.includes(id), false, id);
+  assert.equal(JSON.stringify(posts).includes('Bestechman'), false);
 
   const before = posts.length;
   const again = await run(dir, {
