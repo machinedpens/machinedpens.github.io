@@ -327,7 +327,7 @@ html.alerts-open { overflow: hidden; }
 .sw-compact { padding: 8px 10px 6px !important; border-bottom: 1px solid var(--line); }
 .sw-compact + .dr-wrap, .sw-compact ~ .dr-wrap, .sw-compact ~ .site-footer { padding-left: 12px; padding-right: 12px; }
 .sw-c-row { display: flex; align-items: center; gap: 4px; }
-.sw-c-row .sw-c-back { flex: none; min-height: 40px; margin: 0; font-size: 14px; }
+.sw-c-row .sw-c-back { flex: none; min-height: 40px; margin: 0 6px 0 0; font-size: 14px; }
 .sw-c-title { flex: none; margin: 0; font-size: 17px; line-height: 1.2; font-weight: 700; white-space: nowrap; }
 .sw-c-checked { flex: 1 1 auto; min-width: 0; justify-content: flex-end; gap: 4px; flex-wrap: nowrap; }
 .sw-c-checked .sw-checked { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -361,3 +361,16 @@ html.alerts-open { overflow: hidden; }
 #latest .sw-since + .restocks-empty, #latest h2 + .sw-since { }
 .sw-c-checked .sw-refresh { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; padding: 0 4px; }
 .sw-c-checked .sw-checked { font-size: 12px; }
+/* Narrow phones: drop the word "Checked" (kept for screen readers), then the time itself if still too tight. */
+.sw-c-checked .sw-checked-word { }
+.sw-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 380px) {
+  .sw-c-checked .sw-checked-word { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sw-c-row .sw-c-back { margin-right: 4px; }
+  .sw-c-title { font-size: 16px; }
+}
+@media (max-width: 345px) {
+  .sw-c-checked .sw-checked { display: none; }
+}
+/* Stats header: the back link says "Stock Watch", so show only the time there. */
+.sw-c-stats .sw-checked-word { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

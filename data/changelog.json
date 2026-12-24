@@ -30,6 +30,11 @@
           "title": "Gift cards no longer shown.",
           "text": "Gift cards, such as the Inventery Digital Gift Card, are no longer listed on Stock Watch or maker pages.",
           "tag": "Stock Watch"
+        },
+        {
+          "title": "Stock Watch puts pens first.",
+          "text": "Stock Watch has a shorter header, with the Latest, In stock and Stats tabs right at the top and the filters and sorting behind one Filter button. \"Fastest today\" moved to the Stats page. When you come back, a line at the top of Latest shows how many pens are new or back in stock since your last visit, and tapping it shows just those.",
+          "tag": "Stock Watch"
         }
       ]
     },

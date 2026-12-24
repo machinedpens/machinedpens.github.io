@@ -277,12 +277,18 @@
     })();
   </script>
   <link rel="stylesheet" href="/style.css?v=20261209b">
-  <link rel="stylesheet" href="/restocks.css?v=20261224p1">
+  <link rel="stylesheet" href="/restocks.css?v=20261224f">
 </head>
 <body class="maker-page">
-<header class="site-header maker-header">
-    <div class="header-row">
-      <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
+<header class="site-header maker-header sw-compact sw-c-stats">
+    <div class="header-row sw-c-row">
+      <a class="maker-back sw-c-back" href="/stock-watch/"><span aria-hidden="true">&#8592;</span> Stock Watch</a>
+      <h1 class="sw-c-title">Stats</h1>
+      <div class="sw-checked-row sw-c-checked">
+        <p class="restocks-empty sw-checked" data-sw-checked>every 15 min</p>
+        <button type="button" class="sw-linkbtn sw-refresh" data-sw-refresh aria-label="Refresh" title="Refresh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="title sw-c-hide"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></a></p>
       <button type="button" class="theme-toggle alerts-toggle" id="alerts-toggle" aria-label="Stock Watch alerts" aria-haspopup="dialog" aria-expanded="false" title="Stock Watch alerts"><svg class="alerts-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 17h12l-1.6-2.4V10.5a4.4 4.4 0 0 0-8.8 0v4.1L6 17z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <div class="theme-picker" id="theme-picker">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
@@ -310,12 +316,9 @@
         <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
       </div>
     </div>
-    <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
   </header>
 
   <main class="maker-wrap dr-wrap" id="main">
-    <a class="maker-back" href="/stock-watch/"><span aria-hidden="true">←</span> Stock Watch</a>
-    <h1 class="maker-name">Stats</h1>
     <div class="st-period" role="group" aria-label="Period"><button type="button" class="sw-chip" data-st-period="today" aria-pressed="true">Today</button><button type="button" class="sw-chip" data-st-period="week" aria-pressed="false">This week</button><button type="button" class="sw-chip" data-st-period="all" aria-pressed="false">All time</button></div>
     <div class="sw-fast-stack" id="sw-selling-fast-top" hidden></div>
     <a class="sw-fast" id="sw-headline" hidden></a>
@@ -325,7 +328,7 @@
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   <script src="/maker-filter.js?v=20261224c" defer></script>
-  <script src="/restocks.js?v=20261224p1" defer></script>
+  <script src="/restocks.js?v=20261224f" defer></script>
   <script src="/stats.js?v=20261224b" defer></script>
   <script src="/push-ui.js?v=20261215m" defer></script>
   <script src="/track.js?v=20261214e" defer></script>

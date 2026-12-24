@@ -1699,7 +1699,9 @@
         el.classList.add('refreshing');
         continue;
       }
-      el.textContent = text;
+      var cm = el.closest && el.closest('.sw-compact') ? /^Checked\s(.*)$/.exec(text) : null;
+      if (cm) el.innerHTML = '<span class="sw-checked-word">Checked </span>' + escapeHtml(cm[1]);
+      else el.textContent = text;
       if (title) el.setAttribute('title', title);
       if (el.tagName === 'TIME') el.setAttribute('datetime', lastCheckedIso || '');
       el.classList.remove('refreshing');
@@ -2607,7 +2609,15 @@
     if (!visit || visit.first || visit.since === null) return null;
     var now = Date.now();
     var from = Math.max(visit.since, now - RECENT_DAYS * 86400000);
-    var items = landedAll.filter(function (g) { return Date.parse(g.detected_at) > from; });
+    // Only pens that are still available now (not sold out since), and each pen once.
+    var seenPen = {};
+    var items = landedAll.filter(function (g) {
+      if (!(Date.parse(g.detected_at) > from) || g.soldAfter) return false;
+      var key = (g.watch_id || '') + '|' + (g.url || g.title || '');
+      if (seenPen[key]) return false;
+      seenPen[key] = true;
+      return true;
+    });
     var nNew = 0, nBack = 0;
     items.forEach(function (g) { if (g.kind === 'new') nNew++; else nBack++; });
     return { items: items, nNew: nNew, nBack: nBack, total: items.length, when: sinceWhenText(visit.since, now) };
@@ -3492,7 +3502,7 @@
     }
 
     // Last-checked indicator for homepage and page mode
-    if (isHomepageMode || isPageMode) {
+    if (isHomepageMode || isPageMode || document.querySelector(".sw-compact [data-sw-checked]")) {
       updateLastCheckedElements();
       setInterval(updateLastCheckedElements, 60000);
     }
