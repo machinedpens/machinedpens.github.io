@@ -17,9 +17,18 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadAliases, validateAliasSlugs } from "./brand-match.mjs";
 const { gateRestocks } = await import("./map-only.mjs");
 import { historyLine } from "./cart-qty.mjs";
+import { buildHistory, renderCardsSection } from "./maker-page-cards.mjs";
+import { updateArchive } from "./maker-history-archive.mjs";
+import { createRequire as createRequireForCards } from "node:module";
 
 // Quantity history (data/qty-history.json), loaded in main(). Shape: watchId -> productKey -> [[unixMinutes, qty, src], ...]
 let QTY_HISTORY = {};
+// Maker page cards mock-up: archived events and saved per-shop state, loaded in main().
+let HISTORY_ARCHIVE = [];
+let STATE_WATCHES = {};
+let TRACKING_SINCE = null;
+let allRestocksForCards = [];
+let restocksData0 = { watch: [] };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
@@ -712,6 +721,34 @@ ${itemsHtml}
       <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
 ${sections.join("\n")}
     </section>`;
+    // Maker page cards: every maker with a Stock Watch section (own shop or retailers).
+    if (restocksHtml) {
+      const ownWatchIds = (restocksData0.watch || []).filter((w) => w.maker_slug === m.slug && !w.retailer).map((w) => w.id);
+      const retailerWatchIds = (restocksData0.watch || []).filter((w) => w.retailer).map((w) => w.id);
+      const watchLabels = new Map((restocksData0.watch || []).map((w) => [w.id, w.label || w.id]));
+      const retailerSummaryHtml = sections.find((x) => x.includes("maker-stock-summary")) || "";
+      const drLinkCard = sections.find((x) => x.includes("maker-dr-link")) || drLink;
+      // Tracking start for this maker: its own shop's baseline, else the earliest baseline of the
+      // retailers that carry it (history can only start when one of those shops was first tracked).
+      let trackingStart = null;
+      const baseOf = (id) => (STATE_WATCHES[id] && STATE_WATCHES[id].baselined_at) || (restocksData0.stock_now?.[id]?.baselined_at) || null;
+      for (const id of ownWatchIds) { const b = baseOf(id); if (b && (!trackingStart || b < trackingStart)) trackingStart = b; }
+      if (!trackingStart) {
+        const ids = new Set(retailerGroups.map((g) => g.watch_id));
+        for (const e of HISTORY_ARCHIVE) if (retailerWatchIds.includes(e.watch_id) && e.maker === m.slug) ids.add(e.watch_id);
+        for (const id of ids) { const b = baseOf(id); if (b && (!trackingStart || b < trackingStart)) trackingStart = b; }
+      }
+      const aliasListForCards = aliasList || [];
+      restocksHtml = renderCardsSection({
+        slug: m.slug, makerName: m.name, snapshots: stockSnapshots,
+        retailerGroups, retailerSummaryHtml, drLink: drLinkCard,
+        history: buildHistory({ slug: m.slug, ownWatchIds, retailerWatchIds, events: [...HISTORY_ARCHIVE, ...allRestocksForCards], stateWatches: STATE_WATCHES, watchLabels }),
+        qtyHistory: QTY_HISTORY, trackingStart, ownShopWatched: isWatched,
+        retailerModelItems: groupRetailerModelItems,
+        stripBrand: (name) => stripBrandPrefix(name, aliasListForCards),
+        stateWatches: STATE_WATCHES, ownWatchIds,
+      });
+    }
   }
 
   return `<!doctype html>
@@ -733,7 +770,7 @@ ${sections.join("\n")}
   ${themeScript}
   <link rel="stylesheet" href="../../style.css?v=${VERSION}">
 ${restocksHtml ? `<link rel="stylesheet" href="/restocks.css?v=${STOCK_ASSET_V}">` : ""}
-</head>
+${cardsAssets(m, restocksHtml, "css")}</head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
   ${header}
@@ -762,7 +799,7 @@ ${about}
   </footer>
   ${upcoming.length ? STATE_SCRIPT : ""}
   ${restocksHtml ? `<script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>` : ""}
-  <script src="/track.js?v=20261214e" defer><\/script>
+  ${cardsAssets(m, restocksHtml, "js")}<script src="/track.js?v=20261214e" defer><\/script>
   <script>
     (function () {
       if (/[?&]still=1\\b/.test(location.search)) return;
@@ -776,6 +813,13 @@ ${about}
 </body>
 </html>
 `;
+}
+
+function cardsAssets(m, restocksHtml, kind) {
+  if (!restocksHtml || !restocksHtml.includes("data-maker-cards")) return "";
+  return kind === "css"
+    ? `<link rel="stylesheet" href="/pen-card.css?v=20261218c">\n<link rel="stylesheet" href="/maker-cards.css?v=20261224f">\n`
+    : `<script src="/maker-cards.js?v=20261224f" defer><\/script>\n  `;
 }
 
 function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerNames = new Map(), qtyHistory = {}) {
@@ -959,8 +1003,30 @@ async function main() {
     }
   }
 
+  TRACKING_SINCE = restocksData.tracking_since || null;
+  // Maker page cards mock-up inputs (optional files).
+  // Extend the history archive with the current public events, then read it back.
+  {
+    const archivePath = join(ROOT, "data", "maker-history-archive.json");
+    let policy = null;
+    try { policy = await (await import("./map-only.mjs")).loadPolicy(ROOT); } catch { policy = null; }
+    let giftCard = null;
+    try { const MF = createRequireForCards(import.meta.url)("../maker-filter.js"); giftCard = typeof MF.isGiftCard === "function" ? MF.isGiftCard : null; } catch { giftCard = null; }
+    if (!giftCard) { const GIFT = /\bgift[\s-]?cards?\b|\be[\s-]?gifts?\b/i; giftCard = (x) => typeof x === "string" ? GIFT.test(x) : GIFT.test(String(x.name || "")) || GIFT.test(String(x.product_name || "")) || GIFT.test(String(x.product || "")); }
+    if (policy) {
+      const res = await updateArchive(archivePath, restocksData, { policy, giftCard });
+      HISTORY_ARCHIVE = res.events;
+      if (res.changed) console.log("build-maker-pages: updated data/maker-history-archive.json (" + res.events.length + " events)");
+    } else {
+      try { HISTORY_ARCHIVE = JSON.parse(await readFile(archivePath, "utf8")).events || []; } catch { HISTORY_ARCHIVE = []; }
+    }
+  }
+  try { STATE_WATCHES = JSON.parse(await readFile(join(ROOT, "data", "restock-state.json"), "utf8")).watches || {}; } catch { STATE_WATCHES = {}; }
+
   const watchSet = new Set((restocksData.watch || []).filter((w) => w.maker_slug).map((w) => w.maker_slug));
   const allRestocks = restocksData.restocks || [];
+  allRestocksForCards = allRestocks;
+  restocksData0 = restocksData;
 
   // Public pages: read only gated data (same publish gate as data/restocks.json). Fails closed.
   try {

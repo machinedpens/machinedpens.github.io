@@ -271,6 +271,8 @@
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
 <link rel="stylesheet" href="/restocks.css?v=20261224f">
+<link rel="stylesheet" href="/pen-card.css?v=20261218c">
+<link rel="stylesheet" href="/maker-cards.css?v=20261224f">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -332,15 +334,16 @@
 
     
     
-    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+    <section class="maker-section maker-restocks mp-cards-page" aria-labelledby="restocks-h" data-maker-cards="oz-machine-company">
       <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
-      <p class="maker-stock-label">Recent (3 days)</p>
-      <div id="maker-stock-recent" data-maker="oz-machine-company"><p class="restocks-empty">Checking recent changes…</p></div>
-      <details class="maker-stock-details">
-        <summary>In stock now (0)</summary>
+      <div class="mp-linkmsg" id="mp-linkmsg" role="status" hidden></div>
+      <p class="maker-stock-label mp-label">In stock now (0)</p>
       <p class="maker-empty">Nothing in stock right now.</p>
-      </details>
+      <p class="maker-stock-label mp-label" id="sold-out-history">Sold-out history (0 pens)</p>
+      <p class="mp-note">Sold-outs seen since tracking began on Dec 12, 2026.</p>
+      <p class="maker-empty">No sold-outs recorded yet.</p>
       <p class="maker-dr-link"><a href="/stock-watch/#oz-machine-company">See all stock activity →</a></p>
+      <script type="application/json" id="mp-linkmap">{}</script>
     </section>
 
     <section class="maker-section" aria-labelledby="about-h">
@@ -364,6 +367,7 @@
   </footer>
   
   <script src="/restocks.js?v=20261224f" defer></script>
+  <script src="/maker-cards.js?v=20261224f" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
   <script>
     (function () {

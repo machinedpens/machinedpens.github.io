@@ -271,6 +271,8 @@
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
 <link rel="stylesheet" href="/restocks.css?v=20261224f">
+<link rel="stylesheet" href="/pen-card.css?v=20261218c">
+<link rel="stylesheet" href="/maker-cards.css?v=20261224f">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -332,18 +334,19 @@
 
     
     
-    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+    <section class="maker-section maker-restocks mp-cards-page" aria-labelledby="restocks-h" data-maker-cards="aerocrafted">
       <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
-      <p class="maker-stock-label">Recent (3 days)</p>
-      <div id="maker-stock-recent" data-maker="aerocrafted"><p class="restocks-empty">Checking recent changes…</p></div>
-      <details class="maker-stock-details">
-        <summary>In stock now (2)</summary>
-      <ul class="maker-stock-list">
-        <li><a href="https://aerocrafted.com/products/contrail-pocket-pen" rel="noopener">Contrail Pocket Pen</a> <span class="mute">· $128</span> <span class="sw-qty">27 left</span> <span class="sw-hist">started at 28 on Dec 19 (5d ago)</span></li>
-        <li><a href="https://aerocrafted.com/products/retract-click-pen" rel="noopener">Retract Click Pen</a> <span class="mute">· 2 options · $118–$128</span> <span class="sw-qty">35 left</span> <span class="sw-hist">started at 37 on Dec 19 (5d ago)</span></li>
+      <div class="mp-linkmsg" id="mp-linkmsg" role="status" hidden></div>
+      <p class="maker-stock-label mp-label">In stock now (2)</p>
+      <ul class="pen-cards mp-cards">
+<li class="pen-card pen-card--in mp-card" data-key="p-products-contrail-pocket-pen"><div class="pen-card-main"><a class="pen-card-name" href="https://aerocrafted.com/products/contrail-pocket-pen" rel="noopener">Contrail Pocket Pen</a><div class="pen-card-meta"><span class="sw-qty">27 left</span></div></div><div class="pen-card-side"><span class="pen-card-price">$128</span><button type="button" class="mp-share" data-key="p-products-contrail-pocket-pen" data-title="Contrail Pocket Pen" aria-label="Share link to Contrail Pocket Pen" title="Share link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 1 0-5.66-5.66l-1 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 1 0 5.66 5.66l1-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></li>
+<li class="pen-card pen-card--in mp-card" data-key="p-products-retract-click-pen"><div class="pen-card-main"><a class="pen-card-name" href="https://aerocrafted.com/products/retract-click-pen" rel="noopener">Retract Click Pen</a><div class="pen-card-meta"><span class="sw-opts">2 options</span> · <span class="sw-qty">35 left</span></div></div><div class="pen-card-side"><span class="pen-card-price">from $118–$128</span><button type="button" class="mp-share" data-key="p-products-retract-click-pen" data-title="Retract Click Pen" aria-label="Share link to Retract Click Pen" title="Share link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 1 0-5.66-5.66l-1 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 1 0 5.66 5.66l1-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></li>
       </ul>
-      </details>
+      <p class="maker-stock-label mp-label" id="sold-out-history">Sold-out history (0 pens)</p>
+      <p class="mp-note">Sold-outs seen since tracking began on Dec 14, 2026.</p>
+      <p class="maker-empty">No sold-outs recorded yet.</p>
       <p class="maker-dr-link"><a href="/stock-watch/#aerocrafted">See all stock activity →</a></p>
+      <script type="application/json" id="mp-linkmap">{"p-products-contrail-pocket-pen":"p-products-contrail-pocket-pen","p-products-retract-click-pen":"p-products-retract-click-pen","v-39624604287109":"p-products-contrail-pocket-pen","products-contrail-pocket-pen":"p-products-contrail-pocket-pen","v-40903454163077":"p-products-retract-click-pen","v-40903454195845":"p-products-retract-click-pen","products-retract-click-pen":"p-products-retract-click-pen"}</script>
     </section>
 
     <section class="maker-section" aria-labelledby="about-h">
@@ -368,6 +371,7 @@
   </footer>
   
   <script src="/restocks.js?v=20261224f" defer></script>
+  <script src="/maker-cards.js?v=20261224f" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
   <script>
     (function () {
