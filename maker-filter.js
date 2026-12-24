@@ -14,6 +14,14 @@
   }
 
   // makersData: makers.json; aliasData: retailer-brand-aliases.json (optional)
+  // Gift cards are not pens: shared rule for every watch (e.g. "Digital Gift Card", "E-Gift Card", "eGift").
+  var GIFT_CARD = /\bgift[\s-]?cards?\b|\be[\s-]?gifts?\b/i;
+  function isGiftCard(x) {
+    if (!x) return false;
+    if (typeof x === 'string') return GIFT_CARD.test(x);
+    return GIFT_CARD.test(String(x.name || '')) || GIFT_CARD.test(String(x.product_name || '')) || GIFT_CARD.test(String(x.product || ''));
+  }
+
   function create(makersData, aliasData) {
     var slugs = {};
     var names = []; // [{ key, slug }] on-map names/slugs for title prefix matching
@@ -124,9 +132,16 @@
       Object.keys(d.stock_now || {}).forEach(function (id) {
         var snap = d.stock_now[id];
         var w = watchById[id] || snap;
-        if (w && w.maker_slug) { if (onMap(w.maker_slug)) stock[id] = snap; return; }
+        if (w && w.maker_slug) {
+          if (!onMap(w.maker_slug)) return;
+          var own = Array.isArray(snap.items) ? snap.items : null;
+          if (!own) { stock[id] = snap; return; }
+          var keptOwn = own.filter(function (it) { return !isGiftCard(it); });
+          stock[id] = keptOwn.length === own.length ? snap : Object.assign({}, snap, { items: keptOwn, in_stock: keptOwn.length });
+          return;
+        }
         var items = Array.isArray(snap.items) ? snap.items : [];
-        var kept = items.filter(function (it) { return resolve(it, w).status === 'on'; }).map(function (it) {
+        var kept = items.filter(function (it) { return !isGiftCard(it) && resolve(it, w).status === 'on'; }).map(function (it) {
           if (it.maker) return it;
           return Object.assign({}, it, { maker: resolve(it, w).slug }); // collaborations grouped under the on-map maker
         });
@@ -139,7 +154,7 @@
         return !d.stock_now || !d.stock_now[w.id] || !!stock[w.id];
       });
       out.restocks = (d.restocks || []).filter(function (e) {
-        return resolve(e, watchById[e.watch_id]).status === 'on';
+        return !isGiftCard(e) && resolve(e, watchById[e.watch_id]).status === 'on';
       }).map(function (e) {
         if (e.maker_slug || e.maker) return e;
         return Object.assign({}, e, { maker: resolve(e, watchById[e.watch_id]).slug });
@@ -171,7 +186,7 @@
       });
   }
 
-  var api = { create: create, load: load, norm: norm };
+  var api = { create: create, load: load, norm: norm, isGiftCard: isGiftCard };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.MakerFilter = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

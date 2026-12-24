@@ -1371,6 +1371,9 @@
             metaParts.push(escapeHtml(durText));
           }
         }
+        // Piece count, same helper as Latest (blank when no count is known)
+        var leadQty = activityQtyHtml(lead);
+        if (leadQty) metaParts.push(leadQty);
         metaParts.push(timeStr);
 
         // Lead card name
@@ -1439,6 +1442,8 @@
                 gMetaParts.push(escapeHtml(gDurText));
               }
             }
+            var gQty = activityQtyHtml(g);
+            if (gQty) gMetaParts.push(gQty);
             gMetaParts.push(gTimeStr);
 
             var gName = stripMakerName(g.title, m.name);
