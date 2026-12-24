@@ -944,6 +944,7 @@ async function main() {
       const sqItems = [];
       const sqSeen = new Set();
       let sqError = null;
+      let productJsMeta = null; // shopify-product-js: product title/url/id live on the product, not on its variants
       for (const sqUrl of sqUrls) {
         try {
           json = await fetchWithTimeout(sqUrl);
@@ -953,6 +954,9 @@ async function main() {
         }
         const part = method === 'shopify-product-js' ? json?.variants : json?.items;
         if (!Array.isArray(part)) { sqError = new Error('Empty or invalid items array'); break; }
+        if (method === 'shopify-product-js' && !productJsMeta && json && typeof json === 'object') {
+          productJsMeta = { title: json.title, url: json.url, id: json.id, product_type: json.product_type, published_at: json.published_at, created_at: json.created_at, vendor: json.vendor, tags: json.tags };
+        }
         for (const it of part) {
           const k = String(it.id);
           if (!sqSeen.has(k)) { sqSeen.add(k); sqItems.push(it); }
@@ -962,7 +966,8 @@ async function main() {
         errors.push({ watch: watchId, message: sqError.message });
         continue;
       }
-      json = { items: sqItems, variants: sqItems };
+      // Keep the product-level fields (title, url, id, ...): without them every variant was named "undefined - <variant>".
+      json = { ...(productJsMeta || {}), items: sqItems, variants: sqItems };
       items = method === 'shopify-product-js' ? json?.variants : json?.items;
       if (!Array.isArray(items) || items.length === 0) {
         errors.push({ watch: watchId, message: 'Empty or invalid items array' });

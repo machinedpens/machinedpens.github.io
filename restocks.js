@@ -266,7 +266,7 @@
             currQty: info.currQty,
             startQty: info.startQty,
             maker: makerName,
-            title: makerName ? stripMakerName(product, makerName) : product,
+            title: cleanPenTitle(makerName ? stripMakerName(product, makerName) : product),
             url: item.product_url || item.url || ''
           });
         }
@@ -485,7 +485,7 @@
     return list;
   }
   function modelRowHtml(g, stripName, hideQty, shop, watchId) {
-    var shortTitle = stripName ? stripPrefix(g.product, stripName) : g.product;
+    var shortTitle = cleanPenTitle(stripName ? stripPrefix(g.product, stripName) : g.product);
     var price = groupPriceText(g);
     var qtyHtml = '';
     if (typeof hideQty === 'boolean' && !hideQty && g.qtyMissing === false && typeof g.qty === 'number' && g.qty > 0) {
@@ -545,7 +545,7 @@
       meta.push('<span class="sw-selling-fast">Selling fast</span>');
     }
     var makerHtml = '';
-    var displayName = g.product;
+    var displayName = cleanPenTitle(g.product);
     var headlineMaker = '';
     if (stripName) {
       makerHtml = '<span class="pen-card-maker">' + escapeHtml(stripName) + '</span>';
@@ -557,7 +557,7 @@
       headlineMaker = makerDisplayName(shop);
     }
     if (headlineMaker) {
-      displayName = stripMakerName(g.product, headlineMaker);
+      displayName = cleanPenTitle(stripMakerName(g.product, headlineMaker));
     }
     return PC.html({
       state: 'in',
@@ -1160,7 +1160,7 @@
         var cls = 'sw-qty' + (lead.qty <= 2 ? ' sw-qty--low' : '');
         leadQtyHtml = '<span class="' + cls + '">' + escapeHtml(qtyText) + '</span>';
       }
-      var leadName = stripMakerName(lead.product, m.name);
+      var leadName = cleanPenTitle(stripMakerName(lead.product, m.name));
       var leadUrl = lead.url || '';
       var leadAttrs = ' title="' + escapeHtml(lead.product) + '" data-product="' + escapeHtml(lead.product) + '"';
       if (leadWatch && !/^private-/.test(leadWatch.id)) {
@@ -1499,7 +1499,7 @@
         metaParts.push(timeStr);
 
         // Lead card name
-        var leadName = stripMakerName(lead.title, m.name);
+        var leadName = cleanPenTitle(stripMakerName(lead.title, m.name));
         var leadUrl = lead.url || '';
         var leadAttrs = ' title="' + escapeHtml(lead.title) + '" data-product="' + escapeHtml(lead.title) + '"';
         if (leadWatch && !isPrivate) {
@@ -1884,9 +1884,15 @@
   function isTrpcWatch(g) {
     return !!(g && g.watch_id === TRCPC_WATCH_ID);
   }
+  // Some shop feeds put the literal word "undefined" in front of a title; don't show it.
+  function cleanPenTitle(t) {
+    var s = String(t == null ? '' : t);
+    var out = s.replace(/^undefined\s+-\s+/i, '');
+    return out || s;
+  }
   function trpcVariantName(source) {
     source = source || {};
-    var raw = String(source.product_name || source.name || source.product || '');
+    var raw = cleanPenTitle(String(source.product_name || source.name || source.product || ''));
     var stripped = raw.replace(/^\s*Titanium bolt pens\s*[\-\u2013\u2014:]?\s*/i, '').replace(/^\s+|\s+$/g, '');
     if (stripped.length < 2) return productTitle(source);
     return stripped;
@@ -2243,7 +2249,7 @@
     var fastHref = best.url || best.product_url || '/stock-watch/stats/';
     el.setAttribute('href', fastHref);
     if (/^https?:/.test(fastHref)) el.setAttribute('rel', 'noopener');
-    el.innerHTML = '<span class="sw-fast-text"><span class="sw-fast-label">Fastest today</span><span class="sw-fast-name">' + escapeHtml(best.title) + '</span></span>' +
+    el.innerHTML = '<span class="sw-fast-text"><span class="sw-fast-label">Fastest today</span><span class="sw-fast-name">' + escapeHtml(cleanPenTitle(best.title)) + '</span></span>' +
       '<span class="sw-fast-dur"><b>' + escapeHtml(formatDuration(best.sold_out_in_ms)) + '</b><span>sold out</span></span>';
     el.hidden = false;
   }
@@ -2254,7 +2260,7 @@
       var href = c.url || '/stock-watch/';
       return '<a class="sw-fast sw-fast--live" href="' + escapeHtml(href) + '"' + (/^https?:/.test(href) ? ' rel="noopener"' : '') + '>' +
         '<span class="sw-fast-text"><span class="sw-fast-label">Selling fast' + (c.maker ? ' \u00b7 ' + escapeHtml(c.maker) : '') + '</span>' +
-        '<span class="sw-fast-name">' + escapeHtml(c.title) + '</span></span>' +
+        '<span class="sw-fast-name">' + escapeHtml(cleanPenTitle(c.title)) + '</span></span>' +
         '<span class="sw-fast-dur"><b>' + escapeHtml(String(c.currQty)) + '</b><span>left of ' + escapeHtml(String(c.startQty)) + '</span></span>' +
         '</a>';
     }).join('');
@@ -2385,7 +2391,7 @@
     var rowClass = 'sw-row' + (g.kind === 'sold' ? ' is-sold' : '') + ((g.kind === 'new' || g.kind === 'back') && g.soldAfter ? ' is-gone' : '');
     var html = '<li class="' + rowClass + '">' +
       labelHtml +
-      '<a class="sw-name" href="' + escapeHtml(g.url) + '" rel="noopener" data-shop="' + escapeHtml(shopSlugFor(g)) + '" data-product="' + escapeHtml(g.title || '') + '">' + escapeHtml(g.title) + '</a>' +
+      '<a class="sw-name" href="' + escapeHtml(g.url) + '" rel="noopener" data-shop="' + escapeHtml(shopSlugFor(g)) + '" data-product="' + escapeHtml(g.title || '') + '">' + escapeHtml(cleanPenTitle(g.title)) + '</a>' +
       '<p class="sw-meta">' + tag + ' ' + meta + '</p>' +
       '<span class="sw-chev" aria-hidden="true">&#8250;</span>' +
       '</li>';
@@ -2418,14 +2424,14 @@
     var rw = !g.maker_slug ? retailerWatch(g.watch_id) : null;
     var meta = [];
     var makerHtml = '';
-    var displayName = g.title;
+    var displayName = cleanPenTitle(g.title);
     if (!opts.hideMaker && mk) {
       makerHtml = '<a class="pen-card-maker" href="/makers/' + escapeHtml(mk.toLowerCase()) + '/">' + escapeHtml(makerDisplayName(mk)) + '</a>';
-      displayName = stripMakerName(g.title, makerDisplayName(mk));
+      displayName = cleanPenTitle(stripMakerName(g.title, makerDisplayName(mk)));
     } else if (!opts.hideMaker && rw) {
       makerHtml = '<a class="pen-card-maker" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '"' + (rw.private ? ' rel="noopener"' : '') + '>' + escapeHtml(rw.label) + '</a> <span class="sw-retailer">' + (rw.private ? 'Restricted retailer' : 'Retailer') + '</span>';
     } else if (opts.hideMaker && mk) {
-      displayName = stripMakerName(g.title, makerDisplayName(mk));
+      displayName = cleanPenTitle(stripMakerName(g.title, makerDisplayName(mk)));
     }
     if (rw && mk) {
       meta.push('<a class="sw-at" href="' + escapeHtml(rw.private ? rw.url : '/retailers/' + rw.id + '/') + '">@ ' + escapeHtml(rw.label) + '</a>');

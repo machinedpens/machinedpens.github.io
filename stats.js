@@ -16,7 +16,9 @@
   }
 
   function titleOf(e) {
-    return (e.product || e.product_name || '').split(' \u2013 ')[0];
+    var t = (e.product || e.product_name || '').split(' \u2013 ')[0];
+    // Some shop feeds put the literal word "undefined" in front of a title; don't show it.
+    return t.replace(/^undefined\s+-\s+/i, '') || t;
   }
 
   function whoOf(e, watchMap) {

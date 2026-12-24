@@ -10,8 +10,16 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  // Some shop feeds put the literal word "undefined" in front of a title; don't show it.
+  function cleanName(s) {
+    var t = String(s == null ? '' : s);
+    var out = t.replace(/^undefined\s+-\s+/i, '');
+    return out || t;
+  }
   function html(o) {
     o = o || {};
+    if (o.name != null) o.name = cleanName(o.name);
+    if (o.nameAttrs) o.nameAttrs = String(o.nameAttrs).replace(/(title|data-product)="undefined\s+-\s+/gi, '$1="');
     var state = o.state === 'out' ? 'out' : 'in';
     var name = '<a class="pen-card-name' + (o.nameClass ? ' ' + o.nameClass : '') + '" href="' + esc(o.url) + '" rel="noopener"' + (o.nameAttrs || '') + '>' + esc(o.name) + '</a>';
     var metaHtml = o.metaHtml || '';
