@@ -2548,6 +2548,7 @@
         restocksFileMs = restocksFreshMs(json.updated, json.__lastModified);
         rawData = json;
         data = mergePrivate(json);
+        if (makerFilter) data = makerFilter.filterData(data);
         buildItemTsMap(data.restocks);
         lastFetchTime = Date.now();
         loaded = true;
@@ -3145,9 +3146,14 @@
       initialLoadStarted = true;
       loadQtyHistory();
       var filterPromise = Promise.resolve(null);
-      if (window.MakerFilter && location.pathname.indexOf('/stock-watch') === 0) {
-        filterPromise = MakerFilter.load();
-      }
+      // Map-only guard on every page that runs restocks.js (Stock Watch, maker and retailer pages).
+      filterPromise = window.MakerFilter ? MakerFilter.load() : new Promise(function (resolve) {
+        var sc = document.createElement('script');
+        sc.src = '/maker-filter.js?v=20261224a';
+        sc.onload = function () { resolve(window.MakerFilter ? MakerFilter.load() : null); };
+        sc.onerror = function () { resolve(null); };
+        document.head.appendChild(sc);
+      });
       return Promise.all([fetch(RESTOCKS_URL), filterPromise]);
     })
     .then(function (res) {

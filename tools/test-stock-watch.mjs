@@ -674,3 +674,34 @@ test('Stock Watch page has the top Selling fast container above the Fastest toda
   const head = page.indexOf('id="sw-headline"');
   assert.ok(top !== -1 && head !== -1 && top < head);
 });
+
+// Map-only: off-map companies are dropped, on-map makers (including collaborations) are kept.
+test('Map-only: off-map retailer brands are dropped and on-map makers kept', function () {
+  const makers = { makers: [{ slug: 'big-idea-design', name: 'Big Idea Design' }, { slug: 'maverick-customs', name: 'Maverick Customs' }, { slug: 'tactile-turn', name: 'Tactile Turn' }] };
+  const aliases = { aliases: { bestechman: null, 'chaves knives': null, chaves: null, 'heretic knives': null, 'big idea design': 'big-idea-design' } };
+  const f = MF.create(makers, aliases);
+  const retailer = { id: 'dlt', retailer: true, maker_slug: null };
+  const d = {
+    watch: [retailer, { id: 'tt', maker_slug: 'tactile-turn' }],
+    stock_now: {
+      dlt: { retailer: true, items: [
+        { name: 'Bestechman Scribe', product: 'Bestechman Scribe', brand: 'Bestechman', maker: null },
+        { name: 'Big Idea Design x Chaves Fountain', product: 'Big Idea Design x Chaves Fountain', brand: 'Chaves Knives', maker: null },
+        { name: 'Chaves Knives Clicker Pen', product: 'Chaves Knives Clicker Pen', brand: 'Chaves Knives', maker: null },
+        { name: 'Tactile Turn Bolt', product: 'Tactile Turn Bolt', maker: 'tactile-turn' }
+      ] },
+      tt: { maker_slug: 'tactile-turn', items: [{ name: 'Bolt', product: 'Bolt' }] }
+    },
+    restocks: [
+      { id: '1', type: 'new', maker_slug: null, maker: null, brand: 'Bestechman', watch_id: 'dlt', product_name: 'Bestechman Scribe' },
+      { id: '2', type: 'new', maker_slug: null, maker: null, brand: 'Heretic Knives', watch_id: 'dlt', product_name: 'Heretic Knives Maverick Customs Scribe' },
+      { id: '3', type: 'new', maker_slug: 'tactile-turn', watch_id: 'tt', product_name: 'Bolt' }
+    ]
+  };
+  const out = f.filterData(d);
+  assert.deepEqual(out.stock_now.dlt.items.map(function (i) { return i.product; }), ['Big Idea Design x Chaves Fountain', 'Tactile Turn Bolt']);
+  assert.equal(out.stock_now.dlt.items[0].maker, 'big-idea-design');
+  assert.equal(out.stock_now.tt.items.length, 1);
+  assert.deepEqual(out.restocks.map(function (e) { return e.id; }), ['2', '3']);
+  assert.equal(out.restocks[0].maker, 'maverick-customs');
+});
