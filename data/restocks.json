@@ -1382,7 +1382,7 @@
           },
           "product": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
           "product_url": "https://www.billetspin.com/fusion-pen/p/parker-titanium",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -2325,9 +2325,7 @@
             "currency": "USD"
           },
           "product": "Blue Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/blue-bolt-pen",
-          "qty": 1,
-          "qty_variants": 1
+          "product_url": "https://karaskustoms.com/products/blue-bolt-pen"
         },
         {
           "name": "Blue Bolt Pen – Smooth - Blue / Monteverde P41BK Extra Fine Gel - Black",
@@ -4502,8 +4500,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-24T01:33:10.641Z",
-      "in_stock": 34,
+      "changed_at": "2026-12-24T03:03:19.274Z",
+      "in_stock": 33,
       "total": 595,
       "items": [
         {
@@ -4783,16 +4781,6 @@
           },
           "product": "PL-790-X: Clickshift™ \"Mesh\"",
           "product_url": "https://magnuspens.com/products/pl-790-x-clickshift™-mesh"
-        },
-        {
-          "name": "PL-791-W: Bolty™ - Grip - \"Smooth\"",
-          "url": "https://magnuspens.com/products/pl-791-w-bolty™-smooth",
-          "price": {
-            "amount": 247,
-            "currency": "USD"
-          },
-          "product": "PL-791-W: Bolty™ - Grip - \"Smooth\"",
-          "product_url": "https://magnuspens.com/products/pl-791-w-bolty™-smooth"
         },
         {
           "name": "PL-792-W: Bolty™ - Grip - \"Smooth\"",
@@ -26468,6 +26456,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72038800982269-20261224T030048",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-791-W: Bolty™ - Grip - \"Smooth\"",
+      "product_url": "https://magnuspens.com/products/pl-791-w-bolty™-smooth",
+      "detected_at": "2026-12-24T03:00:48.296Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-791-W: Bolty™ - Grip - \"Smooth\""
+    },
     {
       "id": "soldout-tactile-turn-p:14632996209008-20261224T014527",
       "type": "sold_out",
