@@ -23817,8 +23817,8 @@
       "baselined_at": "2026-12-13T04:42:28.700Z",
       "short": "PEN",
       "short_label": "PEN",
-      "changed_at": "2026-12-23T23:33:08.740Z",
-      "in_stock": 37,
+      "changed_at": "2026-12-24T00:32:56.706Z",
+      "in_stock": 36,
       "total": 179,
       "items": [
         {
@@ -23913,17 +23913,6 @@
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T12:53:37.234Z"
-        },
-        {
-          "name": "Maverick Custom Flipper Universal Pen – Brass / Milled Clip / Mokume",
-          "url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
-          "price": {
-            "amount": 599.99,
-            "currency": "USD"
-          },
-          "product": "Maverick Custom Flipper Universal Pen",
-          "product_url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
-          "maker": "maverick-customs"
         },
         {
           "name": "Maverick Custom Flipper Universal Pen – Cerakote / Milled Clip / Black Cherry",
@@ -26516,6 +26505,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-penchetta-52170252845345-20261224T003233",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "maverick-customs",
+      "watch_id": "penchetta",
+      "product_name": "Maverick Custom Flipper Universal Pen – Brass / Milled Clip / Mokume",
+      "product_url": "https://www.penchetta.com/products/maverick-custom-flipper-universal-pen",
+      "detected_at": "2026-12-24T00:32:33.409Z",
+      "price": {
+        "amount": 599.99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.penchetta.com/collections/writing-all",
+      "product": "Maverick Custom Flipper Universal Pen"
+    },
     {
       "id": "soldout-eknives-40515-20261224T000211",
       "type": "sold_out",
