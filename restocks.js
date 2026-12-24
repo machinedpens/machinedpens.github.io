@@ -81,6 +81,95 @@
     return (runStart > 0 ? 'restocked to ' : 'started at ') + startQty + ' ' + when + (ago ? ' (' + ago + ')' : '');
   }
 
+  function stockQtyPeak(points) {
+    if (!points || points.length === 0) return null;
+    var collapsed = [];
+    for (var i = 0; i < points.length; i++) {
+      if (collapsed.length === 0 || collapsed[collapsed.length - 1][1] !== points[i][1]) collapsed.push(points[i]);
+    }
+    var n = collapsed[collapsed.length - 1][1];
+    if (collapsed.length < 2) return { n: n, m: null, hasM: false };
+    var runStart = 0;
+    for (var k = 1; k < collapsed.length; k++) {
+      var up = collapsed[k][1] - collapsed[k - 1][1];
+      if (up >= 2 && (up >= 5 || up * 10 >= collapsed[k - 1][1])) runStart = k;
+    }
+    var peak = runStart;
+    for (var m = runStart + 1; m < collapsed.length; m++) {
+      if (collapsed[m][1] > collapsed[peak][1]) peak = m;
+    }
+    var startQty = collapsed[peak][1];
+    var hasM = n < startQty;
+    return { n: n, m: hasM ? startQty : null, hasM: hasM };
+  }
+
+  function activityQtyHistory(g) {
+    if (!qtyHistory || !g.watch_id) return null;
+    var byWatch = qtyHistory[g.watch_id];
+    if (!byWatch) return null;
+    var watch = data && data.watch ? data.watch.find(function (w) { return w.id === g.watch_id; }) : null;
+    var key = null;
+    if (g.product) key = String(g.product).replace(/^\s+|\s+$/g, '');
+    if (!key && g.title) key = String(g.title).replace(/^\s+|\s+$/g, '');
+    if (!key) return null;
+    if (Object.prototype.hasOwnProperty.call(byWatch, key)) {
+      return { points: byWatch[key], watch: watch };
+    }
+    var lowerKey = key.toLowerCase();
+    for (var k in byWatch) {
+      if (Object.prototype.hasOwnProperty.call(byWatch, k) && k.toLowerCase() === lowerKey) {
+        return { points: byWatch[k], watch: watch };
+      }
+    }
+    return null;
+  }
+
+  function activityQtyHtml(g) {
+    if (g.trpcOption) {
+      if (data && data.stock_now && data.stock_now['trc-titanium-bolt-action-pens']) {
+        var items = data.stock_now['trc-titanium-bolt-action-pens'].items;
+        if (Array.isArray(items)) {
+          for (var i = 0; i < items.length; i++) {
+            var it = items[i];
+            if (it && it.name && String(it.name).indexOf(g.trpcOption) !== -1) {
+              if (typeof it.qty === 'number' && it.qty > 0) {
+                var cls = 'sw-qty' + (it.qty === 1 || it.qty === 2 ? ' sw-qty--low' : '');
+                return '<span class="' + cls + '">' + it.qty + ' left</span>';
+              }
+              return '';
+            }
+          }
+        }
+      }
+      return '';
+    }
+    var info = activityQtyHistory(g);
+    if (!info) return '';
+    if (info.watch && info.watch.hide_qty) return '';
+    if (data && data.stock_now && data.stock_now[g.watch_id] && data.stock_now[g.watch_id].hide_qty) return '';
+    var stats = stockQtyPeak(info.points);
+    if (!stats) return '';
+    var out = g.kind === 'sold' || ((g.kind === 'new' || g.kind === 'back') && g.soldAfter);
+    var n = stats.n;
+    if (typeof n !== 'number' || n <= 0) {
+      if (out) {
+        var m = stats.hasM ? stats.m : stats.n;
+        return '<span class="sw-qty">0 of ' + m + ' left</span>';
+      }
+      return '';
+    }
+    if (out) {
+      var m = stats.hasM ? stats.m : stats.n;
+      return '<span class="sw-qty">0 of ' + m + ' left</span>';
+    }
+    if (stats.hasM) {
+      var cls = 'sw-qty' + (n === 1 || n === 2 ? ' sw-qty--low' : '');
+      return '<span class="' + cls + '">' + n + ' of ' + stats.m + ' left</span>';
+    }
+    var cls = 'sw-qty' + (n === 1 || n === 2 ? ' sw-qty--low' : '');
+    return '<span class="' + cls + '">' + n + ' left</span>';
+  }
+
   // Freshness of the stock data in ms since epoch: restocks.json `updated` if it has a time part, else the file's Last-Modified header, else null.
   function restocksFreshMs(updated, lastModified) {
     if (typeof updated === 'string' && updated.indexOf('T') !== -1) {
@@ -2140,6 +2229,8 @@
         parts.push('Sold out in ' + formatDuration(g.sold_out_in_ms));
       }
     }
+    var qtyBadge = activityQtyHtml(g);
+    if (qtyBadge) parts.push(qtyBadge);
     var timeStr = timeAgo(new Date(Date.parse(g.detected_at)));
     var timeHtml = '<time datetime="' + escapeHtml(g.detected_at) + '" title="' + escapeHtml(new Date(Date.parse(g.detected_at)).toLocaleString()) + '">' + escapeHtml(timeStr) + '</time>';
     parts.push(timeHtml);
@@ -2224,6 +2315,8 @@
       var dur = 'Sold out in ' + formatDuration(g.sold_out_in_ms);
       meta.push(g.sold_out_in_ms < 86400000 ? '<span class="sw-sellfast">' + dur + '</span>' : dur);
     }
+    var qtyBadge = activityQtyHtml(g);
+    if (qtyBadge) meta.push(qtyBadge);
     meta.push('<time datetime="' + escapeHtml(g.detected_at) + '" title="' + escapeHtml(new Date(Date.parse(g.detected_at)).toLocaleString()) + '">' + escapeHtml(timeAgo(new Date(Date.parse(g.detected_at)))) + '</time>');
     var out = g.kind === 'sold' || gone;
     return PC.html({
