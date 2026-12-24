@@ -1347,16 +1347,16 @@
   ],
   "stock_now": {
     "billetspin-fusion": {
-      "label": "Billetspin Fusion pens",
+      "label": "Billetspin",
       "maker_slug": "billetspin",
       "retailer": false,
       "url": "https://www.billetspin.com/fusion",
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
-      "short_label": "BS Fusion",
-      "changed_at": "2026-12-24T09:47:50.959Z",
-      "in_stock": 5,
-      "total": 34,
+      "short_label": "BS",
+      "changed_at": "2026-12-24T17:35:30.556Z",
+      "in_stock": 45,
+      "total": 145,
       "items": [
         {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -1417,6 +1417,486 @@
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance-parker",
           "qty": 4,
           "qty_variants": 1
+        },
+        {
+          "name": "Cotton Candy Titanium Aether Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/aether-titanium-44e46",
+          "price": {
+            "amount": 255,
+            "currency": "USD"
+          },
+          "product": "Cotton Candy Titanium Aether Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/aether-titanium-44e46",
+          "qty": 8,
+          "qty_variants": 1
+        },
+        {
+          "name": "Cotton Candy Titanium Diamond Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/ctton-candy-diamond",
+          "price": {
+            "amount": 205,
+            "currency": "USD"
+          },
+          "product": "Cotton Candy Titanium Diamond Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/ctton-candy-diamond",
+          "qty": 8,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Flamed Zirc Aether Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/aether-full-flamed-zirc",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Full Flamed Zirc Aether Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/aether-full-flamed-zirc",
+          "qty": 5,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Brass CamPen with Titanium Accents",
+          "url": "https://www.billetspin.com/campen/p/mithril-brass-titanium",
+          "price": {
+            "amount": 270,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Brass CamPen with Titanium Accents",
+          "product_url": "https://www.billetspin.com/campen/p/mithril-brass-titanium",
+          "qty": 5,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Brass CamPen with Zirc Accents",
+          "url": "https://www.billetspin.com/campen/p/mithril-brass-zirc",
+          "price": {
+            "amount": 360,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Brass CamPen with Zirc Accents",
+          "product_url": "https://www.billetspin.com/campen/p/mithril-brass-zirc",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Cotton Candy Titanium CamPen",
+          "url": "https://www.billetspin.com/campen/p/mithril-cotton-candy-titanium",
+          "price": {
+            "amount": 260,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Cotton Candy Titanium CamPen",
+          "product_url": "https://www.billetspin.com/campen/p/mithril-cotton-candy-titanium",
+          "qty": 8,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Dragon's Breath w/Titanium Clip CamPen",
+          "url": "https://www.billetspin.com/campen/p/full-mithril-dragons-breath-titanium",
+          "price": {
+            "amount": 255,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Dragon's Breath w/Titanium Clip CamPen",
+          "product_url": "https://www.billetspin.com/campen/p/full-mithril-dragons-breath-titanium",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Full-Flamed Zirc CamPen",
+          "url": "https://www.billetspin.com/campen/p/mithril-full-zirc",
+          "price": {
+            "amount": 380,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Full-Flamed Zirc CamPen",
+          "product_url": "https://www.billetspin.com/campen/p/mithril-full-zirc",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Full-Flamed Zirc CamPen with Black Timascus Clip",
+          "url": "https://www.billetspin.com/campen/p/mithril-full-zirc-black-timascus-clip",
+          "price": {
+            "amount": 440,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Full-Flamed Zirc CamPen with Black Timascus Clip",
+          "product_url": "https://www.billetspin.com/campen/p/mithril-full-zirc-black-timascus-clip",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Full-Flamed Zirc CamPen with Blue Accents",
+          "url": "https://www.billetspin.com/campen/p/mithril-full-zirc-blue-accents",
+          "price": {
+            "amount": 390,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Full-Flamed Zirc CamPen with Blue Accents",
+          "product_url": "https://www.billetspin.com/campen/p/mithril-full-zirc-blue-accents",
+          "qty": 10,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Oil-Slicked Zirc CamPen",
+          "url": "https://www.billetspin.com/campen/p/mithril-oil-slicked-zirc",
+          "price": {
+            "amount": 385,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Oil-Slicked Zirc CamPen",
+          "product_url": "https://www.billetspin.com/campen/p/mithril-oil-slicked-zirc",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Thunderstorm Titanium CamPen",
+          "url": "https://www.billetspin.com/campen/p/full-mithril-thunderstorm-titanium",
+          "price": {
+            "amount": 270,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Thunderstorm Titanium CamPen",
+          "product_url": "https://www.billetspin.com/campen/p/full-mithril-thunderstorm-titanium",
+          "qty": 9,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Titanium CamPen",
+          "url": "https://www.billetspin.com/campen/p/full-titanium-dgamy",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Titanium CamPen",
+          "product_url": "https://www.billetspin.com/campen/p/full-titanium-dgamy",
+          "qty": 8,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Titanium CamPen with Timascus Accents",
+          "url": "https://www.billetspin.com/campen/p/mithril-titanium-timascus",
+          "price": {
+            "amount": 440,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Titanium CamPen with Timascus Accents",
+          "product_url": "https://www.billetspin.com/campen/p/mithril-titanium-timascus",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Full Mithril Tumbled Titanium CamPen",
+          "url": "https://www.billetspin.com/campen/p/full-mithril-tumbled-titanium",
+          "price": {
+            "amount": 260,
+            "currency": "USD"
+          },
+          "product": "Full Mithril Tumbled Titanium CamPen",
+          "product_url": "https://www.billetspin.com/campen/p/full-mithril-tumbled-titanium",
+          "qty": 17,
+          "qty_variants": 1
+        },
+        {
+          "name": "Gen II Diamond Thunderstorm Titanium Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/diamond-thunderstorm-titanium",
+          "price": {
+            "amount": 215,
+            "currency": "USD"
+          },
+          "product": "Gen II Diamond Thunderstorm Titanium Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/diamond-thunderstorm-titanium",
+          "qty": 7,
+          "qty_variants": 1
+        },
+        {
+          "name": "Gen II Diamond Titanium Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/diamond-titanium",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Gen II Diamond Titanium Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/diamond-titanium",
+          "qty": 7,
+          "qty_variants": 1
+        },
+        {
+          "name": "Gen II Diamond Zirc Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/gen-ii-diamond-zirc",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Gen II Diamond Zirc Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/gen-ii-diamond-zirc",
+          "qty": 10,
+          "qty_variants": 1
+        },
+        {
+          "name": "Gen II Oil-Slicked Zirc Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/oil-slick-gen2-zirc-soul-pen",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Gen II Oil-Slicked Zirc Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/oil-slick-gen2-zirc-soul-pen",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Gen II Satin Shine Titanium Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/gen-2-satin-shine-titanium-soul-pen",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Gen II Satin Shine Titanium Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/gen-2-satin-shine-titanium-soul-pen",
+          "qty": 7,
+          "qty_variants": 1
+        },
+        {
+          "name": "GEN II Thunderstorm Titanium Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/gen-ii-thunderstorm-titanium-soul-pen",
+          "price": {
+            "amount": 215,
+            "currency": "USD"
+          },
+          "product": "GEN II Thunderstorm Titanium Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/gen-ii-thunderstorm-titanium-soul-pen",
+          "qty": 8,
+          "qty_variants": 1
+        },
+        {
+          "name": "Gen II Twist Design Thunderstorm Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/gen-ii-twist-thunderstorm-soul-pen",
+          "price": {
+            "amount": 240,
+            "currency": "USD"
+          },
+          "product": "Gen II Twist Design Thunderstorm Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/gen-ii-twist-thunderstorm-soul-pen",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "Gen II Twist Design Titanium Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/gen-2-twist-titanium",
+          "price": {
+            "amount": 225,
+            "currency": "USD"
+          },
+          "product": "Gen II Twist Design Titanium Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/gen-2-twist-titanium",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Gen II Twist Full-Flamed Zirc Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/twist-full-flamed-zirc",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Gen II Twist Full-Flamed Zirc Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/twist-full-flamed-zirc",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Gen II Twist Oil-Slick Zirc Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/twist-oil-slicked-zirc",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Gen II Twist Oil-Slick Zirc Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/twist-oil-slicked-zirc",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "Gen II Zirc Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/gen-2-zirc-soul-pen",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Gen II Zirc Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/gen-2-zirc-soul-pen",
+          "qty": 10,
+          "qty_variants": 1
+        },
+        {
+          "name": "Minimalist Titanium CamPen - Right and Left Hand",
+          "url": "https://www.billetspin.com/campen/p/right-hand-minimalistic-titanium",
+          "price": {
+            "amount": 127.5,
+            "currency": "USD"
+          },
+          "product": "Minimalist Titanium CamPen - Right and Left Hand",
+          "product_url": "https://www.billetspin.com/campen/p/right-hand-minimalistic-titanium",
+          "qty": 9,
+          "qty_variants": 1
+        },
+        {
+          "name": "Oil-Slick Zirc Aether Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/aether-oil-slick-zirc",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Oil-Slick Zirc Aether Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/aether-oil-slick-zirc",
+          "qty": 4,
+          "qty_variants": 1
+        },
+        {
+          "name": "Oil-Slick Zirc CamPen - Right and Left Hand",
+          "url": "https://www.billetspin.com/pens/p/oil-slick-zirc-campen",
+          "price": {
+            "amount": 242.25,
+            "currency": "USD"
+          },
+          "product": "Oil-Slick Zirc CamPen - Right and Left Hand",
+          "product_url": "https://www.billetspin.com/pens/p/oil-slick-zirc-campen",
+          "qty": 10,
+          "qty_variants": 1
+        },
+        {
+          "name": "Oil-slicked Zirc Minimalist CamPen - Right and Left Hand",
+          "url": "https://www.billetspin.com/campen/p/oil-slicked-zirc-minimalist",
+          "price": {
+            "amount": 242.25,
+            "currency": "USD"
+          },
+          "product": "Oil-slicked Zirc Minimalist CamPen - Right and Left Hand",
+          "product_url": "https://www.billetspin.com/campen/p/oil-slicked-zirc-minimalist",
+          "qty": 7,
+          "qty_variants": 2
+        },
+        {
+          "name": "Thunderstorm Titanium Aether Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/aether-thunderstorm-titanium",
+          "price": {
+            "amount": 265,
+            "currency": "USD"
+          },
+          "product": "Thunderstorm Titanium Aether Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/aether-thunderstorm-titanium",
+          "qty": 22,
+          "qty_variants": 1
+        },
+        {
+          "name": "Thunderstorm Titanium CamPen - Right and Left Hand",
+          "url": "https://www.billetspin.com/campen/p/thunderstorm-titanium-campen",
+          "price": {
+            "amount": 144.5,
+            "currency": "USD"
+          },
+          "product": "Thunderstorm Titanium CamPen - Right and Left Hand",
+          "product_url": "https://www.billetspin.com/campen/p/thunderstorm-titanium-campen",
+          "qty": 6,
+          "qty_variants": 2
+        },
+        {
+          "name": "Titanium Aether Soul Pen",
+          "url": "https://www.billetspin.com/pens/p/aether-titanium",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Titanium Aether Soul Pen",
+          "product_url": "https://www.billetspin.com/pens/p/aether-titanium",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Titanium CamPen - Right and Left Hand",
+          "url": "https://www.billetspin.com/campen/p/full-titanium",
+          "price": {
+            "amount": 127.5,
+            "currency": "USD"
+          },
+          "product": "Titanium CamPen - Right and Left Hand",
+          "product_url": "https://www.billetspin.com/campen/p/full-titanium",
+          "qty": 16,
+          "qty_variants": 2
+        },
+        {
+          "name": "Tumbled Titanium CamPen - Right and Left Hand",
+          "url": "https://www.billetspin.com/campen/p/tumbledtitanium",
+          "price": {
+            "amount": 127.5,
+            "currency": "USD"
+          },
+          "product": "Tumbled Titanium CamPen - Right and Left Hand",
+          "product_url": "https://www.billetspin.com/campen/p/tumbledtitanium",
+          "qty": 5,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tumbled Titanium Minimalist CamPen - Right and Left Hand",
+          "url": "https://www.billetspin.com/campen/p/right-hand-tumbled-titanium-minimalist",
+          "price": {
+            "amount": 127.5,
+            "currency": "USD"
+          },
+          "product": "Tumbled Titanium Minimalist CamPen - Right and Left Hand",
+          "product_url": "https://www.billetspin.com/campen/p/right-hand-tumbled-titanium-minimalist",
+          "qty": 15,
+          "qty_variants": 2
+        },
+        {
+          "name": "Zirc CamPen - Right and Left Hand",
+          "url": "https://www.billetspin.com/campen/p/zirc-campen",
+          "price": {
+            "amount": 238,
+            "currency": "USD"
+          },
+          "product": "Zirc CamPen - Right and Left Hand",
+          "product_url": "https://www.billetspin.com/campen/p/zirc-campen",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Zirc CamPen w/Titanium Accents - Right and Left Hand",
+          "url": "https://www.billetspin.com/campen/p/right-hand-zirc",
+          "price": {
+            "amount": 161.5,
+            "currency": "USD"
+          },
+          "product": "Zirc CamPen w/Titanium Accents - Right and Left Hand",
+          "product_url": "https://www.billetspin.com/campen/p/right-hand-zirc",
+          "qty": 5,
+          "qty_variants": 1
+        },
+        {
+          "name": "Zirc CamPen with Blue Accents - Right and Left Hand",
+          "url": "https://www.billetspin.com/pens/p/zirc-campen-with-blue-accents",
+          "price": {
+            "amount": 246.5,
+            "currency": "USD"
+          },
+          "product": "Zirc CamPen with Blue Accents - Right and Left Hand",
+          "product_url": "https://www.billetspin.com/pens/p/zirc-campen-with-blue-accents",
+          "qty": 10,
+          "qty_variants": 1
+        },
+        {
+          "name": "Zirc Minimalist CamPen - Right and Left Hand",
+          "url": "https://www.billetspin.com/pens/p/zirc-minimalist-campen",
+          "price": {
+            "amount": 238,
+            "currency": "USD"
+          },
+          "product": "Zirc Minimalist CamPen - Right and Left Hand",
+          "product_url": "https://www.billetspin.com/pens/p/zirc-minimalist-campen",
+          "qty": 19,
+          "qty_variants": 2
         }
       ]
     },
@@ -1428,55 +1908,55 @@
       "baselined_at": "2026-12-09T22:01:04.963Z",
       "short": "TRCPC",
       "short_label": "TRCPC Bolt Action",
-      "changed_at": "2026-12-24T03:17:44.950Z",
+      "changed_at": "2026-12-24T17:35:30.556Z",
       "in_stock": 4,
       "total": 17,
       "items": [
         {
-          "name": "Titanium bolt pens - 1. Titanium Stone Wash Finish, Groove Grip, SS clip --Pilot G2 Refill--",
-          "url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=31549686186041",
+          "name": "undefined - 1. Titanium Stone Wash Finish, Groove Grip, SS clip --Pilot G2 Refill--",
+          "url": "https://therightchoicepaintingcompany.com?variant=31549686186041",
           "price": {
             "amount": 49,
             "currency": "USD"
           },
-          "product": "Titanium bolt pens",
-          "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
+          "product": "undefined - 1. Titanium Stone Wash Finish, Groove Grip, SS clip --Pilot G2 Refill--",
+          "product_url": "https://therightchoicepaintingcompany.com",
           "qty": 4,
           "qty_variants": 1
         },
         {
-          "name": "Titanium bolt pens - 10. Milled Frag Titanium bolt pen, Energel refill",
-          "url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=41571726164122",
+          "name": "undefined - 10. Milled Frag Titanium bolt pen, Energel refill",
+          "url": "https://therightchoicepaintingcompany.com?variant=41571726164122",
           "price": {
             "amount": 75,
             "currency": "USD"
           },
-          "product": "Titanium bolt pens",
-          "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
+          "product": "undefined - 10. Milled Frag Titanium bolt pen, Energel refill",
+          "product_url": "https://therightchoicepaintingcompany.com",
           "qty": 6,
           "qty_variants": 1
         },
         {
-          "name": "Titanium bolt pens - 27. ***Energel refill***Titanium Stone Wash Finish, Groove Grip, SS clip --Fits Energel Refill only--",
-          "url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=45201949982874",
+          "name": "undefined - 27. ***Energel refill***Titanium Stone Wash Finish, Groove Grip, SS clip --Fits Energel Refill only--",
+          "url": "https://therightchoicepaintingcompany.com?variant=45201949982874",
           "price": {
             "amount": 49,
             "currency": "USD"
           },
-          "product": "Titanium bolt pens",
-          "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
+          "product": "undefined - 27. ***Energel refill***Titanium Stone Wash Finish, Groove Grip, SS clip --Fits Energel Refill only--",
+          "product_url": "https://therightchoicepaintingcompany.com",
           "qty": 3,
           "qty_variants": 1
         },
         {
-          "name": "Titanium bolt pens - 9. Milled Frag Titanium bolt pen,G2 refill",
-          "url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=41571726131354",
+          "name": "undefined - 9. Milled Frag Titanium bolt pen,G2 refill",
+          "url": "https://therightchoicepaintingcompany.com?variant=41571726131354",
           "price": {
             "amount": 75,
             "currency": "USD"
           },
-          "product": "Titanium bolt pens",
-          "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
+          "product": "undefined - 9. Milled Frag Titanium bolt pen,G2 refill",
+          "product_url": "https://therightchoicepaintingcompany.com",
           "qty": 8,
           "qty_variants": 1
         }
@@ -5178,21 +5658,10 @@
       "baselined_at": "2026-12-12T03:56:41.657Z",
       "short": "OGB",
       "short_label": "OGB",
-      "changed_at": "2026-12-23T20:48:10.980Z",
-      "in_stock": 1,
-      "total": 67,
-      "items": [
-        {
-          "name": "My Personal TK FLIP",
-          "url": "https://ogbrad.com/products/my-personal-tk-flip-1",
-          "price": {
-            "amount": 2990,
-            "currency": "USD"
-          },
-          "product": "My Personal TK FLIP",
-          "product_url": "https://ogbrad.com/products/my-personal-tk-flip-1"
-        }
-      ]
+      "changed_at": "2026-12-24T17:35:30.556Z",
+      "in_stock": 0,
+      "total": 7,
+      "items": []
     },
     "autmog": {
       "label": "Autmog",
@@ -5313,7 +5782,7 @@
       "baselined_at": "2026-12-12T06:33:42.693Z",
       "short": "ENS",
       "short_label": "ENS",
-      "changed_at": "2026-12-18T20:18:01.897Z",
+      "changed_at": "2026-12-24T17:35:30.556Z",
       "in_stock": 21,
       "total": 22,
       "items": [
@@ -5399,7 +5868,8 @@
           "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
           "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
           "qty": 6,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "preorder": true
         },
         {
           "name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Broad - Gold-Plated Stainless Steel",
@@ -5411,7 +5881,8 @@
           "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
           "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
           "qty": 5,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "preorder": true
         },
         {
           "name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Fine - 14K Solid Gold (+$250)",
@@ -5423,7 +5894,8 @@
           "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
           "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
           "qty": 6,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "preorder": true
         },
         {
           "name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Fine - Gold-Plated Stainless Steel",
@@ -5435,7 +5907,8 @@
           "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
           "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
           "qty": 6,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "preorder": true
         },
         {
           "name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Medium - 14K Solid Gold (+$250)",
@@ -5447,7 +5920,8 @@
           "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
           "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
           "qty": 6,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "preorder": true
         },
         {
           "name": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri – Medium - Gold-Plated Stainless Steel",
@@ -5459,7 +5933,8 @@
           "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
           "product_url": "https://www.ensso.com/products/preorder-piuma-fountain-pen-urushi-ebonite-kuro-tame-nuri",
           "qty": 6,
-          "qty_variants": 1
+          "qty_variants": 1,
+          "preorder": true
         },
         {
           "name": "UNO D1 Minimalist Pen - Multiple Colors – Black",
@@ -6423,30 +6898,17 @@
         }
       ]
     },
-    "oz-long-john": {
-      "label": "OZ Machine Company - Long John",
+    "oz-machine-company": {
+      "label": "OZ Machine Company",
       "maker_slug": "oz-machine-company",
       "retailer": false,
       "url": "https://ozmachinecompany.com/collections/long-john-pens",
       "baselined_at": "2026-12-12T06:37:42.472Z",
       "short": "OZ",
-      "short_label": "OZ Long John",
-      "changed_at": "2026-12-12T06:37:42.628Z",
+      "short_label": "OZ",
+      "changed_at": "2026-12-24T17:35:30.556Z",
       "in_stock": 0,
-      "total": 16,
-      "items": []
-    },
-    "oz-little-john": {
-      "label": "OZ Machine Company - Little John",
-      "maker_slug": "oz-machine-company",
-      "retailer": false,
-      "url": "https://ozmachinecompany.com/collections/little-john-pens",
-      "baselined_at": "2026-12-12T06:37:42.587Z",
-      "short": "OZ",
-      "short_label": "OZ Little John",
-      "changed_at": "2026-12-12T06:37:42.628Z",
-      "in_stock": 0,
-      "total": 10,
+      "total": 26,
       "items": []
     },
     "grimsmo": {
@@ -14697,7 +15159,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-24T17:32:39.653Z",
+      "changed_at": "2026-12-24T17:37:47.541Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15584,7 +16046,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-24T17:32:39.653Z",
+      "changed_at": "2026-12-24T17:37:47.541Z",
       "in_stock": 59,
       "total": 180,
       "items": [
@@ -16365,7 +16827,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-24T17:32:39.653Z",
+      "changed_at": "2026-12-24T17:37:47.541Z",
       "in_stock": 73,
       "total": 310,
       "items": [
@@ -17328,7 +17790,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-24T17:32:39.653Z",
+      "changed_at": "2026-12-24T17:37:47.541Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20353,7 +20815,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-24T17:32:39.653Z",
+      "changed_at": "2026-12-24T17:37:47.541Z",
       "in_stock": 147,
       "total": 176,
       "items": [
@@ -23123,7 +23585,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-24T17:32:39.653Z",
+      "changed_at": "2026-12-24T17:37:47.541Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -28380,23 +28842,6 @@
       "product": "Cerakote & Copper Retrakt Limited Releases"
     },
     {
-      "id": "soldout-og-brad-53745484005669-20261218T203046",
-      "type": "sold_out",
-      "maker_slug": "og-brad",
-      "watch_id": "og-brad",
-      "product_name": "GARAGE SALE – 1st Try Cerakote Jr (Mystery)",
-      "product_url": "https://ogbrad.com/products/garage-sale",
-      "detected_at": "2026-12-18T20:30:46.471Z",
-      "price": {
-        "amount": 40,
-        "currency": "USD"
-      },
-      "source_url": "https://ogbrad.com/collections/all?sort_by=created-descending",
-      "product": "GARAGE SALE",
-      "fast": true,
-      "listed_at": "2026-12-18T20:17:18.000Z"
-    },
-    {
       "id": "new-ensso-49365663056180-20261218T201546",
       "type": "new",
       "maker_slug": "ensso",
@@ -28409,7 +28854,8 @@
         "currency": "USD"
       },
       "source_url": "https://www.ensso.com/collections/frontpage",
-      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+      "preorder": true
     },
     {
       "id": "new-ensso-49365663023412-20261218T201546",
@@ -28424,7 +28870,8 @@
         "currency": "USD"
       },
       "source_url": "https://www.ensso.com/collections/frontpage",
-      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+      "preorder": true
     },
     {
       "id": "new-ensso-49365662990644-20261218T201546",
@@ -28439,7 +28886,8 @@
         "currency": "USD"
       },
       "source_url": "https://www.ensso.com/collections/frontpage",
-      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+      "preorder": true
     },
     {
       "id": "new-ensso-49365662957876-20261218T201546",
@@ -28454,7 +28902,8 @@
         "currency": "USD"
       },
       "source_url": "https://www.ensso.com/collections/frontpage",
-      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+      "preorder": true
     },
     {
       "id": "new-ensso-49365662925108-20261218T201546",
@@ -28469,7 +28918,8 @@
         "currency": "USD"
       },
       "source_url": "https://www.ensso.com/collections/frontpage",
-      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+      "preorder": true
     },
     {
       "id": "new-ensso-49365662892340-20261218T201546",
@@ -28484,7 +28934,8 @@
         "currency": "USD"
       },
       "source_url": "https://www.ensso.com/collections/frontpage",
-      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri"
+      "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
+      "preorder": true
     },
     {
       "id": "soldout-northwestknives-42980957126741-20261218T174753",
@@ -31088,21 +31539,6 @@
       },
       "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
       "product": "Satin Olive Bolt Pen"
-    },
-    {
-      "id": "soldout-og-brad-54922762125605-20261215T160042",
-      "type": "sold_out",
-      "maker_slug": "og-brad",
-      "watch_id": "og-brad",
-      "product_name": "BG 2.1 – Machined Finish",
-      "product_url": "https://ogbrad.com/products/bg-2-1",
-      "detected_at": "2026-12-15T16:00:42.646Z",
-      "price": {
-        "amount": 65,
-        "currency": "USD"
-      },
-      "source_url": "https://ogbrad.com/collections/all?sort_by=created-descending",
-      "product": "BG 2.1"
     },
     {
       "id": "soldout-machinewise-45669340839995-20261215T151541",
