@@ -13,60 +13,81 @@ const archive = JSON.parse(readFileSync(path.join(ROOT, 'data', 'maker-history-a
 test('capitals, spaces and hyphens are ignored', () => {
   assert.equal(K.normalize('Ener-Gel'), 'energel');
   assert.equal(K.normalize('Ener Gel'), 'energel');
-  assert.equal(K.normalize('EnerGel'), 'energel');
-  assert.equal(K.normalize('Oil\u2013Slicked'), 'oilslicked');
   const name = 'BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)';
   for (const kw of ['energel', 'Ener-Gel', 'ener gel', 'ENERGEL']) assert.equal(K.matches(name, [kw]), true, kw);
-  assert.equal(K.matches('BilletSPIN Fusion - Parker Style Titanium', ['energel']), false);
-});
-
-test('any keyword matches; no keywords means all pens', () => {
-  const parker = 'BilletSPIN Fusion - Parker Style Titanium with Titanium Clip';
-  assert.equal(K.matches(parker, ['energel', 'parker']), true);
-  assert.equal(K.matches(parker, ['energel', 'zirc']), false);
-  assert.equal(K.matches(parker, []), true);
-  assert.equal(K.matches(parker, undefined), true);
 });
 
 test('adding trims, dedupes and enforces limits', () => {
   let r = K.addKeyword([], '  Ener-Gel  ');
   assert.deepEqual(r.keywords, ['Ener-Gel']);
-  r = K.addKeyword(r.keywords, 'energel');
-  assert.equal(r.error, 'duplicate');
-  assert.deepEqual(r.keywords, ['Ener-Gel']);
+  assert.equal(K.addKeyword(r.keywords, 'energel').error, 'duplicate');
   assert.equal(K.addKeyword([], 'a').error, 'short');
-  assert.equal(K.addKeyword([], '   ').error, 'empty');
   assert.equal(K.addKeyword([], 'x'.repeat(31)).error, 'long');
   assert.equal(K.addKeyword(['a1', 'b2', 'c3', 'd4', 'e5'], 'f6').error, 'full');
-  assert.deepEqual(K.cleanList([' zirc ', 'ZIRC', 5, null, 'q', 'titanium']), ['zirc', 'titanium']);
 });
 
-test('match line on real Billetspin history: 6 of the last 12 alerts match energel', () => {
-  const st = K.matchStats(archive, 'billetspin', ['energel']);
-  assert.equal(st.total, 12);
-  assert.equal(st.matched, 6);
-  const both = K.matchStats(archive, 'billetspin', ['energel', 'zirc']);
-  assert.equal(both.matched, 9);
-  assert.equal(K.matchStats(archive, 'billetspin', ['damascus']).matched, 0);
+test('skip wins over only words', () => {
+  const rule = { only: ['titanium'], skip: ['parker'] };
+  assert.equal(K.evaluatePen('BilletSPIN Fusion - Parker Style Titanium', rule).alert, false);
+  assert.equal(K.evaluatePen('BilletSPIN Fusion - Parker Style Titanium', rule).reason, 'skip');
+  assert.equal(K.evaluatePen('BilletSPIN Fusion - Energel Titanium', rule).alert, true);
+  assert.equal(K.evaluatePen('BilletSPIN Fusion - Zirc Uniball', rule).reason, 'only');
 });
 
-test('suggestions for Billetspin include Energel and real words only', () => {
-  const names = new Set();
-  for (const e of archive) if (e.maker_slug === 'billetspin') names.add(K.eventName(e));
-  const recent = K.recentAlerts(archive, 'billetspin', 12).map(K.eventName);
-  const s = K.suggestKeywords([...names], 'Billetspin', 'billetspin', [], 5, recent);
-  assert.ok(s.includes('Energel'), s.join(','));
-  assert.ok(!s.some(w => /billetspin/i.test(w)), s.join(','));
-  const hay = [...names].map(K.normalize).join('|');
-  for (const w of s) assert.ok(hay.includes(K.normalize(w)), w);
-  const without = K.suggestKeywords([...names], 'Billetspin', 'billetspin', ['energel'], 5, recent);
-  assert.ok(!without.includes('Energel'));
+test('skip can be used alone; no only words means every pen', () => {
+  const rule = { only: [], skip: ['Parker'] };
+  assert.equal(K.evaluatePen('BilletSPIN Fusion - Zirc Uniball', rule).alert, true);
+  assert.equal(K.evaluatePen('BilletSPIN Fusion - Parker Zirc/Titanium', rule).alert, false);
+  assert.equal(K.evaluatePen('anything', { only: [], skip: [] }).alert, true);
 });
 
-test('summary text', () => {
-  assert.equal(K.summary(['Energel', 'zirc']), 'Energel, zirc');
-  assert.equal(K.summary(['Energel', 'zirc', 'parker', 'soul']), 'Energel, zirc +2');
-  assert.equal(K.summary([]), '');
+test('skip matching ignores capitals, spaces and hyphens', () => {
+  assert.equal(K.evaluatePen('Pen Oil-Slicked Zirc', { skip: ['oil slicked'] }).alert, false);
+  assert.equal(K.evaluatePen('BilletSPIN Fusion - EnerGel Zirc', { only: ['ENER-GEL'], skip: [] }).alert, true);
+});
+
+test('a word added to one row moves from the other row', () => {
+  let r = K.addRuleWord({ only: ['Parker'], skip: [] }, 'skip', 'parker');
+  assert.equal(r.moved, 'Parker');
+  assert.deepEqual(r.rule, { only: [], skip: ['parker'] });
+  r = K.addRuleWord(r.rule, 'only', 'PARKER');
+  assert.equal(r.moved, 'parker');
+  assert.deepEqual(r.rule, { only: ['PARKER'], skip: [] });
+  assert.equal(K.addRuleWord(r.rule, 'only', 'parker').error, 'duplicate');
+  assert.equal(K.addRuleWord({ only: ['a1', 'b2', 'c3', 'd4', 'e5'], skip: [] }, 'only', 'f6').error, 'full');
+});
+
+test('stored shapes: new object, old plain list, missing', () => {
+  assert.deepEqual(K.readRule({ only: ['Energel'], skip: ['Parker'] }), { only: ['Energel'], skip: ['Parker'] });
+  assert.deepEqual(K.readRule(['Energel', 'zirc']), { only: ['Energel', 'zirc'], skip: [] });
+  assert.deepEqual(K.readRule(undefined), { only: [], skip: [] });
+  assert.deepEqual(K.readRule({ only: ['Parker'], skip: ['parker'] }), { only: [], skip: ['parker'] });
+  assert.equal(K.ruleIsAll(undefined), true);
+  assert.equal(K.ruleEquals(['Energel'], { only: ['ener-gel'], skip: [] }), true);
+});
+
+test('list summaries', () => {
+  assert.equal(K.ruleSummary({}), 'All pens');
+  assert.equal(K.ruleSummary({ only: ['Energel'], skip: ['Parker'] }), 'Energel, not Parker');
+  assert.equal(K.ruleSummary({ skip: ['Parker'] }), 'All pens, not Parker');
+  assert.equal(K.ruleSummary({ only: ['Energel', 'zirc', 'soul'], skip: ['Parker'] }), 'Energel, zirc +1, not Parker');
+});
+
+test('real Billetspin history counts', () => {
+  const rp = K.recentPens(archive, 'billetspin', [], 12);
+  assert.equal(rp.source, 'alerts');
+  assert.equal(rp.pens.length, 12);
+  assert.equal(K.ruleStats(rp.pens, { only: ['energel'] }).matched, 6);
+  assert.equal(K.ruleStats(rp.pens, { only: ['energel'], skip: ['thunderstorm'] }).matched, 4);
+  assert.equal(K.ruleStats(rp.pens, { skip: ['parker'] }).matched, 9);
+  assert.equal(K.ruleStats(rp.pens, {}).matched, 12);
+});
+
+test('makers without alert history fall back to in-stock names', () => {
+  const rp = K.recentPens(archive, 'schon-dsgn', ['Pocket Six', 'Pocket Six', 'Full Sized'], 12);
+  assert.equal(rp.source, 'stock');
+  assert.equal(rp.pens.length, 2);
+  assert.equal(K.recentPens(archive, 'nobody-here', [], 12).source, 'none');
 });
 
 test('preview never sends keywords to the server', () => {

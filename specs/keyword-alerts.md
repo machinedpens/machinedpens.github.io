@@ -1,88 +1,96 @@
-# Keyword alerts per maker (preview + server plan)
+# Keyword alerts per maker (preview v2 + server plan)
 
-Status: the bell-sheet UI is a local preview on branch `keyword-alerts`. The server side is planned here and not built.
-Nothing in this preview sends keywords to the server (`KW_SEND_TO_SERVER = false` in `push-ui.js`).
+Status: local preview on branch \`keyword-alerts\`. The server side is planned here and not built.
+The preview never sends keywords to the server (\`KW_SEND_TO_SERVER = false\` in \`push-ui.js\`).
 
-## What the preview does
+## Preview v2 (after "Rethink ux" and the request for negative keywords)
 
-- A chosen maker gets one compact row under its name: **All pens** and **Add keywords**. Makers that aren't chosen look exactly as before.
-- **Add keywords** opens a small editor: a text field with **Add** (Enter also adds), up to 5 suggestion chips and a live match line.
-- A word becomes a removable chip. Matching ignores capitals, spaces and hyphens, so `energel` = `Ener-Gel` = `EnerGel`. Any word matches.
-- Limits: 2 to 30 characters, at most 5 keywords per maker. Duplicates (after ignoring capitals, spaces and hyphens), too-short and too-long words get a short note.
-- Live match line, from the public stock history (`data/maker-history-archive.json` plus `data/restocks.json`): "6 of Billetspin's last 12 alerts would match." It also previews the word being typed. If nothing matches: "None of Billetspin's last 12 alerts would match. Check the spelling, or try another word."
-- Suggestions come from that maker's own pen names (in stock now plus history), ranked by how often they appear in the maker's latest alerts. Maker-name words, filler words, numbers and product codes are dropped, as are words that appear in almost every name.
-- Removing the last chip goes back to **All pens**, with the note "No keywords left, so you'll get alerts for all Billetspin pens again."
-- The maker row shows a small summary on the right, e.g. "Energel, zirc" (more than two: "Energel, zirc +2").
-- Keywords are kept on the device in `localStorage` `machinedpens-push-prefs` under `keywords: { slug: [words] }`. Unticking a maker hides its keywords; ticking it again brings them back. Only chosen makers' keywords count.
-- Code: `keyword-match.js` (pure helper, also used by tests), `push-ui.js` (sheet), `restocks.css` (styles).
+### Maker list
+- The list stays simple: no editor, chips or boxes inside it.
+- A ticked maker shows one tappable line under its name, with a chevron: "All pens", "Energel, not Parker",
+  "All pens, not Parker", or "Energel, zirc +1, not Parker" when there are more than two words in a row. Long lines are cut with an ellipsis.
+- The checkbox only ticks or unticks the maker. The line opens that maker's screen.
+- Unticking a maker hides its line but keeps its words on the device; ticking it again brings them back.
+
+### Maker screen
+- Replaces the sheet's content in the same sheet: back arrow, the maker's name as the title, and **Done**.
+- Back arrow, Done, Escape and the phone/browser back button all return to the list. The list keeps its scroll position,
+  its search text and any ticks not yet saved with the main Save. Focus goes to the maker's line in the list.
+- Row **Only alert me for**: chips, "Any pen" when empty, one **+ Add word** button.
+- Row **Skip**: chips shown with a minus sign ("− Parker") and a dashed outline, "Nothing skipped" when empty, one **+ Add word** button.
+- **+ Add word** turns into one text field with Add, Cancel and up to 5 suggestions. Enter or Add adds the word. Only one input is open at a time.
+- Below, **Recent Billetspin pens**: one count line ("You'd get 6 of the last 12") and the maker's latest alerts, newest first.
+  Pens that would alert have a small bell; the others are faded. Skipped pens say why ("Skipped: Parker").
+  The list updates as words are added or removed, and while a word is being typed.
+- Makers with no alert history: "No recent Schon DSGN alerts yet. Showing pens in stock now: you'd get 12 of 12."
+  With neither history nor stock: "No recent … pens to show yet."
+
+### Rules
+- No "only" words: every pen. Any "only" word matches. Skip always wins. Skip can be used alone.
+- Capitals, spaces and hyphens are ignored.
+- Up to 5 words per row, 2 to 30 characters each.
+- The same word can't be in both rows: adding it to one moves it from the other, with a note
+  ("Parker" moved from Skip to Only alert me for.").
+- Words apply to that maker's pens wherever they are sold, including retailers.
+
+### Saving
+- Words are kept on the device as soon as you leave the maker screen, whichever way you leave it
+  (Done, back arrow, Escape, phone back, or closing the sheet). A word typed but not added yet is added too.
+- Nothing is discarded, so no words are lost silently. To undo, remove the word with its ×.
+- The main **Save** still saves which makers are ticked, as before. In the preview the words stay on the device only.
 
 ## Server plan (checked against the current code)
 
 ### Record shape
+Today \`sub:<id>\` = \`{endpoint, keys, makers, retailers, retailerSources?, tier, kver, created, updated, last_test}\`.
 
-Today (`push-worker/src/index.js`, header comment and `/subscribe`):
-`sub:<id>` = `{endpoint, keys, makers, retailers, retailerSources?, tier, kver, created, updated, last_test}`.
+Add:
+\`keywords?: { [slug]: { only: string[], skip: string[] } }\`, e.g. \`{ "billetspin": { "only": ["Energel"], "skip": ["Thunderstorm"] } }\`.
+- Missing field, missing slug, or both lists empty = all pens for that maker.
+- Also read the older plain-list shape \`{ [slug]: string[] }\` (first preview) as \`only\` words, so nothing breaks if any device saved it.
+- Store only cleaned lists: trimmed, deduped, 2..30 chars, max 5 per list, only chosen makers, and no word in both lists (skip wins).
 
-Add one optional field:
-`keywords?: { [makerSlug]: string[] }`, e.g. `{ "billetspin": ["Energel", "zirc"] }`.
-Missing field, empty object, or a maker missing from it = all pens for that maker. Store only non-empty lists, cleaned with the same rules as the helper (trim, dedupe, 2..30 chars, max 5 per maker, only slugs in `makers`).
-
-Indexes (`idx:<maker>`) stay as they are. Keywords live only on the `sub:` record, which `/notify` already reads once per delivery (`readSub`), so filtering adds **no extra KV reads or writes per recipient**.
+Indexes (\`idx:<maker>\`) don't change. Keywords sit on the \`sub:\` record that \`/notify\` already reads once per delivery, so there are **no extra KV operations per recipient**.
 
 ### /subscribe semantics
-
-`/subscribe` rebuilds the record from the request (`newRecord = {...}`), so anything not carried over is lost. Rules:
+\`/subscribe\` rebuilds the record from the request, so fields not carried over are lost.
 
 | Request | Result |
 | --- | --- |
-| no `keywords` field (old cached client, or the daily `backgroundResync`) | keep `existing.keywords`, minus makers no longer chosen |
-| `keywords: {}` (new client, no filters) | clear all keywords |
-| `keywords: { slug: [] }` | clear that maker |
-| `keywords: { slug: [..] }` | replace that maker's list |
-| `keywords` not an object | 400 `invalid keywords` (or ignore; decide before building) |
+| no \`keywords\` field (older clients, daily \`backgroundResync\` from an older page) | keep stored keywords, minus makers no longer chosen |
+| \`keywords: {}\` | clear all |
+| \`keywords: { slug: { only: [], skip: [] } }\` | clear that maker |
+| \`keywords: { slug: { only: [...], skip: [...] } }\` | replace that maker's rule |
+| \`keywords: { slug: [...] }\` (old preview shape) | treat as \`only\` |
 
-The "unchanged" check before writing (`changed: false`) must also compare keywords, otherwise a keywords-only change would be treated as unchanged and not saved.
+The "unchanged" check (\`changed: false\`) must compare keywords too.
 
-Client rules that go with this:
-- The new client always sends `keywords` (the full map for chosen makers, `{}` when there are none), from Save, Turn on, and `backgroundResync`. `backgroundResync` re-saves from stored prefs, so it must include the stored `keywords`.
-- In the preview, `savePrefs` keeps stored `keywords` when a caller doesn't pass them, so Save / Turn off / resync can't wipe them locally. Keep that when wiring the server.
+New client: always sends the full \`keywords\` map ({} when none), from Save, Turn on and \`backgroundResync\`.
+Locally, \`savePrefs\` already keeps stored keywords when a caller doesn't pass them.
 
-### Old cached clients
+### Grouped alerts and per-pen names
+\`tools/notify-push.mjs\` builds one batch per maker and source; its body lists at most 3 names, so matching needs
+\`items: [{ name, variant? }]\` on each batch (all distinct pens, capped). \`validateNotifyBody\` ignores unknown fields, so older Workers accept it.
 
-- Old `push-ui.js` never sends `keywords`, so its saves and daily resyncs leave keywords unchanged.
-- Old clients can't show keywords. If someone set keywords on a new client and later opens an old cached page, the filter still applies on the server. That's acceptable; the service worker doesn't cache assets, so pages pick up new scripts quickly.
-
-### Per-pen names in batches
-
-`tools/notify-push.mjs` groups events by maker and source and builds `title`, `body`, `url`, `tag`, optional `variants`. The body lists at most 3 names ("+N more"), so it can't be used for matching.
-Add `items: [{ name, variant? }]` to each batch (all distinct pens, capped e.g. at 50). `validateNotifyBody` currently ignores unknown fields, so older Workers accept batches with `items`.
-
-Delivery rules in `/notify`, per recipient (record already loaded):
-1. Recipient has no keywords for `batch.maker`: send as today.
-2. Recipient has keywords and the batch has `items`: keep pens whose name matches any keyword.
-   - none match: skip this recipient (count as skipped, not failed).
-   - some match: send a payload naming only the matching pens (title count and body rebuilt from the matching names, same wording rules as notify-push).
-3. Recipient has keywords but the batch has **no** `items` (older notify script, or a batch built elsewhere): **send the full alert**. Never drop an alert because names are missing.
-
-Doing the per-recipient text means building the payload inside the delivery loop; it costs no KV.
+Per recipient in \`/notify\`:
+1. No rule for the maker: send as today.
+2. Rule and \`items\` present: keep pens that pass (any "only" word or no "only" words, and no "skip" word).
+   - None pass: skip this recipient (counted as skipped).
+   - Some pass: send the alert naming only those pens, with the count and wording rebuilt from them.
+3. Rule but **no** \`items\` (older sender): **deliver the full alert**, even when the recipient has skip words. Never drop an alert because names are missing.
 
 ### Autmog fast path
-
-`push-worker/src/fast.js` (`sendFastAlert`) builds one payload per chunk with `buildFastPayload(watch, toAlert)` and sends it to each recipient. For keyword filtering it needs the same per-recipient step: the variant names are available (`variantName(v)`), so filter `toAlert` per recipient, skip if none match, otherwise build the payload from the matching variants.
-Dedup with the regular run (`shouldSkipSubscriber`, `delivered`) needs care: if the fast path skips a recipient because no fast item matched their keywords, the regular batch must still be allowed to deliver a later matching pen. Simplest: record fast delivery per recipient only for items actually sent to them, which is already per variant id (`delivered[vid].ids`).
-If variant names are missing (fast items given as bare ids), send the full alert.
+\`sendFastAlert\` in \`push-worker/src/fast.js\` builds one payload per chunk. Apply the same per-recipient filter using \`variantName(v)\`.
+If variant names are missing, send the full alert. Keep the fast/regular duplicate tracking per recipient and per variant, so a pen skipped by keywords on the fast path doesn't block a later matching pen.
 
 ### Retailer alerts
-
-Retailer batches carry the same maker slug and product names, so the maker's keywords apply to them too, with the same rules. The "retailer drops too" switch is unchanged. Nothing about retailer sources changes.
+Same maker slug and product names, so the maker's only/skip words apply to retailer batches too. The "retailer drops too" switch is unchanged.
 
 ### Tier limits
-
-Unchanged. Keywords don't count toward `maxMakers`; the limit still counts makers only.
+Unchanged; words don't count toward the maker limit.
 
 ### Rollout and rollback (server first)
-
-1. Deploy the Worker that understands `keywords` on `/subscribe` and `items` on `/notify`. With no client sending keywords, behaviour is identical to today.
-2. Deploy `notify-push.mjs` (and the fast path) sending `items`. Still no filtering until someone sets keywords.
-3. Deploy the site with the keyword UI and `KW_SEND_TO_SERVER = true`.
-4. Rollback: roll back the site first, so clients stop sending keywords. Keywords already stored on the server keep filtering until the Worker is rolled back too, or until the stored keywords are cleared. Rolling back the Worker while new clients still send keywords is safe for saving (the unknown field is ignored), but a later save that rebuilds the record drops the stored keywords. Order: site, then Worker.
+1. Deploy the Worker that reads \`keywords\` (both shapes) and \`items\`. Nothing changes while no client sends keywords.
+2. Deploy \`notify-push.mjs\` and the fast path sending per-pen names.
+3. Deploy the site with the maker screen and \`KW_SEND_TO_SERVER = true\`.
+4. Rollback: site first, then Worker. Stored words keep filtering until the Worker is rolled back or the words are cleared.

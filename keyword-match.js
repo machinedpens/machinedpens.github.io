@@ -209,6 +209,127 @@
     return keys.slice(0, max).join(", ") + " +" + (keys.length - max);
   }
 
+
+  // ---------- "Only alert me for" + "Skip" rules (v2) ----------
+  // A maker's rule is { only: [...], skip: [...] }.
+  // - no "only" words: every pen counts
+  // - any "only" word matches
+  // - a pen matching any "skip" word never alerts (skip wins)
+  // Stored shapes accepted: { only, skip } (current), ["word", ...] (first preview = only words), missing = all pens.
+
+  function readRule(value) {
+    var rule = { only: [], skip: [] };
+    if (Array.isArray(value)) {
+      rule.only = cleanList(value);
+    } else if (value && typeof value === "object") {
+      rule.only = cleanList(value.only);
+      rule.skip = cleanList(value.skip);
+      // A word can't be in both rows; skip wins if stored data has it twice.
+      rule.only = rule.only.filter(function (w) {
+        return !rule.skip.some(function (s) { return normalize(s) === normalize(w); });
+      });
+    }
+    return rule;
+  }
+
+  function ruleIsAll(rule) {
+    var r = readRule(rule);
+    return !r.only.length && !r.skip.length;
+  }
+
+  function ruleEquals(a, b) {
+    var x = readRule(a), y = readRule(b);
+    function same(p, q) {
+      if (p.length !== q.length) return false;
+      var pk = p.map(normalize).sort(), qk = q.map(normalize).sort();
+      for (var i = 0; i < pk.length; i++) if (pk[i] !== qk[i]) return false;
+      return true;
+    }
+    return same(x.only, y.only) && same(x.skip, y.skip);
+  }
+
+  function hitWord(name, words) {
+    var n = normalize(name);
+    for (var i = 0; i < words.length; i++) {
+      if (n.indexOf(normalize(words[i])) !== -1) return words[i];
+    }
+    return "";
+  }
+
+  // { alert: bool, reason: "" | "skip" | "only", word }
+  function evaluatePen(name, rule) {
+    var r = readRule(rule);
+    var sk = hitWord(name, r.skip);
+    if (sk) return { alert: false, reason: "skip", word: sk };
+    if (r.only.length && !hitWord(name, r.only)) return { alert: false, reason: "only", word: "" };
+    return { alert: true, reason: "", word: "" };
+  }
+
+  function withoutWord(list, key) {
+    return list.filter(function (w) { return normalize(w) !== key; });
+  }
+
+  // row: "only" | "skip". Returns { rule, error, moved } where moved is the word taken from the other row.
+  function addRuleWord(rule, row, raw) {
+    var r = readRule(rule);
+    var other = row === "skip" ? "only" : "skip";
+    var word = cleanKeyword(raw);
+    var key = normalize(word);
+    if (!key) return { rule: r, error: "empty", moved: "" };
+    if (key.length < MIN_LEN) return { rule: r, error: "short", moved: "" };
+    if (word.length > MAX_LEN) return { rule: r, error: "long", moved: "" };
+    if (r[row].some(function (w) { return normalize(w) === key; })) return { rule: r, error: "duplicate", moved: "" };
+    if (r[row].length >= MAX_KEYWORDS) return { rule: r, error: "full", moved: "" };
+    var moved = "";
+    r[other].forEach(function (w) { if (normalize(w) === key) moved = w; });
+    if (moved) r[other] = withoutWord(r[other], key);
+    r[row] = r[row].concat([word]);
+    return { rule: r, error: "", moved: moved };
+  }
+
+  function removeRuleWord(rule, row, word) {
+    var r = readRule(rule);
+    r[row] = withoutWord(r[row], normalize(word));
+    return r;
+  }
+
+  // List summary: "All pens", "Energel, zirc +1", "All pens, not Parker", "Energel, not Parker".
+  function ruleSummary(rule, max) {
+    var r = readRule(rule);
+    max = max || 2;
+    var parts = [];
+    if (r.only.length) parts.push(summary(r.only, max));
+    else if (r.skip.length) parts.push("All pens");
+    if (r.skip.length) parts.push("not " + summary(r.skip, max));
+    return parts.length ? parts.join(", ") : "All pens";
+  }
+
+  // Recent pens for the maker screen: latest alert events (newest first),
+  // or current in-stock names when the maker has no alert history.
+  function recentPens(events, slug, stockNames, limit) {
+    var recent = recentAlerts(events, slug, limit || RECENT_ALERTS);
+    if (recent.length) {
+      return {
+        source: "alerts",
+        pens: recent.slice().reverse().map(function (e) { return { name: eventName(e), at: e.detected_at || "" }; })
+      };
+    }
+    var seen = {}, pens = [];
+    (stockNames || []).forEach(function (n) {
+      var k = normalize(n);
+      if (!n || seen[k]) return;
+      seen[k] = 1;
+      pens.push({ name: String(n), at: "" });
+    });
+    return { source: pens.length ? "stock" : "none", pens: pens.slice(0, limit || RECENT_ALERTS) };
+  }
+
+  function ruleStats(pens, rule) {
+    var matched = 0;
+    (pens || []).forEach(function (p) { if (evaluatePen(p.name, rule).alert) matched++; });
+    return { matched: matched, total: (pens || []).length };
+  }
+
   var api = {
     MAX_KEYWORDS: MAX_KEYWORDS,
     MIN_LEN: MIN_LEN,
@@ -224,7 +345,16 @@
     eventName: eventName,
     matchStats: matchStats,
     suggestKeywords: suggestKeywords,
-    summary: summary
+    summary: summary,
+    readRule: readRule,
+    ruleIsAll: ruleIsAll,
+    ruleEquals: ruleEquals,
+    evaluatePen: evaluatePen,
+    addRuleWord: addRuleWord,
+    removeRuleWord: removeRuleWord,
+    ruleSummary: ruleSummary,
+    recentPens: recentPens,
+    ruleStats: ruleStats
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.MPKeywordMatch = api;
