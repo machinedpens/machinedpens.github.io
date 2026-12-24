@@ -1715,8 +1715,8 @@
       "baselined_at": "2026-12-15T01:30:27.652Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-18T04:47:38.030Z",
-      "in_stock": 19,
+      "changed_at": "2026-12-24T01:47:37.583Z",
+      "in_stock": 18,
       "total": 199,
       "items": [
         {
@@ -1939,22 +1939,6 @@
           "variants_in_stock": 4,
           "variants_total": 6,
           "qty": 125,
-          "qty_variants": 1,
-          "qty_source": "cart",
-          "qty_at": "2026-12-19T13:47:35.863Z"
-        },
-        {
-          "name": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
-          "url": "https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen",
-          "price": {
-            "amount": 159,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
-          "product_url": "https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen",
-          "variants_in_stock": 1,
-          "variants_total": 1,
-          "qty": 34,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-19T13:47:35.863Z"
@@ -26484,6 +26468,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-tactile-turn-p:14632996209008-20261224T014527",
+      "type": "sold_out",
+      "maker_slug": "tactile-turn",
+      "watch_id": "tactile-turn",
+      "product_name": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
+      "product_url": "https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen",
+      "detected_at": "2026-12-24T01:45:27.686Z",
+      "price": {
+        "amount": 159,
+        "currency": "USD"
+      },
+      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "product": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen"
+    },
     {
       "id": "soldout-magnus-pens-71969931165949-20261224T013043",
       "type": "sold_out",
