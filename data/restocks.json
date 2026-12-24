@@ -1408,7 +1408,7 @@
           },
           "product": "Titanium bolt pens",
           "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 1
         },
         {
@@ -14674,7 +14674,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-24T15:48:05.470Z",
+      "changed_at": "2026-12-24T16:02:59.313Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15561,7 +15561,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-24T15:48:05.470Z",
+      "changed_at": "2026-12-24T16:02:59.313Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16329,7 +16329,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-24T15:48:05.470Z",
+      "changed_at": "2026-12-24T16:02:59.313Z",
       "in_stock": 73,
       "total": 310,
       "items": [
@@ -17292,8 +17292,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-24T15:48:05.470Z",
-      "in_stock": 250,
+      "changed_at": "2026-12-24T16:02:59.313Z",
+      "in_stock": 249,
       "total": 522,
       "items": [
         {
@@ -18359,19 +18359,6 @@
           },
           "product": "Maverick Customs FU Pen - Christmas Cerakote #8",
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-christmas-cerakote-8",
-          "maker": "maverick-customs",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Maverick Customs FU Pen - Custom Cerakote #15",
-          "url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-15",
-          "price": {
-            "amount": 100,
-            "currency": "USD"
-          },
-          "product": "Maverick Customs FU Pen - Custom Cerakote #15",
-          "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-15",
           "maker": "maverick-customs",
           "qty": 1,
           "qty_variants": 1
@@ -20330,7 +20317,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-24T15:48:05.470Z",
+      "changed_at": "2026-12-24T16:02:59.313Z",
       "in_stock": 147,
       "total": 176,
       "items": [
@@ -23100,7 +23087,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-24T15:48:05.470Z",
+      "changed_at": "2026-12-24T16:02:59.313Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -24804,6 +24791,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-dlttrading-170229-20261224T160203",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "maverick-customs",
+      "watch_id": "dlttrading",
+      "product_name": "Maverick Customs FU Pen - Custom Cerakote #15",
+      "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-custom-cerakote-15",
+      "detected_at": "2026-12-24T16:02:03.647Z",
+      "price": {
+        "amount": 100,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Maverick Customs FU Pen - Custom Cerakote #15"
+    },
     {
       "id": "soldout-arizona-custom-knives-1120445-20261224T154705",
       "type": "sold_out",
@@ -34483,20 +34486,6 @@
         "currency": "USD"
       },
       "source_url": "https://www.billetspin.com/fusion"
-    },
-    {
-      "id": "soldout-focusworks-sideswipe-68566693937284-20261210T155144",
-      "type": "sold_out",
-      "maker_slug": "focusworks",
-      "watch_id": "focusworks-sideswipe",
-      "product_name": "Sideswipe Gen 2 EDC Pen Short Dragonskin- Titanium – Ultem / Stonewashed / Cone Parker",
-      "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shortdragon-titanium-drop",
-      "detected_at": "2026-12-10T15:51:44.737Z",
-      "price": {
-        "amount": 205,
-        "currency": "USD"
-      },
-      "source_url": "https://focusworksedc.com/collections/sideswipe"
     }
   ]
 }
