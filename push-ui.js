@@ -1844,6 +1844,8 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
           var body = sheet.querySelector(".alerts-body");
           if (body) decideAndRender(statusP, body);
         }
+        kwSyncFailed = false;
+        showKeywordSyncState();
         statusP.textContent = "Saved.";
         mpTrack("push-save/" + selectedMakers.length, "Alert picks saved");
       })

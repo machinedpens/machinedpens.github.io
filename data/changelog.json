@@ -7,6 +7,11 @@
       "date": "2026-12-24",
       "entries": [
         {
+          "title": "Choose which pens alert you.",
+          "text": "In Stock Watch alerts, tap a maker you follow to choose words. With \"Only alert me for\", you hear about pens whose names include those words. With \"Skip\", pens whose names include those words won't alert you. Leave both empty to keep getting alerts for all of that maker's pens.",
+          "tag": "Stock Watch"
+        },
+        {
           "title": "Smarter search on Stock Watch.",
           "text": "The Stock Watch search now forgives typos, so \"titanum\" still finds titanium pens. As you type, it suggests makers and pens to tap. You can also search by price, like \"titanium under 200\".",
           "tag": "Stock Watch"
