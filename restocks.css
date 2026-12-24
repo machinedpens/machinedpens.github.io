@@ -364,7 +364,7 @@ html.alerts-open { overflow: hidden; }
 /* Narrow phones: drop the word "Checked" (kept for screen readers), then the time itself if still too tight. */
 .sw-c-checked .sw-checked-word { }
 .sw-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 380px) {
+@media (max-width: 480px) {
   .sw-c-checked .sw-checked-word { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .sw-c-row .sw-c-back { margin-right: 4px; }
   .sw-c-title { font-size: 16px; }
