@@ -5597,21 +5597,10 @@
       "baselined_at": "2026-12-12T03:56:41.867Z",
       "short": "AUT",
       "short_label": "AUT",
-      "changed_at": "2026-12-24T22:02:55.612Z",
-      "in_stock": 1,
+      "changed_at": "2026-12-24T22:17:31.509Z",
+      "in_stock": 0,
       "total": 150,
-      "items": [
-        {
-          "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
-          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-ohto-pg-m05np-needlepoint-refill",
-          "price": {
-            "amount": 219,
-            "currency": "CAD"
-          },
-          "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
-          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-ohto-pg-m05np-needlepoint-refill"
-        }
-      ]
+      "items": []
     },
     "tuff-writer": {
       "label": "Tuff Writer",
@@ -9706,7 +9695,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-24T21:17:56.279Z",
+      "changed_at": "2026-12-24T22:17:31.509Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9742,7 +9731,7 @@
           "name": "Mechanical Pen - Black Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
           "price": {
-            "amount": 372,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Black Steel",
@@ -9770,7 +9759,7 @@
           "name": "Mechanical Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "price": {
-            "amount": 372,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -9798,7 +9787,7 @@
           "name": "Mechanical Pen - Titanium",
           "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
           "price": {
-            "amount": 372,
+            "amount": 371,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Titanium",
@@ -15096,7 +15085,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-24T22:02:55.612Z",
+      "changed_at": "2026-12-24T22:17:31.509Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15983,7 +15972,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-24T22:02:55.612Z",
+      "changed_at": "2026-12-24T22:17:31.509Z",
       "in_stock": 59,
       "total": 180,
       "items": [
@@ -16764,7 +16753,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-24T22:02:55.612Z",
+      "changed_at": "2026-12-24T22:17:31.509Z",
       "in_stock": 73,
       "total": 310,
       "items": [
@@ -17727,7 +17716,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-24T22:02:55.612Z",
+      "changed_at": "2026-12-24T22:17:31.509Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20752,7 +20741,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-24T22:02:55.612Z",
+      "changed_at": "2026-12-24T22:17:31.509Z",
       "in_stock": 147,
       "total": 176,
       "items": [
@@ -22927,8 +22916,8 @@
       "baselined_at": "2026-12-13T04:42:28.700Z",
       "short": "PEN",
       "short_label": "PEN",
-      "changed_at": "2026-12-24T19:35:03.497Z",
-      "in_stock": 34,
+      "changed_at": "2026-12-24T22:17:31.509Z",
+      "in_stock": 33,
       "total": 179,
       "items": [
         {
@@ -22973,21 +22962,6 @@
           },
           "product": "Big Idea Design EDC Click Ballpoint Pen",
           "product_url": "https://www.penchetta.com/products/big-idea-design-edc-click-ballpoint-pen",
-          "maker": "big-idea-design",
-          "qty": 1,
-          "qty_variants": 1,
-          "qty_source": "cart",
-          "qty_at": "2026-12-19T12:53:37.234Z"
-        },
-        {
-          "name": "Big Idea Design EDC Slim Click Ballpoint Pen – Copper",
-          "url": "https://www.penchetta.com/products/big-idea-design-edc-slim-click-ballpoint-pen",
-          "price": {
-            "amount": 99.99,
-            "currency": "USD"
-          },
-          "product": "Big Idea Design EDC Slim Click Ballpoint Pen",
-          "product_url": "https://www.penchetta.com/products/big-idea-design-edc-slim-click-ballpoint-pen",
           "maker": "big-idea-design",
           "qty": 1,
           "qty_variants": 1,
@@ -23507,7 +23481,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-24T22:02:55.612Z",
+      "changed_at": "2026-12-24T22:17:31.509Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -25211,6 +25185,39 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-penchetta-52443275788577-20261224T221710",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "big-idea-design",
+      "watch_id": "penchetta",
+      "product_name": "Big Idea Design EDC Slim Click Ballpoint Pen – Copper",
+      "product_url": "https://www.penchetta.com/products/big-idea-design-edc-slim-click-ballpoint-pen",
+      "detected_at": "2026-12-24T22:17:10.096Z",
+      "price": {
+        "amount": 99.99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.penchetta.com/collections/writing-all",
+      "product": "Big Idea Design EDC Slim Click Ballpoint Pen"
+    },
+    {
+      "id": "soldout-autmog-68584882831547-20261224T221537",
+      "type": "sold_out",
+      "maker_slug": "autmog",
+      "watch_id": "autmog",
+      "product_name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
+      "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-ohto-pg-m05np-needlepoint-refill",
+      "detected_at": "2026-12-24T22:15:37.131Z",
+      "price": {
+        "amount": 219,
+        "currency": "CAD"
+      },
+      "source_url": "https://www.autmog.com/collections/currently-available",
+      "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
+      "in_stock_since": "2026-12-24T22:00:44.690Z",
+      "sold_out_in_ms": 892441
+    },
     {
       "id": "restock-autmog-68584882831547-20261224T220044",
       "type": "restock",

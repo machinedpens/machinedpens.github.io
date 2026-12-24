@@ -14997,6 +14997,37 @@
     "amount": 219,
     "currency": "CAD"
    }
+  },
+  {
+   "id": "soldout-autmog-68584882831547-20261224T221537",
+   "type": "sold_out",
+   "maker_slug": "autmog",
+   "watch_id": "autmog",
+   "product_name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
+   "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - OHTO PG-M05NP NeedlePoint Refill",
+   "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-ohto-pg-m05np-needlepoint-refill",
+   "detected_at": "2026-12-24T22:15:37.131Z",
+   "price": {
+    "amount": 219,
+    "currency": "CAD"
+   },
+   "in_stock_since": "2026-12-24T22:00:44.690Z",
+   "sold_out_in_ms": 892441
+  },
+  {
+   "id": "soldout-penchetta-52443275788577-20261224T221710",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "big-idea-design",
+   "watch_id": "penchetta",
+   "product_name": "Big Idea Design EDC Slim Click Ballpoint Pen – Copper",
+   "product": "Big Idea Design EDC Slim Click Ballpoint Pen",
+   "product_url": "https://www.penchetta.com/products/big-idea-design-edc-slim-click-ballpoint-pen",
+   "detected_at": "2026-12-24T22:17:10.096Z",
+   "price": {
+    "amount": 99.99,
+    "currency": "USD"
+   }
   }
  ]
 }
