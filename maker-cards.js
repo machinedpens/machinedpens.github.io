@@ -1,8 +1,12 @@
-/* Maker page cards mock-up: pen links (#pen-<id>) and the share/copy-link button on each card. */
+/* Maker page cards: pen links (#pen-<id>) and the share/copy-link button on each card.
+   Links resolve through the page's link map, so older links (product-address links, variant ids)
+   land on exactly one card. */
 (function () {
   var root = document.querySelector('[data-maker-cards]');
   if (!root) return;
   var msg = document.getElementById('mp-linkmsg');
+  var map = {};
+  try { var el = document.getElementById('mp-linkmap'); if (el) map = JSON.parse(el.textContent) || {}; } catch (e) { map = {}; }
 
   function openAncestors(el) {
     var d = el.parentElement ? el.parentElement.closest('details') : null;
@@ -14,44 +18,52 @@
     return h.indexOf('pen-') === 0 ? h.slice(4) : null;
   }
   function clearTargets() {
-    root.querySelectorAll('.mp-target').forEach(function (el) { el.classList.remove('mp-target'); });
+    var t = root.querySelectorAll('.mp-target');
+    for (var i = 0; i < t.length; i++) t[i].classList.remove('mp-target');
   }
-  function showMessage(text) {
-    if (!msg) return;
-    msg.textContent = text;
-    msg.hidden = false;
+  function cardsFor(key) {
+    var out = [], all = root.querySelectorAll('.mp-card');
+    for (var i = 0; i < all.length; i++) if (all[i].getAttribute('data-key') === key) out.push(all[i]);
+    return out;
   }
-  function hideMessage() { if (msg) msg.hidden = true; }
-
+  function resolve(pen) {
+    if (Object.prototype.hasOwnProperty.call(map, pen)) return map[pen];
+    // Mock-up links used the bare product-address id; newer links prefix it with p-.
+    if (Object.prototype.hasOwnProperty.call(map, 'p-' + pen)) return map['p-' + pen];
+    if (cardsFor(pen).length) return pen;
+    return null;
+  }
   function land() {
     var pen = penFromHash();
     clearTargets();
-    if (pen == null) { hideMessage(); return; }
-    var sel = '[data-pen="' + pen.replace(/["\\]/g, '') + '"]';
-    var cards = root.querySelectorAll(sel);
+    if (pen == null) { if (msg) msg.hidden = true; return; }
+    var key = resolve(pen);
+    var cards = key ? cardsFor(key) : [];
     if (!cards.length) {
-      showMessage("That pen link doesn't match any pen on this page. It may be from another maker, or the link may be incomplete. All of this maker's pens are listed below.");
+      if (msg) {
+        msg.textContent = "That pen link doesn't match any pen on this page. It may be from another maker, or the link may be incomplete. All of this maker's pens are listed below.";
+        msg.hidden = false;
+      }
       root.scrollIntoView({ block: 'start' });
       return;
     }
-    hideMessage();
-    // Prefer the in-stock card when the pen is in stock again; otherwise the newest sold-out card carries the id.
-    var target = root.querySelector('[id="pen-' + pen.replace(/["\\]/g, '') + '"]') || cards[0];
+    if (msg) msg.hidden = true;
+    // One card only: an in-stock card if the pen is in stock, otherwise its history card.
+    var target = cards[0];
+    for (var i = 0; i < cards.length; i++) if (cards[i].classList.contains('pen-card--in') && !cards[i].closest('.mp-history') && !(cards[i].parentElement && cards[i].parentElement.closest('.mp-more--out'))) { target = cards[i]; break; }
     openAncestors(target);
-    cards.forEach(function (c) { c.classList.add('mp-target'); });
+    target.classList.add('mp-target');
     requestAnimationFrame(function () { target.scrollIntoView({ block: 'center' }); });
   }
 
-  function penUrl(pen) {
-    return location.origin + location.pathname + '#pen-' + pen;
-  }
+  function penUrl(key) { return location.origin + location.pathname + '#pen-' + key; }
   var toastTimer = null;
   function toast(text) {
     var t = document.querySelector('.mp-toast');
     if (!t) { t = document.createElement('div'); t.className = 'mp-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
     t.textContent = text;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.remove(); }, 2200);
+    toastTimer = setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 2200);
   }
   function copy(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
@@ -69,11 +81,8 @@
     var btn = ev.target.closest ? ev.target.closest('.mp-share') : null;
     if (!btn) return;
     ev.preventDefault();
-    var pen = btn.getAttribute('data-pen');
-    var url = penUrl(pen);
-    var cardEl = btn.closest('.pen-card');
-    var nameEl = cardEl && cardEl.querySelector('.pen-card-name');
-    var title = nameEl ? nameEl.textContent : document.title;
+    var url = penUrl(btn.getAttribute('data-key'));
+    var title = btn.getAttribute('data-title') || document.title;
     var done = function () { btn.classList.add('mp-copied'); setTimeout(function () { btn.classList.remove('mp-copied'); }, 1800); toast('Link copied'); };
     if (navigator.share) {
       navigator.share({ title: title, url: url }).catch(function (err) {

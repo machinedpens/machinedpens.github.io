@@ -271,6 +271,8 @@
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
 <link rel="stylesheet" href="/restocks.css?v=20261224d">
+<link rel="stylesheet" href="/pen-card.css?v=20261218c">
+<link rel="stylesheet" href="/maker-cards.css?v=20261224a">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -332,15 +334,19 @@
 
     
     
-    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+    <section class="maker-section maker-restocks mp-cards-page" aria-labelledby="restocks-h" data-maker-cards="og-brad">
       <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
-      <p class="maker-stock-label">Recent (3 days)</p>
-      <div id="maker-stock-recent" data-maker="og-brad"><p class="restocks-empty">Checking recent changes…</p></div>
-      <details class="maker-stock-details">
-        <summary>In stock now (0)</summary>
+      <div class="mp-linkmsg" id="mp-linkmsg" role="status" hidden></div>
+      <p class="maker-stock-label mp-label">In stock now (0)</p>
       <p class="maker-empty">Nothing in stock right now.</p>
-      </details>
+      <p class="maker-stock-label mp-label" id="sold-out-history">Sold-out history (2 pens)</p>
+      <p class="mp-note">Sold-outs seen since tracking began on Dec 11, 2026.</p>
+      <ul class="pen-cards mp-cards mp-history">
+<li class="pen-card pen-card--out mp-card" data-key="v-53745484005669"><div class="pen-card-main"><a class="pen-card-name" href="https://ogbrad.com/products/garage-sale" rel="noopener">GARAGE SALE – 1st Try Cerakote Jr (Mystery)</a><div class="pen-card-meta"><time datetime="2026-12-18T20:30:46.471Z">Dec 18, 3:30 PM</time></div></div><div class="pen-card-side"><span class="pen-card-price">$40</span><button type="button" class="mp-share" data-key="v-53745484005669" data-title="GARAGE SALE – 1st Try Cerakote Jr (Mystery)" aria-label="Share link to GARAGE SALE – 1st Try Cerakote Jr (Mystery)" title="Share link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 1 0-5.66-5.66l-1 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 1 0 5.66 5.66l1-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></li>
+<li class="pen-card pen-card--out mp-card" data-key="v-54922762125605"><div class="pen-card-main"><a class="pen-card-name" href="https://ogbrad.com/products/bg-2-1" rel="noopener">BG 2.1 – Machined Finish</a><div class="pen-card-meta"><time datetime="2026-12-15T16:00:42.646Z">Dec 15, 11:00 AM</time></div></div><div class="pen-card-side"><span class="pen-card-price">$65</span><button type="button" class="mp-share" data-key="v-54922762125605" data-title="BG 2.1 – Machined Finish" aria-label="Share link to BG 2.1 – Machined Finish" title="Share link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 1 0-5.66-5.66l-1 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 1 0 5.66 5.66l1-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></li>
+      </ul>
       <p class="maker-dr-link"><a href="/stock-watch/#og-brad">See all stock activity →</a></p>
+      <script type="application/json" id="mp-linkmap">{"v-53745484005669":"v-53745484005669","v-54922762125605":"v-54922762125605","products-garage-sale":"v-53745484005669","products-bg-2-1":"v-54922762125605"}</script>
     </section>
 
     <section class="maker-section" aria-labelledby="about-h">
@@ -365,6 +371,7 @@
   </footer>
   
   <script src="/restocks.js?v=20261224d" defer></script>
+  <script src="/maker-cards.js?v=20261224a" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
   <script>
     (function () {

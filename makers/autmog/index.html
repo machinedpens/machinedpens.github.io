@@ -271,6 +271,8 @@
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
 <link rel="stylesheet" href="/restocks.css?v=20261224d">
+<link rel="stylesheet" href="/pen-card.css?v=20261218c">
+<link rel="stylesheet" href="/maker-cards.css?v=20261224a">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -332,15 +334,18 @@
 
     
     
-    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+    <section class="maker-section maker-restocks mp-cards-page" aria-labelledby="restocks-h" data-maker-cards="autmog">
       <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
-      <p class="maker-stock-label">Recent (3 days)</p>
-      <div id="maker-stock-recent" data-maker="autmog"><p class="restocks-empty">Checking recent changes…</p></div>
-      <details class="maker-stock-details">
-        <summary>In stock now (0)</summary>
+      <div class="mp-linkmsg" id="mp-linkmsg" role="status" hidden></div>
+      <p class="maker-stock-label mp-label">In stock now (0)</p>
       <p class="maker-empty">Nothing in stock right now.</p>
-      </details>
+      <p class="maker-stock-label mp-label" id="sold-out-history">Sold-out history (1 pen)</p>
+      <p class="mp-note">Sold-outs seen since tracking began on Dec 11, 2026.</p>
+      <ul class="pen-cards mp-cards mp-history">
+<li class="pen-card pen-card--out mp-card" data-key="v-68865339392187"><div class="pen-card-main"><a class="pen-card-name" href="https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5" rel="noopener">38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5</a><div class="pen-card-meta"><time datetime="2026-12-20T08:15:40.915Z">Dec 20, 3:15 AM</time> · <span class="pen-card-dur">Sold out in 30m</span></div><details class="mp-earlier"><summary>Earlier: 3 changes</summary><ul><li>Back in stock <time datetime="2026-12-20T07:45:39.115Z">Dec 20, 2:45 AM</time></li><li>Sold out <time datetime="2026-12-20T07:30:43.203Z">Dec 20, 2:30 AM</time> · sold out in 56m</li><li>New <time datetime="2026-12-20T06:45:39.123Z">Dec 20, 1:45 AM</time></li></ul></details></div><div class="pen-card-side"><span class="pen-card-price">CA$221</span><button type="button" class="mp-share" data-key="v-68865339392187" data-title="38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5" aria-label="Share link to 38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5" title="Share link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 1 0-5.66-5.66l-1 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 1 0 5.66 5.66l1-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></li>
+      </ul>
       <p class="maker-dr-link"><a href="/stock-watch/#autmog">See all stock activity →</a></p>
+      <script type="application/json" id="mp-linkmap">{"v-68865339392187":"v-68865339392187","products-38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5":"v-68865339392187"}</script>
     </section>
 
     <section class="maker-section" aria-labelledby="about-h">
@@ -365,6 +370,7 @@
   </footer>
   
   <script src="/restocks.js?v=20261224d" defer></script>
+  <script src="/maker-cards.js?v=20261224a" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
   <script>
     (function () {
