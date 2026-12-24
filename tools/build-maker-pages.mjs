@@ -25,7 +25,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpens.github.io";
 const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
-const STOCK_ASSET_V = "20261224b";
+const STOCK_ASSET_V = "20261224d";
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
@@ -525,6 +525,19 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
   // Attach qtyHistory to each snapshot for the renderer
   for (const snap of stockSnapshots) {
     snap.qtyHistory = QTY_HISTORY[snap.watch_id] || {};
+  }
+
+  // Item-level preorder: split a shop's preorder items into their own "On preorder" block.
+  const isPreorderItem = (it) => it && (it.preorder === true || /\bpre[\s-]?orders?\b/i.test(String(it.name || "")));
+  for (let i = 0; i < stockSnapshots.length; i++) {
+    const snap = stockSnapshots[i];
+    if (snap.stock_label === "preorder" || !Array.isArray(snap.items)) continue;
+    const pre = snap.items.filter(isPreorderItem);
+    if (!pre.length) continue;
+    snap.items = snap.items.filter((it) => !isPreorderItem(it));
+    snap.in_stock = snap.items.length;
+    stockSnapshots.splice(i + 1, 0, { ...snap, items: pre, in_stock: pre.length, stock_label: "preorder" });
+    i++;
   }
 
   const loc = locationLine(m);

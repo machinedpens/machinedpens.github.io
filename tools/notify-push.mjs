@@ -249,23 +249,27 @@ async function main() {
       }
     }
 
+    // Preorder wording when every pen in the batch is an item-level preorder.
+    const allPreorder = events.length > 0 && events.every(ev => ev.preorder === true || /\bpre[\s-]?orders?\b/i.test(String(ev.product_name || '')));
+    const stockWord = allPreorder ? 'on preorder' : 'in stock';
+    const backWord = allPreorder ? 'back on preorder' : 'back in stock';
     // Title
     let title;
     let body;
     if (n < 1) {
-      title = `${makerName}: pens in stock`;
+      title = `${makerName}: pens ${stockWord}`;
       body = 'In stock';
     } else if (n === 1) {
-      title = newCount ? `${makerName}: new pen in stock` : `${makerName}: back in stock`;
+      title = newCount ? `${makerName}: new pen ${stockWord}` : `${makerName}: ${backWord}`;
       const [productName, data] = distinctProducts[0];
       const priceStr = formatPrice(data.price);
       body = priceStr ? `${productName} · ${priceStr}` : productName;
     } else if (newCount === n) {
-      title = `${makerName}: ${n} new pens in stock`;
+      title = `${makerName}: ${n} new pens ${stockWord}`;
     } else if (restockCount === n) {
-      title = `${makerName}: ${n} pens back in stock`;
+      title = `${makerName}: ${n} pens ${backWord}`;
     } else {
-      title = `${makerName}: ${n} pens in stock`;
+      title = `${makerName}: ${n} pens ${stockWord}`;
     }
     title += where;
 

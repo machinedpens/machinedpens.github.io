@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-24",
   "drops": [
     {
       "id": "drop-modern-fuel-zr-side-click",
@@ -7,14 +7,22 @@
       "product_name": "Zirconium Side-Click Pen",
       "drop_type": "preorder",
       "status": "confirmed",
-      "lifecycle": "upcoming",
+      "lifecycle": "past",
       "starts_at": "2026-11-28T12:00:00-06:00",
       "ends_at": "2026-12-06T23:59:00-06:00",
       "timezone": "America/Chicago",
       "date_text": "closes Sunday night, Dec 6",
       "prices": [
-        { "amount": 399, "currency": "USD", "label": "with clip" },
-        { "amount": 369, "currency": "USD", "label": "without clip" }
+        {
+          "amount": 399,
+          "currency": "USD",
+          "label": "with clip"
+        },
+        {
+          "amount": 369,
+          "currency": "USD",
+          "label": "without clip"
+        }
       ],
       "price_note": "Regular $499. Step-nose EnerGel cone +$10, hand polish +$100. First 20 pens ship by Dec 4, the rest by Dec 30, in order received.",
       "source_url": "https://www.reddit.com/r/machinedpens/comments/1y79vza/small_business_saturday_five_small_drops/",
@@ -29,14 +37,22 @@
       "product_name": "Spoke Bolt (Parker-style, Pilot Precise/G2 and EnerGel versions)",
       "drop_type": "release",
       "status": "confirmed",
-      "lifecycle": "upcoming",
+      "lifecycle": "past",
       "starts_at": "2026-12-02T12:00:00-05:00",
       "ends_at": null,
       "timezone": "America/New_York",
       "date_text": "Maker: \"drops tomorrow (12/2) at noon\" (ET). Earlier first drop Fri 2026-11-27 noon ET.",
       "prices": [
-        { "amount": 79, "currency": "USD", "label": "Parker-style" },
-        { "amount": 85, "currency": "USD", "label": "EnerGel / Pilot Precise" }
+        {
+          "amount": 79,
+          "currency": "USD",
+          "label": "Parker-style"
+        },
+        {
+          "amount": 85,
+          "currency": "USD",
+          "label": "EnerGel / Pilot Precise"
+        }
       ],
       "price_note": "Prices from the shop variants (Parker $79, EnerGel/Pilot $85).",
       "source_url": "https://www.instagram.com/p/DgaTUU9N2X5/",
@@ -51,13 +67,17 @@
       "product_name": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen (restock)",
       "drop_type": "restock",
       "status": "confirmed",
-      "lifecycle": "upcoming",
+      "lifecycle": "past",
       "starts_at": "2026-12-01T12:00:00-05:00",
       "ends_at": null,
       "timezone": "America/New_York",
       "date_text": "Restocked Dec 1 (post time only; no clock time stated)",
       "prices": [
-        { "amount": 159, "currency": "USD", "label": null }
+        {
+          "amount": 159,
+          "currency": "USD",
+          "label": null
+        }
       ],
       "price_note": "Shop price $159 for the matching listing (inferred match; a separate Carryology Blaze Orange pen at $229 is sold out).",
       "source_url": "https://www.instagram.com/p/Dgam9euEYF2/",
@@ -72,7 +92,7 @@
       "product_name": "Seigaiha Grip limited run (stainless steel and titanium) + new Entropic pens",
       "drop_type": "release",
       "status": "unconfirmed",
-      "lifecycle": "upcoming",
+      "lifecycle": "past",
       "starts_at": "2026-12-02T12:00:00-05:00",
       "ends_at": null,
       "timezone": "America/New_York",
@@ -91,14 +111,22 @@
       "product_name": "Classic Pen",
       "drop_type": "preorder",
       "status": "confirmed",
-      "lifecycle": "upcoming",
+      "lifecycle": "past",
       "starts_at": "2026-11-04T12:00:00+00:00",
       "ends_at": null,
       "timezone": "Europe/London",
       "date_text": "No dates given. IG Nov 4: \"PRE ORDER NOW ... SHIPPING SOON\"",
       "prices": [
-        { "amount": 199.75, "currency": null, "label": "Classic Pen Titanium (low variant)" },
-        { "amount": 165.75, "currency": null, "label": "Classic Pen Brass/Steel (low variant)" }
+        {
+          "amount": 199.75,
+          "currency": null,
+          "label": "Classic Pen Titanium (low variant)"
+        },
+        {
+          "amount": 165.75,
+          "currency": null,
+          "label": "Classic Pen Brass/Steel (low variant)"
+        }
       ],
       "price_note": "Shop gives numbers only, currency not shown in the data (UK store; do NOT assume USD) - hence currency null.",
       "source_url": "https://www.instagram.com/p/DfUxYTcu3Ml/",
@@ -113,7 +141,7 @@
       "product_name": "Jet Fuel finish limited run (fountain pen, mechanical pen, pencil)",
       "drop_type": "release",
       "status": "confirmed",
-      "lifecycle": "upcoming",
+      "lifecycle": "past",
       "starts_at": "2026-11-23T12:00:00+00:00",
       "ends_at": null,
       "timezone": "Europe/London",
@@ -132,7 +160,7 @@
       "product_name": "Distressed Zirc Fusions",
       "drop_type": "release",
       "status": "confirmed",
-      "lifecycle": "upcoming",
+      "lifecycle": "past",
       "starts_at": "2026-12-09T12:00:00-06:00",
       "ends_at": null,
       "timezone": "America/Chicago",

@@ -623,11 +623,13 @@
           qtyMissing: false,
           qtyVariants: 0,
           qtySource: null,
-          qtyAt: null
+          qtyAt: null,
+          preorder: false
         };
         groups.push(seen[key]);
       }
       var g = seen[key];
+      if (itemPreorder(item)) g.preorder = true;
       g.count++;
       var amt = item.price && item.price.amount;
       if (typeof amt === 'number' && amt > 0) {
@@ -939,7 +941,7 @@
         else if (g._src === 'retail') swDeckCounts.retailers++;
         if (typeof g.qty === 'number' && g.qtyMissing !== true && g.qty <= 2) swDeckCounts.low++;
         var w = g._watch;
-        if (w && isPreorder(w, stockNow[w.id])) swDeckCounts.preorder++;
+        if (groupIsPreorder(g, w, w ? stockNow[w.id] : null)) swDeckCounts.preorder++;
       });
 
       // Apply stock filter
@@ -951,7 +953,7 @@
           case 'low': return typeof g.qty === 'number' && g.qtyMissing !== true && g.qty <= 2;
           case 'preorder': {
             var w = g._watch;
-            return w && isPreorder(w, stockNow[w.id]);
+            return groupIsPreorder(g, w, w ? stockNow[w.id] : null);
           }
           default: return true;
         }
@@ -1015,7 +1017,7 @@
 
       var leadWatch = lead._watch;
       var leadSnap = leadWatch ? stockNow[leadWatch.id] : null;
-      var preorder = isPreorder(leadWatch, leadSnap);
+      var preorder = groupIsPreorder(lead, leadWatch, leadSnap);
       var hideQty = leadWatch && (leadWatch.hide_qty === true || (leadSnap && leadSnap.hide_qty === true));
       var leadAtHtml = '';
       if (lead._src === 'retail' && leadWatch) {
@@ -1138,7 +1140,7 @@
 
           var PC = (typeof PenCard !== 'undefined') ? PenCard : require('./pen-card.js');
           var price = groupPriceText(g);
-          var gPreorder = gw && isPreorder(gw, stockNow[gw.id]);
+          var gPreorder = groupIsPreorder(g, gw, gw ? stockNow[gw.id] : null);
           var pillHtml = '<span class="sw-tag sw-tag-back">' + escapeHtml(gPreorder ? 'Preorder' : 'In stock') + '</span>';
 
           html += PC.html({
@@ -1183,7 +1185,7 @@
             var it = o.it;
             var gw = o.w;
             var gSnap = stockNow[gw.id] || null;
-            var gPreorder = isPreorder(gw, gSnap);
+            var gPreorder = isPreorder(gw, gSnap) || itemPreorder(it);
             var gHideQty = gw.hide_qty === true || (gSnap && gSnap.hide_qty === true);
             var optName = trpcVariantName(it);
             var amt = it.price && typeof it.price.amount === 'number' && it.price.amount > 0 ? it.price.amount : null;
@@ -1501,6 +1503,15 @@
     }
   }
 
+  // Item-level preorder: the checker marks items whose title says preorder ("PREORDER - ...").
+  function itemPreorder(it) {
+    return !!(it && (it.preorder === true || /\bpre[\s-]?orders?\b/i.test(String(it.name || ''))));
+  }
+  function groupIsPreorder(g, w, snap) {
+    return isPreorder(w, snap) || !!(g && g.preorder);
+  }
+  // Old watch ids folded into one watch (merged_from in restocks.json), so old links still land.
+  var WATCH_ID_ALIASES = { 'oz-long-john': 'oz-machine-company', 'oz-little-john': 'oz-machine-company' };
   function isPreorder(w, snap) {
     return (w && w.stock_label === 'preorder') || (snap && snap.stock_label === 'preorder');
   }
@@ -2157,7 +2168,7 @@
     var preorder = false;
     if (data && data.watch) {
       var watch = data.watch.find(function (w) { return w.id === g.watch_id; });
-      preorder = isPreorder(watch, null);
+      preorder = isPreorder(watch, null) || !!(g && (g.preorder === true || /\bpre[\s-]?orders?\b/i.test(String(g.product_name || g.title || g.product || ''))));
     }
     var tag = tagHtml(g, preorder);
     if ((g.kind === 'new' || g.kind === 'back') && g.soldAfter) {
@@ -2259,7 +2270,7 @@
     var preorder = false;
     if (data && data.watch) {
       var watch = data.watch.find(function (w) { return w.id === g.watch_id; });
-      preorder = isPreorder(watch, null);
+      preorder = isPreorder(watch, null) || !!(g && (g.preorder === true || /\bpre[\s-]?orders?\b/i.test(String(g.product_name || g.title || g.product || ''))));
     }
     var tag = tagHtml(g, preorder);
     var gone = (g.kind === 'new' || g.kind === 'back') && g.soldAfter;
@@ -2506,7 +2517,7 @@
       if (preorder) {
         preorderCount += groups.length;
       } else {
-        totalInStock += groups.length;
+        groups.forEach(function (gg) { if (gg.preorder) preorderCount++; else totalInStock++; });
       }
     });
     var shops = watchList.length;
@@ -2711,10 +2722,17 @@
     if (!location.hash || location.hash.length < 2) return;
     var id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = location.hash.slice(1); }
+    id = WATCH_ID_ALIASES[id] || id;
     var parts = id.split('/');
     var shopId = parts[0];
     var makerKey = parts[1] || '';
     setTimeout(function () {
+      var el = document.getElementById(shopId);
+      // A merged maker with nothing in stock and no recent events has no entry on Stock Watch: open its maker page.
+      if (!el && shopId === 'oz-machine-company' && location.pathname.indexOf('/stock-watch') === 0) {
+        location.replace('/makers/oz-machine-company/');
+        return;
+      }
       var el = document.getElementById(shopId);
       if (el && el.classList.contains('restock-shop')) {
         var details = el.querySelector('details.restock-line-details');
@@ -3102,7 +3120,7 @@
     deepLinkHandled = key;
     if (penUrl && findAndHighlightPen(penUrl)) return;
     if (hash) {
-      var id = hash.split('/')[0];
+      var id = WATCH_ID_ALIASES[hash.split('/')[0]] || hash.split('/')[0];
       var shopEl = document.getElementById(id);
       var isHeadline = shopEl && shopEl.classList.contains('pen-card--headline');
       var isShop = shopEl && shopEl.classList.contains('restock-shop');

@@ -125,7 +125,8 @@ async function main() {
     const pricePart = priceStr ? ` (${priceStr})` : '';
     const url = r.product_url || r.source_url || '';
     const makerLink = makerPageLink(r.maker_slug);
-    const label = r.type === 'new' ? '🆕 New' : '🔔 Back in stock';
+    const pre = r.preorder === true || /\bpre[\s-]?orders?\b/i.test(String(r.product_name || ''));
+    const label = r.type === 'new' ? (pre ? '🆕 New preorder' : '🆕 New') : (pre ? '🔔 Back on preorder' : '🔔 Back in stock');
     const msg = `${label}: ${makerName} – ${r.product_name}${pricePart} ${url}${makerLink}`;
     messages.push({ type: 'restock', id: r.id, content: msg });
   }

@@ -5,18 +5,37 @@
     {
       "id": "billetspin-fusion",
       "maker_slug": "billetspin",
-      "label": "Billetspin Fusion pens",
+      "label": "Billetspin",
       "url": "https://www.billetspin.com/fusion",
       "check": {
         "method": "squarespace-collection-json",
         "url": "https://www.billetspin.com/fusion-pen?format=json",
-        "product_base": "https://www.billetspin.com"
+        "product_base": "https://www.billetspin.com",
+        "urls": [
+          "https://www.billetspin.com/fusion-pen?format=json",
+          "https://www.billetspin.com/pens?format=json",
+          "https://www.billetspin.com/campen?format=json"
+        ]
       },
-      "how": "Squarespace store collection JSON: a product is in stock when any variant has qtyInStock > 0 or is unlimited.",
+      "how": "Squarespace store collection JSON for the Fusion, Soul Pen (/pens) and CamPen collections, merged as one Billetspin watch: a product is in stock when any variant has qtyInStock > 0 or is unlimited. Parts and accessories (nose caps, mechanisms, pushers, barrels, end caps, kits) are excluded.",
       "short": "BS",
-      "short_label": "BS Fusion",
+      "short_label": "BS",
       "exclude": [
-        "nose cap for the fusion"
+        "nose cap for",
+        "nose cap v2",
+        "soul pen nose cap",
+        "campen nose cap",
+        "nose cap and spring",
+        "nosecap",
+        "mechanism",
+        "pusher",
+        "accessory kit",
+        "soul barrel",
+        "end cap"
+      ],
+      "baseline_new_sources": [
+        "/pens/p/",
+        "/campen/p/"
       ]
     },
     {
@@ -284,9 +303,31 @@
         "url": "https://ogbrad.com/products.json?limit=250",
         "product_base": "https://ogbrad.com"
       },
-      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars. All products are tracked, not just pens.",
+      "how": "Shopify products.json (all pages): each product variant is an item, in stock when available is true. Price is in dollars. Only pens for sale are tracked: exclude lists his personal/auction knife, tools, fidgets, containers, parts and garage-sale items.",
       "short": "OGB",
-      "short_label": "OGB"
+      "short_label": "OGB",
+      "exclude": [
+        "my personal tk flip",
+        "bg 2.1",
+        "og flip",
+        "tweak",
+        "pocket framer",
+        "magnets",
+        "notepad",
+        "stickers",
+        "rip tactical keychains",
+        "everytainer",
+        "wallet",
+        "container",
+        "leather pouch",
+        "paperweight",
+        "mini fidge",
+        "vector parts",
+        "og tukk",
+        "clip (for",
+        "button",
+        "garage sale"
+      ]
     },
     {
       "id": "autmog",
@@ -388,34 +429,26 @@
       "short_label": "TI2"
     },
     {
-      "id": "oz-long-john",
+      "id": "oz-machine-company",
       "maker_slug": "oz-machine-company",
-      "label": "OZ Machine Company - Long John",
+      "label": "OZ Machine Company",
       "url": "https://ozmachinecompany.com/collections/long-john-pens",
       "check": {
         "method": "shopify-collection",
-        "url": "https://ozmachinecompany.com/collections/long-john-pens/products.json?limit=250",
         "product_base": "https://ozmachinecompany.com",
-        "allow_empty": true
+        "allow_empty": true,
+        "urls": [
+          "https://ozmachinecompany.com/collections/long-john-pens/products.json?limit=250",
+          "https://ozmachinecompany.com/collections/little-john-pens/products.json?limit=250"
+        ]
       },
       "how": "Shopify collection products.json for the Long John Pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars. allow_empty treats an empty collection as 0 in stock instead of an error.",
       "short": "OZ",
-      "short_label": "OZ Long John"
-    },
-    {
-      "id": "oz-little-john",
-      "maker_slug": "oz-machine-company",
-      "label": "OZ Machine Company - Little John",
-      "url": "https://ozmachinecompany.com/collections/little-john-pens",
-      "check": {
-        "method": "shopify-collection",
-        "url": "https://ozmachinecompany.com/collections/little-john-pens/products.json?limit=250",
-        "product_base": "https://ozmachinecompany.com",
-        "allow_empty": true
-      },
-      "how": "Shopify collection products.json for the Little John Pens collection, all pages: each product variant is an item, in stock when available is true. Price is in dollars. allow_empty treats an empty collection as 0 in stock instead of an error.",
-      "short": "OZ",
-      "short_label": "OZ Little John"
+      "short_label": "OZ",
+      "merged_from": [
+        "oz-long-john",
+        "oz-little-john"
+      ]
     },
     {
       "id": "grimsmo",

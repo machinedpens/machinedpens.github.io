@@ -19,6 +19,12 @@ const HISTORY_FILE = resolve(DATA_DIR, 'qty-history.json');
 const ALIASES_FILE = resolve(DATA_DIR, 'retailer-brand-aliases.json');
 
 const DRY_RUN = process.argv.includes('--dry');
+
+// Item-level preorder: reliable title wording ("PREORDER - ...", "Pre-order", "Pre Order").
+export function titleIsPreorder(name) {
+  return /\bpre[\s-]?orders?\b/i.test(String(name || ''));
+}
+
 const USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const FETCH_TIMEOUT = 20000;
 const RETENTION_DAYS = 14;
@@ -558,8 +564,45 @@ async function main() {
   const aliases = await loadAliases(ALIASES_FILE);
   const matchStats = { total: 0, matched: 0, unreviewed: new Map() };
 
+  // watch.baseline_new_sources: URL parts of newly added collections. Products from them that the saved
+  // state has never seen are baselined silently on the first run after they are added (once per source).
+  function silentNewSource(watch, savedWatch, product) {
+    const sources = watch.baseline_new_sources || [];
+    if (!sources.length || !savedWatch) return false;
+    const done = savedWatch.baselined_sources || [];
+    const url = String(product.url || product.product_url || '');
+    return sources.some(src => !done.includes(src) && url.includes(src));
+  }
+
   const watches = restocksData.watch || [];
   const state = stateData.watches || {};
+  // watch.merged_from: old watch ids folded into this watch (e.g. OZ Long John + Little John).
+  const watchAliases = {};
+  for (const w of watches) for (const old of w.merged_from || []) watchAliases[old] = w.id;
+  const watchByIdAll = {};
+  for (const w of watches) watchByIdAll[w.id] = w;
+  // Past events of listings a watch excludes (e.g. OG Brad items that are not pens for sale) are dropped too.
+  function eventExcluded(e) {
+    const w = watchByIdAll[e.watch_id];
+    if (!w) return false;
+    const name = String(e.product_name || '').toLowerCase();
+    return (w.exclude || []).some(x => String(x).toLowerCase() !== 'pencil' && name.includes(String(x).toLowerCase()));
+  }
+  // Fold saved state of merged watches into the merged watch, keeping product history.
+  for (const w of watches) {
+    const from = (w.merged_from || []).filter(id => state[id]);
+    if (!from.length) continue;
+    const target = state[w.id] || { baselined_at: null, checked_at: null, products: {} };
+    for (const id of from) {
+      const src = state[id];
+      for (const [pid, p] of Object.entries(src.products || {})) if (!(pid in target.products)) target.products[pid] = p;
+      if (src.baselined_at && (!target.baselined_at || src.baselined_at < target.baselined_at)) target.baselined_at = src.baselined_at;
+      if (src.checked_at && (!target.checked_at || src.checked_at > target.checked_at)) target.checked_at = src.checked_at;
+      delete state[id];
+    }
+    state[w.id] = target;
+  }
+
   const existingRestocks = restocksData.restocks || [];
 
   const errors = [];
@@ -582,7 +625,9 @@ async function main() {
     let json;
     if (method === 'shopify-collection') {
       // Pagination: fetch all pages (up to 10) when first page returns exactly `limit` products
-      const baseUrl = new URL(watch.check.url);
+      // Supports watch.check.urls (array) or watch.check.url: several collections of one shop as one watch.
+      const shopifyUrls = Array.isArray(watch.check.urls) && watch.check.urls.length ? watch.check.urls : [watch.check.url];
+      const baseUrl = new URL(shopifyUrls[0]);
       const limit = Number(baseUrl.searchParams.get('limit') || '250');
       const allProducts = [];
       const seenProductIds = new Set();
@@ -592,6 +637,9 @@ async function main() {
       let lastPageCount = 0;
 
       const maxPages = Number(watch.check.max_pages) > 0 ? Number(watch.check.max_pages) : 10;
+      shopifyUrlLoop: for (const shopifyUrl of shopifyUrls) {
+      const baseUrl = new URL(shopifyUrl);
+      const limit = Number(baseUrl.searchParams.get('limit') || '250');
       for (page = 1; page <= maxPages; page++) {
         const pageUrl = new URL(baseUrl);
         pageUrl.searchParams.set('page', String(page));
@@ -629,6 +677,8 @@ async function main() {
         if (pageProducts.length < limit) {
           break;
         }
+      }
+      if (fetchError || invalidShape) break shopifyUrlLoop;
       }
       if (page > maxPages && lastPageCount >= limit) {
         errors.push({ watch: watchId, message: 'Shopify pagination exceeded max_pages' });
@@ -884,12 +934,30 @@ async function main() {
       }
       items = allProducts;
     } else {
-      try {
-        json = await fetchWithTimeout(watch.check.url);
-      } catch (e) {
-        errors.push({ watch: watchId, message: e.message });
+      // Squarespace: supports watch.check.urls (array) or watch.check.url; merged and deduped by product id.
+      const sqUrls = method === 'squarespace-collection-json' && Array.isArray(watch.check.urls) && watch.check.urls.length ? watch.check.urls : [watch.check.url];
+      const sqItems = [];
+      const sqSeen = new Set();
+      let sqError = null;
+      for (const sqUrl of sqUrls) {
+        try {
+          json = await fetchWithTimeout(sqUrl);
+        } catch (e) {
+          sqError = e;
+          break;
+        }
+        const part = method === 'shopify-product-js' ? json?.variants : json?.items;
+        if (!Array.isArray(part)) { sqError = new Error('Empty or invalid items array'); break; }
+        for (const it of part) {
+          const k = String(it.id);
+          if (!sqSeen.has(k)) { sqSeen.add(k); sqItems.push(it); }
+        }
+      }
+      if (sqError) {
+        errors.push({ watch: watchId, message: sqError.message });
         continue;
       }
+      json = { items: sqItems, variants: sqItems };
       items = method === 'shopify-product-js' ? json?.variants : json?.items;
       if (!Array.isArray(items) || items.length === 0) {
         errors.push({ watch: watchId, message: 'Empty or invalid items array' });
@@ -970,7 +1038,7 @@ async function main() {
           const available = variant.available === true;
           const priceValue = Number(variant.price);
           const price = priceValue > 0 ? { amount: priceValue, currency: watch.currency || 'USD' } : null;
-          const productRecord = { name, url, available, price, product: productTitle, product_url: url, listed_at: listedAt };
+          const productRecord = { name, url, available, price, product: productTitle, product_url: url, listed_at: listedAt, ...(titleIsPreorder(name) ? { preorder: true } : {}) };
           if (watch.collapse_variants === true) productRecord._pid = String(product.id ?? handle);
           if (watch.retailer && brand) productRecord.brand = brand;
           products[productId] = productRecord;
@@ -998,7 +1066,7 @@ async function main() {
         const available = v.available === true;
         const cents = Number(v.price);
         const price = cents > 0 ? { amount: cents / 100, currency: watch.currency || 'USD' } : null;
-        const productRecord = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}`, listed_at: listedAt };
+        const productRecord = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}`, listed_at: listedAt, ...(titleIsPreorder(name) ? { preorder: true } : {}) };
         if (watch.collapse_variants === true) productRecord._pid = String(json.id);
         if (watch.retailer && brand) productRecord.brand = brand;
         products[productId] = productRecord;
@@ -1018,7 +1086,7 @@ async function main() {
         const url = item.url;
         const available = item.available === true;
         const price = item.price;
-        const productRecord = { name, url, available, price, product: name, product_url: url, listed_at: null };
+        const productRecord = { name, url, available, price, product: name, product_url: url, listed_at: null, ...(titleIsPreorder(name) ? { preorder: true } : {}) };
         if (watch.retailer && item.brand) productRecord.brand = item.brand;
         products[productId] = productRecord;
         if (available) inStockCount++;
@@ -1040,7 +1108,7 @@ async function main() {
         const available = variants.some(v => v.unlimited === true || Number(v.qtyInStock) > 0);
         const price = extractPrice(variants);
 
-        const productRecord = { name, url, available, price, product: name, product_url: url };
+        const productRecord = { name, url, available, price, product: name, product_url: url, ...(titleIsPreorder(name) ? { preorder: true } : {}) };
         // Squarespace: optional inventory quantity (only when available, no unlimited variants, and sum > 0)
         if (available && !variants.some(v => v.unlimited === true)) {
           let sum = 0, nvar = 0;
@@ -1135,7 +1203,9 @@ async function main() {
     // A second poll in a row with the same shrink is accepted, so a shop that
     // really unpublished most of its catalog is not stuck on the old snapshot.
     if (!isBaseline) {
-      const shrink = catalogShrinkAction(savedWatch.products, new Set(Object.keys(products)), savedWatch.catalog_suspect === true);
+      // Items excluded by config are not part of the catalog any more, so they don't count as a shrink.
+      const savedCatalog = Object.fromEntries(Object.entries(savedWatch.products || {}).filter(([pid, sp]) => !(excludedIds.has(pid) || isExcluded(sp.name))));
+      const shrink = catalogShrinkAction(savedCatalog, new Set(Object.keys(products)), savedWatch.catalog_suspect === true);
       if (shrink === 'skip') {
         const savedCount = Object.keys(savedWatch.products || {}).length;
         errors.push({
@@ -1215,6 +1285,7 @@ async function main() {
             ...(watch.retailer ? makerFields(aliases, savedProduct, null, watch) : {}),
             watch_id: watchId,
             product_name: savedProduct.name,
+            ...(savedProduct.preorder === true || titleIsPreorder(savedProduct.name) ? { preorder: true } : {}),
             product_url: savedProduct.url,
             detected_at: detectedAt,
             price: savedProduct.price,
@@ -1253,6 +1324,14 @@ async function main() {
       const wasAvailable = savedProduct?.available === true;
       const isAvailable = product.available === true;
 
+      if (!savedProduct && silentNewSource(watch, savedWatch, product)) {
+        // Newly watched source (watch.baseline_new_sources): first sight is a silent baseline, no new/restock event.
+        if (isAvailable) product.in_stock_since = detectedAt;
+        product.first_seen = detectedAt;
+        product.baseline = true;
+        updatedProducts[pid] = { ...product };
+        continue;
+      }
       if (!savedProduct) {
         // Variant never seen before
         if (isAvailable) {
@@ -1266,6 +1345,7 @@ async function main() {
             ...(watch.retailer ? makerFields(aliases, product, null, watch) : {}),
             watch_id: watchId,
             product_name: product.name,
+            ...(product.preorder === true || titleIsPreorder(product.name) ? { preorder: true } : {}),
             product_url: product.url,
             detected_at: detectedAt,
             price: product.price,
@@ -1313,6 +1393,8 @@ async function main() {
                       ...(watch.retailer ? makerFields(aliases, product, null, watch) : {}),
                       watch_id: watchId,
                       product_name: product.name,
+                      ...(product.preorder === true || titleIsPreorder(product.name) ? { preorder: true } : {}),
+            ...(product.preorder === true || titleIsPreorder(product.name) ? { preorder: true } : {}),
                       product_url: product.url,
                       detected_at: detectedAt,
                       price: product.price,
@@ -1342,6 +1424,7 @@ async function main() {
             ...(watch.retailer ? makerFields(aliases, product, null, watch) : {}),
             watch_id: watchId,
             product_name: product.name,
+            ...(product.preorder === true || titleIsPreorder(product.name) ? { preorder: true } : {}),
             product_url: product.url,
             detected_at: detectedAt,
             price: product.price,
@@ -1360,6 +1443,7 @@ async function main() {
             ...(watch.retailer ? makerFields(aliases, product, null, watch) : {}),
             watch_id: watchId,
             product_name: product.name,
+            ...(product.preorder === true || titleIsPreorder(product.name) ? { preorder: true } : {}),
             product_url: product.url,
             detected_at: detectedAt,
             price: product.price,
@@ -1390,7 +1474,8 @@ async function main() {
       baselined_at: savedWatch.baselined_at,
       checked_at: changed ? checkedAt : savedWatch.checked_at,
       products: updatedProducts,
-      ...(savedWatch.cart_meta ? { cart_meta: savedWatch.cart_meta } : {})
+      ...(savedWatch.cart_meta ? { cart_meta: savedWatch.cart_meta } : {}),
+      ...((watch.baseline_new_sources || []).length ? { baselined_sources: Array.from(new Set([...(savedWatch.baselined_sources || []), ...watch.baseline_new_sources])) } : (savedWatch.baselined_sources ? { baselined_sources: savedWatch.baselined_sources } : {}))
     };
   }
 
@@ -1439,7 +1524,7 @@ async function main() {
     const finalProducts = state[watchId]?.products || {};
     const inStockEntries = Object.entries(finalProducts).filter(([, p]) => p.available === true);
     let inStockItems = inStockEntries
-      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}), ...(typeof p.qty === 'number' ? { qty: p.qty } : {}), ...(typeof p.qty_variants === 'number' ? { qty_variants: p.qty_variants } : {}), ...(typeof p.variants_in_stock === 'number' ? { variants_in_stock: p.variants_in_stock } : {}), ...(typeof p.variants_total === 'number' ? { variants_total: p.variants_total } : {}), ...(typeof p.qty !== 'number' && typeof p.qty_cart === 'number' ? { qty: p.qty_cart, qty_variants: 1, qty_source: 'cart', qty_at: p.qty_cart_at } : {}) }))
+      .map(([, p]) => ({ name: p.name, url: p.url, price: p.price, product: p.product || p.name, product_url: p.product_url || p.url, ...(watch.retailer ? makerFields(aliases, p, matchStats, watch) : {}), ...(typeof p.qty === 'number' ? { qty: p.qty } : {}), ...(typeof p.qty_variants === 'number' ? { qty_variants: p.qty_variants } : {}), ...(typeof p.variants_in_stock === 'number' ? { variants_in_stock: p.variants_in_stock } : {}), ...(typeof p.variants_total === 'number' ? { variants_total: p.variants_total } : {}), ...(typeof p.qty !== 'number' && typeof p.qty_cart === 'number' ? { qty: p.qty_cart, qty_variants: 1, qty_source: 'cart', qty_at: p.qty_cart_at } : {}), ...(p.preorder === true || titleIsPreorder(p.name) ? { preorder: true } : {}) }))
       .sort((a, b) => a.name.localeCompare(b.name));
 
     // Modern Fuel deduplication: same physical fountain pens listed under multiple product URLs.
@@ -1539,7 +1624,8 @@ async function main() {
   
   // Also keep stock_now for watches that failed to fetch (not in state but in previous)
   for (const [watchId, prevSnapshot] of Object.entries(previousStockNow)) {
-    if (!(watchId in stockNow)) {
+    // Watches removed from the watch list (e.g. merged into another watch) are not carried over.
+    if (!(watchId in stockNow) && watches.some(w => w.id === watchId)) {
       stockNow[watchId] = prevSnapshot;
     }
   }
@@ -1549,6 +1635,13 @@ async function main() {
     try {
       const history = await readJSON(HISTORY_FILE, {});
       let historyChanged = false;
+      // Quantity history of merged watches moves under the merged watch id.
+      for (const [oldId, newId] of Object.entries(watchAliases)) {
+        if (!history[oldId]) continue;
+        history[newId] = Object.assign({}, history[oldId], history[newId] || {});
+        delete history[oldId];
+        historyChanged = true;
+      }
       const nowMs = Date.now();
       for (const watch of watches) {
         if (!state[watch.id]) continue;
@@ -1599,7 +1692,10 @@ async function main() {
     cutoff.setDate(cutoff.getDate() - RETENTION_DAYS);
     const cutoffISO = cutoff.toISOString();
     const allRestocks = [...newRestocks, ...newSoldOuts, ...existingRestocks]
-      .filter(e => e.detected_at >= cutoffISO);
+      .filter(e => e.detected_at >= cutoffISO)
+      .map(e => (watchAliases[e.watch_id] ? { ...e, watch_id: watchAliases[e.watch_id] } : e))
+      .filter(e => !eventExcluded(e))
+      .map(e => (e.preorder !== true && titleIsPreorder(e.product_name) ? { ...e, preorder: true } : e));
     const updatedDate = hasNewEvents ? todayISO() : restocksData.updated;
     // Public data: only pens whose maker is on the Maker Map (makers.json), via the single publish gate.
     // Fails closed: if the policy can't load, nothing is written, the state saved above is put back, and
