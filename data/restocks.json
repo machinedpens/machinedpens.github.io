@@ -4932,8 +4932,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-24T03:03:19.274Z",
-      "in_stock": 33,
+      "changed_at": "2026-12-25T02:32:52.243Z",
+      "in_stock": 32,
       "total": 595,
       "items": [
         {
@@ -5003,16 +5003,6 @@
           },
           "product": "PL-713-W: \"Clickshift™ \"Viking\"",
           "product_url": "https://magnuspens.com/products/pl-778-l-clickshift™-viking"
-        },
-        {
-          "name": "PL-715-Y: Clickshift™ \"Hybrid Crystal\"",
-          "url": "https://magnuspens.com/products/pl-715-y-clickshift™-hybrid-crystal",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-715-Y: Clickshift™ \"Hybrid Crystal\"",
-          "product_url": "https://magnuspens.com/products/pl-715-y-clickshift™-hybrid-crystal"
         },
         {
           "name": "PL-716-Y: Clickshift™ \"Blade Clean\"",
@@ -15061,7 +15051,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T02:18:08.656Z",
+      "changed_at": "2026-12-25T02:32:52.243Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15948,7 +15938,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T02:18:08.656Z",
+      "changed_at": "2026-12-25T02:32:52.243Z",
       "in_stock": 59,
       "total": 180,
       "items": [
@@ -16729,7 +16719,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T02:18:08.656Z",
+      "changed_at": "2026-12-25T02:32:52.243Z",
       "in_stock": 73,
       "total": 310,
       "items": [
@@ -17692,7 +17682,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T02:18:08.656Z",
+      "changed_at": "2026-12-25T02:32:52.243Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20719,7 +20709,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T02:18:08.656Z",
+      "changed_at": "2026-12-25T02:32:52.243Z",
       "in_stock": 147,
       "total": 176,
       "items": [
@@ -23459,7 +23449,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T02:18:08.656Z",
+      "changed_at": "2026-12-25T02:32:52.243Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -25163,6 +25153,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72505554403581-20261225T023043",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-715-Y: Clickshift™ \"Hybrid Crystal\"",
+      "product_url": "https://magnuspens.com/products/pl-715-y-clickshift™-hybrid-crystal",
+      "detected_at": "2026-12-25T02:30:43.908Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-715-Y: Clickshift™ \"Hybrid Crystal\"",
+      "in_stock_since": "2026-12-22T03:42:58.000Z",
+      "sold_out_in_ms": 254865908
+    },
     {
       "id": "soldout-karas-pen-co-67821726204004-20261225T002604",
       "type": "sold_out",
