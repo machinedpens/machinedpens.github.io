@@ -5188,8 +5188,8 @@
       "baselined_at": "2026-12-12T03:56:41.454Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T15:48:08.507Z",
-      "in_stock": 22,
+      "changed_at": "2026-12-25T18:32:40.681Z",
+      "in_stock": 21,
       "total": 31,
       "items": [
         {
@@ -5356,18 +5356,6 @@
           "product": "COMPAKT.002 ballpoint pen",
           "product_url": "https://everydaykaras.com/products/dafsde2-938dn",
           "qty": 25,
-          "qty_variants": 1
-        },
-        {
-          "name": "COMPAKT.003 ballpoint pen",
-          "url": "https://everydaykaras.com/products/compakt_003_ballpoint_pen",
-          "price": {
-            "amount": 29,
-            "currency": "USD"
-          },
-          "product": "COMPAKT.003 ballpoint pen",
-          "product_url": "https://everydaykaras.com/products/compakt_003_ballpoint_pen",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -7606,7 +7594,7 @@
           },
           "product": "USA Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "qty": 23,
+          "qty": 22,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -14952,7 +14940,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T18:17:28.236Z",
+      "changed_at": "2026-12-25T18:32:40.681Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15839,7 +15827,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T18:17:28.236Z",
+      "changed_at": "2026-12-25T18:32:40.681Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16607,7 +16595,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T18:17:28.236Z",
+      "changed_at": "2026-12-25T18:32:40.681Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17557,7 +17545,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T18:17:28.236Z",
+      "changed_at": "2026-12-25T18:32:40.681Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20582,7 +20570,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T18:17:28.236Z",
+      "changed_at": "2026-12-25T18:32:40.681Z",
       "in_stock": 146,
       "total": 176,
       "items": [
@@ -23311,7 +23299,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T18:17:28.236Z",
+      "changed_at": "2026-12-25T18:32:40.681Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -25015,6 +25003,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-everyday-karas-48457980084473-20261225T183051",
+      "type": "sold_out",
+      "maker_slug": "everyday-karas",
+      "watch_id": "everyday-karas",
+      "product_name": "COMPAKT.003 ballpoint pen",
+      "product_url": "https://everydaykaras.com/products/compakt_003_ballpoint_pen",
+      "detected_at": "2026-12-25T18:30:51.276Z",
+      "price": {
+        "amount": 29,
+        "currency": "USD"
+      },
+      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
+      "product": "COMPAKT.003 ballpoint pen",
+      "in_stock_since": "2026-12-22T16:15:40.607Z",
+      "sold_out_in_ms": 267310669
+    },
     {
       "id": "soldout-knifejoy-54567364297067-20261225T161659",
       "type": "sold_out",
