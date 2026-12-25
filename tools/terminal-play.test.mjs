@@ -51,3 +51,20 @@ test('entries with a private field are never listed', () => {
   const list = T.onMapMakers({ makers: [{ slug: 'a', name: 'A' }, { slug: 'b', name: 'B', private: true }] });
   assert.deepEqual(list.map(m => m.slug), ['a']);
 });
+
+test('in-stock pin pulse uses only map makers and their own shops', () => {
+  const makers = T.onMapMakers(JSON.parse(readFileSync(path.join(ROOT, 'makers.json'), 'utf8')));
+  const restocks = JSON.parse(readFileSync(path.join(ROOT, 'data', 'restocks.json'), 'utf8'));
+  const have = T.ownShopInStock(restocks, makers);
+  const slugs = new Set(makers.map(m => m.slug));
+  assert.ok(Object.keys(have).length > 0);
+  assert.ok(Object.keys(have).every(s => slugs.has(s)));
+  const fake = { stock_now: {
+    r: { retailer: true, maker_slug: 'autmog', in_stock: 5 },
+    p: { maker_slug: 'billetspin', private: true, in_stock: 3 },
+    o: { maker_slug: 'not-on-map', in_stock: 2 },
+    z: { maker_slug: 'focusworks', in_stock: 0 },
+    a: { maker_slug: 'autmog', in_stock: 1 },
+  } };
+  assert.deepEqual(Object.keys(T.ownShopInStock(fake, makers)), ['autmog']);
+});

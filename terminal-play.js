@@ -119,7 +119,8 @@
   if (typeof window === "undefined" || typeof document === "undefined") {
     if (typeof module !== "undefined" && module.exports) {
       module.exports = { parse: parse, norm: norm, findCountry: findCountry, countriesWithCounts: countriesWithCounts,
-        findMakers: findMakers, closestCommand: closestCommand, onMapMakers: onMapMakers, place: place };
+        findMakers: findMakers, closestCommand: closestCommand, onMapMakers: onMapMakers, place: place,
+        ownShopInStock: ownShopInStock };
     }
     return;
   }
@@ -267,7 +268,14 @@
       d.appendChild(text("tp-a", "\u25cf "));
       var b = el("button", "tp-maker-btn", m.name);
       b.type = "button";
-      b.addEventListener("click", function () { echo("open " + m.name); printCard(m); scrollOut(); });
+      b.addEventListener("click", function () {
+        var start = out.children.length;
+        echo("open " + m.name); printCard(m); scrollOut();
+        streamFrom(start);
+        var cards = out.querySelectorAll(".tp-card-name");
+        if (cards.length) decodeNode(cards[cards.length - 1]);
+        pingMaker(m);
+      });
       d.appendChild(b);
       var loc = [m.city, m.region].filter(Boolean).join(", ");
       if (loc) d.appendChild(text("tp-dim", " \u00b7 " + loc));
@@ -367,6 +375,28 @@
     scrollOut();
   }
 
+  var runCore = run;
+  run = function (line) {
+    var start = out ? out.children.length : 0;
+    runCore(line);
+    if (!out) return;
+    streamFrom(start);
+    var p = parse(line);
+    if ((p.cmd === "open" || p.cmd === "cat" || p.cmd === "show" || p.cmd === "random") && makers) {
+      var cards = out.querySelectorAll(".tp-card-name");
+      if (cards.length) decodeNode(cards[cards.length - 1]);
+      var hit = null;
+      if (p.cmd === "random" && !p.arg) {
+        var last = cards.length ? cards[cards.length - 1] : null;
+        if (last) hit = makers.filter(function (m) { return last.textContent.indexOf(m.name) === 0; })[0];
+      } else if (p.arg) {
+        var hits = findMakers(p.arg, makers, window.Fuse);
+        if (hits.length === 1 || (hits.length && norm(hits[0].name) === norm(p.arg))) hit = hits[0];
+      }
+      if (hit && cards.length) pingMaker(hit);
+    }
+  };
+
   function buildPanel() {
     if (panel || !isHome || paperView()) return;
     var mw = doc.getElementById("map-wrap");
@@ -444,6 +474,223 @@
     });
   }
 
+
+  /* ---------------- Terminal animations (motion only; palette and layout unchanged) ---------------- */
+  var animOff = function () { return !isTerminal() || paperView() || reducedMotion(); };
+
+  // 1. CRT power-on snap: a ~300ms beam flash, then the overlay is removed entirely.
+  var crtTimer = null;
+  function crtOn() {
+    if (animOff() || !doc.body) return;
+    var old = doc.querySelector(".term-crt-on");
+    if (old) old.remove();
+    var fx = el("div", "term-crt-on");
+    fx.setAttribute("aria-hidden", "true");
+    doc.body.appendChild(fx);
+    clearTimeout(crtTimer);
+    crtTimer = setTimeout(function () { fx.remove(); }, 380);
+  }
+
+  // 2a. Serial typewriter: newly printed output lines stream in with a short stagger.
+  function streamFrom(startIdx) {
+    if (!out || animOff()) return;
+    var kids = out.children, n = 0;
+    for (var i = startIdx; i < kids.length; i++, n++) {
+      var k = kids[i];
+      k.classList.remove("tp-stream");
+      void k.offsetWidth;
+      k.style.animationDelay = Math.min(n, 20) * 26 + "ms";
+      k.classList.add("tp-stream");
+    }
+  }
+
+  // 2b. ASCII decode for headings: scramble through glyphs, then lock into the real text.
+  var GLYPHS = "#/_-=:.";
+  function decodeNode(node) {
+    if (!node || animOff()) return;
+    if (node.__tpDecode) { clearTimeout(node.__tpDecode.t); node.__tpDecode.node.nodeValue = node.__tpDecode.real; node.__tpDecode = null; }
+    var tn = null;
+    for (var ci = 0; ci < node.childNodes.length; ci++) {
+      if (node.childNodes[ci].nodeType === 3 && node.childNodes[ci].nodeValue.trim()) { tn = node.childNodes[ci]; break; }
+    }
+    if (!tn) return;
+    var real = tn.nodeValue;
+    if (!real) return;
+    node.setAttribute("aria-label", real);
+    var started = Date.now(), dur = 220;
+    var state = { node: tn, real: real, t: null };
+    node.__tpDecode = state;
+    var tick = function () {
+      var p = (Date.now() - started) / dur;
+      if (p >= 1 || animOff() || tn.nodeValue === null) {
+        tn.nodeValue = real;
+        node.__tpDecode = null;
+        return;
+      }
+      var lock = Math.floor(real.length * p), s = "";
+      for (var i = 0; i < real.length; i++) {
+        var ch = real.charAt(i);
+        s += (i < lock || ch === " ") ? ch : GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
+      }
+      tn.nodeValue = s;
+      state.t = setTimeout(tick, 30);
+    };
+    tick();
+  }
+
+  // 3. Map radar pings and in-stock pulse.
+  function pinFor(m) {
+    if (!m) return null;
+    var pins = doc.querySelectorAll("#map g.pin"), name = String(m.name || "");
+    for (var i = 0; i < pins.length; i++) {
+      var a = pins[i].getAttribute("aria-label") || "";
+      if (a === name || a.indexOf(name + ",") === 0) return pins[i];
+    }
+    return null;
+  }
+  function radarPing(pin) {
+    if (!pin || animOff()) return;
+    var dot = pin.querySelector(".body") || pin;
+    var r = dot.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    var ring = el("span", "term-radar-ping");
+    ring.setAttribute("aria-hidden", "true");
+    ring.style.left = (r.left + r.width / 2) + "px";
+    ring.style.top = (r.top + r.height / 2) + "px";
+    doc.body.appendChild(ring);
+    setTimeout(function () { ring.remove(); }, 1000);
+  }
+  function pingMaker(m) {
+    // wait a frame so the map has settled after any selection change
+    setTimeout(function () { radarPing(pinFor(m)); }, 60);
+  }
+
+  var stockPromise = null;
+  function loadStock() {
+    if (!stockPromise) {
+      stockPromise = fetch("/data/restocks.json", { credentials: "same-origin" }).then(function (r) {
+        if (!r.ok) throw new Error("restocks " + r.status);
+        return r.json();
+      });
+    }
+    return stockPromise;
+  }
+  // Slugs of map makers that currently have pens in stock at their own shop (no retailer listings).
+  function ownShopInStock(restocks, list) {
+    var onMap = {};
+    (list || []).forEach(function (m) { onMap[m.slug] = 1; });
+    var out2 = {};
+    var sn = (restocks && restocks.stock_now) || {};
+    Object.keys(sn).forEach(function (id) {
+      var w = sn[id];
+      if (!w || w.retailer || "private" in w || !w.maker_slug || !onMap[w.maker_slug]) return;
+      var n = typeof w.in_stock === "number" ? w.in_stock : (w.items || []).length;
+      if (n > 0) out2[w.maker_slug] = 1;
+    });
+    return out2;
+  }
+  var pulseDone = false;
+  function markInStockPins() {
+    if (pulseDone || !isHome || !isTerminal() || paperView()) return;
+    pulseDone = true;
+    Promise.all([loadMakers(), loadStock()]).then(function (res) {
+      var list = res[0], have = ownShopInStock(res[1], list);
+      var byName = {};
+      list.forEach(function (m) { if (have[m.slug]) byName[m.name] = 1; });
+      var apply = function () {
+        doc.querySelectorAll("#map g.pin").forEach(function (p) {
+          var a = p.getAttribute("aria-label") || "";
+          var name = a.split(",")[0];
+          p.classList.toggle("term-in-stock", !!byName[name] || !!byName[a]);
+        });
+      };
+      apply();
+      var map = doc.getElementById("map");
+      if (map && window.MutationObserver) {
+        var t = null;
+        new MutationObserver(function () { clearTimeout(t); t = setTimeout(apply, 150); }).observe(map, { childList: true, subtree: true });
+      }
+    }).catch(function () { /* animation only */ });
+  }
+
+  function addBrackets() {
+    var name = doc.getElementById("card-name");
+    if (!isHome || !name || name.querySelector(".term-bk-l")) return;
+    var l = el("span", "term-bk-l", "[");
+    l.setAttribute("aria-hidden", "true");
+    var r = el("span", "term-bk-r", "] ");
+    r.setAttribute("aria-hidden", "true");
+    r.appendChild(el("span", "term-bk-cur", "\u2588"));
+    name.insertBefore(l, name.firstChild);
+    name.appendChild(r);
+    if (window.MutationObserver && !name.__tpBkWatch) {
+      name.__tpBkWatch = true;
+      // The card rewrites its title each time it opens; put the brackets back.
+      new MutationObserver(function () { if (isTerminal() && !name.querySelector(".term-bk-l")) addBrackets(); })
+        .observe(name, { childList: true });
+    }
+  }
+
+  function hookMap() {
+    if (!isHome || doc.__tpMapHook) return;
+    doc.__tpMapHook = true;
+    var fromPin = function (e) {
+      if (!isTerminal() || !e.target || !e.target.closest) return;
+      var pin = e.target.closest("#map g.pin");
+      if (!pin) return;
+      if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+      radarPing(pin);
+      var card = doc.getElementById("card-name");
+      setTimeout(function () { decodeNode(card); }, 0);
+    };
+    doc.addEventListener("click", fromPin, true);
+    doc.addEventListener("keydown", fromPin, true);
+  }
+
+  // 4. Stock Watch: cascade the Latest rows and mark the newest drop with a blinking dot.
+  var swAnimated = false;
+  function stockWatchStream() {
+    if (!isSW || !isTerminal() || paperView()) return;
+    var feed = doc.getElementById("sw-feed");
+    if (!feed) return;
+    var run2 = function () {
+      if (swAnimated || animOff()) return;
+      var rows = Array.prototype.filter.call(feed.querySelectorAll(".pen-card"), function (r) {
+        return r.getClientRects().length > 0;
+      });
+      if (!rows.length) return;
+      swAnimated = true;
+      rows.forEach(function (r, i) {
+        if (i >= 20) return;
+        r.style.animationDelay = i * 22 + "ms";
+        r.classList.add("term-sw-in");
+      });
+      rows[0].classList.add("term-sw-newest");
+    };
+    run2();
+    if (!swAnimated && window.MutationObserver) {
+      var mo = new MutationObserver(function () { run2(); if (swAnimated) mo.disconnect(); });
+      mo.observe(feed, { childList: true, subtree: true });
+    }
+  }
+
+  var wasTerminal = isTerminal();
+  function animSync() {
+    try {
+      var now = isTerminal();
+      if (now && !wasTerminal) crtOn();
+      wasTerminal = now;
+      if (!now) {
+        doc.querySelectorAll(".term-crt-on, .term-radar-ping").forEach(function (n) { n.remove(); });
+        return;
+      }
+      hookMap();
+      addBrackets();
+      markInStockPins();
+      stockWatchStream();
+    } catch (e) { /* never break the page */ }
+  }
+
   function sync() {
     try {
       if (isTerminal()) {
@@ -453,9 +700,11 @@
     } catch (e) { /* never break the page */ }
   }
 
-  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", sync); else sync();
+  function syncAll() { sync(); animSync(); }
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", function () { syncAll(); if (isTerminal()) crtOn(); });
+  else { syncAll(); if (isTerminal()) crtOn(); }
   if (window.MutationObserver) {
-    new MutationObserver(sync).observe(html, { attributes: true, attributeFilter: ["data-family"] });
+    new MutationObserver(syncAll).observe(html, { attributes: true, attributeFilter: ["data-family"] });
   }
   void isSW;
 })(typeof globalThis !== "undefined" ? globalThis : this);
