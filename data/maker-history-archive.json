@@ -15321,6 +15321,18 @@
     "amount": 230,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-eknives-38434-20261225T140159",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "nottingham-tactical",
+   "watch_id": "eknives",
+   "product_name": "Nottingham Tactical TiButton Exotic Pen Partially Carved Zircuti 5\" Parker RHSL",
+   "product": "Nottingham Tactical TiButton Exotic Pen Partially Carved Zircuti 5\" Parker RHSL",
+   "product_url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-partially-carved-zircuti-5-parker-rhsl/",
+   "detected_at": "2026-12-25T14:01:59.705Z",
+   "price": null
   }
  ]
 }
