@@ -14952,7 +14952,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T17:32:52.498Z",
+      "changed_at": "2026-12-25T17:47:34.383Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15839,7 +15839,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T17:32:52.498Z",
+      "changed_at": "2026-12-25T17:47:34.383Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16607,7 +16607,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T17:32:52.498Z",
+      "changed_at": "2026-12-25T17:47:34.383Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17557,7 +17557,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T17:32:52.498Z",
+      "changed_at": "2026-12-25T17:47:34.383Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20582,7 +20582,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T17:32:52.498Z",
+      "changed_at": "2026-12-25T17:47:34.383Z",
       "in_stock": 146,
       "total": 176,
       "items": [
@@ -23311,7 +23311,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T17:32:52.498Z",
+      "changed_at": "2026-12-25T17:47:34.383Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -34859,21 +34859,6 @@
       },
       "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
       "product": "Grand Prix Modal BLOWOUT"
-    },
-    {
-      "id": "new-karas-pen-co-49267059064932-20261211T174525",
-      "type": "new",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Ranger Galaxie XL Cerakote Release",
-      "product_url": "https://karaskustoms.com/products/ranger-galaxie-xl-cerakote-release",
-      "detected_at": "2026-12-11T17:45:25.342Z",
-      "price": {
-        "amount": 45,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Ranger Galaxie XL Cerakote Release"
     }
   ]
 }
