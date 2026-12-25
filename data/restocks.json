@@ -2533,8 +2533,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-24T20:32:55.036Z",
-      "in_stock": 97,
+      "changed_at": "2026-12-25T00:28:38.213Z",
+      "in_stock": 96,
       "total": 179,
       "items": [
         {
@@ -3084,18 +3084,6 @@
           },
           "product": "Neon Pumpkin Decograph Cerakote Limited Release",
           "product_url": "https://karaskustoms.com/products/neon-pumpkin-decograph-cerakote-release"
-        },
-        {
-          "name": "Neon Pumpkin INK Cerakote Limited Release",
-          "url": "https://karaskustoms.com/products/neon-pumpkin-ink-fountain-pen-cerakote-release",
-          "price": {
-            "amount": 90,
-            "currency": "USD"
-          },
-          "product": "Neon Pumpkin INK Cerakote Limited Release",
-          "product_url": "https://karaskustoms.com/products/neon-pumpkin-ink-fountain-pen-cerakote-release",
-          "qty": 1,
-          "qty_variants": 1
         },
         {
           "name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Pilot G2 Refill",
@@ -15073,7 +15061,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T00:18:04.130Z",
+      "changed_at": "2026-12-25T00:28:38.213Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15960,7 +15948,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T00:18:04.130Z",
+      "changed_at": "2026-12-25T00:28:38.213Z",
       "in_stock": 59,
       "total": 180,
       "items": [
@@ -16741,7 +16729,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T00:18:04.130Z",
+      "changed_at": "2026-12-25T00:28:38.213Z",
       "in_stock": 73,
       "total": 310,
       "items": [
@@ -17704,7 +17692,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T00:18:04.130Z",
+      "changed_at": "2026-12-25T00:28:38.213Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20729,7 +20717,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T00:18:04.130Z",
+      "changed_at": "2026-12-25T00:28:38.213Z",
       "in_stock": 147,
       "total": 176,
       "items": [
@@ -23469,7 +23457,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T00:18:04.130Z",
+      "changed_at": "2026-12-25T00:28:38.213Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -25173,6 +25161,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-67821726204004-20261225T002604",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Neon Pumpkin INK Cerakote Limited Release",
+      "product_url": "https://karaskustoms.com/products/neon-pumpkin-ink-fountain-pen-cerakote-release",
+      "detected_at": "2026-12-25T00:26:04.128Z",
+      "price": {
+        "amount": 90,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Neon Pumpkin INK Cerakote Limited Release"
+    },
     {
       "id": "soldout-trc-titanium-bolt-action-pens-45201949982874-20261225T000042",
       "type": "sold_out",
