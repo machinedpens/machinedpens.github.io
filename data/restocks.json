@@ -7386,7 +7386,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 120,
+          "qty": 119,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -14940,7 +14940,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T18:47:27.443Z",
+      "changed_at": "2026-12-25T19:02:49.979Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15827,7 +15827,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T18:47:27.443Z",
+      "changed_at": "2026-12-25T19:02:49.979Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16595,7 +16595,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T18:47:27.443Z",
+      "changed_at": "2026-12-25T19:02:49.979Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17545,7 +17545,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T18:47:27.443Z",
+      "changed_at": "2026-12-25T19:02:49.979Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20570,7 +20570,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T18:47:27.443Z",
+      "changed_at": "2026-12-25T19:02:49.979Z",
       "in_stock": 146,
       "total": 176,
       "items": [
@@ -23155,8 +23155,8 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-23T20:48:10.980Z",
-      "in_stock": 10,
+      "changed_at": "2026-12-25T19:02:49.979Z",
+      "in_stock": 8,
       "total": 80,
       "items": [
         {
@@ -23262,32 +23262,6 @@
           "maker": "magnus-pens",
           "qty": 20,
           "qty_variants": 1
-        },
-        {
-          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – G2 Full Size",
-          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
-          "price": {
-            "amount": 1085,
-            "currency": "USD"
-          },
-          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™",
-          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – Parker",
-          "url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
-          "price": {
-            "amount": 1085,
-            "currency": "USD"
-          },
-          "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™",
-          "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
         }
       ]
     },
@@ -23299,7 +23273,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T18:47:27.443Z",
+      "changed_at": "2026-12-25T19:02:49.979Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -25003,6 +24977,42 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-urbanedc-44211405291613-20261225T190229",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – G2 Full Size",
+      "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+      "detected_at": "2026-12-25T19:02:29.242Z",
+      "price": {
+        "amount": 1085,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™",
+      "in_stock_since": "2026-12-22T23:02:41.104Z",
+      "sold_out_in_ms": 244788138
+    },
+    {
+      "id": "soldout-urbanedc-44211405258845-20261225T190229",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – Parker",
+      "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+      "detected_at": "2026-12-25T19:02:29.242Z",
+      "price": {
+        "amount": 1085,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™",
+      "in_stock_since": "2026-12-22T23:02:41.104Z",
+      "sold_out_in_ms": 244788138
+    },
     {
       "id": "soldout-everyday-karas-48457980084473-20261225T183051",
       "type": "sold_out",
@@ -34774,96 +34784,6 @@
       },
       "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
       "product": "Camo Bolt Action Pen"
-    },
-    {
-      "id": "new-karas-pen-co-69473286520932-20261211T190031",
-      "type": "new",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Grand Prix Bolt BLOWOUT – Smooth - Gold",
-      "product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
-      "detected_at": "2026-12-11T19:00:31.544Z",
-      "price": {
-        "amount": 60,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Grand Prix Bolt BLOWOUT"
-    },
-    {
-      "id": "new-karas-pen-co-69473286488164-20261211T190031",
-      "type": "new",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Grand Prix Bolt BLOWOUT – Dragonskin - Gold",
-      "product_url": "https://karaskustoms.com/products/grand-prix-bolt-blowout",
-      "detected_at": "2026-12-11T19:00:31.544Z",
-      "price": {
-        "amount": 60,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Grand Prix Bolt BLOWOUT"
-    },
-    {
-      "id": "new-karas-pen-co-69473130381412-20261211T190031",
-      "type": "new",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Grand Prix Modal BLOWOUT – Smooth - Gold",
-      "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
-      "detected_at": "2026-12-11T19:00:31.544Z",
-      "price": {
-        "amount": 60,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Grand Prix Modal BLOWOUT"
-    },
-    {
-      "id": "new-karas-pen-co-69473130348644-20261211T190031",
-      "type": "new",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Grand Prix Modal BLOWOUT – MkII (Frag) - Gold",
-      "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
-      "detected_at": "2026-12-11T19:00:31.544Z",
-      "price": {
-        "amount": 60,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Grand Prix Modal BLOWOUT"
-    },
-    {
-      "id": "new-karas-pen-co-69473130315876-20261211T190031",
-      "type": "new",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Grand Prix Modal BLOWOUT – Fluted - Gold",
-      "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
-      "detected_at": "2026-12-11T19:00:31.544Z",
-      "price": {
-        "amount": 60,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Grand Prix Modal BLOWOUT"
-    },
-    {
-      "id": "new-karas-pen-co-69473130283108-20261211T190031",
-      "type": "new",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Grand Prix Modal BLOWOUT – Dragonskin - Gold",
-      "product_url": "https://karaskustoms.com/products/grand-prix-modal-blowout",
-      "detected_at": "2026-12-11T19:00:31.544Z",
-      "price": {
-        "amount": 60,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Grand Prix Modal BLOWOUT"
     }
   ]
 }

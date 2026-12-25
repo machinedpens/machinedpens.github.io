@@ -15379,6 +15379,40 @@
    },
    "in_stock_since": "2026-12-22T16:15:40.607Z",
    "sold_out_in_ms": 267310669
+  },
+  {
+   "id": "soldout-urbanedc-44211405258845-20261225T190229",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "nottingham-tactical",
+   "watch_id": "urbanedc",
+   "product_name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – Parker",
+   "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™",
+   "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+   "detected_at": "2026-12-25T19:02:29.242Z",
+   "price": {
+    "amount": 1085,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-22T23:02:41.104Z",
+   "sold_out_in_ms": 244788138
+  },
+  {
+   "id": "soldout-urbanedc-44211405291613-20261225T190229",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "nottingham-tactical",
+   "watch_id": "urbanedc",
+   "product_name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™ – G2 Full Size",
+   "product": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Polished Zirconium w/ Chaos Seigaiha™",
+   "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-blasted-zirconium-w-chaos-seigaiha",
+   "detected_at": "2026-12-25T19:02:29.242Z",
+   "price": {
+    "amount": 1085,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-22T23:02:41.104Z",
+   "sold_out_in_ms": 244788138
   }
  ]
 }
