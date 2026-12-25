@@ -15348,6 +15348,21 @@
     "amount": 1100,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-knifejoy-54567364297067-20261225T161659",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "nottingham-tactical",
+   "watch_id": "knifejoy",
+   "product_name": "Nottingham Tactical TiButton Right Hand Single Lock G2 Full Size Marksman Midnight Bronze and Black Cerakote - Open Box",
+   "product": "Nottingham Tactical TiButton Right Hand Single Lock G2 Full Size Marksman Midnight Bronze and Black Cerakote - Open Box",
+   "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-single-lock-g2-full-size-marksman-midnight-bronze-and-black-cerakote-open-box",
+   "detected_at": "2026-12-25T16:16:59.509Z",
+   "price": {
+    "amount": 240.5,
+    "currency": "USD"
+   }
   }
  ]
 }
