@@ -119,7 +119,7 @@
     if (!header || header.querySelector(".xmas-greet")) return;
     var p = document.createElement("p");
     p.className = "xmas-greet";
-    p.textContent = "Merry Christmas from Machined Pens";
+    p.textContent = "Merry Christmas from Machined Pens Substack";
     if (isSW) {
       var row = header.querySelector(".sw-c-row");
       if (!row) return;
