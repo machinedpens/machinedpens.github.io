@@ -2274,6 +2274,7 @@ body.still .tp-boot, body.print .tp-boot { display: none !important; }
 @media print { .tp-boot, .tp-panel { display: none !important; } }
 
 /* Stock Watch, Terminal only: the Latest list reads as a log. Styling only; the list itself is unchanged. */
+:root[data-family="terminal"] #latest { border-left: 0; border-right: 0; }
 :root[data-family="terminal"] #latest .pen-cards { gap: 0; }
 :root[data-family="terminal"] #latest .pen-card {
   background: transparent; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0 !important;
