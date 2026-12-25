@@ -1391,7 +1391,7 @@
           },
           "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -14940,7 +14940,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T19:33:13.269Z",
+      "changed_at": "2026-12-25T19:47:39.426Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15827,7 +15827,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T19:33:13.269Z",
+      "changed_at": "2026-12-25T19:47:39.426Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16595,7 +16595,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T19:33:13.269Z",
+      "changed_at": "2026-12-25T19:47:39.426Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17545,7 +17545,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T19:33:13.269Z",
+      "changed_at": "2026-12-25T19:47:39.426Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20570,7 +20570,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T19:33:13.269Z",
+      "changed_at": "2026-12-25T19:47:39.426Z",
       "in_stock": 146,
       "total": 176,
       "items": [
@@ -23273,7 +23273,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T19:33:13.269Z",
+      "changed_at": "2026-12-25T19:47:39.426Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -34709,51 +34709,6 @@
       },
       "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
       "product": "Titanium Slim Bolt Action Pen"
-    },
-    {
-      "id": "new-modern-fuel-56363412914467-20261211T194526",
-      "type": "new",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Titanium Wallet – 12-card",
-      "product_url": "https://modernfuel.com/products/titanium-wallet",
-      "detected_at": "2026-12-11T19:45:26.048Z",
-      "price": {
-        "amount": 199,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Titanium Wallet"
-    },
-    {
-      "id": "new-modern-fuel-56363412881699-20261211T194526",
-      "type": "new",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Titanium Wallet – 8-card",
-      "product_url": "https://modernfuel.com/products/titanium-wallet",
-      "detected_at": "2026-12-11T19:45:26.048Z",
-      "price": {
-        "amount": 189,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Titanium Wallet"
-    },
-    {
-      "id": "new-modern-fuel-56363412848931-20261211T194526",
-      "type": "new",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Titanium Wallet – 5-card",
-      "product_url": "https://modernfuel.com/products/titanium-wallet",
-      "detected_at": "2026-12-11T19:45:26.048Z",
-      "price": {
-        "amount": 179,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Titanium Wallet"
     }
   ]
 }
