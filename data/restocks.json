@@ -13687,8 +13687,8 @@
       "baselined_at": "2026-12-12T15:27:25.356Z",
       "short": "BB",
       "short_label": "BB",
-      "changed_at": "2026-12-19T06:47:30.907Z",
-      "in_stock": 70,
+      "changed_at": "2026-12-25T20:02:40.909Z",
+      "in_stock": 69,
       "total": 158,
       "items": [
         {
@@ -14363,17 +14363,6 @@
           "maker": "nottingham-tactical"
         },
         {
-          "name": "TiButton Titanium Double Lock - Trifecta Parker",
-          "url": "https://www.bladeandbeam.com/products/tibutton-titanium-double-lock",
-          "price": {
-            "amount": 220,
-            "currency": "USD"
-          },
-          "product": "TiButton Titanium Double Lock - Trifecta Parker",
-          "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-double-lock",
-          "maker": "nottingham-tactical"
-        },
-        {
           "name": "TiButton Titanium Single Lock - Full Carved Blasted Full Size",
           "url": "https://www.bladeandbeam.com/products/tibutton-titanium-single-lock-1",
           "price": {
@@ -14940,7 +14929,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T20:00:11.042Z",
+      "changed_at": "2026-12-25T20:02:40.909Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15827,7 +15816,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T20:00:11.042Z",
+      "changed_at": "2026-12-25T20:02:40.909Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16595,7 +16584,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T20:00:11.042Z",
+      "changed_at": "2026-12-25T20:02:40.909Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17545,7 +17534,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T20:00:11.042Z",
+      "changed_at": "2026-12-25T20:02:40.909Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20570,7 +20559,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T20:00:11.042Z",
+      "changed_at": "2026-12-25T20:02:40.909Z",
       "in_stock": 146,
       "total": 176,
       "items": [
@@ -23273,7 +23262,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T20:00:11.042Z",
+      "changed_at": "2026-12-25T20:02:40.909Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -24977,6 +24966,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-bladeandbeam-67781454823720-20261225T200144",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "bladeandbeam",
+      "product_name": "TiButton Titanium Double Lock - Trifecta Parker",
+      "product_url": "https://www.bladeandbeam.com/products/tibutton-titanium-double-lock",
+      "detected_at": "2026-12-25T20:01:44.160Z",
+      "price": {
+        "amount": 220,
+        "currency": "USD"
+      },
+      "source_url": "https://www.bladeandbeam.com/collections/pens",
+      "product": "TiButton Titanium Double Lock - Trifecta Parker"
+    },
     {
       "id": "soldout-urbanedc-44211405291613-20261225T190229",
       "type": "sold_out",
@@ -34694,21 +34699,6 @@
       },
       "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
       "product": "Titanium Bolt Action Pen"
-    },
-    {
-      "id": "soldout-tactile-turn-53793427587440-20261211T200036",
-      "type": "sold_out",
-      "maker_slug": "tactile-turn",
-      "watch_id": "tactile-turn",
-      "product_name": "Titanium Slim Bolt Action Pen – Machined / Standard",
-      "product_url": "https://tactileturn.com/products/slim-bolt-action-pen",
-      "detected_at": "2026-12-11T20:00:36.617Z",
-      "price": {
-        "amount": 119,
-        "currency": "USD"
-      },
-      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
-      "product": "Titanium Slim Bolt Action Pen"
     }
   ]
 }
