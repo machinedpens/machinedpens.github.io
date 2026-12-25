@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -1896,8 +1896,8 @@
       "baselined_at": "2026-12-09T22:01:04.963Z",
       "short": "TRCPC",
       "short_label": "TRCPC Bolt Action",
-      "changed_at": "2026-12-24T19:35:03.497Z",
-      "in_stock": 4,
+      "changed_at": "2026-12-25T00:02:56.830Z",
+      "in_stock": 3,
       "total": 17,
       "items": [
         {
@@ -1922,18 +1922,6 @@
           "product": "Titanium bolt pens",
           "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Titanium bolt pens - 27. ***Energel refill***Titanium Stone Wash Finish, Groove Grip, SS clip --Fits Energel Refill only--",
-          "url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=45201949982874",
-          "price": {
-            "amount": 49,
-            "currency": "USD"
-          },
-          "product": "Titanium bolt pens",
-          "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -5451,7 +5439,7 @@
           },
           "product": "Caped Crusader basik.003 Cerakote Limited Edition",
           "product_url": "https://everydaykaras.com/products/caped-crusader-basik-003-cerakote-release",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -15085,7 +15073,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-24T23:47:46.017Z",
+      "changed_at": "2026-12-25T00:02:56.830Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15972,7 +15960,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-24T23:47:46.017Z",
+      "changed_at": "2026-12-25T00:02:56.830Z",
       "in_stock": 59,
       "total": 180,
       "items": [
@@ -16558,7 +16546,7 @@
           "product": "Sergey Rogovets Bolt Action Pen Damasteel V1",
           "product_url": "https://www.edclifestyle.com/sergey-rogovets-bolt-action-pen-damasteel-v1/",
           "maker": "sergey-rogovets",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -16753,7 +16741,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-24T23:47:46.017Z",
+      "changed_at": "2026-12-25T00:02:56.830Z",
       "in_stock": 73,
       "total": 310,
       "items": [
@@ -17716,7 +17704,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-24T23:47:46.017Z",
+      "changed_at": "2026-12-25T00:02:56.830Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20741,7 +20729,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-24T23:47:46.017Z",
+      "changed_at": "2026-12-25T00:02:56.830Z",
       "in_stock": 147,
       "total": 176,
       "items": [
@@ -23481,7 +23469,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-24T23:47:46.017Z",
+      "changed_at": "2026-12-25T00:02:56.830Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -25185,6 +25173,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-trc-titanium-bolt-action-pens-45201949982874-20261225T000042",
+      "type": "sold_out",
+      "maker_slug": "the-right-choice-painting-company",
+      "watch_id": "trc-titanium-bolt-action-pens",
+      "product_name": "Titanium bolt pens - 27. ***Energel refill***Titanium Stone Wash Finish, Groove Grip, SS clip --Fits Energel Refill only--",
+      "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=45201949982874",
+      "detected_at": "2026-12-25T00:00:42.800Z",
+      "price": {
+        "amount": 49,
+        "currency": "USD"
+      },
+      "source_url": "https://therightchoicepaintingcompany.com/collections/click-pens/products/titanium-bolt-action-pens",
+      "product": "Titanium bolt pens",
+      "in_stock_since": "2026-12-24T03:15:34.906Z",
+      "sold_out_in_ms": 74707894
+    },
     {
       "id": "soldout-penchetta-52443275788577-20261224T221710",
       "type": "sold_out",
