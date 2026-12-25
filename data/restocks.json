@@ -9581,7 +9581,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-25T04:17:49.193Z",
+      "changed_at": "2026-12-25T05:17:25.157Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9603,7 +9603,7 @@
           "name": "Journeyman Pen - Titanium",
           "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
           "price": {
-            "amount": 426,
+            "amount": 427,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Titanium",
@@ -9701,7 +9701,7 @@
           "name": "Pocket Pen - Black Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-black-steel",
           "price": {
-            "amount": 276,
+            "amount": 277,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Black Steel",
@@ -9715,7 +9715,7 @@
           "name": "Pocket Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/pocket-pen-jet-fuel",
           "price": {
-            "amount": 276,
+            "amount": 277,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Jet Fuel",
@@ -10735,7 +10735,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-25T04:17:49.193Z",
+      "changed_at": "2026-12-25T05:17:25.157Z",
       "in_stock": 13,
       "total": 19,
       "items": [
@@ -10887,7 +10887,7 @@
           "name": "Pulsar Polycarbonate",
           "url": "https://www.namisu.com/products/pulsar-polycarbonate-petrol",
           "price": {
-            "amount": 63,
+            "amount": 64,
             "currency": "GBP"
           },
           "product": "Pulsar Polycarbonate",
@@ -14971,7 +14971,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T05:02:57.652Z",
+      "changed_at": "2026-12-25T05:17:25.157Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15858,8 +15858,8 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T05:02:57.652Z",
-      "in_stock": 58,
+      "changed_at": "2026-12-25T05:17:25.157Z",
+      "in_stock": 59,
       "total": 180,
       "items": [
         {
@@ -16105,6 +16105,19 @@
           },
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamonds/",
+          "maker": "fellhoelter",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond Two Tone",
+          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamond-two-tone/",
+          "price": {
+            "amount": 230,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond Two Tone",
+          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamond-two-tone/",
           "maker": "fellhoelter",
           "qty": 1,
           "qty_variants": 1
@@ -16626,7 +16639,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T05:02:57.652Z",
+      "changed_at": "2026-12-25T05:17:25.157Z",
       "in_stock": 73,
       "total": 310,
       "items": [
@@ -17589,7 +17602,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T05:02:57.652Z",
+      "changed_at": "2026-12-25T05:17:25.157Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20616,7 +20629,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T05:02:57.652Z",
+      "changed_at": "2026-12-25T05:17:25.157Z",
       "in_stock": 147,
       "total": 176,
       "items": [
@@ -23356,7 +23369,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T05:02:57.652Z",
+      "changed_at": "2026-12-25T05:17:25.157Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -25060,6 +25073,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-edclifestyle-9649-20261225T051644",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "edclifestyle",
+      "product_name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond Two Tone",
+      "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamond-two-tone/",
+      "detected_at": "2026-12-25T05:16:44.827Z",
+      "price": {
+        "amount": 230,
+        "currency": "USD"
+      },
+      "source_url": "https://www.edclifestyle.com/edc-gear/",
+      "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond Two Tone"
+    },
     {
       "id": "soldout-modern-fuel-39300590272609-20261225T044531",
       "type": "sold_out",

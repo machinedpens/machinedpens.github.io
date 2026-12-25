@@ -15217,6 +15217,21 @@
    },
    "in_stock_since": "2026-12-20T22:00:38.097Z",
    "sold_out_in_ms": 369893329
+  },
+  {
+   "id": "restock-edclifestyle-9649-20261225T051644",
+   "type": "restock",
+   "maker_slug": null,
+   "maker": "fellhoelter",
+   "watch_id": "edclifestyle",
+   "product_name": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond Two Tone",
+   "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 5.5\" - Diamond Two Tone",
+   "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-5-5-diamond-two-tone/",
+   "detected_at": "2026-12-25T05:16:44.827Z",
+   "price": {
+    "amount": 230,
+    "currency": "USD"
+   }
   }
  ]
 }
