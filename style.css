@@ -2206,6 +2206,100 @@ body.print .thanks-leaves { display: none !important; }
   --t-scroll: #b9ab8e; --t-track: #e2d8bf; --t-pin-glow: rgba(168, 67, 0, .3); --t-focus: rgba(168, 67, 0, .3); --t-scrim: rgba(43, 36, 25, .35);
   --drop-live: #3f6a10; --drop-soon: #0a6480; --drop-on-live: #ffffff; --drop-on-soon: #ffffff;
 }
+/* === Playable Terminal: prompt panel + startup screen (terminal-play.js) === */
+.tp-panel { display: none; }
+:root[data-family="terminal"] .tp-panel {
+  display: block; margin: 14px 0 0; padding: 10px 12px 12px;
+  border: 1px dashed var(--line); font-family: var(--font); color: var(--ink);
+}
+.tp-label { color: var(--ink-3); font-size: 12.5px; margin-bottom: 6px; }
+.tp-out { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; font-size: 14px; line-height: 1.55; scrollbar-width: thin; }
+.tp-line { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tp-a { color: var(--accent); }
+.tp-cmd { color: var(--ink-hover); }
+.tp-dim, .tp-bk { color: var(--ink-3); }
+.tp-g { color: var(--t-green); }
+.tp-y { color: var(--t-yellow); }
+.tp-p { color: var(--t-pink); }
+.tp-help-desc { margin-left: 1.5ch; color: var(--ink-2); }
+.tp-maker-btn {
+  background: none; border: 0; padding: 2px 0; margin: 0; min-height: 28px;
+  font: inherit; color: var(--ink); cursor: pointer; text-align: left; min-height: 32px;
+}
+.tp-maker-btn:hover, .tp-maker-btn:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.tp-card { border: 1px dashed var(--accent); padding: 10px 12px; margin: 8px 0 6px; }
+.tp-card-name { font-size: 20px; color: var(--accent); line-height: 1.3; }
+.tp-kv { display: grid; grid-template-columns: max-content 1fr; column-gap: 1.5ch; font-size: 14px; line-height: 1.6; margin-top: 4px; }
+.tp-k { color: var(--ink-3); }
+.tp-v { overflow-wrap: anywhere; }
+.tp-acts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; font-size: 15px; }
+.tp-act-link { display: inline-block; padding: 8px 2px; min-height: 24px; }
+.tp-primary .tp-act-link { color: var(--t-green); }
+.tp-link .tp-act-link { color: var(--t-blue); }
+.tp-act-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tp-form { display: flex; align-items: center; gap: 1ch; border: 1px dashed var(--accent); padding: 4px 10px; margin-top: 10px; }
+.tp-prompt { font-size: 16px; }
+.tp-input {
+  flex: 1; min-width: 0; background: transparent; border: 0; outline: none;
+  font-family: var(--font); font-size: 16px; line-height: 1.5; color: var(--ink-hover);
+  padding: 7px 0; caret-color: var(--accent);
+}
+.tp-input::placeholder { color: var(--ink-3); opacity: 1; }
+.tp-form:focus-within { border-style: solid; }
+:root[data-family="terminal"] .tp-input, :root[data-family="terminal"] .tp-input:focus, :root[data-family="terminal"] .tp-input:focus-visible { border: 0; outline: none; box-shadow: none; background: transparent; }
+.tp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.tp-chip {
+  background: transparent; border: 1px dashed transparent; min-height: 40px; padding: 6px 8px;
+  font-family: var(--font); font-size: 14px; color: var(--accent); cursor: pointer; white-space: nowrap;
+  touch-action: manipulation;
+}
+.tp-chip:hover, .tp-chip:focus-visible { background: var(--accent); color: var(--on-ink); }
+.tp-chip:hover .tp-bk, .tp-chip:focus-visible .tp-bk { color: var(--on-ink); }
+.tp-cur { display: inline-block; width: .55ch; height: .95em; margin-left: .35ch; vertical-align: -.1em; background: var(--accent); animation: t-blink 1s steps(1, end) infinite; }
+@media (prefers-reduced-motion: reduce) { .tp-cur { animation: none; } }
+
+.tp-boot {
+  position: fixed; inset: 0; z-index: 100000; background: var(--bg, #141414); color: var(--ink, #e1e1e1);
+  padding: 26px 20px; font-family: var(--font, monospace); font-size: 15px; line-height: 1.8; cursor: pointer;
+}
+.tp-boot-path { color: var(--ink-3); font-size: 12.5px; }
+.tp-boot-title { font-size: 30px; font-weight: 300; line-height: 1.2; margin: 26px 0 4px; max-width: 15ch; }
+.tp-boot-rule { border-top: 2px dashed var(--t-green); opacity: .85; margin: 18px 0; }
+.tp-boot-bar { height: 3px; background: var(--t-track); margin-top: 18px; position: relative; }
+.tp-boot-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent); animation: tp-load 1.1s ease-out forwards; }
+@keyframes tp-load { to { width: 100%; } }
+.tp-boot-ready { margin-top: 16px; }
+.tp-boot-skip { position: absolute; left: 20px; right: 20px; bottom: 34px; text-align: center; color: var(--ink-3); font-size: 14px; border-top: 1px dashed var(--line); padding-top: 16px; }
+body.still .tp-boot, body.print .tp-boot { display: none !important; }
+@media print { .tp-boot, .tp-panel { display: none !important; } }
+
+/* Stock Watch, Terminal only: the Latest list reads as a log. Styling only; the list itself is unchanged. */
+:root[data-family="terminal"] #latest .pen-cards { gap: 0; }
+:root[data-family="terminal"] #latest .pen-card {
+  background: transparent; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0 !important;
+  padding: 8px 2px;
+}
+:root[data-family="terminal"] #latest .pen-card-name::after { border-radius: 0; }
+:root[data-family="terminal"] #latest .pen-card--headline .pen-card-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 0 1.2ch; }
+:root[data-family="terminal"] #latest .pen-card--headline .pen-card-head::before {
+  font-size: 13px; letter-spacing: .02em; white-space: nowrap; order: -1;
+}
+:root[data-family="terminal"] #latest .pen-card--in.pen-card--headline .pen-card-head::before { content: "IN"; color: var(--t-green); }
+:root[data-family="terminal"] #latest .pen-card--out.pen-card--headline .pen-card-head::before { content: "SOLD OUT"; color: var(--accent); }
+:root[data-family="terminal"] #latest .pen-card--headline .pen-card-head-side { margin-left: auto; }
+:root[data-family="terminal"] #latest .pen-card-maker { color: var(--accent); }
+:root[data-family="terminal"] #latest .pen-card:not(.pen-card--headline) .pen-card-name::before { font-size: 12.5px; margin-right: 1.2ch; letter-spacing: .02em; }
+:root[data-family="terminal"] #latest .pen-card--in:not(.pen-card--headline) .pen-card-name::before { content: "IN"; color: var(--t-green); }
+:root[data-family="terminal"] #latest .pen-card--out:not(.pen-card--headline) .pen-card-name::before { content: "SOLD OUT"; color: var(--accent); }
+:root[data-family="terminal"] #latest .pen-card-meta time::before { content: "// "; color: var(--ink-3); }
+:root[data-family="terminal"] #latest .pen-cards > .sw-deck { margin-top: 0; padding-bottom: 0; }
+:root[data-family="terminal"] #latest .pen-cards > .sw-deck::before,
+:root[data-family="terminal"] #latest .pen-cards > .sw-deck::after { display: none; }
+:root[data-family="terminal"] #latest .pen-cards > .sw-deck > details.sw-deck-details > summary {
+  background: transparent; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; color: var(--ink-3); font-weight: 400; padding: 8px 2px;
+}
+:root[data-family="terminal"] #latest .pen-cards > .pen-card:has(+ .sw-deck) { border-bottom: 0; }
+
 /* === End fun theme: Terminal === */
 
 /* === Fun themes (more) === */
