@@ -14965,7 +14965,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T12:48:07.596Z",
+      "changed_at": "2026-12-25T13:02:55.610Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15852,8 +15852,8 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T12:48:07.596Z",
-      "in_stock": 59,
+      "changed_at": "2026-12-25T13:02:55.610Z",
+      "in_stock": 58,
       "total": 180,
       "items": [
         {
@@ -15930,19 +15930,6 @@
           },
           "product": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Marine Crayon",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-marine-crayon/",
-          "maker": "fellhoelter",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Mud Flap Lady",
-          "url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-mud-flap-lady/",
-          "price": {
-            "amount": 230,
-            "currency": "USD"
-          },
-          "product": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Mud Flap Lady",
-          "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-mud-flap-lady/",
           "maker": "fellhoelter",
           "qty": 1,
           "qty_variants": 1
@@ -16633,7 +16620,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T12:48:07.596Z",
+      "changed_at": "2026-12-25T13:02:55.610Z",
       "in_stock": 73,
       "total": 310,
       "items": [
@@ -17596,7 +17583,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T12:48:07.596Z",
+      "changed_at": "2026-12-25T13:02:55.610Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20621,7 +20608,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T12:48:07.596Z",
+      "changed_at": "2026-12-25T13:02:55.610Z",
       "in_stock": 147,
       "total": 176,
       "items": [
@@ -23361,7 +23348,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T12:48:07.596Z",
+      "changed_at": "2026-12-25T13:02:55.610Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -25065,6 +25052,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-edclifestyle-9686-20261225T130155",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "edclifestyle",
+      "product_name": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Mud Flap Lady",
+      "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-copper-bolt-action-pen-5-5-mud-flap-lady/",
+      "detected_at": "2026-12-25T13:01:55.831Z",
+      "price": {
+        "amount": 230,
+        "currency": "USD"
+      },
+      "source_url": "https://www.edclifestyle.com/edc-gear/",
+      "product": "Fellhoelter TiBolt Copper Bolt Action Pen 5.5\" - Mud Flap Lady"
+    },
     {
       "id": "soldout-karas-pen-co-49267059064932-20261225T080036",
       "type": "sold_out",
