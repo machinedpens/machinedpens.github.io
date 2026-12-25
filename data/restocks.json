@@ -1287,6 +1287,26 @@
       "short_label": "ASC"
     },
     {
+      "id": "gpknives",
+      "label": "GP Knives",
+      "retailer": true,
+      "brand_source": "title",
+      "known_makers_only": true,
+      "url": "https://www.gpknives.com/pens-pencils",
+      "check": {
+        "method": "magento-category-html",
+        "url": "https://www.gpknives.com/pens-pencils",
+        "delay_ms": 750
+      },
+      "exclude": [
+        "pencil",
+        "refill"
+      ],
+      "how": "Magento Pens & Pencils category (all pages, scraped with a short pause between pages): each product is an item, in stock when its card says In Stock and sold out when it says Out of Stock. Pencils and refills are skipped. Only pens from makers on the Maker Map are kept. Maker comes from the start of the title. Price is in dollars.",
+      "short": "GPK",
+      "short_label": "GPK"
+    },
+    {
       "id": "tripleaughtdesign",
       "retailer": true,
       "label": "Triple Aught Design",

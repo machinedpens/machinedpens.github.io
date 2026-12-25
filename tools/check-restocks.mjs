@@ -566,6 +566,92 @@ export async function fetchMivaCategoryItems(watch) {
   return items;
 }
 
+// Magento category markup (GP Knives): <li class="item product product-item product-item-info"> cards.
+// Each card shows "In Stock" or "Out of Stock"; out-of-stock cards show no price.
+const MAGENTO_CARD_RE = /<li class="item product product-item product-item-info"/g;
+
+export function parseMagentoToolbar(html) {
+  const m = /<p class="toolbar-amount"[^>]*>[\s\S]*?<span class="toolbar-number">([\d,]+)<\/span>\s*-\s*<span class="toolbar-number">([\d,]+)<\/span>\s*of\s*<span class="toolbar-number">([\d,]+)<\/span>/i.exec(html);
+  if (!m) return null;
+  const n = (s) => parseInt(s.replace(/,/g, ''), 10);
+  return { from: n(m[1]), to: n(m[2]), total: n(m[3]) };
+}
+
+export function parseMagentoCategory(html, baseUrl) {
+  const base = new URL(baseUrl);
+  const starts = [];
+  for (const m of html.matchAll(MAGENTO_CARD_RE)) starts.push(m.index);
+  const items = [];
+  for (let i = 0; i < starts.length; i++) {
+    let card = html.slice(starts[i], i + 1 < starts.length ? starts[i + 1] : undefined);
+    const end = card.indexOf('</li>');
+    if (end >= 0) card = card.slice(0, end);
+    const idM = /product-image-container-(\d+)/.exec(card) || /data-product-id="(\d+)"/.exec(card);
+    if (!idM) throw new Error('Magento card without product id on ' + baseUrl);
+    const id = idM[1];
+    const titleM = /<strong class="product name product-item-name">[\s\S]*?<a class="product-item-link"\s*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i.exec(card);
+    if (!titleM) throw new Error('Magento card without title link ' + id);
+    const name = decodeEntities(titleM[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+    let url;
+    try {
+      const resolved = new URL(decodeEntities(titleM[1]), base);
+      resolved.search = '';
+      resolved.hash = '';
+      url = resolved.toString();
+      if (resolved.host !== base.host) continue;
+    } catch {
+      throw new Error('Bad product URL for Magento card ' + id);
+    }
+    const statusM = /class="product stock-status ([^"]*)"/i.exec(card);
+    const status = statusM ? statusM[1].trim().toLowerCase() : '';
+    let available;
+    if (status === 'in-stock') available = true;
+    else if (status === 'out-of-stock') available = false;
+    else throw new Error('Unrecognized stock status for card ' + id);
+    const priceM = /data-price-amount="([\d.,]+)"\s*data-price-type="finalPrice"/i.exec(card);
+    const priceValue = priceM ? parseFloat(priceM[1].replace(/,/g, '')) : NaN;
+    const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
+    items.push({ id, name, url, category: '', price, available, brand: '' });
+  }
+  return { items, toolbar: parseMagentoToolbar(html) };
+}
+
+export async function fetchMagentoCategoryItems(watch) {
+  const baseUrl = new URL(watch.check.url);
+  const delay = bcPageDelayMs(watch) || 750;
+  const items = [];
+  const seen = new Set();
+  let total = null;
+  let firstPageCount = 0;
+  for (let page = 1; page <= 20; page++) {
+    const pageUrl = new URL(baseUrl);
+    if (page > 1) pageUrl.searchParams.set('p', String(page));
+    if (page > 1) await sleep(delay);
+    const html = await fetchTextWithTimeout(pageUrl.toString());
+    const parsed = parseMagentoCategory(html, pageUrl.toString());
+    if (parsed.toolbar && total === null) total = parsed.toolbar.total;
+    if (page === 1) firstPageCount = parsed.items.length;
+    if (parsed.items.length === 0) {
+      if (page === 1) throw new Error('No Magento product cards on ' + pageUrl);
+      break;
+    }
+    let newIds = 0;
+    for (const item of parsed.items) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      newIds++;
+      items.push(item);
+    }
+    if (parsed.toolbar && parsed.toolbar.to >= parsed.toolbar.total) break;
+    if (newIds === 0 || parsed.items.length < firstPageCount) break;
+    if (page === 20) throw new Error('Pagination exceeded 20 pages on ' + baseUrl);
+  }
+  if (total !== null && items.length < total) {
+    throw new Error('Incomplete listing: expected ' + total + ' items, got ' + items.length);
+  }
+  return items;
+}
+
 async function main() {
   const [restocksData, stateData] = await Promise.all([
     readJSON(RESTOCKS_FILE, { updated: todayISO(), watch: [], restocks: [] }),
@@ -629,7 +715,7 @@ async function main() {
   for (const watch of watches) {
     const watchId = watch.id;
     const method = watch.check?.method;
-    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json' && method !== 'ack-search-html' && method !== 'miva-category-html') {
+    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json' && method !== 'ack-search-html' && method !== 'miva-category-html' && method !== 'magento-category-html') {
       continue;
     }
     totalChecked++;
@@ -803,6 +889,17 @@ async function main() {
     } else if (method === 'miva-category-html') {
       try {
         items = await fetchMivaCategoryItems(watch);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+    } else if (method === 'magento-category-html') {
+      try {
+        items = await fetchMagentoCategoryItems(watch);
       } catch (e) {
         errors.push({ watch: watchId, message: e.message });
         continue;
@@ -1100,7 +1197,7 @@ async function main() {
         products[productId] = productRecord;
         if (available) inStockCount++;
       }
-    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json' || method === 'ack-search-html' || method === 'miva-category-html') {
+    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json' || method === 'ack-search-html' || method === 'miva-category-html' || method === 'magento-category-html') {
       // BigCommerce category: items are {id,name,url,category,price,available,brand}
       for (const item of items) {
         const productId = String(item.id);
