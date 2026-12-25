@@ -1909,7 +1909,7 @@
           },
           "product": "Titanium bolt pens",
           "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -9472,7 +9472,7 @@
           },
           "product": "Liminal Squire Hex Pen",
           "product_url": "https://baronfig.com/products/liminal-squire-hex",
-          "qty": 48,
+          "qty": 47,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -15051,7 +15051,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T03:32:45.805Z",
+      "changed_at": "2026-12-25T03:47:42.093Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15938,7 +15938,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T03:32:45.805Z",
+      "changed_at": "2026-12-25T03:47:42.093Z",
       "in_stock": 59,
       "total": 180,
       "items": [
@@ -16719,7 +16719,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T03:32:45.805Z",
+      "changed_at": "2026-12-25T03:47:42.093Z",
       "in_stock": 73,
       "total": 310,
       "items": [
@@ -17682,7 +17682,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T03:32:45.805Z",
+      "changed_at": "2026-12-25T03:47:42.093Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20709,7 +20709,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T03:32:45.805Z",
+      "changed_at": "2026-12-25T03:47:42.093Z",
       "in_stock": 147,
       "total": 176,
       "items": [
@@ -23449,7 +23449,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T03:32:45.805Z",
+      "changed_at": "2026-12-25T03:47:42.093Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -34704,201 +34704,6 @@
       },
       "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
       "product": "Ranger Galaxie XL Cerakote Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-49293555662948-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Brass Bolt – Schmidt EasyFlow 9000 - Black",
-      "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 90,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Brass Bolt"
-    },
-    {
-      "id": "soldout-karas-pen-co-67694627782756-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Tumbled Brass EDK – Monteverde P41BK Extra Fine Gel - Black",
-      "product_url": "https://karaskustoms.com/products/tumbled-aluminum-edk-copy",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 80,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Tumbled Brass EDK"
-    },
-    {
-      "id": "soldout-karas-pen-co-67695496233060-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Prospector Modal Pen Special Release – Smooth - Blue / Schmidt EasyFlow 9000 - Black",
-      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 89,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Prospector Modal Pen Special Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-67695558885476-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Prospector Modal Pen Special Release – Smooth - Blue / Pilot G2 Refill",
-      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 89,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Prospector Modal Pen Special Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-67695496167524-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Prospector Modal Pen Special Release – Smooth - Blue / Monteverde P42BK Fine Gel - Black",
-      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 89,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Prospector Modal Pen Special Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-67695496134756-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Prospector Modal Pen Special Release – Smooth - Blue / Monteverde P41BK Extra Fine Gel - Black",
-      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 89,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Prospector Modal Pen Special Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-67695495970916-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Schmidt EasyFlow 9000 - Black",
-      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 89,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Prospector Modal Pen Special Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-67695495905380-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Monteverde P42BK Fine Gel - Black",
-      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 89,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Prospector Modal Pen Special Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-67695495872612-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Prospector Modal Pen Special Release – Mk II (Frag) - Blue / Monteverde P41BK Extra Fine Gel - Black",
-      "product_url": "https://karaskustoms.com/products/prospector-modal-pen-special-release",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 89,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Prospector Modal Pen Special Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-67695651127396-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Olive & Black Modal Pen Special Release – Mk II (Frag) - Olive / Monteverde P42BK Fine Gel - Black",
-      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 85,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Olive & Black Modal Pen Special Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-67695651094628-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Pilot G2 Refill",
-      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 85,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Olive & Black Modal Pen Special Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-67695651029092-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Monteverde P42BK Fine Gel - Black",
-      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 85,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Olive & Black Modal Pen Special Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-67695610822756-20261211T034037",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Monteverde P41BK Extra Fine Gel - Black",
-      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-      "detected_at": "2026-12-11T03:40:37.395Z",
-      "price": {
-        "amount": 85,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Olive & Black Modal Pen Special Release"
     }
   ]
 }
