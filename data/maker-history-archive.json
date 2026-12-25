@@ -15333,6 +15333,21 @@
    "product_url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-partially-carved-zircuti-5-parker-rhsl/",
    "detected_at": "2026-12-25T14:01:59.705Z",
    "price": null
+  },
+  {
+   "id": "soldout-recon1-46001155014842-20261225T154640",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "fellhoelter",
+   "watch_id": "recon1",
+   "product_name": "Cptn Axel Full Size TiBolt Pen - CrystalTi - Steel Flame Bronze Hard Hannya Pocket Clip - Fap Cap",
+   "product": "Cptn Axel Full Size TiBolt Pen - CrystalTi - Steel Flame Bronze Hard Hannya Pocket Clip - Fap Cap",
+   "product_url": "https://recon1.com/products/cptn-axel-full-size-tibolt-pen-crystalti-steel-flame-bronze-hard-hannya-pocket-clip-fap-cap",
+   "detected_at": "2026-12-25T15:46:40.744Z",
+   "price": {
+    "amount": 1100,
+    "currency": "USD"
+   }
   }
  ]
 }
