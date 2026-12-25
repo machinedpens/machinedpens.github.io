@@ -1909,7 +1909,7 @@
           },
           "product": "Titanium bolt pens",
           "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -14923,7 +14923,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T23:17:54.797Z",
+      "changed_at": "2026-12-25T23:32:41.357Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15810,7 +15810,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T23:17:54.797Z",
+      "changed_at": "2026-12-25T23:32:41.357Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16578,7 +16578,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T23:17:54.797Z",
+      "changed_at": "2026-12-25T23:32:41.357Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17528,7 +17528,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T23:17:54.797Z",
+      "changed_at": "2026-12-25T23:32:41.357Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20553,7 +20553,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T23:17:54.797Z",
+      "changed_at": "2026-12-25T23:32:41.357Z",
       "in_stock": 146,
       "total": 176,
       "items": [
@@ -23256,7 +23256,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T23:17:54.797Z",
+      "changed_at": "2026-12-25T23:32:41.357Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -34678,21 +34678,6 @@
       },
       "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
       "product": "Clip Action Grab Bag [Short]"
-    },
-    {
-      "id": "restock-tactile-turn-53793563148656-20261211T233026",
-      "type": "restock",
-      "maker_slug": "tactile-turn",
-      "watch_id": "tactile-turn",
-      "product_name": "Titanium Bolt Action Pen – Stonewashed / Standard",
-      "product_url": "https://tactileturn.com/products/bolt-action-pen",
-      "detected_at": "2026-12-11T23:30:26.082Z",
-      "price": {
-        "amount": 119,
-        "currency": "USD"
-      },
-      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
-      "product": "Titanium Bolt Action Pen"
     }
   ]
 }
