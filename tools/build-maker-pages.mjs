@@ -800,6 +800,7 @@ ${about}
   ${upcoming.length ? STATE_SCRIPT : ""}
   ${restocksHtml ? `<script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>` : ""}
   ${cardsAssets(m, restocksHtml, "js")}<script src="/track.js?v=20261214e" defer><\/script>
+  <script src="/xmas.js?v=20261224x" defer><\/script>
   <script>
     (function () {
       if (/[?&]still=1\\b/.test(location.search)) return;
@@ -914,6 +915,7 @@ ${itemsHtml}
   </footer>
   <script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>
   <script src="/track.js?v=20261214e" defer><\/script>
+  <script src="/xmas.js?v=20261224x" defer><\/script>
   <script>
     (function () {
       if (/[?&]still=1\\b/.test(location.search)) return;
