@@ -15248,6 +15248,34 @@
    },
    "in_stock_since": "2026-12-24T03:15:34.906Z",
    "sold_out_in_ms": 95392157
+  },
+  {
+   "id": "restock-trc-titanium-bolt-action-pens-41571726164122-20261225T070033",
+   "type": "restock",
+   "maker_slug": "the-right-choice-painting-company",
+   "watch_id": "trc-titanium-bolt-action-pens",
+   "product_name": "Titanium bolt pens - 10. Milled Frag Titanium bolt pen, Energel refill",
+   "product": "Titanium bolt pens",
+   "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=41571726164122",
+   "detected_at": "2026-12-25T07:00:33.635Z",
+   "price": {
+    "amount": 75,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "restock-trc-titanium-bolt-action-pens-45201949982874-20261225T070033",
+   "type": "restock",
+   "maker_slug": "the-right-choice-painting-company",
+   "watch_id": "trc-titanium-bolt-action-pens",
+   "product_name": "Titanium bolt pens - 27. ***Energel refill***Titanium Stone Wash Finish, Groove Grip, SS clip --Fits Energel Refill only--",
+   "product": "Titanium bolt pens",
+   "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=45201949982874",
+   "detected_at": "2026-12-25T07:00:33.635Z",
+   "price": {
+    "amount": 49,
+    "currency": "USD"
+   }
   }
  ]
 }

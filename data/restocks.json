@@ -1896,8 +1896,8 @@
       "baselined_at": "2026-12-09T22:01:04.963Z",
       "short": "TRCPC",
       "short_label": "TRCPC Bolt Action",
-      "changed_at": "2026-12-25T05:47:42.221Z",
-      "in_stock": 2,
+      "changed_at": "2026-12-25T07:02:44.020Z",
+      "in_stock": 4,
       "total": 17,
       "items": [
         {
@@ -1910,6 +1910,30 @@
           "product": "Titanium bolt pens",
           "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
           "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Titanium bolt pens - 10. Milled Frag Titanium bolt pen, Energel refill",
+          "url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=41571726164122",
+          "price": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "product": "Titanium bolt pens",
+          "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "Titanium bolt pens - 27. ***Energel refill***Titanium Stone Wash Finish, Groove Grip, SS clip --Fits Energel Refill only--",
+          "url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=45201949982874",
+          "price": {
+            "amount": 49,
+            "currency": "USD"
+          },
+          "product": "Titanium bolt pens",
+          "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -3483,7 +3507,9 @@
             "currency": "USD"
           },
           "product": "Wide-Boy Copper Bolt Experimental Release",
-          "product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release"
+          "product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release",
+          "qty": 21,
+          "qty_variants": 1
         },
         {
           "name": "Winter Wonderland Vertex Limited Edition",
@@ -14959,7 +14985,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T06:47:37.107Z",
+      "changed_at": "2026-12-25T07:02:44.020Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15846,7 +15872,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T06:47:37.107Z",
+      "changed_at": "2026-12-25T07:02:44.020Z",
       "in_stock": 59,
       "total": 180,
       "items": [
@@ -16627,7 +16653,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T06:47:37.107Z",
+      "changed_at": "2026-12-25T07:02:44.020Z",
       "in_stock": 73,
       "total": 310,
       "items": [
@@ -17590,7 +17616,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T06:47:37.107Z",
+      "changed_at": "2026-12-25T07:02:44.020Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20615,7 +20641,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T06:47:37.107Z",
+      "changed_at": "2026-12-25T07:02:44.020Z",
       "in_stock": 147,
       "total": 176,
       "items": [
@@ -23355,7 +23381,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T06:47:37.107Z",
+      "changed_at": "2026-12-25T07:02:44.020Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -25059,6 +25085,36 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-trc-titanium-bolt-action-pens-45201949982874-20261225T070033",
+      "type": "restock",
+      "maker_slug": "the-right-choice-painting-company",
+      "watch_id": "trc-titanium-bolt-action-pens",
+      "product_name": "Titanium bolt pens - 27. ***Energel refill***Titanium Stone Wash Finish, Groove Grip, SS clip --Fits Energel Refill only--",
+      "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=45201949982874",
+      "detected_at": "2026-12-25T07:00:33.635Z",
+      "price": {
+        "amount": 49,
+        "currency": "USD"
+      },
+      "source_url": "https://therightchoicepaintingcompany.com/collections/click-pens/products/titanium-bolt-action-pens",
+      "product": "Titanium bolt pens"
+    },
+    {
+      "id": "restock-trc-titanium-bolt-action-pens-41571726164122-20261225T070033",
+      "type": "restock",
+      "maker_slug": "the-right-choice-painting-company",
+      "watch_id": "trc-titanium-bolt-action-pens",
+      "product_name": "Titanium bolt pens - 10. Milled Frag Titanium bolt pen, Energel refill",
+      "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens?variant=41571726164122",
+      "detected_at": "2026-12-25T07:00:33.635Z",
+      "price": {
+        "amount": 75,
+        "currency": "USD"
+      },
+      "source_url": "https://therightchoicepaintingcompany.com/collections/click-pens/products/titanium-bolt-action-pens",
+      "product": "Titanium bolt pens"
+    },
     {
       "id": "soldout-trc-titanium-bolt-action-pens-41571726164122-20261225T054527",
       "type": "sold_out",
