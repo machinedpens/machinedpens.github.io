@@ -10,6 +10,10 @@ import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
 import { runCartPass, appendQtyHistory, HEARTBEAT_MS } from './cart-qty.mjs';
 import { loadSigner, signRequest } from '../push-worker/src/wba.mjs';
 import { createRequire } from 'node:module';
+import { execFile } from 'node:child_process';
+import { mkdtemp, readFile as readFileFs, rm as rmFs } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 // Gift cards are never pens: one shared rule for every watch (maker-filter.js), also applied by the publish gate.
 const { isGiftCard } = createRequire(import.meta.url)('../maker-filter.js');
@@ -616,6 +620,54 @@ export function parseMagentoCategory(html, baseUrl) {
   return { items, toolbar: parseMagentoToolbar(html) };
 }
 
+// Opt-in watch.check.fetch_via "curl": read HTML with the curl binary instead of fetch.
+// GP Knives' Cloudflare returns a 403 challenge page to Node's fetch but serves curl normally.
+// execFile passes the URL as one argument (no shell). Any failure throws, so the watch is
+// reported as an error and its saved stock is left unchanged.
+export function curlHtmlResult(stdout) {
+  const text = String(stdout ?? '');
+  const nl = text.lastIndexOf('\n');
+  const status = nl >= 0 ? text.slice(nl + 1).trim() : '';
+  if (!/^\d{3}$/.test(status)) throw new Error('curl returned no HTTP status');
+  return { status: Number(status), body: text.slice(0, nl) };
+}
+
+export function assertCurlPageOk(status, body, url, headers = '') {
+  if (/<title>\s*Just a moment\.\.\./i.test(body) || /^cf-mitigated:/im.test(headers)) {
+    throw new Error('Cloudflare challenge page (HTTP ' + status + ') for ' + url);
+  }
+  if (status !== 200) throw new Error('HTTP ' + status + ' for ' + url);
+  return body;
+}
+
+async function fetchTextWithCurl(url) {
+  const target = String(url);
+  if (!/^https?:\/\//i.test(target)) throw new Error('Refusing non-http URL for curl: ' + target);
+  // Response headers go to a temp file so the cf-mitigated header can be checked.
+  const dir = await mkdtemp(join(tmpdir(), 'sw-curl-'));
+  const headerFile = join(dir, 'headers');
+  const args = ['-sS', '-L', '--max-time', String(Math.ceil(FETCH_TIMEOUT / 1000)),
+    '-A', BC_USER_AGENT, '-H', 'Accept: text/html,application/xhtml+xml',
+    '-D', headerFile, '-w', '\n%{http_code}', '--', target];
+  try {
+    const stdout = await new Promise((resolvePromise, reject) => {
+      execFile('curl', args, { maxBuffer: 32 * 1024 * 1024, timeout: FETCH_TIMEOUT + 5000, encoding: 'utf8' }, (err, out, stderr) => {
+        if (err) reject(new Error('curl failed for ' + target + ': ' + (String(stderr || err.message).trim() || 'exit ' + err.code)));
+        else resolvePromise(out);
+      });
+    });
+    const headers = await readFileFs(headerFile, 'utf8').catch(() => '');
+    const { status, body } = curlHtmlResult(stdout);
+    return assertCurlPageOk(status, body, target, headers);
+  } finally {
+    await rmFs(dir, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
+function fetchHtmlForWatch(watch, url) {
+  return watch.check?.fetch_via === 'curl' ? fetchTextWithCurl(url) : fetchTextWithTimeout(url);
+}
+
 export async function fetchMagentoCategoryItems(watch) {
   const baseUrl = new URL(watch.check.url);
   const delay = bcPageDelayMs(watch) || 750;
@@ -627,7 +679,7 @@ export async function fetchMagentoCategoryItems(watch) {
     const pageUrl = new URL(baseUrl);
     if (page > 1) pageUrl.searchParams.set('p', String(page));
     if (page > 1) await sleep(delay);
-    const html = await fetchTextWithTimeout(pageUrl.toString());
+    const html = await fetchHtmlForWatch(watch, pageUrl.toString());
     const parsed = parseMagentoCategory(html, pageUrl.toString());
     if (parsed.toolbar && total === null) total = parsed.toolbar.total;
     if (page === 1) firstPageCount = parsed.items.length;

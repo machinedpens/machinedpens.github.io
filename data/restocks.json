@@ -1296,7 +1296,8 @@
       "check": {
         "method": "magento-category-html",
         "url": "https://www.gpknives.com/pens-pencils",
-        "delay_ms": 750
+        "delay_ms": 750,
+        "fetch_via": "curl"
       },
       "exclude": [
         "pencil",

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parseMagentoCategory, parseMagentoToolbar } from './check-restocks.mjs';
+import { parseMagentoCategory, parseMagentoToolbar, curlHtmlResult, assertCurlPageOk } from './check-restocks.mjs';
 import { loadAliases, resolveMaker } from './brand-match.mjs';
 
 const page1 = readFileSync(new URL('./fixtures/gpknives-pens-page1.html', import.meta.url), 'utf8');
@@ -94,4 +94,26 @@ test('gpknives watch is configured as a map-only Magento retailer', () => {
   assert.equal(w[0].check.url, 'https://www.gpknives.com/pens-pencils');
   assert.deepEqual(w[0].exclude, ['pencil', 'refill']);
   assert.equal(data.watch.filter((x) => x.short === 'GPK').length, 1);
+});
+
+test('curlHtmlResult splits the body from the trailing HTTP status', () => {
+  assert.deepEqual(curlHtmlResult('<html>\n<p>ok</p>\n200'), { status: 200, body: '<html>\n<p>ok</p>' });
+  assert.deepEqual(curlHtmlResult('blocked\n403'), { status: 403, body: 'blocked' });
+  assert.throws(() => curlHtmlResult('<html>no status</html>'), /no HTTP status/);
+});
+
+test('assertCurlPageOk returns 200 pages and rejects errors and Cloudflare challenges', () => {
+  assert.equal(assertCurlPageOk(200, '<html>pens</html>', 'U', 'HTTP/2 200\r\nserver: cloudflare\r\n'), '<html>pens</html>');
+  assert.throws(() => assertCurlPageOk(404, 'missing', 'U'), /HTTP 404 for U/);
+  assert.throws(() => assertCurlPageOk(503, 'down', 'U'), /HTTP 503 for U/);
+  assert.throws(() => assertCurlPageOk(403, '<html><head><title>Just a moment...</title></head></html>', 'U'), /Cloudflare challenge page \(HTTP 403\) for U/);
+  assert.throws(() => assertCurlPageOk(200, '<html><head><title>Just a moment...</title></head></html>', 'U'), /Cloudflare challenge/);
+  assert.throws(() => assertCurlPageOk(403, 'blocked', 'U', 'HTTP/2 403\r\ncf-mitigated: challenge\r\n'), /Cloudflare challenge page \(HTTP 403\) for U/);
+});
+
+test('only the GP Knives watch opts in to curl', () => {
+  const data = JSON.parse(readFileSync(new URL('../data/restocks.json', import.meta.url), 'utf8'));
+  const curlWatches = data.watch.filter((w) => w.check && w.check.fetch_via === 'curl').map((w) => w.id);
+  assert.deepEqual(curlWatches, ['gpknives']);
+  assert.equal(data.watch.find((w) => w.id === 'gpknives').check.delay_ms, 750);
 });
