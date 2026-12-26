@@ -33555,7 +33555,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-26T17:40:19.144Z",
+          "qty_cart_at": "2026-12-26T21:48:31.021Z",
           "qty_cart": 19,
           "qty_cart_status": "ok"
         },
@@ -33572,7 +33572,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-26T17:40:19.144Z",
+          "qty_cart_at": "2026-12-26T21:48:31.021Z",
           "qty_cart": 1,
           "qty_cart_status": "ok"
         },
@@ -33603,7 +33603,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-26T17:40:19.144Z",
+          "qty_cart_at": "2026-12-26T21:48:31.021Z",
           "qty_cart": 25,
           "qty_cart_status": "ok"
         },
@@ -33620,7 +33620,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-26T17:40:19.144Z",
+          "qty_cart_at": "2026-12-26T21:48:31.021Z",
           "qty_cart": 23,
           "qty_cart_status": "ok"
         },
@@ -33637,7 +33637,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-26T17:40:19.144Z",
+          "qty_cart_at": "2026-12-26T21:48:31.021Z",
           "qty_cart": 25,
           "qty_cart_status": "ok"
         },
@@ -33670,7 +33670,7 @@
           "baseline": true,
           "qty_cart_at": "2026-12-26T17:40:19.144Z",
           "qty_cart": 3,
-          "qty_cart_status": "ok"
+          "qty_cart_status": "blocked"
         },
         "44345825525811": {
           "name": "Precision Press Pen - NETRUNNER V-SPEC",
@@ -33828,8 +33828,8 @@
         }
       },
       "cart_meta": {
-        "blocks": 0,
-        "backoff_until": "2026-12-26T10:27:41.758Z"
+        "blocks": 1,
+        "backoff_until": "2026-12-27T21:48:31.021Z"
       }
     },
     "ensso": {
@@ -87717,7 +87717,7 @@
           "listed_at": "2026-12-09T08:47:20-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-26T17:40:19.144Z",
+          "qty_cart_at": "2026-12-26T21:48:31.021Z",
           "qty_cart": 7,
           "qty_cart_status": "ok"
         },
@@ -87762,7 +87762,7 @@
           "listed_at": "2026-11-20T08:52:10-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-26T17:40:19.144Z",
+          "qty_cart_at": "2026-12-26T21:48:31.021Z",
           "qty_cart": 12,
           "qty_cart_status": "ok"
         },
@@ -87779,7 +87779,7 @@
           "listed_at": "2026-09-11T08:56:36-07:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-26T17:40:19.144Z",
+          "qty_cart_at": "2026-12-26T21:48:31.021Z",
           "qty_cart": 13,
           "qty_cart_status": "ok"
         },
