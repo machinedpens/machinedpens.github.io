@@ -3780,7 +3780,7 @@
           },
           "product": "Machine Era Pen | Original Brass",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-solid-brass",
-          "qty": 40,
+          "qty": 39,
           "qty_variants": 1
         },
         {
@@ -3817,8 +3817,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-25T22:32:55.712Z",
-      "in_stock": 27,
+      "changed_at": "2026-12-26T20:03:26.609Z",
+      "in_stock": 31,
       "total": 173,
       "items": [
         {
@@ -3932,6 +3932,36 @@
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
         },
         {
+          "name": "ADJUSTABLE BOLT ACTION PEN – Titanium / Grooved",
+          "url": "https://modernfuel.com/products/the-bolt-action",
+          "price": {
+            "amount": 109,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN",
+          "product_url": "https://modernfuel.com/products/the-bolt-action"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Titanium / Grooved / Clip",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
+          "name": "Adjustable Bolt Action Pen – Titanium / Grooved / Clipless",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+          "price": {
+            "amount": 109,
+            "currency": "USD"
+          },
+          "product": "Adjustable Bolt Action Pen",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen"
+        },
+        {
           "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Bronze / Grooved",
           "url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
           "price": {
@@ -3976,6 +4006,16 @@
           "url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
           "price": {
             "amount": 99,
+            "currency": "USD"
+          },
+          "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
+          "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
+        },
+        {
+          "name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Titanium / Grooved",
+          "url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+          "price": {
+            "amount": 149,
             "currency": "USD"
           },
           "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP",
@@ -4989,7 +5029,7 @@
           },
           "product": "Clickshift™ \"Skelly Helix\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-helix-custom-titanium-pen-matte",
-          "qty": 90,
+          "qty": 89,
           "qty_variants": 1
         },
         {
@@ -14987,7 +15027,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T19:48:46.406Z",
+      "changed_at": "2026-12-26T20:03:26.609Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15874,7 +15914,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T19:48:46.406Z",
+      "changed_at": "2026-12-26T20:03:26.609Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16629,7 +16669,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T19:48:46.406Z",
+      "changed_at": "2026-12-26T20:03:26.609Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17579,7 +17619,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T19:48:46.406Z",
+      "changed_at": "2026-12-26T20:03:26.609Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20606,7 +20646,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T19:48:46.406Z",
+      "changed_at": "2026-12-26T20:03:26.609Z",
       "in_stock": 144,
       "total": 176,
       "items": [
@@ -23274,7 +23314,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T19:48:46.406Z",
+      "changed_at": "2026-12-26T20:03:26.609Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24490,7 +24530,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-26T19:48:46.406Z",
+      "changed_at": "2026-12-26T20:03:26.609Z",
       "in_stock": 61,
       "total": 270,
       "items": [
@@ -25511,7 +25551,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-26T19:48:46.406Z",
+      "changed_at": "2026-12-26T20:03:26.609Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26544,6 +26584,66 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-modern-fuel-48745861644579-20261226T200037",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "ADJUSTABLE BOLT ACTION PEN – Titanium / Grooved",
+      "product_url": "https://modernfuel.com/products/the-bolt-action",
+      "detected_at": "2026-12-26T20:00:37.293Z",
+      "price": {
+        "amount": 109,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "ADJUSTABLE BOLT ACTION PEN"
+    },
+    {
+      "id": "restock-modern-fuel-54305004650787-20261226T200037",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Adjustable Bolt Action Pen – Titanium / Grooved / Clipless",
+      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+      "detected_at": "2026-12-26T20:00:37.293Z",
+      "price": {
+        "amount": 109,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Adjustable Bolt Action Pen"
+    },
+    {
+      "id": "restock-modern-fuel-49111522935075-20261226T200037",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Adjustable Bolt Action Pen – Titanium / Grooved / Clip",
+      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
+      "detected_at": "2026-12-26T20:00:37.293Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Adjustable Bolt Action Pen"
+    },
+    {
+      "id": "restock-modern-fuel-54294227124515-20261226T200037",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Titanium / Grooved",
+      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
+      "detected_at": "2026-12-26T20:00:37.293Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP"
+    },
     {
       "id": "soldout-northwestknives-42388535181397-20261226T194835",
       "type": "sold_out",
@@ -35696,40 +35796,6 @@
       "product": "PL-747-X: Clickshift™ \"Mort\" *BLEM*",
       "in_stock_since": "2026-12-12T18:01:23.000Z",
       "sold_out_in_ms": 8042602
-    },
-    {
-      "id": "soldout-magnus-pens-72295787036925-20261212T200031",
-      "type": "sold_out",
-      "maker_slug": "magnus-pens",
-      "watch_id": "magnus-pens",
-      "product_name": "PL-759-X: Clickshift™ \"Mort\"",
-      "product_url": "https://magnuspens.com/products/pl-759-x-clickshift™-mort",
-      "detected_at": "2026-12-12T20:00:31.553Z",
-      "price": {
-        "amount": 377,
-        "currency": "USD"
-      },
-      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
-      "product": "PL-759-X: Clickshift™ \"Mort\"",
-      "in_stock_since": "2026-12-12T18:01:17.000Z",
-      "sold_out_in_ms": 7154553
-    },
-    {
-      "id": "soldout-magnus-pens-72295785595133-20261212T200031",
-      "type": "sold_out",
-      "maker_slug": "magnus-pens",
-      "watch_id": "magnus-pens",
-      "product_name": "PL-758-X: Clickshift™ \"Mort\"",
-      "product_url": "https://magnuspens.com/products/pl-758-x-clickshift™-mort",
-      "detected_at": "2026-12-12T20:00:31.553Z",
-      "price": {
-        "amount": 377,
-        "currency": "USD"
-      },
-      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
-      "product": "PL-758-X: Clickshift™ \"Mort\"",
-      "in_stock_since": "2026-12-12T18:01:20.000Z",
-      "sold_out_in_ms": 7151553
     }
   ]
 }
