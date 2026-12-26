@@ -1,0 +1,365 @@
+/* Shared click-to-show pen photo button and preview (bottom sheet on mobile, lightbox on desktop). */
+
+/* Card photo button: 44x44 tap target, sits above .pen-card-name::after link overlay */
+.pen-photo-btn {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, color .15s ease;
+}
+.pen-photo-btn:hover,
+.pen-photo-btn:focus-visible {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+.pen-photo-btn:active {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.pen-photo-btn svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+/* Stock Watch headline cards: place photo button cleanly at right end with no vertical shift */
+.pen-card--headline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pen-card--headline > .pen-photo-btn {
+  margin: -4px -6px -4px 0;
+}
+
+/* Maker page cards: action row holds photo button just left of share button */
+.pen-card-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  margin: -6px -6px -8px 0;
+}
+.pen-card-actions .mp-share,
+.pen-card-actions .pen-photo-btn {
+  margin: 0;
+}
+
+/* Preview backdrop & container */
+.pp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.pp-backdrop[hidden] {
+  display: none;
+}
+.pp-backdrop.is-open {
+  opacity: 1;
+}
+
+.pp-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: min(90vh, 680px);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper, #fff);
+  color: var(--ink, #141414);
+  border: 1px solid var(--line, #e2dcd2);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+  transform: translateY(10px) scale(0.985);
+  transition: transform .2s cubic-bezier(.22, 1, .36, 1);
+  touch-action: pan-x;
+}
+.pp-backdrop.is-open .pp-sheet {
+  transform: translateY(0) scale(1);
+}
+.pp-sheet.is-dragging {
+  transition: none;
+}
+
+.pp-handle-wrap {
+  display: none;
+  justify-content: center;
+  padding: 10px 0 4px;
+  cursor: grab;
+  touch-action: none;
+}
+.pp-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink-2, #666) 38%, transparent);
+}
+
+.pp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px 4px 16px;
+  min-height: 44px;
+}
+.pp-counter {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.pp-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px -4px -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.pp-close:hover,
+.pp-close:focus-visible {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+
+/* Fixed-size media stage so loading never causes layout jump */
+.pp-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 52vh;
+  min-height: 220px;
+  background: color-mix(in srgb, var(--bg, #f4efe7) 85%, var(--paper, #fff));
+  border-top: 1px solid var(--line, #e2dcd2);
+  border-bottom: 1px solid var(--line, #e2dcd2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.pp-skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ink) 4%, transparent) 25%,
+    color-mix(in srgb, var(--ink) 10%, transparent) 50%,
+    color-mix(in srgb, var(--ink) 4%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: pp-shimmer 1.25s infinite linear;
+}
+.pp-stage.is-loaded .pp-skeleton,
+.pp-stage.is-error .pp-skeleton {
+  display: none;
+}
+@keyframes pp-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-skeleton { animation: none; }
+  .pp-backdrop, .pp-sheet { transition: none; }
+}
+
+.pp-img {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+.pp-stage.is-loaded .pp-img {
+  opacity: 1;
+}
+.pp-stage.is-error .pp-img {
+  display: none;
+}
+
+.pp-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.pp-stage.is-error .pp-fallback {
+  display: flex;
+}
+.pp-fallback svg {
+  width: 28px;
+  height: 28px;
+  opacity: 0.7;
+}
+
+/* Prev / Next buttons */
+.pp-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line, #e2dcd2);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper, #fff) 88%, transparent);
+  color: var(--ink, #141414);
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  transition: background-color .15s ease, opacity .15s ease;
+}
+.pp-nav:hover,
+.pp-nav:focus-visible {
+  background: var(--paper, #fff);
+}
+.pp-nav[hidden] {
+  display: none;
+}
+.pp-prev { left: 10px; }
+.pp-next { right: 10px; }
+
+/* Caption & shop CTA */
+.pp-caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+.pp-info {
+  flex: 1;
+  min-width: 0;
+}
+.pp-maker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+  margin: 0 0 2px;
+}
+.pp-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.pp-price {
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.pp-shop {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--accent, #c2410c);
+  color: var(--on-ink, #fff);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pp-shop:hover,
+.pp-shop:focus-visible {
+  filter: brightness(1.08);
+}
+
+/* Mobile bottom sheet (<= 640px) */
+@media (max-width: 640px) {
+  .pp-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .pp-sheet {
+    max-width: none;
+    max-height: 88vh;
+    border-radius: 18px 18px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transform: translateY(100%);
+  }
+  .pp-backdrop.is-open .pp-sheet {
+    transform: translateY(0);
+  }
+  .pp-handle-wrap {
+    display: flex;
+  }
+  .pp-topbar {
+    padding: 0 10px 4px 16px;
+    min-height: 36px;
+  }
+  .pp-caption {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 16px 16px;
+  }
+  .pp-shop {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Terminal theme polish */
+:root[data-theme="terminal"] .pp-sheet,
+:root[data-family="terminal"] .pp-sheet {
+  border-radius: 4px;
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+:root[data-theme="terminal"] .pp-shop,
+:root[data-family="terminal"] .pp-shop {
+  border-radius: 4px;
+}

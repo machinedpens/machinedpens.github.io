@@ -125,7 +125,7 @@ function cardHtml(c) {
     (meta.length ? '<div class="pen-card-meta">' + meta.join(" \u00b7 ") + "</div>" : "") +
     (c.extraHtml || "") +
     "</div>" +
-    '<div class="pen-card-side">' + (c.pillHtml || "") + price + shareButton(c.key, cleanPenTitle(c.full)) + "</div>" +
+    '<div class="pen-card-side">' + (c.pillHtml || "") + price + '<div class="pen-card-actions">' + shareButton(c.key, cleanPenTitle(c.full)) + '</div>' + "</div>" +
     "</li>";
 }
 
