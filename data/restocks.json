@@ -1945,7 +1945,7 @@
           },
           "product": "Titanium bolt pens",
           "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         }
       ]
@@ -14901,7 +14901,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T05:02:48.266Z",
+      "changed_at": "2026-12-26T05:17:53.724Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15788,7 +15788,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T05:02:48.266Z",
+      "changed_at": "2026-12-26T05:17:53.724Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16556,7 +16556,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T05:02:48.266Z",
+      "changed_at": "2026-12-26T05:17:53.724Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17506,7 +17506,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T05:02:48.266Z",
+      "changed_at": "2026-12-26T05:17:53.724Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20531,7 +20531,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T05:02:48.266Z",
+      "changed_at": "2026-12-26T05:17:53.724Z",
       "in_stock": 145,
       "total": 176,
       "items": [
@@ -23223,7 +23223,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T05:02:48.266Z",
+      "changed_at": "2026-12-26T05:17:53.724Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -34585,21 +34585,6 @@
       },
       "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
       "product": "PL-738-W : Clickshift™ \"Shard\""
-    },
-    {
-      "id": "soldout-matthew-martin-makes-6b0629096686a278857be951-20261212T051525",
-      "type": "sold_out",
-      "maker_slug": "matthew-martin-makes",
-      "watch_id": "matthew-martin-makes",
-      "product_name": "OG1 #401 - Titanium, Damascus",
-      "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86-8ey8d-znaa2-9jg28",
-      "detected_at": "2026-12-12T05:15:25.423Z",
-      "price": {
-        "amount": 475,
-        "currency": "USD"
-      },
-      "source_url": "https://www.matthewmartinmakes.com/shop",
-      "product": "OG1 #401 - Titanium, Damascus"
     }
   ]
 }
