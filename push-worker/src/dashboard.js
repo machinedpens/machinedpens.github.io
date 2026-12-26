@@ -174,7 +174,7 @@ async function subscribersSection(env) {
 async function goatCounterFetch(path, token) {
   try {
     const resp = await fetch(`${GOATCOUNTER_BASE}${path}`, {
-      headers: { "Authorization": `Bearer ${token}` }
+      headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" }
     });
     if (!resp.ok) return null;
     return await resp.json();
