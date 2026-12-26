@@ -14987,7 +14987,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T19:20:57.013Z",
+      "changed_at": "2026-12-26T19:33:32.158Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15874,7 +15874,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T19:20:57.013Z",
+      "changed_at": "2026-12-26T19:33:32.158Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16629,7 +16629,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T19:20:57.013Z",
+      "changed_at": "2026-12-26T19:33:32.158Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17579,7 +17579,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T19:20:57.013Z",
+      "changed_at": "2026-12-26T19:33:32.158Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20606,7 +20606,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T19:20:57.013Z",
+      "changed_at": "2026-12-26T19:33:32.158Z",
       "in_stock": 144,
       "total": 176,
       "items": [
@@ -23274,7 +23274,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T19:20:57.013Z",
+      "changed_at": "2026-12-26T19:33:32.158Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24490,7 +24490,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-26T19:20:57.013Z",
+      "changed_at": "2026-12-26T19:33:32.158Z",
       "in_stock": 61,
       "total": 270,
       "items": [
@@ -25511,7 +25511,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-26T19:20:57.013Z",
+      "changed_at": "2026-12-26T19:33:32.158Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -35829,72 +35829,6 @@
       "product": "PL-742-X: Clickshift™ \"Mort\"",
       "in_stock_since": "2026-12-12T18:01:29.000Z",
       "sold_out_in_ms": 6235022
-    },
-    {
-      "id": "soldout-machinewise-45669305319483-20261212T193030",
-      "type": "sold_out",
-      "maker_slug": "machinewise",
-      "watch_id": "machinewise",
-      "product_name": "ROTA 0525 - Twist",
-      "product_url": "https://machinewise.com/products/rota-0525-twist",
-      "detected_at": "2026-12-12T19:30:30.642Z",
-      "price": {
-        "amount": 300,
-        "currency": "USD"
-      },
-      "source_url": "https://machinewise.com/collections/pen-inventory",
-      "product": "ROTA 0525 - Twist",
-      "in_stock_since": "2026-12-12T19:00:03.000Z",
-      "sold_out_in_ms": 1827642
-    },
-    {
-      "id": "soldout-magnus-pens-72295663960317-20261212T193028",
-      "type": "sold_out",
-      "maker_slug": "magnus-pens",
-      "watch_id": "magnus-pens",
-      "product_name": "PL-746-X: Clickshift™ \"Mort\"",
-      "product_url": "https://magnuspens.com/products/pl-746-x-clickshift™-mort",
-      "detected_at": "2026-12-12T19:30:28.803Z",
-      "price": {
-        "amount": 377,
-        "currency": "USD"
-      },
-      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
-      "product": "PL-746-X: Clickshift™ \"Mort\"",
-      "in_stock_since": "2026-12-12T18:01:25.000Z",
-      "sold_out_in_ms": 5343803
-    },
-    {
-      "id": "soldout-magnus-pens-72295654097149-20261212T193028",
-      "type": "sold_out",
-      "maker_slug": "magnus-pens",
-      "watch_id": "magnus-pens",
-      "product_name": "PL-745-X: Clickshift™ \"Mort\"",
-      "product_url": "https://magnuspens.com/products/pl-745-x-clickshift™-mort",
-      "detected_at": "2026-12-12T19:30:28.803Z",
-      "price": {
-        "amount": 377,
-        "currency": "USD"
-      },
-      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
-      "product": "PL-745-X: Clickshift™ \"Mort\"",
-      "in_stock_since": "2026-12-12T18:01:26.000Z",
-      "sold_out_in_ms": 5342803
-    },
-    {
-      "id": "soldout-tactile-turn-54155208524144-20261212T193026",
-      "type": "sold_out",
-      "maker_slug": "tactile-turn",
-      "watch_id": "tactile-turn",
-      "product_name": "Roswell – Standard",
-      "product_url": "https://tactileturn.com/products/roswell",
-      "detected_at": "2026-12-12T19:30:26.103Z",
-      "price": {
-        "amount": 149,
-        "currency": "USD"
-      },
-      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
-      "product": "Roswell"
     }
   ]
 }
