@@ -265,6 +265,7 @@
     {
       "name": "FocusWorks",
       "slug": "focusworks",
+      "models": "Sideswipe",
       "website": "https://focusworksedc.com",
       "city": "Sechelt",
       "region": "BC",
@@ -412,6 +413,7 @@
     {
       "name": "MachineWise",
       "slug": "machinewise",
+      "models": "ROTA",
       "website": "https://machinewise.com",
       "city": "Phoenix",
       "region": "AZ",
@@ -442,6 +444,7 @@
     {
       "name": "Schon DSGN",
       "slug": "schon-dsgn",
+      "models": "Pocket Six & Full Sized",
       "website": "https://www.schondsgn.com",
       "city": "Philadelphia",
       "region": "PA",
@@ -513,6 +516,7 @@
     {
       "name": "Modern Fuel",
       "slug": "modern-fuel",
+      "models": "Adjustable Bolt Action",
       "website": "https://modernfuel.com",
       "city": "San Antonio",
       "region": "TX",
@@ -551,6 +555,7 @@
     {
       "name": "Tactile Turn",
       "slug": "tactile-turn",
+      "models": "Bolt Action, Side Click & Slim",
       "website": "https://tactileturn.com",
       "city": "Dallas",
       "region": "TX",
@@ -591,6 +596,7 @@
     {
       "name": "Inventery",
       "slug": "inventery",
+      "models": "Bolt Action v.03 & Twister",
       "website": "https://www.inventery.co",
       "city": "Los Angeles",
       "region": "CA",
@@ -628,6 +634,7 @@
     {
       "name": "Matthew Martin Makes",
       "slug": "matthew-martin-makes",
+      "models": "OG1, Chonk & Shonk",
       "website": "https://www.matthewmartinmakes.com",
       "city": "Anderson",
       "region": "SC",
@@ -669,6 +676,7 @@
     {
       "name": "Maverick Customs",
       "slug": "maverick-customs",
+      "models": "Flipper",
       "website": "https://maverickcustomsknives.com",
       "city": "Horse Cave",
       "region": "KY",
@@ -724,6 +732,7 @@
     {
       "name": "Billetspin",
       "slug": "billetspin",
+      "models": "Soul, CamPen & Fusion",
       "website": "https://www.billetspin.com/",
       "city": "Oshkosh",
       "region": "WI",
@@ -759,6 +768,7 @@
     {
       "name": "Fellhoelter",
       "slug": "fellhoelter",
+      "models": "TiBolt, TiCkler & TiNyBolt",
       "website": "https://fellhoelter.com/",
       "city": "Lake Havasu City",
       "region": "AZ",
@@ -797,6 +807,7 @@
     {
       "name": "Nottingham Tactical",
       "slug": "nottingham-tactical",
+      "models": "TiButton & NottaBolt",
       "website": "https://nottinghamtactical.com/",
       "city": "Hazlehurst",
       "region": "MS",
@@ -837,6 +848,7 @@
     {
       "name": "Karas Pen Co",
       "slug": "karas-pen-co",
+      "models": "Bolt, Modal & Vertex",
       "website": "https://karaskustoms.com/",
       "city": "Mesa",
       "region": "AZ",
@@ -872,6 +884,7 @@
     {
       "name": "Machine Era",
       "slug": "machine-era",
+      "models": "Field Pen",
       "website": "https://www.machine-era.com/",
       "city": "Richmond",
       "region": "VA",
@@ -908,6 +921,7 @@
     {
       "name": "Big Idea Design",
       "slug": "big-idea-design",
+      "models": "Click EDC, Pocket Pro & Bolt Action",
       "website": "https://bigidesign.com/",
       "city": "Chattanooga",
       "region": "TN",
@@ -981,6 +995,7 @@
     {
       "name": "Aerocrafted",
       "slug": "aerocrafted",
+      "models": "Contrail & Retract Click",
       "website": "https://aerocrafted.com/",
       "city": "San Luis Obispo",
       "region": "CA",
@@ -1012,6 +1027,7 @@
     {
       "name": "Spoke Design",
       "slug": "spoke-design",
+      "models": "Roady & LeadStream",
       "website": "https://spokedesign.com/",
       "city": "Greenville",
       "region": "SC",
@@ -1074,6 +1090,7 @@
     {
       "name": "Ti2 Design",
       "slug": "ti2-design",
+      "models": "TechLiner & BoltLiner",
       "website": "https://ti2design.com/",
       "city": "Pearl City",
       "region": "HI",
@@ -1164,6 +1181,7 @@
     {
       "name": "CW&T",
       "slug": "cwandt",
+      "models": "Type-A & Type-C",
       "website": "https://cwandt.com",
       "city": "Brooklyn",
       "region": "NY",
@@ -1197,6 +1215,7 @@
     {
       "name": "Studio Neat",
       "slug": "studio-neat",
+      "models": "Mark One & Mark Two",
       "website": "https://www.studioneat.com",
       "city": "Austin",
       "region": "TX",
@@ -1284,6 +1303,7 @@
     {
       "name": "AJOTO",
       "slug": "ajoto",
+      "models": "Pocket & Classic",
       "website": "https://www.ajoto.com",
       "city": "Manchester",
       "region": "England",
@@ -1316,6 +1336,7 @@
     {
       "name": "Wingback",
       "slug": "wingback",
+      "models": "Journeyman, Mechanical & Pocket",
       "website": "https://wingback.co.uk",
       "city": "London",
       "region": "England",
@@ -1376,6 +1397,7 @@
     {
       "name": "Arno Bernard Pens",
       "slug": "arno-bernard-pens",
+      "models": "Assegai",
       "website": "https://arnobernardpens.com",
       "city": "Bethlehem",
       "region": "Free State",
@@ -1435,6 +1457,7 @@
     {
       "name": "Sunderland Machine Works",
       "slug": "sunderland-machine-works",
+      "models": "mk1",
       "website": "https://www.sunderlandmw.com/",
       "city": "Coopersburg",
       "region": "PA",
@@ -1463,6 +1486,7 @@
     {
       "name": "Tuff Writer",
       "slug": "tuff-writer",
+      "models": "Precision Press & Analog Press",
       "website": "https://tuffwriter.com/",
       "city": null,
       "region": "AZ",
@@ -1496,6 +1520,7 @@
     {
       "name": "Prometheus Writes",
       "slug": "prometheus-writes",
+      "models": "Alpha & Sigma",
       "website": "https://darksucks.com/collections/alpha-executive-pens",
       "city": "Mountain View",
       "region": "CA",
@@ -1529,6 +1554,7 @@
     {
       "name": "Baronfig",
       "slug": "baronfig",
+      "models": "Squire",
       "website": "https://baronfig.com/collections/classic-pens",
       "city": "New York",
       "region": "NY",
@@ -1562,6 +1588,7 @@
     {
       "name": "Ensso",
       "slug": "ensso",
+      "models": "PIUMA, BOLT & UNO",
       "website": "https://www.ensso.com/collections/frontpage",
       "city": "Los Angeles",
       "region": "CA",
@@ -1596,6 +1623,7 @@
     {
       "name": "Magnus Pens",
       "slug": "magnus-pens",
+      "models": "Clickshift & Bolty",
       "website": "https://magnuspens.com",
       "city": "Mount Maunganui",
       "region": "Bay of Plenty",
@@ -1666,6 +1694,7 @@
     {
       "name": "Everyman",
       "slug": "everyman",
+      "models": "Grafton",
       "website": "https://everyman.co",
       "city": "Cedar Rapids",
       "region": "IA",
@@ -1697,6 +1726,7 @@
     {
       "name": "Everyday Karas",
       "slug": "everyday-karas",
+      "models": "basik & COMPAKT",
       "website": "https://everydaykaras.com",
       "city": "Mesa",
       "region": "AZ",
@@ -1784,6 +1814,7 @@
     {
       "name": "Blackside Customs",
       "slug": "blackside-customs",
+      "models": "Click Tank",
       "website": "https://blacksidecustoms.com",
       "city": "Oceanside",
       "region": "NY",
@@ -1906,6 +1937,7 @@
     {
       "name": "Thorn Mill",
       "slug": "thorn-mill",
+      "models": "RADIN, TERN & Verde",
       "website": "https://thornmill.com",
       "city": "İznik",
       "region": "Bursa",
@@ -1939,6 +1971,7 @@
     {
       "name": "Kyuseido",
       "slug": "kyuseido",
+      "models": "Kakari & Kosumi",
       "website": "https://www.kyuseidotokyo.com",
       "city": "Kuramae",
       "region": "Tokyo",
@@ -1999,6 +2032,7 @@
     {
       "name": "Gravitas",
       "slug": "gravitas",
+      "models": "Dinkey, Entry & Flagship",
       "website": "https://www.gravitaspens.com",
       "city": "Rădăuți",
       "region": "Suceava",
@@ -2034,6 +2068,7 @@
     {
       "name": "Namisu",
       "slug": "namisu",
+      "models": "Ixion, Nova & Pulsar",
       "website": "https://www.namisu.com",
       "city": "Kirkcaldy",
       "region": "Fife",
@@ -2068,6 +2103,7 @@
     {
       "name": "Dmitry Streltsov",
       "slug": "dmitry-streltsov",
+      "models": "Ace, Amelia & Zeppelin",
       "website": "https://streltsov.art/",
       "city": "Yekaterinburg",
       "region": "Sverdlovsk Oblast",

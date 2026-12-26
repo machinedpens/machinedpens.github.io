@@ -2,7 +2,7 @@
   'use strict';
 
   var RESTOCKS_URL = '/data/restocks.json?v=20261210f';
-  var MAKERS_URL = '/makers.json?v=20261209g';
+  var MAKERS_URL = '/makers.json?v=20261226c';
   var RECENT_DAYS = 3;
   var BLIP_MS = 90 * 60000;
   var SHOW_CAP = 10;
@@ -1168,12 +1168,47 @@
         leadAttrs += ' data-shop="' + escapeHtml((leadWatch.retailer || !leadWatch.maker_slug) ? leadWatch.id : leadWatch.maker_slug) + '"';
       }
 
+      var mfMulti = filtered.length > 1;
+      var mfDirect = filtered.length - retailMore;
+      var mfSub = mfSubtitle(m.slug, mfDirect, retailMore, mfMulti);
+      var mfBar = '';
+      if (mfMulti) {
+        var mfRange = mfPriceRange(filtered);
+        var mfLow = null;
+        filtered.forEach(function (g) {
+          if (!mfQtyKnown(g) || g.qty > 5) return;
+          if (!mfLow || g.qty < mfLow.qty) mfLow = g;
+        });
+        var feat = mfLow || lead;
+        var featLow = !!mfLow;
+        var fw = feat._watch;
+        var featName = cleanPenTitle(stripMakerName(feat.product, m.name));
+        var featPrice = groupPriceText(feat);
+        var featQty = mfQtyKnown(feat) ? String(feat.qty) + ' left' : '';
+        var featAttrs = ' title="' + escapeHtml(feat.product) + '" data-product="' + escapeHtml(feat.product) + '"';
+        if (fw && !/^private-/.test(fw.id)) {
+          featAttrs += ' data-watch-id="' + escapeHtml(fw.id) + '"';
+          featAttrs += ' data-shop="' + escapeHtml((fw.retailer || !fw.maker_slug) ? fw.id : fw.maker_slug) + '"';
+        }
+        html += '<li class="pen-card pen-card--in pen-card--headline sw-mf"' + headlineId + ' data-maker-slug="' + escapeHtml(m.slug) + '" data-maker="' + escapeHtml(m.name) + '" data-key="maker-' + escapeHtml(m.slug) + '">';
+        html += '<div class="sw-mf-body">';
+        html += '<div class="sw-mf-top"><span class="mk-makerwrap">' + makerHtml + '</span>';
+        html += '<span class="sw-mf-side"><span class="sw-mf-pill">' + filtered.length + ' ' + (preorder ? 'on preorder' : 'in stock') + '</span>' + (mfRange ? '<span class="sw-mf-range">' + escapeHtml(mfRange) + '</span>' : '') + '</span></div>';
+        if (mfSub) html += '<div class="sw-mf-sub">' + escapeHtml(mfSub) + '</div>';
+        html += '<a class="sw-mf-feat restock-link" href="' + escapeHtml(feat.url || '') + '"' + featAttrs + '>';
+        html += '<span class="sw-mf-feat-label' + (featLow ? ' sw-mf-feat-label--low' : '') + '">' + (featLow ? 'Low stock:' : (preorder ? 'Featured:' : 'Newest:')) + '</span>';
+        html += '<span class="sw-mf-feat-name">' + escapeHtml(featName) + '</span>';
+        html += '<span class="sw-mf-feat-side">' + (featPrice ? '<span class="sw-mf-feat-price">' + escapeHtml(featPrice) + '</span>' : '') + (featQty ? '<span class="sw-qty' + (feat.qty <= 2 ? ' sw-qty--low' : '') + '">' + (featPrice ? ' \u00b7 ' : '') + escapeHtml(featQty) + '</span>' : '') + '</span>';
+        html += '</a>';
+        html += '</div>';
+      } else {
       html += '<li class="pen-card pen-card--in pen-card--headline"' + headlineId + ' data-maker-slug="' + escapeHtml(m.slug) + '" data-maker="' + escapeHtml(m.name) + '" data-key="maker-' + escapeHtml(m.slug) + '">';
       html += '<div class="pen-card-main">';
       html += '<div class="pen-card-head">';
       html += '<span class="mk-makerwrap">' + makerHtml + '</span>';
       html += '<span class="pen-card-head-side"><span class="sw-tag sw-tag-back">' + escapeHtml(preorder ? 'Preorder' : 'In stock') + '</span><span class="pen-card-price">' + escapeHtml(leadPrice) + '</span></span>';
       html += '</div>';
+      if (mfSub) html += '<div class="sw-mf-sub sw-mf-sub--single">' + escapeHtml(mfSub) + '</div>';
       html += '<a class="pen-card-name restock-link" href="' + escapeHtml(leadUrl) + '"' + leadAttrs + '>' + escapeHtml(leadName) + '</a>';
       var leadMetaParts = [];
       if (leadAtHtml) leadMetaParts.push(leadAtHtml);
@@ -1181,6 +1216,8 @@
       html += '<div class="pen-card-meta">' + leadMetaParts.join(' \u00b7 ') + '</div>';
       html += '</div>';
       html += '</li>';
+      }
+
 
       if (moreItems > 0) {
         var isOpen = searching || openState['maker-' + m.slug] === true;
@@ -1191,16 +1228,16 @@
         }
         var hideHtml = '<span class="sw-deck-hide">Hide ' + moreItems + ' more</span>';
 
-        html += '<li class="sw-more-li sw-deck sw-deck-in ' + deckClass + ' sw-edge1-in sw-edge2-in">';
-        html += '<details class="sw-maker-more sw-deck-details" data-key="maker-' + escapeHtml(m.slug) + '"' + (isOpen ? ' open' : '') + '>';
-        html += '<summary>';
-        html += '<span class="sw-deck-label">' + escapeHtml(labelText) + '</span>';
-        html += hideHtml;
-        html += '<span class="sw-deck-chev" aria-hidden="true"></span>';
-        html += '</summary>';
-        html += '<ul class="sw-list pen-cards">';
+        mfBar = '<div class="sw-mf-bar">';
+        mfBar += '<button type="button" class="pen-photo-btn sw-mf-photos" data-mf-photos="1" aria-label="Show photos of ' + escapeHtml(m.name) + ' pens" hidden>' + MF_PHOTO_SVG + '<span class="sw-mf-photos-label">Photos</span></button>';
+        mfBar += '<button type="button" class="sw-mf-toggle" aria-expanded="' + (isOpen ? 'true' : 'false') + '"><span class="sw-mf-show">Show all ' + filtered.length + ' \u25be</span><span class="sw-mf-hide">Hide list \u25b4</span></button>';
+        mfBar += '</div>';
+        html += mfBar;
+        html += '<details class="sw-mf-details" data-key="maker-' + escapeHtml(m.slug) + '"' + (isOpen ? ' open' : '') + '>';
+        html += '<summary class="sw-mf-summary" tabindex="-1" aria-hidden="true"></summary>';
+        html += '<ul class="sw-list pen-cards sw-mf-rows">';
 
-        filtered.slice(1).forEach(function (g) {
+        filtered.forEach(function (g) {
           var gw = g._watch;
           var isPrivate = gw && /^private-/.test(gw.id);
           var atHtml = '';
@@ -1259,7 +1296,7 @@
           html += PC.html({
             state: 'in',
             cls: 'restock-item',
-            name: g.product,
+            name: cleanPenTitle(stripMakerName(g.product, m.name)),
             url: g.url,
             nameClass: 'restock-link',
             nameAttrs: nameAttrs,
@@ -1276,7 +1313,7 @@
       }
 
       // TRCPC: grouped card on top; its options sit in a stacked deck that opens on click.
-      if (m.slug === 'the-right-choice-painting-company') {
+      if (m.slug === 'the-right-choice-painting-company' && !mfMulti) {
         var trpcOpts = [];
         filtered.forEach(function (g) {
           var gw = g._watch;
@@ -1685,13 +1722,72 @@
       .replace(/^-+|-+$/g, '');
   }
 
+  var makersInfo = {}; // slug -> maker record from makers.json (location, mechanisms, models)
   function buildMakersMap(makers) {
     var map = {};
     makers.forEach(function (m) {
       var slug = m.slug || slugify(m.name);
       map[slug] = m.name;
+      makersInfo[slug] = m;
     });
     return map;
+  }
+
+  // ---- Maker-first cards (Stock Watch "In stock now") ----
+  var MF_MECH = { 'bolt-action': 'Bolt-action', 'side-click': 'Side-click', 'top-click': 'Top-click', 'twist': 'Twist', 'capped': 'Capped', 'magnetic': 'Magnetic' };
+  var MF_PHOTO_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"></rect><circle cx="9" cy="10.2" r="1.5" fill="currentColor"></circle><path d="M5.5 16.5l4.2-4.2a1 1 0 0 1 1.4 0l2.4 2.4 1.8-1.8a1 1 0 0 1 1.4 0L19 15.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+  function mfLocation(slug) {
+    var info = makersInfo[slug];
+    if (!info) return '';
+    var city = info.city || '';
+    var region = info.region || '';
+    if (city && region && city !== region) return city + ', ' + region;
+    return city || region || info.region_name || '';
+  }
+  // Model families from makers.json "models"; otherwise the maker's mechanisms (skipping "unique").
+  function mfModels(slug) {
+    var info = makersInfo[slug];
+    if (!info) return '';
+    if (info.models) return String(info.models);
+    var mechs = (info.mechanisms || []).map(function (k) { return MF_MECH[k] || ''; }).filter(Boolean);
+    if (!mechs.length) return '';
+    if (mechs.length === 1) return mechs[0];
+    return mechs.slice(0, -1).join(', ') + ' & ' + mechs[mechs.length - 1];
+  }
+  function mfSubtitle(slug, direct, retail, multi) {
+    var parts = [];
+    var loc = mfLocation(slug);
+    if (loc) parts.push(loc);
+    if (multi && direct > 0 && retail > 0) {
+      parts.push(direct + ' direct');
+      parts.push(retail + ' at retailers');
+    } else {
+      var models = mfModels(slug);
+      if (models) parts.push(models);
+      if (multi && retail > 0 && direct === 0) parts.push('all ' + retail + ' at retailers');
+    }
+    return parts.join(' \u00b7 ');
+  }
+  // Price range across a maker's pens; '' when no prices or when currencies differ.
+  function mfPriceRange(groups) {
+    var min = null, max = null, cur = null;
+    for (var i = 0; i < groups.length; i++) {
+      var g = groups[i];
+      if (g.min === null || g.max === null) continue;
+      var c = g.currency || 'USD';
+      if (cur === null) cur = c; else if (cur !== c) return '';
+      if (min === null || g.min < min) min = g.min;
+      if (max === null || g.max > max) max = g.max;
+    }
+    if (min === null) return '';
+    if (min === max) return priceText({ amount: min, currency: cur });
+    return priceText({ amount: min, currency: cur }) + '\u2013' + priceText({ amount: max, currency: cur });
+  }
+  function mfQtyKnown(g) {
+    var gw = g._watch;
+    if (gw && gw.hide_qty === true) return false;
+    if (gw && data && data.stock_now && data.stock_now[gw.id] && data.stock_now[gw.id].hide_qty === true) return false;
+    return g.qtyMissing === false && typeof g.qty === 'number' && g.qty > 0;
   }
 
   // New helpers
@@ -4144,6 +4240,22 @@
         if (swState.q) return;
         var key = t && t.getAttribute ? t.getAttribute('data-key') : null;
         if (key) openState[key] = t.open;
+      }, true);
+      swStock.addEventListener('click', function (e) {
+        var mfBtn = e.target.closest ? e.target.closest('.sw-mf-toggle') : null;
+        if (!mfBtn) return;
+        var mfCard = mfBtn.closest('.sw-mf');
+        var mfDet = mfCard && mfCard.querySelector('details.sw-mf-details');
+        if (!mfDet) return;
+        mfDet.open = !mfDet.open;
+        mfBtn.setAttribute('aria-expanded', mfDet.open ? 'true' : 'false');
+      });
+      swStock.addEventListener('toggle', function (e) {
+        var t = e.target;
+        if (!t || !t.classList || !t.classList.contains('sw-mf-details')) return;
+        var card = t.closest('.sw-mf');
+        var btn = card && card.querySelector('.sw-mf-toggle');
+        if (btn) btn.setAttribute('aria-expanded', t.open ? 'true' : 'false');
       }, true);
       swStock.addEventListener('click', function (e) {
         var clr = e.target.closest ? e.target.closest('[data-sw-clear]') : null;

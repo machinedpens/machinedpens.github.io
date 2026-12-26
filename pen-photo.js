@@ -38,6 +38,8 @@
   }
 
   function cardMeta(card) {
+    // Maker-first summary cards are not a pen themselves (their nested rows are).
+    if (card.classList.contains('sw-mf')) return null;
     var link = card.querySelector('a.pen-card-name');
     if (!link) return null;
     var url = link.getAttribute('href') || '';
@@ -94,6 +96,24 @@
     var scope = root && root.querySelectorAll ? root : document;
     var cards = scope.querySelectorAll('.pen-card');
     for (var i = 0; i < cards.length; i++) enhanceCard(cards[i]);
+    updateMakerPhotoButtons();
+  }
+
+  // Maker-first cards: "Photos (N)" counts this maker's pens that have a photo; hidden when none.
+  function updateMakerPhotoButtons() {
+    var btns = document.querySelectorAll('.sw-mf-photos');
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i];
+      var lead = btn.closest('.sw-mf');
+      if (!lead) continue;
+      var res = buildList(makerGroupCards(lead), null, false);
+      var n = res.list.length;
+      var label = btn.querySelector('.sw-mf-photos-label');
+      if (label) label.textContent = 'Photos (' + n + ')';
+      btn.hidden = n === 0;
+      var bar = btn.parentElement;
+      if (bar) bar.classList.toggle('sw-mf-bar--single', n === 0);
+    }
   }
 
   // Preview dialog state
@@ -278,6 +298,9 @@
   // (li.sw-deck, possibly followed by extra decks such as TRCPC option decks). Return the
   // maker's lead card for any card in that group, or null when the card isn't in a maker group.
   function makerGroupLead(card) {
+    // Maker-first cards keep their pen list inside the maker card itself.
+    var mf = card.closest('.sw-mf');
+    if (mf) return mf;
     var deck = card.closest('li.sw-deck');
     if (deck) {
       var parentDeck = deck.parentElement ? deck.parentElement.closest('li.sw-deck') : null;
@@ -298,6 +321,10 @@
 
   function makerGroupCards(lead) {
     var cards = [lead];
+    if (lead.classList.contains('sw-mf')) {
+      var inner = lead.querySelectorAll('.pen-card');
+      for (var k = 0; k < inner.length; k++) cards.push(inner[k]);
+    }
     var sib = lead.nextElementSibling;
     while (sib && sib.classList.contains('sw-deck')) {
       var inner = sib.querySelectorAll('.pen-card');
