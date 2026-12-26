@@ -274,22 +274,68 @@
     showItem(currentIndex + delta);
   }
 
-  function collectListItems(triggerCard) {
-    var container = triggerCard.closest('#sw-feed, #sw-stock, [data-maker-cards]') || document;
-    var cards = container.querySelectorAll('.pen-card');
+  // Stock Watch groups pens by maker: a maker's lead card, then its "+ N more" deck
+  // (li.sw-deck, possibly followed by extra decks such as TRCPC option decks). Return the
+  // maker's lead card for any card in that group, or null when the card isn't in a maker group.
+  function makerGroupLead(card) {
+    var deck = card.closest('li.sw-deck');
+    if (deck) {
+      var parentDeck = deck.parentElement ? deck.parentElement.closest('li.sw-deck') : null;
+      while (parentDeck) {
+        deck = parentDeck;
+        parentDeck = deck.parentElement ? deck.parentElement.closest('li.sw-deck') : null;
+      }
+      var prev = deck.previousElementSibling;
+      while (prev && !prev.classList.contains('pen-card') && prev.classList.contains('sw-deck')) prev = prev.previousElementSibling;
+      return prev && prev.classList.contains('pen-card') ? prev : null;
+    }
+    if (!card.classList.contains('pen-card--headline')) return null;
+    var next = card.nextElementSibling;
+    // In stock / sold-out decks carry data-maker-slug; Latest feed headline cards are maker leads too.
+    if (card.hasAttribute('data-maker-slug') || card.closest('#sw-feed') || (next && next.classList.contains('sw-deck'))) return card;
+    return null;
+  }
+
+  function makerGroupCards(lead) {
+    var cards = [lead];
+    var sib = lead.nextElementSibling;
+    while (sib && sib.classList.contains('sw-deck')) {
+      var inner = sib.querySelectorAll('.pen-card');
+      for (var i = 0; i < inner.length; i++) cards.push(inner[i]);
+      sib = sib.nextElementSibling;
+    }
+    return cards;
+  }
+
+  function buildList(cards, triggerCard, skipHidden) {
     var list = [];
     var startIdx = 0;
+    var seen = [];
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
+      if (seen.indexOf(c) !== -1) continue;
+      seen.push(c);
       if (!c.querySelector('.pen-photo-btn')) continue;
-      // Skip cards hidden inside closed <details> unless it's the triggered card
-      if (c !== triggerCard && (c.getClientRects().length === 0 || c.closest('details:not([open])'))) continue;
+      // Outside maker groups, skip cards hidden inside closed <details> unless it's the triggered card
+      if (skipHidden && c !== triggerCard && (c.getClientRects().length === 0 || c.closest('details:not([open])'))) continue;
       var meta = cardMeta(c);
       if (!meta) continue;
       if (c === triggerCard) startIdx = list.length;
       list.push(meta);
     }
     return { list: list, startIdx: startIdx };
+  }
+
+  function collectListItems(triggerCard) {
+    // Maker pages (/makers/<slug>/) are already a single maker: keep the page's visible cards.
+    var makerPage = triggerCard.closest('[data-maker-cards]');
+    if (!makerPage && triggerCard.closest('#sw-feed, #sw-stock')) {
+      var lead = makerGroupLead(triggerCard);
+      // Maker group: every pen with a photo for this maker, including collapsed "+ N more" decks.
+      if (lead) return buildList(makerGroupCards(lead), triggerCard, false);
+    }
+    var container = makerPage || triggerCard.closest('#sw-feed, #sw-stock') || document;
+    return buildList(container.querySelectorAll('.pen-card'), triggerCard, true);
   }
 
   function onKeyDown(ev) {
