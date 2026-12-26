@@ -7037,17 +7037,10 @@
       "baselined_at": "2026-12-12T06:49:00.104Z",
       "short": "Q3D",
       "short_label": "Q3D",
-      "changed_at": "2026-12-17T17:17:16.946Z",
-      "in_stock": 2,
+      "changed_at": "2026-12-26T01:17:34.328Z",
+      "in_stock": 1,
       "total": 47,
       "items": [
-        {
-          "name": "Arachnid",
-          "url": "https://www.shopq3d.com/products/arachnid",
-          "price": null,
-          "product": "Arachnid",
-          "product_url": "https://www.shopq3d.com/products/arachnid"
-        },
         {
           "name": "Build Your Own Pen - Exotic",
           "url": "https://www.shopq3d.com/products/build-your-own-pen-exotic",
@@ -14923,7 +14916,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T01:02:45.573Z",
+      "changed_at": "2026-12-26T01:17:34.328Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15810,7 +15803,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T01:02:45.573Z",
+      "changed_at": "2026-12-26T01:17:34.328Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16578,7 +16571,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T01:02:45.573Z",
+      "changed_at": "2026-12-26T01:17:34.328Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17528,7 +17521,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T01:02:45.573Z",
+      "changed_at": "2026-12-26T01:17:34.328Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20553,7 +20546,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T01:02:45.573Z",
+      "changed_at": "2026-12-26T01:17:34.328Z",
       "in_stock": 146,
       "total": 176,
       "items": [
@@ -23256,7 +23249,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T01:02:45.573Z",
+      "changed_at": "2026-12-26T01:17:34.328Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24947,6 +24940,18 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-q3d-54082724233411-20261226T011543",
+      "type": "sold_out",
+      "maker_slug": "q3d",
+      "watch_id": "q3d",
+      "product_name": "Arachnid",
+      "product_url": "https://www.shopq3d.com/products/arachnid",
+      "detected_at": "2026-12-26T01:15:43.925Z",
+      "price": null,
+      "source_url": "https://www.shopq3d.com",
+      "product": "Arachnid"
+    },
     {
       "id": "soldout-pvk-38898-20261226T001737",
       "type": "sold_out",
