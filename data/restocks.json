@@ -14904,7 +14904,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T18:18:01.685Z",
+      "changed_at": "2026-12-26T18:32:59.296Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15791,7 +15791,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T18:18:01.685Z",
+      "changed_at": "2026-12-26T18:32:59.296Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16546,7 +16546,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T18:18:01.685Z",
+      "changed_at": "2026-12-26T18:32:59.296Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17496,7 +17496,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T18:18:01.685Z",
+      "changed_at": "2026-12-26T18:32:59.296Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20523,7 +20523,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T18:18:01.685Z",
+      "changed_at": "2026-12-26T18:32:59.296Z",
       "in_stock": 144,
       "total": 176,
       "items": [
@@ -23191,7 +23191,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T18:18:01.685Z",
+      "changed_at": "2026-12-26T18:32:59.296Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24140,6 +24140,262 @@
           "product": "Full-Size Assegai Bolt Action Titanium Pen",
           "product_url": "https://www.africansportingcreations.com/full-size-assegai-bolt-action-titanium-pen.html",
           "maker": "arno-bernard-pens"
+        }
+      ]
+    },
+    "gpknives": {
+      "label": "GP Knives",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://www.gpknives.com/pens-pencils",
+      "baselined_at": "2026-12-26T18:32:52.731Z",
+      "short": "GPK",
+      "short_label": "GPK",
+      "changed_at": "2026-12-26T18:32:59.296Z",
+      "in_stock": 22,
+      "total": 167,
+      "items": [
+        {
+          "name": "Tactile Turn Bolt Action Pen Green Ultem",
+          "url": "https://www.gpknives.com/tactile-turn-bolt-action-pen-green-ultem",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen Green Ultem",
+          "product_url": "https://www.gpknives.com/tactile-turn-bolt-action-pen-green-ultem",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Mini Bolt Action Pen Green Ultem",
+          "url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-green-ultem",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Mini Bolt Action Pen Green Ultem",
+          "product_url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-green-ultem",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Mini Bolt Action Pen OD Green G10",
+          "url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-od-green-g10",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Mini Bolt Action Pen OD Green G10",
+          "product_url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-od-green-g10",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Mini Bolt Action Pen Orange G10",
+          "url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-orange-g10",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Mini Bolt Action Pen Orange G10",
+          "product_url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-orange-g10",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Mini Bolt Action Pen Tecaform Blue",
+          "url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-tecaform-blue",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Mini Bolt Action Pen Tecaform Blue",
+          "product_url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-tecaform-blue",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Mini Bolt Action Pen Titanium",
+          "url": "https://www.gpknives.com/tactile-turn-bolt-action-pen-mini-titanium-ink-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Mini Bolt Action Pen Titanium",
+          "product_url": "https://www.gpknives.com/tactile-turn-bolt-action-pen-mini-titanium-ink-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Mini Bolt Action Pen Tonal Terracotta Titanium",
+          "url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-tonal-terracotta-titanium",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Mini Bolt Action Pen Tonal Terracotta Titanium",
+          "product_url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-tonal-terracotta-titanium",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Mini Bolt Action Pen White G10",
+          "url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-white-g10",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Mini Bolt Action Pen White G10",
+          "product_url": "https://www.gpknives.com/tactile-turn-mini-bolt-action-pen-white-g10",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Short Bolt Action Pen Tecaform Blue",
+          "url": "https://www.gpknives.com/tactile-turn-short-bolt-action-pen-tecaform-blue",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Short Bolt Action Pen Tecaform Blue",
+          "product_url": "https://www.gpknives.com/tactile-turn-short-bolt-action-pen-tecaform-blue",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Short Side Click Pen Copper",
+          "url": "https://www.gpknives.com/tactile-turn-short-side-click-pen-copper",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Short Side Click Pen Copper",
+          "product_url": "https://www.gpknives.com/tactile-turn-short-side-click-pen-copper",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Short Side Click Pen Titanium",
+          "url": "https://www.gpknives.com/tactile-turn-side-click-pen-short-titanium-ink-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Short Side Click Pen Titanium",
+          "product_url": "https://www.gpknives.com/tactile-turn-side-click-pen-short-titanium-ink-pen",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Short Slim Bolt Action Pen Copper TiMascus Bolt & Clip",
+          "url": "https://www.gpknives.com/tactile-turn-short-slim-bolt-action-pen-copper-and-timascus",
+          "price": {
+            "amount": 238,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Short Slim Bolt Action Pen Copper TiMascus Bolt & Clip",
+          "product_url": "https://www.gpknives.com/tactile-turn-short-slim-bolt-action-pen-copper-and-timascus",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Short Switch Pen Machined Titanium",
+          "url": "https://www.gpknives.com/tactile-turn-short-switch-pen-machined-titanium",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Short Switch Pen Machined Titanium",
+          "product_url": "https://www.gpknives.com/tactile-turn-short-switch-pen-machined-titanium",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Standard Slim Side Click Pen Copper Timascus Clip",
+          "url": "https://www.gpknives.com/tactile-turn-standard-slim-side-click-pen-copper-timascus-clip",
+          "price": {
+            "amount": 218,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Slim Side Click Pen Copper Timascus Clip",
+          "product_url": "https://www.gpknives.com/tactile-turn-standard-slim-side-click-pen-copper-timascus-clip",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tuff Writer Analog Press Aluminum Black",
+          "url": "https://www.gpknives.com/tuff-writer-analog-press-aluminum-black",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Analog Press Aluminum Black",
+          "product_url": "https://www.gpknives.com/tuff-writer-analog-press-aluminum-black",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff Writer Analog Press Aluminum Slate Gray",
+          "url": "https://www.gpknives.com/tuff-writer-analog-press-aluminum-gray",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Analog Press Aluminum Slate Gray",
+          "product_url": "https://www.gpknives.com/tuff-writer-analog-press-aluminum-gray",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff-Writer Mini Click Aluminum Ink Pen Teal Cerakote",
+          "url": "https://www.gpknives.com/tuff-writer-mini-click-aluminum-ink-pen-teal-cerakote",
+          "price": {
+            "amount": 90,
+            "currency": "USD"
+          },
+          "product": "Tuff-Writer Mini Click Aluminum Ink Pen Teal Cerakote",
+          "product_url": "https://www.gpknives.com/tuff-writer-mini-click-aluminum-ink-pen-teal-cerakote",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff-Writer Precision Press Pen OD Green Aluminum Ink Pen",
+          "url": "https://www.gpknives.com/tuff-writer-precision-press-pen-od-green-aluminum-ink-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff-Writer Precision Press Pen OD Green Aluminum Ink Pen",
+          "product_url": "https://www.gpknives.com/tuff-writer-precision-press-pen-od-green-aluminum-ink-pen",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff-Writer Precision Press Series Gray Ink Pen",
+          "url": "https://www.gpknives.com/tuff-writer-precision-press-series-gray-ink-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff-Writer Precision Press Series Gray Ink Pen",
+          "product_url": "https://www.gpknives.com/tuff-writer-precision-press-series-gray-ink-pen",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff-Writer Precision Press Series Midnight Black Pen",
+          "url": "https://www.gpknives.com/tuff-writer-precision-press-series-midnight-black-pen",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff-Writer Precision Press Series Midnight Black Pen",
+          "product_url": "https://www.gpknives.com/tuff-writer-precision-press-series-midnight-black-pen",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff-Writer Precision Press Series Teal Cerakote Ink Pen",
+          "url": "https://www.gpknives.com/tuff-writer-precision-press-series-teal-cerakote-ink-pen",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Tuff-Writer Precision Press Series Teal Cerakote Ink Pen",
+          "product_url": "https://www.gpknives.com/tuff-writer-precision-press-series-teal-cerakote-ink-pen",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff-Writer Precision Press Series White Cerakote Ink Pen",
+          "url": "https://www.gpknives.com/tuff-writer-precision-press-series-white-cerakote-ink-pen",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Tuff-Writer Precision Press Series White Cerakote Ink Pen",
+          "product_url": "https://www.gpknives.com/tuff-writer-precision-press-series-white-cerakote-ink-pen",
+          "maker": "tuff-writer"
         }
       ]
     },
@@ -34325,51 +34581,6 @@
       },
       "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
       "product": "PL-740-W : Clickshift™ \"Shard\""
-    },
-    {
-      "id": "new-magnus-pens-72295546028285-20261212T183030",
-      "type": "new",
-      "maker_slug": "magnus-pens",
-      "watch_id": "magnus-pens",
-      "product_name": "PL-762-X: Clickshift™ \"Suppressor\"",
-      "product_url": "https://magnuspens.com/products/pl-762-x-clickshift™-suppressor",
-      "detected_at": "2026-12-12T18:30:30.068Z",
-      "price": {
-        "amount": 347,
-        "currency": "USD"
-      },
-      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
-      "product": "PL-762-X: Clickshift™ \"Suppressor\""
-    },
-    {
-      "id": "new-magnus-pens-71896063836413-20261212T183030",
-      "type": "new",
-      "maker_slug": "magnus-pens",
-      "watch_id": "magnus-pens",
-      "product_name": "PL-743-W :  Clickshift™ \"Double Hex\"",
-      "product_url": "https://magnuspens.com/products/pl-743-w-clickshift™-double-hex",
-      "detected_at": "2026-12-12T18:30:30.068Z",
-      "price": {
-        "amount": 247,
-        "currency": "USD"
-      },
-      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
-      "product": "PL-743-W :  Clickshift™ \"Double Hex\""
-    },
-    {
-      "id": "new-magnus-pens-71876395073789-20261212T183030",
-      "type": "new",
-      "maker_slug": "magnus-pens",
-      "watch_id": "magnus-pens",
-      "product_name": "PL-713-W: \"Clickshift™ \"Viking\"",
-      "product_url": "https://magnuspens.com/products/pl-778-l-clickshift™-viking",
-      "detected_at": "2026-12-12T18:30:30.068Z",
-      "price": {
-        "amount": 247,
-        "currency": "USD"
-      },
-      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
-      "product": "PL-713-W: \"Clickshift™ \"Viking\""
     }
   ]
 }
