@@ -517,12 +517,13 @@ function renderStockRows(bucket, watchHistory = {}, hideQty = false) {
   return html;
 }
 
-// Machining attribute from makers.json (`machining`: "in-house", "contract", "hybrid").
-// Unverified makers have no field, so nothing is rendered for them.
+// Machining attribute from makers.json (`machining`: "in-house", "contract", "hybrid",
+// "unconfirmed"). A maker with no field, or an unknown value, shows nothing.
 const MACHINING_INFO = {
   "in-house": { pill: "In-house", row: "Machined in-house" },
   "contract": { pill: "Contract machined", row: "Contract machined" },
   "hybrid": { pill: "Hybrid", row: "Hybrid" },
+  "unconfirmed": { pill: "Unconfirmed", row: "Unconfirmed" },
 };
 function machiningInfo(m) {
   const v = m && m.machining;

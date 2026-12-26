@@ -365,6 +365,7 @@
     {
       "name": "MaxMadCo",
       "slug": "maxmadco",
+      "machining": "in-house",
       "website": "http://maxmadco.com",
       "city": "San Francisco",
       "region": "CA",
@@ -718,6 +719,7 @@
     {
       "name": "OG Brad",
       "slug": "og-brad",
+      "machining": "in-house",
       "website": "https://ogbrad.com",
       "city": "Piedmont",
       "region": "MO",
@@ -1088,6 +1090,7 @@
     {
       "name": "Koenig",
       "slug": "koenig",
+      "machining": "in-house",
       "website": "https://koenigknives.com/",
       "city": "Boise",
       "region": "ID",
@@ -1243,6 +1246,7 @@
     {
       "name": "Studio Neat",
       "slug": "studio-neat",
+      "machining": "contract",
       "models": "Mark One & Mark Two",
       "website": "https://www.studioneat.com",
       "city": "Austin",
@@ -1592,6 +1596,7 @@
     {
       "name": "Baronfig",
       "slug": "baronfig",
+      "machining": "contract",
       "models": "Squire",
       "website": "https://baronfig.com/collections/classic-pens",
       "city": "New York",
@@ -1626,6 +1631,7 @@
     {
       "name": "Ensso",
       "slug": "ensso",
+      "machining": "in-house",
       "models": "PIUMA, BOLT & UNO",
       "website": "https://www.ensso.com/collections/frontpage",
       "city": "Los Angeles",
@@ -1734,6 +1740,7 @@
     {
       "name": "Everyman",
       "slug": "everyman",
+      "machining": "contract",
       "models": "Grafton",
       "website": "https://everyman.co",
       "city": "Cedar Rapids",
@@ -1800,6 +1807,7 @@
     {
       "name": "That Dutch Pen Guy",
       "slug": "that-dutch-pen-guy",
+      "machining": "contract",
       "website": "https://www.instagram.com/thatdutchpenguy/",
       "city": null,
       "region": "IA",
@@ -1825,6 +1833,7 @@
     {
       "name": "Hungoblin",
       "slug": "hungoblin",
+      "machining": "in-house",
       "website": "https://www.instagram.com/hungoblin/",
       "city": null,
       "region": null,
@@ -1855,6 +1864,7 @@
     {
       "name": "Blackside Customs",
       "slug": "blackside-customs",
+      "machining": "contract",
       "models": "Click Tank",
       "website": "https://blacksidecustoms.com",
       "city": "Oceanside",
@@ -2016,6 +2026,7 @@
     {
       "name": "Kyuseido",
       "slug": "kyuseido",
+      "machining": "unconfirmed",
       "models": "Kakari & Kosumi",
       "website": "https://www.kyuseidotokyo.com",
       "city": "Kuramae",
@@ -2078,6 +2089,7 @@
     {
       "name": "Gravitas",
       "slug": "gravitas",
+      "machining": "unconfirmed",
       "models": "Dinkey, Entry & Flagship",
       "website": "https://www.gravitaspens.com",
       "city": "Rădăuți",
@@ -2114,6 +2126,7 @@
     {
       "name": "Namisu",
       "slug": "namisu",
+      "machining": "unconfirmed",
       "models": "Ixion, Nova & Pulsar",
       "website": "https://www.namisu.com",
       "city": "Kirkcaldy",
@@ -2243,6 +2256,7 @@
     {
       "name": "Paweł Pilnik Pilecki",
       "slug": "pawel-pilnik-pilecki",
+      "machining": "in-house",
       "website": "https://www.instagram.com/pawelpilnikpilecki/",
       "city": "Katowice",
       "region": "Śląskie",
@@ -2314,6 +2328,7 @@
     {
       "name": "Umburry",
       "slug": "umburry",
+      "machining": "in-house",
       "website": "https://umburry.com",
       "city": "Jefferson",
       "region": "NJ",
@@ -2337,6 +2352,7 @@
     {
       "name": "Blank Forces",
       "slug": "blank-forces",
+      "machining": "in-house",
       "website": "https://www.blankforces.com",
       "city": "Santa Monica",
       "region": "CA",

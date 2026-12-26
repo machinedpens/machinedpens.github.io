@@ -14,7 +14,7 @@
         },
         {
           "title": "See which makers machine in-house.",
-          "text": "Where it has been checked, the Maker Map and maker pages now show whether a maker machines in-house, uses contract machining, or does both. Tap the In-house chip at the front of the quick filters, or open Filters and pick In-house, Contract machined or Hybrid under Machining. Makers whose machining hasn't been checked don't show a label.",
+          "text": "Where it has been checked, the Maker Map and maker pages now show whether a maker machines in-house, uses contract machining, or does both. Tap the In-house chip at the front of the quick filters, or open Filters and pick In-house, Contract machined, Hybrid or Unconfirmed under Machining. The few still being checked are marked Unconfirmed.",
           "tag": "Map"
         },
         {

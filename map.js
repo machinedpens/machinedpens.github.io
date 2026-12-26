@@ -1203,14 +1203,15 @@
     { value: "soon", label: "Drops" }
   ];
   // Machining: where a maker's pens are machined, only when a public source says so
-  // (`machining` in makers.json: "in-house", "contract" or "hybrid"). Makers without a
-  // verified value carry no field and show no label.
+  // (`machining` in makers.json: "in-house", "contract", "hybrid" or "unconfirmed").
+  // "unconfirmed" marks the few makers still being checked.
   var MACHINING_CHIPS = [
     { value: "in-house", label: "In-house" },
     { value: "contract", label: "Contract machined" },
-    { value: "hybrid", label: "Hybrid" }
+    { value: "hybrid", label: "Hybrid" },
+    { value: "unconfirmed", label: "Unconfirmed" }
   ];
-  var MACHINING_LABELS = { "in-house": "In-house", "contract": "Contract machined", "hybrid": "Hybrid" };
+  var MACHINING_LABELS = { "in-house": "In-house", "contract": "Contract machined", "hybrid": "Hybrid", "unconfirmed": "Unconfirmed" };
   function machiningValue(m) {
     var v = m && m.machining;
     return (typeof v === "string" && Object.prototype.hasOwnProperty.call(MACHINING_LABELS, v)) ? v : "";
