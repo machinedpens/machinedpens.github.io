@@ -1193,7 +1193,7 @@
         html += '<li class="pen-card pen-card--in pen-card--headline sw-mf"' + headlineId + ' data-maker-slug="' + escapeHtml(m.slug) + '" data-maker="' + escapeHtml(m.name) + '" data-key="maker-' + escapeHtml(m.slug) + '">';
         html += '<div class="sw-mf-body">';
         html += '<div class="sw-mf-top"><span class="mk-makerwrap">' + makerHtml + '</span>';
-        html += '<span class="sw-mf-side"><span class="sw-mf-pill">' + filtered.length + ' ' + (preorder ? 'on preorder' : 'in stock') + '</span>' + (mfRange ? '<span class="sw-mf-range">' + escapeHtml(mfRange) + '</span>' : '') + '</span></div>';
+        html += '<span class="sw-mf-side">' + (preorder ? '<span class="sw-mf-pill">' + filtered.length + ' on preorder</span>' : '') + (mfRange ? '<span class="sw-mf-range">' + escapeHtml(mfRange) + '</span>' : '') + '</span></div>';
         if (mfSub) html += '<div class="sw-mf-sub">' + escapeHtml(mfSub) + '</div>';
         html += '<a class="sw-mf-feat restock-link" href="' + escapeHtml(feat.url || '') + '"' + featAttrs + '>';
         html += '<span class="sw-mf-feat-label' + (featLow ? ' sw-mf-feat-label--low' : '') + '">' + (featLow ? 'Low stock:' : (preorder ? 'Featured:' : 'Newest:')) + '</span>';
@@ -1206,7 +1206,7 @@
       html += '<div class="pen-card-main">';
       html += '<div class="pen-card-head">';
       html += '<span class="mk-makerwrap">' + makerHtml + '</span>';
-      html += '<span class="pen-card-head-side"><span class="sw-tag sw-tag-back">' + escapeHtml(preorder ? 'Preorder' : 'In stock') + '</span><span class="pen-card-price">' + escapeHtml(leadPrice) + '</span></span>';
+      html += '<span class="pen-card-head-side">' + (preorder ? '<span class="sw-tag sw-tag-back">Preorder</span>' : '') + '<span class="pen-card-price">' + escapeHtml(leadPrice) + '</span></span>';
       html += '</div>';
       if (mfSub) html += '<div class="sw-mf-sub sw-mf-sub--single">' + escapeHtml(mfSub) + '</div>';
       html += '<a class="pen-card-name restock-link" href="' + escapeHtml(leadUrl) + '"' + leadAttrs + '>' + escapeHtml(leadName) + '</a>';
