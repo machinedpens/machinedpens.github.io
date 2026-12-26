@@ -5619,7 +5619,7 @@
           },
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
           "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
-          "qty": 5,
+          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -7588,7 +7588,7 @@
           },
           "product": "USA Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "qty": 19,
+          "qty": 18,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -14923,7 +14923,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-25T23:47:32.197Z",
+      "changed_at": "2026-12-26T00:03:11.426Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15810,7 +15810,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-25T23:47:32.197Z",
+      "changed_at": "2026-12-26T00:03:11.426Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16578,7 +16578,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-25T23:47:32.197Z",
+      "changed_at": "2026-12-26T00:03:11.426Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17528,7 +17528,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-25T23:47:32.197Z",
+      "changed_at": "2026-12-26T00:03:11.426Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20553,7 +20553,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-25T23:47:32.197Z",
+      "changed_at": "2026-12-26T00:03:11.426Z",
       "in_stock": 146,
       "total": 176,
       "items": [
@@ -23256,7 +23256,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-25T23:47:32.197Z",
+      "changed_at": "2026-12-26T00:03:11.426Z",
       "in_stock": 71,
       "total": 99,
       "items": [
@@ -34618,36 +34618,6 @@
       },
       "source_url": "https://www.billetspin.com/fusion",
       "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose"
-    },
-    {
-      "id": "restock-focusworks-sideswipe-68367308292228-20261212T000031",
-      "type": "restock",
-      "maker_slug": "focusworks",
-      "watch_id": "focusworks-sideswipe",
-      "product_name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Energel / Ultem",
-      "product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
-      "detected_at": "2026-12-12T00:00:31.078Z",
-      "price": {
-        "amount": 190,
-        "currency": "USD"
-      },
-      "source_url": "https://focusworksedc.com/collections/sideswipe",
-      "product": "Sideswipe Slim EDC Pen - Titanium"
-    },
-    {
-      "id": "restock-focusworks-sideswipe-68367308226692-20261212T000031",
-      "type": "restock",
-      "maker_slug": "focusworks",
-      "watch_id": "focusworks-sideswipe",
-      "product_name": "Sideswipe Slim EDC Pen - Titanium – Stonewashed / Parker / Ultem",
-      "product_url": "https://focusworksedc.com/products/sideswipe-slim-edc-pen-titanium",
-      "detected_at": "2026-12-12T00:00:31.078Z",
-      "price": {
-        "amount": 190,
-        "currency": "USD"
-      },
-      "source_url": "https://focusworksedc.com/collections/sideswipe",
-      "product": "Sideswipe Slim EDC Pen - Titanium"
     }
   ]
 }
