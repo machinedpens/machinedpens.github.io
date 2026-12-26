@@ -89,7 +89,7 @@
   var playBtn = document.getElementById("play");
   var mqMobile = window.matchMedia("(max-width: 640px)");
 
-  var state = { makers: [], drops: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], countryFilters: [], listFilters: [], dropFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", view: "home", focusCountry: null };
+  var state = { makers: [], drops: [], features: null, topo: null, worldTopo: null, worldFeatures: null, year: MAX_YEAR, active: null, playing: null, minYear: 2008, favorites: {}, favOnly: false, priceFilters: [], typeFilters: [], mechFilters: [], materialFilters: [], countryFilters: [], listFilters: [], dropFilters: [], machiningFilters: [], lists: [], filtersOpen: false, shared: false, listSort: "state", listQuery: "", view: "home", focusCountry: null };
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
@@ -1202,6 +1202,26 @@
   var DROP_CHIPS = [
     { value: "soon", label: "Drops" }
   ];
+  // Machining: where a maker's pens are machined, only when a public source says so
+  // (`machining` in makers.json: "in-house", "contract" or "hybrid"). Makers without a
+  // verified value carry no field and show no label.
+  var MACHINING_CHIPS = [
+    { value: "in-house", label: "In-house" },
+    { value: "contract", label: "Contract machined" },
+    { value: "hybrid", label: "Hybrid" }
+  ];
+  var MACHINING_LABELS = { "in-house": "In-house", "contract": "Contract machined", "hybrid": "Hybrid" };
+  function machiningValue(m) {
+    var v = m && m.machining;
+    return (typeof v === "string" && Object.prototype.hasOwnProperty.call(MACHINING_LABELS, v)) ? v : "";
+  }
+  function machiningLabel(m) {
+    var v = machiningValue(m);
+    return v ? MACHINING_LABELS[v] : "";
+  }
+  function matchesMachining(m, value) {
+    return !!value && machiningValue(m) === value;
+  }
   // Mechanism and material tags come from makers.json (`mechanisms`, `materials`),
   // derived from the product catalog. Values are lowercase-hyphen ids.
   var MECH_CHIPS = [
@@ -1306,6 +1326,7 @@
     if (group === "material") return state.materialFilters;
     if (group === "country") return state.countryFilters;
     if (group === "drop") return state.dropFilters;
+    if (group === "machining") return state.machiningFilters;
     return state.typeFilters;
   }
   // One country on -> that country's view; several -> World; none -> the landing view.
@@ -1333,7 +1354,7 @@
     return activeFilterCount() > 0;
   }
   function activeFilterCount() {
-    return state.priceFilters.length + state.typeFilters.length + state.mechFilters.length + state.materialFilters.length + state.countryFilters.length + state.listFilters.length + state.dropFilters.length;
+    return state.priceFilters.length + state.typeFilters.length + state.mechFilters.length + state.materialFilters.length + state.countryFilters.length + state.listFilters.length + state.dropFilters.length + state.machiningFilters.length;
   }
   function matchesGroup(m, group, value) {
     if (group === "price") return matchesPriceTier(m, value);
@@ -1342,6 +1363,7 @@
     if (group === "material") return matchesMaterial(m, value);
     if (group === "country") return matchesCountry(m, value);
     if (group === "drop") return value === "soon" && hasDropSoon(m);
+    if (group === "machining") return matchesMachining(m, value);
     return matchesType(m, value);
   }
   function matchesFacets(m, except) {
@@ -1354,6 +1376,7 @@
     if (!skip("country") && state.countryFilters.length && !state.countryFilters.some(function (code) { return matchesCountry(m, code); })) return false;
     if (!skip("list") && state.listFilters.length && !state.listFilters.some(function (id) { return matchesList(m, id); })) return false;
     if (!skip("drop") && state.dropFilters.length && !state.dropFilters.some(function (v) { return matchesGroup(m, "drop", v); })) return false;
+    if (!skip("machining") && state.machiningFilters.length && !state.machiningFilters.some(function (v) { return matchesMachining(m, v); })) return false;
     return true;
   }
   function isFacetHidden(m) {
@@ -1410,6 +1433,7 @@
     if (group === "material") return MATERIAL_CHIPS.concat(MATERIAL_MORE_CHIPS);
     if (group === "country") return COUNTRY_CHIPS;
     if (group === "drop") return DROP_CHIPS;
+    if (group === "machining") return MACHINING_CHIPS;
     return TYPE_CHIPS;
   }
   function chipLabel(group, value) {
@@ -1432,6 +1456,7 @@
     if (price) s += ", price " + price;
     if (m.first_pen) s += ", first pen " + m.first_pen;
     if (m.status_label) s += ", " + m.status_label;
+    if (machiningLabel(m)) s += ", machining: " + machiningLabel(m);
     if (m.in_maker_index) s += ", featured in The Maker Index";
     return s;
   }
@@ -1680,8 +1705,8 @@
   // Small tags for a maker's mechanisms and main materials (the 3 used by the most of its pens).
   var CARD_MATERIALS_MAX = 3;
   function addAttrTags(meta, m) {
-    var mechs = makerMechs(m), mats = makerMaterials(m);
-    if (!mechs.length && !mats.length) return;
+    var mechs = makerMechs(m), mats = makerMaterials(m), machining = machiningLabel(m);
+    if (!mechs.length && !mats.length && !machining) return;
     var box = document.createElement("div");
     box.className = "card-attrs";
     function row(kind, label, ids) {
@@ -1698,7 +1723,7 @@
       ids.forEach(function (id) {
         var li = document.createElement("li");
         li.className = "attr-tag";
-        li.textContent = attrLabel(id);
+        li.textContent = kind === "machining" ? id : attrLabel(id);
         if (id === "unique" && Array.isArray(m.unique_mechanisms) && m.unique_mechanisms.length) li.textContent = "Unique: " + m.unique_mechanisms.join(", ");
         ul.appendChild(li);
       });
@@ -1707,6 +1732,7 @@
     }
     row("mech", "Mechanism", mechs);
     row("mat", "Material", mats.slice(0, CARD_MATERIALS_MAX));
+    if (machining) row("machining", "Machining", [machining]);
     meta.appendChild(box);
   }
   /* ---------- Upcoming drops ---------- */
@@ -3471,6 +3497,7 @@
     // Lists stay in the Filters panel. Hide chips with no current matches, except
     // a chip that's already on so it can be turned off.
     var items = [];
+    items.push({ group: "machining", value: "in-house", label: "In-house", shortLabel: "In-house" });
     var fountain = TYPE_CHIPS.find(function (c) { return c.value === "fountain"; });
     if (fountain) items.push({ group: "type", value: fountain.value, label: fountain.label, shortLabel: fountain.shortLabel || fountain.label });
     PRICE_CHIPS.forEach(function (c) {
@@ -3499,6 +3526,10 @@
         chipLabelHtml(c.label, c.shortLabel) + ' <span class="chip-n">' + n + "</span></button>";
     }).join("");
   }
+  // "All" chip in the drawer: pressed when no machining value is picked; clicking clears the group.
+  function machiningDrawerChips() {
+    return [{ value: "all", label: "All" }].concat(MACHINING_CHIPS);
+  }
   function renderFilterChips() {
     // Pen type, Mechanism and Material chips with no matching makers (given the other
     // groups) are hidden, unless the chip is on so it can still be turned off.
@@ -3509,6 +3540,12 @@
       if (!el) return 0;
       var shown = 0;
       el.innerHTML = chips.map(function (c) {
+        if (group === "machining" && c.value === "all") {
+          var allOn = !state.machiningFilters.length;
+          var allN = state.makers.filter(function (m) { return !isFavHidden(m) && matchesFacets(m, "machining"); }).length;
+          return '<button type="button" class="filter-chip" data-filter-group="machining" data-filter="all" aria-pressed="' + (allOn ? "true" : "false") + '">' +
+            "All" + ' <span class="chip-n">' + allN + "</span></button>";
+        }
         var on = filtersFor(group).indexOf(c.value) >= 0;
         var n = chipCount(group, c.value);
         if (HIDE_ZERO[group] && n === 0 && !on) return "";
@@ -3539,6 +3576,7 @@
     var moreChips = document.getElementById("material-more-chips");
     if (moreChips) moreChips.hidden = !matMore;
     section("material-filter", matMain + matMore);
+    section("machining-filter", fill(document.getElementById("machining-chips"), machiningDrawerChips(), "machining"));
     fill(document.getElementById("list-chips"), LIST_CHIPS, "list");
     var listFg = document.getElementById("list-filter");
     if (listFg) listFg.hidden = !LIST_CHIPS.length;
@@ -3556,6 +3594,7 @@
     state.countryFilters.forEach(function (v) { items.push({ group: "country", value: v, label: chipLabel("country", v), shortLabel: chipShortLabel("country", v) }); });
     state.listFilters.forEach(function (v) { items.push({ group: "list", value: v, label: chipLabel("list", v), shortLabel: chipShortLabel("list", v) }); });
     state.dropFilters.forEach(function (v) { items.push({ group: "drop", value: v, label: chipLabel("drop", v), shortLabel: chipShortLabel("drop", v) }); });
+    state.machiningFilters.forEach(function (v) { items.push({ group: "machining", value: v, label: chipLabel("machining", v), shortLabel: chipShortLabel("machining", v) }); });
     wrap.innerHTML = items.map(function (it) {
       return '<span class="af-chip">' + chipLabelHtml(it.label, it.shortLabel) +
         ' <button type="button" class="af-x" data-filter-group="' + it.group + '" data-filter="' + it.value + '" aria-label="Remove ' + escapeHtml(it.label) + '">' + xIcon + "</button></span>";
@@ -3621,7 +3660,7 @@
   }
   var lastFilterSig = "";
   function filterSig() {
-    return state.priceFilters.join(",") + "|" + state.typeFilters.join(",") + "|" + state.mechFilters.join(",") + "|" + state.materialFilters.join(",") + "|" + state.countryFilters.join(",") + "|" + state.listFilters.join(",") + "|" + state.dropFilters.join(",") + "|" + (state.favOnly ? "1" : "0");
+    return state.priceFilters.join(",") + "|" + state.typeFilters.join(",") + "|" + state.mechFilters.join(",") + "|" + state.materialFilters.join(",") + "|" + state.countryFilters.join(",") + "|" + state.listFilters.join(",") + "|" + state.dropFilters.join(",") + "|" + state.machiningFilters.join(",") + "|" + (state.favOnly ? "1" : "0");
   }
   function syncFilterUI() {
     var countText = filterCountText();
@@ -3679,6 +3718,13 @@
   }
   function toggleFilter(group, value) {
     if (STILL || PRINT || !value) return;
+    if (group === "machining" && value === "all") {
+      if (!state.machiningFilters.length) return;
+      state.machiningFilters = [];
+      if (searchOwned.machining) searchOwned.machining = [];
+      applyFilters();
+      return;
+    }
     var arr = filtersFor(group);
     var owned = searchOwned[group] || (searchOwned[group] = []);
     var o = owned.indexOf(value);
@@ -3693,6 +3739,7 @@
       else if (group === "material") track("filter-material/" + value, "Filter material");
       else if (group === "country") track("filter-country/" + value, "Filter country");
       else if (group === "drop") track("filter-drop/" + value, "Filter drop");
+      else if (group === "machining") track("filter-machining/" + value, "Filter machining");
       else track("filter-type/" + value, "Filter type");
     }
     applyFilters();
@@ -3708,7 +3755,8 @@
     state.countryFilters = [];
     state.listFilters = [];
     state.dropFilters = [];
-    searchOwned = { price: [], type: [], mech: [], material: [], list: [], country: [], drop: [] };
+    state.machiningFilters = [];
+    searchOwned = { price: [], type: [], mech: [], material: [], list: [], country: [], drop: [], machining: [] };
     if (searchEl) searchEl.value = "";
     renderSearchFeedback({ showing: [], listSuggestions: [], suggestions: [] });
     applyFilters();
@@ -3728,7 +3776,8 @@
     { group: "material", key: "mat", alt: "material" },
     { group: "country", key: "country", alt: "in" },
     { group: "list", key: "list" },
-    { group: "drop", key: "drop" }
+    { group: "drop", key: "drop" },
+    { group: "machining", key: "machining" }
   ];
   // Values that stand for several chips, so a link can say "under $250" instead of
   // listing both price tiers.
@@ -3751,6 +3800,7 @@
     if (group === "country") return COUNTRY_CHIPS;
     if (group === "list") return LIST_CHIPS;
     if (group === "drop") return DROP_CHIPS;
+    if (group === "machining") return MACHINING_CHIPS;
     return MATERIAL_CHIPS.concat(MATERIAL_MORE_CHIPS);
   }
   // Chip ids plus any id the catalog actually uses, so a rare material that has no chip
@@ -3834,7 +3884,8 @@
     state.countryFilters = [];
     state.listFilters = [];
     state.dropFilters = [];
-    searchOwned = { price: [], type: [], mech: [], material: [], list: [], country: [], drop: [] };
+    state.machiningFilters = [];
+    searchOwned = { price: [], type: [], mech: [], material: [], list: [], country: [], drop: [], machining: [] };
     var searchEl = document.getElementById("filter-search");
     if (searchEl) searchEl.value = "";
     renderSearchFeedback({ showing: [], listSuggestions: [], suggestions: [] });

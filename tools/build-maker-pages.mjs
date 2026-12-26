@@ -517,6 +517,18 @@ function renderStockRows(bucket, watchHistory = {}, hideQty = false) {
   return html;
 }
 
+// Machining attribute from makers.json (`machining`: "in-house", "contract", "hybrid").
+// Unverified makers have no field, so nothing is rendered for them.
+const MACHINING_INFO = {
+  "in-house": { pill: "In-house", row: "Machined in-house" },
+  "contract": { pill: "Contract machined", row: "Contract machined" },
+  "hybrid": { pill: "Hybrid", row: "Hybrid" },
+};
+function machiningInfo(m) {
+  const v = m && m.machining;
+  return (typeof v === "string" && Object.prototype.hasOwnProperty.call(MACHINING_INFO, v)) ? MACHINING_INFO[v] : null;
+}
+
 function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, stockNowByMaker = new Map(), retailerGroups = [], aliasList = []) {
   const now = Date.now();
   const upcoming = [], past = [];
@@ -553,12 +565,14 @@ function renderPage(m, drops, restocks, watchSet, themeScript, favicon, header, 
   const description = `${m.name} in ${loc || "an unknown location"} — a machined pen maker on the Maker Map.` +
     (upcoming.length ? ` Upcoming drop: ${upcoming[0].product_name}.` : "");
 
+  const machining = machiningInfo(m);
   const about = [
     ["Mechanisms", (m.mechanisms || []).map(attrLabel).join(", ")],
     ["Materials", (m.materials || []).map(attrLabel).join(", ")],
     ["Pen types", (m.pen_types || []).map((t) => TYPE_LABELS[t] || t).join(", ")],
     ["Price", priceText(m)],
     ["Founded", foundedDisplay(m)],
+    ["Machining", machining ? machining.row : ""],
   ].filter(([, v]) => v && v.length).map(([k, v]) => `        <dt>${k}</dt><dd>${esc(v)}</dd>`).join("\n");
 
   const links = [];
@@ -779,7 +793,8 @@ ${cardsAssets(m, restocksHtml, "css")}</head>
     <a class="maker-back" href="/?maker=${esc(m.slug)}"><span aria-hidden="true">\u2190</span> Maker Map</a>
     <h1 class="maker-name">${esc(m.name)}</h1>
     ${loc ? `<p class="maker-loc">${esc(loc)}</p>` : ""}
-
+${machining ? `    <p class="maker-machining"><span class="maker-machining-k">Machining</span> <span class="maker-machining-pill">${esc(machining.pill)}</span></p>
+` : ""}
     ${dropsHtml}
     ${pastHtml}
     ${restocksHtml}
