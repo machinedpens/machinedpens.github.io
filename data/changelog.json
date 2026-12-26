@@ -4,8 +4,51 @@
   "launch": "2026-11-18",
   "days": [
     {
+      "date": "2026-12-26",
+      "entries": [
+        {
+          "title": "Pen photos.",
+          "text": "Tap the photo button on a pen on Stock Watch or a maker page to see it. Use Next and Prev, or swipe, to flip through that maker's other pens without closing the photo.",
+          "milestone": "Pen photos",
+          "tag": "Stock Watch"
+        },
+        {
+          "title": "See which makers machine in-house.",
+          "text": "Where it has been checked, the Maker Map and maker pages now show whether a maker machines in-house, uses contract machining, or does both. Tap the In-house chip at the front of the quick filters, or open Filters and pick In-house, Contract machined or Hybrid under Machining. Makers whose machining hasn't been checked don't show a label.",
+          "tag": "Map"
+        },
+        {
+          "title": "In stock leads with the maker.",
+          "text": "On the In stock tab, makers with two or more pens now get one card with the maker's name, how many pens are in stock, the price range and a short line about their models. Open a maker with 8 or more pens and one slim row lets you sort them and filter by material and price.",
+          "tag": "Stock Watch"
+        },
+        {
+          "title": "4 new US retailers on Stock Watch:",
+          "text": "GP Knives, American Edge, Tactical Elements and Lone Star Knife & Supply. Stock Watch now follows 20 retailers.",
+          "tag": "Stock Watch"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "entries": [
+        {
+          "title": "The Terminal theme comes alive.",
+          "text": "In the Terminal theme, the screen now powers on like an old CRT, text types itself out, and there are small touches like radar pings on the map and a stream of new pens on Stock Watch."
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "entries": [
+        {
+          "title": "A playable Terminal theme.",
+          "text": "In the Terminal theme, the Maker Map now has a command prompt under the map. Type help to see commands like ls, open, stock and random, and the first visit shows a short startup screen. On Stock Watch, the Latest tab reads like a terminal log."
+        },
+        {
+          "title": "Holiday touches for Christmas.",
+          "text": "Through Sunday, Dec 27, the site has snow behind the header, string lights, Santa hats on the map pins and a short holiday greeting."
+        },
         {
           "title": "Choose which pens alert you.",
           "text": "In Stock Watch alerts, tap a maker you follow to choose words. With \"Only alert me for\", you hear about pens whose names include those words. With \"Skip\", pens whose names include those words won't alert you. Leave both empty to keep getting alerts for all of that maker's pens.",

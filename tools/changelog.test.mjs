@@ -116,7 +116,7 @@ test('data/changelog.json is valid', function () {
       assert.ok(dates[i - 1] > dates[i], 'dates strictly descending at index ' + i);
     }
   }
-  const MILESTONES = ['Map launched', 'World view', 'First drops', 'Stock Watch launched', 'First retailer', 'Alerts launched'];
+  const MILESTONES = ['Map launched', 'World view', 'First drops', 'Stock Watch launched', 'First retailer', 'Alerts launched', 'Pen photos'];
   const TAGS = ['Stock Watch', 'Counts', 'Selling fast', 'Stats', 'Alerts', 'Map'];
   for (let j = 0; j < data.days.length; j++) {
     const day = data.days[j];
