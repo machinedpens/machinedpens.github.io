@@ -3106,7 +3106,7 @@
           },
           "product": "Olive & Black Modal Pen Special Release",
           "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-          "qty": 5,
+          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -3118,7 +3118,7 @@
           },
           "product": "Olive & Black Modal Pen Special Release",
           "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -4846,8 +4846,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-25T02:32:52.243Z",
-      "in_stock": 32,
+      "changed_at": "2026-12-26T06:03:11.836Z",
+      "in_stock": 31,
       "total": 595,
       "items": [
         {
@@ -5027,16 +5027,6 @@
           },
           "product": "PL-742-W : Clickshift™ \"Shard\"",
           "product_url": "https://magnuspens.com/products/pl-742-w-clickshift™-shard"
-        },
-        {
-          "name": "PL-743-W :  Clickshift™ \"Double Hex\"",
-          "url": "https://magnuspens.com/products/pl-743-w-clickshift™-double-hex",
-          "price": {
-            "amount": 247,
-            "currency": "USD"
-          },
-          "product": "PL-743-W :  Clickshift™ \"Double Hex\"",
-          "product_url": "https://magnuspens.com/products/pl-743-w-clickshift™-double-hex"
         },
         {
           "name": "PL-753-W : Clickshift™ \"Shard\"",
@@ -14901,7 +14891,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T05:47:57.377Z",
+      "changed_at": "2026-12-26T06:03:11.836Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15788,7 +15778,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T05:47:57.377Z",
+      "changed_at": "2026-12-26T06:03:11.836Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16556,7 +16546,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T05:47:57.377Z",
+      "changed_at": "2026-12-26T06:03:11.836Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17506,7 +17496,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T05:47:57.377Z",
+      "changed_at": "2026-12-26T06:03:11.836Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20531,7 +20521,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T05:47:57.377Z",
+      "changed_at": "2026-12-26T06:03:11.836Z",
       "in_stock": 145,
       "total": 176,
       "items": [
@@ -23223,7 +23213,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T05:47:57.377Z",
+      "changed_at": "2026-12-26T06:03:11.836Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24914,6 +24904,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-71896063836413-20261226T060052",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-743-W :  Clickshift™ \"Double Hex\"",
+      "product_url": "https://magnuspens.com/products/pl-743-w-clickshift™-double-hex",
+      "detected_at": "2026-12-26T06:00:52.137Z",
+      "price": {
+        "amount": 247,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-743-W :  Clickshift™ \"Double Hex\"",
+      "in_stock_since": "2026-12-12T18:29:13.000Z",
+      "sold_out_in_ms": 1164699137
+    },
     {
       "id": "soldout-eknives-40046-20261226T041658",
       "type": "sold_out",
