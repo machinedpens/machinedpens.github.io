@@ -7443,7 +7443,7 @@
           },
           "product": "Fountain EDC Pen",
           "product_url": "https://bigidesign.com/products/fountain-edc",
-          "qty": 262,
+          "qty": 261,
           "qty_variants": 6,
           "variants_in_stock": 6,
           "variants_total": 6
@@ -14904,7 +14904,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T18:47:39.063Z",
+      "changed_at": "2026-12-26T19:03:05.187Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15791,7 +15791,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T18:47:39.063Z",
+      "changed_at": "2026-12-26T19:03:05.187Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16546,7 +16546,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T18:47:39.063Z",
+      "changed_at": "2026-12-26T19:03:05.187Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17496,7 +17496,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T18:47:39.063Z",
+      "changed_at": "2026-12-26T19:03:05.187Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20523,7 +20523,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T18:47:39.063Z",
+      "changed_at": "2026-12-26T19:03:05.187Z",
       "in_stock": 144,
       "total": 176,
       "items": [
@@ -23191,7 +23191,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T18:47:39.063Z",
+      "changed_at": "2026-12-26T19:03:05.187Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -34476,81 +34476,6 @@
       },
       "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
       "product": "Roswell"
-    },
-    {
-      "id": "new-machinewise-45669207834683-20261212T190034",
-      "type": "new",
-      "maker_slug": "machinewise",
-      "watch_id": "machinewise",
-      "product_name": "ROTA 0484 - Pencil",
-      "product_url": "https://machinewise.com/products/rota-0484-pencil",
-      "detected_at": "2026-12-12T19:00:34.493Z",
-      "price": {
-        "amount": 300,
-        "currency": "USD"
-      },
-      "source_url": "https://machinewise.com/collections/pen-inventory",
-      "product": "ROTA 0484 - Pencil"
-    },
-    {
-      "id": "new-machinewise-45669232607291-20261212T190034",
-      "type": "new",
-      "maker_slug": "machinewise",
-      "watch_id": "machinewise",
-      "product_name": "ROTA 0502 - Twist",
-      "product_url": "https://machinewise.com/products/rota-0502-twist",
-      "detected_at": "2026-12-12T19:00:34.493Z",
-      "price": {
-        "amount": 300,
-        "currency": "USD"
-      },
-      "source_url": "https://machinewise.com/collections/pen-inventory",
-      "product": "ROTA 0502 - Twist"
-    },
-    {
-      "id": "new-machinewise-45669249548347-20261212T190034",
-      "type": "new",
-      "maker_slug": "machinewise",
-      "watch_id": "machinewise",
-      "product_name": "ROTA 0505 - Pencil",
-      "product_url": "https://machinewise.com/products/rota-0505-pencil",
-      "detected_at": "2026-12-12T19:00:34.493Z",
-      "price": {
-        "amount": 300,
-        "currency": "USD"
-      },
-      "source_url": "https://machinewise.com/collections/pen-inventory",
-      "product": "ROTA 0505 - Pencil"
-    },
-    {
-      "id": "new-machinewise-45669305319483-20261212T190034",
-      "type": "new",
-      "maker_slug": "machinewise",
-      "watch_id": "machinewise",
-      "product_name": "ROTA 0525 - Twist",
-      "product_url": "https://machinewise.com/products/rota-0525-twist",
-      "detected_at": "2026-12-12T19:00:34.493Z",
-      "price": {
-        "amount": 300,
-        "currency": "USD"
-      },
-      "source_url": "https://machinewise.com/collections/pen-inventory",
-      "product": "ROTA 0525 - Twist"
-    },
-    {
-      "id": "new-machinewise-45669340839995-20261212T190034",
-      "type": "new",
-      "maker_slug": "machinewise",
-      "watch_id": "machinewise",
-      "product_name": "ROTA 0532 - Twist",
-      "product_url": "https://machinewise.com/products/rota-0532-twist",
-      "detected_at": "2026-12-12T19:00:34.493Z",
-      "price": {
-        "amount": 300,
-        "currency": "USD"
-      },
-      "source_url": "https://machinewise.com/collections/pen-inventory",
-      "product": "ROTA 0532 - Twist"
     }
   ]
 }
