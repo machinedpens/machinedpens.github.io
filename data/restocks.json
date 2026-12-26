@@ -1308,6 +1308,89 @@
       "short_label": "GPK"
     },
     {
+      "id": "american-edge",
+      "label": "American Edge",
+      "retailer": true,
+      "known_makers_only": true,
+      "keep_collabs": true,
+      "url": "https://www.americanedgeknives.com/merch/pens/",
+      "check": {
+        "method": "bigcommerce-category",
+        "card_style": "edc",
+        "card_layout": "h3",
+        "limit": 100,
+        "url": "https://www.americanedgeknives.com/merch/pens/",
+        "delay_ms": 750
+      },
+      "exclude": [
+        "pencil",
+        "pouch",
+        "pen protector",
+        "refill",
+        "pre-owned",
+        "20cv"
+      ],
+      "how": "BigCommerce Premium EDC Pens category (all pages, 100 per page, scraped with a short pause between pages): each product is an item, in stock when its card shows Choose Options or Add to Cart and sold out when it says Out of stock. Pencils, pouches, pen protectors, refills and pre-owned listings are skipped, as is the Strider SMF knife sold with a pen. Only pens from makers on the Maker Map are kept, including Heretic x Maverick Customs and Borka x Ti2 Design collaborations. The Tactile category is not read because it is mostly Tactile Knife Co. knives. Maker comes from the card's brand. Price is in dollars.",
+      "short": "AE",
+      "short_label": "AE"
+    },
+    {
+      "id": "tactical-elements",
+      "label": "Tactical Elements",
+      "retailer": true,
+      "brand_source": "title",
+      "known_makers_only": true,
+      "keep_collabs": true,
+      "url": "https://www.tacticalelements.com/pens-lights/",
+      "check": {
+        "method": "bigcommerce-category",
+        "card_style": "edc",
+        "card_layout": "h3",
+        "limit": 100,
+        "url": "https://www.tacticalelements.com/pens-lights/",
+        "delay_ms": 750
+      },
+      "exclude": [
+        "pencil",
+        "flashlight",
+        "fap spinner",
+        "craftibolt knife",
+        "refill"
+      ],
+      "how": "BigCommerce Pens & Lights category (all pages, 100 per page, scraped with a short pause between pages): each product is an item, in stock when its card shows Add to Cart or Choose Options; sold-out cards show Out of stock text and no button. The category mixes in flashlights and lights, which are skipped along with pencils, FAP spinners, the CrafTiBolt knife and refills. Only pens from makers on the Maker Map are kept. Maker comes from the start of the title. Price is in dollars.",
+      "short": "TE",
+      "short_label": "TE"
+    },
+    {
+      "id": "lone-star-knife",
+      "label": "Lone Star Knife & Supply",
+      "retailer": true,
+      "known_makers_only": true,
+      "keep_collabs": true,
+      "url": "https://lonestarknife.com/",
+      "check": {
+        "method": "shopify-collection",
+        "url": "https://lonestarknife.com/products.json?limit=250",
+        "product_base": "https://lonestarknife.com",
+        "country": "US",
+        "max_pages": 15
+      },
+      "include_types": [
+        "pen",
+        "edc pen"
+      ],
+      "exclude": [
+        "pencil",
+        "flashlight",
+        "lanyard bead",
+        "back door"
+      ],
+      "collapse_variants": true,
+      "how": "Shopify full catalog products.json (all pages, country=US): each product is an item (variants collapsed), in stock when any variant is available. Only products typed Pen or EDC Pen are kept, so knives, flashlights and lanyard beads are skipped, along with pencils and 'The Back Door' returns. Only pens from makers on the Maker Map are kept, including Heretic x Maverick Customs Scribe pens. Maker comes from the Shopify vendor. Price is in dollars.",
+      "short": "LSK",
+      "short_label": "LSK"
+    },
+    {
       "id": "tripleaughtdesign",
       "retailer": true,
       "label": "Triple Aught Design",
@@ -25133,6 +25216,1342 @@
           "maker": "blackside-customs",
           "qty": 3,
           "qty_variants": 1
+        }
+      ]
+    },
+    "american-edge": {
+      "label": "American Edge",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://www.americanedgeknives.com/merch/pens/",
+      "baselined_at": "2026-12-26T18:46:15.474Z",
+      "short": "AE",
+      "short_label": "AE",
+      "changed_at": "2026-12-26T18:46:27.734Z",
+      "in_stock": 61,
+      "total": 270,
+      "items": [
+        {
+          "name": "Blackside Customs Pen Click Tank Polished Brass Titanium Clip",
+          "url": "https://www.americanedgeknives.com/blackside-customs-pen-click-tank-polished-brass-titanium-clip/",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen Click Tank Polished Brass Titanium Clip",
+          "product_url": "https://www.americanedgeknives.com/blackside-customs-pen-click-tank-polished-brass-titanium-clip/",
+          "maker": "blackside-customs"
+        },
+        {
+          "name": "Heretic Knives Maverick Customs Scribe Flipper Pen Black & Green Fade Green Splatter H083-BGF-GRNSP",
+          "url": "https://www.americanedgeknives.com/heretic-knives-maverick-customs-scribe-flipper-pen-black-green-fade-green-splatter-h083-bgf-grnsp/",
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Maverick Customs Scribe Flipper Pen Black & Green Fade Green Splatter H083-BGF-GRNSP",
+          "product_url": "https://www.americanedgeknives.com/heretic-knives-maverick-customs-scribe-flipper-pen-black-green-fade-green-splatter-h083-bgf-grnsp/",
+          "maker": "maverick-customs",
+          "brand": "Heretic Knives"
+        },
+        {
+          "name": "Heretic Knives Maverick Customs Scribe Flipper Pen Black Green Splatter H083-BLK-GRNSP",
+          "url": "https://www.americanedgeknives.com/heretic-knives-maverick-customs-scribe-flipper-pen-black-green-splatter-h083-blk-grnsp/",
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Maverick Customs Scribe Flipper Pen Black Green Splatter H083-BLK-GRNSP",
+          "product_url": "https://www.americanedgeknives.com/heretic-knives-maverick-customs-scribe-flipper-pen-black-green-splatter-h083-blk-grnsp/",
+          "maker": "maverick-customs",
+          "brand": "Heretic Knives"
+        },
+        {
+          "name": "Heretic Knives Maverick Customs Scribe Flipper Pen Green Black Splatter H083-GRN-BLKSP",
+          "url": "https://www.americanedgeknives.com/heretic-knives-maverick-customs-scribe-flipper-pen-green-black-splatter-h083-grn-blksp/",
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Heretic Knives Maverick Customs Scribe Flipper Pen Green Black Splatter H083-GRN-BLKSP",
+          "product_url": "https://www.americanedgeknives.com/heretic-knives-maverick-customs-scribe-flipper-pen-green-black-splatter-h083-grn-blksp/",
+          "maker": "maverick-customs",
+          "brand": "Heretic Knives"
+        },
+        {
+          "name": "Hypercut Manufacturing Nackt Clip Bolt Action Titanium Blue Clip & Tip",
+          "url": "https://www.americanedgeknives.com/hypercut-manufacturing-nackt-clip-bolt-action-titanium-blue-clip-tip/",
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "Hypercut Manufacturing Nackt Clip Bolt Action Titanium Blue Clip & Tip",
+          "product_url": "https://www.americanedgeknives.com/hypercut-manufacturing-nackt-clip-bolt-action-titanium-blue-clip-tip/",
+          "maker": "hypercut-mfg"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Damasteel w/ Timascus Clip & Flipper 42",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-damasteel-w-timascus-clip-flipper-42/",
+          "price": {
+            "amount": 800,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Damasteel w/ Timascus Clip & Flipper 42",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-damasteel-w-timascus-clip-flipper-42/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Milled Damasteel w/ Timascus Clip & Flipper 86",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-milled-damasteel-w-timascus-clip-flipper-86/",
+          "price": {
+            "amount": 800,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Milled Damasteel w/ Timascus Clip & Flipper 86",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-milled-damasteel-w-timascus-clip-flipper-86/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen OD Green Cerakote Aluminum Black G10 Flipper 79",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-od-green-cerakote-aluminum-black-g10-flipper-79/",
+          "price": {
+            "amount": 115,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen OD Green Cerakote Aluminum Black G10 Flipper 79",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-od-green-cerakote-aluminum-black-g10-flipper-79/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Purple Cerakote Aluminum Purple G10 Flipper 94",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-purple-cerakote-aluminum-purple-g10-flipper-94/",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Purple Cerakote Aluminum Purple G10 Flipper 94",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-purple-cerakote-aluminum-purple-g10-flipper-94/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 102",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-102/",
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 102",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-102/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 103",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-103/",
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 103",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-103/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 104",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-104/",
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 104",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-104/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Ringed Green Titanium w/ Brass Flipper 113",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-green-titanium-w-brass-flipper-113/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Ringed Green Titanium w/ Brass Flipper 113",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-green-titanium-w-brass-flipper-113/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Ringed Green/Bronze Titanium w/ Brass Flipper 107",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-green-bronze-titanium-w-brass-flipper-107/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Ringed Green/Bronze Titanium w/ Brass Flipper 107",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-green-bronze-titanium-w-brass-flipper-107/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Ringed Sunrise Crystalized Titanium Timascus Clip & Flipper 26",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-sunrise-crystalized-titanium-timascus-clip-flipper-26/",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Ringed Sunrise Crystalized Titanium Timascus Clip & Flipper 26",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-sunrise-crystalized-titanium-timascus-clip-flipper-26/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Ringed Titanium w/ Brass Flipper 108",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-titanium-w-brass-flipper-108/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Ringed Titanium w/ Brass Flipper 108",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-titanium-w-brass-flipper-108/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Ringed Titanium w/ Brass Flipper 111",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-titanium-w-brass-flipper-111/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Ringed Titanium w/ Brass Flipper 111",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-titanium-w-brass-flipper-111/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Ringed Titanium w/ Brass Flipper 115",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-titanium-w-brass-flipper-115/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Ringed Titanium w/ Brass Flipper 115",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-titanium-w-brass-flipper-115/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Ringed/Sculpted Green Titanium w/ Brass Flipper 112",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-sculpted-green-titanium-w-brass-flipper-112/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Ringed/Sculpted Green Titanium w/ Brass Flipper 112",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-sculpted-green-titanium-w-brass-flipper-112/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Ringed/Sculpted Titanium w/ Brass Flipper 114",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-sculpted-titanium-w-brass-flipper-114/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Ringed/Sculpted Titanium w/ Brass Flipper 114",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-sculpted-titanium-w-brass-flipper-114/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Robbins Egg Blue Cerakote Aluminum Butterscotch Micarta Flipper 96",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-robbins-egg-blue-cerakote-aluminum-butterscotch-micarta-flipper-96/",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Robbins Egg Blue Cerakote Aluminum Butterscotch Micarta Flipper 96",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-robbins-egg-blue-cerakote-aluminum-butterscotch-micarta-flipper-96/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Robbins Egg Blue Cerakote Aluminum Purple G10 Flipper 95",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-robbins-egg-blue-cerakote-aluminum-purple-g10-flipper-95/",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Robbins Egg Blue Cerakote Aluminum Purple G10 Flipper 95",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-robbins-egg-blue-cerakote-aluminum-purple-g10-flipper-95/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Sculpted Brass w/ Brass Flipper 101",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-sculpted-brass-w-brass-flipper-101/",
+          "price": {
+            "amount": 125,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Sculpted Brass w/ Brass Flipper 101",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-sculpted-brass-w-brass-flipper-101/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Sculpted Light Blue Titanium w/ Brass Flipper 106",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-sculpted-light-blue-titanium-w-brass-flipper-106/",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Sculpted Light Blue Titanium w/ Brass Flipper 106",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-sculpted-light-blue-titanium-w-brass-flipper-106/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Timascus w/ Zirconium Clip & Flipper 88",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-timascus-w-zirconium-clip-flipper-88/",
+          "price": {
+            "amount": 600,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Timascus w/ Zirconium Clip & Flipper 88",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-timascus-w-zirconium-clip-flipper-88/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 100",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-100/",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 100",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-100/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 97",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-97/",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 97",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-97/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 98",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-98/",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 98",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-98/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 99",
+          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-99/",
+          "price": {
+            "amount": 100,
+            "currency": "USD"
+          },
+          "product": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 99",
+          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-99/",
+          "maker": "maverick-customs"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Brass Parker Full Straight Flute RHDL Tumbled Pen",
+          "url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-brass-parker-full-straight-flute-rhdl-tumbled-pen/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Brass Parker Full Straight Flute RHDL Tumbled Pen",
+          "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-brass-parker-full-straight-flute-rhdl-tumbled-pen/",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Full Size Brass G2 Trifecta RHSL Tumbled Pen",
+          "url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-full-size-brass-g2-trifecta-rhsl-tumbled-pen/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Full Size Brass G2 Trifecta RHSL Tumbled Pen",
+          "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-full-size-brass-g2-trifecta-rhsl-tumbled-pen/",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Full Size Titanium G2 Full Digital RHSL Blasted/Tumbled Pen",
+          "url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-full-size-titanium-g2-full-digital-rhsl-blasted-tumbled-pen/",
+          "price": {
+            "amount": 260,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Full Size Titanium G2 Full Digital RHSL Blasted/Tumbled Pen",
+          "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-full-size-titanium-g2-full-digital-rhsl-blasted-tumbled-pen/",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Titanium G2 Full Size Full Spiral Flute RHSL Black Cerakote & Blasted Pen",
+          "url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-g2-full-size-full-spiral-flute-rhsl-black-cerakote-blasted-pen/",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Titanium G2 Full Size Full Spiral Flute RHSL Black Cerakote & Blasted Pen",
+          "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-g2-full-size-full-spiral-flute-rhsl-black-cerakote-blasted-pen/",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Titanium Parker Marksman RHSL Tumbled Pen",
+          "url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-parker-marksman-rhsl-tumbled-pen/",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Titanium Parker Marksman RHSL Tumbled Pen",
+          "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-parker-marksman-rhsl-tumbled-pen/",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Nottingham Tactical TiButton Titanium Parker Standard RHDL Tumbled Pen",
+          "url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-parker-standard-rhdl-tumbled-pen/",
+          "price": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Titanium Parker Standard RHDL Tumbled Pen",
+          "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-parker-standard-rhdl-tumbled-pen/",
+          "maker": "nottingham-tactical"
+        },
+        {
+          "name": "Tactile Turn Anso Pen Brass",
+          "url": "https://www.americanedgeknives.com/tactile-turn-anso-pen-brass/",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Anso Pen Brass",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-anso-pen-brass/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Anso Pen Titanium",
+          "url": "https://www.americanedgeknives.com/tactile-turn-anso-pen-titanium/",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Anso Pen Titanium",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-anso-pen-titanium/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short All Star Pen Seasonal Release 10-BA2-SEA-ALL",
+          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-all-star-pen-seasonal-release-10-ba2-sea-all/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short All Star Pen Seasonal Release 10-BA2-SEA-ALL",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-all-star-pen-seasonal-release-10-ba2-sea-all/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen Green Ultem 10-BA2-ULT-GRN",
+          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-green-ultem-10-ba2-ult-grn/",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen Green Ultem 10-BA2-ULT-GRN",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-green-ultem-10-ba2-ult-grn/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen Stonewashed Titanium Shop Series",
+          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-stonewashed-titanium-shop-series/",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen Stonewashed Titanium Shop Series",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-stonewashed-titanium-shop-series/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen Titanium Arcade Limited Release 10-BA2-TTM-ARC",
+          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-arcade-limited-release-10-ba2-ttm-arc/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen Titanium Arcade Limited Release 10-BA2-TTM-ARC",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-arcade-limited-release-10-ba2-ttm-arc/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen Titanium Bolt",
+          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-bolt/",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen Titanium Bolt",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-bolt/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen Titanium Roswell Limited Release 10-BA2-SEA-ROS",
+          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-roswell-limited-release-10-ba2-sea-ros/",
+          "price": {
+            "amount": 169,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen Titanium Roswell Limited Release 10-BA2-SEA-ROS",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-roswell-limited-release-10-ba2-sea-ros/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Standard All Star Pen Seasonal Release 10-BA1-SEA-ALL",
+          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-all-star-pen-seasonal-release-10-ba1-sea-all/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Standard All Star Pen Seasonal Release 10-BA1-SEA-ALL",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-all-star-pen-seasonal-release-10-ba1-sea-all/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Standard Pen Titanium Arcade Limited Release 10-BA1-TTM-ARC",
+          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-arcade-limited-release-10-ba1-ttm-arc/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Standard Pen Titanium Arcade Limited Release 10-BA1-TTM-ARC",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-arcade-limited-release-10-ba1-ttm-arc/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Standard Pen Titanium Bolt",
+          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-bolt-1/",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Standard Pen Titanium Bolt",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-bolt-1/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Standard Pen Titanium Roswell Limited Release 10-BA1-SEA-ROS",
+          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-roswell-limited-release-10-ba1-sea-ros/",
+          "price": {
+            "amount": 169,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Standard Pen Titanium Roswell Limited Release 10-BA1-SEA-ROS",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-roswell-limited-release-10-ba1-sea-ros/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Clip Action Pen Titanium CWF Earth",
+          "url": "https://www.americanedgeknives.com/tactile-turn-clip-action-pen-titanium-cwf-earth/",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Pen Titanium CWF Earth",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-pen-titanium-cwf-earth/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Clip Action Standard Pen DLC Titanium 10-CA1-TTM-DLC",
+          "url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-dlc-titanium-10-ca1-ttm-dlc/",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Standard Pen DLC Titanium 10-CA1-TTM-DLC",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-dlc-titanium-10-ca1-ttm-dlc/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Clip Action Standard Pen Stonewashed Titanium 10-CA1-TTM-STW",
+          "url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-stonewashed-titanium-10-ca1-ttm-stw/",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Standard Pen Stonewashed Titanium 10-CA1-TTM-STW",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-stonewashed-titanium-10-ca1-ttm-stw/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Clip Action Standard Pen Titanium 10-CA1-TTM-TTM",
+          "url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-titanium-10-ca1-ttm-ttm/",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Standard Pen Titanium 10-CA1-TTM-TTM",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-titanium-10-ca1-ttm-ttm/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Short Side Click Pen Stonewash Titanium Ti Clip",
+          "url": "https://www.americanedgeknives.com/tactile-turn-short-side-click-pen-stonewash-titanium-ti-clip/",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Short Side Click Pen Stonewash Titanium Ti Clip",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-short-side-click-pen-stonewash-titanium-ti-clip/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Short Side Click Pen Titanium Ti Clip",
+          "url": "https://www.americanedgeknives.com/tactile-turn-short-side-click-pen-titanium-ti-clip/",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Short Side Click Pen Titanium Ti Clip",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-short-side-click-pen-titanium-ti-clip/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Side Click Short Pen Groove Seasonal Release Titanium",
+          "url": "https://www.americanedgeknives.com/tactile-turn-side-click-short-pen-groove-seasonal-release-titanium/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Short Pen Groove Seasonal Release Titanium",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-short-pen-groove-seasonal-release-titanium/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Side Click Short Pen Titanium Arcade Limited Release 10-SC2-TTM-ARC",
+          "url": "https://www.americanedgeknives.com/tactile-turn-side-click-short-pen-titanium-arcade-limited-release-10-sc2-ttm-arc/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Short Pen Titanium Arcade Limited Release 10-SC2-TTM-ARC",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-short-pen-titanium-arcade-limited-release-10-sc2-ttm-arc/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Side Click Standard Pen Groove Seasonal Titanium",
+          "url": "https://www.americanedgeknives.com/tactile-turn-side-click-standard-pen-groove-seasonal-titanium/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Standard Pen Groove Seasonal Titanium",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-standard-pen-groove-seasonal-titanium/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Side Click Standard Pen Titanium Arcade Limited Release 10-SC1-TTM-ARC",
+          "url": "https://www.americanedgeknives.com/tactile-turn-side-click-standard-pen-titanium-arcade-limited-release-10-sc1-ttm-arc/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Standard Pen Titanium Arcade Limited Release 10-SC1-TTM-ARC",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-standard-pen-titanium-arcade-limited-release-10-sc1-ttm-arc/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Slim Switch Pen Titanium Bronze Switch",
+          "url": "https://www.americanedgeknives.com/tactile-turn-slim-switch-pen-titanium-bronze-switch/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Switch Pen Titanium Bronze Switch",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-slim-switch-pen-titanium-bronze-switch/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Slim Switch Standard Pen DLC Titanium Gold Accents American Edge Exclusive",
+          "url": "https://www.americanedgeknives.com/tactile-turn-slim-switch-standard-pen-dlc-titanium-gold-accents-american-edge-exclusive/",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Switch Standard Pen DLC Titanium Gold Accents American Edge Exclusive",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-slim-switch-standard-pen-dlc-titanium-gold-accents-american-edge-exclusive/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Switch Pen Titanium Satin Switch Short",
+          "url": "https://www.americanedgeknives.com/tactile-turn-switch-pen-titanium-satin-switch-short/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Pen Titanium Satin Switch Short",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-switch-pen-titanium-satin-switch-short/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Tonal Slate Bolt Action Standard Pen",
+          "url": "https://www.americanedgeknives.com/tactile-turn-tonal-slate-bolt-action-standard-pen/",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Tonal Slate Bolt Action Standard Pen",
+          "product_url": "https://www.americanedgeknives.com/tactile-turn-tonal-slate-bolt-action-standard-pen/",
+          "maker": "tactile-turn"
+        }
+      ]
+    },
+    "tactical-elements": {
+      "label": "Tactical Elements",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://www.tacticalelements.com/pens-lights/",
+      "baselined_at": "2026-12-26T18:46:17.638Z",
+      "short": "TE",
+      "short_label": "TE",
+      "changed_at": "2026-12-26T18:43:50.346Z",
+      "in_stock": 29,
+      "total": 125,
+      "items": [
+        {
+          "name": "Fellhoelter Knives G2 TiBolt Stonewashed Titanium / G-10 Pen w/ Grip Rings",
+          "url": "https://www.tacticalelements.com/fellhoelter-knives-g2-tibolt-stonewashed-titanium-g-10-pen-w-grip-rings/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter Knives G2 TiBolt Stonewashed Titanium / G-10 Pen w/ Grip Rings",
+          "product_url": "https://www.tacticalelements.com/fellhoelter-knives-g2-tibolt-stonewashed-titanium-g-10-pen-w-grip-rings/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter Knives G2 TiCkler Titanium Pen w/ Big Dragon Skin Engravings",
+          "url": "https://www.tacticalelements.com/fellhoelter-knives-g2-tickler-titanium-pen-w-big-dragon-skin-engravings/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter Knives G2 TiCkler Titanium Pen w/ Big Dragon Skin Engravings",
+          "product_url": "https://www.tacticalelements.com/fellhoelter-knives-g2-tickler-titanium-pen-w-big-dragon-skin-engravings/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter Knives G2 TiCkler Titanium Pen w/ Jeremy Marsh Logo Engravings",
+          "url": "https://www.tacticalelements.com/fellhoelter-knives-g2-tickler-titanium-pen-w-jeremy-marsh-logo-engravings/",
+          "price": {
+            "amount": 400,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter Knives G2 TiCkler Titanium Pen w/ Jeremy Marsh Logo Engravings",
+          "product_url": "https://www.tacticalelements.com/fellhoelter-knives-g2-tickler-titanium-pen-w-jeremy-marsh-logo-engravings/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter Knives TiBolt Full Size 2-Tone Stonewashed Titanium Pen w/ ISO Engravings",
+          "url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-2-tone-stonewashed-titanium-pen-w-iso-engravings/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter Knives TiBolt Full Size 2-Tone Stonewashed Titanium Pen w/ ISO Engravings",
+          "product_url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-2-tone-stonewashed-titanium-pen-w-iso-engravings/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter Knives TiBolt Full Size Brass Pen w/ Wilson Engravings",
+          "url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-brass-pen-w-wilson-engravings/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter Knives TiBolt Full Size Brass Pen w/ Wilson Engravings",
+          "product_url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-brass-pen-w-wilson-engravings/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter Knives TiBolt Full Size Copper Pen w/ MudFlap Lady Engravings",
+          "url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-copper-pen-w-mudflap-lady-engravings/",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter Knives TiBolt Full Size Copper Pen w/ MudFlap Lady Engravings",
+          "product_url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-copper-pen-w-mudflap-lady-engravings/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter Knives TiBolt Full Size Stonewashed Titanium Pen w/ Celtic Engravings",
+          "url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-stonewashed-titanium-pen-w-celtic-engravings/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter Knives TiBolt Full Size Stonewashed Titanium Pen w/ Celtic Engravings",
+          "product_url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-stonewashed-titanium-pen-w-celtic-engravings/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter Knives TiBolt Full Size Stonewashed Titanium Pen w/ Stars Engravings",
+          "url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-stonewashed-titanium-pen-w-stars-engravings/",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter Knives TiBolt Full Size Stonewashed Titanium Pen w/ Stars Engravings",
+          "product_url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-stonewashed-titanium-pen-w-stars-engravings/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Fellhoelter Knives TiBolt Full Size Titanium Pen DigiCamo CPTN AXEL Custom Cerakote",
+          "url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-titanium-pen-digicamo-cptn-axel-custom-cerakote/",
+          "price": {
+            "amount": 355,
+            "currency": "USD"
+          },
+          "product": "Fellhoelter Knives TiBolt Full Size Titanium Pen DigiCamo CPTN AXEL Custom Cerakote",
+          "product_url": "https://www.tacticalelements.com/fellhoelter-knives-tibolt-full-size-titanium-pen-digicamo-cptn-axel-custom-cerakote/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "Hidetoshi Nakayama Ball Pen Ride The Wing Stainless Steel Polished",
+          "url": "https://www.tacticalelements.com/hidetoshi-nakayama-ball-pen-ride-the-wing-stainless-steel-polished/",
+          "price": {
+            "amount": 460,
+            "currency": "USD"
+          },
+          "product": "Hidetoshi Nakayama Ball Pen Ride The Wing Stainless Steel Polished",
+          "product_url": "https://www.tacticalelements.com/hidetoshi-nakayama-ball-pen-ride-the-wing-stainless-steel-polished/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Hidetoshi Nakayama Ballpoint Pen Knock Stainless Steel Polished",
+          "url": "https://www.tacticalelements.com/hidetoshi-nakayama-ballpoint-pen-knock-stainless-steel-polished/",
+          "price": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "product": "Hidetoshi Nakayama Ballpoint Pen Knock Stainless Steel Polished",
+          "product_url": "https://www.tacticalelements.com/hidetoshi-nakayama-ballpoint-pen-knock-stainless-steel-polished/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Hidetoshi Nakayama Small Bolt Action Pen Stainless Steel Polished",
+          "url": "https://www.tacticalelements.com/hidetoshi-nakayama-small-bolt-action-pen-stainless-steel-polished/",
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          },
+          "product": "Hidetoshi Nakayama Small Bolt Action Pen Stainless Steel Polished",
+          "product_url": "https://www.tacticalelements.com/hidetoshi-nakayama-small-bolt-action-pen-stainless-steel-polished/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Hidetoshi Nakayama Small Bolt Action Pen Steel Black Dye",
+          "url": "https://www.tacticalelements.com/hidetoshi-nakayama-small-bolt-action-pen-steel-black-dye/",
+          "price": {
+            "amount": 310,
+            "currency": "USD"
+          },
+          "product": "Hidetoshi Nakayama Small Bolt Action Pen Steel Black Dye",
+          "product_url": "https://www.tacticalelements.com/hidetoshi-nakayama-small-bolt-action-pen-steel-black-dye/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Hidetoshi Nakayama SteamPunk Knock Pen in Stainless Steel Black Dye",
+          "url": "https://www.tacticalelements.com/hidetoshi-nakayama-steampunk-knock-pen-in-stainless-steel-black-dye/",
+          "price": {
+            "amount": 530,
+            "currency": "USD"
+          },
+          "product": "Hidetoshi Nakayama SteamPunk Knock Pen in Stainless Steel Black Dye",
+          "product_url": "https://www.tacticalelements.com/hidetoshi-nakayama-steampunk-knock-pen-in-stainless-steel-black-dye/",
+          "maker": "hidetoshi-nakayama"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen Short Titanium",
+          "url": "https://www.tacticalelements.com/tactile-turn-bolt-action-pen-short-titanium/",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen Short Titanium",
+          "product_url": "https://www.tacticalelements.com/tactile-turn-bolt-action-pen-short-titanium/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen Titanium Standard",
+          "url": "https://www.tacticalelements.com/tactile-turn-bolt-action-pen-titanium-standard/",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen Titanium Standard",
+          "product_url": "https://www.tacticalelements.com/tactile-turn-bolt-action-pen-titanium-standard/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Seasonal Release Abstract Pen Titanium Short Custom Cerakote Paint Finish - Black",
+          "url": "https://www.tacticalelements.com/tactile-turn-seasonal-release-abstract-pen-titanium-short-custom-cerakote-paint-finish-black/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Seasonal Release Abstract Pen Titanium Short Custom Cerakote Paint Finish - Black",
+          "product_url": "https://www.tacticalelements.com/tactile-turn-seasonal-release-abstract-pen-titanium-short-custom-cerakote-paint-finish-black/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Seasonal Release Abstract Pen Titanium Standard Custom Cerakote Paint Finish - Black",
+          "url": "https://www.tacticalelements.com/tactile-turn-seasonal-release-abstract-pen-titanium-standard-custom-cerakote-paint-finish-black/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Seasonal Release Abstract Pen Titanium Standard Custom Cerakote Paint Finish - Black",
+          "product_url": "https://www.tacticalelements.com/tactile-turn-seasonal-release-abstract-pen-titanium-standard-custom-cerakote-paint-finish-black/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Seasonal Release Abstract Pen Titanium Standard Custom Cerakote Paint Finish - Red",
+          "url": "https://www.tacticalelements.com/tactile-turn-seasonal-release-abstract-pen-titanium-standard-custom-cerakote-paint-finish-red/",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Seasonal Release Abstract Pen Titanium Standard Custom Cerakote Paint Finish - Red",
+          "product_url": "https://www.tacticalelements.com/tactile-turn-seasonal-release-abstract-pen-titanium-standard-custom-cerakote-paint-finish-red/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Side Click Pen Titanium Short",
+          "url": "https://www.tacticalelements.com/tactile-turn-side-click-pen-titanium-short/",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Pen Titanium Short",
+          "product_url": "https://www.tacticalelements.com/tactile-turn-side-click-pen-titanium-short/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Side Click Pen Titanium Standard",
+          "url": "https://www.tacticalelements.com/tactile-turn-side-click-pen-titanium-standard/",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Pen Titanium Standard",
+          "product_url": "https://www.tacticalelements.com/tactile-turn-side-click-pen-titanium-standard/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Slim Bolt Action Pen Titanium Short",
+          "url": "https://www.tacticalelements.com/tactile-turn-slim-bolt-action-pen-titanium-short/",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Bolt Action Pen Titanium Short",
+          "product_url": "https://www.tacticalelements.com/tactile-turn-slim-bolt-action-pen-titanium-short/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Slim Bolt Action Pen Titanium Standard",
+          "url": "https://www.tacticalelements.com/tactile-turn-slim-bolt-action-pen-titanium-standard/",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Bolt Action Pen Titanium Standard",
+          "product_url": "https://www.tacticalelements.com/tactile-turn-slim-bolt-action-pen-titanium-standard/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Switch Pen Titanium Standard Machined Finish",
+          "url": "https://www.tacticalelements.com/tactile-turn-switch-pen-titanium-standard-machined-finish/",
+          "price": {
+            "amount": 129,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Pen Titanium Standard Machined Finish",
+          "product_url": "https://www.tacticalelements.com/tactile-turn-switch-pen-titanium-standard-machined-finish/",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Ti2Design TechLiner Grid Titanium Blasted and Tumbled",
+          "url": "https://www.tacticalelements.com/ti2design-techliner-grid-titanium-blasted-and-tumbled/",
+          "price": {
+            "amount": 94,
+            "currency": "USD"
+          },
+          "product": "Ti2Design TechLiner Grid Titanium Blasted and Tumbled",
+          "product_url": "https://www.tacticalelements.com/ti2design-techliner-grid-titanium-blasted-and-tumbled/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Ti2Design TechLiner Helix Brass Tumbled",
+          "url": "https://www.tacticalelements.com/ti2design-techliner-helix-brass-tumbled/",
+          "price": {
+            "amount": 115,
+            "currency": "USD"
+          },
+          "product": "Ti2Design TechLiner Helix Brass Tumbled",
+          "product_url": "https://www.tacticalelements.com/ti2design-techliner-helix-brass-tumbled/",
+          "maker": "ti2-design"
+        },
+        {
+          "name": "Tuff Writer Analog Press Pen Aluminum",
+          "url": "https://www.tacticalelements.com/tuff-writer-analog-press-pen-aluminum/",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Analog Press Pen Aluminum",
+          "product_url": "https://www.tacticalelements.com/tuff-writer-analog-press-pen-aluminum/",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff Writer Precision Press Pen Aluminum",
+          "url": "https://www.tacticalelements.com/tuff-writer-precision-press-pen-aluminum/",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Pen Aluminum",
+          "product_url": "https://www.tacticalelements.com/tuff-writer-precision-press-pen-aluminum/",
+          "maker": "tuff-writer"
+        },
+        {
+          "name": "Tuff Writer Precision Press Special Mission Pen TEMPEST Aluminum Cerakote",
+          "url": "https://www.tacticalelements.com/tuff-writer-precision-press-special-mission-pen-tempest-aluminum-cerakote/",
+          "price": {
+            "amount": 139,
+            "currency": "USD"
+          },
+          "product": "Tuff Writer Precision Press Special Mission Pen TEMPEST Aluminum Cerakote",
+          "product_url": "https://www.tacticalelements.com/tuff-writer-precision-press-special-mission-pen-tempest-aluminum-cerakote/",
+          "maker": "tuff-writer"
+        }
+      ]
+    },
+    "lone-star-knife": {
+      "label": "Lone Star Knife & Supply",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://lonestarknife.com/",
+      "baselined_at": "2026-12-26T18:46:21.708Z",
+      "short": "LSK",
+      "short_label": "LSK",
+      "changed_at": "2026-12-26T18:46:27.734Z",
+      "in_stock": 23,
+      "total": 61,
+      "items": [
+        {
+          "name": "Heretic x Maverick Customs Scribe Flipper Pen, Black to Green Fade with Green Splatter, Milled Aluminum - Made in USA (H083-BGF-GRNSP)",
+          "url": "https://lonestarknife.com/products/heretic-x-maverick-customs-scribe-flipper-pen-black-to-green-fade-with-green-splatter-milled-aluminum-made-in-usa-h083-bgf-grnsp",
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Heretic x Maverick Customs Scribe Flipper Pen, Black to Green Fade with Green Splatter, Milled Aluminum - Made in USA (H083-BGF-GRNSP)",
+          "product_url": "https://lonestarknife.com/products/heretic-x-maverick-customs-scribe-flipper-pen-black-to-green-fade-with-green-splatter-milled-aluminum-made-in-usa-h083-bgf-grnsp",
+          "maker": "maverick-customs",
+          "brand": "Heretic Knives",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Heretic x Maverick Customs Scribe Flipper Pen, Green with Black Splatter, Milled Aluminum - Made in USA (H083-GRN-BLKSP)",
+          "url": "https://lonestarknife.com/products/heretic-x-maverick-customs-scribe-flipper-pen-green-with-black-splatter-milled-aluminum-made-in-usa-h083-grn-blksp",
+          "price": {
+            "amount": 245,
+            "currency": "USD"
+          },
+          "product": "Heretic x Maverick Customs Scribe Flipper Pen, Green with Black Splatter, Milled Aluminum - Made in USA (H083-GRN-BLKSP)",
+          "product_url": "https://lonestarknife.com/products/heretic-x-maverick-customs-scribe-flipper-pen-green-with-black-splatter-milled-aluminum-made-in-usa-h083-grn-blksp",
+          "maker": "maverick-customs",
+          "brand": "Heretic Knives",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Anso Pen – Brass, Side Click, 5.3” Length – Made in USA (10-JA2-BRA-TTM)",
+          "url": "https://lonestarknife.com/products/tactileturn-anso-pen-brass",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Anso Pen – Brass, Side Click, 5.3” Length – Made in USA (10-JA2-BRA-TTM)",
+          "product_url": "https://lonestarknife.com/products/tactileturn-anso-pen-brass",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Anso Pen – Stonewashed Titanium, Side Click, 5.3” Length – Made in USA (10-JA2-TTM-STW)",
+          "url": "https://lonestarknife.com/products/tactileturn-anso-pen-stonewashed-titanium",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Anso Pen – Stonewashed Titanium, Side Click, 5.3” Length – Made in USA (10-JA2-TTM-STW)",
+          "product_url": "https://lonestarknife.com/products/tactileturn-anso-pen-stonewashed-titanium",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Arcade Bolt Action Pen, Special Edition, Short - Made in USA",
+          "url": "https://lonestarknife.com/products/tactile-turn-arcade-bolt-action-pen-special-edition-short-made-in-usa",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Arcade Bolt Action Pen, Special Edition, Short - Made in USA",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-arcade-bolt-action-pen-special-edition-short-made-in-usa",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen - DLC Titanium, Standard, Machined in USA (Bolt Action DLC Standard)",
+          "url": "https://lonestarknife.com/products/tactile-turn-bolt-action-dlc-standard",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen - DLC Titanium, Standard, Machined in USA (Bolt Action DLC Standard)",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-bolt-action-dlc-standard",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen – Slim – Standard Length 5.6″ – Titanium – Made in USA",
+          "url": "https://lonestarknife.com/products/tactile-slim-bolt-action-pen",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen – Slim – Standard Length 5.6″ – Titanium – Made in USA",
+          "product_url": "https://lonestarknife.com/products/tactile-slim-bolt-action-pen",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen, Copper, Short - Made in USA",
+          "url": "https://lonestarknife.com/products/tactile-turn-bolt-action-pen-copper-short-made-in-usa",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Copper, Short - Made in USA",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-bolt-action-pen-copper-short-made-in-usa",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen, Machined Titanium, Short 5.1\" - Made in USA (TT-BA-SH-TI)",
+          "url": "https://lonestarknife.com/products/tactile-turn-bolt-action-pen-machined-titanium-short-5-1-made-in-usa-tt-ba-sh-ti",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Machined Titanium, Short 5.1\" - Made in USA (TT-BA-SH-TI)",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-bolt-action-pen-machined-titanium-short-5-1-made-in-usa-tt-ba-sh-ti",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen, Solid Bronze, Short 5.1\" - Made in USA (TT-BA-BRONZE-SH)",
+          "url": "https://lonestarknife.com/products/tactile-turn-bolt-action-pen-solid-bronze-short-5-1-made-in-usa-tt-ba-bronze-sh",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Solid Bronze, Short 5.1\" - Made in USA (TT-BA-BRONZE-SH)",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-bolt-action-pen-solid-bronze-short-5-1-made-in-usa-tt-ba-bronze-sh",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen, Solid Bronze, Standard 5.6\" - Made in USA (TT-BA-BRONZE-ST)",
+          "url": "https://lonestarknife.com/products/tactile-turn-bolt-action-pen-solid-bronze-standard-5-6-made-in-usa-tt-ba-bronze-st",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Solid Bronze, Standard 5.6\" - Made in USA (TT-BA-BRONZE-ST)",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-bolt-action-pen-solid-bronze-standard-5-6-made-in-usa-tt-ba-bronze-st",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Bolt Action Pen, Special Edition Camo - Made in USA",
+          "url": "https://lonestarknife.com/products/tactile-turn-bolt-action-pen-special-edition-desert-camo-made-in-usa",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Pen, Special Edition Camo - Made in USA",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-bolt-action-pen-special-edition-desert-camo-made-in-usa",
+          "maker": "tactile-turn",
+          "variants_in_stock": 2,
+          "variants_total": 3
+        },
+        {
+          "name": "Tactile Turn Clip Action Pen 5.6\" – Machined Titanium, Clip-Actuated Bolt Action – Made in USA (10-CA1-TTM-TTM)",
+          "url": "https://lonestarknife.com/products/tactile-turn-clip-action-pen-standard-titanium-machined",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Clip Action Pen 5.6\" – Machined Titanium, Clip-Actuated Bolt Action – Made in USA (10-CA1-TTM-TTM)",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-clip-action-pen-standard-titanium-machined",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn G10 Bolt Action Pen – Made in Texas, USA - Standard Size",
+          "url": "https://lonestarknife.com/products/g10-bolt-action-pen-standard-size",
+          "price": {
+            "amount": 99,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn G10 Bolt Action Pen – Made in Texas, USA - Standard Size",
+          "product_url": "https://lonestarknife.com/products/g10-bolt-action-pen-standard-size",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 3
+        },
+        {
+          "name": "Tactile Turn Roswell Slim Bolt Action Pen - Standard 5.6\", Polished Titanium, UFO Bolt, UV Reactive Solar System - Seasonal Release - Made in USA (10-SB1-SEA-ROS)",
+          "url": "https://lonestarknife.com/products/tactile-turn-roswell-slim-bolt-action-pen-standard-5-6-polished-titanium-ufo-bolt-uv-reactive-solar-system-seasonal-release-made-in-usa-10-sb1-sea-ros",
+          "price": {
+            "amount": 169,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Roswell Slim Bolt Action Pen - Standard 5.6\", Polished Titanium, UFO Bolt, UV Reactive Solar System - Seasonal Release - Made in USA (10-SB1-SEA-ROS)",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-roswell-slim-bolt-action-pen-standard-5-6-polished-titanium-ufo-bolt-uv-reactive-solar-system-seasonal-release-made-in-usa-10-sb1-sea-ros",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Side Click Pen, Special Edition Camo - Made in USA",
+          "url": "https://lonestarknife.com/products/tactile-turn-side-click-pen-special-edition-camo-made-in-usa",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Pen, Special Edition Camo - Made in USA",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-side-click-pen-special-edition-camo-made-in-usa",
+          "maker": "tactile-turn",
+          "variants_in_stock": 2,
+          "variants_total": 4
+        },
+        {
+          "name": "Tactile Turn Slim Bolt Action Pen - DLC Titanium, Standard, Machined in USA (Slim Bolt Action DLC Standard)",
+          "url": "https://lonestarknife.com/products/tactile-turn-slim-bolt-action-dlc-standard",
+          "price": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Slim Bolt Action Pen - DLC Titanium, Standard, Machined in USA (Slim Bolt Action DLC Standard)",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-slim-bolt-action-dlc-standard",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Switch Pen - DLC Titanium, Standard, Machined in USA (Switch DLC Standard)",
+          "url": "https://lonestarknife.com/products/tactile-turn-switch-dlc-standard",
+          "price": {
+            "amount": 209,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Pen - DLC Titanium, Standard, Machined in USA (Switch DLC Standard)",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-switch-dlc-standard",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Tactile Turn Switch Pen, Stonewashed Titanium, Standard - Made in USA (TT-SWITCH-STW-ST)",
+          "url": "https://lonestarknife.com/products/tactile-turn-switch-pen-stonewashed-titanium-standard-made-in-usa-tt-switch-stw-st",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Switch Pen, Stonewashed Titanium, Standard - Made in USA (TT-SWITCH-STW-ST)",
+          "product_url": "https://lonestarknife.com/products/tactile-turn-switch-pen-stonewashed-titanium-standard-made-in-usa-tt-switch-stw-st",
+          "maker": "tactile-turn",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Ti2 Design TechLiner Grid Pen - Galaxy LE, Copper, Acid Washed and Burnished (TI2-GRID-GALAXY-CU-ACIDWASH)",
+          "url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-galaxy-le-copper-acid-washed-and-burnished-ti2-grid-galaxy-cu-acidwash",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Ti2 Design TechLiner Grid Pen - Galaxy LE, Copper, Acid Washed and Burnished (TI2-GRID-GALAXY-CU-ACIDWASH)",
+          "product_url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-galaxy-le-copper-acid-washed-and-burnished-ti2-grid-galaxy-cu-acidwash",
+          "maker": "ti2-design",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Ti2 Design TechLiner Grid Pen - Galaxy LE, Titanium, Matte TRD and Bronze Anodized (TI2-GRID-GALAXY-TI-MATTETRD)",
+          "url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-galaxy-le-titanium-matte-trd-and-bronze-anodized-ti2-grid-galaxy-ti-mattetrd",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Ti2 Design TechLiner Grid Pen - Galaxy LE, Titanium, Matte TRD and Bronze Anodized (TI2-GRID-GALAXY-TI-MATTETRD)",
+          "product_url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-galaxy-le-titanium-matte-trd-and-bronze-anodized-ti2-grid-galaxy-ti-mattetrd",
+          "maker": "ti2-design",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Ti2 Design TechLiner Grid Pen - Ladetta, Titanium, Blue and Bronze Anodized (TI2-GRID-LADETTA-TI-BLUEBRONZE)",
+          "url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-ladetta-titanium-blue-and-bronze-anodized-ti2-grid-ladetta-ti-bluebronze",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Ti2 Design TechLiner Grid Pen - Ladetta, Titanium, Blue and Bronze Anodized (TI2-GRID-LADETTA-TI-BLUEBRONZE)",
+          "product_url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-ladetta-titanium-blue-and-bronze-anodized-ti2-grid-ladetta-ti-bluebronze",
+          "maker": "ti2-design",
+          "variants_in_stock": 1,
+          "variants_total": 1
+        },
+        {
+          "name": "Ti2 Design TechLiner Grid Pen - Tech Pirate LE, Titanium, Matte TRD and Bronze Anodized (TI2-GRID-TECHPIRATE-TI-MATTETRD)",
+          "url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-tech-pirate-le-titanium-matte-trd-and-bronze-anodized-ti2-grid-techpirate-ti-mattetrd",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Ti2 Design TechLiner Grid Pen - Tech Pirate LE, Titanium, Matte TRD and Bronze Anodized (TI2-GRID-TECHPIRATE-TI-MATTETRD)",
+          "product_url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-tech-pirate-le-titanium-matte-trd-and-bronze-anodized-ti2-grid-techpirate-ti-mattetrd",
+          "maker": "ti2-design",
+          "variants_in_stock": 1,
+          "variants_total": 1
         }
       ]
     }

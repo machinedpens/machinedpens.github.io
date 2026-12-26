@@ -4,7 +4,7 @@ import { realpathSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { loadAliases, resolveMaker } from './brand-match.mjs';
-import { gateRestocks, MapOnlyError } from './map-only.mjs';
+import { gateRestocks, MapOnlyError, loadPolicy } from './map-only.mjs';
 import { extractShopifyImage, extractSquarespaceImage, extractBigCommerceImage, extractDltImage, extractAckImage, extractMivaCategoryImages, buildPublicStockImages } from './stock-images.mjs';
 import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
 import { runCartPass, appendQtyHistory, HEARTBEAT_MS } from './cart-qty.mjs';
@@ -304,7 +304,7 @@ export function passesIncludeTypes(includeTypes, productType) {
 // availability = card button text ("Add to Cart" etc. = in stock, "Out of stock" etc. = out).
 // Supports watch.check.urls (array) or watch.check.url; dedupes by product id; any URL error fails the whole watch.
 // Pauses 750 ms between HTML requests.
-async function fetchEdcStyleItems(watch) {
+export async function fetchEdcStyleItems(watch) {
   const urls = Array.isArray(watch.check.urls) && watch.check.urls.length ? watch.check.urls : [watch.check.url];
   const limit = Number(watch.check.limit || 100);
   const items = [];
@@ -319,8 +319,11 @@ async function fetchEdcStyleItems(watch) {
       if (requests > 0) await sleep(750);
       requests++;
       const html = await fetchTextWithTimeout(pageUrl.toString());
-      const cards = html.match(/<li class="product"[\s\S]*?<\/li>/g) || [];
-      const openingTagCount = (html.match(/<li class="product"/g) || []).length;
+      // card_layout "h3": American Edge / Tactical Elements cards. Tactical Elements writes
+      // <li class="product "> (trailing space) and uses an h4 title; American Edge uses h3.
+      const h3Layout = watch.check?.card_layout === 'h3';
+      const cards = html.match(h3Layout ? /<li class="product[^"]*"[\s\S]*?<\/li>/g : /<li class="product"[\s\S]*?<\/li>/g) || [];
+      const openingTagCount = (html.match(h3Layout ? /<li class="product[^"]*"/g : /<li class="product"/g) || []).length;
       if (cards.length !== openingTagCount) throw new Error('Card count mismatch on ' + pageUrl);
       if (cards.length === 0) {
         if (/data-product-id="/.test(html)) throw new Error('Product markup but 0 cards parsed on ' + pageUrl);
@@ -334,7 +337,7 @@ async function fetchEdcStyleItems(watch) {
         if (seen.has(id)) continue;
         seen.add(id);
         newIds++;
-        const titleMatch = card.match(/<h4[^>]*class="[^"]*card-title[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i);
+        const titleMatch = card.match(h3Layout ? /<h[34][^>]*class="[^"]*card-title[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i : /<h4[^>]*class="[^"]*card-title[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i);
         if (!titleMatch) throw new Error('Card without title link ' + id);
         const name = decodeEntities(titleMatch[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
         let url;
@@ -349,16 +352,27 @@ async function fetchEdcStyleItems(watch) {
         const priceMatch = card.match(/data-product-price-without-tax[^>]*>([^<]*)</i);
         const priceValue = priceMatch ? parseFloat(priceMatch[1].replace(/[^0-9.]/g, '')) : NaN;
         const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
-        const buttons = [...card.matchAll(/class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)]
+        // h3 layout: quick view can be a <button> (American Edge) and compare is a <div> (Tactical Elements),
+        // so stop each button at its own closing tag instead of the next </a>.
+        const buttonRe = h3Layout ? /class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/(?:a|button|div)>/gi : /class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/a>/gi;
+        const buttons = [...card.matchAll(buttonRe)]
           .map(m => decodeEntities(m[1].replace(/<[^>]+>/g, '').trim()))
           .filter(t => t && !/quick view/i.test(t));
         const buttonText = buttons.join(' ');
         let available;
         if (/add to cart|choose options|pre-?order/i.test(buttonText)) available = true;
         else if (/out of stock|sold out|unavailable|notify/i.test(buttonText)) available = false;
+        else if (h3Layout && !buttonText) {
+          // Tactical Elements sold-out cards show "Out of stock" text and no cart button.
+          const cardText = card.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ');
+          if (/out of stock|sold out/i.test(cardText)) available = false;
+          else throw new Error('Unrecognized card button "' + buttonText + '" for card ' + id);
+        }
         else throw new Error('Unrecognized card button "' + buttonText + '" for card ' + id);
+        const brandMatch = h3Layout ? card.match(/data-test-info-type="brandName"[^>]*>([^<]*)</) : null;
+        const brand = brandMatch ? decodeEntities(brandMatch[1]).trim() : '';
         const image = extractBigCommerceImage(card, baseUrl);
-        items.push({ id, name, url, category: '', price, available, brand: '', image });
+        items.push({ id, name, url, category: '', price, available, brand, image });
       }
       if (newIds === 0 || cards.length < limit) break;
       if (page === 15) throw new Error('Pagination exceeded 15 pages on ' + rawUrl);
@@ -1353,9 +1367,19 @@ async function main() {
     inStockNow[watchId] = inStockCount;
 
     // known_makers_only: drop products that don't resolve to a mapped maker (retailer watches only)
+    // keep_collabs: also keep collaborations the publish gate attributes to an on-map maker
+    // (e.g. "Heretic Knives Maverick Customs Scribe ..." -> Maverick Customs, "Borka Blades x Ti2 Design ..." -> Ti2 Design).
+    let collabPolicy = null;
+    if (watch.retailer && watch.known_makers_only === true && watch.keep_collabs === true) {
+      try { collabPolicy = await loadPolicy(); } catch { collabPolicy = null; }
+    }
     if (watch.retailer && watch.known_makers_only === true) {
       for (const [pid, p] of Object.entries(products)) {
         const mf = makerFields(aliases, p, null, watch);
+        if (!mf.maker && collabPolicy) {
+          const r = collabPolicy.resolve({ ...p, maker: null }, watch);
+          if (r && r.status === 'on' && r.collab) mf.maker = r.slug;
+        }
         if (!mf.maker) {
           excludedIds.add(pid);
           if (p.available === true) inStockCount = Math.max(0, inStockCount - 1);
