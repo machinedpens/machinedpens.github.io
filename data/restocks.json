@@ -5379,7 +5379,7 @@
           },
           "product": "Blue Titanium COMPAKT.bxx1 Limited Release",
           "product_url": "https://everydaykaras.com/products/blue-titanium-compakt-bxx1-limited-release",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -7444,7 +7444,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 113,
+          "qty": 112,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -9058,7 +9058,7 @@
           },
           "product": "Pen Type-C",
           "product_url": "https://cwandt.com/products/pen-type-c",
-          "qty": 115,
+          "qty": 114,
           "qty_variants": 8,
           "variants_in_stock": 8,
           "variants_total": 22
@@ -9634,7 +9634,7 @@
           },
           "product": "Journeyman Pen - Brass",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-brass",
-          "qty": 13,
+          "qty": 12,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -14987,7 +14987,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T19:03:05.187Z",
+      "changed_at": "2026-12-26T19:20:57.013Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15874,7 +15874,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T19:03:05.187Z",
+      "changed_at": "2026-12-26T19:20:57.013Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16629,7 +16629,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T19:03:05.187Z",
+      "changed_at": "2026-12-26T19:20:57.013Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17579,7 +17579,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T19:03:05.187Z",
+      "changed_at": "2026-12-26T19:20:57.013Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20606,7 +20606,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T19:03:05.187Z",
+      "changed_at": "2026-12-26T19:20:57.013Z",
       "in_stock": 144,
       "total": 176,
       "items": [
@@ -23274,7 +23274,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T19:03:05.187Z",
+      "changed_at": "2026-12-26T19:20:57.013Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24482,743 +24482,6 @@
         }
       ]
     },
-    "tripleaughtdesign": {
-      "label": "Triple Aught Design",
-      "maker_slug": null,
-      "retailer": true,
-      "url": "https://tripleaughtdesign.com/collections/writing-instruments",
-      "baselined_at": "2026-12-15T00:47:12.269Z",
-      "short": "TAD",
-      "short_label": "TAD",
-      "changed_at": "2026-12-15T13:32:12.443Z",
-      "in_stock": 3,
-      "total": 24,
-      "items": [
-        {
-          "name": "NT Pen & Pencil Set Topo TAD Edition – Black",
-          "url": "https://tripleaughtdesign.com/products/nt-pen-pencil-set-topo-tad-edition",
-          "price": {
-            "amount": 795,
-            "currency": "USD"
-          },
-          "product": "NT Pen & Pencil Set Topo TAD Edition",
-          "product_url": "https://tripleaughtdesign.com/products/nt-pen-pencil-set-topo-tad-edition",
-          "maker": "nottingham-tactical",
-          "qty": 7,
-          "qty_variants": 1,
-          "qty_source": "cart",
-          "qty_at": "2026-12-26T17:40:19.144Z"
-        },
-        {
-          "name": "NT Ti Clicker TB360 Topo TAD Edition – Stonewash",
-          "url": "https://tripleaughtdesign.com/products/nt-ti-clicker-tb360-topo-tad-edition",
-          "price": {
-            "amount": 275,
-            "currency": "USD"
-          },
-          "product": "NT Ti Clicker TB360 Topo TAD Edition",
-          "product_url": "https://tripleaughtdesign.com/products/nt-ti-clicker-tb360-topo-tad-edition",
-          "maker": "nottingham-tactical",
-          "qty": 12,
-          "qty_variants": 1,
-          "qty_source": "cart",
-          "qty_at": "2026-12-26T17:40:19.144Z"
-        },
-        {
-          "name": "TiButton Pen RH SL Topo TAD Edition – Midnight Bronze",
-          "url": "https://tripleaughtdesign.com/products/tibutton-pen-rh-sl-topo-tad-edition",
-          "price": {
-            "amount": 325,
-            "currency": "USD"
-          },
-          "product": "TiButton Pen RH SL Topo TAD Edition",
-          "product_url": "https://tripleaughtdesign.com/products/tibutton-pen-rh-sl-topo-tad-edition",
-          "maker": "nottingham-tactical",
-          "qty": 13,
-          "qty_variants": 1,
-          "qty_source": "cart",
-          "qty_at": "2026-12-26T17:40:19.144Z"
-        }
-      ]
-    },
-    "northwestknives": {
-      "label": "Northwest Knives",
-      "maker_slug": null,
-      "retailer": true,
-      "url": "https://northwestknives.com/collections/pens-pencils",
-      "baselined_at": "2026-12-15T00:47:12.599Z",
-      "short": "NWK",
-      "short_label": "NWK",
-      "changed_at": "2026-12-21T23:17:53.708Z",
-      "in_stock": 48,
-      "total": 65,
-      "items": [
-        {
-          "name": "Nottingham Tactical Custom TiButton DarkTi - Double Lock Pen - Right Hand - Parker - Partially Digital - Fully Build",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-darkti-double-lock-pen-right-hand-parker-partially-digital-fully-build",
-          "price": {
-            "amount": 1760,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton DarkTi - Double Lock Pen - Right Hand - Parker - Partially Digital - Fully Build",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-darkti-double-lock-pen-right-hand-parker-partially-digital-fully-build",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - FDE & Black Distressed Cerakote - Marksman",
-          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-fde-black-distressed-cerakote-marksman",
-          "price": {
-            "amount": 420,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - FDE & Black Distressed Cerakote - Marksman",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-fde-black-distressed-cerakote-marksman",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Green & Black Distressed Cerakote - Full Digital",
-          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-green-black-distressed-cerakote-full-digital",
-          "price": {
-            "amount": 420,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Green & Black Distressed Cerakote - Full Digital",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-green-black-distressed-cerakote-full-digital",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Honey Badger FDE & Black Cerakote",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-honey-badger-fde-black-cerakote",
-          "price": {
-            "amount": 370,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Honey Badger FDE & Black Cerakote",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-honey-badger-fde-black-cerakote",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Flat Dark Earth & Black Cerakote",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-rip-flat-dark-earth-black-cerakote",
-          "price": {
-            "amount": 370,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Flat Dark Earth & Black Cerakote",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-rip-flat-dark-earth-black-cerakote",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Green & Black Distressed Cerakote",
-          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-rip-green-black-distressed-cerakote",
-          "price": {
-            "amount": 420,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Green & Black Distressed Cerakote",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-rip-green-black-distressed-cerakote",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Standard Midnight Bronze Cerakote & Black Cerakote",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-standard-midnight-bronze-cerakote-black-cerakote",
-          "price": {
-            "amount": 370,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Standard Midnight Bronze Cerakote & Black Cerakote",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-standard-midnight-bronze-cerakote-black-cerakote",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - White & Black Distressed Cerakote - Straight Flute with Dots",
-          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-white-black-distressed-cerakote-straight-flute-with-dots",
-          "price": {
-            "amount": 420,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - White & Black Distressed Cerakote - Straight Flute with Dots",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-white-black-distressed-cerakote-straight-flute-with-dots",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Copper Patina Cerakote Spiral Flute with Dots 250th Edition",
-          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-copper-patina-cerakote-spiral-flute-with-dots-250th-edition",
-          "price": {
-            "amount": 445,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Copper Patina Cerakote Spiral Flute with Dots 250th Edition",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-copper-patina-cerakote-spiral-flute-with-dots-250th-edition",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Honey Badger FDE & Black Cerakote",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-fde-black-cerakote",
-          "price": {
-            "amount": 370,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Honey Badger FDE & Black Cerakote",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-fde-black-cerakote",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Flat Dark Earth & Black Cerakote",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-rip-flat-dark-earth-black-cerakote",
-          "price": {
-            "amount": 370,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Flat Dark Earth & Black Cerakote",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-rip-flat-dark-earth-black-cerakote",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Green & Black Distressed Cerakote",
-          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-rip-green-black-distressed-cerakote",
-          "price": {
-            "amount": 420,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Green & Black Distressed Cerakote",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-rip-green-black-distressed-cerakote",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Standard Midnight Bronze & Black Cerakote",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-standard-midnight-bronze-black-cerakote",
-          "price": {
-            "amount": 370,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Standard Midnight Bronze & Black Cerakote",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-standard-midnight-bronze-black-cerakote",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - White & Black Distressed Cerakote - Straight Flute with Dots",
-          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-white-black-distressed-cerakote-straight-flute-with-dots",
-          "price": {
-            "amount": 420,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - White & Black Distressed Cerakote - Straight Flute with Dots",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-white-black-distressed-cerakote-straight-flute-with-dots",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Custom TiButton Single Lock Pen #655 - Right Hand - Parker - Zirconium - Full Carved Machined Clip - Oil Slick Finish",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-zirconium-full-carved-machined-clip-oil-slick-finish",
-          "price": {
-            "amount": 1085,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Custom TiButton Single Lock Pen #655 - Right Hand - Parker - Zirconium - Full Carved Machined Clip - Oil Slick Finish",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-zirconium-full-carved-machined-clip-oil-slick-finish",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical Leadslinger 7MM - Old School Standard Tumbled Brass",
-          "url": "https://northwestknives.com/products/nottingham-tactical-leadslinger-7mm-old-school-standard-tumbled-brass",
-          "price": {
-            "amount": 170,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical Leadslinger 7MM - Old School Standard Tumbled Brass",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-leadslinger-7mm-old-school-standard-tumbled-brass",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - G2 Full Size - Tumbled",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-g2-full-size-tumbled",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - G2 Full Size - Tumbled",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-g2-full-size-tumbled",
-          "maker": "nottingham-tactical",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
-          "price": {
-            "amount": 250,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
-          "price": {
-            "amount": 250,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
-          "price": {
-            "amount": 250,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Satin Finish",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-satin-finish",
-          "price": {
-            "amount": 250,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Satin Finish",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-satin-finish",
-          "maker": "nottingham-tactical",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Blasted Tumbled",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-blasted-tumbled",
-          "price": {
-            "amount": 280,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Blasted Tumbled",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-blasted-tumbled",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Tumbled",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-tumbled",
-          "price": {
-            "amount": 270,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Tumbled",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-tumbled",
-          "maker": "nottingham-tactical",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Trifecta Tumbled",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-trifecta-tumbled",
-          "price": {
-            "amount": 220,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Trifecta Tumbled",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-trifecta-tumbled",
-          "maker": "nottingham-tactical",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Matte Finish",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-matte-finish",
-          "price": {
-            "amount": 200,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Matte Finish",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-matte-finish",
-          "maker": "nottingham-tactical",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
-          "price": {
-            "amount": 250,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Full Digital Blasted Tumbled",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-full-digital-blasted-tumbled",
-          "price": {
-            "amount": 280,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Full Digital Blasted Tumbled",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-full-digital-blasted-tumbled",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Honey Badger Blackened Tumbled",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-blackened-tumbled",
-          "price": {
-            "amount": 320,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Honey Badger Blackened Tumbled",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-blackened-tumbled",
-          "maker": "nottingham-tactical",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Partially Digital Tumbled",
-          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-partially-digital-tumbled",
-          "price": {
-            "amount": 180,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Partially Digital Tumbled",
-          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-partially-digital-tumbled",
-          "maker": "nottingham-tactical",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Anso Standard Pen - Brass Handle / Milled Titanium Clip",
-          "url": "https://northwestknives.com/products/tactile-turn-anso-standard-pen-brass-handle-milled-titanium-clip",
-          "price": {
-            "amount": 179,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Anso Standard Pen - Brass Handle / Milled Titanium Clip",
-          "product_url": "https://northwestknives.com/products/tactile-turn-anso-standard-pen-brass-handle-milled-titanium-clip",
-          "maker": "tactile-turn",
-          "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Black)",
-          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-black",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Black)",
-          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-black",
-          "maker": "tactile-turn",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Red)",
-          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-red",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Red)",
-          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-red",
-          "maker": "tactile-turn",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Yellow)",
-          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-yellow",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Yellow)",
-          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-yellow",
-          "maker": "tactile-turn",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Bolt Action Short Pen - ALL STAR 2025 Seasonal Release",
-          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-all-star-2025-seasonal-release",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Short Pen - ALL STAR 2025 Seasonal Release",
-          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-all-star-2025-seasonal-release",
-          "maker": "tactile-turn",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Mini Bolt Action Pen - ALL STAR Seasonal 2025 Release",
-          "url": "https://northwestknives.com/products/tactile-turn-mini-bolt-action-pen-all-star-seasonal-2025-release",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Mini Bolt Action Pen - ALL STAR Seasonal 2025 Release",
-          "product_url": "https://northwestknives.com/products/tactile-turn-mini-bolt-action-pen-all-star-seasonal-2025-release",
-          "maker": "tactile-turn",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Short Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
-          "url": "https://northwestknives.com/products/tactile-turn-short-bolt-action-pen-roswell-seasonal-edition-2026-release",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Short Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
-          "product_url": "https://northwestknives.com/products/tactile-turn-short-bolt-action-pen-roswell-seasonal-edition-2026-release",
-          "maker": "tactile-turn",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Side Click Standard Pen - Off Grid 2026 Seasonal Release",
-          "url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-off-grid-2026-seasonal-release",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Side Click Standard Pen - Off Grid 2026 Seasonal Release",
-          "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-off-grid-2026-seasonal-release",
-          "maker": "tactile-turn",
-          "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Side Click Standard Pen - Stonewashed Titanium Handle / Titanium Clip",
-          "url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-stonewashed-titanium-handle-titanium-clip",
-          "price": {
-            "amount": 119,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Side Click Standard Pen - Stonewashed Titanium Handle / Titanium Clip",
-          "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-stonewashed-titanium-handle-titanium-clip",
-          "maker": "tactile-turn",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Side Click Standard Pen Limited Edition - Camo Grey",
-          "url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-limited-edition-camo-grey",
-          "price": {
-            "amount": 179,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Side Click Standard Pen Limited Edition - Camo Grey",
-          "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-limited-edition-camo-grey",
-          "maker": "tactile-turn",
-          "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Black)",
-          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Black)",
-          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release",
-          "maker": "tactile-turn",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Blue)",
-          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-blue",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Blue)",
-          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-blue",
-          "maker": "tactile-turn",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Red)",
-          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-red",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Red)",
-          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-red",
-          "maker": "tactile-turn",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Yellow)",
-          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-yellow",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Yellow)",
-          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-yellow",
-          "maker": "tactile-turn",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Standard Bolt Action Pen - ALL STAR Seasonal 2025 Release",
-          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-all-star-seasonal-2025-release",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Standard Bolt Action Pen - ALL STAR Seasonal 2025 Release",
-          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-all-star-seasonal-2025-release",
-          "maker": "tactile-turn",
-          "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Standard Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
-          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-roswell-seasonal-edition-2026-release",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Standard Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
-          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-roswell-seasonal-edition-2026-release",
-          "maker": "tactile-turn",
-          "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Desert",
-          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-desert",
-          "price": {
-            "amount": 179,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Desert",
-          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-desert",
-          "maker": "tactile-turn",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Grey",
-          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-grey",
-          "price": {
-            "amount": 179,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Grey",
-          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-grey",
-          "maker": "tactile-turn",
-          "qty": 3,
-          "qty_variants": 1
-        },
-        {
-          "name": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Space",
-          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-space",
-          "price": {
-            "amount": 179,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Space",
-          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-space",
-          "maker": "tactile-turn",
-          "qty": 2,
-          "qty_variants": 1
-        }
-      ]
-    },
-    "southernblades": {
-      "label": "Southern Blades",
-      "maker_slug": null,
-      "retailer": true,
-      "url": "https://southernblades.com/collections/blackside-customs",
-      "baselined_at": "2026-12-15T00:47:12.940Z",
-      "short": "SB",
-      "short_label": "SB",
-      "changed_at": "2026-12-15T00:47:13.092Z",
-      "in_stock": 2,
-      "total": 18,
-      "items": [
-        {
-          "name": "Blackside Customs Pen Titanium Matte Finish",
-          "url": "https://southernblades.com/products/blackside-customs-pen-titanium-matte-finish",
-          "price": {
-            "amount": 350,
-            "currency": "USD"
-          },
-          "product": "Blackside Customs Pen Titanium Matte Finish",
-          "product_url": "https://southernblades.com/products/blackside-customs-pen-titanium-matte-finish",
-          "maker": "blackside-customs",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Blackside Customs Pen Titanium Polished Finish",
-          "url": "https://southernblades.com/products/blackside-customs-pen-titanium-polished-finish",
-          "price": {
-            "amount": 350,
-            "currency": "USD"
-          },
-          "product": "Blackside Customs Pen Titanium Polished Finish",
-          "product_url": "https://southernblades.com/products/blackside-customs-pen-titanium-polished-finish",
-          "maker": "blackside-customs",
-          "qty": 3,
-          "qty_variants": 1
-        }
-      ]
-    },
     "american-edge": {
       "label": "American Edge",
       "maker_slug": null,
@@ -25227,7 +24490,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-26T18:46:27.734Z",
+      "changed_at": "2026-12-26T19:20:57.013Z",
       "in_stock": 61,
       "total": 270,
       "items": [
@@ -26248,7 +25511,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-26T18:46:27.734Z",
+      "changed_at": "2026-12-26T19:20:57.013Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26552,6 +25815,743 @@
           "maker": "ti2-design",
           "variants_in_stock": 1,
           "variants_total": 1
+        }
+      ]
+    },
+    "tripleaughtdesign": {
+      "label": "Triple Aught Design",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://tripleaughtdesign.com/collections/writing-instruments",
+      "baselined_at": "2026-12-15T00:47:12.269Z",
+      "short": "TAD",
+      "short_label": "TAD",
+      "changed_at": "2026-12-15T13:32:12.443Z",
+      "in_stock": 3,
+      "total": 24,
+      "items": [
+        {
+          "name": "NT Pen & Pencil Set Topo TAD Edition – Black",
+          "url": "https://tripleaughtdesign.com/products/nt-pen-pencil-set-topo-tad-edition",
+          "price": {
+            "amount": 795,
+            "currency": "USD"
+          },
+          "product": "NT Pen & Pencil Set Topo TAD Edition",
+          "product_url": "https://tripleaughtdesign.com/products/nt-pen-pencil-set-topo-tad-edition",
+          "maker": "nottingham-tactical",
+          "qty": 7,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-26T17:40:19.144Z"
+        },
+        {
+          "name": "NT Ti Clicker TB360 Topo TAD Edition – Stonewash",
+          "url": "https://tripleaughtdesign.com/products/nt-ti-clicker-tb360-topo-tad-edition",
+          "price": {
+            "amount": 275,
+            "currency": "USD"
+          },
+          "product": "NT Ti Clicker TB360 Topo TAD Edition",
+          "product_url": "https://tripleaughtdesign.com/products/nt-ti-clicker-tb360-topo-tad-edition",
+          "maker": "nottingham-tactical",
+          "qty": 12,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-26T17:40:19.144Z"
+        },
+        {
+          "name": "TiButton Pen RH SL Topo TAD Edition – Midnight Bronze",
+          "url": "https://tripleaughtdesign.com/products/tibutton-pen-rh-sl-topo-tad-edition",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "TiButton Pen RH SL Topo TAD Edition",
+          "product_url": "https://tripleaughtdesign.com/products/tibutton-pen-rh-sl-topo-tad-edition",
+          "maker": "nottingham-tactical",
+          "qty": 13,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-26T17:40:19.144Z"
+        }
+      ]
+    },
+    "northwestknives": {
+      "label": "Northwest Knives",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://northwestknives.com/collections/pens-pencils",
+      "baselined_at": "2026-12-15T00:47:12.599Z",
+      "short": "NWK",
+      "short_label": "NWK",
+      "changed_at": "2026-12-21T23:17:53.708Z",
+      "in_stock": 48,
+      "total": 65,
+      "items": [
+        {
+          "name": "Nottingham Tactical Custom TiButton DarkTi - Double Lock Pen - Right Hand - Parker - Partially Digital - Fully Build",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-darkti-double-lock-pen-right-hand-parker-partially-digital-fully-build",
+          "price": {
+            "amount": 1760,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton DarkTi - Double Lock Pen - Right Hand - Parker - Partially Digital - Fully Build",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-darkti-double-lock-pen-right-hand-parker-partially-digital-fully-build",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - FDE & Black Distressed Cerakote - Marksman",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-fde-black-distressed-cerakote-marksman",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - FDE & Black Distressed Cerakote - Marksman",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-fde-black-distressed-cerakote-marksman",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Green & Black Distressed Cerakote - Full Digital",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-green-black-distressed-cerakote-full-digital",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Green & Black Distressed Cerakote - Full Digital",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-green-black-distressed-cerakote-full-digital",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Honey Badger FDE & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-honey-badger-fde-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Honey Badger FDE & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-honey-badger-fde-black-cerakote",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Flat Dark Earth & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-rip-flat-dark-earth-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Flat Dark Earth & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-rip-flat-dark-earth-black-cerakote",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Green & Black Distressed Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-rip-green-black-distressed-cerakote",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - RIP Green & Black Distressed Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-rip-green-black-distressed-cerakote",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Standard Midnight Bronze Cerakote & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-standard-midnight-bronze-cerakote-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - Standard Midnight Bronze Cerakote & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-standard-midnight-bronze-cerakote-black-cerakote",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - White & Black Distressed Cerakote - Straight Flute with Dots",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-white-black-distressed-cerakote-straight-flute-with-dots",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - G2 Full Size - White & Black Distressed Cerakote - Straight Flute with Dots",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-g2-full-size-white-black-distressed-cerakote-straight-flute-with-dots",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Copper Patina Cerakote Spiral Flute with Dots 250th Edition",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-copper-patina-cerakote-spiral-flute-with-dots-250th-edition",
+          "price": {
+            "amount": 445,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Copper Patina Cerakote Spiral Flute with Dots 250th Edition",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-copper-patina-cerakote-spiral-flute-with-dots-250th-edition",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Honey Badger FDE & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-fde-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Honey Badger FDE & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-fde-black-cerakote",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Flat Dark Earth & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-rip-flat-dark-earth-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Flat Dark Earth & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-rip-flat-dark-earth-black-cerakote",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Green & Black Distressed Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-rip-green-black-distressed-cerakote",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - RIP Green & Black Distressed Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-rip-green-black-distressed-cerakote",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Standard Midnight Bronze & Black Cerakote",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-standard-midnight-bronze-black-cerakote",
+          "price": {
+            "amount": 370,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - Standard Midnight Bronze & Black Cerakote",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-standard-midnight-bronze-black-cerakote",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - White & Black Distressed Cerakote - Straight Flute with Dots",
+          "url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-white-black-distressed-cerakote-straight-flute-with-dots",
+          "price": {
+            "amount": 420,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen - Right Hand - Parker - White & Black Distressed Cerakote - Straight Flute with Dots",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-custom-tibutton-single-lock-pen-right-hand-parker-white-black-distressed-cerakote-straight-flute-with-dots",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Custom TiButton Single Lock Pen #655 - Right Hand - Parker - Zirconium - Full Carved Machined Clip - Oil Slick Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-zirconium-full-carved-machined-clip-oil-slick-finish",
+          "price": {
+            "amount": 1085,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Custom TiButton Single Lock Pen #655 - Right Hand - Parker - Zirconium - Full Carved Machined Clip - Oil Slick Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-zirconium-full-carved-machined-clip-oil-slick-finish",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical Leadslinger 7MM - Old School Standard Tumbled Brass",
+          "url": "https://northwestknives.com/products/nottingham-tactical-leadslinger-7mm-old-school-standard-tumbled-brass",
+          "price": {
+            "amount": 170,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical Leadslinger 7MM - Old School Standard Tumbled Brass",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-leadslinger-7mm-old-school-standard-tumbled-brass",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - G2 Full Size - Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-g2-full-size-tumbled",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - G2 Full Size - Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-g2-full-size-tumbled",
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Double Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-double-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Matte Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-matte-finish",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Satin Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-satin-finish",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Carbon Fiber Smoothie - Satin Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-carbon-fiber-smoothie-satin-finish",
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Blasted Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-blasted-tumbled",
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Blasted Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-blasted-tumbled",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-tumbled",
+          "price": {
+            "amount": 270,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Full Carved Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-tumbled",
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Trifecta Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-trifecta-tumbled",
+          "price": {
+            "amount": 220,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - G2 Full Size - Trifecta Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-trifecta-tumbled",
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Matte Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-matte-finish",
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Matte Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-matte-finish",
+          "maker": "nottingham-tactical",
+          "qty": 4,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
+          "price": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Carbon Fiber Smoothie - Satin Finish",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-carbon-fiber-smoothie-satin-finish",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Full Digital Blasted Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-full-digital-blasted-tumbled",
+          "price": {
+            "amount": 280,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Full Digital Blasted Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-full-digital-blasted-tumbled",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Honey Badger Blackened Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-blackened-tumbled",
+          "price": {
+            "amount": 320,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Honey Badger Blackened Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-honey-badger-blackened-tumbled",
+          "maker": "nottingham-tactical",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Partially Digital Tumbled",
+          "url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-partially-digital-tumbled",
+          "price": {
+            "amount": 180,
+            "currency": "USD"
+          },
+          "product": "Nottingham Tactical TiButton Single Lock Pen - Right Hand - Parker - Partially Digital Tumbled",
+          "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-parker-partially-digital-tumbled",
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Anso Standard Pen - Brass Handle / Milled Titanium Clip",
+          "url": "https://northwestknives.com/products/tactile-turn-anso-standard-pen-brass-handle-milled-titanium-clip",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Anso Standard Pen - Brass Handle / Milled Titanium Clip",
+          "product_url": "https://northwestknives.com/products/tactile-turn-anso-standard-pen-brass-handle-milled-titanium-clip",
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Black)",
+          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-black",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Black)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-black",
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Red)",
+          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-red",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Red)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-red",
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Yellow)",
+          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-yellow",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen - Abstract 2026 Seasonal Release (Yellow)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-abstract-2026-seasonal-release-yellow",
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Bolt Action Short Pen - ALL STAR 2025 Seasonal Release",
+          "url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-all-star-2025-seasonal-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Bolt Action Short Pen - ALL STAR 2025 Seasonal Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-bolt-action-short-pen-all-star-2025-seasonal-release",
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Mini Bolt Action Pen - ALL STAR Seasonal 2025 Release",
+          "url": "https://northwestknives.com/products/tactile-turn-mini-bolt-action-pen-all-star-seasonal-2025-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Mini Bolt Action Pen - ALL STAR Seasonal 2025 Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-mini-bolt-action-pen-all-star-seasonal-2025-release",
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Short Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
+          "url": "https://northwestknives.com/products/tactile-turn-short-bolt-action-pen-roswell-seasonal-edition-2026-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Short Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-short-bolt-action-pen-roswell-seasonal-edition-2026-release",
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Side Click Standard Pen - Off Grid 2026 Seasonal Release",
+          "url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-off-grid-2026-seasonal-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Standard Pen - Off Grid 2026 Seasonal Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-off-grid-2026-seasonal-release",
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Side Click Standard Pen - Stonewashed Titanium Handle / Titanium Clip",
+          "url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-stonewashed-titanium-handle-titanium-clip",
+          "price": {
+            "amount": 119,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Standard Pen - Stonewashed Titanium Handle / Titanium Clip",
+          "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-stonewashed-titanium-handle-titanium-clip",
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Side Click Standard Pen Limited Edition - Camo Grey",
+          "url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-limited-edition-camo-grey",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Side Click Standard Pen Limited Edition - Camo Grey",
+          "product_url": "https://northwestknives.com/products/tactile-turn-side-click-standard-pen-limited-edition-camo-grey",
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Black)",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Black)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release",
+          "maker": "tactile-turn",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Blue)",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-blue",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Blue)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-blue",
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Red)",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-red",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Red)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-red",
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Yellow)",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-yellow",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - Abstract Seasonal 2026 Release (Yellow)",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-abstract-seasonal-2026-release-yellow",
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - ALL STAR Seasonal 2025 Release",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-all-star-seasonal-2025-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - ALL STAR Seasonal 2025 Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-all-star-seasonal-2025-release",
+          "maker": "tactile-turn",
+          "qty": 4,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-roswell-seasonal-edition-2026-release",
+          "price": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen - Roswell Seasonal Edition 2026 Release",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-roswell-seasonal-edition-2026-release",
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Desert",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-desert",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Desert",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-desert",
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Grey",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-grey",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Grey",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-grey",
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
+        },
+        {
+          "name": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Space",
+          "url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-space",
+          "price": {
+            "amount": 179,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Standard Bolt Action Pen Limited Edition - Camo Space",
+          "product_url": "https://northwestknives.com/products/tactile-turn-standard-bolt-action-pen-limited-edition-camo-space",
+          "maker": "tactile-turn",
+          "qty": 2,
+          "qty_variants": 1
+        }
+      ]
+    },
+    "southernblades": {
+      "label": "Southern Blades",
+      "maker_slug": null,
+      "retailer": true,
+      "url": "https://southernblades.com/collections/blackside-customs",
+      "baselined_at": "2026-12-15T00:47:12.940Z",
+      "short": "SB",
+      "short_label": "SB",
+      "changed_at": "2026-12-15T00:47:13.092Z",
+      "in_stock": 2,
+      "total": 18,
+      "items": [
+        {
+          "name": "Blackside Customs Pen Titanium Matte Finish",
+          "url": "https://southernblades.com/products/blackside-customs-pen-titanium-matte-finish",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen Titanium Matte Finish",
+          "product_url": "https://southernblades.com/products/blackside-customs-pen-titanium-matte-finish",
+          "maker": "blackside-customs",
+          "qty": 1,
+          "qty_variants": 1
+        },
+        {
+          "name": "Blackside Customs Pen Titanium Polished Finish",
+          "url": "https://southernblades.com/products/blackside-customs-pen-titanium-polished-finish",
+          "price": {
+            "amount": 350,
+            "currency": "USD"
+          },
+          "product": "Blackside Customs Pen Titanium Polished Finish",
+          "product_url": "https://southernblades.com/products/blackside-customs-pen-titanium-polished-finish",
+          "maker": "blackside-customs",
+          "qty": 3,
+          "qty_variants": 1
         }
       ]
     }
