@@ -2533,8 +2533,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-26T15:18:15.216Z",
-      "in_stock": 98,
+      "changed_at": "2026-12-26T16:18:01.421Z",
+      "in_stock": 96,
       "total": 183,
       "items": [
         {
@@ -2547,18 +2547,6 @@
           "product": "Bankers \"Illuminated\" Dragonskin Bolt",
           "product_url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
           "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "Bankers \"Illuminated\" Dragonskin Bolt – Monteverde P42BK Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
-          "price": {
-            "amount": 85,
-            "currency": "USD"
-          },
-          "product": "Bankers \"Illuminated\" Dragonskin Bolt",
-          "product_url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -2834,16 +2822,6 @@
           },
           "product": "Black Widow Wide-Boy Bolt Experimental Limited Release",
           "product_url": "https://karaskustoms.com/products/black-widow-wide-boy-bolt-experimental-limited-release-copy"
-        },
-        {
-          "name": "Black Widow Wide-Boy Modal Experimental Limited Release",
-          "url": "https://karaskustoms.com/products/black-widow-wide-boy-modal-experimental-limited-release",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Black Widow Wide-Boy Modal Experimental Limited Release",
-          "product_url": "https://karaskustoms.com/products/black-widow-wide-boy-modal-experimental-limited-release"
         },
         {
           "name": "Blue Bolt Pen – Smooth - Blue / Monteverde P41BK Extra Fine Gel - Black",
@@ -3142,7 +3120,7 @@
           },
           "product": "Olive & Black Modal Pen Special Release",
           "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-          "qty": 4,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -5401,7 +5379,7 @@
           },
           "product": "COMPAKT.bxx9 limited release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release",
-          "qty": 20,
+          "qty": 19,
           "qty_variants": 1
         },
         {
@@ -14917,7 +14895,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T16:02:57.722Z",
+      "changed_at": "2026-12-26T16:18:01.421Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15804,7 +15782,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T16:02:57.722Z",
+      "changed_at": "2026-12-26T16:18:01.421Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16572,7 +16550,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T16:02:57.722Z",
+      "changed_at": "2026-12-26T16:18:01.421Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17522,7 +17500,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T16:02:57.722Z",
+      "changed_at": "2026-12-26T16:18:01.421Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20549,8 +20527,8 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T16:02:57.722Z",
-      "in_stock": 145,
+      "changed_at": "2026-12-26T16:18:01.421Z",
+      "in_stock": 144,
       "total": 176,
       "items": [
         {
@@ -20883,17 +20861,6 @@
           },
           "product": "Mini-Nottingham Tactical Tibutton Exotic Pen Digital Mokuti 4.5\" G2 RHSL",
           "product_url": "https://eknives.com/mini-nottingham-tactical-tibutton-exotic-pen-digital-mokuti-4-5-g2-rhsl/",
-          "maker": "nottingham-tactical"
-        },
-        {
-          "name": "Nottingham Tactical TB360 Exotic Pen Flute Dots DarkTi 5\" Parker RHSL",
-          "url": "https://eknives.com/nottingham-tactical-tb360-exotic-pen-flute-dots-darkti-5-parker-rhsl/",
-          "price": {
-            "amount": 1785,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TB360 Exotic Pen Flute Dots DarkTi 5\" Parker RHSL",
-          "product_url": "https://eknives.com/nottingham-tactical-tb360-exotic-pen-flute-dots-darkti-5-parker-rhsl/",
           "maker": "nottingham-tactical"
         },
         {
@@ -23241,7 +23208,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T16:02:57.722Z",
+      "changed_at": "2026-12-26T16:18:01.421Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24932,6 +24899,51 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-eknives-38426-20261226T161716",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "eknives",
+      "product_name": "Nottingham Tactical TB360 Exotic Pen Flute Dots DarkTi 5\" Parker RHSL",
+      "product_url": "https://eknives.com/nottingham-tactical-tb360-exotic-pen-flute-dots-darkti-5-parker-rhsl/",
+      "detected_at": "2026-12-26T16:17:16.199Z",
+      "price": null,
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Nottingham Tactical TB360 Exotic Pen Flute Dots DarkTi 5\" Parker RHSL"
+    },
+    {
+      "id": "soldout-karas-pen-co-68499691405412-20261226T161540",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Bankers \"Illuminated\" Dragonskin Bolt – Monteverde P42BK Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
+      "detected_at": "2026-12-26T16:15:40.701Z",
+      "price": {
+        "amount": 85,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Bankers \"Illuminated\" Dragonskin Bolt"
+    },
+    {
+      "id": "soldout-karas-pen-co-69591904288868-20261226T161540",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Black Widow Wide-Boy Modal Experimental Limited Release",
+      "product_url": "https://karaskustoms.com/products/black-widow-wide-boy-modal-experimental-limited-release",
+      "detected_at": "2026-12-26T16:15:40.701Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Black Widow Wide-Boy Modal Experimental Limited Release",
+      "in_stock_since": "2026-12-17T17:29:15.000Z",
+      "sold_out_in_ms": 773185701
+    },
     {
       "id": "soldout-everyday-karas-68189282238713-20261226T160048",
       "type": "sold_out",
