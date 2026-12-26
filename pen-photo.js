@@ -109,7 +109,8 @@
       var res = buildList(makerGroupCards(lead), null, false);
       var n = res.list.length;
       var label = btn.querySelector('.sw-mf-photos-label');
-      if (label) label.textContent = 'Photos (' + n + ')';
+      var txt = 'Photos (' + n + ')';
+      if (label && label.textContent !== txt) label.textContent = txt; // avoid re-triggering the list MutationObserver
       btn.hidden = n === 0;
       var bar = btn.parentElement;
       if (bar) bar.classList.toggle('sw-mf-bar--single', n === 0);
@@ -322,8 +323,10 @@
   function makerGroupCards(lead) {
     var cards = [lead];
     if (lead.classList.contains('sw-mf')) {
-      var inner = lead.querySelectorAll('.pen-card');
-      for (var k = 0; k < inner.length; k++) cards.push(inner[k]);
+      // Follow the drawer's current order, and skip rows hidden by the maker's filter bar.
+      var inner = lead.querySelectorAll('.sw-mf-rows > .pen-card');
+      if (!inner.length) inner = lead.querySelectorAll('.pen-card');
+      for (var k = 0; k < inner.length; k++) if (!inner[k].hidden) cards.push(inner[k]);
     }
     var sib = lead.nextElementSibling;
     while (sib && sib.classList.contains('sw-deck')) {

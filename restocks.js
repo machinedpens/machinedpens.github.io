@@ -1235,6 +1235,7 @@
         html += mfBar;
         html += '<details class="sw-mf-details" data-key="maker-' + escapeHtml(m.slug) + '"' + (isOpen ? ' open' : '') + '>';
         html += '<summary class="sw-mf-summary" tabindex="-1" aria-hidden="true"></summary>';
+        html += mfFilterBarHtml(m.slug, filtered);
         html += '<ul class="sw-list pen-cards sw-mf-rows">';
 
         filtered.forEach(function (g) {
@@ -1293,7 +1294,7 @@
           var gPreorder = groupIsPreorder(g, gw, gw ? stockNow[gw.id] : null);
           var pillHtml = '<span class="sw-tag sw-tag-back">' + escapeHtml(gPreorder ? 'Preorder' : 'In stock') + '</span>';
 
-          html += PC.html({
+          var mfRowHtml = PC.html({
             state: 'in',
             cls: 'restock-item',
             name: cleanPenTitle(stripMakerName(g.product, m.name)),
@@ -1305,6 +1306,14 @@
             priceHtml: price ? escapeHtml(price) : '',
             makerHtml: ''
           });
+          if (filtered.length >= 8) {
+            var mfAttrs = ' data-mf-order="' + filtered.indexOf(g) + '"' +
+              ' data-mf-price="' + (typeof g.min === 'number' ? g.min : '') + '"' +
+              ' data-mf-qty="' + (mfQtyKnown(g) ? g.qty : '') + '"' +
+              ' data-mf-mats="' + escapeHtml(mfMaterials(g.product).join(' ')) + '"';
+            mfRowHtml = mfRowHtml.replace('<li class="pen-card', '<li' + mfAttrs + ' class="pen-card');
+          }
+          html += mfRowHtml;
         });
 
         html += '</ul>';
@@ -1783,6 +1792,163 @@
     if (min === max) return priceText({ amount: min, currency: cur });
     return priceText({ amount: min, currency: cur }) + '\u2013' + priceText({ amount: max, currency: cur });
   }
+
+  // ---- Maker drawer filter & sort (expanded list, makers with 8+ pens) ----
+  var mfFilters = {}; // maker slug -> { sort, mat, price }
+  var MF_MATS = [
+    ['ti', 'Ti', /\btitanium|\bti\b/i],
+    ['zirc', 'Zirc', /\bzirc(?!uti)|\bzirconium/i],
+    ['copper', 'Copper', /\bcopper/i],
+    ['brass', 'Brass', /\bbrass/i],
+    ['bronze', 'Bronze', /\bbronze/i],
+    ['ultem', 'Ultem', /\bultem/i],
+    ['aluminum', 'Aluminum', /\balumin(?:i)?um/i],
+    ['steel', 'Steel', /\bsteel|\bstainless/i],
+    ['timascus', 'Timascus', /\btimascus|\bzircuti|\bmokuti/i],
+    ['mokume', 'Mokume', /\bmokume/i],
+    ['damascus', 'Damascus', /\bdamascus/i],
+    ['carbon', 'Carbon', /\bcarbon/i]
+  ];
+  function mfMaterials(title) {
+    var t = String(title || '');
+    var out = [];
+    for (var i = 0; i < MF_MATS.length; i++) if (MF_MATS[i][2].test(t)) out.push(MF_MATS[i][0]);
+    return out;
+  }
+  function mfMoney(n, cur) {
+    return priceText({ amount: n, currency: cur || 'USD' });
+  }
+  // Buckets: <$100, $100-$200, $200-$300, $300+ (more 100-wide edges only if prices exceed $400).
+  function mfBuckets(groups) {
+    var prices = [];
+    var cur = null;
+    for (var i = 0; i < groups.length; i++) {
+      var g = groups[i];
+      if (g.min === null || g.min === undefined) continue;
+      var c = g.currency || 'USD';
+      if (cur === null) cur = c; else if (cur !== c) return null; // mixed currency
+      prices.push(g.min);
+    }
+    if (!prices.length) return [];
+    var max = Math.max.apply(null, prices);
+    var edges = [100, 200, 300];
+    while (edges[edges.length - 1] < max && edges.length < 12) edges.push(edges[edges.length - 1] + 100);
+    if (max < 100) edges = [25, 50, 75];
+    var buckets = [];
+    var lo = 0;
+    for (var e = 0; e <= edges.length; e++) {
+      var hi = e < edges.length ? edges[e] : Infinity;
+      var n = 0;
+      for (var k = 0; k < prices.length; k++) if (prices[k] >= lo && prices[k] < hi) n++;
+      if (n > 0) {
+        var label;
+        if (lo === 0) label = '<' + mfMoney(hi, cur);
+        else if (hi === Infinity) label = mfMoney(lo, cur) + '+';
+        else label = mfMoney(lo, cur) + '\u2013' + mfMoney(hi, cur);
+        buckets.push({ id: lo + '-' + (hi === Infinity ? '' : hi), label: label });
+      }
+      lo = hi;
+    }
+    return buckets;
+  }
+  function mfFilterBarHtml(slug, groups) {
+    if (groups.length < 8) return '';
+    var matCount = {};
+    groups.forEach(function (g) {
+      mfMaterials(g.product).forEach(function (id) { matCount[id] = (matCount[id] || 0) + 1; });
+    });
+    var mats = MF_MATS.filter(function (m) { return matCount[m[0]] > 0; });
+    var buckets = mfBuckets(groups);
+    var st = mfFilters[slug] || {};
+    var h = '<div class="sw-mf-filters" data-mf-slug="' + escapeHtml(slug) + '">';
+    h += '<label class="sw-mf-fpill sw-mf-fsort"><select data-mf-ctl="sort" aria-label="Sort pens">';
+    [['', 'Sort'], ['price-asc', 'Price \u2191'], ['price-desc', 'Price \u2193'], ['low', 'Low stock']].forEach(function (o) {
+      h += '<option value="' + o[0] + '"' + ((st.sort || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+    });
+    h += '</select></label>';
+    if (mats.length >= 2) {
+      h += '<span class="sw-mf-fpill sw-mf-fmat"><select data-mf-ctl="mat" aria-label="Filter by material">';
+      h += '<option value="">Material</option><option value="all">All</option>';
+      mats.forEach(function (m) {
+        h += '<option value="' + m[0] + '"' + (st.mat === m[0] ? ' selected' : '') + '>' + m[1] + '</option>';
+      });
+      h += '</select><button type="button" class="sw-mf-fx" data-mf-clear="mat" aria-label="Clear material filter" hidden>\u00d7</button></span>';
+    }
+    if (buckets && buckets.length >= 2) {
+      h += '<span class="sw-mf-fpill sw-mf-fprice"><select data-mf-ctl="price" aria-label="Filter by price">';
+      h += '<option value="">Price</option><option value="all">All</option>';
+      buckets.forEach(function (b) {
+        h += '<option value="' + b.id + '"' + (st.price === b.id ? ' selected' : '') + '>' + escapeHtml(b.label) + '</option>';
+      });
+      h += '</select><button type="button" class="sw-mf-fx" data-mf-clear="price" aria-label="Clear price filter" hidden>\u00d7</button></span>';
+    }
+    h += '<span class="sw-mf-fcount" hidden></span>';
+    h += '</div>';
+    return h;
+  }
+  function mfApplyFilters(card) {
+    var bar = card.querySelector('.sw-mf-filters');
+    var ul = card.querySelector('.sw-mf-rows');
+    if (!bar || !ul) return;
+    var slug = bar.getAttribute('data-mf-slug');
+    var st = mfFilters[slug] || (mfFilters[slug] = {});
+    var sortSel = bar.querySelector('[data-mf-ctl="sort"]');
+    var matSel = bar.querySelector('[data-mf-ctl="mat"]');
+    var priceSel = bar.querySelector('[data-mf-ctl="price"]');
+    function hasOpt(sel, v) { if (!sel || !v) return false; for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) return true; return false; }
+    if (st.mat && !hasOpt(matSel, st.mat)) st.mat = '';
+    if (st.price && !hasOpt(priceSel, st.price)) st.price = '';
+    if (sortSel) sortSel.value = st.sort || '';
+    if (matSel) matSel.value = st.mat || '';
+    if (priceSel) priceSel.value = st.price || '';
+    var rows = Array.prototype.slice.call(ul.children).filter(function (li) { return li.classList.contains('pen-card'); });
+    var sorted = rows.slice().sort(function (a, b) {
+      var oa = +a.getAttribute('data-mf-order'), ob = +b.getAttribute('data-mf-order');
+      var pa = a.getAttribute('data-mf-price'), pbv = b.getAttribute('data-mf-price');
+      pa = pa === '' || pa === null ? null : +pa; pbv = pbv === '' || pbv === null ? null : +pbv;
+      if (st.sort === 'price-asc') return cmpNullLast(pa, pbv, 1) || (oa - ob);
+      if (st.sort === 'price-desc') return cmpNullLast(pa, pbv, -1) || (oa - ob);
+      if (st.sort === 'low') {
+        var qa = a.getAttribute('data-mf-qty'), qb = b.getAttribute('data-mf-qty');
+        qa = qa === '' || qa === null ? null : +qa; qb = qb === '' || qb === null ? null : +qb;
+        return cmpNullLast(qa, qb, 1) || (oa - ob);
+      }
+      return oa - ob;
+    });
+    if (sorted.some(function (li, i) { return li !== rows[i]; })) sorted.forEach(function (li) { ul.appendChild(li); });
+    var shown = 0;
+    var pb = null;
+    if (st.price) { var parts = st.price.split('-'); pb = { lo: +parts[0], hi: parts[1] === '' ? Infinity : +parts[1] }; }
+    sorted.forEach(function (li) {
+      var ok = true;
+      if (st.mat) ok = (' ' + (li.getAttribute('data-mf-mats') || '') + ' ').indexOf(' ' + st.mat + ' ') !== -1;
+      if (ok && pb) {
+        var p = li.getAttribute('data-mf-price');
+        ok = p !== '' && p !== null && +p >= pb.lo && +p < pb.hi;
+      }
+      li.hidden = !ok;
+      if (ok) shown++;
+    });
+    [['mat', matSel], ['price', priceSel]].forEach(function (pair) {
+      var pill = pair[1] && pair[1].parentElement;
+      if (!pill) return;
+      var on = !!st[pair[0]];
+      pill.classList.toggle('is-on', on);
+      var x = pill.querySelector('.sw-mf-fx');
+      if (x) x.hidden = !on;
+    });
+    var count = bar.querySelector('.sw-mf-fcount');
+    if (count) {
+      var active = !!(st.mat || st.price);
+      count.hidden = !active;
+      count.textContent = active ? shown + '/' + rows.length : '';
+    }
+  }
+  function mfApplyAllFilters() {
+    var cards = document.querySelectorAll('#sw-stock .sw-mf');
+    for (var i = 0; i < cards.length; i++) if (cards[i].querySelector('.sw-mf-filters')) mfApplyFilters(cards[i]);
+  }
+
   function mfQtyKnown(g) {
     var gw = g._watch;
     if (gw && gw.hide_qty === true) return false;
@@ -3364,6 +3530,7 @@
         }
       } else {
         swStock.innerHTML = built.html;
+        mfApplyAllFilters();
         renderStockChips();
       }
       var resultEl = document.getElementById('sw-result');
@@ -4241,6 +4408,29 @@
         var key = t && t.getAttribute ? t.getAttribute('data-key') : null;
         if (key) openState[key] = t.open;
       }, true);
+      swStock.addEventListener('change', function (e) {
+        var sel = e.target;
+        if (!sel || !sel.getAttribute || !sel.getAttribute('data-mf-ctl')) return;
+        var bar = sel.closest('.sw-mf-filters');
+        var card = sel.closest('.sw-mf');
+        if (!bar || !card) return;
+        var slug = bar.getAttribute('data-mf-slug');
+        var st = mfFilters[slug] || (mfFilters[slug] = {});
+        var ctl = sel.getAttribute('data-mf-ctl');
+        st[ctl] = sel.value === 'all' ? '' : sel.value;
+        mfApplyFilters(card);
+      });
+      swStock.addEventListener('click', function (e) {
+        var x = e.target.closest ? e.target.closest('.sw-mf-fx') : null;
+        if (!x) return;
+        var bar = x.closest('.sw-mf-filters');
+        var card = x.closest('.sw-mf');
+        if (!bar || !card) return;
+        var slug = bar.getAttribute('data-mf-slug');
+        var st = mfFilters[slug] || (mfFilters[slug] = {});
+        st[x.getAttribute('data-mf-clear')] = '';
+        mfApplyFilters(card);
+      });
       swStock.addEventListener('click', function (e) {
         var mfBtn = e.target.closest ? e.target.closest('.sw-mf-toggle') : null;
         if (!mfBtn) return;
