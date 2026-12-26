@@ -15889,6 +15889,38 @@
     "amount": 353,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-focusworks-sideswipe-51821165215876-20261226T231526",
+   "type": "sold_out",
+   "maker_slug": "focusworks",
+   "watch_id": "focusworks-sideswipe",
+   "product_name": "Sideswipe Gen 2 EDC Pen Shadowskin – #50/Parker",
+   "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
+   "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
+   "detected_at": "2026-12-26T23:15:26.012Z",
+   "price": {
+    "amount": 353,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-26T22:30:27.228Z",
+   "sold_out_in_ms": 2698784
+  },
+  {
+   "id": "soldout-focusworks-sideswipe-51821165248644-20261226T231526",
+   "type": "sold_out",
+   "maker_slug": "focusworks",
+   "watch_id": "focusworks-sideswipe",
+   "product_name": "Sideswipe Gen 2 EDC Pen Shadowskin – #73/Energel",
+   "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
+   "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
+   "detected_at": "2026-12-26T23:15:26.012Z",
+   "price": {
+    "amount": 353,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-26T22:30:27.228Z",
+   "sold_out_in_ms": 2698784
   }
  ]
 }

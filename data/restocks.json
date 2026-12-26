@@ -2051,8 +2051,8 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-26T22:33:19.148Z",
-      "in_stock": 33,
+      "changed_at": "2026-12-26T23:18:16.616Z",
+      "in_stock": 31,
       "total": 580,
       "items": [
         {
@@ -2276,16 +2276,6 @@
           "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
         },
         {
-          "name": "Sideswipe Gen 2 EDC Pen Shadowskin – #50/Parker",
-          "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
-          "price": {
-            "amount": 353,
-            "currency": "USD"
-          },
-          "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
-          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin"
-        },
-        {
           "name": "Sideswipe Gen 2 EDC Pen Shadowskin – #66/Parker",
           "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
           "price": {
@@ -2297,16 +2287,6 @@
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Shadowskin – #71/Parker",
-          "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
-          "price": {
-            "amount": 353,
-            "currency": "USD"
-          },
-          "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
-          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin"
-        },
-        {
-          "name": "Sideswipe Gen 2 EDC Pen Shadowskin – #73/Energel",
           "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
           "price": {
             "amount": 353,
@@ -3350,7 +3330,7 @@
           },
           "product": "Red Bolt Pen",
           "product_url": "https://karaskustoms.com/products/red-bolt-pen",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -3736,7 +3716,7 @@
           },
           "product": "Zombie Blood Splatter Dragonskin Modal Cerakote Limited Release",
           "product_url": "https://karaskustoms.com/products/zombie-blood-splatter-dragonskin-modal-cerakote-limited-release",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -15105,7 +15085,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T23:03:40.843Z",
+      "changed_at": "2026-12-26T23:18:16.616Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15992,7 +15972,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T23:03:40.843Z",
+      "changed_at": "2026-12-26T23:18:16.616Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16747,7 +16727,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T23:03:40.843Z",
+      "changed_at": "2026-12-26T23:18:16.616Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17697,7 +17677,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T23:03:40.843Z",
+      "changed_at": "2026-12-26T23:18:16.616Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20724,7 +20704,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T23:03:40.843Z",
+      "changed_at": "2026-12-26T23:18:16.616Z",
       "in_stock": 144,
       "total": 176,
       "items": [
@@ -23392,7 +23372,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T23:03:40.843Z",
+      "changed_at": "2026-12-26T23:18:16.616Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24608,7 +24588,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-26T23:03:40.843Z",
+      "changed_at": "2026-12-26T23:18:16.616Z",
       "in_stock": 61,
       "total": 270,
       "items": [
@@ -25629,7 +25609,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-26T23:03:40.843Z",
+      "changed_at": "2026-12-26T23:18:16.616Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26662,6 +26642,40 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-focusworks-sideswipe-51821165248644-20261226T231526",
+      "type": "sold_out",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Gen 2 EDC Pen Shadowskin – #73/Energel",
+      "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
+      "detected_at": "2026-12-26T23:15:26.012Z",
+      "price": {
+        "amount": 353,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
+      "in_stock_since": "2026-12-26T22:30:27.228Z",
+      "sold_out_in_ms": 2698784
+    },
+    {
+      "id": "soldout-focusworks-sideswipe-51821165215876-20261226T231526",
+      "type": "sold_out",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Gen 2 EDC Pen Shadowskin – #50/Parker",
+      "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
+      "detected_at": "2026-12-26T23:15:26.012Z",
+      "price": {
+        "amount": 353,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
+      "in_stock_since": "2026-12-26T22:30:27.228Z",
+      "sold_out_in_ms": 2698784
+    },
     {
       "id": "restock-focusworks-sideswipe-69083247378564-20261226T223027",
       "type": "restock",
