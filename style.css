@@ -2302,6 +2302,103 @@ body.still .tp-boot, body.print .tp-boot { display: none !important; }
 :root[data-family="terminal"] #latest .pen-cards > .pen-card:has(+ .sw-deck) { border-bottom: 0; }
 
 
+/* Stock Watch, Terminal only: the In stock list gets the same log look as Latest, including the
+   maker-first cards, their Photos / Show all bar, the expanded pen rows and the Sort / Material / Price row. */
+:root[data-family="terminal"] #in-stock { border-left: 0; border-right: 0; }
+:root[data-family="terminal"] #in-stock .pen-cards { gap: 0; }
+:root[data-family="terminal"] #in-stock #sw-stock > .pen-cards > .pen-card {
+  background: transparent; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0 !important;
+  padding: 10px 2px;
+}
+:root[data-family="terminal"] #in-stock #sw-stock > .pen-cards > .pen-card.sw-mf { padding: 0; overflow: visible; }
+:root[data-family="terminal"] #in-stock .sw-mf-body { padding: 10px 2px 8px; }
+:root[data-family="terminal"] #in-stock .pen-card-maker { color: var(--accent); }
+:root[data-family="terminal"] #in-stock .sw-mf-pill {
+  height: auto; padding: 0; border: 0; background: transparent; color: var(--t-blue); font-weight: 400;
+}
+:root[data-family="terminal"] #in-stock .sw-mf-pill::before { content: "["; color: var(--ink-3); margin-right: .15ch; }
+:root[data-family="terminal"] #in-stock .sw-mf-pill::after { content: "]"; color: var(--ink-3); margin-left: .15ch; }
+:root[data-family="terminal"] #in-stock .sw-mf-feat {
+  margin-top: 8px; padding: 0; border: 0; background: transparent; border-radius: 0;
+}
+:root[data-family="terminal"] #in-stock .sw-mf-feat-label { font-weight: 400; color: var(--t-green); }
+:root[data-family="terminal"] #in-stock .sw-mf-feat-label::before { content: "> "; color: var(--ink-3); }
+:root[data-family="terminal"] #in-stock .sw-mf-feat-label--low { color: var(--accent); }
+:root[data-family="terminal"] #in-stock .sw-mf-feat-name { font-weight: 400; }
+:root[data-family="terminal"] #in-stock .sw-mf-bar {
+  background: transparent; border-top: 1px dashed var(--line);
+}
+:root[data-family="terminal"] #in-stock .sw-mf-details[open] + .sw-mf-bar,
+:root[data-family="terminal"] #in-stock .sw-mf-bar:has(+ .sw-mf-details[open]) { border-bottom: 1px dashed var(--line); }
+:root[data-family="terminal"] #in-stock .sw-mf .sw-mf-bar > button {
+  min-height: 40px; color: var(--ink-2); font-weight: 400;
+}
+:root[data-family="terminal"] #in-stock .sw-mf .sw-mf-bar > button + button { border-left: 1px dashed var(--line); }
+:root[data-family="terminal"] #in-stock .sw-mf .sw-mf-bar > button::before { content: "["; color: var(--ink-3); margin-right: .3ch; }
+:root[data-family="terminal"] #in-stock .sw-mf .sw-mf-bar > button::after { content: "]"; color: var(--ink-3); margin-left: .3ch; }
+:root[data-family="terminal"] #in-stock .sw-mf .sw-mf-bar > button:hover,
+:root[data-family="terminal"] #in-stock .sw-mf .sw-mf-bar > button:focus-visible { background: var(--hover); color: var(--accent); }
+:root[data-family="terminal"] #in-stock .sw-mf .sw-mf-bar > .sw-mf-toggle[aria-expanded="true"] { color: var(--accent); }
+:root[data-family="terminal"] #in-stock .sw-mf-photos svg { width: 16px; height: 16px; }
+
+/* expanded pen rows: plain log lines */
+:root[data-family="terminal"] #in-stock .sw-mf-details > .sw-mf-rows { padding: 2px 2px 6px; }
+:root[data-family="terminal"] #in-stock .sw-mf-filters + .sw-mf-rows { padding-top: 2px; }
+:root[data-family="terminal"] #in-stock .sw-mf-rows > .pen-card {
+  background: transparent; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0 !important;
+  padding: 7px 2px;
+}
+:root[data-family="terminal"] #in-stock .sw-mf-rows > .pen-card:last-child { border-bottom: 0; }
+:root[data-family="terminal"] #in-stock .sw-mf-rows .pen-card-name::after { border-radius: 0; }
+:root[data-family="terminal"] #in-stock .pen-card .pen-photo-btn { color: var(--ink-3); }
+:root[data-family="terminal"] #in-stock .pen-card .pen-photo-btn:hover,
+:root[data-family="terminal"] #in-stock .pen-card .pen-photo-btn:focus-visible { background: var(--hover); color: var(--accent); }
+
+/* Sort / Material / Price row: bracketed terminal controls */
+:root[data-family="terminal"] #in-stock .sw-mf-filters { padding: 6px 2px 2px; gap: 4px 1.2ch; }
+:root[data-family="terminal"] #in-stock .sw-mf-fpill {
+  height: 32px; border: 0; background: transparent; color: var(--ink);
+}
+:root[data-family="terminal"] #in-stock .sw-mf-fpill::before { content: "["; color: var(--ink-3); align-self: center; }
+:root[data-family="terminal"] #in-stock .sw-mf-fpill::after {
+  content: "]"; position: static; transform: none; width: auto; height: auto; border: 0;
+  color: var(--ink-3); opacity: 1; align-self: center;
+}
+:root[data-family="terminal"] #in-stock .sw-mf-fpill select {
+  height: 30px; line-height: 30px; padding: 0 .6ch; font-weight: 400; color: var(--accent);
+}
+:root[data-family="terminal"] #in-stock .sw-mf-fpill select:focus-visible { outline: 1px dashed var(--accent); outline-offset: 0; }
+:root[data-family="terminal"] #in-stock .sw-mf-fpill:hover { background: var(--hover); }
+:root[data-family="terminal"] #in-stock .sw-mf-fpill.is-on { background: var(--accent); color: var(--on-ink); }
+:root[data-family="terminal"] #in-stock .sw-mf-fpill.is-on::before,
+:root[data-family="terminal"] #in-stock .sw-mf-fpill.is-on::after { color: var(--on-ink); }
+:root[data-family="terminal"] #in-stock .sw-mf-fpill.is-on select { color: var(--on-ink); padding-right: .4ch; }
+:root[data-family="terminal"] #in-stock .sw-mf-fx {
+  width: 22px; height: 22px; margin: 0 .2ch 0 0; background: transparent; color: inherit; align-self: center;
+}
+:root[data-family="terminal"] #in-stock .sw-mf-fx:hover { background: var(--on-ink); color: var(--accent); }
+:root[data-family="terminal"] #in-stock .sw-mf-fcount { font-weight: 400; color: var(--ink-3); }
+/* phones: keep the "23/30" count inside the row (it was clipped at the right edge before too) */
+@media (max-width: 480px) {
+  :root[data-family="terminal"] #in-stock .sw-mf-filters { gap: 4px .4ch; }
+  :root[data-family="terminal"] #in-stock .sw-mf-fpill select { padding: 0 .3ch; max-width: 104px; }
+  :root[data-family="terminal"] #in-stock .sw-mf-fx { width: 20px; }
+}
+
+/* single-pen maker cards and the stacked "+ N options" deck */
+:root[data-family="terminal"] #in-stock .pen-card--headline:not(.sw-mf) .pen-card-head { display: flex; justify-content: flex-start; }
+:root[data-family="terminal"] #in-stock .pen-card--headline:not(.sw-mf) .pen-card-head .mk-makerwrap { flex: 1; min-width: 0; }
+:root[data-family="terminal"] #in-stock .pen-card--headline:not(.sw-mf) .pen-card-head::before {
+  content: "IN"; flex: none; color: var(--t-green); font-size: 13px; letter-spacing: .02em; margin-right: 1.2ch;
+}
+:root[data-family="terminal"] #in-stock .pen-cards > .sw-deck { margin-top: 0; padding-bottom: 0; }
+:root[data-family="terminal"] #in-stock .pen-cards > .sw-deck::before,
+:root[data-family="terminal"] #in-stock .pen-cards > .sw-deck::after { display: none; }
+:root[data-family="terminal"] #in-stock .pen-cards > .sw-deck > details.sw-deck-details > summary {
+  background: transparent; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; color: var(--ink-3); font-weight: 400; padding: 8px 2px;
+}
+:root[data-family="terminal"] #in-stock .pen-cards > .pen-card:has(+ .sw-deck) { border-bottom: 0; }
+
 /* === Terminal animations (motion only: orange palette, layout and chrome unchanged) === */
 /* 1. CRT power-on snap */
 .term-crt-on { display: none; }
