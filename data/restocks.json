@@ -3817,8 +3817,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-26T20:03:26.609Z",
-      "in_stock": 31,
+      "changed_at": "2026-12-26T20:47:59.208Z",
+      "in_stock": 34,
       "total": 173,
       "items": [
         {
@@ -4022,10 +4022,40 @@
           "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip"
         },
         {
+          "name": "Carbon Fiber RFID Blocking Card – 1 card",
+          "url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+          "price": {
+            "amount": 29,
+            "currency": "USD"
+          },
+          "product": "Carbon Fiber RFID Blocking Card",
+          "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card"
+        },
+        {
+          "name": "Carbon Fiber RFID Blocking Card – 2-pack",
+          "url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+          "price": {
+            "amount": 49,
+            "currency": "USD"
+          },
+          "product": "Carbon Fiber RFID Blocking Card",
+          "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card"
+        },
+        {
           "name": "Money Clip – Stainless Steel",
           "url": "https://modernfuel.com/products/money-clip",
           "price": {
             "amount": 39,
+            "currency": "USD"
+          },
+          "product": "Money Clip",
+          "product_url": "https://modernfuel.com/products/money-clip"
+        },
+        {
+          "name": "Money Clip – Titanium",
+          "url": "https://modernfuel.com/products/money-clip",
+          "price": {
+            "amount": 69,
             "currency": "USD"
           },
           "product": "Money Clip",
@@ -7680,7 +7710,7 @@
           },
           "product": "USA Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "qty": 16,
+          "qty": 15,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -9488,7 +9518,7 @@
           },
           "product": "Squire Classic Pen",
           "product_url": "https://baronfig.com/products/squire",
-          "qty": 225,
+          "qty": 224,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 4
@@ -9746,7 +9776,7 @@
           },
           "product": "Mechanical Pen - Titanium",
           "product_url": "https://wingback.co.uk/products/mechanical-pen-titanium",
-          "qty": 10,
+          "qty": 9,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -15015,7 +15045,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T20:33:29.018Z",
+      "changed_at": "2026-12-26T20:47:59.208Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15902,7 +15932,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T20:33:29.018Z",
+      "changed_at": "2026-12-26T20:47:59.208Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16657,7 +16687,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T20:33:29.018Z",
+      "changed_at": "2026-12-26T20:47:59.208Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17607,7 +17637,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T20:33:29.018Z",
+      "changed_at": "2026-12-26T20:47:59.208Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20634,7 +20664,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T20:33:29.018Z",
+      "changed_at": "2026-12-26T20:47:59.208Z",
       "in_stock": 144,
       "total": 176,
       "items": [
@@ -23302,7 +23332,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T20:33:29.018Z",
+      "changed_at": "2026-12-26T20:47:59.208Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24518,7 +24548,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-26T20:33:29.018Z",
+      "changed_at": "2026-12-26T20:47:59.208Z",
       "in_stock": 61,
       "total": 270,
       "items": [
@@ -25539,7 +25569,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-26T20:33:29.018Z",
+      "changed_at": "2026-12-26T20:47:59.208Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26572,6 +26602,51 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-modern-fuel-56406552052003-20261226T204526",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Carbon Fiber RFID Blocking Card – 2-pack",
+      "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+      "detected_at": "2026-12-26T20:45:26.634Z",
+      "price": {
+        "amount": 49,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Carbon Fiber RFID Blocking Card"
+    },
+    {
+      "id": "restock-modern-fuel-56406552019235-20261226T204526",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Carbon Fiber RFID Blocking Card – 1 card",
+      "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+      "detected_at": "2026-12-26T20:45:26.634Z",
+      "price": {
+        "amount": 29,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Carbon Fiber RFID Blocking Card"
+    },
+    {
+      "id": "restock-modern-fuel-56407045701923-20261226T204526",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Money Clip – Titanium",
+      "product_url": "https://modernfuel.com/products/money-clip",
+      "detected_at": "2026-12-26T20:45:26.634Z",
+      "price": {
+        "amount": 69,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Money Clip"
+    },
     {
       "id": "soldout-everyday-karas-46915847454969-20261226T202705",
       "type": "sold_out",

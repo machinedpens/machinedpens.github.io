@@ -15763,6 +15763,48 @@
    },
    "in_stock_since": "2026-12-17T17:35:08.000Z",
    "sold_out_in_ms": 787917341
+  },
+  {
+   "id": "restock-modern-fuel-56406552019235-20261226T204526",
+   "type": "restock",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "Carbon Fiber RFID Blocking Card – 1 card",
+   "product": "Carbon Fiber RFID Blocking Card",
+   "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+   "detected_at": "2026-12-26T20:45:26.634Z",
+   "price": {
+    "amount": 29,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "restock-modern-fuel-56406552052003-20261226T204526",
+   "type": "restock",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "Carbon Fiber RFID Blocking Card – 2-pack",
+   "product": "Carbon Fiber RFID Blocking Card",
+   "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
+   "detected_at": "2026-12-26T20:45:26.634Z",
+   "price": {
+    "amount": 49,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "restock-modern-fuel-56407045701923-20261226T204526",
+   "type": "restock",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "Money Clip – Titanium",
+   "product": "Money Clip",
+   "product_url": "https://modernfuel.com/products/money-clip",
+   "detected_at": "2026-12-26T20:45:26.634Z",
+   "price": {
+    "amount": 69,
+    "currency": "USD"
+   }
   }
  ]
 }
