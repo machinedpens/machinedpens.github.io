@@ -15428,6 +15428,21 @@
     "amount": 220,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-pvk-38898-20261226T001737",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "maverick-customs",
+   "watch_id": "pvk",
+   "product_name": "Maverick Customs Full Size FU Flipper Universal Pen Red & White Cerakoted Aluminum,  SW Titanium Clip, Tan G10 Flipper",
+   "product": "Maverick Customs Full Size FU Flipper Universal Pen Red & White Cerakoted Aluminum,  SW Titanium Clip, Tan G10 Flipper",
+   "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-red-white-cerakoted-aluminum-sw-titanium-clip-tan-g10-flipper/",
+   "detected_at": "2026-12-26T00:17:37.986Z",
+   "price": {
+    "amount": 100,
+    "currency": "USD"
+   }
   }
  ]
 }
