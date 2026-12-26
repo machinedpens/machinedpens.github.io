@@ -17,16 +17,16 @@ const machiningValue = (m) => (m && ALLOWED.includes(m.machining) ? m.machining 
 const filterBy = (list, values) => (values.length ? list.filter((m) => values.includes(machiningValue(m))) : list.slice());
 const slugsWith = (v) => makers.filter((m) => m.machining === v).map((m) => m.slug).sort();
 
-test("makers.json: 67 makers, 51 in-house, 10 contract, 3 hybrid, 3 unconfirmed, none missing", () => {
-  assert.equal(makers.length, 67);
+test("makers.json: 70 makers, 51 in-house, 11 contract, 3 hybrid, 5 unconfirmed, none missing", () => {
+  assert.equal(makers.length, 70);
   const counts = { "in-house": 0, contract: 0, hybrid: 0, unconfirmed: 0 };
   for (const m of makers) {
     assert.ok("machining" in m, `${m.slug} has no machining value`);
     assert.ok(ALLOWED.includes(m.machining), `${m.slug} has unexpected machining value ${JSON.stringify(m.machining)}`);
     counts[m.machining]++;
   }
-  assert.deepEqual(counts, { "in-house": 51, contract: 10, hybrid: 3, unconfirmed: 3 });
-  assert.equal(51 + 10 + 3 + 3, makers.length);
+  assert.deepEqual(counts, { "in-house": 51, contract: 11, hybrid: 3, unconfirmed: 5 });
+  assert.equal(51 + 11 + 3 + 5, makers.length);
 });
 
 test("makers.json: Teja's confirmed classifications", () => {
@@ -36,7 +36,7 @@ test("makers.json: Teja's confirmed classifications", () => {
   for (const s of ["baronfig", "blackside-customs", "everyman", "studio-neat", "that-dutch-pen-guy"]) {
     assert.equal(makers.find((m) => m.slug === s)?.machining, "contract", s);
   }
-  assert.deepEqual(slugsWith("unconfirmed"), ["gravitas", "kyuseido", "namisu"]);
+  assert.deepEqual(slugsWith("unconfirmed"), ["gravitas", "kyuseido", "namisu", "sakura-craft-lab", "travelers-company"]);
   assert.deepEqual(slugsWith("hybrid"), ["big-idea-design", "mig-shed", "modern-fuel"]);
 });
 
@@ -45,13 +45,13 @@ test("makers.json: no maker stores an unverified/unknown machining value", () =>
 });
 
 test("filter: All shows every maker; a value shows only makers with that value", () => {
-  assert.equal(filterBy(makers, []).length, 67);
+  assert.equal(filterBy(makers, []).length, 70);
   assert.equal(filterBy(makers, ["in-house"]).length, 51);
-  assert.equal(filterBy(makers, ["contract"]).length, 10);
+  assert.equal(filterBy(makers, ["contract"]).length, 11);
   assert.equal(filterBy(makers, ["hybrid"]).length, 3);
-  assert.equal(filterBy(makers, ["unconfirmed"]).length, 3);
+  assert.equal(filterBy(makers, ["unconfirmed"]).length, 5);
   assert.equal(filterBy(makers, ["in-house", "hybrid"]).length, 54);
-  assert.deepEqual(filterBy(makers, ["unconfirmed"]).map((m) => m.slug).sort(), ["gravitas", "kyuseido", "namisu"]);
+  assert.deepEqual(filterBy(makers, ["unconfirmed"]).map((m) => m.slug).sort(), ["gravitas", "kyuseido", "namisu", "sakura-craft-lab", "travelers-company"]);
 });
 
 test("map.js: machining filter is wired into state, matching, drawer, active chips, reset and deep links", async () => {
@@ -97,8 +97,8 @@ test("maker pages: every maker shows its machining pill and About row, Unconfirm
     assert.ok(html.includes(`<dt>Machining</dt><dd>${ROW[v]}</dd>`), `${m.slug} About row`);
     assert.ok(!/Unverified/.test(html) || m.slug === "confounded-machine", `${m.slug} shows Unverified`);
   }
-  assert.deepEqual(shown, { "in-house": 51, contract: 10, hybrid: 3, unconfirmed: 3 });
-  for (const s of ["gravitas", "kyuseido", "namisu"]) {
+  assert.deepEqual(shown, { "in-house": 51, contract: 11, hybrid: 3, unconfirmed: 5 });
+  for (const s of ["gravitas", "kyuseido", "namisu", "sakura-craft-lab", "travelers-company"]) {
     const html = await read(`makers/${s}/index.html`);
     assert.ok(html.includes('<span class="maker-machining-pill">Unconfirmed</span>'), s);
     assert.ok(html.includes("<dt>Machining</dt><dd>Unconfirmed</dd>"), s);
