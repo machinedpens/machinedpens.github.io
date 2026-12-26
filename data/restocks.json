@@ -3722,7 +3722,7 @@
           },
           "product": "Machine Era Pen | Stainless Steel",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -9000,7 +9000,7 @@
           },
           "product": "Pen Type-C",
           "product_url": "https://cwandt.com/products/pen-type-c",
-          "qty": 119,
+          "qty": 115,
           "qty_variants": 8,
           "variants_in_stock": 8,
           "variants_total": 22
@@ -14929,7 +14929,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T15:32:50.859Z",
+      "changed_at": "2026-12-26T15:47:52.493Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15816,7 +15816,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T15:32:50.859Z",
+      "changed_at": "2026-12-26T15:47:52.493Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16584,7 +16584,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T15:32:50.859Z",
+      "changed_at": "2026-12-26T15:47:52.493Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17534,7 +17534,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T15:32:50.859Z",
+      "changed_at": "2026-12-26T15:47:52.493Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20561,7 +20561,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T15:32:50.859Z",
+      "changed_at": "2026-12-26T15:47:52.493Z",
       "in_stock": 145,
       "total": 176,
       "items": [
@@ -23253,7 +23253,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T15:32:50.859Z",
+      "changed_at": "2026-12-26T15:47:52.493Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -34649,21 +34649,6 @@
       },
       "source_url": "https://www.schondsgn.com",
       "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen"
-    },
-    {
-      "id": "soldout-everyday-karas-67534894235897-20261212T154525",
-      "type": "sold_out",
-      "maker_slug": "everyday-karas",
-      "watch_id": "everyday-karas",
-      "product_name": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release",
-      "product_url": "https://everydaykaras.com/products/ominious-orange-hallows-eve-basik-000-cerakote-limited-release",
-      "detected_at": "2026-12-12T15:45:25.133Z",
-      "price": {
-        "amount": 85,
-        "currency": "USD"
-      },
-      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
-      "product": "Ominious Orange Hallow's Eve basik.000 Cerakote Limited Release"
     }
   ]
 }
