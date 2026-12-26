@@ -3674,7 +3674,7 @@
           },
           "product": "Machine Era Pen | Original Brass",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-solid-brass",
-          "qty": 48,
+          "qty": 47,
           "qty_variants": 1
         },
         {
@@ -6036,25 +6036,10 @@
       "baselined_at": "2026-12-12T06:36:07.113Z",
       "short": "MW",
       "short_label": "MW",
-      "changed_at": "2026-12-15T15:17:18.179Z",
-      "in_stock": 1,
+      "changed_at": "2026-12-26T02:32:36.514Z",
+      "in_stock": 0,
       "total": 5,
-      "items": [
-        {
-          "name": "ROTA 0484 - Pencil",
-          "url": "https://machinewise.com/products/rota-0484-pencil",
-          "price": {
-            "amount": 300,
-            "currency": "USD"
-          },
-          "product": "ROTA 0484 - Pencil",
-          "product_url": "https://machinewise.com/products/rota-0484-pencil",
-          "qty": 1,
-          "qty_variants": 1,
-          "qty_source": "cart",
-          "qty_at": "2026-12-19T12:53:37.234Z"
-        }
-      ]
+      "items": []
     },
     "ti2-design": {
       "label": "Ti2 Design",
@@ -14916,7 +14901,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T02:17:37.391Z",
+      "changed_at": "2026-12-26T02:32:36.514Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15803,7 +15788,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T02:17:37.391Z",
+      "changed_at": "2026-12-26T02:32:36.514Z",
       "in_stock": 58,
       "total": 180,
       "items": [
@@ -16571,7 +16556,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T02:17:37.391Z",
+      "changed_at": "2026-12-26T02:32:36.514Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17521,7 +17506,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T02:17:37.391Z",
+      "changed_at": "2026-12-26T02:32:36.514Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20546,7 +20531,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T02:17:37.391Z",
+      "changed_at": "2026-12-26T02:32:36.514Z",
       "in_stock": 146,
       "total": 176,
       "items": [
@@ -23249,7 +23234,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T02:17:37.391Z",
+      "changed_at": "2026-12-26T02:32:36.514Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24940,6 +24925,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-machinewise-45669207834683-20261226T023044",
+      "type": "sold_out",
+      "maker_slug": "machinewise",
+      "watch_id": "machinewise",
+      "product_name": "ROTA 0484 - Pencil",
+      "product_url": "https://machinewise.com/products/rota-0484-pencil",
+      "detected_at": "2026-12-26T02:30:44.559Z",
+      "price": {
+        "amount": 300,
+        "currency": "USD"
+      },
+      "source_url": "https://machinewise.com/collections/pen-inventory",
+      "product": "ROTA 0484 - Pencil",
+      "in_stock_since": "2026-12-12T19:00:02.000Z",
+      "sold_out_in_ms": 1150242559
+    },
     {
       "id": "soldout-q3d-54082724233411-20261226T011543",
       "type": "sold_out",
