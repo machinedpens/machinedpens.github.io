@@ -141,6 +141,16 @@ function optionalFields(s, format) {
   const iu = httpsTemplate(s.itemUrlTemplate, "{id}");
   if (iu) f.itemUrlTemplate = iu;
   if (typeof s.currency === "string" && s.currency.length <= 4) f.currency = s.currency;
+  // Optional result filters (generic; the checker applies category/404 rules, the Worker also applies excludeWords).
+  const cats = Array.isArray(s.allowCategoryIds) ? [...new Set(s.allowCategoryIds.map((x) => String(x).trim()).filter((x) => /^[A-Za-z0-9_-]{1,40}$/.test(x)))].slice(0, 50) : [];
+  if (cats.length) f.allowCategoryIds = cats;
+  const cid = dotPath(s.categoryIdPath);
+  if (cid) f.categoryIdPath = cid;
+  const cpath = dotPath(s.categoryPathPath);
+  if (cpath) f.categoryPathPath = cpath;
+  const ex = strList(s.excludeWords, 100, 60);
+  if (ex) f.excludeWords = ex;
+  if (s.dropNotFoundItems === true) f.dropNotFoundItems = true;
   f.retainSec = clampInt(s.retainSec, 3600, 14 * 86400, 3 * 86400);
   f.maxItems = clampInt(s.maxItems, 1, 400, MAX_ITEMS);
   return { fields: f };
@@ -272,6 +282,8 @@ export async function dueSources(env, now) {
         queries, cursor: Number.isInteger(st.cursor) ? st.cursor : 0,
         batch: s.batch, delayMs: s.delayMs, itemsPath: s.itemsPath, fields: s.fields || null, idFrom: s.idFrom || null,
         soldValues: s.soldValues || null, availableValues: s.availableValues || null, itemUrlTemplate: s.itemUrlTemplate || null, currency: s.currency || "",
+        allowCategoryIds: s.allowCategoryIds || null, categoryIdPath: s.categoryIdPath || null, categoryPathPath: s.categoryPathPath || null,
+        excludeWords: s.excludeWords || null, dropNotFoundItems: s.dropNotFoundItems === true,
       });
       if (s.format === "json-api-search") Object.assign(row, { apiUrl: s.apiUrl, bodyTemplate: s.bodyTemplate, headers: s.headers || null, dpop: s.dpop === true });
       else row.queryTemplate = s.queryTemplate;
@@ -344,6 +356,10 @@ export async function ingestPrivate(env, body, now, deps = {}) {
       return { status: "maker_map_unavailable" };
     }
     items = items.filter((it) => titleNamesMaker(it.title, map));
+  }
+  if (Array.isArray(src.excludeWords) && src.excludeWords.length) {
+    const words = src.excludeWords.map((w) => String(w).normalize("NFKC").toLowerCase().trim()).filter(Boolean);
+    items = items.filter((it) => { const t = String(it.title || "").normalize("NFKC").toLowerCase(); return !words.some((w) => t.includes(w)); });
   }
   if (search) {
     // Search pages cover only a batch of maker terms, so merge into the stored list.
