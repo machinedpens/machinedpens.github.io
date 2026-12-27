@@ -127,7 +127,7 @@ async function main() {
     const makerLink = makerPageLink(r.maker_slug);
     const pre = r.preorder === true || /\bpre[\s-]?orders?\b/i.test(String(r.product_name || ''));
     const label = r.type === 'new' ? (pre ? '🆕 New preorder' : '🆕 New') : (pre ? '🔔 Back on preorder' : '🔔 Back in stock');
-    const msg = `${label}: ${makerName} – ${r.product_name}${pricePart} ${url}${makerLink}`;
+    const msg = `${label}: ${makerName} – ${String(r.product_name || '').replace(/^undefined\s+-\s+/i, '') || r.product_name}${pricePart} ${url}${makerLink}`;
     messages.push({ type: 'restock', id: r.id, content: msg });
   }
 

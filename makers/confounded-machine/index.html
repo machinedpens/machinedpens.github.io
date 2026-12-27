@@ -270,7 +270,10 @@
     })();
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
-<link rel="stylesheet" href="/restocks.css?v=20261224e">
+<link rel="stylesheet" href="/restocks.css?v=20261224h">
+<link rel="stylesheet" href="/pen-card.css?v=20261218c">
+<link rel="stylesheet" href="/maker-cards.css?v=20261224f">
+<link rel="stylesheet" href="/pen-photo.css?v=20261226a">
 </head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -329,18 +332,17 @@
     <a class="maker-back" href="/?maker=confounded-machine"><span aria-hidden="true">←</span> Maker Map</a>
     <h1 class="maker-name">Confounded Machine</h1>
     <p class="maker-loc">Edmonton, AB</p>
+    <p class="maker-machining"><span class="maker-machining-k">Machining</span> <span class="maker-machining-pill">In-house</span></p>
 
     
     
-    <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
+    <section class="maker-section maker-restocks mp-cards-page" aria-labelledby="restocks-h" data-maker-cards="confounded-machine">
       <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
-      <p class="maker-stock-label">Recent (3 days)</p>
-      <div id="maker-stock-recent" data-maker="confounded-machine"><p class="restocks-empty">Checking recent changes…</p></div>
-      <details class="maker-stock-details">
-        <summary>In stock now (0)</summary>
+      <div class="mp-linkmsg" id="mp-linkmsg" role="status" hidden></div>
+      <p class="maker-stock-label mp-label">In stock now (0)</p>
       <p class="maker-empty">Nothing in stock right now.</p>
-      </details>
       <p class="maker-dr-link"><a href="/stock-watch/#confounded-machine">See all stock activity →</a></p>
+      <script type="application/json" id="mp-linkmap">{}</script>
     </section>
 
     <section class="maker-section" aria-labelledby="about-h">
@@ -349,6 +351,7 @@
         <dt>Pen types</dt><dd>Regular</dd>
         <dt>Price</dt><dd>$170–300</dd>
         <dt>Founded</dt><dd>~2017 or earlier (unverified)</dd>
+        <dt>Machining</dt><dd>Machined in-house</dd>
       </dl>
     </section>
 
@@ -362,8 +365,11 @@
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
   
-  <script src="/restocks.js?v=20261224e" defer></script>
+  <script src="/restocks.js?v=20261224h" defer></script>
+  <script src="/maker-cards.js?v=20261224f" defer></script>
+  <script src="/pen-photo.js?v=20261226b" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
+  <script src="/xmas.js?v=20261224x" defer></script>
   <script>
     (function () {
       if (/[?&]still=1\b/.test(location.search)) return;

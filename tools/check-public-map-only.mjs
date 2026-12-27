@@ -5,6 +5,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPolicy } from './map-only.mjs';
+import { collectAllowedPublicUrls } from './stock-images.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const decode = (s) => String(s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -37,6 +38,18 @@ export async function checkPublic(root = ROOT) {
   for (const e of data.restocks || []) {
     const r = policy.resolve(e, watchById[e.watch_id]);
     if (r.status !== 'on') problems.push('data: event ' + e.watch_id + ' ' + r.status + ': ' + e.product_name);
+  }
+
+  // Verify data/stock-images.json contains only URLs present in gated public restocks.json.
+  try {
+    const imgRaw = await readFile(resolve(root, 'data', 'stock-images.json'), 'utf8');
+    const imgData = JSON.parse(imgRaw);
+    const allowedUrls = collectAllowedPublicUrls(data);
+    for (const url of Object.keys((imgData && imgData.images) || {})) {
+      if (!allowedUrls.has(url)) problems.push('data: stock-images.json has non-public or stale URL: ' + url);
+    }
+  } catch (e) {
+    if (e && e.code !== 'ENOENT') problems.push('data: stock-images.json invalid: ' + e.message);
   }
 
   // Generated pages: retailer pages list items under <details data-maker="slug">; every listed item must

@@ -317,7 +317,7 @@
     })();
   </script>
   <!-- === End seasonal block === -->
-  <link rel="stylesheet" href="style.css?v=20261217b">
+  <link rel="stylesheet" href="style.css?v=20261226e">
   <link rel="stylesheet" href="restocks.css?v=20261214e">
   <script type="application/ld+json">
   {
@@ -626,6 +626,10 @@
             <h3 class="fg-label" id="country-filter-label">Country</h3>
             <div class="fg-chips" id="country-chips" role="group" aria-labelledby="country-filter-label"></div>
           </section>
+          <section class="fg" id="machining-filter">
+            <h3 class="fg-label" id="machining-filter-label">Machining</h3>
+            <div class="fg-chips" id="machining-chips" role="group" aria-labelledby="machining-filter-label"></div>
+          </section>
           <section class="fg" id="list-filter">
             <h3 class="fg-label" id="list-filter-label">Lists</h3>
             <div class="fg-chips" id="list-chips" role="group" aria-labelledby="list-filter-label"></div>
@@ -678,6 +682,7 @@
     <p class="suggest-wrap">
       <a href="https://machinedpens.substack.com">Read Machined Pens on Substack</a>
       <a href="/changelog/">What's new</a>
+      <a href="/pattern-forge/">Pattern Forge</a>
       <a class="suggest-maker" id="suggest-maker" href="https://github.com/machinedpens/machinedpens.github.io/issues/new">Suggest a maker</a>
     </p>
     <!-- Filled by map.js from the asset stamp and the page's Last-Modified, so neither
@@ -701,6 +706,23 @@
   <script src="vendor/fuse.min.js?v=20261209b"></script>
   <script src="map.js?v=20261210f"></script>
   <script src="/track.js?v=20261214e" defer></script>
+  <script>
+  /* Playable Terminal: load terminal-play.js only while the Terminal theme is on. */
+  (function () {
+    var root = document.documentElement, loaded = false;
+    function check() {
+      if (loaded || root.getAttribute("data-family") !== "terminal") return;
+      if (/[?&](still|print)=1\b/.test(location.search)) return;
+      loaded = true;
+      var s = document.createElement("script");
+      s.src = "/terminal-play.js?v=20261225b"; s.defer = true;
+      document.head.appendChild(s);
+    }
+    check();
+    if (window.MutationObserver) new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ["data-family"] });
+  })();
+  </script>
+  <script src="/xmas.js?v=20261224x" defer></script>
   <script>
     (function () {
       if (/[?&]still=1\b/.test(location.search)) return;

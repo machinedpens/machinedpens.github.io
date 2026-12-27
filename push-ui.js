@@ -108,6 +108,11 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
   function savePrefs(prefs) {
     if (prefs && typeof prefs === "object") prefs.retailerSources = selectedRetailerSources.slice();
+    // Keyword alerts: a save that does not mention keywords keeps the stored ones.
+    if (prefs && typeof prefs === "object" && prefs.keywords === undefined) {
+      var prevPrefs = loadPrefs();
+      if (prevPrefs && prevPrefs.keywords && typeof prevPrefs.keywords === "object") prefs.keywords = prevPrefs.keywords;
+    }
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
     } catch (e) {
@@ -260,18 +265,41 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     return String(loadAccessCode() || "").trim();
   }
 
+  // Keyword words are sent with every save once the matching helper is loaded.
+  var KW_SEND_TO_SERVER = true;
+  // Words for the makers in this save, read from this device's stored prefs.
+  // null = matching helper missing: send no keywords field, so the server keeps its stored words.
+  function keywordsForSave(makers) {
+    if (!KW_ENABLED) return null;
+    loadKeywords();
+    var out = {};
+    var list = Array.isArray(makers) ? makers : [];
+    for (var i = 0; i < list.length; i++) {
+      var slug = list[i];
+      if (makerRules[slug] && !KM.ruleIsAll(makerRules[slug])) {
+        var r = ruleOf(slug);
+        out[slug] = { only: r.only, skip: r.skip };
+      }
+    }
+    return out;
+  }
   function subscribeRequest(sub, makers, retailers, accessCode) {
     var payload = sub && sub.toJSON ? sub.toJSON() : sub;
-    return fetch(PUSH_WORKER_URL + "/subscribe", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    var body = {
         subscription: payload,
         makers: makers,
         retailers: retailers,
         retailerSources: selectedRetailerSources.filter(function (s) { return privateSlugs().indexOf(s) !== -1 || !privateLoaded; }),
         accessCode: accessCode
-      })
+    };
+    if (KW_SEND_TO_SERVER) {
+      var kw = keywordsForSave((makers || []).concat(body.retailerSources || []));
+      if (kw) body.keywords = kw;
+    }
+    return fetch(PUSH_WORKER_URL + "/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (res.ok) return { ok: true, access: (data && data.access) || null };
@@ -417,6 +445,642 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     return makersPromise;
   }
 
+  // ---------- KEYWORD ALERTS (preview v2) ----------
+  // Per chosen maker: "Only alert me for" words and "Skip" words, edited on the maker's own
+  // screen inside the same sheet. No words = "All pens". Skip wins.
+  // Kept on this device under prefs.keywords = { slug: { only: [...], skip: [...] } }.
+  // The preview does not send them to the server yet; see specs/keyword-alerts.md.
+  var KM = window.MPKeywordMatch || null;
+  var KW_ENABLED = !!KM;
+  var makerRules = {};      // slug -> { only: [], skip: [] }
+  var kwLoaded = false;
+  var makerScreen = null;   // { slug, draft, saved, adding, typed, note, pushed, listScroll }
+  var listScrollTop = 0;
+  var listSearchText = "";
+
+  function loadKeywords() {
+    if (kwLoaded || !KW_ENABLED) return;
+    kwLoaded = true;
+    var prefs = loadPrefs();
+    var k = prefs && prefs.keywords;
+    if (k && typeof k === "object" && !Array.isArray(k)) {
+      for (var slug in k) {
+        if (!Object.prototype.hasOwnProperty.call(k, slug)) continue;
+        var rule = KM.readRule(k[slug]);
+        if (!KM.ruleIsAll(rule)) makerRules[slug] = rule;
+      }
+    }
+  }
+
+  function ruleOf(slug) {
+    return KM.readRule(makerRules[slug]);
+  }
+
+  function currentKeywordsMap() {
+    var out = {};
+    for (var i = 0; i < selectedMakers.length; i++) {
+      var slug = selectedMakers[i];
+      if (makerRules[slug] && !KM.ruleIsAll(makerRules[slug])) {
+        var r = ruleOf(slug);
+        out[slug] = { only: r.only, skip: r.skip };
+      }
+    }
+    return out;
+  }
+
+  function allKeywordsMap() {
+    var out = {};
+    for (var slug in makerRules) {
+      if (!Object.prototype.hasOwnProperty.call(makerRules, slug)) continue;
+      if (makerRules[slug] && !KM.ruleIsAll(makerRules[slug])) {
+        var r = ruleOf(slug);
+        out[slug] = { only: r.only, skip: r.skip };
+      }
+    }
+    return out;
+  }
+
+  function saveKeywordsLocal() {
+    var prefs = loadPrefs() || {};
+    prefs.keywords = allKeywordsMap();
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+  }
+
+  // Words are saved on the server as soon as the maker screen is left, so alerts follow
+  // them right away. Only for people already getting alerts; otherwise Save or Turn on sends them.
+  var kwSyncFailed = false;
+  var kwSyncSeq = 0;
+  function syncKeywordsToServer() {
+    if (!KW_SEND_TO_SERVER || !KW_ENABLED) return;
+    if (!isSubscribed || !currentSubscription) return;
+    var code = loadAccessCode();
+    if (!code) return;
+    var prefs = loadPrefs() || {};
+    var makers = Array.isArray(prefs.makers) ? prefs.makers.slice() : selectedMakers.slice();
+    var seq = ++kwSyncSeq;
+    subscribeRequest(currentSubscription, makers, prefs.retailers !== false, code).then(function (result) {
+      if (seq !== kwSyncSeq) return;
+      kwSyncFailed = !result.ok;
+      if (result.ok) {
+        var p2 = loadPrefs() || {};
+        p2.synced = Date.now();
+        if (result.access) p2.access = result.access;
+        savePrefs(p2);
+      }
+      showKeywordSyncState();
+    }).catch(function () {
+      if (seq !== kwSyncSeq) return;
+      kwSyncFailed = true;
+      showKeywordSyncState();
+    });
+  }
+  function showKeywordSyncState() {
+    if (!sheet) return;
+    var el = sheet.querySelector('.alerts-kw-sync');
+    if (!kwSyncFailed) { if (el && el.parentNode) el.parentNode.removeChild(el); return; }
+    if (!el) {
+      el = document.createElement('p');
+      el.className = 'alerts-kw-sync';
+      el.setAttribute('role', 'alert');
+      var body = sheet.querySelector('.alerts-body') || sheet;
+      body.insertBefore(el, body.firstChild);
+    }
+    el.textContent = "Your words are saved on this phone, but couldn't be saved for alerts. Tap Save to try again.";
+  }
+
+  function makerNameOf(slug) {
+    for (var i = 0; i < makersList.length; i++) {
+      if (makersList[i].slug === slug) return makersList[i].name || slug;
+    }
+    return slug;
+  }
+
+  function loadKeywordData() {
+    if (kwDataPromise) return kwDataPromise;
+    var getJson = function (url) {
+      return fetch(url).then(function (res) { return res.ok ? res.json() : null; }).catch(function () { return null; });
+    };
+    kwDataPromise = Promise.all([
+      getJson("/data/maker-history-archive.json"),
+      getJson("/data/restocks.json")
+    ]).then(function (got) {
+      var archive = got[0], restocks = got[1];
+      var byId = {};
+      var events = [];
+      var addEvent = function (e) {
+        if (!e || !e.id || byId[e.id]) return;
+        byId[e.id] = 1;
+        events.push(e);
+      };
+      if (archive && Array.isArray(archive.events)) archive.events.forEach(addEvent);
+      if (restocks && Array.isArray(restocks.restocks)) restocks.restocks.forEach(addEvent);
+      var names = {}, stock = {};
+      var addName = function (map, slug, n) {
+        if (!slug || !n) return;
+        (map[slug] = map[slug] || []).push(String(n));
+      };
+      events.forEach(function (e) { addName(names, e.maker_slug, KM.eventName(e)); });
+      var sn = restocks && restocks.stock_now;
+      if (sn && typeof sn === "object") {
+        for (var wid in sn) {
+          if (!Object.prototype.hasOwnProperty.call(sn, wid)) continue;
+          var w = sn[wid];
+          if (!w || !Array.isArray(w.items)) continue;
+          w.items.forEach(function (it) {
+            addName(names, w.maker_slug, it && it.name);
+            addName(stock, w.maker_slug, it && it.name);
+          });
+        }
+      }
+      kwData = { events: events, names: names, stock: stock, ok: !!(archive || restocks) };
+      return kwData;
+    });
+    return kwDataPromise;
+  }
+  var kwData = null;
+  var kwDataPromise = null;
+
+  function shortDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return months[d.getMonth()] + " " + d.getDate();
+  }
+
+  // Shorten a pen name for the compact list: drop the maker's own name at the start.
+  function shortPenName(name, makerName) {
+    var n = String(name || "");
+    var m = String(makerName || "");
+    if (m && n.toLowerCase().indexOf(m.toLowerCase()) === 0) {
+      n = n.slice(m.length).replace(/^\s*[-\u2013\u2014:]\s*/, "");
+    }
+    return n || String(name || "");
+  }
+
+  var BELL_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M6 17h12l-1.6-2.4V10.5a4.4 4.4 0 0 0-8.8 0v4.1L6 17z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+  function makeButton(cls, text, label) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = cls;
+    if (text) b.textContent = text;
+    if (label) b.setAttribute("aria-label", label);
+    return b;
+  }
+
+  // ----- maker list: one summary line per ticked maker -----
+  function buildSummaryButton(slug) {
+    loadKeywords();
+    var name = makerNameOf(slug);
+    var text = KM.ruleSummary(ruleOf(slug), 2);
+    var b = makeButton("alerts-kw-link", "", "Choose pens for " + name + ": " + text);
+    b.setAttribute("data-slug", slug);
+    var t = document.createElement("span");
+    t.className = "alerts-kw-link-text";
+    t.textContent = text;
+    var c = document.createElement("span");
+    c.className = "alerts-kw-chev";
+    c.setAttribute("aria-hidden", "true");
+    c.textContent = "\u203A";
+    b.appendChild(t);
+    b.appendChild(c);
+    b.addEventListener("click", function () { openMakerScreen(slug); });
+    return b;
+  }
+
+  // ----- maker screen -----
+  function sheetParts() {
+    return {
+      head: sheet.querySelector(".alerts-head"),
+      title: sheet.querySelector("#alerts-title"),
+      status: sheet.querySelector(".alerts-status"),
+      body: sheet.querySelector(".alerts-body")
+    };
+  }
+
+  function openMakerScreen(slug) {
+    if (!sheet || makerScreen) return;
+    loadKeywords();
+    var list = sheet.querySelector(".alerts-list");
+    listScrollTop = list ? list.scrollTop : 0;
+    var search = sheet.querySelector(".alerts-search");
+    listSearchText = search ? search.value : "";
+    var saved = ruleOf(slug);
+    makerScreen = {
+      slug: slug,
+      draft: KM.readRule(saved),
+      saved: saved,
+      adding: "",
+      typed: "",
+      note: "",
+      pushed: false,
+      sheetScroll: sheet.scrollTop
+    };
+    try {
+      history.pushState({ mpMakerScreen: slug }, "");
+      makerScreen.pushed = true;
+    } catch (e) {}
+    renderMakerScreen(true);
+  }
+
+  // Commit the draft (including a word typed but not added yet). Returns to the list.
+  function finishMakerScreen(fromPop) {
+    if (!makerScreen || !sheet) return;
+    var ms = makerScreen;
+    commitTyped(ms);
+    var slug = ms.slug;
+    if (KM.ruleIsAll(ms.draft)) delete makerRules[slug];
+    else makerRules[slug] = KM.readRule(ms.draft);
+    saveKeywordsLocal();
+    syncKeywordsToServer();
+    makerScreen = null;
+    if (ms.pushed && !fromPop) {
+      ms.skipNextPop = true;
+      pendingSkipPop = true;
+      try { history.back(); } catch (e) { pendingSkipPop = false; }
+    }
+    restoreList(slug);
+  }
+  var pendingSkipPop = false;
+
+  window.addEventListener("popstate", function () {
+    if (pendingSkipPop) { pendingSkipPop = false; return; }
+    if (makerScreen && sheet) {
+      makerScreen.pushed = false;
+      finishMakerScreen(true);
+    }
+  });
+
+  function restoreList(slug) {
+    var p = sheetParts();
+    p.title.textContent = "Stock Watch alerts";
+    var back = p.head.querySelector(".alerts-back");
+    if (back) back.remove();
+    var done = p.head.querySelector(".alerts-done");
+    if (done) done.remove();
+    p.head.querySelector(".alerts-close").hidden = false;
+    p.status.hidden = false;
+    decideAndRender(p.status, p.body);
+    var search = sheet.querySelector(".alerts-search");
+    if (search && listSearchText) {
+      search.value = listSearchText;
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    var list = sheet.querySelector(".alerts-list");
+    if (list) list.scrollTop = listScrollTop;
+    sheet.scrollTop = 0;
+    var link = sheet.querySelector('.alerts-kw-link[data-slug="' + slug + '"]');
+    if (link) {
+      try { link.focus({ preventScroll: true }); } catch (e) { link.focus(); }
+      if (list) {
+        var lr = list.getBoundingClientRect(), br = link.getBoundingClientRect();
+        if (br.bottom > lr.bottom) list.scrollTop += br.bottom - lr.bottom + 4;
+        if (br.top < lr.top) list.scrollTop -= lr.top - br.top + 4;
+      }
+    }
+    updateFocusable();
+  }
+
+  function commitTyped(ms) {
+    if (!ms.adding) return;
+    var typed = KM.cleanKeyword(ms.typed);
+    if (typed) addWordToDraft(ms, ms.adding, typed);
+    ms.adding = "";
+    ms.typed = "";
+  }
+
+  function addWordToDraft(ms, row, word) {
+    var res = KM.addRuleWord(ms.draft, row, word);
+    var name = makerNameOf(ms.slug);
+    if (res.error) {
+      ms.note =
+        res.error === "short" ? "Use at least " + KM.MIN_LEN + " letters." :
+        res.error === "long" ? "Use " + KM.MAX_LEN + " characters or fewer." :
+        res.error === "duplicate" ? "\u201C" + KM.cleanKeyword(word) + "\u201D is already in this row." :
+        "Up to " + KM.MAX_KEYWORDS + " words per row.";
+      return false;
+    }
+    ms.draft = res.rule;
+    ms.note = res.moved
+      ? (row === "skip"
+        ? "\u201C" + res.moved + "\u201D moved from Only alert me for to Skip."
+        : "\u201C" + res.moved + "\u201D moved from Skip to Only alert me for.")
+      : "";
+    return true;
+  }
+
+  function renderMakerScreen(focusBack) {
+    if (!makerScreen || !sheet) return;
+    var ms = makerScreen;
+    var slug = ms.slug;
+    var name = makerNameOf(slug);
+    var p = sheetParts();
+
+    p.title.textContent = name;
+    p.status.hidden = true;
+    p.head.querySelector(".alerts-close").hidden = true;
+    if (!p.head.querySelector(".alerts-back")) {
+      var back = makeButton("alerts-back", "", "Back to makers");
+      back.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      back.addEventListener("click", function () { finishMakerScreen(false); });
+      p.head.insertBefore(back, p.title);
+      var done = makeButton("alerts-done", "Done", "Done, keep these words");
+      done.addEventListener("click", function () { finishMakerScreen(false); });
+      p.head.insertBefore(done, p.head.querySelector(".alerts-close"));
+    }
+
+    var body = p.body;
+    body.innerHTML = "";
+    var view = document.createElement("div");
+    view.className = "alerts-mk";
+
+    view.appendChild(buildRuleRow(ms, "only", "Only alert me for", "Any pen"));
+    view.appendChild(buildRuleRow(ms, "skip", "Skip", "Nothing skipped"));
+
+    var note = document.createElement("p");
+    note.className = "alerts-mk-note";
+    note.setAttribute("role", "status");
+    note.textContent = ms.note || "";
+    note.hidden = !ms.note;
+    view.appendChild(note);
+
+    var recent = document.createElement("div");
+    recent.className = "alerts-mk-recent";
+    view.appendChild(recent);
+    body.appendChild(view);
+
+    renderRecent(recent, ms);
+    if (!kwData) {
+      loadKeywordData().then(function () {
+        if (makerScreen === ms && recent.isConnected) renderRecent(recent, ms);
+      });
+    }
+
+    updateFocusable();
+    if (focusBack) {
+      var bb = p.head.querySelector(".alerts-back");
+      if (bb) { try { bb.focus({ preventScroll: true }); } catch (e) { bb.focus(); } }
+      sheet.scrollTop = 0;
+    }
+  }
+
+  function buildRuleRow(ms, row, label, placeholder) {
+    var name = makerNameOf(ms.slug);
+    var words = ms.draft[row];
+    var sec = document.createElement("section");
+    sec.className = "alerts-mk-row alerts-mk-" + row;
+    var h = document.createElement("h3");
+    h.className = "alerts-mk-label";
+    h.id = "alerts-mk-label-" + row;
+    h.textContent = label;
+    sec.appendChild(h);
+    sec.setAttribute("aria-labelledby", h.id);
+
+    var chips = document.createElement("div");
+    chips.className = "alerts-mk-chips";
+    if (!words.length && ms.adding !== row) {
+      var ph = document.createElement("span");
+      ph.className = "alerts-mk-placeholder";
+      ph.textContent = placeholder;
+      chips.appendChild(ph);
+    }
+    words.forEach(function (word) {
+      var chip = document.createElement("span");
+      chip.className = "alerts-mk-chip";
+      var t = document.createElement("span");
+      t.className = "alerts-mk-chip-text";
+      t.textContent = (row === "skip" ? "\u2212 " : "") + word;
+      chip.appendChild(t);
+      var x = makeButton("alerts-mk-x", "\u00D7", (row === "skip" ? "Stop skipping " : "Remove ") + word);
+      x.addEventListener("click", function () {
+        ms.draft = KM.removeRuleWord(ms.draft, row, word);
+        ms.note = "";
+        renderMakerScreen(false);
+        var again = sheet.querySelector(".alerts-mk-" + row + " .alerts-mk-add") || sheet.querySelector(".alerts-mk-" + row + " .alerts-mk-x");
+        if (again) { try { again.focus({ preventScroll: true }); } catch (e) { again.focus(); } }
+        announce("Removed " + word + ".");
+      });
+      chip.appendChild(x);
+      chips.appendChild(chip);
+    });
+
+    if (ms.adding !== row && words.length < KM.MAX_KEYWORDS) {
+      var add = makeButton("alerts-mk-add", "+ Add word", "Add a word to " + label + " for " + name);
+      add.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      add.addEventListener("click", function () {
+        commitTyped(ms);
+        ms.adding = row;
+        ms.typed = "";
+        ms.note = "";
+        renderMakerScreen(false);
+        var inp = sheet.querySelector(".alerts-mk-input");
+        if (inp) { inp.focus(); keepInputVisible(inp); }
+      });
+      chips.appendChild(add);
+    }
+    sec.appendChild(chips);
+
+    if (ms.adding === row) {
+      var form = document.createElement("div");
+      form.className = "alerts-mk-form";
+      var input = document.createElement("input");
+      input.type = "text";
+      input.className = "alerts-mk-input";
+      input.placeholder = row === "skip" ? "Word in pens to skip" : "Word in pen names";
+      input.setAttribute("aria-label", "Word to add to " + label + " for " + name);
+      input.setAttribute("autocomplete", "off");
+      input.setAttribute("autocapitalize", "none");
+      input.setAttribute("enterkeyhint", "done");
+      input.spellcheck = false;
+      input.maxLength = KM.MAX_LEN + 5;
+      input.value = ms.typed || "";
+      var addBtn = makeButton("alerts-mk-go", "Add", "Add this word");
+      var cancel = makeButton("alerts-mk-cancel", "Cancel", "Close without adding");
+      form.appendChild(input);
+      form.appendChild(addBtn);
+      form.appendChild(cancel);
+      sec.appendChild(form);
+
+      var submit = function () {
+        var typed = input.value;
+        if (!KM.cleanKeyword(typed)) { input.focus(); return; }
+        var ok = addWordToDraft(ms, row, typed);
+        if (ok) { ms.typed = ""; announce("Added " + KM.cleanKeyword(typed) + "."); }
+        else ms.typed = typed;
+        renderMakerScreen(false);
+        var inp = sheet.querySelector(".alerts-mk-input");
+        if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } keepInputVisible(inp); }
+      };
+      addBtn.addEventListener("click", submit);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); submit(); }
+      });
+      input.addEventListener("input", function () {
+        ms.typed = input.value;
+        var rb = sheet.querySelector('.alerts-mk-recent');
+        if (rb) renderRecent(rb, ms);
+        if (ms.note) {
+          ms.note = "";
+          var n = sheet.querySelector(".alerts-mk-note");
+          if (n) { n.hidden = true; n.textContent = ""; }
+        }
+      });
+      input.addEventListener("focus", function () { keepInputVisible(input); });
+      cancel.addEventListener("click", function () {
+        ms.adding = "";
+        ms.typed = "";
+        ms.note = "";
+        renderMakerScreen(false);
+        var a = sheet.querySelector(".alerts-mk-" + row + " .alerts-mk-add");
+        if (a) { try { a.focus({ preventScroll: true }); } catch (e) { a.focus(); } }
+      });
+
+      var sug = document.createElement("div");
+      sug.className = "alerts-mk-sugs";
+      sec.appendChild(sug);
+      fillSuggestions(sug, ms, row);
+    }
+    return sec;
+  }
+
+  function fillSuggestions(sug, ms, row) {
+    sug.innerHTML = "";
+    if (!kwData) return;
+    var slug = ms.slug;
+    var recent = KM.recentAlerts(kwData.events, slug, KM.RECENT_ALERTS).map(KM.eventName);
+    var pool = (kwData.names[slug] || []).concat(kwData.stock[slug] || []);
+    var exclude = ms.draft[row].concat([]);
+    var list = KM.suggestKeywords(pool, makerNameOf(slug), slug, exclude, 6, recent);
+    // Skip suggestions: words that actually appear in this maker's recent pens come first.
+    list = list.filter(function (w) { return true; }).slice(0, 5);
+    list.forEach(function (word) {
+      var b = makeButton("alerts-mk-sug", "+ " + word, "Add " + word);
+      b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      b.addEventListener("click", function () {
+        if (addWordToDraft(ms, row, word)) announce("Added " + word + ".");
+        ms.typed = "";
+        renderMakerScreen(false);
+        var inp = sheet.querySelector(".alerts-mk-input");
+        if (inp) { try { inp.focus({ preventScroll: true }); } catch (err) { inp.focus(); } }
+        else {
+          var a = sheet.querySelector(".alerts-mk-" + row + " .alerts-mk-add");
+          if (a) a.focus();
+        }
+      });
+      sug.appendChild(b);
+    });
+  }
+
+  function renderRecent(box, ms) {
+    var slug = ms.slug;
+    var name = makerNameOf(slug);
+    box.innerHTML = "";
+    var h = document.createElement("h3");
+    h.className = "alerts-mk-label";
+    h.textContent = "Recent " + name + " pens";
+    box.appendChild(h);
+    if (!kwData) {
+      var l = document.createElement("p");
+      l.className = "alerts-mk-count";
+      l.textContent = "Loading\u2026";
+      box.appendChild(l);
+      return;
+    }
+    var rp = KM.recentPens(kwData.events, slug, kwData.stock[slug] || [], KM.RECENT_ALERTS);
+    var count = document.createElement("p");
+    count.className = "alerts-mk-count";
+    count.setAttribute("aria-live", "polite");
+    if (rp.source === "none" || !kwData.ok) {
+      count.textContent = "No recent " + name + " pens to show yet.";
+      box.appendChild(count);
+      return;
+    }
+    // Include a word typed but not added yet, so the list previews it.
+    var preview = KM.readRule(ms.draft);
+    var typed = KM.cleanKeyword(ms.typed);
+    if (ms.adding && typed) {
+      var tr = KM.addRuleWord(preview, ms.adding, typed);
+      if (!tr.error) preview = tr.rule;
+    }
+    var st = KM.ruleStats(rp.pens, preview);
+    var n = rp.pens.length;
+    count.textContent = rp.source === "alerts"
+      ? "You'd get " + st.matched + " of the last " + n
+      : "No recent " + name + " alerts yet. Showing pens in stock now: you'd get " + st.matched + " of " + n + ".";
+    box.appendChild(count);
+
+    var ul = document.createElement("ul");
+    ul.className = "alerts-mk-pens";
+    rp.pens.forEach(function (pen) {
+      var ev = KM.evaluatePen(pen.name, preview);
+      var li = document.createElement("li");
+      li.className = "alerts-mk-pen" + (ev.alert ? " is-alert" : " is-faded");
+      var icon = document.createElement("span");
+      icon.className = "alerts-mk-bell";
+      if (ev.alert) icon.innerHTML = BELL_SVG;
+      li.appendChild(icon);
+      var txt = document.createElement("span");
+      txt.className = "alerts-mk-pen-text";
+      var nm = document.createElement("span");
+      nm.className = "alerts-mk-pen-name";
+      nm.textContent = shortPenName(pen.name, name);
+      txt.appendChild(nm);
+      var sr = document.createElement("span");
+      sr.className = "alerts-kw-sr";
+      sr.textContent = ev.alert ? " (would alert)" : " (would not alert)";
+      txt.appendChild(sr);
+      if (ev.reason === "skip") {
+        var why = document.createElement("span");
+        why.className = "alerts-mk-why";
+        why.textContent = "Skipped: " + ev.word;
+        txt.appendChild(why);
+      }
+      li.appendChild(txt);
+      if (pen.at) {
+        var dt = document.createElement("span");
+        dt.className = "alerts-mk-date";
+        dt.textContent = shortDate(pen.at);
+        li.appendChild(dt);
+      }
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+
+  var kwLiveRegion = null;
+  function announce(text) {
+    if (!sheet || !text) return;
+    if (!kwLiveRegion || !kwLiveRegion.isConnected) {
+      kwLiveRegion = document.createElement("span");
+      kwLiveRegion.className = "alerts-kw-sr";
+      kwLiveRegion.setAttribute("aria-live", "polite");
+      sheet.appendChild(kwLiveRegion);
+    }
+    kwLiveRegion.textContent = "";
+    setTimeout(function () { if (kwLiveRegion) kwLiveRegion.textContent = text; }, 30);
+  }
+
+  // Keep the open input visible above the on-screen keyboard by scrolling the sheet only.
+  function keepInputVisible(el) {
+    setTimeout(function () {
+      if (!el || !el.isConnected || !sheet) return;
+      var vv = window.visualViewport;
+      var viewBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+      var r = el.getBoundingClientRect();
+      var sr = sheet.getBoundingClientRect();
+      var limit = Math.min(viewBottom, sr.bottom) - 12;
+      if (r.bottom > limit) sheet.scrollTop += r.bottom - limit;
+      else if (r.top < sr.top + 64) sheet.scrollTop -= (sr.top + 64 - r.top);
+    }, 250);
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", function () {
+      var a = document.activeElement;
+      if (a && a.classList && a.classList.contains("alerts-mk-input")) keepInputVisible(a);
+    });
+  }
+
   // ---------- SHEET MANAGEMENT ----------
   var toggleBtn = document.getElementById("alerts-toggle");
   var sheet = null;
@@ -481,6 +1145,16 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
   function closeSheet() {
     if (!sheet) return;
+    if (makerScreen) {
+      var msClose = makerScreen;
+      commitTyped(msClose);
+      if (KM.ruleIsAll(msClose.draft)) delete makerRules[msClose.slug];
+      else makerRules[msClose.slug] = KM.readRule(msClose.draft);
+      saveKeywordsLocal();
+      syncKeywordsToServer();
+      makerScreen = null;
+      if (msClose.pushed) { pendingSkipPop = true; try { history.back(); } catch (e) { pendingSkipPop = false; } }
+    }
     formError = ""; rejectedCode = ""; formErrorEl = null; changingKey = false;
     document.documentElement.classList.remove("alerts-open");
     document.removeEventListener("keydown", trapFocus);
@@ -545,7 +1219,10 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
     // Escape key closes
     sheet._closeOnEscape = function (e) {
-      if (e.key === "Escape") closeSheet();
+      if (e.key === "Escape") {
+        if (makerScreen) finishMakerScreen(false);
+        else closeSheet();
+      }
     };
     document.addEventListener("keydown", sheet._closeOnEscape);
 
@@ -561,6 +1238,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     lastStatusP = statusP;
     // Clear body
     body.innerHTML = "";
+    if (kwSyncFailed) setTimeout(showKeywordSyncState, 0);
 
     // State 1: Not supported and not iOS
     if (!pushSupported() && !isIOS()) {
@@ -798,7 +1476,10 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         var f = (filter || "").toLowerCase();
         return name.indexOf(f) !== -1 || slug.indexOf(f) !== -1;
       });
+      loadKeywords();
       filtered.forEach(function (maker) {
+        var item = document.createElement("li");
+        item.className = "alerts-item";
         var row = document.createElement("label");
         row.className = "alerts-row";
         var checkbox = document.createElement("input");
@@ -817,6 +1498,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
           updateCount();
           updateLimitState();
           updateActions();
+          if (KW_ENABLED) syncKeywordBlock(item, maker.slug, checkbox.checked);
         });
         row.appendChild(checkbox);
         var nameSpan = document.createElement("span");
@@ -828,10 +1510,19 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
           hint.textContent = "via retailers";
           row.appendChild(hint);
         }
-        list.appendChild(row);
+        item.appendChild(row);
+        if (KW_ENABLED && checkbox.checked) item.appendChild(buildSummaryButton(maker.slug));
+        list.appendChild(item);
       });
       updateCount();
       updateLimitState();
+    }
+
+    function syncKeywordBlock(item, slug, checked) {
+      var link = item.querySelector(".alerts-kw-link");
+      if (checked && !link) item.appendChild(buildSummaryButton(slug));
+      if (!checked && link) link.remove();
+      updateFocusable();
     }
 
     function updateCount() {
@@ -1153,6 +1844,8 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
           var body = sheet.querySelector(".alerts-body");
           if (body) decideAndRender(statusP, body);
         }
+        kwSyncFailed = false;
+        showKeywordSyncState();
         statusP.textContent = "Saved.";
         mpTrack("push-save/" + selectedMakers.length, "Alert picks saved");
       })

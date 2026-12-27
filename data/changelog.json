@@ -4,8 +4,81 @@
   "launch": "2026-11-18",
   "days": [
     {
+      "date": "2026-12-27",
+      "entries": [
+        {
+          "title": "Pattern Forge in 3D.",
+          "text": "The Pattern Forge pen is now a real 3D titanium barrel. Orbit it, zoom into the milled grooves, and watch the CNC pass carve pockets with studio lighting. Sandbox, Commission, Chaos mode, and the Pen Card download still work.",
+          "tag": "Map"
+        },
+        {
+          "title": "Pattern Forge.",
+          "text": "Type a prompt, or tap a chip, and watch a milling pattern get carved onto a titanium pen. Sandbox is free play. Commission scores your barrel against a collector brief. The page works on its own; Workers AI is optional.",
+          "tag": "Map"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "entries": [
+        {
+          "title": "Pen photos.",
+          "text": "Tap the photo button on a pen on Stock Watch or a maker page to see it. Use Next and Prev, or swipe, to flip through that maker's other pens without closing the photo.",
+          "milestone": "Pen photos",
+          "tag": "Stock Watch"
+        },
+        {
+          "title": "See which makers machine in-house.",
+          "text": "Where it has been checked, the Maker Map and maker pages now show whether a maker machines in-house, uses contract machining, or does both. Tap the In-house chip at the front of the quick filters, or open Filters and pick In-house, Contract machined, Hybrid or Unconfirmed under Machining. The few still being checked are marked Unconfirmed.",
+          "tag": "Map"
+        },
+        {
+          "title": "In stock leads with the maker.",
+          "text": "On the In stock tab, makers with two or more pens now get one card with the maker's name, how many pens are in stock, the price range and a short line about their models. Open a maker with 8 or more pens and one slim row lets you sort them and filter by material and price.",
+          "tag": "Stock Watch"
+        },
+        {
+          "title": "4 new US retailers on Stock Watch:",
+          "text": "GP Knives, American Edge, Tactical Elements and Lone Star Knife & Supply. Stock Watch now follows 20 retailers.",
+          "tag": "Stock Watch"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "entries": [
+        {
+          "title": "The Terminal theme comes alive.",
+          "text": "In the Terminal theme, the screen now powers on like an old CRT, text types itself out, and there are small touches like radar pings on the map and a stream of new pens on Stock Watch."
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "entries": [
+        {
+          "title": "A playable Terminal theme.",
+          "text": "In the Terminal theme, the Maker Map now has a command prompt under the map. Type help to see commands like ls, open, stock and random, and the first visit shows a short startup screen. On Stock Watch, the Latest tab reads like a terminal log."
+        },
+        {
+          "title": "Holiday touches for Christmas.",
+          "text": "Through Sunday, Dec 27, the site has snow behind the header, string lights, Santa hats on the map pins and a short holiday greeting."
+        },
+        {
+          "title": "Choose which pens alert you.",
+          "text": "In Stock Watch alerts, tap a maker you follow to choose words. With \"Only alert me for\", you hear about pens whose names include those words. With \"Skip\", pens whose names include those words won't alert you. Leave both empty to keep getting alerts for all of that maker's pens.",
+          "tag": "Stock Watch"
+        },
+        {
+          "title": "Smarter search on Stock Watch.",
+          "text": "The Stock Watch search now forgives typos, so \"titanum\" still finds titanium pens. As you type, it suggests makers and pens to tap. You can also search by price, like \"titanium under 200\".",
+          "tag": "Stock Watch"
+        },
+        {
+          "title": "Maker pages now show pen cards.",
+          "text": "Maker pages now show in-stock pens as cards, with a sold-out history going back to when tracking began for each maker. Each pen has its own link you can share, and tapping a card still opens the shop page.",
+          "tag": "Map"
+        },
         {
           "title": "Billetspin Soul Pens and CamPens on Stock Watch.",
           "text": "Stock Watch now follows Billetspin Soul Pens and CamPens along with the Fusion pens, shown together as one Billetspin.",
@@ -32,13 +105,18 @@
           "tag": "Stock Watch"
         },
         {
-          "title": "Stock counts on Latest.",
-          "text": "Cards on the Latest tab, and the Recent lists on maker and retailer pages, now show counts like \"1 of 3 left\" or \"N left\", the same way the In stock cards do.",
+          "title": "Stock Watch puts pens first.",
+          "text": "Stock Watch has a shorter header, with the Latest, In stock and Stats tabs right at the top and the filters and sorting behind one Filter button. \"Fastest today\" moved to the Stats page. When you come back, a line at the top of Latest shows how many pens are new or back in stock since your last visit, and tapping it shows just those.",
+          "tag": "Stock Watch"
+        },
+        {
+          "title": "Piece counts on the Latest tab.",
+          "text": "Pens on the Latest tab now show how many are left, like \"3 of 12 left\", when the shop's count is known.",
           "tag": "Counts"
         },
         {
-          "title": "The Right Choice Painting Company options open on tap.",
-          "text": "Titanium bolt pens stays as one card. Tapping it opens the separate options underneath.",
+          "title": "The Right Choice Painting Company options in one place.",
+          "text": "Its titanium bolt pens now show as one card. Tap \"options\" under it to see each version on its own card.",
           "tag": "Stock Watch"
         }
       ]
@@ -48,8 +126,8 @@
       "entries": [
         {
           "title": "New makers on the map:",
-          "text": "Blank Forces, Lautie, Novel Carry, Paweł Pilnik Pilecki and Umburry.",
-          "tag": "Stock Watch"
+          "text": "Novel Carry, Paweł Pilnik Pilecki, Lautie, Umburry and Blank Forces.",
+          "tag": "Map"
         }
       ]
     },
@@ -57,8 +135,8 @@
       "date": "2026-12-20",
       "entries": [
         {
-          "title": "In stock tab grouped by maker.",
-          "text": "The In stock tab now shows maker cards, with a Sold out filter.",
+          "title": "In stock is grouped by maker.",
+          "text": "The In stock tab now groups pens by maker, and tapping a group shows the rest of that maker's pens. A new Sold out filter shows the pens that have sold out.",
           "tag": "Stock Watch"
         }
       ]

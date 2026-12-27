@@ -1,5 +1,7 @@
 import { DEFAULT_CONFIG, validateConfig, isLive } from "./tiers.js";
 import { signRequest } from "./wba.mjs";
+import { ruleForRecord } from "./keywords.js";
+import { filterFastVariantsForRule } from "./kwfilter.js";
 
 export const FAST_USER_AGENT = "MachinedPensStockWatch/1.0 (+https://machinedpens.github.io/stock-watch/; stock-availability notifier)";
 
@@ -268,6 +270,19 @@ function normalizeVariants(input) {
   return out;
 }
 
+// Keyword rules: the pens of this fast alert that pass the subscriber's words for the
+// maker, and the payload built from just those pens. Same payload object when nothing
+// is filtered, so subscribers without words get exactly what they get today.
+function fastForRecipient(record, watch, variants, payload) {
+  const maker = watch && watch.maker;
+  const rule = maker ? ruleForRecord(record, maker) : null;
+  if (!rule) return { variants, payload };
+  const kept = filterFastVariantsForRule(variants, rule, variantName);
+  if (kept.length === variants.length) return { variants, payload };
+  if (kept.length === 0) return { variants: kept, payload: null };
+  return { variants: kept, payload: buildFastPayload(watch || {}, kept) };
+}
+
 function variantName(v) {
   if (v.name) return v.name;
   if (v.productTitle && v.variantTitle) return `${v.productTitle} – ${v.variantTitle}`;
@@ -459,15 +474,17 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
       if (watch && watch.source === "retailer" && record.retailers !== true) { retrySkipped++; continue; }
       if (typeof safeDeps.allowRecord === "function" && !safeDeps.allowRecord(record)) { retrySkipped++; continue; }
       if (!isLive(record, keys, nowSec)) { retrySkipped++; continue; }
+      const kwRetry = fastForRecipient(record, watch, retryVariants, retryPayload);
+      if (!kwRetry.payload) { retrySkipped++; continue; }
 
       let result;
       try {
-        result = await sender(env, record, retryPayload, budget, fetchImpl);
+        result = await sender(env, record, kwRetry.payload, budget, fetchImpl);
       } catch { result = "failed"; }
 
       if (result === "sent") {
         retrySent++;
-        for (const v of retryVariants) {
+        for (const v of kwRetry.variants) {
           if (!retryDelivered[v.id]) retryDelivered[v.id] = { ids: [], t: nowSec };
           retryDelivered[v.id].ids.push(String(subId));
         }
@@ -517,15 +534,17 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
         if (watch && watch.source === "retailer" && record.retailers !== true) { newSkipped++; continue; }
         if (typeof safeDeps.allowRecord === "function" && !safeDeps.allowRecord(record)) { newSkipped++; continue; }
         if (!isLive(record, keys, nowSec)) { newSkipped++; continue; }
+        const kwNew = fastForRecipient(record, watch, newVariants, newPayload);
+        if (!kwNew.payload) { newSkipped++; continue; }
 
         let result;
         try {
-          result = await sender(env, record, newPayload, newBudget, fetchImpl);
+          result = await sender(env, record, kwNew.payload, newBudget, fetchImpl);
         } catch { result = "failed"; }
 
         if (result === "sent") {
           newSent++;
-          for (const v of newVariants) {
+          for (const v of kwNew.variants) {
             if (!newDeliveredMap[v.id]) newDeliveredMap[v.id] = { ids: [], t: nowSec };
             newDeliveredMap[v.id].ids.push(String(subId));
           }
@@ -600,15 +619,17 @@ export async function sendFastAlert(env, watch, restockVariants, now, state, dep
       if (watch && watch.source === "retailer" && record.retailers !== true) { skipped++; continue; }
       if (typeof safeDeps.allowRecord === "function" && !safeDeps.allowRecord(record)) { skipped++; continue; }
       if (!isLive(record, keys, nowSec)) { skipped++; continue; }
+      const kwChunk = fastForRecipient(record, watch, toAlert, payload);
+      if (!kwChunk.payload) { skipped++; continue; }
 
       let result;
       try {
-        result = await sender(env, record, payload, budget, fetchImpl);
+        result = await sender(env, record, kwChunk.payload, budget, fetchImpl);
       } catch { result = "failed"; }
 
       if (result === "sent") {
         sent++;
-        for (const v of toAlert) {
+        for (const v of kwChunk.variants) {
           if (!newDelivered[v.id]) newDelivered[v.id] = { ids: [], t: nowSec };
           newDelivered[v.id].ids.push(String(id));
         }

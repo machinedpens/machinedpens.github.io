@@ -165,6 +165,7 @@
     {
       "name": "Autmog",
       "slug": "autmog",
+      "machining": "in-house",
       "website": "https://www.autmog.com",
       "city": "Vancouver",
       "region": "BC",
@@ -197,6 +198,7 @@
     {
       "name": "Confounded Machine",
       "slug": "confounded-machine",
+      "machining": "in-house",
       "website": "https://www.confoundedmachine.com",
       "city": "Edmonton",
       "region": "AB",
@@ -223,6 +225,7 @@
     {
       "name": "Q3D",
       "slug": "q3d",
+      "machining": "contract",
       "website": "https://www.shopq3d.com",
       "city": null,
       "region": "IL",
@@ -265,6 +268,8 @@
     {
       "name": "FocusWorks",
       "slug": "focusworks",
+      "machining": "in-house",
+      "models": "Sideswipe",
       "website": "https://focusworksedc.com",
       "city": "Sechelt",
       "region": "BC",
@@ -300,6 +305,7 @@
     {
       "name": "Seguin",
       "slug": "seguin",
+      "machining": "in-house",
       "website": "https://seguinink.com",
       "city": "Morinville",
       "region": "AB",
@@ -329,6 +335,7 @@
     {
       "name": "Grimsmo",
       "slug": "grimsmo",
+      "machining": "in-house",
       "website": "https://grimsmoknives.com",
       "city": "Stoney Creek",
       "region": "ON",
@@ -358,6 +365,7 @@
     {
       "name": "MaxMadCo",
       "slug": "maxmadco",
+      "machining": "in-house",
       "website": "http://maxmadco.com",
       "city": "San Francisco",
       "region": "CA",
@@ -385,6 +393,7 @@
     {
       "name": "SPP",
       "slug": "spp",
+      "machining": "in-house",
       "website": "https://verrettengineering.com",
       "city": "Clyde",
       "region": "TX",
@@ -412,6 +421,8 @@
     {
       "name": "MachineWise",
       "slug": "machinewise",
+      "machining": "in-house",
+      "models": "ROTA",
       "website": "https://machinewise.com",
       "city": "Phoenix",
       "region": "AZ",
@@ -442,6 +453,8 @@
     {
       "name": "Schon DSGN",
       "slug": "schon-dsgn",
+      "machining": "in-house",
+      "models": "Pocket Six & Full Sized",
       "website": "https://www.schondsgn.com",
       "city": "Philadelphia",
       "region": "PA",
@@ -477,6 +490,7 @@
     {
       "name": "The Right Choice Painting Company",
       "slug": "the-right-choice-painting-company",
+      "machining": "in-house",
       "website": "https://therightchoicepaintingcompany.com",
       "city": "Tucson",
       "region": "AZ",
@@ -513,6 +527,8 @@
     {
       "name": "Modern Fuel",
       "slug": "modern-fuel",
+      "machining": "hybrid",
+      "models": "Adjustable Bolt Action",
       "website": "https://modernfuel.com",
       "city": "San Antonio",
       "region": "TX",
@@ -551,6 +567,8 @@
     {
       "name": "Tactile Turn",
       "slug": "tactile-turn",
+      "machining": "in-house",
+      "models": "Bolt Action, Side Click & Slim",
       "website": "https://tactileturn.com",
       "city": "Dallas",
       "region": "TX",
@@ -591,6 +609,8 @@
     {
       "name": "Inventery",
       "slug": "inventery",
+      "machining": "in-house",
+      "models": "Bolt Action v.03 & Twister",
       "website": "https://www.inventery.co",
       "city": "Los Angeles",
       "region": "CA",
@@ -628,6 +648,8 @@
     {
       "name": "Matthew Martin Makes",
       "slug": "matthew-martin-makes",
+      "machining": "in-house",
+      "models": "OG1, Chonk & Shonk",
       "website": "https://www.matthewmartinmakes.com",
       "city": "Anderson",
       "region": "SC",
@@ -669,6 +691,8 @@
     {
       "name": "Maverick Customs",
       "slug": "maverick-customs",
+      "machining": "in-house",
+      "models": "Flipper",
       "website": "https://maverickcustomsknives.com",
       "city": "Horse Cave",
       "region": "KY",
@@ -695,6 +719,7 @@
     {
       "name": "OG Brad",
       "slug": "og-brad",
+      "machining": "in-house",
       "website": "https://ogbrad.com",
       "city": "Piedmont",
       "region": "MO",
@@ -724,6 +749,8 @@
     {
       "name": "Billetspin",
       "slug": "billetspin",
+      "machining": "in-house",
+      "models": "Soul, CamPen & Fusion",
       "website": "https://www.billetspin.com/",
       "city": "Oshkosh",
       "region": "WI",
@@ -759,6 +786,8 @@
     {
       "name": "Fellhoelter",
       "slug": "fellhoelter",
+      "machining": "in-house",
+      "models": "TiBolt, TiCkler & TiNyBolt",
       "website": "https://fellhoelter.com/",
       "city": "Lake Havasu City",
       "region": "AZ",
@@ -797,6 +826,8 @@
     {
       "name": "Nottingham Tactical",
       "slug": "nottingham-tactical",
+      "machining": "in-house",
+      "models": "TiButton & NottaBolt",
       "website": "https://nottinghamtactical.com/",
       "city": "Hazlehurst",
       "region": "MS",
@@ -837,6 +868,8 @@
     {
       "name": "Karas Pen Co",
       "slug": "karas-pen-co",
+      "machining": "in-house",
+      "models": "Bolt, Modal & Vertex",
       "website": "https://karaskustoms.com/",
       "city": "Mesa",
       "region": "AZ",
@@ -872,6 +905,8 @@
     {
       "name": "Machine Era",
       "slug": "machine-era",
+      "machining": "in-house",
+      "models": "Field Pen",
       "website": "https://www.machine-era.com/",
       "city": "Richmond",
       "region": "VA",
@@ -908,6 +943,8 @@
     {
       "name": "Big Idea Design",
       "slug": "big-idea-design",
+      "machining": "hybrid",
+      "models": "Click EDC, Pocket Pro & Bolt Action",
       "website": "https://bigidesign.com/",
       "city": "Chattanooga",
       "region": "TN",
@@ -949,6 +986,7 @@
     {
       "name": "Honey Badger Arsenal",
       "slug": "honey-badger-arsenal",
+      "machining": "in-house",
       "website": "https://honeybadgerarsenal.com/",
       "city": "Las Vegas",
       "region": "NV",
@@ -981,6 +1019,8 @@
     {
       "name": "Aerocrafted",
       "slug": "aerocrafted",
+      "machining": "in-house",
+      "models": "Contrail & Retract Click",
       "website": "https://aerocrafted.com/",
       "city": "San Luis Obispo",
       "region": "CA",
@@ -1012,6 +1052,8 @@
     {
       "name": "Spoke Design",
       "slug": "spoke-design",
+      "machining": "contract",
+      "models": "Roady & LeadStream",
       "website": "https://spokedesign.com/",
       "city": "Greenville",
       "region": "SC",
@@ -1048,6 +1090,7 @@
     {
       "name": "Koenig",
       "slug": "koenig",
+      "machining": "in-house",
       "website": "https://koenigknives.com/",
       "city": "Boise",
       "region": "ID",
@@ -1074,6 +1117,8 @@
     {
       "name": "Ti2 Design",
       "slug": "ti2-design",
+      "machining": "in-house",
+      "models": "TechLiner & BoltLiner",
       "website": "https://ti2design.com/",
       "city": "Pearl City",
       "region": "HI",
@@ -1105,6 +1150,7 @@
     {
       "name": "Melrose Machine Works",
       "slug": "melrose-machine-works",
+      "machining": "in-house",
       "website": "https://www.melrosemachineworks.com",
       "city": "San Francisco",
       "region": "CA",
@@ -1134,6 +1180,7 @@
     {
       "name": "Pencestry",
       "slug": "pencestry",
+      "machining": "in-house",
       "website": "https://www.pencestry.com",
       "city": "Miami",
       "region": "FL",
@@ -1164,6 +1211,8 @@
     {
       "name": "CW&T",
       "slug": "cwandt",
+      "machining": "contract",
+      "models": "Type-A & Type-C",
       "website": "https://cwandt.com",
       "city": "Brooklyn",
       "region": "NY",
@@ -1197,6 +1246,8 @@
     {
       "name": "Studio Neat",
       "slug": "studio-neat",
+      "machining": "contract",
+      "models": "Mark One & Mark Two",
       "website": "https://www.studioneat.com",
       "city": "Austin",
       "region": "TX",
@@ -1230,6 +1281,7 @@
     {
       "name": "OZ Machine Company",
       "slug": "oz-machine-company",
+      "machining": "in-house",
       "website": "https://ozmachinecompany.com",
       "city": "Attica",
       "region": "IN",
@@ -1258,6 +1310,7 @@
     {
       "name": "Hypercut MFG",
       "slug": "hypercut-mfg",
+      "machining": "in-house",
       "website": "https://hypercutmfg.com",
       "city": "Hendersonville",
       "region": "NC",
@@ -1284,6 +1337,8 @@
     {
       "name": "AJOTO",
       "slug": "ajoto",
+      "machining": "contract",
+      "models": "Pocket & Classic",
       "website": "https://www.ajoto.com",
       "city": "Manchester",
       "region": "England",
@@ -1316,6 +1371,8 @@
     {
       "name": "Wingback",
       "slug": "wingback",
+      "machining": "contract",
+      "models": "Journeyman, Mechanical & Pocket",
       "website": "https://wingback.co.uk",
       "city": "London",
       "region": "England",
@@ -1350,6 +1407,7 @@
     {
       "name": "Araki F Machine",
       "slug": "araki-f-machine",
+      "machining": "in-house",
       "website": "https://arakifmachine.co.jp",
       "city": "Kasai",
       "region": "Hyogo",
@@ -1376,6 +1434,8 @@
     {
       "name": "Arno Bernard Pens",
       "slug": "arno-bernard-pens",
+      "machining": "in-house",
+      "models": "Assegai",
       "website": "https://arnobernardpens.com",
       "city": "Bethlehem",
       "region": "Free State",
@@ -1406,6 +1466,7 @@
     {
       "name": "Herman Knives",
       "slug": "herman-knives",
+      "machining": "in-house",
       "website": "https://herman-knives.com",
       "city": "Łódź",
       "region": "Łódzkie",
@@ -1435,6 +1496,8 @@
     {
       "name": "Sunderland Machine Works",
       "slug": "sunderland-machine-works",
+      "machining": "in-house",
+      "models": "mk1",
       "website": "https://www.sunderlandmw.com/",
       "city": "Coopersburg",
       "region": "PA",
@@ -1463,6 +1526,8 @@
     {
       "name": "Tuff Writer",
       "slug": "tuff-writer",
+      "machining": "in-house",
+      "models": "Precision Press & Analog Press",
       "website": "https://tuffwriter.com/",
       "city": null,
       "region": "AZ",
@@ -1496,6 +1561,8 @@
     {
       "name": "Prometheus Writes",
       "slug": "prometheus-writes",
+      "machining": "in-house",
+      "models": "Alpha & Sigma",
       "website": "https://darksucks.com/collections/alpha-executive-pens",
       "city": "Mountain View",
       "region": "CA",
@@ -1529,6 +1596,8 @@
     {
       "name": "Baronfig",
       "slug": "baronfig",
+      "machining": "contract",
+      "models": "Squire",
       "website": "https://baronfig.com/collections/classic-pens",
       "city": "New York",
       "region": "NY",
@@ -1562,6 +1631,8 @@
     {
       "name": "Ensso",
       "slug": "ensso",
+      "machining": "in-house",
+      "models": "PIUMA, BOLT & UNO",
       "website": "https://www.ensso.com/collections/frontpage",
       "city": "Los Angeles",
       "region": "CA",
@@ -1596,6 +1667,8 @@
     {
       "name": "Magnus Pens",
       "slug": "magnus-pens",
+      "machining": "in-house",
+      "models": "Clickshift & Bolty",
       "website": "https://magnuspens.com",
       "city": "Mount Maunganui",
       "region": "Bay of Plenty",
@@ -1632,6 +1705,7 @@
     {
       "name": "MIG Shed",
       "slug": "mig-shed",
+      "machining": "hybrid",
       "website": "https://migshed.com.au",
       "city": null,
       "region": "SA",
@@ -1666,6 +1740,8 @@
     {
       "name": "Everyman",
       "slug": "everyman",
+      "machining": "contract",
+      "models": "Grafton",
       "website": "https://everyman.co",
       "city": "Cedar Rapids",
       "region": "IA",
@@ -1697,6 +1773,8 @@
     {
       "name": "Everyday Karas",
       "slug": "everyday-karas",
+      "machining": "in-house",
+      "models": "basik & COMPAKT",
       "website": "https://everydaykaras.com",
       "city": "Mesa",
       "region": "AZ",
@@ -1729,6 +1807,7 @@
     {
       "name": "That Dutch Pen Guy",
       "slug": "that-dutch-pen-guy",
+      "machining": "contract",
       "website": "https://www.instagram.com/thatdutchpenguy/",
       "city": null,
       "region": "IA",
@@ -1754,6 +1833,7 @@
     {
       "name": "Hungoblin",
       "slug": "hungoblin",
+      "machining": "in-house",
       "website": "https://www.instagram.com/hungoblin/",
       "city": null,
       "region": null,
@@ -1784,6 +1864,8 @@
     {
       "name": "Blackside Customs",
       "slug": "blackside-customs",
+      "machining": "contract",
+      "models": "Click Tank",
       "website": "https://blacksidecustoms.com",
       "city": "Oceanside",
       "region": "NY",
@@ -1812,6 +1894,7 @@
     {
       "name": "Makar Tools",
       "slug": "makar-tools",
+      "machining": "in-house",
       "website": "https://makartools.eu",
       "city": "Olsztyn",
       "region": "Warmińsko-Mazurskie",
@@ -1845,6 +1928,7 @@
     {
       "name": "Kasama",
       "slug": "kasama",
+      "machining": "in-house",
       "website": "https://www.instagram.com/kasamaph/",
       "city": null,
       "region": null,
@@ -1877,6 +1961,7 @@
     {
       "name": "The SJV Workshop",
       "slug": "the-sjv-workshop",
+      "machining": "in-house",
       "website": "https://www.thesjvworkshop.co.uk",
       "city": null,
       "region": "West Yorkshire",
@@ -1906,6 +1991,8 @@
     {
       "name": "Thorn Mill",
       "slug": "thorn-mill",
+      "machining": "in-house",
+      "models": "RADIN, TERN & Verde",
       "website": "https://thornmill.com",
       "city": "İznik",
       "region": "Bursa",
@@ -1939,6 +2026,8 @@
     {
       "name": "Kyuseido",
       "slug": "kyuseido",
+      "machining": "unconfirmed",
+      "models": "Kakari & Kosumi",
       "website": "https://www.kyuseidotokyo.com",
       "city": "Kuramae",
       "region": "Tokyo",
@@ -1968,6 +2057,7 @@
     {
       "name": "Conid",
       "slug": "conid",
+      "machining": "in-house",
       "website": "https://www.conidpen.com",
       "city": "Antwerp",
       "region": "Flanders",
@@ -1999,6 +2089,8 @@
     {
       "name": "Gravitas",
       "slug": "gravitas",
+      "machining": "unconfirmed",
+      "models": "Dinkey, Entry & Flagship",
       "website": "https://www.gravitaspens.com",
       "city": "Rădăuți",
       "region": "Suceava",
@@ -2034,6 +2126,8 @@
     {
       "name": "Namisu",
       "slug": "namisu",
+      "machining": "unconfirmed",
+      "models": "Ixion, Nova & Pulsar",
       "website": "https://www.namisu.com",
       "city": "Kirkcaldy",
       "region": "Fife",
@@ -2068,6 +2162,8 @@
     {
       "name": "Dmitry Streltsov",
       "slug": "dmitry-streltsov",
+      "machining": "in-house",
+      "models": "Ace, Amelia & Zeppelin",
       "website": "https://streltsov.art/",
       "city": "Yekaterinburg",
       "region": "Sverdlovsk Oblast",
@@ -2100,6 +2196,7 @@
     {
       "name": "Hidetoshi Nakayama",
       "slug": "hidetoshi-nakayama",
+      "machining": "in-house",
       "website": null,
       "city": "Yokohama",
       "region": "Kanagawa",
@@ -2134,6 +2231,7 @@
     {
       "name": "Sergey Rogovets",
       "slug": "sergey-rogovets",
+      "machining": "in-house",
       "website": "https://www.rogovets.com/",
       "city": "New York",
       "region": "NY",
@@ -2158,6 +2256,7 @@
     {
       "name": "Paweł Pilnik Pilecki",
       "slug": "pawel-pilnik-pilecki",
+      "machining": "in-house",
       "website": "https://www.instagram.com/pawelpilnikpilecki/",
       "city": "Katowice",
       "region": "Śląskie",
@@ -2181,6 +2280,7 @@
     {
       "name": "Novel Carry",
       "slug": "novel-carry",
+      "machining": "in-house",
       "website": "https://store.novelcarry.com",
       "city": "Charlotte",
       "region": "NC",
@@ -2204,6 +2304,7 @@
     {
       "name": "Lautie",
       "slug": "lautie",
+      "machining": "in-house",
       "website": "https://lautie.com",
       "city": "Kunming",
       "region": "Yunnan",
@@ -2227,6 +2328,7 @@
     {
       "name": "Umburry",
       "slug": "umburry",
+      "machining": "in-house",
       "website": "https://umburry.com",
       "city": "Jefferson",
       "region": "NJ",
@@ -2250,6 +2352,7 @@
     {
       "name": "Blank Forces",
       "slug": "blank-forces",
+      "machining": "in-house",
       "website": "https://www.blankforces.com",
       "city": "Santa Monica",
       "region": "CA",
@@ -2279,6 +2382,81 @@
         "heavy-metals"
       ],
       "attrs_source": "blankforces.com pens collection 2026-12-21"
+    },
+    {
+      "name": "Sakura Craft Lab",
+      "slug": "sakura-craft-lab",
+      "machining": "unconfirmed",
+      "models": "001–011",
+      "website": "https://craft.lab.craypas.com",
+      "city": "Osaka",
+      "region": "Osaka",
+      "region_name": "Osaka",
+      "country": "JP",
+      "est_year": 2017,
+      "shop_founded": "2017",
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 34.6938,
+      "lon": 135.5015,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) city centroid",
+      "pen_types": ["regular"],
+      "mechanisms": ["twist", "top-click", "capped"],
+      "materials": ["heavy-metals", "aluminum", "stainless-steel"],
+      "attrs_source": "craft.lab.craypas.com and Sakura press 2026-12-26"
+    },
+    {
+      "name": "TRAVELER'S COMPANY",
+      "slug": "travelers-company",
+      "machining": "unconfirmed",
+      "models": "Brass Ballpoint, Fountain & Rollerball",
+      "website": "https://www.travelers-company.com",
+      "city": "Tokyo",
+      "region": "Tokyo",
+      "region_name": "Tokyo",
+      "country": "JP",
+      "est_year": 2010,
+      "shop_founded": "2010",
+      "priceLow": 33,
+      "priceHigh": 75,
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 35.6769,
+      "lon": 139.7639,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) Tokyo centroid",
+      "pen_types": ["regular", "fountain"],
+      "mechanisms": ["capped"],
+      "materials": ["heavy-metals"],
+      "attrs_source": "travelers-company.com Brass Products and TRAVELER'S COMPANY USA shop 2026-12-26"
+    },
+    {
+      "name": "PLOTTER",
+      "slug": "plotter",
+      "machining": "contract",
+      "models": "Ballpoint Pen & Mechanical Pencil",
+      "website": "https://www.plotter-japan.com",
+      "city": "Tokyo",
+      "region": "Tokyo",
+      "region_name": "Tokyo",
+      "country": "JP",
+      "est_year": 2017,
+      "shop_founded": "2017",
+      "first_pen": "2019",
+      "status": "inactive",
+      "status_label": "Inactive",
+      "status_note": "Pen line discontinued: PLOTTER ended production of its ballpoint pen and mechanical pencil",
+      "in_maker_index": false,
+      "maker_index_url": null,
+      "lat": 35.6769,
+      "lon": 139.7639,
+      "location_precision": "city",
+      "geocode_source": "Nominatim (OSM) Tokyo centroid",
+      "pen_types": ["regular"],
+      "mechanisms": ["twist"],
+      "materials": ["heavy-metals"],
+      "attrs_source": "plotter-japan.com, Designphil press release 2019-02-20 and PLOTTER USA magazine 2026-12-26"
     }
   ],
   "attrs_source": "catalog 2026-11-27"

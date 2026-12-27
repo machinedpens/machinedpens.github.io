@@ -1,0 +1,48 @@
+/* Stock Watch fuzzy search: the box, clear button and suggestions reuse the Maker Map search styles
+   (.discover-search-box, .discover-search-clear, .filter-suggest in style.css). Only sizing differs. */
+.sw-search-row .sw-search-box {
+  flex: 1 1 auto;
+  order: 0;
+  width: auto;
+  min-width: 0;
+  height: 44px;
+  box-sizing: border-box;
+}
+.sw-search-box .sw-search.discover-search-input {
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 16px;
+  width: auto;
+}
+.sw-search-box .discover-search-clear { width: 32px; height: 32px; }
+.sw-search-box .discover-search-clear svg { width: 14px; height: 14px; }
+.sw-search-box .filter-suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 0;
+  max-height: min(420px, 60vh);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+}
+.sw-search-box .filter-suggest li { min-height: 44px; box-sizing: border-box; justify-content: center; }
+.sw-search-box .filter-suggest li.sw-suggest-head {
+  min-height: 0;
+  padding: 6px 10px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  cursor: default;
+}
+.sw-search-box .filter-suggest li.sw-suggest-head:hover { background: transparent; }
+.sw-search-box .filter-suggest .filter-suggest-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sw-search-note { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.sw-search-note[hidden] { display: none; }
+.sw-search-note.sw-note-covered { visibility: hidden; }

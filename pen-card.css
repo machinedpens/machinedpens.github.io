@@ -111,3 +111,104 @@
 a.pen-card-maker:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pen-card--headline .pen-card-name { font-weight: 400; }
 .pen-card--headline.pen-card--out .pen-card-name { font-weight: 400; }
+
+/* Maker-first primary cards on Stock Watch "In stock now" (makers with 2+ pens) */
+.pen-card.sw-mf {
+  --mf-green: #14532d;
+  display: block; padding: 0; overflow: hidden; border-radius: 12px;
+}
+:root[data-mode="dark"] .pen-card.sw-mf { --mf-green: #86efac; }
+.sw-mf-body { padding: 12px 14px 10px; }
+.sw-mf-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 26px; }
+.sw-mf .pen-card-maker { font-size: 16px; }
+.sw-mf-side { flex: none; display: inline-flex; align-items: center; gap: 8px; }
+.sw-mf-pill {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--mf-green) 55%, transparent);
+  background: color-mix(in srgb, var(--mf-green) 8%, transparent);
+  color: var(--mf-green); font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.sw-mf-range { font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sw-mf-sub { margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sw-mf-sub--single { margin: -1px 0 5px; }
+.sw-mf-feat {
+  display: flex; align-items: baseline; gap: 6px; margin-top: 10px; padding: 8px 10px; border-radius: 8px;
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pc-in-line) 90%, transparent);
+  font-size: 13px; line-height: 1.35; color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden;
+}
+.sw-mf-feat:hover .sw-mf-feat-name { text-decoration: underline; text-underline-offset: 3px; }
+.sw-mf-feat-label { flex: none; font-weight: 700; color: var(--mf-green); }
+.sw-mf-feat-label--low { color: var(--accent); }
+.sw-mf-feat-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.sw-mf-feat-side { flex: none; margin-left: auto; white-space: nowrap; }
+.sw-mf-feat-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sw-mf-feat .sw-qty { font-size: 12px; }
+.sw-mf-bar {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 1px dashed var(--pc-in-line);
+  background: color-mix(in srgb, var(--pc-in-bg) 82%, var(--mf-green));
+}
+.sw-mf-bar--single { grid-template-columns: 1fr; }
+.sw-mf-bar--single .sw-mf-photos { display: none; }
+.sw-mf-details[open] + .sw-mf-bar, .sw-mf-bar:has(+ .sw-mf-details[open]) { border-bottom: 1px dashed var(--pc-in-line); }
+.sw-mf .sw-mf-bar > button {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: auto; height: auto; min-height: 46px; padding: 0 8px; border: 0; border-radius: 0;
+  background: transparent; color: var(--mf-green); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.sw-mf .sw-mf-bar > button + button { border-left: 1px dashed var(--pc-in-line); }
+.sw-mf .sw-mf-bar > button:hover { background: color-mix(in srgb, var(--mf-green) 10%, transparent); color: var(--mf-green); }
+.sw-mf-photos svg { width: 18px; height: 18px; }
+.sw-mf-photos[hidden] { display: none; }
+.sw-mf-hide { display: none; }
+.sw-mf-toggle[aria-expanded="true"] .sw-mf-show { display: none; }
+.sw-mf-toggle[aria-expanded="true"] .sw-mf-hide { display: inline; }
+.sw-mf-details > summary.sw-mf-summary { display: none; }
+.sw-mf-details > .sw-mf-rows { padding: 8px 10px 10px; gap: 6px; }
+.sw-mf-rows > .pen-card { background: color-mix(in srgb, var(--paper) 50%, transparent); align-items: center; }
+.sw-mf-rows .pen-card-name { font-size: 13.5px; }
+.sw-mf-rows .pen-card-side .sw-tag { display: none; }
+
+/* Maker drawer filter & sort: one slim row inside the expanded list (makers with 8+ pens). */
+.sw-mf-filters {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 6px;
+  padding: 7px 10px 0; overflow: hidden;
+}
+.sw-mf-filters + .sw-mf-rows { padding-top: 7px; }
+.sw-mf-fpill {
+  position: relative; display: inline-flex; align-items: center; flex: none;
+  height: 34px; box-sizing: border-box;
+  border: 1px solid var(--pc-in-line); border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 62%, transparent);
+  color: var(--ink);
+}
+.sw-mf-fpill select {
+  appearance: none; -webkit-appearance: none;
+  height: 32px; max-width: 118px; margin: 0; padding: 0 22px 0 11px;
+  border: 0; border-radius: 999px; background: transparent; color: inherit;
+  font: inherit; font-size: 13px; font-weight: 650; line-height: 32px; cursor: pointer;
+}
+.sw-mf-fpill select:focus-visible { outline: 2px solid var(--mf-green); outline-offset: 1px; }
+.sw-mf-fpill::after {
+  content: ""; position: absolute; right: 10px; top: 50%; width: 6px; height: 6px;
+  border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+  transform: translateY(-70%) rotate(45deg); opacity: .7; pointer-events: none;
+}
+.sw-mf-fpill.is-on { background: var(--mf-green); border-color: var(--mf-green); color: var(--paper); }
+:root[data-mode="dark"] .sw-mf-fpill.is-on { color: #0f1a0d; }
+.sw-mf-fpill.is-on select { padding-right: 4px; }
+.sw-mf-fpill.is-on::after { display: none; }
+.sw-mf-fx {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; margin: 0 4px 0 0; padding: 0 0 1px;
+  border: 0; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent);
+  color: inherit; font: inherit; font-size: 15px; line-height: 1; cursor: pointer;
+}
+.sw-mf-fx[hidden], .sw-mf-fcount[hidden] { display: none; }
+.sw-mf-fcount {
+  margin-left: auto; flex: none; padding-right: 2px;
+  font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.sw-mf-rows > .pen-card[hidden] { display: none; }
+:root[data-family="terminal"] .sw-mf-fpill, :root[data-family="terminal"] .sw-mf-fpill select, :root[data-family="terminal"] .sw-mf-fx { border-radius: 0; }

@@ -4,11 +4,17 @@ import { realpathSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { loadAliases, resolveMaker } from './brand-match.mjs';
-import { gateRestocks, MapOnlyError } from './map-only.mjs';
+import { gateRestocks, MapOnlyError, loadPolicy } from './map-only.mjs';
+import { extractShopifyImage, extractSquarespaceImage, extractBigCommerceImage, extractDltImage, extractAckImage, extractMivaCategoryImages, buildPublicStockImages } from './stock-images.mjs';
 import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
 import { runCartPass, appendQtyHistory, HEARTBEAT_MS } from './cart-qty.mjs';
 import { loadSigner, signRequest } from '../push-worker/src/wba.mjs';
+import { updateSoldFastHistory } from './sold-fast-history.mjs';
 import { createRequire } from 'node:module';
+import { execFile } from 'node:child_process';
+import { mkdtemp, readFile as readFileFs, rm as rmFs } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 // Gift cards are never pens: one shared rule for every watch (maker-filter.js), also applied by the publish gate.
 const { isGiftCard } = createRequire(import.meta.url)('../maker-filter.js');
@@ -18,9 +24,11 @@ const __dirname = dirname(__filename);
 const REPO_ROOT = resolve(__dirname, '..');
 const DATA_DIR = resolve(REPO_ROOT, 'data');
 const RESTOCKS_FILE = resolve(DATA_DIR, 'restocks.json');
+const STOCK_IMAGES_FILE = resolve(DATA_DIR, 'stock-images.json');
 const STATE_FILE = resolve(DATA_DIR, 'restock-state.json');
 const HISTORY_FILE = resolve(DATA_DIR, 'qty-history.json');
 const ALIASES_FILE = resolve(DATA_DIR, 'retailer-brand-aliases.json');
+const SOLD_FAST_HISTORY_FILE = resolve(DATA_DIR, 'sold-fast-history.json');
 
 const DRY_RUN = process.argv.includes('--dry');
 
@@ -298,7 +306,7 @@ export function passesIncludeTypes(includeTypes, productType) {
 // availability = card button text ("Add to Cart" etc. = in stock, "Out of stock" etc. = out).
 // Supports watch.check.urls (array) or watch.check.url; dedupes by product id; any URL error fails the whole watch.
 // Pauses 750 ms between HTML requests.
-async function fetchEdcStyleItems(watch) {
+export async function fetchEdcStyleItems(watch) {
   const urls = Array.isArray(watch.check.urls) && watch.check.urls.length ? watch.check.urls : [watch.check.url];
   const limit = Number(watch.check.limit || 100);
   const items = [];
@@ -313,8 +321,11 @@ async function fetchEdcStyleItems(watch) {
       if (requests > 0) await sleep(750);
       requests++;
       const html = await fetchTextWithTimeout(pageUrl.toString());
-      const cards = html.match(/<li class="product"[\s\S]*?<\/li>/g) || [];
-      const openingTagCount = (html.match(/<li class="product"/g) || []).length;
+      // card_layout "h3": American Edge / Tactical Elements cards. Tactical Elements writes
+      // <li class="product "> (trailing space) and uses an h4 title; American Edge uses h3.
+      const h3Layout = watch.check?.card_layout === 'h3';
+      const cards = html.match(h3Layout ? /<li class="product[^"]*"[\s\S]*?<\/li>/g : /<li class="product"[\s\S]*?<\/li>/g) || [];
+      const openingTagCount = (html.match(h3Layout ? /<li class="product[^"]*"/g : /<li class="product"/g) || []).length;
       if (cards.length !== openingTagCount) throw new Error('Card count mismatch on ' + pageUrl);
       if (cards.length === 0) {
         if (/data-product-id="/.test(html)) throw new Error('Product markup but 0 cards parsed on ' + pageUrl);
@@ -328,7 +339,7 @@ async function fetchEdcStyleItems(watch) {
         if (seen.has(id)) continue;
         seen.add(id);
         newIds++;
-        const titleMatch = card.match(/<h4[^>]*class="[^"]*card-title[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i);
+        const titleMatch = card.match(h3Layout ? /<h[34][^>]*class="[^"]*card-title[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i : /<h4[^>]*class="[^"]*card-title[^"]*"[^>]*>\s*<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i);
         if (!titleMatch) throw new Error('Card without title link ' + id);
         const name = decodeEntities(titleMatch[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
         let url;
@@ -343,15 +354,27 @@ async function fetchEdcStyleItems(watch) {
         const priceMatch = card.match(/data-product-price-without-tax[^>]*>([^<]*)</i);
         const priceValue = priceMatch ? parseFloat(priceMatch[1].replace(/[^0-9.]/g, '')) : NaN;
         const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
-        const buttons = [...card.matchAll(/class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)]
+        // h3 layout: quick view can be a <button> (American Edge) and compare is a <div> (Tactical Elements),
+        // so stop each button at its own closing tag instead of the next </a>.
+        const buttonRe = h3Layout ? /class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/(?:a|button|div)>/gi : /class="[^"]*card-figcaption-button[^"]*"[^>]*>([\s\S]*?)<\/a>/gi;
+        const buttons = [...card.matchAll(buttonRe)]
           .map(m => decodeEntities(m[1].replace(/<[^>]+>/g, '').trim()))
           .filter(t => t && !/quick view/i.test(t));
         const buttonText = buttons.join(' ');
         let available;
         if (/add to cart|choose options|pre-?order/i.test(buttonText)) available = true;
         else if (/out of stock|sold out|unavailable|notify/i.test(buttonText)) available = false;
+        else if (h3Layout && !buttonText) {
+          // Tactical Elements sold-out cards show "Out of stock" text and no cart button.
+          const cardText = card.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ');
+          if (/out of stock|sold out/i.test(cardText)) available = false;
+          else throw new Error('Unrecognized card button "' + buttonText + '" for card ' + id);
+        }
         else throw new Error('Unrecognized card button "' + buttonText + '" for card ' + id);
-        items.push({ id, name, url, category: '', price, available, brand: '' });
+        const brandMatch = h3Layout ? card.match(/data-test-info-type="brandName"[^>]*>([^<]*)</) : null;
+        const brand = brandMatch ? decodeEntities(brandMatch[1]).trim() : '';
+        const image = extractBigCommerceImage(card, baseUrl);
+        items.push({ id, name, url, category: '', price, available, brand, image });
       }
       if (newIds === 0 || cards.length < limit) break;
       if (page === 15) throw new Error('Pagination exceeded 15 pages on ' + rawUrl);
@@ -396,7 +419,8 @@ async function fetchDltPensItems(watch) {
     const price = amount > 0 ? { amount, currency: 'USD' } : null;
     const available = p.in_stock === true;
     const brand = String(p.brand || '').trim();
-    items.push({ id, name, url, category: '', price, available, brand });
+    const image = extractDltImage(p);
+    items.push({ id, name, url, category: '', price, available, brand, image });
   }
   return items;
 }
@@ -463,7 +487,8 @@ async function fetchEknivesStyleItems(watch) {
             throw new Error('Unrecognized card button "' + buttonText + '" for card ' + id);
           }
         }
-        items.push({ id, name, url, category: '', price, available, brand });
+        const image = extractBigCommerceImage(card, baseUrl);
+        items.push({ id, name, url, category: '', price, available, brand, image });
       }
       if (newIds === 0 || cards.length < limit) break;
       if (page === 15) throw new Error('Pagination exceeded 15 pages on ' + rawUrl);
@@ -535,6 +560,7 @@ export async function fetchMivaCategoryItems(watch) {
   const maxProducts = Number(watch.check.max_products) > 0 ? Number(watch.check.max_products) : 12;
   const ex = (watch.exclude || []).map((s) => String(s).toLowerCase());
   const html = await fetchTextWithTimeout(catUrl);
+  const tileImages = extractMivaCategoryImages(html, catUrl);
   const tiles = parseMivaCategory(html, catUrl)
     .filter((t) => !isGiftCard(t.title) && !ex.some((s) => t.title.toLowerCase().includes(s)));
   if (tiles.length > maxProducts) {
@@ -554,7 +580,142 @@ export async function fetchMivaCategoryItems(watch) {
       price: tile.price == null ? null : { amount: tile.price, currency: 'USD' },
       available: state.available,
       brand: tile.brand,
+      image: tileImages.get(tile.url) || null,
     });
+  }
+  return items;
+}
+
+// Magento category markup (GP Knives): <li class="item product product-item product-item-info"> cards.
+// Each card shows "In Stock" or "Out of Stock"; out-of-stock cards show no price.
+const MAGENTO_CARD_RE = /<li class="item product product-item product-item-info"/g;
+
+export function parseMagentoToolbar(html) {
+  const m = /<p class="toolbar-amount"[^>]*>[\s\S]*?<span class="toolbar-number">([\d,]+)<\/span>\s*-\s*<span class="toolbar-number">([\d,]+)<\/span>\s*of\s*<span class="toolbar-number">([\d,]+)<\/span>/i.exec(html);
+  if (!m) return null;
+  const n = (s) => parseInt(s.replace(/,/g, ''), 10);
+  return { from: n(m[1]), to: n(m[2]), total: n(m[3]) };
+}
+
+export function parseMagentoCategory(html, baseUrl) {
+  const base = new URL(baseUrl);
+  const starts = [];
+  for (const m of html.matchAll(MAGENTO_CARD_RE)) starts.push(m.index);
+  const items = [];
+  for (let i = 0; i < starts.length; i++) {
+    let card = html.slice(starts[i], i + 1 < starts.length ? starts[i + 1] : undefined);
+    const end = card.indexOf('</li>');
+    if (end >= 0) card = card.slice(0, end);
+    const idM = /product-image-container-(\d+)/.exec(card) || /data-product-id="(\d+)"/.exec(card);
+    if (!idM) throw new Error('Magento card without product id on ' + baseUrl);
+    const id = idM[1];
+    const titleM = /<strong class="product name product-item-name">[\s\S]*?<a class="product-item-link"\s*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/i.exec(card);
+    if (!titleM) throw new Error('Magento card without title link ' + id);
+    const name = decodeEntities(titleM[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+    let url;
+    try {
+      const resolved = new URL(decodeEntities(titleM[1]), base);
+      resolved.search = '';
+      resolved.hash = '';
+      url = resolved.toString();
+      if (resolved.host !== base.host) continue;
+    } catch {
+      throw new Error('Bad product URL for Magento card ' + id);
+    }
+    const statusM = /class="product stock-status ([^"]*)"/i.exec(card);
+    const status = statusM ? statusM[1].trim().toLowerCase() : '';
+    let available;
+    if (status === 'in-stock') available = true;
+    else if (status === 'out-of-stock') available = false;
+    else throw new Error('Unrecognized stock status for card ' + id);
+    const priceM = /data-price-amount="([\d.,]+)"\s*data-price-type="finalPrice"/i.exec(card);
+    const priceValue = priceM ? parseFloat(priceM[1].replace(/,/g, '')) : NaN;
+    const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
+    items.push({ id, name, url, category: '', price, available, brand: '' });
+  }
+  return { items, toolbar: parseMagentoToolbar(html) };
+}
+
+// Opt-in watch.check.fetch_via "curl": read HTML with the curl binary instead of fetch.
+// GP Knives' Cloudflare returns a 403 challenge page to Node's fetch but serves curl normally.
+// execFile passes the URL as one argument (no shell). Any failure throws, so the watch is
+// reported as an error and its saved stock is left unchanged.
+export function curlHtmlResult(stdout) {
+  const text = String(stdout ?? '');
+  const nl = text.lastIndexOf('\n');
+  const status = nl >= 0 ? text.slice(nl + 1).trim() : '';
+  if (!/^\d{3}$/.test(status)) throw new Error('curl returned no HTTP status');
+  return { status: Number(status), body: text.slice(0, nl) };
+}
+
+export function assertCurlPageOk(status, body, url, headers = '') {
+  if (/<title>\s*Just a moment\.\.\./i.test(body) || /^cf-mitigated:/im.test(headers)) {
+    throw new Error('Cloudflare challenge page (HTTP ' + status + ') for ' + url);
+  }
+  if (status !== 200) throw new Error('HTTP ' + status + ' for ' + url);
+  return body;
+}
+
+async function fetchTextWithCurl(url) {
+  const target = String(url);
+  if (!/^https?:\/\//i.test(target)) throw new Error('Refusing non-http URL for curl: ' + target);
+  // Response headers go to a temp file so the cf-mitigated header can be checked.
+  const dir = await mkdtemp(join(tmpdir(), 'sw-curl-'));
+  const headerFile = join(dir, 'headers');
+  const args = ['-sS', '-L', '--max-time', String(Math.ceil(FETCH_TIMEOUT / 1000)),
+    '-A', BC_USER_AGENT, '-H', 'Accept: text/html,application/xhtml+xml',
+    '-D', headerFile, '-w', '\n%{http_code}', '--', target];
+  try {
+    const stdout = await new Promise((resolvePromise, reject) => {
+      execFile('curl', args, { maxBuffer: 32 * 1024 * 1024, timeout: FETCH_TIMEOUT + 5000, encoding: 'utf8' }, (err, out, stderr) => {
+        if (err) reject(new Error('curl failed for ' + target + ': ' + (String(stderr || err.message).trim() || 'exit ' + err.code)));
+        else resolvePromise(out);
+      });
+    });
+    const headers = await readFileFs(headerFile, 'utf8').catch(() => '');
+    const { status, body } = curlHtmlResult(stdout);
+    return assertCurlPageOk(status, body, target, headers);
+  } finally {
+    await rmFs(dir, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
+function fetchHtmlForWatch(watch, url) {
+  return watch.check?.fetch_via === 'curl' ? fetchTextWithCurl(url) : fetchTextWithTimeout(url);
+}
+
+export async function fetchMagentoCategoryItems(watch) {
+  const baseUrl = new URL(watch.check.url);
+  const delay = bcPageDelayMs(watch) || 750;
+  const items = [];
+  const seen = new Set();
+  let total = null;
+  let firstPageCount = 0;
+  for (let page = 1; page <= 20; page++) {
+    const pageUrl = new URL(baseUrl);
+    if (page > 1) pageUrl.searchParams.set('p', String(page));
+    if (page > 1) await sleep(delay);
+    const html = await fetchHtmlForWatch(watch, pageUrl.toString());
+    const parsed = parseMagentoCategory(html, pageUrl.toString());
+    if (parsed.toolbar && total === null) total = parsed.toolbar.total;
+    if (page === 1) firstPageCount = parsed.items.length;
+    if (parsed.items.length === 0) {
+      if (page === 1) throw new Error('No Magento product cards on ' + pageUrl);
+      break;
+    }
+    let newIds = 0;
+    for (const item of parsed.items) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      newIds++;
+      items.push(item);
+    }
+    if (parsed.toolbar && parsed.toolbar.to >= parsed.toolbar.total) break;
+    if (newIds === 0 || parsed.items.length < firstPageCount) break;
+    if (page === 20) throw new Error('Pagination exceeded 20 pages on ' + baseUrl);
+  }
+  if (total !== null && items.length < total) {
+    throw new Error('Incomplete listing: expected ' + total + ' items, got ' + items.length);
   }
   return items;
 }
@@ -617,11 +778,12 @@ async function main() {
   const inStockNow = {};
   let totalChecked = 0;
   const qtyJobs = [];
+  const freshImages = new Map();
 
   for (const watch of watches) {
     const watchId = watch.id;
     const method = watch.check?.method;
-    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json' && method !== 'ack-search-html' && method !== 'miva-category-html') {
+    if (method !== 'squarespace-collection-json' && method !== 'shopify-product-js' && method !== 'shopify-collection' && method !== 'bigcommerce-category' && method !== 'dlt-pens-json' && method !== 'ack-search-html' && method !== 'miva-category-html' && method !== 'magento-category-html') {
       continue;
     }
     totalChecked++;
@@ -742,7 +904,8 @@ async function main() {
           const priceValue = priceMatch ? parseFloat(priceMatch[1].replace(/,/g, '')) : NaN;
           const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
           const available = /Buy Now/i.test(card);
-          items.push({ id, name, url, category: '', price, available, brand });
+          const image = extractAckImage(card);
+          items.push({ id, name, url, category: '', price, available, brand, image });
         }
         if (items.length >= (totalExpected || Infinity)) break;
       }
@@ -794,6 +957,17 @@ async function main() {
     } else if (method === 'miva-category-html') {
       try {
         items = await fetchMivaCategoryItems(watch);
+      } catch (e) {
+        errors.push({ watch: watchId, message: e.message });
+        continue;
+      }
+      if (items.length === 0 && watch.check?.allow_empty !== true) {
+        errors.push({ watch: watchId, message: 'Empty or invalid products array' });
+        continue;
+      }
+    } else if (method === 'magento-category-html') {
+      try {
+        items = await fetchMagentoCategoryItems(watch);
       } catch (e) {
         errors.push({ watch: watchId, message: e.message });
         continue;
@@ -915,7 +1089,8 @@ async function main() {
             break;
           }
 
-          allProducts.push({ id, name, url, category, price, available, brand });
+          const image = extractBigCommerceImage(card, baseUrl);
+          allProducts.push({ id, name, url, category, price, available, brand, image });
         }
         if (fetchError) break;
         if (newIdsOnPage === 0) break;
@@ -944,6 +1119,7 @@ async function main() {
       const sqItems = [];
       const sqSeen = new Set();
       let sqError = null;
+      let productJsMeta = null; // shopify-product-js: product title/url/id live on the product, not on its variants
       for (const sqUrl of sqUrls) {
         try {
           json = await fetchWithTimeout(sqUrl);
@@ -953,6 +1129,9 @@ async function main() {
         }
         const part = method === 'shopify-product-js' ? json?.variants : json?.items;
         if (!Array.isArray(part)) { sqError = new Error('Empty or invalid items array'); break; }
+        if (method === 'shopify-product-js' && !productJsMeta && json && typeof json === 'object') {
+          productJsMeta = { title: json.title, url: json.url, id: json.id, product_type: json.product_type, published_at: json.published_at, created_at: json.created_at, vendor: json.vendor, tags: json.tags, featured_image: json.featured_image, images: json.images };
+        }
         for (const it of part) {
           const k = String(it.id);
           if (!sqSeen.has(k)) { sqSeen.add(k); sqItems.push(it); }
@@ -962,7 +1141,8 @@ async function main() {
         errors.push({ watch: watchId, message: sqError.message });
         continue;
       }
-      json = { items: sqItems, variants: sqItems };
+      // Keep the product-level fields (title, url, id, ...): without them every variant was named "undefined - <variant>".
+      json = { ...(productJsMeta || {}), items: sqItems, variants: sqItems };
       items = method === 'shopify-product-js' ? json?.variants : json?.items;
       if (!Array.isArray(items) || items.length === 0) {
         errors.push({ watch: watchId, message: 'Empty or invalid items array' });
@@ -1047,6 +1227,8 @@ async function main() {
           const productRecord = { name, url, available, price, product: productTitle, product_url: url, listed_at: listedAt, ...(titleIsPreorder(name) ? { preorder: true } : {}) };
           if (watch.collapse_variants === true) productRecord._pid = String(product.id ?? handle);
           if (watch.retailer && brand) productRecord.brand = brand;
+          const img = extractShopifyImage(product, variant);
+          if (img && !freshImages.has(url)) freshImages.set(url, img);
           products[productId] = productRecord;
           if (watch.shopify_qty === true && handle) shopifyHandles.set(productId, handle);
           if (available) inStockCount++;
@@ -1075,10 +1257,15 @@ async function main() {
         const productRecord = { name, url, available, price, product: json.title, product_url: `${base}${json.url || ''}`, listed_at: listedAt, ...(titleIsPreorder(name) ? { preorder: true } : {}) };
         if (watch.collapse_variants === true) productRecord._pid = String(json.id);
         if (watch.retailer && brand) productRecord.brand = brand;
+        const img = extractShopifyImage(json, v);
+        if (img) {
+          if (!freshImages.has(url)) freshImages.set(url, img);
+          if (!freshImages.has(productRecord.product_url)) freshImages.set(productRecord.product_url, img);
+        }
         products[productId] = productRecord;
         if (available) inStockCount++;
       }
-    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json' || method === 'ack-search-html' || method === 'miva-category-html') {
+    } else if (method === 'bigcommerce-category' || method === 'dlt-pens-json' || method === 'ack-search-html' || method === 'miva-category-html' || method === 'magento-category-html') {
       // BigCommerce category: items are {id,name,url,category,price,available,brand}
       for (const item of items) {
         const productId = String(item.id);
@@ -1094,6 +1281,7 @@ async function main() {
         const price = item.price;
         const productRecord = { name, url, available, price, product: name, product_url: url, listed_at: null, ...(titleIsPreorder(name) ? { preorder: true } : {}) };
         if (watch.retailer && item.brand) productRecord.brand = item.brand;
+        if (item.image && !freshImages.has(url)) freshImages.set(url, item.image);
         products[productId] = productRecord;
         if (available) inStockCount++;
       }
@@ -1127,6 +1315,8 @@ async function main() {
             productRecord.qty_variants = nvar;
           }
         }
+        const img = extractSquarespaceImage(item);
+        if (img && !freshImages.has(url)) freshImages.set(url, img);
         products[productId] = productRecord;
         if (available) inStockCount++;
       }
@@ -1179,9 +1369,19 @@ async function main() {
     inStockNow[watchId] = inStockCount;
 
     // known_makers_only: drop products that don't resolve to a mapped maker (retailer watches only)
+    // keep_collabs: also keep collaborations the publish gate attributes to an on-map maker
+    // (e.g. "Heretic Knives Maverick Customs Scribe ..." -> Maverick Customs, "Borka Blades x Ti2 Design ..." -> Ti2 Design).
+    let collabPolicy = null;
+    if (watch.retailer && watch.known_makers_only === true && watch.keep_collabs === true) {
+      try { collabPolicy = await loadPolicy(); } catch { collabPolicy = null; }
+    }
     if (watch.retailer && watch.known_makers_only === true) {
       for (const [pid, p] of Object.entries(products)) {
         const mf = makerFields(aliases, p, null, watch);
+        if (!mf.maker && collabPolicy) {
+          const r = collabPolicy.resolve({ ...p, maker: null }, watch);
+          if (r && r.status === 'on' && r.collab) mf.maker = r.slug;
+        }
         if (!mf.maker) {
           excludedIds.add(pid);
           if (p.available === true) inStockCount = Math.max(0, inStockCount - 1);
@@ -1692,6 +1892,7 @@ async function main() {
   const hasNewEvents = newRestocks.length > 0 || newSoldOuts.length > 0;
   const shouldWriteRestocks = hasNewEvents || stockNowChanged || trackingSinceChanged;
   
+  let publicData = null;
   if (shouldWriteRestocks) {
     // Prune events older than RETENTION_DAYS
     const cutoff = new Date();
@@ -1706,7 +1907,6 @@ async function main() {
     // Public data: only pens whose maker is on the Maker Map (makers.json), via the single publish gate.
     // Fails closed: if the policy can't load, nothing is written, the state saved above is put back, and
     // the run exits with an error, so the next run detects the same restock events again.
-    let publicData;
     try {
       publicData = await gateRestocks({
         updated: updatedDate,
@@ -1723,7 +1923,35 @@ async function main() {
       console.error('Map-only gate failed, public data/restocks.json not written: ' + (e && e.message));
       process.exit(1);
     }
-    await writeJSON(RESTOCKS_FILE, publicData);
+    if (!DRY_RUN) await writeJSON(RESTOCKS_FILE, publicData);
+  }
+
+  // Sold-fast history: persist sold-fast items derived from qty history and public restocks.
+  if (!DRY_RUN) {
+    try {
+      const history = await readJSON(HISTORY_FILE, {});
+      const restocksData = publicData || previousRestocksData;
+      const previousSoldFast = await readJSON(SOLD_FAST_HISTORY_FILE, []);
+      const nowMs = Date.now();
+      const result = updateSoldFastHistory({ history, restocks: restocksData, previous: previousSoldFast, nowMs });
+      if (result.updated) {
+        await writeFile(SOLD_FAST_HISTORY_FILE, JSON.stringify(result.items) + '\n');
+      }
+    } catch (e) {
+      console.error('sold fast history failed: ' + e.message);
+    }
+  }
+
+  // Build and write public data/stock-images.json strictly from gated public data (map-only).
+  try {
+    const gatedForImages = publicData || await gateRestocks(previousRestocksData);
+    const existingStockImages = await readJSON(STOCK_IMAGES_FILE, { updated: todayISO(), images: {} });
+    const nextStockImages = buildPublicStockImages(gatedForImages, existingStockImages.images || {}, freshImages, todayISO());
+    if (JSON.stringify(nextStockImages.images) !== JSON.stringify(existingStockImages.images || {})) {
+      if (!DRY_RUN) await writeJSON(STOCK_IMAGES_FILE, nextStockImages);
+    }
+  } catch (e) {
+    console.error('Stock images update skipped (map-only gate): ' + (e && e.message));
   }
 
   if (matchStats.total > 0) {

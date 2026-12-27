@@ -22,6 +22,7 @@ const COLLAPSE_IDS = [
   'big-idea-design',
   'nottingham-tactical',
   'schon-dsgn',
+  'lone-star-knife',
 ];
 
 const EXPECTED_CURRENCY = {
