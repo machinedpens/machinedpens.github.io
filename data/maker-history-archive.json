@@ -16135,6 +16135,20 @@
     "amount": 89,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-focusworks-sideswipe-51821165248644-20261227T060036",
+   "type": "restock",
+   "maker_slug": "focusworks",
+   "watch_id": "focusworks-sideswipe",
+   "product_name": "Sideswipe Gen 2 EDC Pen Shadowskin – #73/Energel",
+   "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
+   "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
+   "detected_at": "2026-12-27T06:00:36.554Z",
+   "price": {
+    "amount": 353,
+    "currency": "USD"
+   }
   }
  ]
 }

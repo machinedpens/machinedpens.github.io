@@ -2051,8 +2051,8 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-27T03:03:13.731Z",
-      "in_stock": 27,
+      "changed_at": "2026-12-27T06:03:07.857Z",
+      "in_stock": 28,
       "total": 580,
       "items": [
         {
@@ -2274,6 +2274,16 @@
           },
           "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
           "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
+        },
+        {
+          "name": "Sideswipe Gen 2 EDC Pen Shadowskin – #73/Energel",
+          "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
+          "price": {
+            "amount": 353,
+            "currency": "USD"
+          },
+          "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
+          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin"
         },
         {
           "name": "Sideswipe Tips – Titanium / Satin / Energel",
@@ -14965,7 +14975,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-27T05:48:14.103Z",
+      "changed_at": "2026-12-27T06:03:07.857Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15852,7 +15862,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-27T05:48:14.103Z",
+      "changed_at": "2026-12-27T06:03:07.857Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16607,7 +16617,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-27T05:48:14.103Z",
+      "changed_at": "2026-12-27T06:03:07.857Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17557,7 +17567,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-27T05:48:14.103Z",
+      "changed_at": "2026-12-27T06:03:07.857Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20584,7 +20594,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-27T05:48:14.103Z",
+      "changed_at": "2026-12-27T06:03:07.857Z",
       "in_stock": 143,
       "total": 176,
       "items": [
@@ -23228,7 +23238,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-27T05:48:14.103Z",
+      "changed_at": "2026-12-27T06:03:07.857Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24444,7 +24454,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-27T05:48:14.103Z",
+      "changed_at": "2026-12-27T06:03:07.857Z",
       "in_stock": 60,
       "total": 270,
       "items": [
@@ -25454,7 +25464,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-27T05:48:14.103Z",
+      "changed_at": "2026-12-27T06:03:07.857Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26487,6 +26497,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-focusworks-sideswipe-51821165248644-20261227T060036",
+      "type": "restock",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Gen 2 EDC Pen Shadowskin – #73/Energel",
+      "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
+      "detected_at": "2026-12-27T06:00:36.554Z",
+      "price": {
+        "amount": 353,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Gen 2 EDC Pen Shadowskin"
+    },
     {
       "id": "soldout-urbanedc-45065192996957-20261227T044730",
       "type": "sold_out",
@@ -35940,22 +35965,6 @@
       },
       "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
       "product": "Blue Bolt Pen"
-    },
-    {
-      "id": "soldout-eknives-33789-20261213T060125",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": "blackside-customs",
-      "watch_id": "eknives",
-      "product_name": "Blackside Customs Click Tank Pen Brass Body Titanium Clip",
-      "product_url": "https://eknives.com/blackside-customs-click-tank-pen-brass-body-titanium-clip/",
-      "detected_at": "2026-12-13T06:01:25.332Z",
-      "price": {
-        "amount": 280,
-        "currency": "USD"
-      },
-      "source_url": "https://eknives.com/gear/pens/",
-      "product": "Blackside Customs Click Tank Pen Brass Body Titanium Clip"
     }
   ]
 }
