@@ -17208,6 +17208,22 @@
     "amount": 105,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-modern-fuel-56407045701923-20261227T223032",
+   "type": "sold_out",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "Money Clip – Titanium",
+   "product": "Money Clip",
+   "product_url": "https://modernfuel.com/products/money-clip",
+   "detected_at": "2026-12-27T22:30:32.910Z",
+   "price": {
+    "amount": 69,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-26T20:45:26.634Z",
+   "sold_out_in_ms": 92706276
   }
  ]
 }
