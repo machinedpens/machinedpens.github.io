@@ -9,7 +9,9 @@ import { TIER_NAMES } from "./tiers.js";
 
 export const PSRC_LIST_KEY = "psrc:list";
 const SLUG_RE = /^[a-z0-9-]{1,60}$/;
-const FORMATS = ["item-grid", "shopify", "json-search"];
+const FORMATS = ["item-grid", "shopify", "json-search", "json-api-search"];
+// Formats that poll one search per maker-map term and merge results across batches.
+const isSearchFormat = (f) => f === "json-search" || f === "json-api-search";
 const MIN_INTERVAL = 120;
 const MAX_REFUSALS = 3;
 const MAX_ITEMS = 200;
@@ -46,7 +48,8 @@ export function validateSources(input) {
 }
 
 // Optional generic fields. Search sources (format "json-search") poll a search URL template
-// once per maker-map term; matchMakers keeps only listings whose title names an on-map maker.
+// once per maker-map term; JSON API search sources (format "json-api-search") POST a JSON body
+// template to an API endpoint once per term instead. matchMakers keeps only listings whose title names an on-map maker.
 const MAP_BASE = "https://machinedpens.github.io";
 const DEFAULT_ITEMS_PATH = "props.initialState.searchState.search.result.items";
 
@@ -67,19 +70,62 @@ function clampInt(v, lo, hi, dflt) {
   return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : dflt;
 }
 
+// Plain JSON value (objects, arrays, strings, numbers, booleans, null) within size limits.
+function jsonValue(v, depth = 0) {
+  if (depth > 8) return false;
+  if (v === null || typeof v === "boolean") return true;
+  if (typeof v === "number") return Number.isFinite(v);
+  if (typeof v === "string") return v.length <= 400;
+  if (Array.isArray(v)) return v.length <= 50 && v.every((x) => jsonValue(x, depth + 1));
+  if (typeof v === "object") { const ks = Object.keys(v); return ks.length <= 80 && ks.every((k) => k.length <= 80 && jsonValue(v[k], depth + 1)); }
+  return false;
+}
+function hasToken(v, token) {
+  if (typeof v === "string") return v.includes(token);
+  if (Array.isArray(v)) return v.some((x) => hasToken(x, token));
+  if (v && typeof v === "object") return Object.values(v).some((x) => hasToken(x, token));
+  return false;
+}
+const HEADER_NAME_RE = /^[A-Za-z0-9!#$%&'*+.^_`|~-]{1,60}$/;
+const BLOCKED_HEADERS = new Set(["host", "content-length", "connection", "cookie", "authorization", "dpop", "transfer-encoding"]);
+function headerMap(v) {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+  const out = {};
+  for (const [k, val] of Object.entries(v).slice(0, 20)) {
+    if (!HEADER_NAME_RE.test(k) || BLOCKED_HEADERS.has(k.toLowerCase())) continue;
+    if (typeof val !== "string" || val.length > 300 || /[\r\n]/.test(val)) continue;
+    out[k] = val;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 function optionalFields(s, format) {
   const f = {};
   if (s.matchMakers === true) f.matchMakers = true;
   if (s.anywhere === false) f.anywhere = false;
-  if (format !== "json-search") return { fields: f };
-  const qt = httpsTemplate(s.queryTemplate || s.feed, "{query}");
-  if (!qt) return { error: "json-search needs an https queryTemplate containing {query}" };
-  f.queryTemplate = qt;
+  if (!isSearchFormat(format)) return { fields: f };
+  if (format === "json-api-search") {
+    let api = null;
+    try { const u = new URL(String(s.apiUrl || "")); if (u.protocol === "https:" && u.href.length <= 400) api = u.href; } catch {}
+    if (!api) return { error: "json-api-search needs an https apiUrl" };
+    const bt = s.bodyTemplate;
+    if (!bt || typeof bt !== "object" || Array.isArray(bt) || !jsonValue(bt) || JSON.stringify(bt).length > 8000) return { error: "json-api-search needs a plain JSON object bodyTemplate" };
+    if (!hasToken(bt, "{query}")) return { error: "json-api-search bodyTemplate must contain {query}" };
+    f.apiUrl = api;
+    f.bodyTemplate = bt;
+    const h = headerMap(s.headers);
+    if (h) f.headers = h;
+    if (s.dpop === true) f.dpop = true;
+  } else {
+    const qt = httpsTemplate(s.queryTemplate || s.feed, "{query}");
+    if (!qt) return { error: "json-search needs an https queryTemplate containing {query}" };
+    f.queryTemplate = qt;
+  }
   const q = strList(s.queries, 150, 60);
   if (q) f.queries = q;
   f.batch = clampInt(s.batch, 1, 20, 5);
   f.delayMs = clampInt(s.delayMs, 1000, 15000, 3000);
-  f.itemsPath = dotPath(s.itemsPath) || DEFAULT_ITEMS_PATH;
+  f.itemsPath = dotPath(s.itemsPath) || (format === "json-api-search" ? "items" : DEFAULT_ITEMS_PATH);
   if (s.fields && typeof s.fields === "object") {
     const fields = {};
     for (const k of ["id", "title", "price", "image", "status", "url"]) { const d = dotPath(s.fields[k]); if (d) fields[k] = d; }
@@ -168,7 +214,10 @@ export function titleNamesMaker(title, map) {
 
 function searchPaths(src) {
   const paths = [];
-  try { const u = new URL(String(src.queryTemplate || "").replace("{query}", "x")); paths.push(u.pathname + u.search); } catch {}
+  try {
+    const u = src.format === "json-api-search" ? new URL(String(src.apiUrl || "")) : new URL(String(src.queryTemplate || "").replace("{query}", "x"));
+    paths.push(u.pathname + u.search);
+  } catch {}
   return paths.length ? paths : [src.feed];
 }
 
@@ -215,15 +264,17 @@ export async function dueSources(env, now) {
     if (!s.enabled) continue;
     const st = await readState(env, s.slug);
     if (st.disabled || now < st.pauseUntil || now - st.lastCheck < s.interval - 15) continue;
-    const row = { slug: s.slug, feed: s.feed, format: s.format, robotsUrl: new URL("/robots.txt", s.feed).href, robots: now - st.robots.checked >= 86400 };
-    if (s.format === "json-search") {
+    const row = { slug: s.slug, feed: s.feed, format: s.format, robotsUrl: new URL("/robots.txt", s.format === "json-api-search" && s.apiUrl ? s.apiUrl : s.feed).href, robots: now - st.robots.checked >= 86400 };
+    if (isSearchFormat(s.format)) {
       let queries = Array.isArray(s.queries) ? s.queries : null;
       if (!queries) { const map = await loadMakerMap(now); queries = map ? map.terms : []; }
       Object.assign(row, {
-        queryTemplate: s.queryTemplate, queries, cursor: Number.isInteger(st.cursor) ? st.cursor : 0,
+        queries, cursor: Number.isInteger(st.cursor) ? st.cursor : 0,
         batch: s.batch, delayMs: s.delayMs, itemsPath: s.itemsPath, fields: s.fields || null, idFrom: s.idFrom || null,
         soldValues: s.soldValues || null, availableValues: s.availableValues || null, itemUrlTemplate: s.itemUrlTemplate || null, currency: s.currency || "",
       });
+      if (s.format === "json-api-search") Object.assign(row, { apiUrl: s.apiUrl, bodyTemplate: s.bodyTemplate, headers: s.headers || null, dpop: s.dpop === true });
+      else row.queryTemplate = s.queryTemplate;
     }
     out.push(row);
   }
@@ -256,7 +307,7 @@ export async function ingestPrivate(env, body, now, deps = {}) {
   st.lastCheck = now;
   if (typeof body.robots === "string") {
     const parsed = parseRobots(body.robots, FAST_USER_AGENT);
-    st.robots = { checked: now, ok: src.format === "json-search" ? searchPaths(src).every((p) => robotsAllows(parsed, p)) : robotsAllows(parsed, src.feed) };
+    st.robots = { checked: now, ok: isSearchFormat(src.format) ? searchPaths(src).every((p) => robotsAllows(parsed, p)) : robotsAllows(parsed, src.feed) };
     if (!st.robots.ok) {
       st.disabled = true;
       st.events.push({ t: now, kind: "robots_disallow" });
@@ -283,7 +334,7 @@ export async function ingestPrivate(env, body, now, deps = {}) {
   }
   st.refusals = 0;
   st.lastOk = now;
-  const search = src.format === "json-search";
+  const search = isSearchFormat(src.format);
   let items = cleanItems(body.items, search ? 400 : MAX_ITEMS);
   if (src.matchMakers) {
     const map = await loadMakerMap(now);
