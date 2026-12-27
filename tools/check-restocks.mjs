@@ -9,6 +9,7 @@ import { extractShopifyImage, extractSquarespaceImage, extractBigCommerceImage, 
 import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
 import { runCartPass, appendQtyHistory, HEARTBEAT_MS } from './cart-qty.mjs';
 import { loadSigner, signRequest } from '../push-worker/src/wba.mjs';
+import { updateSoldFastHistory } from './sold-fast-history.mjs';
 import { createRequire } from 'node:module';
 import { execFile } from 'node:child_process';
 import { mkdtemp, readFile as readFileFs, rm as rmFs } from 'node:fs/promises';
@@ -27,6 +28,7 @@ const STOCK_IMAGES_FILE = resolve(DATA_DIR, 'stock-images.json');
 const STATE_FILE = resolve(DATA_DIR, 'restock-state.json');
 const HISTORY_FILE = resolve(DATA_DIR, 'qty-history.json');
 const ALIASES_FILE = resolve(DATA_DIR, 'retailer-brand-aliases.json');
+const SOLD_FAST_HISTORY_FILE = resolve(DATA_DIR, 'sold-fast-history.json');
 
 const DRY_RUN = process.argv.includes('--dry');
 
@@ -1922,6 +1924,22 @@ async function main() {
       process.exit(1);
     }
     if (!DRY_RUN) await writeJSON(RESTOCKS_FILE, publicData);
+  }
+
+  // Sold-fast history: persist sold-fast items derived from qty history and public restocks.
+  if (!DRY_RUN) {
+    try {
+      const history = await readJSON(HISTORY_FILE, {});
+      const restocksData = publicData || previousRestocksData;
+      const previousSoldFast = await readJSON(SOLD_FAST_HISTORY_FILE, []);
+      const nowMs = Date.now();
+      const result = updateSoldFastHistory({ history, restocks: restocksData, previous: previousSoldFast, nowMs });
+      if (result.updated) {
+        await writeFile(SOLD_FAST_HISTORY_FILE, JSON.stringify(result.items) + '\n');
+      }
+    } catch (e) {
+      console.error('sold fast history failed: ' + e.message);
+    }
   }
 
   // Build and write public data/stock-images.json strictly from gated public data (map-only).

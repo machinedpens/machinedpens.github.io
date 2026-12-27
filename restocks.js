@@ -24,6 +24,8 @@
   var sellingFast = {};
   var sellingFastOrder = [];
   var sellingFastCards = [];
+  var soldFastHistory = null;
+  var soldFastHistoryCards = [];
   var makerFilter = null;
 
   function loadQtyHistory() {
@@ -41,6 +43,24 @@
       .catch(function () {
         qtyHistory = {};
         return qtyHistory;
+      });
+  }
+
+  function loadSoldFastHistory() {
+    if (soldFastHistory !== null) return Promise.resolve(soldFastHistory);
+    return fetch('/data/sold-fast-history.json', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        soldFastHistory = Array.isArray(data) ? data : [];
+        if (loaded) render();
+        return soldFastHistory;
+      })
+      .catch(function () {
+        soldFastHistory = [];
+        return soldFastHistory;
       });
   }
 
@@ -231,6 +251,170 @@
   }
 
   function sellingFastKey(watchId, product) { return watchId + '\n' + product; }
+
+  function sfhIsProductInStock(stockNow, watchId, key) {
+    var snap = stockNow && stockNow[watchId];
+    if (!snap) return false;
+    if (snap.hide_qty === true) return false;
+    var items = Array.isArray(snap.items) ? snap.items : [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if ((it.product || it.name) === key && it.qty !== 0) return true;
+    }
+    return false;
+  }
+
+  // Pure: compute sold-fast candidates from qty-history + restocks data (same rules as Part A).
+  function soldFastHistoryFromData(history, restocks, nowMs) {
+    var watchList = restocks.watch || [];
+    var watchById = {};
+    for (var i = 0; i < watchList.length; i++) watchById[watchList[i].id] = watchList[i];
+    var stockNow = restocks.stock_now || {};
+
+    var candidates = [];
+    for (var watchId in history) {
+      if (!Object.prototype.hasOwnProperty.call(history, watchId)) continue;
+      if (!stockNow[watchId]) continue;
+      if (!watchById[watchId]) continue;
+      var snap = stockNow[watchId];
+      if (snap.hide_qty === true) continue;
+
+      var byProduct = history[watchId];
+      for (var key in byProduct) {
+        if (!Object.prototype.hasOwnProperty.call(byProduct, key)) continue;
+        var points = byProduct[key];
+        if (!Array.isArray(points) || points.length < 2) continue;
+        if (sfhIsProductInStock(stockNow, watchId, key)) continue;
+
+        var lastPoint = points[points.length - 1];
+        var lastPointTimeMs = lastPoint[0] * 60000;
+
+        var soldAtMs = lastPointTimeMs;
+        var soldEvent = null;
+        var events = restocks.restocks || [];
+        for (var e = 0; e < events.length; e++) {
+          var ev = events[e];
+          if (ev.type !== 'sold_out') continue;
+          if (ev.watch_id !== watchId) continue;
+          if (ev.product !== key && ev.product_name !== key) continue;
+          var t = Date.parse(ev.detected_at);
+          if (isNaN(t)) continue;
+          if (t < lastPointTimeMs - 60000) continue;
+          if (!soldEvent || t > soldEvent.t) soldEvent = { t: t, event: ev };
+        }
+        if (soldEvent) soldAtMs = soldEvent.t;
+        if (soldAtMs < lastPointTimeMs - 60000) continue;
+
+        var qualifies = false;
+        for (var i = 2; i <= points.length; i++) {
+          var prefix = points.slice(0, i);
+          var prefixNowMs = prefix[prefix.length - 1][0] * 60000;
+          if (sellingFastInfo(prefix, prefixNowMs)) { qualifies = true; break; }
+        }
+        if (!qualifies && sellingFastInfo(points, soldAtMs)) qualifies = true;
+        if (!qualifies) continue;
+
+        var c = [];
+        for (var i = 0; i < points.length; i++) {
+          if (c.length === 0 || c[c.length - 1][1] !== points[i][1]) c.push(points[i]);
+        }
+        var runStart = 0;
+        for (var k = 1; k < c.length; k++) {
+          var up = c[k][1] - c[k - 1][1];
+          if (up >= 2 && (up >= 5 || up * 10 >= c[k - 1][1])) runStart = k;
+        }
+        var peak = runStart;
+        for (var m = runStart + 1; m < c.length; m++) {
+          if (c[m][1] > c[peak][1]) peak = m;
+        }
+        var startQty = c[peak][1];
+        var peakTimeMs = c[peak][0] * 60000;
+        var soldDurationMs = Math.max(0, soldAtMs - peakTimeMs);
+
+        var soldEventObj = soldEvent ? soldEvent.event : null;
+        var watchRow = watchById[watchId];
+        var isRetailer = !!(watchRow.retailer || !watchRow.maker_slug);
+        var maker = null;
+        if (soldEventObj) {
+          maker = soldEventObj.maker_slug || soldEventObj.maker || (isRetailer ? null : watchRow.maker_slug) || null;
+        } else {
+          maker = isRetailer ? null : watchRow.maker_slug;
+        }
+        var title = key;
+        var url = soldEventObj ? (soldEventObj.product_url || '') : '';
+
+        candidates.push({
+          watch_id: watchId,
+          product: key,
+          maker: maker,
+          title: title,
+          url: url,
+          startQty: startQty,
+          soldQty: startQty,
+          soldDurationMs: soldDurationMs,
+          soldAtMs: soldAtMs
+        });
+      }
+    }
+    return candidates;
+  }
+
+  // Frontend: build sold-fast history cards, merge with persisted file, filter in-stock, sort, cap at 15.
+  function computeSoldFastHistory() {
+    soldFastHistoryCards = [];
+    if (!qtyHistory || !data) return;
+    var nowMs = Date.now();
+    var stockNow = data.stock_now || {};
+
+    var candidates = soldFastHistoryFromData(qtyHistory, data, nowMs);
+
+    var merged = new Map();
+    for (var i = 0; i < candidates.length; i++) {
+      merged.set(candidates[i].watch_id + '\n' + candidates[i].product, candidates[i]);
+    }
+    for (var i = 0; i < (soldFastHistory || []).length; i++) {
+      var prev = soldFastHistory[i];
+      var key = prev.watch_id + '\n' + prev.product;
+      if (stockNow[prev.watch_id] && sfhIsProductInStock(stockNow, prev.watch_id, prev.product)) continue;
+      var existing = merged.get(key);
+      if (existing) {
+        if (prev.soldAtMs > existing.soldAtMs) merged.set(key, prev);
+      } else {
+        merged.set(key, prev);
+      }
+    }
+
+    var items = Array.from(merged.values()).filter(function (item) {
+      if (!stockNow[item.watch_id]) return true;
+      return !sfhIsProductInStock(stockNow, item.watch_id, item.product);
+    });
+    items.sort(function (a, b) { return b.soldAtMs - a.soldAtMs; });
+    soldFastHistoryCards = items.slice(0, 15);
+  }
+
+  function soldFastAgo(soldAtMs) {
+    var diff = Date.now() - soldAtMs;
+    var minutes = Math.floor(diff / 60000);
+    if (minutes < 60) return minutes + 'm ago';
+    var hours = Math.floor(diff / 3600000);
+    if (hours < 24) return hours + 'h ago';
+    return Math.floor(diff / 86400000) + 'd ago';
+  }
+
+  function soldFastHistoryHtml(cards) {
+    return (cards || []).map(function (c) {
+      var href = c.url || '/stock-watch/';
+      var makerName = c.maker ? makerDisplayName(c.maker) : '';
+      var title = cleanPenTitle(makerName ? stripMakerName(c.title, makerName) : c.title);
+      var label = 'Sold fast' + (makerName ? ' \u00b7 ' + escapeHtml(makerName) : '');
+      var dur = formatDuration(c.soldDurationMs);
+      var ago = soldFastAgo(c.soldAtMs);
+      return '<a class="sw-fast sw-fast--sold" href="' + escapeHtml(href) + '"' + (/^https?:/.test(href) ? ' rel="noopener"' : '') + '>' +
+        '<span class="sw-fast-text"><span class="sw-fast-label">' + escapeHtml(label) + '</span><span class="sw-fast-name">' + escapeHtml(title) + '</span></span>' +
+        '<span class="sw-fast-dur"><b>Sold out</b><span>' + escapeHtml(String(c.startQty)) + ' in ' + escapeHtml(dur) + '</span><span class="sw-fast-ago">' + escapeHtml(ago) + '</span></span>' +
+        '</a>';
+    }).join('');
+  }
 
   // Recompute the (max 3) selling-fast pens across all shops with real counts.
   function computeSellingFast() {
@@ -2531,13 +2715,86 @@
   function renderSellingFastTop() {
     var host = document.getElementById('sw-selling-fast-top');
     if (!host) return;
-    if (!sellingFastCards.length) {
+    var liveCards = sellingFastCards;
+    var historyCards = soldFastHistoryCards;
+    if (!liveCards.length && !historyCards.length) {
       host.innerHTML = '';
       host.hidden = true;
       return;
     }
-    host.innerHTML = sellingFastTopHtml(sellingFastCards);
+    var allCards = liveCards.concat(historyCards);
+    var track = host.querySelector('.sw-fast-track');
+    var prevScroll = track ? track.scrollLeft : 0;
+    var sameCount = track && track.children.length === allCards.length;
+    var html;
+    if (allCards.length === 1) {
+      html = sellingFastTopHtml(liveCards) + soldFastHistoryHtml(historyCards);
+    } else {
+      html = '<div class="sw-fast-carousel">' +
+        '<div class="sw-fast-track" tabindex="0" aria-label="Selling fast and recently sold fast">' +
+        sellingFastTopHtml(liveCards) + soldFastHistoryHtml(historyCards) +
+        '</div>' +
+        '<div class="sw-fast-nav">' +
+        '<button type="button" class="sw-fast-prev" aria-label="Previous">&#8249;</button>' +
+        '<span class="sw-fast-count">1 / ' + allCards.length + '</span>' +
+        '<button type="button" class="sw-fast-next" aria-label="Next">&#8250;</button>' +
+        '</div>' +
+        '</div>';
+    }
+    host.innerHTML = html;
     host.hidden = false;
+    if (sameCount) {
+      var newTrack = host.querySelector('.sw-fast-track');
+      if (newTrack) newTrack.scrollLeft = prevScroll;
+    }
+    bindCarousel(host);
+    host.dispatchEvent(new Event('sw-fast-refresh'));
+  }
+
+  function bindCarousel(host) {
+    if (host.dataset.swFastCarouselBound === '1') return;
+    host.dataset.swFastCarouselBound = '1';
+    host.addEventListener('click', function (e) {
+      var prevBtn = e.target.closest('.sw-fast-prev');
+      var nextBtn = e.target.closest('.sw-fast-next');
+      if (!prevBtn && !nextBtn) return;
+      var track = host.querySelector('.sw-fast-track');
+      if (!track) return;
+      var cards = track.children;
+      var n = cards.length;
+      if (n <= 1) return;
+      var rect = cards[0] ? cards[0].getBoundingClientRect() : { width: 0 };
+      var cardWidth = rect.width + 8;
+      if (prevBtn) track.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+      else if (nextBtn) track.scrollBy({ left: cardWidth, behavior: 'smooth' });
+      setTimeout(updateCarouselButtons, 100);
+    });
+    // Scroll does not bubble; listen in the capture phase so re-rendered tracks are covered.
+    host.addEventListener('scroll', updateCarouselButtons, true);
+    host.addEventListener('sw-fast-refresh', updateCarouselButtons);
+    updateCarouselButtons();
+
+    function updateCarouselButtons() {
+      var track = host.querySelector('.sw-fast-track');
+      var nav = host.querySelector('.sw-fast-nav');
+      if (!track || !nav) return;
+      var cards = track.children;
+      var n = cards.length;
+      if (n <= 1) { nav.hidden = true; return; }
+      nav.hidden = false;
+      var prevBtn = nav.querySelector('.sw-fast-prev');
+      var nextBtn = nav.querySelector('.sw-fast-next');
+      var countEl = nav.querySelector('.sw-fast-count');
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      if (prevBtn) prevBtn.disabled = track.scrollLeft <= 0;
+      if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 1;
+      var rect = cards[0] ? cards[0].getBoundingClientRect() : { width: 0 };
+      var cardWidth = rect.width + 8;
+      var idx = cardWidth > 0 ? Math.round(track.scrollLeft / cardWidth) : 0;
+      if (idx < 0) idx = 0;
+      if (idx >= n) idx = n - 1;
+      if (countEl) countEl.textContent = (idx + 1) + ' / ' + n;
+    }
   }
 
   function tagHtml(g, preorder) {
@@ -3564,6 +3821,7 @@
     }
     if (fuzzyOn()) renderSearchNote();
     computeSellingFast();
+    computeSoldFastHistory();
     renderSellingFastTop();
     setTab(swTab, false);
   }
@@ -3723,6 +3981,7 @@
       // Stats page: the "Fastest today" headline (and Selling fast cards) moved here from Stock Watch.
       renderHeadline(groups.sold);
       computeSellingFast();
+      computeSoldFastHistory();
       renderSellingFastTop();
     }
   }
@@ -4212,6 +4471,7 @@
       lastFetchTime = Date.now();
       initialLoadStarted = true;
       loadQtyHistory();
+      loadSoldFastHistory();
       var filterPromise = Promise.resolve(null);
       // Map-only guard on every page that runs restocks.js (Stock Watch, maker and retailer pages).
       filterPromise = window.MakerFilter ? MakerFilter.load() : new Promise(function (resolve) {
