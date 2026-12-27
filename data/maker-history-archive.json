@@ -17182,6 +17182,18 @@
     "amount": 130,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-eknives-39045-20261227T194653",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "tactile-turn",
+   "watch_id": "eknives",
+   "product_name": "Tactile Turn Side Click Pen Desert Camo Titanium Standard 5.8\" G2",
+   "product": "Tactile Turn Side Click Pen Desert Camo Titanium Standard 5.8\" G2",
+   "product_url": "https://eknives.com/tactile-turn-side-click-pen-desert-camo-titanium-standard-5-8-g2/",
+   "detected_at": "2026-12-27T19:46:53.551Z",
+   "price": null
   }
  ]
 }
