@@ -7705,8 +7705,8 @@
       "baselined_at": "2026-12-12T06:49:00.949Z",
       "short": "SPOKE",
       "short_label": "SPOKE",
-      "changed_at": "2026-12-27T15:18:00.785Z",
-      "in_stock": 68,
+      "changed_at": "2026-12-27T16:33:09.404Z",
+      "in_stock": 69,
       "total": 179,
       "items": [
         {
@@ -8422,6 +8422,18 @@
           "product": "Roady XL (v3) - Silver Accents",
           "product_url": "https://spokedesign.com/products/roady-xl-v3-silver-hardware",
           "qty": 14,
+          "qty_variants": 1
+        },
+        {
+          "name": "Spoke Click Model A - Prototypes – Spoke Steel",
+          "url": "https://spokedesign.com/products/spoke-click-model-a-prototypes",
+          "price": {
+            "amount": 79,
+            "currency": "USD"
+          },
+          "product": "Spoke Click Model A - Prototypes",
+          "product_url": "https://spokedesign.com/products/spoke-click-model-a-prototypes",
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -14951,7 +14963,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-27T16:18:08.270Z",
+      "changed_at": "2026-12-27T16:33:09.404Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15838,7 +15850,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-27T16:18:08.270Z",
+      "changed_at": "2026-12-27T16:33:09.404Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16593,7 +16605,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-27T16:18:08.270Z",
+      "changed_at": "2026-12-27T16:33:09.404Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17543,7 +17555,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-27T16:18:08.270Z",
+      "changed_at": "2026-12-27T16:33:09.404Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20570,7 +20582,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-27T16:18:08.270Z",
+      "changed_at": "2026-12-27T16:33:09.404Z",
       "in_stock": 143,
       "total": 176,
       "items": [
@@ -23214,7 +23226,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-27T16:18:08.270Z",
+      "changed_at": "2026-12-27T16:33:09.404Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24430,7 +24442,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-27T16:18:08.270Z",
+      "changed_at": "2026-12-27T16:33:09.404Z",
       "in_stock": 60,
       "total": 270,
       "items": [
@@ -25440,7 +25452,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-27T16:18:08.270Z",
+      "changed_at": "2026-12-27T16:33:09.404Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26473,6 +26485,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-spoke-design-48700252389588-20261227T163101",
+      "type": "restock",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "Spoke Click Model A - Prototypes – Spoke Steel",
+      "product_url": "https://spokedesign.com/products/spoke-click-model-a-prototypes",
+      "detected_at": "2026-12-27T16:31:01.488Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "Spoke Click Model A - Prototypes"
+    },
     {
       "id": "soldout-karas-pen-co-67695651094628-20261227T153030",
       "type": "sold_out",

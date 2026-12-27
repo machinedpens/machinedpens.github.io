@@ -17125,6 +17125,20 @@
    },
    "in_stock_since": "2026-12-17T17:45:27.990Z",
    "sold_out_in_ms": 855902315
+  },
+  {
+   "id": "restock-spoke-design-48700252389588-20261227T163101",
+   "type": "restock",
+   "maker_slug": "spoke-design",
+   "watch_id": "spoke-design",
+   "product_name": "Spoke Click Model A - Prototypes – Spoke Steel",
+   "product": "Spoke Click Model A - Prototypes",
+   "product_url": "https://spokedesign.com/products/spoke-click-model-a-prototypes",
+   "detected_at": "2026-12-27T16:31:01.488Z",
+   "price": {
+    "amount": 79,
+    "currency": "USD"
+   }
   }
  ]
 }
