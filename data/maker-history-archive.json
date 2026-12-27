@@ -16120,6 +16120,21 @@
    "product_url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-reverse-cut-trifecta-zirconium-5-5-g2-rhsl/",
    "detected_at": "2026-12-27T03:32:04.537Z",
    "price": null
+  },
+  {
+   "id": "soldout-urbanedc-45065192996957-20261227T044730",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "blank-forces",
+   "watch_id": "urbanedc",
+   "product_name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™ – Plain",
+   "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™",
+   "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
+   "detected_at": "2026-12-27T04:47:30.516Z",
+   "price": {
+    "amount": 89,
+    "currency": "USD"
+   }
   }
  ]
 }

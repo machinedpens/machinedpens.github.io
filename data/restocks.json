@@ -14965,7 +14965,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-27T04:32:57.315Z",
+      "changed_at": "2026-12-27T04:48:15.561Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15852,7 +15852,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-27T04:32:57.315Z",
+      "changed_at": "2026-12-27T04:48:15.561Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16607,7 +16607,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-27T04:32:57.315Z",
+      "changed_at": "2026-12-27T04:48:15.561Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17557,7 +17557,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-27T04:32:57.315Z",
+      "changed_at": "2026-12-27T04:48:15.561Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20584,7 +20584,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-27T04:32:57.315Z",
+      "changed_at": "2026-12-27T04:48:15.561Z",
       "in_stock": 143,
       "total": 176,
       "items": [
@@ -23136,8 +23136,8 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-26T22:48:23.345Z",
-      "in_stock": 7,
+      "changed_at": "2026-12-27T04:48:15.561Z",
+      "in_stock": 6,
       "total": 80,
       "items": [
         {
@@ -23177,19 +23177,6 @@
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-blue-ti-chaos-seigaiha",
           "maker": "magnus-pens",
           "qty": 40,
-          "qty_variants": 1
-        },
-        {
-          "name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™ – Plain",
-          "url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
-          "price": {
-            "amount": 89,
-            "currency": "USD"
-          },
-          "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™",
-          "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
-          "maker": "blank-forces",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -23241,7 +23228,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-27T04:32:57.315Z",
+      "changed_at": "2026-12-27T04:48:15.561Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24457,7 +24444,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-27T04:32:57.315Z",
+      "changed_at": "2026-12-27T04:48:15.561Z",
       "in_stock": 60,
       "total": 270,
       "items": [
@@ -25467,7 +25454,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-27T04:32:57.315Z",
+      "changed_at": "2026-12-27T04:48:15.561Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26500,6 +26487,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-urbanedc-45065192996957-20261227T044730",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "blank-forces",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™ – Plain",
+      "product_url": "https://urbanedc.com/products/blank-forces-x-urban-chroma-edc-ink-keychain-pen-titanium-w-seigaiha",
+      "detected_at": "2026-12-27T04:47:30.516Z",
+      "price": {
+        "amount": 89,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Blank Forces CHROMA EDC Ink Keychain Pen - Titanium w/ Seigaiha™"
+    },
     {
       "id": "soldout-eknives-38455-20261227T033204",
       "type": "sold_out",
