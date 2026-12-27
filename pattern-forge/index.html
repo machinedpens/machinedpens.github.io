@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="/behavior.js?v=20261216a"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pattern Forge · Machined Pens Maker Map</title>
+  <meta name="description" content="Type a prompt and watch a milling pattern get carved onto a titanium machined pen. A playful Pattern Forge from Machined Pens.">
+  <meta name="theme-color" content="#f5ecdc">
+  <meta property="og:title" content="Pattern Forge · Machined Pens">
+  <meta property="og:description" content="Prompt a milling pattern and watch it get carved onto a titanium pen.">
+  <meta property="og:url" content="https://machinedpens.github.io/pattern-forge/">
+  <meta property="og:image" content="https://machinedpens.github.io/maker-map-still.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://machinedpens.github.io/pattern-forge/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2410c'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%231b1612' stroke-width='2.5'/%3E%3C/svg%3E">
+  <script src="theme.js?v=20261227a"></script>
+  <link rel="stylesheet" href="/style.css?v=20261226e">
+  <link rel="stylesheet" href="pattern-forge.css?v=20261227c">
+</head>
+<body class="maker-page pf-page">
+  <a class="skip" href="#pf-prompt">Skip to the prompt</a>
+  <header class="site-header maker-header">
+    <div class="header-row">
+      <p class="title"><a class="title-link" href="/"><span class="title-live">Machined Pens Maker Map</span></a></p>
+      <div class="theme-picker" id="theme-picker">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+          <svg class="theme-icon theme-icon-palette" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.6-9-7.6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="7.6" cy="11.4" r="1.3" fill="currentColor"/><circle cx="10.4" cy="7.4" r="1.3" fill="currentColor"/><circle cx="15" cy="7.6" r="1.3" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
+      </div>
+    </div>
+    <a class="subtitle" href="https://machinedpens.substack.com/p/ai-machined-pens">Machined Pens · AI Machined Pens</a>
+  </header>
+
+  <main class="pf-wrap" id="main">
+    <a class="maker-back" href="/"><span aria-hidden="true">←</span> Maker Map</a>
+    <p class="pf-kicker">Prompt to pattern</p>
+    <h1 class="maker-name">Pattern Forge</h1>
+    <p class="pf-lead">Type a vibe, pick a chip, and watch a CNC pass carve deep pockets into a slim titanium barrel. Sandbox is free play. Commission scores your pen against a collector who refreshes too much.</p>
+    <p><span class="pf-status" id="pf-status" data-kind="local">Local Engine</span></p>
+
+    <div class="pf-tabs" role="tablist" aria-label="Game mode">
+      <button type="button" class="pf-tab" id="pf-tab-sandbox" role="tab" aria-selected="true">Sandbox</button>
+      <button type="button" class="pf-tab" id="pf-tab-commission" role="tab" aria-selected="false">Commission</button>
+    </div>
+
+    <div class="pf-layout">
+      <section class="pf-stage" aria-label="Pen preview">
+        <canvas class="pf-canvas" id="pf-canvas" width="800" height="420" aria-label="Machined pen preview. Drag to rotate."></canvas>
+        <div class="pf-meta">
+          <h2 class="pf-model" id="pf-model">Sine Twist Apology</h2>
+          <span class="pf-family" id="pf-family">wave</span>
+          <span class="pf-price" id="pf-price">$377 + tariffs</span>
+        </div>
+        <p class="pf-drop" id="pf-drop"></p>
+        <p class="pf-note" id="pf-note"></p>
+        <p class="pf-chatter" id="pf-chatter" hidden></p>
+        <p class="pf-hint">Drag the barrel to inspect the mill. Replay the pass any time.</p>
+      </section>
+
+      <section class="pf-panel" aria-label="Forge controls">
+        <label class="pf-label" for="pf-prompt">Prompt</label>
+        <div class="pf-row">
+          <input class="pf-input" id="pf-prompt" type="text" maxlength="280" placeholder="dragon scales in cobalt" autocomplete="off">
+          <button type="button" class="pf-btn" id="pf-forge">Mill it</button>
+        </div>
+        <div class="pf-chips" id="pf-chips" role="group" aria-label="Inspiration"></div>
+        <button type="button" class="pf-btn-ghost" id="pf-surprise">Surprise Me</button>
+
+        <div class="pf-brief" id="pf-brief" hidden>
+          <h2 id="pf-brief-who">Collector brief</h2>
+          <p id="pf-brief-text"></p>
+          <p id="pf-brief-meta"></p>
+          <button type="button" class="pf-btn-ghost" id="pf-next-brief">Next collector</button>
+        </div>
+
+        <div class="pf-score" id="pf-score" hidden>
+          <h2>Commission score</h2>
+          <div class="pf-score-grid">
+            <div><b id="pf-score-total">0</b>Total</div>
+            <div><b id="pf-score-craft">0</b>Craft</div>
+            <div><b id="pf-score-grip">0</b>Grip</div>
+            <div><b id="pf-score-match">0</b>Brief</div>
+          </div>
+          <p id="pf-score-feed"></p>
+        </div>
+
+        <div class="pf-sliders">
+          <label class="pf-slider">Scale <input id="pf-scale" type="range" min="0.45" max="1.7" step="0.01" value="1"> <span id="pf-scale-out">1.00</span></label>
+          <label class="pf-slider">Depth <input id="pf-depth" type="range" min="0.12" max="1" step="0.01" value="0.55"> <span id="pf-depth-out">0.55</span></label>
+          <label class="pf-slider">Twist <input id="pf-twist" type="range" min="-1" max="1" step="0.01" value="0.12"> <span id="pf-twist-out">0.12</span></label>
+          <label class="pf-slider">Anodize <input id="pf-voltage" type="range" min="0" max="110" step="1" value="42"> <span id="pf-volt-out">42 V</span></label>
+          <label class="pf-slider">Groove <input id="pf-accent" type="range" min="0" max="110" step="1" value="18"> <span id="pf-accent-out">18 V</span></label>
+        </div>
+        <label class="pf-check"><input id="pf-twotone" type="checkbox" checked> Two-tone anodized grooves</label>
+
+        <div class="pf-actions">
+          <button type="button" class="pf-btn-ghost" id="pf-replay">Replay mill</button>
+          <button type="button" class="pf-btn-ghost" id="pf-chaos" aria-pressed="false">Chaos / Stupid Mode</button>
+          <button type="button" class="pf-btn-ghost" id="pf-sound" aria-pressed="false">Sound off</button>
+          <button type="button" class="pf-btn" id="pf-download">Download Pen Card (PNG)</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer maker-foot">
+    <p>Fan-made Pattern Forge from <a href="https://machinedpens.substack.com">Machined Pens</a>. Patterns are generated for play. Real pens still need a maker, a mill, and a finishing pass.</p>
+    <p><a href="/changelog/">What's new</a> · <a href="/stock-watch/">Stock Watch</a></p>
+  </footer>
+
+  <script src="config.js?v=20261227c"></script>
+  <script src="recipe.js?v=20261227c"></script>
+  <script src="render.js?v=20261227c"></script>
+  <script src="game.js?v=20261227c"></script>
+  <script src="/xmas.js?v=20261224x" defer></script>
+</body>
+</html>
