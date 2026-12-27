@@ -17224,6 +17224,20 @@
    },
    "in_stock_since": "2026-12-26T20:45:26.634Z",
    "sold_out_in_ms": 92706276
+  },
+  {
+   "id": "soldout-ti2-design-53385094758616-20261227T224552",
+   "type": "sold_out",
+   "maker_slug": "ti2-design",
+   "watch_id": "ti2-design",
+   "product_name": "Copper TechLiner Grid Pen -- Hanzō LE (Hand Sanded) – Shorty 5.0\" (Pilot G2)",
+   "product": "Copper TechLiner Grid Pen -- Hanzō LE (Hand Sanded)",
+   "product_url": "https://ti2design.com/products/copper-techliner-grid-pen-hanzo-le-hand-sanded",
+   "detected_at": "2026-12-27T22:45:52.037Z",
+   "price": {
+    "amount": 190,
+    "currency": "USD"
+   }
   }
  ]
 }
