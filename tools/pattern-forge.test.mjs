@@ -3,12 +3,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateRecipe as workerValidate, extractJson as workerExtract } from "../pattern-worker/src/recipe.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const R = createRequire(import.meta.url)(path.join(ROOT, "pattern-forge", "recipe.js"));
+const Maps = createRequire(import.meta.url)(path.join(ROOT, "pattern-forge", "maps.js"));
 
 test("validateRecipe clamps wild numbers and unknown families", () => {
   const rec = R.validateRecipe({
@@ -92,4 +94,55 @@ test("commission scoring rewards a matching brief", () => {
   const lo = R.scoreCommission(bad, brief);
   assert.ok(hi.total > lo.total);
   assert.ok(hi.feedback.length > 10);
+});
+
+test("3D height field keeps lands high and pockets deep", () => {
+  const rec = R.localRecipeFromPrompt("honeycomb stealth, raw titanium");
+  let min = 1, max = 0;
+  for (let i = 0; i < 40; i++) {
+    const h = Maps.heightAt((i % 10) / 10, Math.floor(i / 10) / 4, rec);
+    assert.ok(h >= 0 && h <= 1);
+    if (h < min) min = h;
+    if (h > max) max = h;
+  }
+  assert.ok(max > 0.7, "lands stay high");
+  assert.ok(min < 0.35, "pockets cut deep");
+});
+
+test("PBR bake writes albedo, normals, roughness, metalness, AO, and displacement", () => {
+  const rec = R.localRecipeFromPrompt("dragon scales in cobalt");
+  const bake = Maps.bakeMaps(rec, { width: 64, height: 32, mill: 1, prompt: "dragon scales in cobalt" });
+  assert.equal(bake.width, 64);
+  assert.equal(bake.height, 32);
+  assert.equal(bake.albedo.length, 64 * 32 * 4);
+  assert.equal(bake.normal.length, bake.albedo.length);
+  assert.equal(bake.displacement.length, bake.albedo.length);
+  assert.equal(bake.heightField.length, 64 * 32);
+  const blank = Maps.bakeMaps(rec, { width: 64, height: 32, mill: 0 });
+  const mid = Maps.compositeMill(bake, blank, 0.5);
+  assert.equal(mid.width, 64);
+  assert.equal(mid.albedo.length, bake.albedo.length);
+  assert.equal(bake.ao.length, bake.albedo.length);
+  assert.ok(bake.material.metalness > 0.8);
+  const raw = Maps.materialFromRecipe(R.localRecipeFromPrompt("raw titanium honeycomb"), "raw titanium");
+  assert.match(raw.name, /titanium/i);
+  const zr = Maps.materialFromRecipe(rec, "black zirconium dragon scales");
+  assert.equal(zr.name, "zirconium");
+});
+
+test("Pattern Forge page vendors Three.js and exposes 3D camera presets", () => {
+  const html = readFileSync(path.join(ROOT, "pattern-forge", "index.html"), "utf8");
+  const render = readFileSync(path.join(ROOT, "pattern-forge", "render.js"), "utf8");
+  assert.match(html, /type="importmap"/);
+  assert.match(html, /vendor\/three\/build\/three\.module\.js/);
+  assert.match(html, /data-preset="hero"/);
+  assert.match(html, /data-preset="macro"/);
+  assert.match(html, /data-preset="turntable"/);
+  assert.match(render, /WebGLRenderer/);
+  assert.match(render, /OrbitControls/);
+  assert.match(render, /displacementMap/);
+  assert.match(render, /PMREMGenerator/);
+  assert.equal(existsSync(path.join(ROOT, "pattern-forge", "vendor", "three", "build", "three.module.js")), true);
+  assert.equal(existsSync(path.join(ROOT, "pattern-forge", "vendor", "three", "build", "three.core.js")), true);
+  assert.equal(existsSync(path.join(ROOT, "pattern-forge", "vendor", "three", "addons", "controls", "OrbitControls.js")), true);
 });

@@ -104,10 +104,12 @@
     recipe = R.validateRecipe(recipe);
     lastPrompt = prompt || lastPrompt;
     view.chaos = chaos;
+    if (view.setPrompt) view.setPrompt(lastPrompt);
     view.setRecipe(recipe);
     writeControls(recipe);
     setStatus(source === "workers" ? "workers" : "local", source === "workers" ? "Workers AI" : "Local Engine");
     if (animate) view.startMill();
+    else if (view.setMill) view.setMill(1);
     else view.mill = 1;
     if (mode === "commission") showScore(recipe);
     else els.score.hidden = true;
@@ -201,6 +203,19 @@
     }, "image/png");
   }
 
+  function bindCameras() {
+    var buttons = document.querySelectorAll(".pf-cam");
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var preset = btn.getAttribute("data-preset");
+        if (view.setPreset) view.setPreset(preset);
+        buttons.forEach(function (other) {
+          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+        });
+      });
+    });
+  }
+
   function bindControls() {
     ["scale", "depth", "twist", "voltage", "accent"].forEach(function (id) {
       els[id].addEventListener("input", function () {
@@ -213,7 +228,8 @@
         rec = R.validateRecipe(rec);
         view.setRecipe(rec);
         writeControls(rec);
-        view.mill = 1;
+        if (view.setMill) view.setMill(1);
+        else view.mill = 1;
         if (mode === "commission") showScore(rec);
       });
     });
@@ -276,6 +292,7 @@
     view.ensureLoop();
     fillChips();
     bindControls();
+    bindCameras();
 
     els.forge.addEventListener("click", function () { forge(); });
     els.prompt.addEventListener("keydown", function (e) {
@@ -315,6 +332,14 @@
     setMode("sandbox");
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  function boot() {
+    if (!window.PatternRender || !window.PatternMaps) {
+      window.addEventListener("pattern-render-ready", boot, { once: true });
+      return;
+    }
+    init();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();

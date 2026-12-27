@@ -1,578 +1,839 @@
-/* Canvas renderer: slim titanium barrel, deep pocket milling, side lever, CNC pass. */
-(function (root) {
-  "use strict";
+/* Real 3D Pattern Forge stage: PBR titanium pen, milled relief, studio IBL, CNC pass. */
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-  var R = root.PatternRecipe;
+const R = window.PatternRecipe;
+const M = window.PatternMaps;
 
-  function fade(t) { return t * t * (3 - 2 * t); }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function hash2(ix, iy, seed) {
-    var n = Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + (seed | 0);
-    n = Math.imul(n ^ (n >>> 13), 1274126177);
-    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+const PRESETS = {
+  hero: { pos: [0.78, 0.34, 1.92], target: [0.0, 0.0, 0], auto: false },
+  macro: { pos: [0.02, 0.08, 0.34], target: [-0.04, 0.01, 0.02], auto: false },
+  side: { pos: [0.0, 0.1, 2.05], target: [0, 0.0, 0], auto: false },
+  turntable: { pos: [0.86, 0.32, 1.88], target: [0.0, 0.0, 0], auto: true }
+};
+
+function textureFromBake(bake, key, colorSpace) {
+  const tex = new THREE.DataTexture(bake[key], bake.width, bake.height, THREE.RGBAFormat);
+  tex.colorSpace = colorSpace || THREE.NoColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps = true;
+  tex.needsUpdate = true;
+  tex.flipY = false;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+function makeStudioEnv(renderer) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const studio = new THREE.Scene();
+  studio.background = new THREE.Color(0x07080a);
+
+  const room = new RoomEnvironment();
+  const roomEnv = pmrem.fromScene(room, 0.04).texture;
+
+  const dark = new THREE.Mesh(
+    new THREE.SphereGeometry(12, 24, 16),
+    new THREE.MeshBasicMaterial({ color: 0x090a0c, side: THREE.BackSide })
+  );
+  studio.add(dark);
+
+  function softbox(w, h, color, intensity, pos, rot) {
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color: color })
+    );
+    mesh.material.color.multiplyScalar(intensity);
+    mesh.position.set(pos[0], pos[1], pos[2]);
+    mesh.rotation.set(rot[0], rot[1], rot[2]);
+    studio.add(mesh);
   }
-  function noise(x, y, seed) {
-    var x0 = Math.floor(x), y0 = Math.floor(y);
-    var fx = fade(x - x0), fy = fade(y - y0);
-    var a = hash2(x0, y0, seed), b = hash2(x0 + 1, y0, seed);
-    var c = hash2(x0, y0 + 1, seed), d = hash2(x0 + 1, y0 + 1, seed);
-    return lerp(lerp(a, b, fx), lerp(c, d, fx), fy);
-  }
-  function fbm(x, y, seed) {
-    return noise(x, y, seed) * 0.55 + noise(x * 2.1, y * 2.1, seed + 19) * 0.3 + noise(x * 4.3, y * 4.3, seed + 47) * 0.15;
-  }
-  function wrap01(v) { v = v - Math.floor(v); return v < 0 ? v + 1 : v; }
-  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
 
-  /* Height 1 = land (high), 0 = deep pocket. Tuned toward boutique lattice mills. */
-  function heightAt(u, v, rec) {
-    var s = rec.scale || 1;
-    var sp = rec.spacing || 0.42;
-    var tw = rec.twist || 0;
-    var seed = rec.seed || 1;
-    var fam = rec.family;
-    var uu = u * (7.5 / s) + v * tw * 2.8;
-    var vv = v * (4.2 / s);
-    var h = 0.88;
+  softbox(6.5, 2.2, 0xfff4e8, 6.5, [0, 4.2, 1.4], [-Math.PI / 2.4, 0, 0]);
+  softbox(1.4, 5.2, 0xd7e6ff, 4.2, [-4.4, 1.2, 0.6], [0, Math.PI / 2.3, 0]);
+  softbox(1.1, 4.4, 0xffd7b0, 2.4, [4.6, 0.8, -0.4], [0, -Math.PI / 2.1, 0]);
+  softbox(3.2, 0.35, 0xffffff, 8.5, [0.2, 0.2, -3.8], [0.15, 0, 0]);
+  softbox(2.4, 2.4, 0x9eb6d4, 1.1, [0, -3.4, 0], [Math.PI / 2, 0, 0]);
 
-    if (fam === "wave") {
-      var helix = uu * 1.15 + vv * 2.4;
-      var ribbon = Math.sin(helix * Math.PI * 2);
-      var bite = Math.sin((vv * 3.1 + Math.sin(uu * 1.6) * 0.8) * Math.PI * 2);
-      h = (ribbon > 0.15 && bite > -0.2) ? 0.1 : 0.9;
-    } else if (fam === "guilloche") {
-      var twistLine = Math.abs(((uu * 0.55 + vv * 1.8) % 1) - 0.5);
-      var cross = Math.abs(((uu * 0.55 - vv * 1.8) % 1) - 0.5);
-      h = (twistLine < 0.13 || cross < 0.1) ? 0.12 : 0.9;
-    } else if (fam === "cellular") {
-      var hx = u * (9 / s) / sp, hy = v * (5.2 / s) / sp;
-      var row = Math.floor(hy);
-      var ox = hx + (row & 1) * 0.5;
-      var cx = ox - Math.floor(ox) - 0.5, cy = hy - row - 0.5;
-      var d = Math.max(Math.abs(cx) * 1.15, Math.abs(cx) * 0.55 + Math.abs(cy));
-      h = d < 0.33 ? 0.08 : 0.9;
-    } else if (fam === "topo") {
-      var n = fbm(u * 3.2 / s, v * 2.4 / s, seed);
-      var band = (n * (5.5 / sp)) % 1;
-      h = band < 0.32 ? 0.12 : 0.88;
-    } else if (fam === "dragon") {
-      var sx = u * (8 / s) / sp, sy = v * (4.6 / s) / sp;
-      var ry = Math.floor(sy);
-      var px = sx + (ry & 1) * 0.5;
-      var dx = px - Math.floor(px) - 0.5, dy = sy - ry - 0.18;
-      h = (dx * dx * 3.1 + dy * dy * 1.8) < 0.2 ? 0.1 : 0.9;
-    } else if (fam === "circuit") {
-      var col = (u * (6.5 / s) / sp) % 1;
-      var rowc = (v * (3.4 / s) / sp) % 1;
-      var slot = Math.abs(col - 0.5) < 0.16 && Math.abs(rowc - 0.5) < 0.34;
-      var vent = Math.abs(((u * 9 / s) % 1) - 0.5) < 0.07;
-      h = (slot || vent) ? 0.1 : 0.9;
-    } else if (fam === "craters") {
-      h = 0.9;
-      for (var i = 0; i < 8; i++) {
-        var px2 = hash2(i, 3, seed), py2 = hash2(i, 9, seed + 4);
-        var rad = 0.08 + hash2(i, 1, seed + 8) * 0.08;
-        var du = wrap01(u) - px2;
-        if (du > 0.5) du -= 1; if (du < -0.5) du += 1;
-        var dv = wrap01(v) - py2;
-        if (dv > 0.5) dv -= 1; if (dv < -0.5) dv += 1;
-        var dist = Math.hypot(du * 2.1, dv);
-        if (dist < rad) h = Math.min(h, 0.08 + (dist / rad) * 0.3);
-      }
-    } else {
-      var best = 9, second = 9;
-      for (var j = 0; j < 7; j++) {
-        for (var k = 0; k < 5; k++) {
-          var jx = (j + 0.25 + hash2(j, k, seed) * 0.5) / 7;
-          var ky = (k + 0.25 + hash2(j, k, seed + 11) * 0.5) / 5;
-          var ddu = wrap01(u) - jx; if (ddu > 0.5) ddu -= 1; if (ddu < -0.5) ddu += 1;
-          var ddv = wrap01(v) - ky; if (ddv > 0.5) ddv -= 1; if (ddv < -0.5) ddv += 1;
-          var dd = ddu * ddu * 2.2 + ddv * ddv;
-          if (dd < best) { second = best; best = dd; }
-          else if (dd < second) second = dd;
-        }
-      }
-      h = Math.sqrt(best) < 0.11 ? 0.08 : 0.9;
+  const env = pmrem.fromScene(studio, 0.02).texture;
+  pmrem.dispose();
+  room.dispose?.();
+  return { env: env, roomEnv: roomEnv };
+}
+
+function lathe(points, segs) {
+  const pts = points.map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+  return new THREE.LatheGeometry(pts, segs || 96);
+}
+
+function hexScrew() {
+  const g = new THREE.Group();
+  const head = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.0072, 0.0072, 0.0032, 6),
+    null
+  );
+  head.rotation.x = Math.PI / 2;
+  const socket = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.0026, 0.0026, 0.0034, 6),
+    new THREE.MeshStandardMaterial({ color: 0x1a1c1f, metalness: 0.4, roughness: 0.55 })
+  );
+  socket.rotation.x = Math.PI / 2;
+  socket.position.z = 0.0004;
+  g.add(head);
+  g.add(socket);
+  g.userData.head = head;
+  return g;
+}
+
+function buildClip(mat) {
+  const group = new THREE.Group();
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0);
+  shape.lineTo(0.168, 0);
+  shape.quadraticCurveTo(0.182, 0, 0.184, 0.01);
+  shape.lineTo(0.176, 0.018);
+  shape.quadraticCurveTo(0.17, 0.022, 0.158, 0.02);
+  shape.lineTo(0.012, 0.016);
+  shape.quadraticCurveTo(0, 0.015, 0, 0.008);
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.011,
+    bevelEnabled: true,
+    bevelThickness: 0.0014,
+    bevelSize: 0.0012,
+    bevelSegments: 3,
+    curveSegments: 10
+  });
+  geo.rotateX(Math.PI / 2);
+  geo.translate(0, 0, -0.0055);
+  const clip = new THREE.Mesh(geo, mat);
+  clip.castShadow = true;
+  clip.rotation.z = Math.PI / 2;
+  clip.position.set(0, 0.348, 0.056);
+  group.add(clip);
+
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.012, 0.028), mat);
+  bridge.position.set(0, 0.352, 0.05);
+  bridge.castShadow = true;
+  group.add(bridge);
+
+  const s1 = hexScrew();
+  s1.userData.head.material = mat;
+  s1.position.set(0.006, 0.356, 0.05);
+  const s2 = hexScrew();
+  s2.userData.head.material = mat;
+  s2.position.set(-0.006, 0.356, 0.05);
+  group.add(s1);
+  group.add(s2);
+  return group;
+}
+
+function buildTool() {
+  const tool = new THREE.Group();
+  const steel = new THREE.MeshStandardMaterial({ color: 0xc5ccd3, metalness: 1, roughness: 0.22 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x8b939c, metalness: 1, roughness: 0.3 });
+  const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.07, 20), steel);
+  shank.position.y = 0.07;
+  const collet = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.01, 0.018, 18), dark);
+  collet.position.y = 0.112;
+  const flute = new THREE.Mesh(new THREE.CylinderGeometry(0.0062, 0.0054, 0.028, 12), steel);
+  flute.position.y = 0.02;
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.0054, 0.01, 12), steel);
+  tip.position.y = 0.002;
+  tool.add(shank, collet, flute, tip);
+  const glow = new THREE.PointLight(0xffb15a, 0, 0.18);
+  glow.position.y = 0.01;
+  tool.add(glow);
+  tool.userData.glow = glow;
+  tool.visible = false;
+  return tool;
+}
+
+function PenView(canvas) {
+  this.canvas = canvas;
+  this.recipe = R.defaultRecipe(1);
+  this.prompt = "";
+  this.rotation = 0.22;
+  this.mill = 1;
+  this.milling = false;
+  this.cutterU = 0;
+  this.spin = 0.08;
+  this.raf = 0;
+  this.last = 0;
+  this.audioOn = false;
+  this.audio = null;
+  this.chaos = false;
+  this.stampUntil = 0;
+  this.preset = "hero";
+  this.reduced = false;
+  this.ready = false;
+  this.failed = false;
+  try { this.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  this._mapsDirty = true;
+  this._millBakeAt = -1;
+  this._initThree();
+}
+
+PenView.prototype._initThree = function () {
+  const canvas = this.canvas;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas: canvas,
+      antialias: true,
+      alpha: false,
+      preserveDrawingBuffer: true,
+      powerPreference: "high-performance"
+    });
+  } catch (err) {
+    this.failed = true;
+    this._fail("WebGL is required for the 3D Pattern Forge.");
+    return;
+  }
+  if (!renderer.getContext()) {
+    this.failed = true;
+    this._fail("WebGL is required for the 3D Pattern Forge.");
+    return;
+  }
+
+  this.renderer = renderer;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.setClearColor(0x0b0c0e, 1);
+
+  this.scene = new THREE.Scene();
+  this.scene.background = new THREE.Color(0x0b0c0e);
+  this.scene.fog = new THREE.Fog(0x0b0c0e, 2.2, 4.6);
+
+  this.camera = new THREE.PerspectiveCamera(30, 1.6, 0.02, 20);
+  this.controls = new OrbitControls(this.camera, canvas);
+  this.controls.enableDamping = true;
+  this.controls.dampingFactor = 0.07;
+  this.controls.minDistance = 0.16;
+  this.controls.maxDistance = 2.4;
+  this.controls.maxPolarAngle = Math.PI * 0.92;
+  this.controls.minPolarAngle = 0.08;
+  this.controls.target.set(0.02, 0.02, 0);
+  this.controls.autoRotateSpeed = 1.35;
+
+  const envPack = makeStudioEnv(renderer);
+  this.scene.environment = envPack.env;
+  this.scene.environmentIntensity = 1.05;
+
+  const hemi = new THREE.HemisphereLight(0xdde6f2, 0x0a0b0d, 0.22);
+  this.scene.add(hemi);
+  const key = new THREE.DirectionalLight(0xfff1de, 2.1);
+  key.position.set(0.7, 1.1, 0.8);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.near = 0.2;
+  key.shadow.camera.far = 4;
+  key.shadow.camera.left = -1;
+  key.shadow.camera.right = 1;
+  key.shadow.camera.top = 1;
+  key.shadow.camera.bottom = -1;
+  this.scene.add(key);
+  const fill = new THREE.DirectionalLight(0xb9c8de, 0.55);
+  fill.position.set(-0.8, 0.4, 0.5);
+  this.scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffe2c4, 1.15);
+  rim.position.set(-0.2, 0.35, -0.9);
+  this.scene.add(rim);
+
+  const floor = new THREE.Mesh(
+    new THREE.CircleGeometry(1.6, 64),
+    new THREE.MeshBasicMaterial({ color: 0x0a0b0d })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -0.078;
+  floor.receiveShadow = true;
+  this.scene.add(floor);
+  this.floor = floor;
+
+  const shadow = new THREE.Mesh(
+    new THREE.CircleGeometry(1.6, 48),
+    new THREE.ShadowMaterial({ opacity: 0.38 })
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = -0.0774;
+  shadow.receiveShadow = true;
+  this.scene.add(shadow);
+
+  this.pen = new THREE.Group();
+  this.scene.add(this.pen);
+  this.hardwareMat = new THREE.MeshPhysicalMaterial({
+    color: 0xc6c8cc,
+    metalness: 1,
+    roughness: 0.27,
+    envMapIntensity: 1.2,
+    clearcoat: 0.08,
+    clearcoatRoughness: 0.4
+  });
+  this.barrelMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    metalness: 1,
+    roughness: 0.32,
+    envMapIntensity: 1.18,
+    displacementScale: 0.006,
+    displacementBias: -0.0045,
+    normalScale: new THREE.Vector2(1.15, 1.15),
+    aoMapIntensity: 0.85
+  });
+  this.darkMat = new THREE.MeshStandardMaterial({ color: 0x1b1d21, metalness: 0.7, roughness: 0.55 });
+  this.tipMat = new THREE.MeshStandardMaterial({ color: 0xd8c48a, metalness: 1, roughness: 0.22 });
+  this.ballMat = new THREE.MeshStandardMaterial({ color: 0x2a2c30, metalness: 1, roughness: 0.18 });
+
+  this._buildPen();
+  this.tool = buildTool();
+  this.scene.add(this.tool);
+
+  const sparkGeo = new THREE.BufferGeometry();
+  this._sparkMax = 220;
+  this._sparkPos = new Float32Array(this._sparkMax * 3);
+  this._sparkLife = new Float32Array(this._sparkMax);
+  this._sparkVel = [];
+  sparkGeo.setAttribute("position", new THREE.BufferAttribute(this._sparkPos, 3));
+  this.sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({
+    color: 0xffc56a,
+    size: 0.012,
+    transparent: true,
+    opacity: 0.95,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  }));
+  this.scene.add(this.sparks);
+
+  const chipGeo = new THREE.BufferGeometry();
+  this._chipMax = 160;
+  this._chipPos = new Float32Array(this._chipMax * 3);
+  this._chipLife = new Float32Array(this._chipMax);
+  this._chipVel = [];
+  chipGeo.setAttribute("position", new THREE.BufferAttribute(this._chipPos, 3));
+  this.chips = new THREE.Points(chipGeo, new THREE.PointsMaterial({
+    color: 0xd5dbe2,
+    size: 0.009,
+    transparent: true,
+    opacity: 0.9,
+    depthWrite: false
+  }));
+  this.scene.add(this.chips);
+
+  this._bindRoll();
+  this.setPreset("hero");
+  this.resize();
+  this.ready = true;
+  const self = this;
+  window.addEventListener("resize", function () { self.resize(); });
+};
+
+PenView.prototype._fail = function (msg) {
+  const note = document.getElementById("pf-webgl-error");
+  if (note) {
+    note.hidden = false;
+    note.textContent = msg;
+  }
+};
+
+PenView.prototype._buildPen = function () {
+  const hw = this.hardwareMat;
+  const segs = 96;
+
+  const nosePts = [
+    [0.0032, -0.69],
+    [0.0064, -0.678],
+    [0.0072, -0.668],
+    [0.0088, -0.662],
+    [0.0104, -0.648],
+    [0.0122, -0.642],
+    [0.0146, -0.624],
+    [0.0164, -0.616],
+    [0.0192, -0.592],
+    [0.021, -0.584],
+    [0.0248, -0.552],
+    [0.0272, -0.544],
+    [0.031, -0.512],
+    [0.0334, -0.504],
+    [0.0372, -0.47],
+    [0.0394, -0.462],
+    [0.0428, -0.438],
+    [0.0446, -0.43]
+  ];
+  const nose = new THREE.Mesh(lathe(nosePts, segs), hw);
+  nose.castShadow = true;
+  this.pen.add(nose);
+  this.nose = nose;
+
+  const refill = new THREE.Mesh(new THREE.CylinderGeometry(0.0031, 0.0026, 0.028, 16), this.tipMat);
+  refill.position.y = -0.704;
+  this.pen.add(refill);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.0034, 18, 14), this.ballMat);
+  ball.position.y = -0.72;
+  this.pen.add(ball);
+
+  const barrelGeo = new THREE.CylinderGeometry(0.0452, 0.0452, 0.62, 256, 192, false);
+  barrelGeo.translate(0, -0.12, 0);
+  const barrel = new THREE.Mesh(barrelGeo, this.barrelMat);
+  barrel.castShadow = true;
+  barrel.receiveShadow = true;
+  this.pen.add(barrel);
+  this.barrel = barrel;
+
+  const inner = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.034, 0.034, 0.60, 48, 1, true),
+    this.darkMat
+  );
+  inner.position.y = -0.12;
+  this.pen.add(inner);
+
+  function ring(y, r0, r1, h) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, 80), hw);
+    m.position.y = y;
+    m.castShadow = true;
+    return m;
+  }
+  this.pen.add(ring(-0.428, 0.0464, 0.0464, 0.008));
+  this.pen.add(ring(0.192, 0.0468, 0.0462, 0.01));
+  this.pen.add(ring(0.206, 0.043, 0.043, 0.006));
+
+  const mech = new THREE.Mesh(lathe([
+    [0.0438, 0.21],
+    [0.0462, 0.214],
+    [0.0462, 0.392],
+    [0.0448, 0.4],
+    [0.0448, 0.418]
+  ], segs), hw);
+  mech.castShadow = true;
+  this.pen.add(mech);
+
+  const slot = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.118, 0.018), this.darkMat);
+  slot.position.set(0, 0.312, 0.041);
+  this.pen.add(slot);
+
+  const bolt = new THREE.Group();
+  const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.028, 24), hw);
+  stud.rotation.x = Math.PI / 2;
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.0132, 0.0124, 0.006, 24), hw);
+  cap.rotation.x = Math.PI / 2;
+  cap.position.z = 0.016;
+  const knurl = new THREE.Mesh(new THREE.TorusGeometry(0.0112, 0.0011, 8, 28), hw);
+  knurl.position.z = 0.01;
+  bolt.add(stud, cap, knurl);
+  bolt.position.set(0, 0.292, 0.05);
+  this.pen.add(bolt);
+  this.bolt = bolt;
+
+  const finial = new THREE.Mesh(lathe([
+    [0.0, 0.47],
+    [0.018, 0.468],
+    [0.036, 0.458],
+    [0.0435, 0.446],
+    [0.0456, 0.432],
+    [0.0456, 0.418],
+    [0.0, 0.418]
+  ], segs), hw);
+  finial.castShadow = true;
+  this.pen.add(finial);
+
+  this.clip = buildClip(hw);
+  this.pen.add(this.clip);
+
+  this.pen.rotation.z = -Math.PI / 2;
+  this.pen.position.y = 0.01;
+};
+
+PenView.prototype._bindRoll = function () {
+  const self = this;
+  const c = this.canvas;
+  let rolling = false;
+  let lastX = 0;
+  c.addEventListener("pointerdown", function (e) {
+    if (e.shiftKey || e.button === 2 || e.altKey) {
+      rolling = true;
+      lastX = e.clientX;
+      self.controls.enabled = false;
+      c.setPointerCapture(e.pointerId);
     }
-    return clamp01(h);
+  });
+  c.addEventListener("pointermove", function (e) {
+    if (!rolling) return;
+    self.pen.rotateX((e.clientX - lastX) * 0.01);
+    lastX = e.clientX;
+  });
+  function endRoll() {
+    rolling = false;
+    self.controls.enabled = true;
   }
+  c.addEventListener("pointerup", endRoll);
+  c.addEventListener("pointercancel", endRoll);
+  c.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+};
 
-  function voltageRgb(v) {
-    v = R.clamp(v, 0, 110);
-    var stops = [
-      [0, 198, 200, 204],
-      [18, 176, 122, 72],
-      [28, 138, 82, 176],
-      [42, 38, 86, 188],
-      [56, 214, 176, 78],
-      [72, 52, 168, 164],
-      [92, 62, 150, 84],
-      [110, 96, 168, 78]
-    ];
-    for (var i = 0; i < stops.length - 1; i++) {
-      if (v <= stops[i + 1][0]) {
-        var t = (v - stops[i][0]) / (stops[i + 1][0] - stops[i][0] || 1);
-        return [
-          Math.round(lerp(stops[i][1], stops[i + 1][1], t)),
-          Math.round(lerp(stops[i][2], stops[i + 1][2], t)),
-          Math.round(lerp(stops[i][3], stops[i + 1][3], t))
-        ];
-      }
-    }
-    return [198, 200, 204];
-  }
+PenView.prototype.resize = function () {
+  if (!this.renderer) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const rect = this.canvas.getBoundingClientRect();
+  const w = Math.max(320, Math.floor(rect.width));
+  const h = Math.max(240, Math.floor(rect.height));
+  this.renderer.setPixelRatio(dpr);
+  this.renderer.setSize(w, h, false);
+  this.camera.aspect = w / h;
+  this.camera.updateProjectionMatrix();
+  this.cssW = w;
+  this.cssH = h;
+};
 
-  function shadeLand(rgb, light) {
-    var spec = Math.pow(Math.max(0, light), 16) * 110;
-    var diff = 0.34 + light * 0.7;
-    return [
-      Math.min(255, rgb[0] * diff + spec),
-      Math.min(255, rgb[1] * diff + spec),
-      Math.min(255, rgb[2] * diff + spec)
-    ];
-  }
+PenView.prototype.setPrompt = function (prompt) {
+  this.prompt = prompt || "";
+  this._mapsDirty = true;
+};
 
-  function PenView(canvas) {
-    this.canvas = canvas;
-    this.ctx = canvas.getContext("2d");
-    this.recipe = R.defaultRecipe(1);
-    this.rotation = 0.22;
-    this.mill = 1;
+PenView.prototype.setRecipe = function (recipe) {
+  this.recipe = R.validateRecipe(recipe);
+  this._mapsDirty = true;
+};
+
+PenView.prototype.setMill = function (v) {
+  this.mill = Math.max(0, Math.min(1, v));
+  this._mapsDirty = true;
+};
+
+PenView.prototype.setPreset = function (name) {
+  const p = PRESETS[name] || PRESETS.hero;
+  this.preset = PRESETS[name] ? name : "hero";
+  if (!this.camera) return;
+  this.camera.position.set(p.pos[0], p.pos[1], p.pos[2]);
+  this.controls.target.set(p.target[0], p.target[1], p.target[2]);
+  this.controls.autoRotate = !!p.auto && !this.reduced;
+  this.controls.update();
+};
+
+PenView.prototype.startMill = function () {
+  this.milling = true;
+  this.mill = this.reduced ? 1 : 0;
+  this.cutterU = 0;
+  this.stampUntil = 0;
+  this.millStarted = performance.now();
+  this._mapsDirty = true;
+  this._clearParticles();
+  if (this.reduced) {
     this.milling = false;
-    this.cutterU = 0;
-    this.chips = [];
-    this.spin = 0.1;
-    this.raf = 0;
-    this.last = 0;
-    this.dragging = false;
-    this.audioOn = false;
-    this.audio = null;
-    this.chaos = false;
-    this.stampUntil = 0;
-    this.reduced = false;
-    try { this.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-    this.bind();
-    this.resize();
+    this.stampUntil = performance.now() + 2200;
   }
+  this.ensureLoop();
+  if (this.audioOn) this.startAudio();
+};
 
-  PenView.prototype.bind = function () {
-    var self = this;
-    var c = this.canvas;
-    var lastX = 0;
-    function down(x) { self.dragging = true; lastX = x; self.spin = 0; }
-    function move(x) {
-      if (!self.dragging) return;
-      self.rotation += (x - lastX) * 0.008;
-      lastX = x;
-    }
-    function up() { self.dragging = false; }
-    c.addEventListener("pointerdown", function (e) { c.setPointerCapture(e.pointerId); down(e.clientX); });
-    c.addEventListener("pointermove", function (e) { move(e.clientX); });
-    c.addEventListener("pointerup", up);
-    c.addEventListener("pointercancel", up);
-    window.addEventListener("resize", function () { self.resize(); });
-  };
+PenView.prototype.ensureLoop = function () {
+  if (this.raf || this.failed) return;
+  const self = this;
+  this.last = performance.now();
+  function frame(t) {
+    self.raf = requestAnimationFrame(frame);
+    self.tick(t);
+  }
+  this.raf = requestAnimationFrame(frame);
+};
 
-  PenView.prototype.resize = function () {
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    var rect = this.canvas.getBoundingClientRect();
-    var w = Math.max(320, Math.floor(rect.width));
-    var h = Math.max(220, Math.floor(rect.height));
-    this.canvas.width = Math.floor(w * dpr);
-    this.canvas.height = Math.floor(h * dpr);
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    this.cssW = w;
-    this.cssH = h;
-  };
-
-  PenView.prototype.setRecipe = function (recipe) {
-    this.recipe = R.validateRecipe(recipe);
-  };
-
-  PenView.prototype.startMill = function () {
-    this.milling = true;
-    this.mill = this.reduced ? 1 : 0;
-    this.cutterU = 0;
-    this.chips = [];
-    this.stampUntil = 0;
-    if (this.reduced) {
+PenView.prototype.tick = function (t) {
+  const dt = Math.min(0.05, (t - this.last) / 1000);
+  this.last = t;
+  if (this.milling) {
+    const dur = (this.chaos ? 2.1 : 2.7) * 1000;
+    this.mill = Math.min(1, (t - (this.millStarted || t)) / dur);
+    this.cutterU = this.mill;
+    this._spawnMillBits();
+    if (this.mill >= 1) {
       this.milling = false;
-      this.stampUntil = performance.now() + 2200;
-    }
-    this.ensureLoop();
-    if (this.audioOn) this.startAudio();
-  };
-
-  PenView.prototype.ensureLoop = function () {
-    if (this.raf) return;
-    var self = this;
-    this.last = performance.now();
-    function frame(t) {
-      self.raf = requestAnimationFrame(frame);
-      self.tick(t);
-    }
-    this.raf = requestAnimationFrame(frame);
-  };
-
-  PenView.prototype.tick = function (t) {
-    var dt = Math.min(0.05, (t - this.last) / 1000);
-    this.last = t;
-    if (!this.dragging) this.rotation += this.spin * dt;
-    if (this.milling) {
-      this.mill = Math.min(1, this.mill + dt / (this.chaos ? 2.1 : 2.7));
-      this.cutterU = this.mill;
-      this.spawnChips();
-      if (this.mill >= 1) {
-        this.milling = false;
-        this.stampUntil = t + 2400;
-        this.stopAudio();
-      }
-    }
-    this.stepChips(dt);
-    this.draw(t);
-  };
-
-  PenView.prototype.spawnChips = function () {
-    var cap = this.chaos ? 120 : 70;
-    if (this.chips.length > cap) return;
-    var geo = this.geo();
-    var x = geo.x0 + this.cutterU * geo.len;
-    var n = this.chaos ? 7 : 3;
-    for (var i = 0; i < n; i++) {
-      this.chips.push({
-        x: x + (Math.random() - 0.5) * 8,
-        y: geo.cy + (Math.random() - 0.5) * geo.r * 0.7,
-        vx: 50 + Math.random() * (this.chaos ? 160 : 90),
-        vy: -50 - Math.random() * (this.chaos ? 140 : 80),
-        life: 0.4 + Math.random() * 0.45,
-        s: 1.2 + Math.random() * 2.4,
-        spark: Math.random() > (this.chaos ? 0.25 : 0.55)
-      });
-    }
-  };
-
-  PenView.prototype.stepChips = function (dt) {
-    for (var i = this.chips.length - 1; i >= 0; i--) {
-      var p = this.chips[i];
-      p.life -= dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.vy += 240 * dt;
-      if (p.life <= 0) this.chips.splice(i, 1);
-    }
-  };
-
-  PenView.prototype.geo = function () {
-    var w = this.cssW, h = this.cssH;
-    var len = Math.min(w * 0.76, 700);
-    var r = Math.min(h * 0.068, 22);
-    var shake = 0;
-    if (this.chaos && this.milling) shake = Math.sin(performance.now() / 28) * 1.6;
-    return { w: w, h: h, x0: (w - len) / 2 + 36 + shake, len: len, r: r, cy: h * 0.54 + shake * 0.3 };
-  };
-
-  PenView.prototype.draw = function (t) {
-    var ctx = this.ctx, g = this.geo(), rec = this.recipe;
-    var w = g.w, h = g.h;
-    ctx.clearRect(0, 0, w, h);
-
-    var dark = document.documentElement.getAttribute("data-mode") === "dark";
-    var bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, dark ? "#1c1d20" : "#f7f7f5");
-    bg.addColorStop(1, dark ? "#101114" : "#ecece8");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.fillStyle = dark ? "rgba(0,0,0,.45)" : "rgba(40,40,40,.12)";
-    ctx.beginPath();
-    ctx.ellipse(g.x0 + g.len * 0.46, g.cy + g.r + 22, g.len * 0.4, 10, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    this.drawTip(ctx, g, rec);
-    this.drawBarrel(ctx, g, rec);
-    this.drawLever(ctx, g, rec);
-    this.drawClip(ctx, g, rec);
-    if (this.milling || this.mill < 1) this.drawCutter(ctx, g);
-    this.drawChips(ctx);
-    this.drawHud(ctx, g, rec, t || performance.now());
-  };
-
-  PenView.prototype.drawBarrel = function (ctx, g, rec) {
-    var imgW = Math.max(2, Math.floor(g.len * 1.4));
-    var imgH = Math.max(2, Math.floor(g.r * 2.4));
-    var img = ctx.createImageData(imgW, imgH);
-    var data = img.data;
-    var land = voltageRgb(rec.voltage);
-    var pocket = rec.twoTone ? voltageRgb(rec.accentVoltage) : [28, 32, 40];
-    var rot = this.rotation;
-    var mill = this.mill;
-    var depth = rec.depth;
-
-    for (var y = 0; y < imgH; y++) {
-      var ny = ((y + 0.5) / imgH) * 2 - 1;
-      var nz = Math.sqrt(Math.max(0, 1 - ny * ny));
-      var theta = Math.asin(Math.max(-1, Math.min(1, ny)));
-      var v = wrap01(theta / Math.PI + 0.5 + rot);
-      var lightBase = 0.28 + nz * 0.72;
-      for (var x = 0; x < imgW; x++) {
-        var u = (x + 0.5) / imgW;
-        var carved = u <= mill + 0.002;
-        var hgt = carved ? heightAt(u, v, rec) : 0.9;
-        var pocketAmt = carved ? clamp01((0.55 - hgt) / 0.45) * depth : 0;
-        var hx = carved ? (heightAt(Math.min(1, u + 0.01), v, rec) - hgt) : 0;
-        var light = clamp01(lightBase - pocketAmt * 0.7 + hx * 2.2);
-        var rgb;
-        if (pocketAmt > 0.35) {
-          var wall = shadeLand(pocket, 0.25 + light * 0.35);
-          rgb = [
-            lerp(wall[0], 12, pocketAmt * 0.55),
-            lerp(wall[1], 14, pocketAmt * 0.55),
-            lerp(wall[2], 18, pocketAmt * 0.55)
-          ];
-        } else {
-          rgb = shadeLand(land, light);
-        }
-        var i = (y * imgW + x) * 4;
-        data[i] = rgb[0]; data[i + 1] = rgb[1]; data[i + 2] = rgb[2]; data[i + 3] = 255;
-      }
-    }
-
-    ctx.save();
-    ctx.beginPath();
-    roundBarrel(ctx, g);
-    ctx.clip();
-    var off = this._barrel || (this._barrel = document.createElement("canvas"));
-    off.width = imgW;
-    off.height = imgH;
-    off.getContext("2d").putImageData(img, 0, 0);
-    ctx.drawImage(off, g.x0, g.cy - g.r, g.len, g.r * 2);
-    var spec = ctx.createLinearGradient(0, g.cy - g.r, 0, g.cy + g.r);
-    spec.addColorStop(0, "rgba(255,255,255,.0)");
-    spec.addColorStop(0.22, "rgba(255,255,255,.34)");
-    spec.addColorStop(0.4, "rgba(255,255,255,.04)");
-    spec.addColorStop(1, "rgba(0,0,0,.32)");
-    ctx.fillStyle = spec;
-    ctx.fillRect(g.x0, g.cy - g.r, g.len, g.r * 2);
-    ctx.restore();
-
-    ctx.strokeStyle = "rgba(30,30,32,.28)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    roundBarrel(ctx, g);
-    ctx.stroke();
-  };
-
-  function roundBarrel(ctx, g) {
-    var x = g.x0, y = g.cy - g.r, w = g.len, h = g.r * 2;
-    ctx.moveTo(x, y);
-    ctx.lineTo(x + w - 6, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + 6);
-    ctx.lineTo(x + w, y + h - 6);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - 6, y + h);
-    ctx.lineTo(x, y + h);
-    ctx.closePath();
-  }
-
-  PenView.prototype.drawTip = function (ctx, g, rec) {
-    var rgb = voltageRgb(rec.voltage);
-    var grd = ctx.createLinearGradient(0, g.cy - g.r, 0, g.cy + g.r);
-    grd.addColorStop(0, "rgb(" + Math.min(255, rgb[0] + 20) + "," + Math.min(255, rgb[1] + 20) + "," + Math.min(255, rgb[2] + 20) + ")");
-    grd.addColorStop(0.45, "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")");
-    grd.addColorStop(1, "rgb(" + Math.max(0, rgb[0] - 40) + "," + Math.max(0, rgb[1] - 40) + "," + Math.max(0, rgb[2] - 40) + ")");
-    ctx.fillStyle = grd;
-    ctx.beginPath();
-    ctx.moveTo(g.x0 + 1, g.cy - g.r);
-    ctx.lineTo(g.x0 - g.r * 3.4, g.cy - 2.2);
-    ctx.lineTo(g.x0 - g.r * 3.7, g.cy);
-    ctx.lineTo(g.x0 - g.r * 3.4, g.cy + 2.2);
-    ctx.lineTo(g.x0 + 1, g.cy + g.r);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = "#1a1a1c";
-    ctx.beginPath();
-    ctx.ellipse(g.x0 - g.r * 3.7, g.cy, 2.2, 2.6, 0, 0, Math.PI * 2);
-    ctx.fill();
-  };
-
-  PenView.prototype.drawLever = function (ctx, g, rec) {
-    var rgb = voltageRgb(rec.voltage);
-    var x = g.x0 + g.len;
-    ctx.fillStyle = "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")";
-    ctx.fillRect(x - 1, g.cy - g.r, 12, g.r * 2);
-    ctx.fillStyle = "rgb(" + Math.max(0, rgb[0] - 30) + "," + Math.max(0, rgb[1] - 30) + "," + Math.max(0, rgb[2] - 30) + ")";
-    ctx.beginPath();
-    ctx.moveTo(x - 22, g.cy - g.r + 1);
-    ctx.lineTo(x + 10, g.cy - g.r + 1);
-    ctx.lineTo(x + 14, g.cy - g.r + 7);
-    ctx.lineTo(x - 4, g.cy - 1);
-    ctx.lineTo(x - 18, g.cy - 1);
-    ctx.closePath();
-    ctx.fill();
-  };
-
-  PenView.prototype.drawClip = function (ctx, g, rec) {
-    var rgb = voltageRgb(rec.voltage);
-    var x = g.x0 + g.len - 108;
-    ctx.strokeStyle = "rgb(" + Math.max(0, rgb[0] - 50) + "," + Math.max(0, rgb[1] - 50) + "," + Math.max(0, rgb[2] - 50) + ")";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(x, g.cy - g.r + 1);
-    ctx.lineTo(x + 78, g.cy - g.r + 1);
-    ctx.quadraticCurveTo(x + 86, g.cy - g.r + 1, x + 84, g.cy - g.r + 8);
-    ctx.stroke();
-    ctx.fillStyle = document.documentElement.getAttribute("data-mode") === "dark" ? "#101114" : "#ecece8";
-    ctx.beginPath();
-    ctx.ellipse(x + 40, g.cy - g.r + 1, 9, 1.8, 0, 0, Math.PI * 2);
-    ctx.fill();
-  };
-
-  PenView.prototype.drawCutter = function (ctx, g) {
-    var x = g.x0 + this.cutterU * g.len;
-    var y = g.cy - g.r - 6;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.fillStyle = "#8a9098";
-    ctx.fillRect(-4, -26, 8, 24);
-    ctx.fillStyle = "#d5dbe1";
-    ctx.beginPath();
-    ctx.moveTo(-6, -3);
-    ctx.lineTo(6, -3);
-    ctx.lineTo(2.5, 11);
-    ctx.lineTo(-2.5, 11);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = this.chaos ? "rgba(255,80,40,.95)" : "rgba(255,180,60,.9)";
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.arc(0, 8, this.chaos ? 9 : 7, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-  };
-
-  PenView.prototype.drawChips = function (ctx) {
-    for (var i = 0; i < this.chips.length; i++) {
-      var p = this.chips[i];
-      ctx.globalAlpha = Math.max(0, p.life * 1.6);
-      ctx.fillStyle = p.spark ? "#ffb347" : "#d9dde2";
-      ctx.fillRect(p.x, p.y, p.s, p.s * 0.6);
-    }
-    ctx.globalAlpha = 1;
-  };
-
-  PenView.prototype.drawHud = function (ctx, g, rec, t) {
-    var level = R.chatterLevel(rec, this.chaos);
-    if (this.milling && level) {
-      ctx.fillStyle = level === "scream" ? "#b42318" : "#c2410c";
-      ctx.font = "800 12px ui-sans-serif, system-ui, sans-serif";
-      ctx.fillText(level === "scream" ? "END MILL SCREAMING" : "TOOL CHATTER!", 14, 22);
-    }
-    if (this.stampUntil && t < this.stampUntil) {
-      ctx.save();
-      ctx.translate(g.w * 0.72, g.h * 0.28);
-      ctx.rotate(-0.22);
-      ctx.strokeStyle = "#c2410c";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(-78, -18, 156, 36);
-      ctx.fillStyle = "#c2410c";
-      ctx.font = "800 13px ui-sans-serif, system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(rec.stamp || "GRAIL CERTIFIED", 0, 5);
-      ctx.restore();
-      ctx.textAlign = "left";
-    }
-  };
-
-  PenView.prototype.startAudio = function () {
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!this.audio) this.audio = { ctx: new AC() };
-      var ctx = this.audio.ctx;
-      if (ctx.state === "suspended") ctx.resume();
+      this.stampUntil = t + 2400;
       this.stopAudio();
-      var osc = ctx.createOscillator();
-      var noise = ctx.createBufferSource();
-      var buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-      var data = buf.getChannelData(0);
-      for (var i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.4;
-      noise.buffer = buf;
-      noise.loop = true;
-      var g1 = ctx.createGain();
-      var g2 = ctx.createGain();
-      g1.gain.value = this.chaos ? 0.045 : 0.03;
-      g2.gain.value = this.chaos ? 0.04 : 0.025;
-      osc.type = "sawtooth";
-      osc.frequency.value = this.chaos ? 210 : 148;
-      osc.connect(g1); g1.connect(ctx.destination);
-      noise.connect(g2); g2.connect(ctx.destination);
-      osc.start(); noise.start();
-      this.audio.nodes = [osc, noise];
-    } catch (e) {}
-  };
-
-  PenView.prototype.stopAudio = function () {
-    if (!this.audio || !this.audio.nodes) return;
-    this.audio.nodes.forEach(function (n) { try { n.stop(); } catch (e) {} });
-    this.audio.nodes = null;
-  };
-
-  PenView.prototype.exportCard = function (meta) {
-    var card = document.createElement("canvas");
-    card.width = 1200;
-    card.height = 760;
-    var ctx = card.getContext("2d");
-    ctx.fillStyle = "#f4f4f1";
-    ctx.fillRect(0, 0, 1200, 760);
-    ctx.fillStyle = "#111";
-    ctx.font = "800 40px ui-sans-serif, system-ui, sans-serif";
-    ctx.fillText(meta.model || this.recipe.model, 56, 70);
-    ctx.font = "700 22px ui-sans-serif, system-ui, sans-serif";
-    ctx.fillStyle = "#c2410c";
-    ctx.fillText(this.recipe.price || "$377 + tariffs", 56, 106);
-    ctx.fillStyle = "#555";
-    ctx.font = "500 18px ui-sans-serif, system-ui, sans-serif";
-    ctx.fillText((this.recipe.drop || "") + "  ·  " + (meta.prompt || "custom mill"), 56, 136);
-
-    var snap = document.createElement("canvas");
-    snap.width = this.canvas.width;
-    snap.height = this.canvas.height;
-    snap.getContext("2d").drawImage(this.canvas, 0, 0);
-    ctx.drawImage(snap, 30, 150, 1140, 430);
-
-    ctx.save();
-    ctx.translate(980, 200);
-    ctx.rotate(-0.2);
-    ctx.strokeStyle = "#c2410c";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(-90, -22, 180, 44);
-    ctx.fillStyle = "#c2410c";
-    ctx.font = "800 16px ui-sans-serif, system-ui, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(this.recipe.stamp || "GRAIL CERTIFIED", 0, 6);
-    ctx.restore();
-
-    ctx.fillStyle = "#1b1612";
-    ctx.font = "500 20px ui-sans-serif, system-ui, sans-serif";
-    wrapText(ctx, this.recipe.note, 56, 630, 1080, 26);
-    ctx.fillStyle = "#c2410c";
-    ctx.font = "700 16px ui-sans-serif, system-ui, sans-serif";
-    ctx.fillText("machinedpens.github.io/pattern-forge  ·  not a real drop, sadly", 56, 728);
-    return card;
-  };
-
-  function wrapText(ctx, text, x, y, max, lh) {
-    var words = String(text || "").split(" ");
-    var line = "";
-    for (var i = 0; i < words.length; i++) {
-      var test = line ? line + " " + words[i] : words[i];
-      if (ctx.measureText(test).width > max) {
-        ctx.fillText(line, x, y);
-        line = words[i];
-        y += lh;
-      } else line = test;
+      this._mapsDirty = true;
+    } else if (Math.abs(this.mill - this._millBakeAt) > 0.012) {
+      this._mapsDirty = true;
     }
-    if (line) ctx.fillText(line, x, y);
   }
+  if (!this.milling && !this.controls.autoRotate && !this.reduced) {
+    this.pen.rotateX(this.spin * dt * 0.15);
+  }
+  this._stepParticles(dt);
+  this._updateTool(t);
+  this.controls.update();
+  this.draw(t);
+};
 
-  root.PatternRender = { PenView: PenView, heightAt: heightAt, voltageRgb: voltageRgb };
-})(typeof window !== "undefined" ? window : globalThis);
+PenView.prototype._mapSize = function () {
+  const mobile = (this.cssW || 800) < 640;
+  return mobile ? { width: 512, height: 256 } : { width: 1024, height: 512 };
+};
+
+PenView.prototype._recipeKey = function (size) {
+  const r = this.recipe;
+  return [r.family, r.depth, r.spacing, r.twist, r.scale, r.voltage, r.twoTone, r.accentVoltage, r.seed, r.finish, this.prompt, size.width, size.height].join("|");
+};
+
+PenView.prototype._applyMaps = function () {
+  if (!this.ready) return;
+  const size = this.milling ? { width: 512, height: 256 } : this._mapSize();
+  const key = this._recipeKey(size);
+  if (this._bakeKey !== key) {
+    this._fullBake = M.bakeMaps(this.recipe, { width: size.width, height: size.height, mill: 1, prompt: this.prompt });
+    this._blankBake = M.bakeMaps(this.recipe, { width: size.width, height: size.height, mill: 0, prompt: this.prompt });
+    this._bakeKey = key;
+  }
+  const bake = this.mill >= 0.999 ? this._fullBake : M.compositeMill(this._fullBake, this._blankBake, this.mill);
+  this._millBakeAt = this.mill;
+  this._mapsDirty = false;
+
+  const dispose = function (tex) { if (tex) tex.dispose(); };
+  dispose(this.barrelMat.map);
+  dispose(this.barrelMat.normalMap);
+  dispose(this.barrelMat.roughnessMap);
+  dispose(this.barrelMat.metalnessMap);
+  dispose(this.barrelMat.aoMap);
+  dispose(this.barrelMat.displacementMap);
+
+  const albedo = textureFromBake(bake, "albedo", THREE.SRGBColorSpace);
+  const normal = textureFromBake(bake, "normal");
+  const rough = textureFromBake(bake, "roughness");
+  const metal = textureFromBake(bake, "metalness");
+  const ao = textureFromBake(bake, "ao");
+  const disp = textureFromBake(bake, "displacement");
+
+  this.barrelMat.map = albedo;
+  this.barrelMat.normalMap = normal;
+  this.barrelMat.roughnessMap = rough;
+  this.barrelMat.metalnessMap = metal;
+  this.barrelMat.aoMap = ao;
+  this.barrelMat.displacementMap = disp;
+  this.barrelMat.displacementScale = 0.0022 + this.recipe.depth * 0.0036;
+  this.barrelMat.displacementBias = -this.barrelMat.displacementScale * 0.72;
+  this.barrelMat.needsUpdate = true;
+
+  const mat = bake.material;
+  const col = new THREE.Color("rgb(" + mat.land[0] + "," + mat.land[1] + "," + mat.land[2] + ")");
+  this.hardwareMat.color.copy(col);
+  this.hardwareMat.roughness = mat.roughness;
+  this.hardwareMat.metalness = mat.metalness;
+  this.hardwareMat.envMapIntensity = mat.env;
+  this.barrelMat.color.set(0xffffff);
+  this.barrelMat.metalness = 1;
+  this.barrelMat.roughness = 1;
+};
+
+PenView.prototype._updateTool = function (t) {
+  if (!this.tool) return;
+  const on = this.milling || this.mill < 1;
+  this.tool.visible = on && !this.reduced;
+  if (!this.tool.visible) return;
+  const x = -0.43 + this.cutterU * 0.62;
+  const shake = this.chaos ? Math.sin(t / 28) * 0.004 : 0;
+  this.tool.position.set(x, 0.058 + shake, 0.0);
+  this.tool.rotation.y = t * 0.04;
+  this.tool.userData.glow.intensity = this.chaos ? 1.8 : 0.9;
+  if (this.chaos) this.pen.position.y = 0.01 + Math.sin(t / 28) * 0.003;
+  else this.pen.position.y = 0.01;
+};
+
+PenView.prototype._clearParticles = function () {
+  this._sparkLife.fill(0);
+  this._chipLife.fill(0);
+  this._sparkVel = [];
+  this._chipVel = [];
+};
+
+PenView.prototype._spawnMillBits = function () {
+  const x = -0.43 + this.cutterU * 0.62;
+  const nSpark = this.chaos ? 8 : 4;
+  const nChip = this.chaos ? 6 : 3;
+  let i, idx;
+  for (i = 0; i < nSpark; i++) {
+    idx = this._sparkLife.findIndex(function (v) { return v <= 0; });
+    if (idx < 0) break;
+    this._sparkLife[idx] = 0.25 + Math.random() * 0.35;
+    this._sparkPos[idx * 3] = x + (Math.random() - 0.5) * 0.02;
+    this._sparkPos[idx * 3 + 1] = 0.05 + Math.random() * 0.01;
+    this._sparkPos[idx * 3 + 2] = (Math.random() - 0.5) * 0.03;
+    this._sparkVel[idx] = {
+      x: (Math.random() - 0.2) * 0.35,
+      y: 0.12 + Math.random() * 0.28,
+      z: (Math.random() - 0.5) * 0.4
+    };
+  }
+  for (i = 0; i < nChip; i++) {
+    idx = this._chipLife.findIndex(function (v) { return v <= 0; });
+    if (idx < 0) break;
+    this._chipLife[idx] = 0.4 + Math.random() * 0.4;
+    this._chipPos[idx * 3] = x;
+    this._chipPos[idx * 3 + 1] = 0.048;
+    this._chipPos[idx * 3 + 2] = (Math.random() - 0.5) * 0.02;
+    this._chipVel[idx] = {
+      x: 0.08 + Math.random() * 0.18,
+      y: 0.08 + Math.random() * 0.16,
+      z: (Math.random() - 0.5) * 0.22
+    };
+  }
+};
+
+PenView.prototype._stepParticles = function (dt) {
+  let i, v;
+  for (i = 0; i < this._sparkMax; i++) {
+    if (this._sparkLife[i] <= 0) {
+      this._sparkPos[i * 3 + 1] = -10;
+      continue;
+    }
+    this._sparkLife[i] -= dt;
+    v = this._sparkVel[i] || { x: 0, y: 0, z: 0 };
+    v.y -= 0.9 * dt;
+    this._sparkPos[i * 3] += v.x * dt;
+    this._sparkPos[i * 3 + 1] += v.y * dt;
+    this._sparkPos[i * 3 + 2] += v.z * dt;
+  }
+  for (i = 0; i < this._chipMax; i++) {
+    if (this._chipLife[i] <= 0) {
+      this._chipPos[i * 3 + 1] = -10;
+      continue;
+    }
+    this._chipLife[i] -= dt;
+    v = this._chipVel[i] || { x: 0, y: 0, z: 0 };
+    v.y -= 1.1 * dt;
+    this._chipPos[i * 3] += v.x * dt;
+    this._chipPos[i * 3 + 1] += v.y * dt;
+    this._chipPos[i * 3 + 2] += v.z * dt;
+  }
+  if (this.sparks) this.sparks.geometry.attributes.position.needsUpdate = true;
+  if (this.chips) this.chips.geometry.attributes.position.needsUpdate = true;
+};
+
+PenView.prototype.draw = function (t) {
+  if (!this.renderer) return;
+  if (this._mapsDirty) this._applyMaps();
+  this.renderer.render(this.scene, this.camera);
+  this._drawHud(t || performance.now());
+};
+
+PenView.prototype._drawHud = function (t) {
+  const chatter = document.getElementById("pf-mill-hud");
+  const stamp = document.getElementById("pf-stamp");
+  const level = R.chatterLevel(this.recipe, this.chaos);
+  if (chatter) {
+    if (this.milling && level) {
+      chatter.hidden = false;
+      chatter.dataset.level = level;
+      chatter.textContent = level === "scream" ? "END MILL SCREAMING" : "TOOL CHATTER!";
+    } else chatter.hidden = true;
+  }
+  if (stamp) {
+    if (this.stampUntil && t < this.stampUntil) {
+      stamp.hidden = false;
+      stamp.textContent = this.recipe.stamp || "GRAIL CERTIFIED";
+    } else stamp.hidden = true;
+  }
+};
+
+PenView.prototype.startAudio = function () {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!this.audio) this.audio = { ctx: new AC() };
+    const ctx = this.audio.ctx;
+    if (ctx.state === "suspended") ctx.resume();
+    this.stopAudio();
+    const osc = ctx.createOscillator();
+    const noise = ctx.createBufferSource();
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.4;
+    noise.buffer = buf;
+    noise.loop = true;
+    const g1 = ctx.createGain();
+    const g2 = ctx.createGain();
+    g1.gain.value = this.chaos ? 0.045 : 0.03;
+    g2.gain.value = this.chaos ? 0.04 : 0.025;
+    osc.type = "sawtooth";
+    osc.frequency.value = this.chaos ? 210 : 148;
+    osc.connect(g1); g1.connect(ctx.destination);
+    noise.connect(g2); g2.connect(ctx.destination);
+    osc.start(); noise.start();
+    this.audio.nodes = [osc, noise];
+  } catch (e) {}
+};
+
+PenView.prototype.stopAudio = function () {
+  if (!this.audio || !this.audio.nodes) return;
+  this.audio.nodes.forEach(function (n) { try { n.stop(); } catch (e) {} });
+  this.audio.nodes = null;
+};
+
+PenView.prototype.snapshot = function () {
+  this.draw();
+  const snap = document.createElement("canvas");
+  snap.width = this.canvas.width;
+  snap.height = this.canvas.height;
+  snap.getContext("2d").drawImage(this.canvas, 0, 0);
+  return snap;
+};
+
+PenView.prototype.exportCard = function (meta) {
+  const card = document.createElement("canvas");
+  card.width = 1200;
+  card.height = 760;
+  const ctx = card.getContext("2d");
+  ctx.fillStyle = "#101114";
+  ctx.fillRect(0, 0, 1200, 760);
+  ctx.fillStyle = "#f3f0ea";
+  ctx.font = "800 40px ui-sans-serif, system-ui, sans-serif";
+  ctx.fillText(meta.model || this.recipe.model, 56, 70);
+  ctx.font = "700 22px ui-sans-serif, system-ui, sans-serif";
+  ctx.fillStyle = "#e07a3d";
+  ctx.fillText(this.recipe.price || "$377 + tariffs", 56, 106);
+  ctx.fillStyle = "#b7b1a8";
+  ctx.font = "500 18px ui-sans-serif, system-ui, sans-serif";
+  ctx.fillText((this.recipe.drop || "") + "  ·  " + (meta.prompt || "custom mill"), 56, 136);
+
+  const snap = this.snapshot();
+  ctx.drawImage(snap, 30, 150, 1140, 430);
+
+  ctx.save();
+  ctx.translate(980, 200);
+  ctx.rotate(-0.2);
+  ctx.strokeStyle = "#e07a3d";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(-90, -22, 180, 44);
+  ctx.fillStyle = "#e07a3d";
+  ctx.font = "800 16px ui-sans-serif, system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(this.recipe.stamp || "GRAIL CERTIFIED", 0, 6);
+  ctx.restore();
+
+  ctx.fillStyle = "#ece7df";
+  ctx.font = "500 20px ui-sans-serif, system-ui, sans-serif";
+  wrapText(ctx, this.recipe.note, 56, 630, 1080, 26);
+  ctx.fillStyle = "#e07a3d";
+  ctx.font = "700 16px ui-sans-serif, system-ui, sans-serif";
+  ctx.fillText("machinedpens.github.io/pattern-forge  ·  not a real drop, sadly", 56, 728);
+  return card;
+};
+
+function wrapText(ctx, text, x, y, max, lh) {
+  const words = String(text || "").split(" ");
+  let line = "";
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + " " + words[i] : words[i];
+    if (ctx.measureText(test).width > max) {
+      ctx.fillText(line, x, y);
+      line = words[i];
+      y += lh;
+    } else line = test;
+  }
+  if (line) ctx.fillText(line, x, y);
+}
+
+window.PatternRender = { PenView: PenView, heightAt: M.heightAt, voltageRgb: M.voltageRgb };
+window.dispatchEvent(new Event("pattern-render-ready"));
+
+export { PenView };
