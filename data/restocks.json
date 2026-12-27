@@ -1891,8 +1891,8 @@
           },
           "product": "Thunderstorm Titanium CamPen - Right and Left Hand",
           "product_url": "https://www.billetspin.com/campen/p/thunderstorm-titanium-campen",
-          "qty": 4,
-          "qty_variants": 2
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Titanium Aether Soul Pen",
@@ -2690,7 +2690,7 @@
           },
           "product": "Bankers \"Illuminated\" Dragonskin Bolt",
           "product_url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 1
         },
         {
@@ -3022,7 +3022,7 @@
           },
           "product": "Brass Bolt",
           "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
-          "qty": 14,
+          "qty": 13,
           "qty_variants": 1
         },
         {
@@ -3088,7 +3088,7 @@
           },
           "product": "Copper Bolt",
           "product_url": "https://karaskustoms.com/products/copper-bolt-qb",
-          "qty": 15,
+          "qty": 14,
           "qty_variants": 1
         },
         {
@@ -3100,7 +3100,7 @@
           },
           "product": "Copper Bolt",
           "product_url": "https://karaskustoms.com/products/copper-bolt-qb",
-          "qty": 14,
+          "qty": 13,
           "qty_variants": 1
         },
         {
@@ -5418,7 +5418,9 @@
             "currency": "USD"
           },
           "product": "basik.001 rollerball pen",
-          "product_url": "https://everydaykaras.com/products/basik-001-rollerball-pen"
+          "product_url": "https://everydaykaras.com/products/basik-001-rollerball-pen",
+          "qty": 34,
+          "qty_variants": 1
         },
         {
           "name": "basik.001+COMPAKT.bxx1 Bundle",
@@ -5453,7 +5455,7 @@
           },
           "product": "basik.009 rollerball pen",
           "product_url": "https://everydaykaras.com/products/basik-009-rollerball-pen",
-          "qty": 34,
+          "qty": 31,
           "qty_variants": 1
         },
         {
@@ -5500,7 +5502,9 @@
             "currency": "USD"
           },
           "product": "Brass basik.001+COMPAKT.bxx1 Limited Bundle",
-          "product_url": "https://everydaykaras.com/products/brass-basik-001-compakt-bxx1-limited-bundle"
+          "product_url": "https://everydaykaras.com/products/brass-basik-001-compakt-bxx1-limited-bundle",
+          "qty": 30,
+          "qty_variants": 1
         },
         {
           "name": "Brass basik.009+COMPAKT.bxx9 Limited Bundle",
@@ -5558,7 +5562,9 @@
             "currency": "USD"
           },
           "product": "COMPAKT.bxx1 limited release",
-          "product_url": "https://everydaykaras.com/products/compakt-bxx1-limited-release"
+          "product_url": "https://everydaykaras.com/products/compakt-bxx1-limited-release",
+          "qty": 31,
+          "qty_variants": 1
         },
         {
           "name": "COMPAKT.bxx9 limited release",
@@ -7528,7 +7534,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 109,
+          "qty": 108,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -15071,7 +15077,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-26T23:54:07.175Z",
+      "changed_at": "2026-12-27T00:03:15.131Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15958,7 +15964,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-26T23:54:07.175Z",
+      "changed_at": "2026-12-27T00:03:15.131Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16713,7 +16719,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-26T23:54:07.175Z",
+      "changed_at": "2026-12-27T00:03:15.131Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17663,7 +17669,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-26T23:54:07.175Z",
+      "changed_at": "2026-12-27T00:03:15.131Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20690,7 +20696,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-26T23:54:07.175Z",
+      "changed_at": "2026-12-27T00:03:15.131Z",
       "in_stock": 144,
       "total": 176,
       "items": [
@@ -23358,7 +23364,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-26T23:54:07.175Z",
+      "changed_at": "2026-12-27T00:03:15.131Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24574,7 +24580,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-26T23:54:07.175Z",
+      "changed_at": "2026-12-27T00:03:15.131Z",
       "in_stock": 61,
       "total": 270,
       "items": [
@@ -25595,7 +25601,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-26T23:54:07.175Z",
+      "changed_at": "2026-12-27T00:03:15.131Z",
       "in_stock": 23,
       "total": 61,
       "items": [
