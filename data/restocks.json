@@ -14963,7 +14963,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-27T11:03:09.142Z",
+      "changed_at": "2026-12-27T11:18:19.417Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15850,7 +15850,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-27T11:03:09.142Z",
+      "changed_at": "2026-12-27T11:18:19.417Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16605,7 +16605,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-27T11:03:09.142Z",
+      "changed_at": "2026-12-27T11:18:19.417Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17555,7 +17555,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-27T11:03:09.142Z",
+      "changed_at": "2026-12-27T11:18:19.417Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20582,7 +20582,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-27T11:03:09.142Z",
+      "changed_at": "2026-12-27T11:18:19.417Z",
       "in_stock": 143,
       "total": 176,
       "items": [
@@ -23226,7 +23226,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-27T11:03:09.142Z",
+      "changed_at": "2026-12-27T11:18:19.417Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24442,8 +24442,8 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-27T11:03:09.142Z",
-      "in_stock": 60,
+      "changed_at": "2026-12-27T11:18:19.417Z",
+      "in_stock": 29,
       "total": 270,
       "items": [
         {
@@ -24557,17 +24557,6 @@
           },
           "product": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 102",
           "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-102/",
-          "maker": "maverick-customs"
-        },
-        {
-          "name": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 103",
-          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-103/",
-          "price": {
-            "amount": 125,
-            "currency": "USD"
-          },
-          "product": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 103",
-          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-103/",
           "maker": "maverick-customs"
         },
         {
@@ -24736,17 +24725,6 @@
           "maker": "maverick-customs"
         },
         {
-          "name": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 98",
-          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-98/",
-          "price": {
-            "amount": 100,
-            "currency": "USD"
-          },
-          "product": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 98",
-          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-98/",
-          "maker": "maverick-customs"
-        },
-        {
           "name": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 99",
           "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-99/",
           "price": {
@@ -24789,325 +24767,6 @@
           "product": "Nottingham Tactical TiButton Full Size Titanium G2 Full Digital RHSL Blasted/Tumbled Pen",
           "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-full-size-titanium-g2-full-digital-rhsl-blasted-tumbled-pen/",
           "maker": "nottingham-tactical"
-        },
-        {
-          "name": "Nottingham Tactical TiButton Titanium G2 Full Size Full Spiral Flute RHSL Black Cerakote & Blasted Pen",
-          "url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-g2-full-size-full-spiral-flute-rhsl-black-cerakote-blasted-pen/",
-          "price": {
-            "amount": 325,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Titanium G2 Full Size Full Spiral Flute RHSL Black Cerakote & Blasted Pen",
-          "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-g2-full-size-full-spiral-flute-rhsl-black-cerakote-blasted-pen/",
-          "maker": "nottingham-tactical"
-        },
-        {
-          "name": "Nottingham Tactical TiButton Titanium Parker Marksman RHSL Tumbled Pen",
-          "url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-parker-marksman-rhsl-tumbled-pen/",
-          "price": {
-            "amount": 200,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Titanium Parker Marksman RHSL Tumbled Pen",
-          "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-parker-marksman-rhsl-tumbled-pen/",
-          "maker": "nottingham-tactical"
-        },
-        {
-          "name": "Nottingham Tactical TiButton Titanium Parker Standard RHDL Tumbled Pen",
-          "url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-parker-standard-rhdl-tumbled-pen/",
-          "price": {
-            "amount": 150,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Titanium Parker Standard RHDL Tumbled Pen",
-          "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-parker-standard-rhdl-tumbled-pen/",
-          "maker": "nottingham-tactical"
-        },
-        {
-          "name": "Tactile Turn Anso Pen Brass",
-          "url": "https://www.americanedgeknives.com/tactile-turn-anso-pen-brass/",
-          "price": {
-            "amount": 179,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Anso Pen Brass",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-anso-pen-brass/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Anso Pen Titanium",
-          "url": "https://www.americanedgeknives.com/tactile-turn-anso-pen-titanium/",
-          "price": {
-            "amount": 199,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Anso Pen Titanium",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-anso-pen-titanium/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Bolt Action Short All Star Pen Seasonal Release 10-BA2-SEA-ALL",
-          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-all-star-pen-seasonal-release-10-ba2-sea-all/",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Short All Star Pen Seasonal Release 10-BA2-SEA-ALL",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-all-star-pen-seasonal-release-10-ba2-sea-all/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Bolt Action Short Pen Green Ultem 10-BA2-ULT-GRN",
-          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-green-ultem-10-ba2-ult-grn/",
-          "price": {
-            "amount": 99,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Short Pen Green Ultem 10-BA2-ULT-GRN",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-green-ultem-10-ba2-ult-grn/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Bolt Action Short Pen Stonewashed Titanium Shop Series",
-          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-stonewashed-titanium-shop-series/",
-          "price": {
-            "amount": 99,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Short Pen Stonewashed Titanium Shop Series",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-stonewashed-titanium-shop-series/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Bolt Action Short Pen Titanium Arcade Limited Release 10-BA2-TTM-ARC",
-          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-arcade-limited-release-10-ba2-ttm-arc/",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Short Pen Titanium Arcade Limited Release 10-BA2-TTM-ARC",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-arcade-limited-release-10-ba2-ttm-arc/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Bolt Action Short Pen Titanium Bolt",
-          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-bolt/",
-          "price": {
-            "amount": 99,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Short Pen Titanium Bolt",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-bolt/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Bolt Action Short Pen Titanium Roswell Limited Release 10-BA2-SEA-ROS",
-          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-roswell-limited-release-10-ba2-sea-ros/",
-          "price": {
-            "amount": 169,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Short Pen Titanium Roswell Limited Release 10-BA2-SEA-ROS",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-roswell-limited-release-10-ba2-sea-ros/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Bolt Action Standard All Star Pen Seasonal Release 10-BA1-SEA-ALL",
-          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-all-star-pen-seasonal-release-10-ba1-sea-all/",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Standard All Star Pen Seasonal Release 10-BA1-SEA-ALL",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-all-star-pen-seasonal-release-10-ba1-sea-all/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Bolt Action Standard Pen Titanium Arcade Limited Release 10-BA1-TTM-ARC",
-          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-arcade-limited-release-10-ba1-ttm-arc/",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Standard Pen Titanium Arcade Limited Release 10-BA1-TTM-ARC",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-arcade-limited-release-10-ba1-ttm-arc/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Bolt Action Standard Pen Titanium Bolt",
-          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-bolt-1/",
-          "price": {
-            "amount": 99,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Standard Pen Titanium Bolt",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-bolt-1/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Bolt Action Standard Pen Titanium Roswell Limited Release 10-BA1-SEA-ROS",
-          "url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-roswell-limited-release-10-ba1-sea-ros/",
-          "price": {
-            "amount": 169,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Bolt Action Standard Pen Titanium Roswell Limited Release 10-BA1-SEA-ROS",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-roswell-limited-release-10-ba1-sea-ros/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Clip Action Pen Titanium CWF Earth",
-          "url": "https://www.americanedgeknives.com/tactile-turn-clip-action-pen-titanium-cwf-earth/",
-          "price": {
-            "amount": 199,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Clip Action Pen Titanium CWF Earth",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-pen-titanium-cwf-earth/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Clip Action Standard Pen DLC Titanium 10-CA1-TTM-DLC",
-          "url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-dlc-titanium-10-ca1-ttm-dlc/",
-          "price": {
-            "amount": 199,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Clip Action Standard Pen DLC Titanium 10-CA1-TTM-DLC",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-dlc-titanium-10-ca1-ttm-dlc/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Clip Action Standard Pen Stonewashed Titanium 10-CA1-TTM-STW",
-          "url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-stonewashed-titanium-10-ca1-ttm-stw/",
-          "price": {
-            "amount": 139,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Clip Action Standard Pen Stonewashed Titanium 10-CA1-TTM-STW",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-stonewashed-titanium-10-ca1-ttm-stw/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Clip Action Standard Pen Titanium 10-CA1-TTM-TTM",
-          "url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-titanium-10-ca1-ttm-ttm/",
-          "price": {
-            "amount": 119,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Clip Action Standard Pen Titanium 10-CA1-TTM-TTM",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-titanium-10-ca1-ttm-ttm/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Short Side Click Pen Stonewash Titanium Ti Clip",
-          "url": "https://www.americanedgeknives.com/tactile-turn-short-side-click-pen-stonewash-titanium-ti-clip/",
-          "price": {
-            "amount": 119,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Short Side Click Pen Stonewash Titanium Ti Clip",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-short-side-click-pen-stonewash-titanium-ti-clip/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Short Side Click Pen Titanium Ti Clip",
-          "url": "https://www.americanedgeknives.com/tactile-turn-short-side-click-pen-titanium-ti-clip/",
-          "price": {
-            "amount": 119,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Short Side Click Pen Titanium Ti Clip",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-short-side-click-pen-titanium-ti-clip/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Side Click Short Pen Groove Seasonal Release Titanium",
-          "url": "https://www.americanedgeknives.com/tactile-turn-side-click-short-pen-groove-seasonal-release-titanium/",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Side Click Short Pen Groove Seasonal Release Titanium",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-short-pen-groove-seasonal-release-titanium/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Side Click Short Pen Titanium Arcade Limited Release 10-SC2-TTM-ARC",
-          "url": "https://www.americanedgeknives.com/tactile-turn-side-click-short-pen-titanium-arcade-limited-release-10-sc2-ttm-arc/",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Side Click Short Pen Titanium Arcade Limited Release 10-SC2-TTM-ARC",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-short-pen-titanium-arcade-limited-release-10-sc2-ttm-arc/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Side Click Standard Pen Groove Seasonal Titanium",
-          "url": "https://www.americanedgeknives.com/tactile-turn-side-click-standard-pen-groove-seasonal-titanium/",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Side Click Standard Pen Groove Seasonal Titanium",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-standard-pen-groove-seasonal-titanium/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Side Click Standard Pen Titanium Arcade Limited Release 10-SC1-TTM-ARC",
-          "url": "https://www.americanedgeknives.com/tactile-turn-side-click-standard-pen-titanium-arcade-limited-release-10-sc1-ttm-arc/",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Side Click Standard Pen Titanium Arcade Limited Release 10-SC1-TTM-ARC",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-standard-pen-titanium-arcade-limited-release-10-sc1-ttm-arc/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Slim Switch Pen Titanium Bronze Switch",
-          "url": "https://www.americanedgeknives.com/tactile-turn-slim-switch-pen-titanium-bronze-switch/",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Slim Switch Pen Titanium Bronze Switch",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-slim-switch-pen-titanium-bronze-switch/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Slim Switch Standard Pen DLC Titanium Gold Accents American Edge Exclusive",
-          "url": "https://www.americanedgeknives.com/tactile-turn-slim-switch-standard-pen-dlc-titanium-gold-accents-american-edge-exclusive/",
-          "price": {
-            "amount": 199,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Slim Switch Standard Pen DLC Titanium Gold Accents American Edge Exclusive",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-slim-switch-standard-pen-dlc-titanium-gold-accents-american-edge-exclusive/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Switch Pen Titanium Satin Switch Short",
-          "url": "https://www.americanedgeknives.com/tactile-turn-switch-pen-titanium-satin-switch-short/",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Switch Pen Titanium Satin Switch Short",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-switch-pen-titanium-satin-switch-short/",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Tonal Slate Bolt Action Standard Pen",
-          "url": "https://www.americanedgeknives.com/tactile-turn-tonal-slate-bolt-action-standard-pen/",
-          "price": {
-            "amount": 129,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Tonal Slate Bolt Action Standard Pen",
-          "product_url": "https://www.americanedgeknives.com/tactile-turn-tonal-slate-bolt-action-standard-pen/",
-          "maker": "tactile-turn"
         }
       ]
     },
@@ -25452,7 +25111,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-27T11:03:09.142Z",
+      "changed_at": "2026-12-27T11:18:19.417Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26485,6 +26144,502 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-american-edge-20024-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "maverick-customs",
+      "watch_id": "american-edge",
+      "product_name": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 103",
+      "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-103/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 125,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 103"
+    },
+    {
+      "id": "soldout-american-edge-20019-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "maverick-customs",
+      "watch_id": "american-edge",
+      "product_name": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 98",
+      "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-zombie-splatter-cerakote-aluminum-butterscotch-micarta-flipper-98/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 100,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Maverick Customs Flipper Universal Pen Zombie Splatter Cerakote Aluminum Butterscotch Micarta Flipper 98"
+    },
+    {
+      "id": "soldout-american-edge-19765-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Bolt Action Standard Pen Titanium Roswell Limited Release 10-BA1-SEA-ROS",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-roswell-limited-release-10-ba1-sea-ros/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 169,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Bolt Action Standard Pen Titanium Roswell Limited Release 10-BA1-SEA-ROS"
+    },
+    {
+      "id": "soldout-american-edge-19764-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Bolt Action Short Pen Titanium Roswell Limited Release 10-BA2-SEA-ROS",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-roswell-limited-release-10-ba2-sea-ros/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 169,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Bolt Action Short Pen Titanium Roswell Limited Release 10-BA2-SEA-ROS"
+    },
+    {
+      "id": "soldout-american-edge-17913-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Clip Action Pen Titanium CWF Earth",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-pen-titanium-cwf-earth/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Clip Action Pen Titanium CWF Earth"
+    },
+    {
+      "id": "soldout-american-edge-17911-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Side Click Short Pen Titanium Arcade Limited Release 10-SC2-TTM-ARC",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-short-pen-titanium-arcade-limited-release-10-sc2-ttm-arc/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Side Click Short Pen Titanium Arcade Limited Release 10-SC2-TTM-ARC"
+    },
+    {
+      "id": "soldout-american-edge-17910-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Side Click Standard Pen Titanium Arcade Limited Release 10-SC1-TTM-ARC",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-standard-pen-titanium-arcade-limited-release-10-sc1-ttm-arc/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Side Click Standard Pen Titanium Arcade Limited Release 10-SC1-TTM-ARC"
+    },
+    {
+      "id": "soldout-american-edge-17909-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Bolt Action Short Pen Titanium Arcade Limited Release 10-BA2-TTM-ARC",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-arcade-limited-release-10-ba2-ttm-arc/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Bolt Action Short Pen Titanium Arcade Limited Release 10-BA2-TTM-ARC"
+    },
+    {
+      "id": "soldout-american-edge-17908-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Bolt Action Standard Pen Titanium Arcade Limited Release 10-BA1-TTM-ARC",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-arcade-limited-release-10-ba1-ttm-arc/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Bolt Action Standard Pen Titanium Arcade Limited Release 10-BA1-TTM-ARC"
+    },
+    {
+      "id": "soldout-american-edge-17907-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Clip Action Standard Pen DLC Titanium 10-CA1-TTM-DLC",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-dlc-titanium-10-ca1-ttm-dlc/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Clip Action Standard Pen DLC Titanium 10-CA1-TTM-DLC"
+    },
+    {
+      "id": "soldout-american-edge-17906-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Clip Action Standard Pen Stonewashed Titanium 10-CA1-TTM-STW",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-stonewashed-titanium-10-ca1-ttm-stw/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 139,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Clip Action Standard Pen Stonewashed Titanium 10-CA1-TTM-STW"
+    },
+    {
+      "id": "soldout-american-edge-17905-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Clip Action Standard Pen Titanium 10-CA1-TTM-TTM",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-clip-action-standard-pen-titanium-10-ca1-ttm-ttm/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 119,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Clip Action Standard Pen Titanium 10-CA1-TTM-TTM"
+    },
+    {
+      "id": "soldout-american-edge-17513-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Anso Pen Titanium",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-anso-pen-titanium/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Anso Pen Titanium"
+    },
+    {
+      "id": "soldout-american-edge-17512-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Anso Pen Brass",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-anso-pen-brass/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 179,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Anso Pen Brass"
+    },
+    {
+      "id": "soldout-american-edge-16422-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Short Side Click Pen Stonewash Titanium Ti Clip",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-short-side-click-pen-stonewash-titanium-ti-clip/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 119,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Short Side Click Pen Stonewash Titanium Ti Clip"
+    },
+    {
+      "id": "soldout-american-edge-15655-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "american-edge",
+      "product_name": "Nottingham Tactical TiButton Titanium Parker Marksman RHSL Tumbled Pen",
+      "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-parker-marksman-rhsl-tumbled-pen/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 200,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Nottingham Tactical TiButton Titanium Parker Marksman RHSL Tumbled Pen"
+    },
+    {
+      "id": "soldout-american-edge-15651-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "american-edge",
+      "product_name": "Nottingham Tactical TiButton Titanium G2 Full Size Full Spiral Flute RHSL Black Cerakote & Blasted Pen",
+      "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-g2-full-size-full-spiral-flute-rhsl-black-cerakote-blasted-pen/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 325,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Nottingham Tactical TiButton Titanium G2 Full Size Full Spiral Flute RHSL Black Cerakote & Blasted Pen"
+    },
+    {
+      "id": "soldout-american-edge-15650-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "american-edge",
+      "product_name": "Nottingham Tactical TiButton Titanium Parker Standard RHDL Tumbled Pen",
+      "product_url": "https://www.americanedgeknives.com/nottingham-tactical-tibutton-titanium-parker-standard-rhdl-tumbled-pen/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 150,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Nottingham Tactical TiButton Titanium Parker Standard RHDL Tumbled Pen"
+    },
+    {
+      "id": "soldout-american-edge-15462-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Bolt Action Short Pen Green Ultem 10-BA2-ULT-GRN",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-green-ultem-10-ba2-ult-grn/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Bolt Action Short Pen Green Ultem 10-BA2-ULT-GRN"
+    },
+    {
+      "id": "soldout-american-edge-15279-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Bolt Action Standard All Star Pen Seasonal Release 10-BA1-SEA-ALL",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-all-star-pen-seasonal-release-10-ba1-sea-all/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Bolt Action Standard All Star Pen Seasonal Release 10-BA1-SEA-ALL"
+    },
+    {
+      "id": "soldout-american-edge-15278-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Bolt Action Short All Star Pen Seasonal Release 10-BA2-SEA-ALL",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-all-star-pen-seasonal-release-10-ba2-sea-all/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Bolt Action Short All Star Pen Seasonal Release 10-BA2-SEA-ALL"
+    },
+    {
+      "id": "soldout-american-edge-14391-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Slim Switch Standard Pen DLC Titanium Gold Accents American Edge Exclusive",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-slim-switch-standard-pen-dlc-titanium-gold-accents-american-edge-exclusive/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 199,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Slim Switch Standard Pen DLC Titanium Gold Accents American Edge Exclusive"
+    },
+    {
+      "id": "soldout-american-edge-13156-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Bolt Action Short Pen Stonewashed Titanium Shop Series",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-stonewashed-titanium-shop-series/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Bolt Action Short Pen Stonewashed Titanium Shop Series"
+    },
+    {
+      "id": "soldout-american-edge-13145-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Tonal Slate Bolt Action Standard Pen",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-tonal-slate-bolt-action-standard-pen/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 129,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Tonal Slate Bolt Action Standard Pen"
+    },
+    {
+      "id": "soldout-american-edge-12814-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Side Click Standard Pen Groove Seasonal Titanium",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-standard-pen-groove-seasonal-titanium/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Side Click Standard Pen Groove Seasonal Titanium"
+    },
+    {
+      "id": "soldout-american-edge-12813-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Side Click Short Pen Groove Seasonal Release Titanium",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-side-click-short-pen-groove-seasonal-release-titanium/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Side Click Short Pen Groove Seasonal Release Titanium"
+    },
+    {
+      "id": "soldout-american-edge-11990-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Switch Pen Titanium Satin Switch Short",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-switch-pen-titanium-satin-switch-short/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Switch Pen Titanium Satin Switch Short"
+    },
+    {
+      "id": "soldout-american-edge-11989-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Slim Switch Pen Titanium Bronze Switch",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-slim-switch-pen-titanium-bronze-switch/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Slim Switch Pen Titanium Bronze Switch"
+    },
+    {
+      "id": "soldout-american-edge-11986-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Bolt Action Standard Pen Titanium Bolt",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-standard-pen-titanium-bolt-1/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Bolt Action Standard Pen Titanium Bolt"
+    },
+    {
+      "id": "soldout-american-edge-7007-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Short Side Click Pen Titanium Ti Clip",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-short-side-click-pen-titanium-ti-clip/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 119,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Short Side Click Pen Titanium Ti Clip"
+    },
+    {
+      "id": "soldout-american-edge-7005-20261227T111801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "american-edge",
+      "product_name": "Tactile Turn Bolt Action Short Pen Titanium Bolt",
+      "product_url": "https://www.americanedgeknives.com/tactile-turn-bolt-action-short-pen-titanium-bolt/",
+      "detected_at": "2026-12-27T11:18:01.615Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Tactile Turn Bolt Action Short Pen Titanium Bolt"
+    },
     {
       "id": "soldout-focusworks-sideswipe-51821165248644-20261227T093027",
       "type": "sold_out",
