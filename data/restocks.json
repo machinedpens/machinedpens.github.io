@@ -2051,8 +2051,8 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-27T02:17:59.620Z",
-      "in_stock": 29,
+      "changed_at": "2026-12-27T02:48:12.128Z",
+      "in_stock": 28,
       "total": 580,
       "items": [
         {
@@ -2274,16 +2274,6 @@
           },
           "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
           "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
-        },
-        {
-          "name": "Sideswipe Gen 2 EDC Pen Shadowskin – #74/Parker",
-          "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
-          "price": {
-            "amount": 353,
-            "currency": "USD"
-          },
-          "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
-          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Shadowskin – #75/Parker",
@@ -7502,7 +7492,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 107,
+          "qty": 106,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -14985,7 +14975,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-27T02:33:02.433Z",
+      "changed_at": "2026-12-27T02:48:12.128Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15872,7 +15862,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-27T02:33:02.433Z",
+      "changed_at": "2026-12-27T02:48:12.128Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16627,7 +16617,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-27T02:33:02.433Z",
+      "changed_at": "2026-12-27T02:48:12.128Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17577,7 +17567,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-27T02:33:02.433Z",
+      "changed_at": "2026-12-27T02:48:12.128Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20604,7 +20594,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-27T02:33:02.433Z",
+      "changed_at": "2026-12-27T02:48:12.128Z",
       "in_stock": 144,
       "total": 176,
       "items": [
@@ -23272,7 +23262,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-27T02:33:02.433Z",
+      "changed_at": "2026-12-27T02:48:12.128Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24488,7 +24478,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-27T02:33:02.433Z",
+      "changed_at": "2026-12-27T02:48:12.128Z",
       "in_stock": 60,
       "total": 270,
       "items": [
@@ -25498,7 +25488,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-27T02:33:02.433Z",
+      "changed_at": "2026-12-27T02:48:12.128Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26531,6 +26521,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-focusworks-sideswipe-69083247345796-20261227T024525",
+      "type": "sold_out",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Gen 2 EDC Pen Shadowskin – #74/Parker",
+      "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
+      "detected_at": "2026-12-27T02:45:25.992Z",
+      "price": {
+        "amount": 353,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
+      "in_stock_since": "2026-12-26T22:30:27.228Z",
+      "sold_out_in_ms": 15298764
+    },
     {
       "id": "soldout-everyday-karas-67549012590841-20261227T021543",
       "type": "sold_out",
