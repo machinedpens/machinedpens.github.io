@@ -188,6 +188,32 @@ function formatPrice(v, currency) {
   return String(currency || "") + n.toLocaleString("en-US");
 }
 
+// Optional per-source result filters, configured in the Worker's stored source list:
+//   allowCategoryIds: keep only items whose own category id, or any ancestor id in its
+//                     category path, is in this list (items without category info are dropped)
+//   excludeWords:     drop items whose title contains any of these words (case-insensitive)
+//   categoryIdPath / categoryPathPath: where the category id and path live on each raw item
+function categoryAllowed(it, src) {
+  const allow = Array.isArray(src.allowCategoryIds) ? src.allowCategoryIds.map(String) : null;
+  if (!allow || !allow.length) return true;
+  const ids = [];
+  const own = atPath(it, src.categoryIdPath || "category.id");
+  if (own != null && own !== "") ids.push(String(own));
+  const path = atPath(it, src.categoryPathPath || "category.path");
+  if (Array.isArray(path)) for (const p of path) {
+    const v = p && typeof p === "object" ? p.id : p;
+    if (v != null && v !== "") ids.push(String(v));
+  }
+  return ids.some((id) => allow.includes(id));
+}
+
+export function titleExcluded(title, src) {
+  const words = Array.isArray(src && src.excludeWords) ? src.excludeWords : null;
+  if (!words || !words.length) return false;
+  const t = String(title || "").normalize("NFKC").toLowerCase();
+  return words.some((w) => typeof w === "string" && w.trim() && t.includes(w.normalize("NFKC").toLowerCase().trim()));
+}
+
 export function parseJsonSearch(html, src, pageUrl) {
   const data = extractEmbeddedJson(html);
   if (!data) return null;
@@ -199,6 +225,7 @@ export function parseJsonSearch(html, src, pageUrl) {
   const out = [];
   for (const it of raw) {
     if (!it || typeof it !== "object") continue;
+    if (!categoryAllowed(it, src)) continue;
     let id = atPath(it, f.id || "id");
     if ((id == null || id === "") && src.idFrom && src.idFrom.field && src.idFrom.pattern) {
       try {
@@ -221,9 +248,11 @@ export function parseJsonSearch(html, src, pageUrl) {
     let image = "";
     const rawImg = f.image ? atPath(it, f.image) : "";
     try { if (rawImg) image = new URL(decodeEntities(String(rawImg)), pageUrl).href; } catch {}
+    const title = decodeEntities(String(atPath(it, f.title || "title") || ""));
+    if (titleExcluded(title, src)) continue;
     out.push({
       id,
-      title: decodeEntities(String(atPath(it, f.title || "title") || "")),
+      title,
       price: formatPrice(atPath(it, f.price || "price"), src.currency),
       url, image, available,
     });
@@ -263,6 +292,9 @@ async function jsonSearchReport(src, report) {
     }
     let parsed = parseJsonSearch(await resp.text(), src, url);
     if (emptyNotFound && !parsed) parsed = [];
+    // With dropNotFoundItems, a 404 page's embedded items are discarded even when present:
+    // some search pages answer a no-hit query with 404 plus unrelated fallback results.
+    if (emptyNotFound && src.dropNotFoundItems === true) parsed = [];
     if (!parsed) { status = 200; report.items = null; report.status = 200; return { parsed: false, pages }; }
     for (const it of parsed) {
       if (seen.has(it.id)) continue;
@@ -335,6 +367,7 @@ export function parseJsonApiSearch(data, src) {
   const out = [];
   for (const it of raw) {
     if (!it || typeof it !== "object") continue;
+    if (!categoryAllowed(it, src)) continue;
     let id = atPath(it, f.id || "id");
     if ((id == null || id === "") && src.idFrom && src.idFrom.field && src.idFrom.pattern) {
       try {
@@ -356,9 +389,11 @@ export function parseJsonApiSearch(data, src) {
     let image = "";
     const rawImg = f.image ? imageValue(atPath(it, f.image)) : "";
     try { if (rawImg) image = new URL(decodeEntities(rawImg), base).href; } catch {}
+    const title = decodeEntities(String(atPath(it, f.title || "name") || ""));
+    if (titleExcluded(title, src)) continue;
     out.push({
       id,
-      title: decodeEntities(String(atPath(it, f.title || "name") || "")),
+      title,
       price: formatPrice(atPath(it, f.price || "price"), src.currency),
       url, image, available,
     });
