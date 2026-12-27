@@ -1,0 +1,15 @@
+{
+  "name": "pattern-forge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Workers AI backend for the Pattern Forge pen game",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run --outdir dist"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -19,6 +19,8 @@ The published site is this folder: HTML, CSS, JS, `makers.json`, map data, and t
 | `makers.json` | All maker records (`updated`, `attrs_source`, optional `lists`, and a `makers` array) |
 | `tools/aa_audit.js` | WCAG AA contrast audit (see Contrast audit). Loads `tools/aa_audit.html` per mode |
 | `tools/smoke-test.mjs` | Behavioural smoke suite; runs `tools/smoke.html` in headless Chrome |
+| `pattern-forge/` | Prompt-to-pattern pen game. Local engine on Pages; optional Workers AI via `pattern-worker/` |
+| `pattern-worker/` | Isolated Cloudflare Worker for Pattern Forge recipes. Does not share `push-worker/` |
 | `tools/derive_attrs.py` | Rerunnable script that fills each maker’s `mechanisms` and `materials` from a product catalog (see Mechanism and material data). Not loaded by the site |
 | `maker-map-still.png` | Home-map still, also used as `og:image` |
 | `data/us-canada.topo.json` | Detailed US + Canada land for the home map (object `usca`) |
