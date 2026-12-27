@@ -7,6 +7,16 @@
       "date": "2026-12-27",
       "entries": [
         {
+          "title": "Swipe back to pens that sold fast.",
+          "text": "The \"Selling fast\" cards at the top of Stock Watch and Stats are now a row you can swipe through. Pens selling fast right now come first, followed by recent \"Sold fast\" cards for pens that sold out quickly, showing how many sold, how long it took and how long ago. Swipe, or use the arrows, and the next card peeks in at the edge.",
+          "tag": "Selling fast"
+        },
+        {
+          "title": "Pattern Forge shows just the barrel.",
+          "text": "Pattern Forge now shows only the machined titanium barrel, framed close up, with sharper 3D grooves and studio lighting so every pattern is easy to see.",
+          "tag": "Map"
+        },
+        {
           "title": "Pattern Forge in 3D.",
           "text": "The Pattern Forge pen is now a real 3D titanium barrel. Orbit it, zoom into the milled grooves, and watch the CNC pass carve pockets with studio lighting. Sandbox, Commission, Chaos mode, and the Pen Card download still work.",
           "tag": "Map"
@@ -21,6 +31,15 @@
     {
       "date": "2026-12-26",
       "entries": [
+        {
+          "title": "In stock gets the Terminal log look.",
+          "text": "In the Terminal theme, the In stock tab on Stock Watch now reads like the Latest log, with plain rows, dashed dividers and bracketed buttons."
+        },
+        {
+          "title": "New makers on the map:",
+          "text": "Sakura Craft Lab, TRAVELER'S COMPANY and PLOTTER, all from Japan. PLOTTER is marked inactive, since its pen line has been discontinued.",
+          "tag": "Map"
+        },
         {
           "title": "Pen photos.",
           "text": "Tap the photo button on a pen on Stock Watch or a maker page to see it. Use Next and Prev, or swipe, to flip through that maker's other pens without closing the photo.",
