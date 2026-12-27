@@ -14963,7 +14963,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-27T16:48:06.102Z",
+      "changed_at": "2026-12-27T16:59:01.286Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15850,7 +15850,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-27T16:48:06.102Z",
+      "changed_at": "2026-12-27T16:59:01.286Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16605,7 +16605,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-27T16:48:06.102Z",
+      "changed_at": "2026-12-27T16:59:01.286Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17555,7 +17555,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-27T16:48:06.102Z",
+      "changed_at": "2026-12-27T16:59:01.286Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20582,7 +20582,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-27T16:48:06.102Z",
+      "changed_at": "2026-12-27T16:59:01.286Z",
       "in_stock": 143,
       "total": 176,
       "items": [
@@ -22171,8 +22171,8 @@
       "baselined_at": "2026-12-13T04:43:59.097Z",
       "short": "ACK",
       "short_label": "ACK",
-      "changed_at": "2026-12-25T15:18:01.728Z",
-      "in_stock": 48,
+      "changed_at": "2026-12-27T16:59:01.286Z",
+      "in_stock": 47,
       "total": 53,
       "items": [
         {
@@ -22272,17 +22272,6 @@
           },
           "product": "BSC-P Copper Click Tank - Starlingear Collab - One of a Kind",
           "product_url": "https://www.arizonacustomknives.com/products/1149382/",
-          "maker": "blackside-customs"
-        },
-        {
-          "name": "BSC-P Copper Click Tank - Starlingear Collab - One of a Kind",
-          "url": "https://www.arizonacustomknives.com/products/1149385/",
-          "price": {
-            "amount": 2395,
-            "currency": "USD"
-          },
-          "product": "BSC-P Copper Click Tank - Starlingear Collab - One of a Kind",
-          "product_url": "https://www.arizonacustomknives.com/products/1149385/",
           "maker": "blackside-customs"
         },
         {
@@ -23226,7 +23215,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-27T16:48:06.102Z",
+      "changed_at": "2026-12-27T16:59:01.286Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24442,7 +24431,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-27T16:48:06.102Z",
+      "changed_at": "2026-12-27T16:59:01.286Z",
       "in_stock": 60,
       "total": 270,
       "items": [
@@ -25452,7 +25441,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-27T16:48:06.102Z",
+      "changed_at": "2026-12-27T16:59:01.286Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26485,6 +26474,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-arizona-custom-knives-1149385-20261227T165755",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "blackside-customs",
+      "watch_id": "arizona-custom-knives",
+      "product_name": "BSC-P Copper Click Tank - Starlingear Collab - One of a Kind",
+      "product_url": "https://www.arizonacustomknives.com/products/1149385/",
+      "detected_at": "2026-12-27T16:57:55.005Z",
+      "price": {
+        "amount": 2395,
+        "currency": "USD"
+      },
+      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
+      "product": "BSC-P Copper Click Tank - Starlingear Collab - One of a Kind"
+    },
     {
       "id": "restock-spoke-design-48700252389588-20261227T163101",
       "type": "restock",
