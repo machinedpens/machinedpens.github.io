@@ -6,11 +6,12 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 const R = window.PatternRecipe;
 const M = window.PatternMaps;
 
+const PEN_CENTER = [-0.12, 0.01, 0];
 const PRESETS = {
-  hero: { pos: [0.78, 0.34, 1.92], target: [0.0, 0.0, 0], auto: false },
-  macro: { pos: [0.02, 0.08, 0.34], target: [-0.04, 0.01, 0.02], auto: false },
-  side: { pos: [0.0, 0.1, 2.05], target: [0, 0.0, 0], auto: false },
-  turntable: { pos: [0.86, 0.32, 1.88], target: [0.0, 0.0, 0], auto: true }
+  hero: { pos: [0.78, 0.36, 2.62], target: PEN_CENTER, auto: false },
+  macro: { pos: [-0.08, 0.08, 0.34], target: [-0.16, 0.01, 0.02], auto: false },
+  side: { pos: [-0.12, 0.12, 2.78], target: PEN_CENTER, auto: false },
+  turntable: { pos: [0.82, 0.34, 2.58], target: PEN_CENTER, auto: true }
 };
 
 function textureFromBake(bake, key, colorSpace) {
@@ -72,16 +73,16 @@ function lathe(points, segs) {
 function hexScrew() {
   const g = new THREE.Group();
   const head = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.0072, 0.0072, 0.0032, 6),
+    new THREE.CylinderGeometry(0.0064, 0.0064, 0.003, 6),
     null
   );
-  head.rotation.x = Math.PI / 2;
+  head.rotation.z = Math.PI / 2;
   const socket = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.0026, 0.0026, 0.0034, 6),
+    new THREE.CylinderGeometry(0.0024, 0.0024, 0.0032, 6),
     new THREE.MeshStandardMaterial({ color: 0x1a1c1f, metalness: 0.4, roughness: 0.55 })
   );
-  socket.rotation.x = Math.PI / 2;
-  socket.position.z = 0.0004;
+  socket.rotation.z = Math.PI / 2;
+  socket.position.x = -0.0004;
   g.add(head);
   g.add(socket);
   g.userData.head = head;
@@ -90,42 +91,47 @@ function hexScrew() {
 
 function buildClip(mat) {
   const group = new THREE.Group();
+  /* Pen local: +Y is the finial, -Y is the nose. After the pen rolls onto its side,
+     local -X becomes world up, so the clip sits on top of the barrel. */
+  const mountY = 0.414;
+  const bladeLen = 0.172;
+  const topX = -0.0592;
+
   const shape = new THREE.Shape();
-  shape.moveTo(0, 0);
-  shape.lineTo(0.168, 0);
-  shape.quadraticCurveTo(0.182, 0, 0.184, 0.01);
-  shape.lineTo(0.176, 0.018);
-  shape.quadraticCurveTo(0.17, 0.022, 0.158, 0.02);
-  shape.lineTo(0.012, 0.016);
-  shape.quadraticCurveTo(0, 0.015, 0, 0.008);
+  shape.moveTo(0, -0.009);
+  shape.lineTo(0.15, -0.0082);
+  shape.quadraticCurveTo(0.168, -0.008, 0.172, 0);
+  shape.quadraticCurveTo(0.168, 0.008, 0.15, 0.0082);
+  shape.lineTo(0, 0.009);
   shape.closePath();
   const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.011,
+    depth: 0.0056,
     bevelEnabled: true,
-    bevelThickness: 0.0014,
-    bevelSize: 0.0012,
-    bevelSegments: 3,
+    bevelThickness: 0.0008,
+    bevelSize: 0.0007,
+    bevelSegments: 2,
     curveSegments: 10
   });
-  geo.rotateX(Math.PI / 2);
-  geo.translate(0, 0, -0.0055);
-  const clip = new THREE.Mesh(geo, mat);
-  clip.castShadow = true;
-  clip.rotation.z = Math.PI / 2;
-  clip.position.set(0, 0.348, 0.056);
-  group.add(clip);
+  /* Shape X = length, Y = width, Z = thickness.
+     Map length onto -Y (toward the nose), width onto Z, thickness onto -X (outward). */
+  geo.rotateZ(-Math.PI / 2);
+  geo.rotateY(Math.PI / 2);
+  const blade = new THREE.Mesh(geo, mat);
+  blade.castShadow = true;
+  blade.position.set(topX, mountY, 0);
+  group.add(blade);
 
-  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.012, 0.028), mat);
-  bridge.position.set(0, 0.352, 0.05);
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.02, 0.03), mat);
+  bridge.position.set(-0.051, mountY - 0.002, 0);
   bridge.castShadow = true;
   group.add(bridge);
 
   const s1 = hexScrew();
   s1.userData.head.material = mat;
-  s1.position.set(0.006, 0.356, 0.05);
+  s1.position.set(-0.058, mountY - 0.002, 0.007);
   const s2 = hexScrew();
   s2.userData.head.material = mat;
-  s2.position.set(-0.006, 0.356, 0.05);
+  s2.position.set(-0.058, mountY - 0.002, -0.007);
   group.add(s1);
   group.add(s2);
   return group;
@@ -209,17 +215,17 @@ PenView.prototype._initThree = function () {
 
   this.scene = new THREE.Scene();
   this.scene.background = new THREE.Color(0x0b0c0e);
-  this.scene.fog = new THREE.Fog(0x0b0c0e, 2.2, 4.6);
+  this.scene.fog = new THREE.Fog(0x0b0c0e, 4.2, 8.0);
 
   this.camera = new THREE.PerspectiveCamera(30, 1.6, 0.02, 20);
   this.controls = new OrbitControls(this.camera, canvas);
   this.controls.enableDamping = true;
   this.controls.dampingFactor = 0.07;
   this.controls.minDistance = 0.16;
-  this.controls.maxDistance = 2.4;
+  this.controls.maxDistance = 4.2;
   this.controls.maxPolarAngle = Math.PI * 0.92;
   this.controls.minPolarAngle = 0.08;
-  this.controls.target.set(0.02, 0.02, 0);
+  this.controls.target.set(PEN_CENTER[0], PEN_CENTER[1], PEN_CENTER[2]);
   this.controls.autoRotateSpeed = 1.35;
 
   const envPack = makeStudioEnv(renderer);
