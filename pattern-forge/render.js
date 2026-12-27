@@ -6,10 +6,10 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 const R = window.PatternRecipe;
 const M = window.PatternMaps;
 
-const PEN_CENTER = [-0.12, 0.01, 0];
+const PEN_CENTER = [0, 0.01, 0];
 const PRESETS = {
   hero: { pos: [0.78, 0.36, 2.62], target: PEN_CENTER, auto: false },
-  macro: { pos: [-0.08, 0.08, 0.34], target: [-0.16, 0.01, 0.02], auto: false },
+  macro: { pos: [-0.08, 0.08, 0.34], target: [0, 0.01, 0], auto: false },
   side: { pos: [-0.12, 0.12, 2.78], target: PEN_CENTER, auto: false },
   turntable: { pos: [0.82, 0.34, 2.58], target: PEN_CENTER, auto: true }
 };
@@ -68,73 +68,6 @@ function makeStudioEnv(renderer) {
 function lathe(points, segs) {
   const pts = points.map(function (p) { return new THREE.Vector2(p[0], p[1]); });
   return new THREE.LatheGeometry(pts, segs || 96);
-}
-
-function hexScrew() {
-  const g = new THREE.Group();
-  const head = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.0064, 0.0064, 0.003, 6),
-    null
-  );
-  head.rotation.z = Math.PI / 2;
-  const socket = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.0024, 0.0024, 0.0032, 6),
-    new THREE.MeshStandardMaterial({ color: 0x1a1c1f, metalness: 0.4, roughness: 0.55 })
-  );
-  socket.rotation.z = Math.PI / 2;
-  socket.position.x = -0.0004;
-  g.add(head);
-  g.add(socket);
-  g.userData.head = head;
-  return g;
-}
-
-function buildClip(mat) {
-  const group = new THREE.Group();
-  /* Pen local: +Y is the finial, -Y is the nose. After the pen rolls onto its side,
-     local -X becomes world up, so the clip sits on top of the barrel. */
-  const mountY = 0.414;
-  const bladeLen = 0.172;
-  const topX = -0.0592;
-
-  const shape = new THREE.Shape();
-  shape.moveTo(0, -0.009);
-  shape.lineTo(0.15, -0.0082);
-  shape.quadraticCurveTo(0.168, -0.008, 0.172, 0);
-  shape.quadraticCurveTo(0.168, 0.008, 0.15, 0.0082);
-  shape.lineTo(0, 0.009);
-  shape.closePath();
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.0056,
-    bevelEnabled: true,
-    bevelThickness: 0.0008,
-    bevelSize: 0.0007,
-    bevelSegments: 2,
-    curveSegments: 10
-  });
-  /* Shape X = length, Y = width, Z = thickness.
-     Map length onto -Y (toward the nose), width onto Z, thickness onto -X (outward). */
-  geo.rotateZ(-Math.PI / 2);
-  geo.rotateY(Math.PI / 2);
-  const blade = new THREE.Mesh(geo, mat);
-  blade.castShadow = true;
-  blade.position.set(topX, mountY, 0);
-  group.add(blade);
-
-  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.02, 0.03), mat);
-  bridge.position.set(-0.051, mountY - 0.002, 0);
-  bridge.castShadow = true;
-  group.add(bridge);
-
-  const s1 = hexScrew();
-  s1.userData.head.material = mat;
-  s1.position.set(-0.058, mountY - 0.002, 0.007);
-  const s2 = hexScrew();
-  s2.userData.head.material = mat;
-  s2.position.set(-0.058, mountY - 0.002, -0.007);
-  group.add(s1);
-  group.add(s2);
-  return group;
 }
 
 function buildTool() {
@@ -230,12 +163,12 @@ PenView.prototype._initThree = function () {
 
   const envPack = makeStudioEnv(renderer);
   this.scene.environment = envPack.env;
-  this.scene.environmentIntensity = 1.05;
+  this.scene.environmentIntensity = 0.9;
 
-  const hemi = new THREE.HemisphereLight(0xdde6f2, 0x0a0b0d, 0.22);
+  const hemi = new THREE.HemisphereLight(0xdde6f2, 0x0a0b0d, 0.1);
   this.scene.add(hemi);
-  const key = new THREE.DirectionalLight(0xfff1de, 2.1);
-  key.position.set(0.7, 1.1, 0.8);
+  const key = new THREE.DirectionalLight(0xfff1de, 3.2);
+  key.position.set(-0.9, 0.55, 0.9);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
   key.shadow.camera.near = 0.2;
@@ -245,11 +178,11 @@ PenView.prototype._initThree = function () {
   key.shadow.camera.top = 1;
   key.shadow.camera.bottom = -1;
   this.scene.add(key);
-  const fill = new THREE.DirectionalLight(0xb9c8de, 0.55);
-  fill.position.set(-0.8, 0.4, 0.5);
+  const fill = new THREE.DirectionalLight(0xb9c8de, 0.35);
+  fill.position.set(-0.9, 0.2, 0.6);
   this.scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffe2c4, 1.15);
-  rim.position.set(-0.2, 0.35, -0.9);
+  const rim = new THREE.DirectionalLight(0xcfe0ff, 1.6);
+  rim.position.set(-0.4, 0.3, -1.1);
   this.scene.add(rim);
 
   const floor = new THREE.Mesh(
@@ -284,12 +217,12 @@ PenView.prototype._initThree = function () {
   this.barrelMat = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     metalness: 1,
-    roughness: 0.32,
-    envMapIntensity: 1.18,
-    displacementScale: 0.006,
-    displacementBias: -0.0045,
-    normalScale: new THREE.Vector2(1.15, 1.15),
-    aoMapIntensity: 0.85
+    roughness: 0.3,
+    envMapIntensity: 1.15,
+    displacementScale: 0.008,
+    displacementBias: -0.005,
+    normalScale: new THREE.Vector2(1.25, 1.25),
+    aoMapIntensity: 1.0
   });
   this.darkMat = new THREE.MeshStandardMaterial({ color: 0x1b1d21, metalness: 0.7, roughness: 0.55 });
   this.tipMat = new THREE.MeshStandardMaterial({ color: 0xd8c48a, metalness: 1, roughness: 0.22 });
@@ -348,106 +281,53 @@ PenView.prototype._fail = function (msg) {
 
 PenView.prototype._buildPen = function () {
   const hw = this.hardwareMat;
-  const segs = 96;
 
-  const nosePts = [
-    [0.0032, -0.69],
-    [0.0064, -0.678],
-    [0.0072, -0.668],
-    [0.0088, -0.662],
-    [0.0104, -0.648],
-    [0.0122, -0.642],
-    [0.0146, -0.624],
-    [0.0164, -0.616],
-    [0.0192, -0.592],
-    [0.021, -0.584],
-    [0.0248, -0.552],
-    [0.0272, -0.544],
-    [0.031, -0.512],
-    [0.0334, -0.504],
-    [0.0372, -0.47],
-    [0.0394, -0.462],
-    [0.0428, -0.438],
-    [0.0446, -0.43]
-  ];
-  const nose = new THREE.Mesh(lathe(nosePts, segs), hw);
-  nose.castShadow = true;
-  this.pen.add(nose);
-  this.nose = nose;
+  const barrelLen = 0.95;
+  const barrelRad = 0.098;
+  const chamfer = 0.014;
+  const boreRad = barrelRad * 0.55;
+  const halfLen = barrelLen / 2;
 
-  const refill = new THREE.Mesh(new THREE.CylinderGeometry(0.0031, 0.0026, 0.028, 16), this.tipMat);
-  refill.position.y = -0.704;
-  this.pen.add(refill);
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.0034, 18, 14), this.ballMat);
-  ball.position.y = -0.72;
-  this.pen.add(ball);
-
-  const barrelGeo = new THREE.CylinderGeometry(0.0452, 0.0452, 0.62, 256, 192, false);
-  barrelGeo.translate(0, -0.12, 0);
+  const barrelGeo = new THREE.CylinderGeometry(barrelRad, barrelRad, barrelLen, 384, 320, false);
   const barrel = new THREE.Mesh(barrelGeo, this.barrelMat);
   barrel.castShadow = true;
-  barrel.receiveShadow = true;
+  barrel.receiveShadow = false;
   this.pen.add(barrel);
   this.barrel = barrel;
 
-  const inner = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.034, 0.034, 0.60, 48, 1, true),
+  const bore = new THREE.Mesh(
+    new THREE.CylinderGeometry(boreRad, boreRad, barrelLen * 0.8, 48, 1, true),
     this.darkMat
   );
-  inner.position.y = -0.12;
-  this.pen.add(inner);
+  this.pen.add(bore);
 
-  function ring(y, r0, r1, h) {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, 80), hw);
-    m.position.y = y;
-    m.castShadow = true;
-    return m;
-  }
-  this.pen.add(ring(-0.428, 0.0464, 0.0464, 0.008));
-  this.pen.add(ring(0.192, 0.0468, 0.0462, 0.01));
-  this.pen.add(ring(0.206, 0.043, 0.043, 0.006));
+  const endRingGeo = new THREE.RingGeometry(boreRad, barrelRad, 64, 1, 0, Math.PI * 2);
 
-  const mech = new THREE.Mesh(lathe([
-    [0.0438, 0.21],
-    [0.0462, 0.214],
-    [0.0462, 0.392],
-    [0.0448, 0.4],
-    [0.0448, 0.418]
-  ], segs), hw);
-  mech.castShadow = true;
-  this.pen.add(mech);
+  const endRingTop = new THREE.Mesh(endRingGeo, hw);
+  endRingTop.rotation.x = -Math.PI / 2;
+  endRingTop.position.y = halfLen;
+  endRingTop.castShadow = true;
+  endRingTop.receiveShadow = true;
+  this.pen.add(endRingTop);
 
-  const slot = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.118, 0.018), this.darkMat);
-  slot.position.set(0, 0.312, 0.041);
-  this.pen.add(slot);
+  const endRingBottom = new THREE.Mesh(endRingGeo, hw);
+  endRingBottom.rotation.x = Math.PI / 2;
+  endRingBottom.position.y = -halfLen;
+  endRingBottom.castShadow = true;
+  endRingBottom.receiveShadow = true;
+  this.pen.add(endRingBottom);
 
-  const bolt = new THREE.Group();
-  const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.028, 24), hw);
-  stud.rotation.x = Math.PI / 2;
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.0132, 0.0124, 0.006, 24), hw);
-  cap.rotation.x = Math.PI / 2;
-  cap.position.z = 0.016;
-  const knurl = new THREE.Mesh(new THREE.TorusGeometry(0.0112, 0.0011, 8, 28), hw);
-  knurl.position.z = 0.01;
-  bolt.add(stud, cap, knurl);
-  bolt.position.set(0, 0.292, 0.05);
-  this.pen.add(bolt);
-  this.bolt = bolt;
+  const topChamferGeo = new THREE.CylinderGeometry(barrelRad - chamfer, barrelRad, chamfer, 256, 1, true);
+  const topChamfer = new THREE.Mesh(topChamferGeo, hw);
+  topChamfer.position.y = halfLen + chamfer / 2;
+  topChamfer.castShadow = true;
+  this.pen.add(topChamfer);
 
-  const finial = new THREE.Mesh(lathe([
-    [0.0, 0.47],
-    [0.018, 0.468],
-    [0.036, 0.458],
-    [0.0435, 0.446],
-    [0.0456, 0.432],
-    [0.0456, 0.418],
-    [0.0, 0.418]
-  ], segs), hw);
-  finial.castShadow = true;
-  this.pen.add(finial);
-
-  this.clip = buildClip(hw);
-  this.pen.add(this.clip);
+  const bottomChamferGeo = new THREE.CylinderGeometry(barrelRad, barrelRad - chamfer, chamfer, 256, 1, true);
+  const bottomChamfer = new THREE.Mesh(bottomChamferGeo, hw);
+  bottomChamfer.position.y = -halfLen - chamfer / 2;
+  bottomChamfer.castShadow = true;
+  this.pen.add(bottomChamfer);
 
   this.pen.rotation.z = -Math.PI / 2;
   this.pen.position.y = 0.01;
@@ -492,6 +372,7 @@ PenView.prototype.resize = function () {
   this.camera.updateProjectionMatrix();
   this.cssW = w;
   this.cssH = h;
+  this.fitBarrel();
 };
 
 PenView.prototype.setPrompt = function (prompt) {
@@ -516,6 +397,38 @@ PenView.prototype.setPreset = function (name) {
   this.camera.position.set(p.pos[0], p.pos[1], p.pos[2]);
   this.controls.target.set(p.target[0], p.target[1], p.target[2]);
   this.controls.autoRotate = !!p.auto && !this.reduced;
+  this.controls.update();
+  this.fitBarrel();
+};
+
+PenView.prototype.fitBarrel = function () {
+  if (!this.camera || !this.controls) return;
+  const fov = this.camera.fov * Math.PI / 180;
+  const aspect = this.camera.aspect;
+  const halfLen = 0.475;
+  const barrelRad = 0.098;
+  const halfExtent = halfLen + barrelRad * 0.6;
+
+  const targetWidth = (halfExtent * 2) / 0.88;
+  const distByWidth = (targetWidth / 2) / (Math.tan(fov / 2) * aspect);
+  const distByHeight = (barrelRad * 1.2) / Math.tan(fov / 2);
+
+  let dist = Math.max(distByWidth, distByHeight);
+  dist = Math.max(0.45, Math.min(dist, 3.5));
+
+  const p = PRESETS[this.preset] || PRESETS.hero;
+  const dir = new THREE.Vector3(
+    p.pos[0] - p.target[0],
+    p.pos[1] - p.target[1],
+    p.pos[2] - p.target[2]
+  ).normalize();
+
+  this.camera.position.set(
+    p.target[0] + dir.x * dist,
+    p.target[1] + dir.y * dist,
+    p.target[2] + dir.z * dist
+  );
+  this.controls.target.set(p.target[0], p.target[1], p.target[2]);
   this.controls.update();
 };
 
@@ -574,7 +487,7 @@ PenView.prototype.tick = function (t) {
 
 PenView.prototype._mapSize = function () {
   const mobile = (this.cssW || 800) < 640;
-  return mobile ? { width: 512, height: 256 } : { width: 1024, height: 512 };
+  return mobile ? { width: 1024, height: 512 } : { width: 2048, height: 1024 };
 };
 
 PenView.prototype._recipeKey = function (size) {
@@ -609,6 +522,7 @@ PenView.prototype._applyMaps = function () {
   const metal = textureFromBake(bake, "metalness");
   const ao = textureFromBake(bake, "ao");
   const disp = textureFromBake(bake, "displacement");
+  disp.minFilter = THREE.LinearFilter;
 
   this.barrelMat.map = albedo;
   this.barrelMat.normalMap = normal;
@@ -616,8 +530,9 @@ PenView.prototype._applyMaps = function () {
   this.barrelMat.metalnessMap = metal;
   this.barrelMat.aoMap = ao;
   this.barrelMat.displacementMap = disp;
-  this.barrelMat.displacementScale = 0.0022 + this.recipe.depth * 0.0036;
-  this.barrelMat.displacementBias = -this.barrelMat.displacementScale * 0.72;
+  const dispScale = 0.0030 + this.recipe.depth * 0.0040;
+  this.barrelMat.displacementScale = dispScale;
+  this.barrelMat.displacementBias = -dispScale * 0.85;
   this.barrelMat.needsUpdate = true;
 
   const mat = bake.material;
@@ -636,9 +551,9 @@ PenView.prototype._updateTool = function (t) {
   const on = this.milling || this.mill < 1;
   this.tool.visible = on && !this.reduced;
   if (!this.tool.visible) return;
-  const x = -0.43 + this.cutterU * 0.62;
+  const x = -0.44 + this.cutterU * 0.88;
   const shake = this.chaos ? Math.sin(t / 28) * 0.004 : 0;
-  this.tool.position.set(x, 0.058 + shake, 0.0);
+  this.tool.position.set(x, 0.112 + shake, 0.0);
   this.tool.rotation.y = t * 0.04;
   this.tool.userData.glow.intensity = this.chaos ? 1.8 : 0.9;
   if (this.chaos) this.pen.position.y = 0.01 + Math.sin(t / 28) * 0.003;
@@ -653,7 +568,7 @@ PenView.prototype._clearParticles = function () {
 };
 
 PenView.prototype._spawnMillBits = function () {
-  const x = -0.43 + this.cutterU * 0.62;
+  const x = -0.44 + this.cutterU * 0.88;
   const nSpark = this.chaos ? 8 : 4;
   const nChip = this.chaos ? 6 : 3;
   let i, idx;
@@ -662,7 +577,7 @@ PenView.prototype._spawnMillBits = function () {
     if (idx < 0) break;
     this._sparkLife[idx] = 0.25 + Math.random() * 0.35;
     this._sparkPos[idx * 3] = x + (Math.random() - 0.5) * 0.02;
-    this._sparkPos[idx * 3 + 1] = 0.05 + Math.random() * 0.01;
+    this._sparkPos[idx * 3 + 1] = 0.112 + Math.random() * 0.01;
     this._sparkPos[idx * 3 + 2] = (Math.random() - 0.5) * 0.03;
     this._sparkVel[idx] = {
       x: (Math.random() - 0.2) * 0.35,
@@ -675,7 +590,7 @@ PenView.prototype._spawnMillBits = function () {
     if (idx < 0) break;
     this._chipLife[idx] = 0.4 + Math.random() * 0.4;
     this._chipPos[idx * 3] = x;
-    this._chipPos[idx * 3 + 1] = 0.048;
+    this._chipPos[idx * 3 + 1] = 0.112;
     this._chipPos[idx * 3 + 2] = (Math.random() - 0.5) * 0.02;
     this._chipVel[idx] = {
       x: 0.08 + Math.random() * 0.18,

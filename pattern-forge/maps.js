@@ -117,9 +117,6 @@
       h = pocket(0.93, 0.07, 0.018, 0.055, edge);
     }
 
-    var lathe = 0.012 * Math.sin(u * 420 + seed) + 0.006 * Math.sin(u * 97);
-    if (h > 0.72) h = clamp01(h + lathe);
-    else h = clamp01(h + lathe * 0.25);
     return h;
   }
 
@@ -251,8 +248,8 @@
         pocketAmt = clamp01((0.62 - hgt) / 0.5) * depth;
         wall = clamp01((0.78 - hgt) / 0.28);
 
-        var dx = (H(x + 1, y) - H(x - 1, y)) * (18 + depth * 22);
-        var dy = (H(x, y + 1) - H(x, y - 1)) * (18 + depth * 22);
+        var dx = (H(x + 1, y) - H(x - 1, y)) * (24 + depth * 30);
+        var dy = (H(x, y + 1) - H(x, y - 1)) * (24 + depth * 30);
         /* Canvas Y grows with pattern length; flip so lighting matches the mesh. */
         dy = -dy;
         var nx = -dx, ny = -dy, nz = 1;
@@ -260,13 +257,13 @@
         nx *= inv; ny *= inv; nz *= inv;
 
         var occ = 1;
-        occ -= pocketAmt * 0.55;
+        occ -= pocketAmt * 0.6;
         occ -= clamp01((H(x + 2, y) + H(x - 2, y) + H(x, y + 2) + H(x, y - 2)) * 0.25 - hgt) * 0.8;
         occ = clamp01(occ);
 
         var rgb, rgh, met;
         if (pocketAmt > 0.22) {
-          var shade = 0.42 + hgt * 0.35;
+          var shade = 0.62 + hgt * 0.25;
           rgb = [
             pocketRgb[0] * shade,
             pocketRgb[1] * shade,
@@ -276,15 +273,15 @@
           met = mat.grooveMetal;
         } else if (wall > 0.2) {
           rgb = [
-            lerp(land[0], pocketRgb[0] * 0.55, wall * 0.7),
-            lerp(land[1], pocketRgb[1] * 0.55, wall * 0.7),
-            lerp(land[2], pocketRgb[2] * 0.55, wall * 0.7)
+            lerp(land[0], pocketRgb[0] * 0.8, wall * 0.6),
+            lerp(land[1], pocketRgb[1] * 0.8, wall * 0.6),
+            lerp(land[2], pocketRgb[2] * 0.8, wall * 0.6)
           ];
           rgh = lerp(mat.roughness, mat.grooveRough, wall);
           met = lerp(mat.metalness, mat.grooveMetal, wall);
         } else {
           rgb = land;
-          rgh = mat.roughness + 0.04 * Math.sin((x / w) * 380);
+          rgh = mat.roughness;
           met = mat.metalness;
         }
 
