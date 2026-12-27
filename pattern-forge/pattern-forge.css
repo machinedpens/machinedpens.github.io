@@ -112,6 +112,7 @@
   .pf-score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
+  .pf-canvas { height: 360px; }
   .pf-row { flex-direction: column; }
   .pf-slider { grid-template-columns: 72px 1fr 64px; }
 }
