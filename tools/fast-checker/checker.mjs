@@ -246,12 +246,17 @@ async function jsonSearchReport(src, report) {
     pages++;
     report.cfMitigated = report.cfMitigated || resp.headers.get("cf-mitigated") !== null;
     report.retryAfter = resp.headers.get("retry-after") || report.retryAfter || null;
-    if (resp.status !== 200 || report.cfMitigated) {
+    // Some search pages answer 404 for a query with no results. A 404 that is not a
+    // challenge counts as a completed query with 0 (or its embedded) items, so the
+    // batch keeps going. Refusals (401/403/429, challenges) and 5xx still abort.
+    const emptyNotFound = resp.status === 404 && !report.cfMitigated;
+    if ((resp.status !== 200 && !emptyNotFound) || report.cfMitigated) {
       status = resp.status === 200 ? 403 : resp.status;
       await resp.arrayBuffer().catch(() => {});
       break;
     }
-    const parsed = parseJsonSearch(await resp.text(), src, url);
+    let parsed = parseJsonSearch(await resp.text(), src, url);
+    if (emptyNotFound && !parsed) parsed = [];
     if (!parsed) { status = 200; report.items = null; report.status = 200; return { parsed: false, pages }; }
     for (const it of parsed) {
       if (seen.has(it.id)) continue;
