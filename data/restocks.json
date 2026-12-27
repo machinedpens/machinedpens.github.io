@@ -2051,8 +2051,8 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-27T02:48:12.128Z",
-      "in_stock": 28,
+      "changed_at": "2026-12-27T03:03:13.731Z",
+      "in_stock": 27,
       "total": 580,
       "items": [
         {
@@ -2274,16 +2274,6 @@
           },
           "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
           "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
-        },
-        {
-          "name": "Sideswipe Gen 2 EDC Pen Shadowskin – #75/Parker",
-          "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
-          "price": {
-            "amount": 353,
-            "currency": "USD"
-          },
-          "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
-          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin"
         },
         {
           "name": "Sideswipe Tips – Titanium / Satin / Energel",
@@ -14975,7 +14965,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-27T02:48:12.128Z",
+      "changed_at": "2026-12-27T03:03:13.731Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15862,7 +15852,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-27T02:48:12.128Z",
+      "changed_at": "2026-12-27T03:03:13.731Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16617,7 +16607,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-27T02:48:12.128Z",
+      "changed_at": "2026-12-27T03:03:13.731Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17567,7 +17557,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-27T02:48:12.128Z",
+      "changed_at": "2026-12-27T03:03:13.731Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20594,7 +20584,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-27T02:48:12.128Z",
+      "changed_at": "2026-12-27T03:03:13.731Z",
       "in_stock": 144,
       "total": 176,
       "items": [
@@ -23262,7 +23252,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-27T02:48:12.128Z",
+      "changed_at": "2026-12-27T03:03:13.731Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24478,7 +24468,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-27T02:48:12.128Z",
+      "changed_at": "2026-12-27T03:03:13.731Z",
       "in_stock": 60,
       "total": 270,
       "items": [
@@ -25488,7 +25478,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-27T02:48:12.128Z",
+      "changed_at": "2026-12-27T03:03:13.731Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26521,6 +26511,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-focusworks-sideswipe-69083247378564-20261227T030043",
+      "type": "sold_out",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Gen 2 EDC Pen Shadowskin – #75/Parker",
+      "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
+      "detected_at": "2026-12-27T03:00:43.350Z",
+      "price": {
+        "amount": 353,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
+      "in_stock_since": "2026-12-26T22:30:27.228Z",
+      "sold_out_in_ms": 16216122
+    },
     {
       "id": "soldout-focusworks-sideswipe-69083247345796-20261227T024525",
       "type": "sold_out",
@@ -35959,23 +35966,6 @@
       },
       "source_url": "https://ti2design.com/collections/pens",
       "product": "Titanium TechLiner Grid Pen --  Tech Pirate LE (Blue Ano / Hand Sanded)"
-    },
-    {
-      "id": "soldout-machinewise-45669232607291-20261213T030035",
-      "type": "sold_out",
-      "maker_slug": "machinewise",
-      "watch_id": "machinewise",
-      "product_name": "ROTA 0502 - Twist",
-      "product_url": "https://machinewise.com/products/rota-0502-twist",
-      "detected_at": "2026-12-13T03:00:35.893Z",
-      "price": {
-        "amount": 300,
-        "currency": "USD"
-      },
-      "source_url": "https://machinewise.com/collections/pen-inventory",
-      "product": "ROTA 0502 - Twist",
-      "in_stock_since": "2026-12-12T19:00:02.000Z",
-      "sold_out_in_ms": 28833893
     }
   ]
 }
