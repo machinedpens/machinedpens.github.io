@@ -2647,8 +2647,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-27T02:03:09.602Z",
-      "in_stock": 95,
+      "changed_at": "2026-12-27T07:18:14.510Z",
+      "in_stock": 94,
       "total": 183,
       "items": [
         {
@@ -3074,16 +3074,6 @@
           "qty_variants": 1
         },
         {
-          "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Aztec Teal",
-          "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
-          "price": {
-            "amount": 50,
-            "currency": "USD"
-          },
-          "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
-          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
-        },
-        {
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Bright Purple",
           "url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
           "price": {
@@ -3091,7 +3081,9 @@
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
-          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "qty": 11,
+          "qty_variants": 1
         },
         {
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Habanero Red",
@@ -3101,7 +3093,9 @@
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
-          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Mardi Gras",
@@ -3111,7 +3105,9 @@
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
-          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Ridgeway Blue",
@@ -3121,7 +3117,9 @@
             "currency": "USD"
           },
           "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
-          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases"
+          "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Festive Fuchsia Cerakote Series",
@@ -14975,7 +14973,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-27T07:03:31.099Z",
+      "changed_at": "2026-12-27T07:18:14.510Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15862,7 +15860,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-27T07:03:31.099Z",
+      "changed_at": "2026-12-27T07:18:14.510Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16617,7 +16615,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-27T07:03:31.099Z",
+      "changed_at": "2026-12-27T07:18:14.510Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17567,7 +17565,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-27T07:03:31.099Z",
+      "changed_at": "2026-12-27T07:18:14.510Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20594,7 +20592,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-27T07:03:31.099Z",
+      "changed_at": "2026-12-27T07:18:14.510Z",
       "in_stock": 143,
       "total": 176,
       "items": [
@@ -23238,7 +23236,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-27T07:03:31.099Z",
+      "changed_at": "2026-12-27T07:18:14.510Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24454,7 +24452,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-27T07:03:31.099Z",
+      "changed_at": "2026-12-27T07:18:14.510Z",
       "in_stock": 60,
       "total": 270,
       "items": [
@@ -25464,7 +25462,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-27T07:03:31.099Z",
+      "changed_at": "2026-12-27T07:18:14.510Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26497,6 +26495,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-69219200761956-20261227T071528",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Aztec Teal",
+      "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+      "detected_at": "2026-12-27T07:15:28.598Z",
+      "price": {
+        "amount": 50,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases"
+    },
     {
       "id": "restock-focusworks-sideswipe-51821165248644-20261227T060036",
       "type": "restock",

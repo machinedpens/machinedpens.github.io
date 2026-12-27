@@ -16149,6 +16149,20 @@
     "amount": 353,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-karas-pen-co-69219200761956-20261227T071528",
+   "type": "sold_out",
+   "maker_slug": "karas-pen-co",
+   "watch_id": "karas-pen-co",
+   "product_name": "Cyber Monday Superdrop Galaxie XL Cerakote Releases – Aztec Teal",
+   "product": "Cyber Monday Superdrop Galaxie XL Cerakote Releases",
+   "product_url": "https://karaskustoms.com/products/cyber-monday-superdrop-galaxie-xl-cerakote-releases",
+   "detected_at": "2026-12-27T07:15:28.598Z",
+   "price": {
+    "amount": 50,
+    "currency": "USD"
+   }
   }
  ]
 }
