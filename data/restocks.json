@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -2051,8 +2051,8 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-26T23:18:16.616Z",
-      "in_stock": 31,
+      "changed_at": "2026-12-27T01:33:12.371Z",
+      "in_stock": 30,
       "total": 580,
       "items": [
         {
@@ -2274,16 +2274,6 @@
           },
           "product": "Sideswipe Gen 2 EDC Pen Reverse Vectorskin - Titanium",
           "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-reverse-vectorskin-titanium"
-        },
-        {
-          "name": "Sideswipe Gen 2 EDC Pen Shadowskin – #66/Parker",
-          "url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
-          "price": {
-            "amount": 353,
-            "currency": "USD"
-          },
-          "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
-          "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin"
         },
         {
           "name": "Sideswipe Gen 2 EDC Pen Shadowskin – #71/Parker",
@@ -5467,7 +5457,7 @@
           },
           "product": "basik.009+COMPAKT.bxx9 Bundle",
           "product_url": "https://everydaykaras.com/products/basik-009-compakt-bxx9-bundle",
-          "qty": 24,
+          "qty": 23,
           "qty_variants": 1
         },
         {
@@ -5479,7 +5469,7 @@
           },
           "product": "Blue Titanium COMPAKT.bxx1 Limited Release",
           "product_url": "https://everydaykaras.com/products/blue-titanium-compakt-bxx1-limited-release",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7771,8 +7761,8 @@
       "baselined_at": "2026-12-12T06:49:00.949Z",
       "short": "SPOKE",
       "short_label": "SPOKE",
-      "changed_at": "2026-12-26T22:48:23.345Z",
-      "in_stock": 73,
+      "changed_at": "2026-12-27T01:33:12.371Z",
+      "in_stock": 68,
       "total": 179,
       "items": [
         {
@@ -7936,66 +7926,6 @@
           "product": "LeadStream / Aluminum - 0.3mm",
           "product_url": "https://spokedesign.com/products/leadstream-0-3mm",
           "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "LeadStream / Aluminum - 0.5mm – Black/Black",
-          "url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "price": {
-            "amount": 59,
-            "currency": "USD"
-          },
-          "product": "LeadStream / Aluminum - 0.5mm",
-          "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "LeadStream / Aluminum - 0.5mm – Black/Red Slot",
-          "url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "price": {
-            "amount": 59,
-            "currency": "USD"
-          },
-          "product": "LeadStream / Aluminum - 0.5mm",
-          "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "LeadStream / Aluminum - 0.5mm – Graphite/Black",
-          "url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "price": {
-            "amount": 59,
-            "currency": "USD"
-          },
-          "product": "LeadStream / Aluminum - 0.5mm",
-          "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "LeadStream / Aluminum - 0.5mm – Orange/Black Slot",
-          "url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "price": {
-            "amount": 59,
-            "currency": "USD"
-          },
-          "product": "LeadStream / Aluminum - 0.5mm",
-          "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "LeadStream / Aluminum - 0.5mm – Purple/Black Slot",
-          "url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "price": {
-            "amount": 59,
-            "currency": "USD"
-          },
-          "product": "LeadStream / Aluminum - 0.5mm",
-          "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -15077,7 +15007,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-27T01:17:50.458Z",
+      "changed_at": "2026-12-27T01:33:12.371Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15964,7 +15894,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-27T01:17:50.458Z",
+      "changed_at": "2026-12-27T01:33:12.371Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16719,7 +16649,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-27T01:17:50.458Z",
+      "changed_at": "2026-12-27T01:33:12.371Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17669,7 +17599,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-27T01:17:50.458Z",
+      "changed_at": "2026-12-27T01:33:12.371Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20696,7 +20626,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-27T01:17:50.458Z",
+      "changed_at": "2026-12-27T01:33:12.371Z",
       "in_stock": 144,
       "total": 176,
       "items": [
@@ -23364,7 +23294,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-27T01:17:50.458Z",
+      "changed_at": "2026-12-27T01:33:12.371Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24580,7 +24510,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-27T01:17:50.458Z",
+      "changed_at": "2026-12-27T01:33:12.371Z",
       "in_stock": 61,
       "total": 270,
       "items": [
@@ -25601,7 +25531,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-27T01:17:50.458Z",
+      "changed_at": "2026-12-27T01:33:12.371Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26634,6 +26564,108 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-spoke-design-47597316145364-20261227T013102",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "LeadStream / Aluminum - 0.5mm – Black/Black",
+      "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
+      "detected_at": "2026-12-27T01:31:02.849Z",
+      "price": {
+        "amount": 59,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "LeadStream / Aluminum - 0.5mm",
+      "in_stock_since": "2026-12-21T12:16:04.777Z",
+      "sold_out_in_ms": 479698072
+    },
+    {
+      "id": "soldout-spoke-design-47493825822932-20261227T013102",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "LeadStream / Aluminum - 0.5mm – Graphite/Black",
+      "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
+      "detected_at": "2026-12-27T01:31:02.849Z",
+      "price": {
+        "amount": 59,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "LeadStream / Aluminum - 0.5mm",
+      "in_stock_since": "2026-12-21T12:16:04.777Z",
+      "sold_out_in_ms": 479698072
+    },
+    {
+      "id": "soldout-spoke-design-47244560433364-20261227T013102",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "LeadStream / Aluminum - 0.5mm – Black/Red Slot",
+      "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
+      "detected_at": "2026-12-27T01:31:02.849Z",
+      "price": {
+        "amount": 59,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "LeadStream / Aluminum - 0.5mm",
+      "in_stock_since": "2026-12-21T12:16:04.777Z",
+      "sold_out_in_ms": 479698072
+    },
+    {
+      "id": "soldout-spoke-design-47244560400596-20261227T013102",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "LeadStream / Aluminum - 0.5mm – Purple/Black Slot",
+      "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
+      "detected_at": "2026-12-27T01:31:02.849Z",
+      "price": {
+        "amount": 59,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "LeadStream / Aluminum - 0.5mm",
+      "in_stock_since": "2026-12-21T12:16:04.777Z",
+      "sold_out_in_ms": 479698072
+    },
+    {
+      "id": "soldout-spoke-design-47244558926036-20261227T013102",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "LeadStream / Aluminum - 0.5mm – Orange/Black Slot",
+      "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-5mm",
+      "detected_at": "2026-12-27T01:31:02.849Z",
+      "price": {
+        "amount": 59,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "LeadStream / Aluminum - 0.5mm",
+      "in_stock_since": "2026-12-21T12:16:04.777Z",
+      "sold_out_in_ms": 479698072
+    },
+    {
+      "id": "soldout-focusworks-sideswipe-69083247280260-20261227T013030",
+      "type": "sold_out",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Gen 2 EDC Pen Shadowskin – #66/Parker",
+      "product_url": "https://focusworksedc.com/products/sideswipe-gen-2-edc-pen-shadowskin",
+      "detected_at": "2026-12-27T01:30:30.794Z",
+      "price": {
+        "amount": 353,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Gen 2 EDC Pen Shadowskin",
+      "in_stock_since": "2026-12-26T22:30:27.228Z",
+      "sold_out_in_ms": 10803566
+    },
     {
       "id": "soldout-ti2-design-53385092006104-20261226T233047",
       "type": "sold_out",
