@@ -9,7 +9,7 @@ import { TIER_NAMES } from "./tiers.js";
 
 export const PSRC_LIST_KEY = "psrc:list";
 const SLUG_RE = /^[a-z0-9-]{1,60}$/;
-const FORMATS = ["item-grid", "shopify"];
+const FORMATS = ["item-grid", "shopify", "json-search"];
 const MIN_INTERVAL = 120;
 const MAX_REFUSALS = 3;
 const MAX_ITEMS = 200;
@@ -37,9 +37,139 @@ export function validateSources(input) {
     if (tiers.length === 0 || tiers.some((t) => !TIER_NAMES.includes(t))) return { error: "tiers must be from " + TIER_NAMES.join(", ") };
     const interval = Math.max(MIN_INTERVAL, Math.floor(Number(s.interval) || 300));
     const name = String(s.name || slug).slice(0, 80);
-    out.push({ slug, name, url: url.href, feed: feed.href, format, tiers, interval, enabled: s.enabled !== false });
+    const row = { slug, name, url: url.href, feed: feed.href, format, tiers, interval, enabled: s.enabled !== false };
+    const extra = optionalFields(s, format);
+    if (extra.error) return { error: extra.error + " for " + slug };
+    out.push({ ...row, ...extra.fields });
   }
   return { sources: out };
+}
+
+// Optional generic fields. Search sources (format "json-search") poll a search URL template
+// once per maker-map term; matchMakers keeps only listings whose title names an on-map maker.
+const MAP_BASE = "https://machinedpens.github.io";
+const DEFAULT_ITEMS_PATH = "props.initialState.searchState.search.result.items";
+
+function httpsTemplate(v, token) {
+  if (typeof v !== "string" || !v.includes(token) || v.length > 400) return null;
+  try { const u = new URL(v.replace(token, "x")); return u.protocol === "https:" ? v : null; } catch { return null; }
+}
+function strList(v, max, len) {
+  if (!Array.isArray(v)) return null;
+  const out = [...new Set(v.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim().slice(0, len)))];
+  return out.length ? out.slice(0, max) : null;
+}
+function dotPath(v) {
+  return typeof v === "string" && /^[A-Za-z0-9_.-]{1,160}$/.test(v) ? v : null;
+}
+function clampInt(v, lo, hi, dflt) {
+  const n = Math.floor(Number(v));
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : dflt;
+}
+
+function optionalFields(s, format) {
+  const f = {};
+  if (s.matchMakers === true) f.matchMakers = true;
+  if (s.anywhere === false) f.anywhere = false;
+  if (format !== "json-search") return { fields: f };
+  const qt = httpsTemplate(s.queryTemplate || s.feed, "{query}");
+  if (!qt) return { error: "json-search needs an https queryTemplate containing {query}" };
+  f.queryTemplate = qt;
+  const q = strList(s.queries, 150, 60);
+  if (q) f.queries = q;
+  f.batch = clampInt(s.batch, 1, 20, 5);
+  f.delayMs = clampInt(s.delayMs, 1000, 15000, 3000);
+  f.itemsPath = dotPath(s.itemsPath) || DEFAULT_ITEMS_PATH;
+  if (s.fields && typeof s.fields === "object") {
+    const fields = {};
+    for (const k of ["id", "title", "price", "image", "status", "url"]) { const d = dotPath(s.fields[k]); if (d) fields[k] = d; }
+    if (Object.keys(fields).length) f.fields = fields;
+  }
+  if (s.idFrom && typeof s.idFrom === "object" && dotPath(s.idFrom.field) && typeof s.idFrom.pattern === "string" && s.idFrom.pattern.length <= 120) {
+    try { new RegExp(s.idFrom.pattern); f.idFrom = { field: s.idFrom.field, pattern: s.idFrom.pattern }; } catch {}
+  }
+  const sold = strList(s.soldValues, 20, 40);
+  if (sold) f.soldValues = sold;
+  const avail = strList(s.availableValues, 20, 40);
+  if (avail) f.availableValues = avail;
+  const iu = httpsTemplate(s.itemUrlTemplate, "{id}");
+  if (iu) f.itemUrlTemplate = iu;
+  if (typeof s.currency === "string" && s.currency.length <= 4) f.currency = s.currency;
+  f.retainSec = clampInt(s.retainSec, 3600, 14 * 86400, 3 * 86400);
+  f.maxItems = clampInt(s.maxItems, 1, 400, MAX_ITEMS);
+  return { fields: f };
+}
+
+// Maker map (public makers.json + alias list), cached for 6 hours per isolate.
+let mapCache = { at: 0, data: null };
+function normTitle(x) {
+  if (!x) return "";
+  return String(x).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+}
+async function loadMakerMap(now) {
+  if (mapCache.data && now - mapCache.at < 6 * 3600) return mapCache.data;
+  try {
+    const [mr, ar] = await Promise.all([
+      fetch(MAP_BASE + "/makers.json", { signal: AbortSignal.timeout(10000) }),
+      fetch(MAP_BASE + "/data/retailer-brand-aliases.json", { signal: AbortSignal.timeout(10000) }),
+    ]);
+    if (!mr.ok) throw new Error("makers " + mr.status);
+    const makers = await mr.json();
+    const aliasData = ar.ok ? await ar.json() : {};
+    const list = Array.isArray(makers && makers.makers) ? makers.makers : [];
+    const slugs = new Set(list.map((m) => m && m.slug).filter(Boolean));
+    if (!slugs.size) throw new Error("empty maker map");
+    const keys = new Set();
+    const terms = [];
+    for (const m of list) {
+      if (!m || !m.slug) continue;
+      if (m.name) terms.push(String(m.name));
+      const a = normTitle(m.name); if (a) keys.add(a);
+      const b = normTitle(m.slug); if (b) keys.add(b);
+    }
+    const al = (aliasData && aliasData.aliases) || {};
+    const off = [];
+    for (const [k, v] of Object.entries(al)) {
+      if (k.startsWith("_")) continue;
+      const nk = normTitle(k);
+      if (!nk) continue;
+      if (typeof v === "string" && slugs.has(v)) keys.add(nk);
+      else if (!v) off.push(nk);
+    }
+    mapCache = { at: now, data: { keys: [...keys], off, terms } };
+    return mapCache.data;
+  } catch {
+    return mapCache.data;
+  }
+}
+
+// Same rule as maker-filter.js matchAnywhere: whole-word match anywhere in the title.
+export function titleNamesMaker(title, map) {
+  const t0 = normTitle(title);
+  if (!t0 || !map) return false;
+  const t = " " + t0 + " ";
+  let best = null;
+  for (const key of map.keys) {
+    if (!key || key.replace(/ /g, "").length < 3) continue;
+    let hit = t.includes(" " + key + " ");
+    if (!hit && key.includes(" ") && key.replace(/ /g, "").length >= 8) {
+      const re = new RegExp("(^|[^a-z0-9])" + key.split(" ").map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(" ?") + "($|[^a-z0-9])");
+      hit = re.test(t0);
+    }
+    if (hit && (!best || key.length > best.length)) best = key;
+  }
+  if (!best) return false;
+  for (const k of map.off) {
+    if ((t0 === k || t0.startsWith(k + " ")) && !t.startsWith(" " + best + " ") && k.length >= best.length) return false;
+  }
+  return true;
+}
+
+function searchPaths(src) {
+  const paths = [];
+  try { const u = new URL(String(src.queryTemplate || "").replace("{query}", "x")); paths.push(u.pathname + u.search); } catch {}
+  return paths.length ? paths : [src.feed];
 }
 
 export async function loadSources(env) {
@@ -85,15 +215,25 @@ export async function dueSources(env, now) {
     if (!s.enabled) continue;
     const st = await readState(env, s.slug);
     if (st.disabled || now < st.pauseUntil || now - st.lastCheck < s.interval - 15) continue;
-    out.push({ slug: s.slug, feed: s.feed, format: s.format, robotsUrl: new URL("/robots.txt", s.feed).href, robots: now - st.robots.checked >= 86400 });
+    const row = { slug: s.slug, feed: s.feed, format: s.format, robotsUrl: new URL("/robots.txt", s.feed).href, robots: now - st.robots.checked >= 86400 };
+    if (s.format === "json-search") {
+      let queries = Array.isArray(s.queries) ? s.queries : null;
+      if (!queries) { const map = await loadMakerMap(now); queries = map ? map.terms : []; }
+      Object.assign(row, {
+        queryTemplate: s.queryTemplate, queries, cursor: Number.isInteger(st.cursor) ? st.cursor : 0,
+        batch: s.batch, delayMs: s.delayMs, itemsPath: s.itemsPath, fields: s.fields || null, idFrom: s.idFrom || null,
+        soldValues: s.soldValues || null, availableValues: s.availableValues || null, itemUrlTemplate: s.itemUrlTemplate || null, currency: s.currency || "",
+      });
+    }
+    out.push(row);
   }
   return out;
 }
 
-function cleanItems(items) {
+function cleanItems(items, limit = MAX_ITEMS) {
   const out = [];
   const seen = new Set();
-  for (const it of Array.isArray(items) ? items.slice(0, MAX_ITEMS) : []) {
+  for (const it of Array.isArray(items) ? items.slice(0, limit) : []) {
     if (!it || typeof it !== "object") continue;
     const id = String(it.id || "").slice(0, 80);
     if (!id || seen.has(id)) continue;
@@ -116,7 +256,7 @@ export async function ingestPrivate(env, body, now, deps = {}) {
   st.lastCheck = now;
   if (typeof body.robots === "string") {
     const parsed = parseRobots(body.robots, FAST_USER_AGENT);
-    st.robots = { checked: now, ok: robotsAllows(parsed, src.feed) };
+    st.robots = { checked: now, ok: src.format === "json-search" ? searchPaths(src).every((p) => robotsAllows(parsed, p)) : robotsAllows(parsed, src.feed) };
     if (!st.robots.ok) {
       st.disabled = true;
       st.events.push({ t: now, kind: "robots_disallow" });
@@ -143,8 +283,30 @@ export async function ingestPrivate(env, body, now, deps = {}) {
   }
   st.refusals = 0;
   st.lastOk = now;
-  const items = cleanItems(body.items);
-  st.items = items;
+  const search = src.format === "json-search";
+  let items = cleanItems(body.items, search ? 400 : MAX_ITEMS);
+  if (src.matchMakers) {
+    const map = await loadMakerMap(now);
+    if (!map) {
+      st.events.push({ t: now, kind: "maker_map_unavailable" });
+      await writeState(env, src.slug, st);
+      return { status: "maker_map_unavailable" };
+    }
+    items = items.filter((it) => titleNamesMaker(it.title, map));
+  }
+  if (search) {
+    // Search pages cover only a batch of maker terms, so merge into the stored list.
+    const retain = src.retainSec || 3 * 86400;
+    const byId = new Map();
+    for (const it of Array.isArray(st.items) ? st.items : []) if (it && it.id) byId.set(it.id, it);
+    for (const it of items) byId.set(it.id, { ...it, lastSeen: now });
+    const merged = [...byId.values()].filter((it) => !it.lastSeen || now - it.lastSeen < retain);
+    merged.sort((a, b) => (Number(b.available) - Number(a.available)) || ((b.lastSeen || 0) - (a.lastSeen || 0)));
+    st.items = merged.slice(0, src.maxItems || MAX_ITEMS);
+    if (Number.isInteger(body.cursorNext) && body.cursorNext >= 0) st.cursor = body.cursorNext;
+  } else {
+    st.items = items;
+  }
   // known: id -> 1 (available) / 0 (sold out). Items that drop off the list keep their last state.
   const known = st.known && typeof st.known === "object" ? st.known : {};
   const restocks = [];
@@ -165,7 +327,11 @@ export async function ingestPrivate(env, body, now, deps = {}) {
   if (keys.length > MAX_KNOWN) for (const k of keys.slice(0, keys.length - MAX_KNOWN)) delete known[k];
   st.known = known;
   const wasBaseline = !st.baseline;
-  st.baseline = true;
+  if (search) {
+    if (body.sweepDone === true && !st.baseline) st.baseline = true;
+  } else {
+    st.baseline = true;
+  }
   let alert = null;
   const hasPending = st.pending && Array.isArray(st.pending.variants) && st.pending.variants.length > 0;
   if (restocks.length > 0 || hasPending) {
@@ -199,7 +365,9 @@ export async function rowsForTier(env, tier) {
     const st = await readState(env, s.slug);
     const now = Math.floor(Date.now() / 1000);
     const recent = (Array.isArray(st.recent) ? st.recent : []).filter((e) => e && now - e.t < RECENT_SEC);
-    out.push({ slug: s.slug, name: s.name, url: s.url, kind: "retailer", checkedAt: st.lastOk || null, items: st.items || [], recent });
+    const row = { slug: s.slug, name: s.name, url: s.url, kind: "retailer", checkedAt: st.lastOk || null, items: (st.items || []).map(({ lastSeen, ...it }) => it), recent };
+    if ((s.matchMakers || s.anywhere === true) && s.anywhere !== false) row.matchMakers = true;
+    out.push(row);
   }
   return out;
 }

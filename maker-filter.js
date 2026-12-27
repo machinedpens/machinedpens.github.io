@@ -86,6 +86,38 @@
       return c ? { slug: c, status: 'on', collab: true } : { slug: null, status: status };
     }
 
+    // Anywhere-in-title match, for listings whose title starts with brackets, symbols or a
+    // condition word before the maker name. Token boundaries on the normalized title, so a
+    // short name only matches as a whole word. Multi-word names also match when written
+    // without spaces (compact form of at least 8 letters). Keys shorter than 3 are ignored.
+    function escapeRe(k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function matchAnywhere(title) {
+      var t0 = norm(title);
+      if (!t0) return null;
+      var t = ' ' + t0 + ' ';
+      var best = null;
+      names.forEach(function (n) {
+        if (!n.key || n.key.replace(/ /g, '').length < 3) return;
+        var hit = t.indexOf(' ' + n.key + ' ') !== -1;
+        if (!hit && n.key.indexOf(' ') !== -1 && n.key.replace(/ /g, '').length >= 8) {
+          var re = new RegExp('(^|[^a-z0-9])' + n.key.split(' ').map(escapeRe).join(' ?') + '($|[^a-z0-9])');
+          hit = re.test(t0);
+        }
+        if (hit && (!best || n.key.length > best.key.length)) best = n;
+      });
+      if (!best) return null;
+      // A reviewed off-map brand at the start of the title wins unless the on-map name is there too.
+      for (var j = 0; j < offNameKeys.length; j++) {
+        var k = offNameKeys[j];
+        if ((t0 === k || t0.indexOf(k + ' ') === 0) && t.indexOf(' ' + best.key + ' ') !== 0 && k.length >= best.key.length) return null;
+      }
+      return best.slug;
+    }
+    function startsDecorated(title) {
+      var raw = String(title || '').trim();
+      return !!raw && !/^[a-z0-9]/i.test(raw);
+    }
+
     // -> { slug: on-map slug or null, status: 'on' | 'off' | 'unknown' }
     function resolve(x, watch) {
       if (!x) return { slug: null, status: 'unknown' };
@@ -118,7 +150,15 @@
       });
       if (offHit && (!best || offHit.length >= best.key.length)) return offOrCollab(x, 'off', offHit);
       if (best) return { slug: best.slug, status: 'on' };
-      return offOrCollab(x, 'unknown');
+      var unknown = offOrCollab(x, 'unknown');
+      if (unknown.status !== 'on') {
+        var rawTitle = x.product_name || x.name || x.product;
+        if ((watch && watch.anywhere === true) || startsDecorated(rawTitle)) {
+          var anySlug = matchAnywhere(rawTitle);
+          if (anySlug) return { slug: anySlug, status: 'on' };
+        }
+      }
+      return unknown;
     }
 
     // Returns a filtered copy of data/restocks.json (watch, stock_now items, restocks events).

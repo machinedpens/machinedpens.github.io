@@ -3165,7 +3165,7 @@
       if (!src || typeof src.slug !== 'string') return;
       var id = 'private-' + src.slug;
       var label = String(src.name || src.slug);
-      d.watch.push({ id: id, maker_slug: null, retailer: true, private: true, label: label, url: src.url, short: label.slice(0, 2).toUpperCase(), short_label: label });
+      d.watch.push({ id: id, maker_slug: null, retailer: true, private: true, anywhere: src.matchMakers === true, label: label, url: src.url, short: label.slice(0, 2).toUpperCase(), short_label: label });
       var items = Array.isArray(src.items) ? src.items : [];
       var avail = items.filter(function (it) { return it && it.available; });
       d.stock_now[id] = {
@@ -4216,7 +4216,7 @@
       // Map-only guard on every page that runs restocks.js (Stock Watch, maker and retailer pages).
       filterPromise = window.MakerFilter ? MakerFilter.load() : new Promise(function (resolve) {
         var sc = document.createElement('script');
-        sc.src = '/maker-filter.js?v=20261224b';
+        sc.src = '/maker-filter.js?v=20261227a';
         sc.onload = function () { if (!window.MakerFilter) { resolve(null); return; } MakerFilter.load().then(resolve, function () { resolve(null); }); };
         sc.onerror = function () { resolve(null); };
         document.head.appendChild(sc);
