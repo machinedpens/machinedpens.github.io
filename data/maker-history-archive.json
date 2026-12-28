@@ -17882,6 +17882,22 @@
     "amount": 477,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-magnus-pens-71969823228157-20261228T210045",
+   "type": "sold_out",
+   "maker_slug": "magnus-pens",
+   "watch_id": "magnus-pens",
+   "product_name": "PL-760-W: Clickshift™ \"Skelly Hex\"",
+   "product": "PL-760-W: Clickshift™ \"Skelly Hex\"",
+   "product_url": "https://magnuspens.com/products/pl-760-w-clickshift™-skelly-hex",
+   "detected_at": "2026-12-28T21:00:45.170Z",
+   "price": {
+    "amount": 477,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-16T05:21:35.000Z",
+   "sold_out_in_ms": 1093150170
   }
  ]
 }

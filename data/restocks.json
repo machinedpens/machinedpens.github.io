@@ -4923,8 +4923,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-28T20:06:10.830Z",
-      "in_stock": 58,
+      "changed_at": "2026-12-28T21:03:19.341Z",
+      "in_stock": 57,
       "total": 625,
       "items": [
         {
@@ -5374,16 +5374,6 @@
           },
           "product": "PL-759-W: Clickshift™ \"Skelly Hex\"",
           "product_url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex"
-        },
-        {
-          "name": "PL-760-W: Clickshift™ \"Skelly Hex\"",
-          "url": "https://magnuspens.com/products/pl-760-w-clickshift™-skelly-hex",
-          "price": {
-            "amount": 477,
-            "currency": "USD"
-          },
-          "product": "PL-760-W: Clickshift™ \"Skelly Hex\"",
-          "product_url": "https://magnuspens.com/products/pl-760-w-clickshift™-skelly-hex"
         },
         {
           "name": "PL-760-X: Clickshift™ \"Suppressor\"",
@@ -15074,7 +15064,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-28T20:48:38.754Z",
+      "changed_at": "2026-12-28T21:03:19.341Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15961,7 +15951,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-28T20:48:38.754Z",
+      "changed_at": "2026-12-28T21:03:19.341Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16716,7 +16706,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-28T20:48:38.754Z",
+      "changed_at": "2026-12-28T21:03:19.341Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17666,7 +17656,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-28T20:48:38.754Z",
+      "changed_at": "2026-12-28T21:03:19.341Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20691,7 +20681,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-28T20:48:38.754Z",
+      "changed_at": "2026-12-28T21:03:19.341Z",
       "in_stock": 142,
       "total": 176,
       "items": [
@@ -23302,7 +23292,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-28T20:48:38.754Z",
+      "changed_at": "2026-12-28T21:03:19.341Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24518,7 +24508,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-28T20:48:38.754Z",
+      "changed_at": "2026-12-28T21:03:19.341Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25517,7 +25507,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-28T20:48:38.754Z",
+      "changed_at": "2026-12-28T21:03:19.341Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26550,6 +26540,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-71969823228157-20261228T210045",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-760-W: Clickshift™ \"Skelly Hex\"",
+      "product_url": "https://magnuspens.com/products/pl-760-w-clickshift™-skelly-hex",
+      "detected_at": "2026-12-28T21:00:45.170Z",
+      "price": {
+        "amount": 477,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-760-W: Clickshift™ \"Skelly Hex\"",
+      "in_stock_since": "2026-12-16T05:21:35.000Z",
+      "sold_out_in_ms": 1093150170
+    },
     {
       "id": "new-magnus-pens-72178927665405-20261228T200349",
       "type": "new",
@@ -36592,84 +36599,6 @@
       },
       "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
       "product": "Titanium Slim Bolt Action Pen"
-    },
-    {
-      "id": "restock-karas-pen-co-50631881687140-20261214T210031",
-      "type": "restock",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Copper Bolt – Pilot G2 Refill",
-      "product_url": "https://karaskustoms.com/products/copper-bolt-qb",
-      "detected_at": "2026-12-14T21:00:31.286Z",
-      "price": {
-        "amount": 120,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Copper Bolt"
-    },
-    {
-      "id": "restock-karas-pen-co-50631881621604-20261214T210031",
-      "type": "restock",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Copper Bolt – Monteverde P42BK Fine Gel - Black",
-      "product_url": "https://karaskustoms.com/products/copper-bolt-qb",
-      "detected_at": "2026-12-14T21:00:31.286Z",
-      "price": {
-        "amount": 120,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Copper Bolt"
-    },
-    {
-      "id": "restock-karas-pen-co-49293555695716-20261214T210031",
-      "type": "restock",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Brass Bolt – Pilot G2 Refill",
-      "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
-      "detected_at": "2026-12-14T21:00:31.286Z",
-      "price": {
-        "amount": 90,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Brass Bolt"
-    },
-    {
-      "id": "restock-karas-pen-co-49293555630180-20261214T210031",
-      "type": "restock",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Brass Bolt – Monteverde P42BK Fine Gel - Black",
-      "product_url": "https://karaskustoms.com/products/brass-bolt-qb",
-      "detected_at": "2026-12-14T21:00:31.286Z",
-      "price": {
-        "amount": 90,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Brass Bolt"
-    },
-    {
-      "id": "soldout-arizona-custom-knives-1160839-20261214T210133",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": "fellhoelter",
-      "watch_id": "arizona-custom-knives",
-      "product_name": "Mini Tibolt AFK w/ Engraved Top TiNyBolt",
-      "product_url": "https://www.arizonacustomknives.com/products/1160839/",
-      "detected_at": "2026-12-14T21:01:33.204Z",
-      "price": {
-        "amount": 495,
-        "currency": "USD"
-      },
-      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
-      "product": "Mini Tibolt AFK w/ Engraved Top TiNyBolt",
-      "in_stock_since": "2026-12-14T20:31:31.166Z",
-      "sold_out_in_ms": 1802038
     }
   ]
 }
