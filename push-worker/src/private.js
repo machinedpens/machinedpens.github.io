@@ -248,8 +248,13 @@ export function sourcesForTier(sources, tier) {
 
 function stateKey(slug) { return "psrc:state:" + slug; }
 
+// Unchanged polls skip KV writes. Admin/UI still see a recent lastCheck/lastOk
+// from this heartbeat, matching the public fast-watch hourly persist.
+export const STATE_HEARTBEAT_SEC = 3600;
+const ERROR_WRITE_SEC = 600;
+
 function defaultState() {
-  return { lastCheck: 0, lastOk: 0, lastStatus: null, refusals: 0, pauseUntil: 0, disabled: false, robots: { checked: 0, ok: true }, items: [], known: {}, recent: [], baseline: false, alerted: {}, events: [] };
+  return { lastCheck: 0, lastOk: 0, lastHeartbeat: 0, lastStatus: null, refusals: 0, pauseUntil: 0, disabled: false, robots: { checked: 0, ok: true }, items: [], known: {}, recent: [], baseline: false, alerted: {}, events: [] };
 }
 
 export async function readState(env, slug) {
@@ -267,14 +272,73 @@ async function writeState(env, slug, st) {
   await env.SUBS.put(stateKey(slug), JSON.stringify(st));
 }
 
+function cloneState(st) {
+  return JSON.parse(JSON.stringify(st));
+}
+
+function itemsCoreJson(items) {
+  return JSON.stringify((Array.isArray(items) ? items : []).map((it) => {
+    if (!it || typeof it !== "object") return it;
+    const { lastSeen, ...rest } = it;
+    return rest;
+  }));
+}
+
+function heartbeatDue(st, now) {
+  const last = Number(st.lastHeartbeat) || Number(st.lastOk) || Number(st.lastCheck) || 0;
+  return !last || now - last >= STATE_HEARTBEAT_SEC;
+}
+
+function lastEventAt(st, kind) {
+  const events = Array.isArray(st.events) ? st.events : [];
+  for (let i = events.length - 1; i >= 0; i--) {
+    if (events[i] && events[i].kind === kind) return Number(events[i].t) || 0;
+  }
+  return null;
+}
+
+function recentTailChanged(prev, st) {
+  const a = Array.isArray(prev.recent) ? prev.recent : [];
+  const b = Array.isArray(st.recent) ? st.recent : [];
+  if (b.length > a.length) return true;
+  if (!b.length) return false;
+  if (!a.length) return true;
+  return JSON.stringify(a[a.length - 1]) !== JSON.stringify(b[b.length - 1]);
+}
+
+function materialStateChanged(prev, st) {
+  if (!!prev.disabled !== !!st.disabled) return true;
+  if ((prev.refusals || 0) !== (st.refusals || 0)) return true;
+  if ((prev.pauseUntil || 0) !== (st.pauseUntil || 0)) return true;
+  if (!!prev.baseline !== !!st.baseline) return true;
+  if (JSON.stringify(prev.robots || null) !== JSON.stringify(st.robots || null)) return true;
+  if (itemsCoreJson(prev.items) !== itemsCoreJson(st.items)) return true;
+  if (JSON.stringify(prev.known || {}) !== JSON.stringify(st.known || {})) return true;
+  if (recentTailChanged(prev, st)) return true;
+  if (JSON.stringify(prev.pending || null) !== JSON.stringify(st.pending || null)) return true;
+  if (JSON.stringify(prev.alerted || {}) !== JSON.stringify(st.alerted || {})) return true;
+  if (JSON.stringify(prev.delivered || {}) !== JSON.stringify(st.delivered || {})) return true;
+  return false;
+}
+
+async function persistIfNeeded(env, slug, st, prev, now, { force = false } = {}) {
+  if (!(force || materialStateChanged(prev, st) || heartbeatDue(prev, now))) return false;
+  st.lastHeartbeat = now;
+  await writeState(env, slug, st);
+  return true;
+}
+
 // Which sources the VM should fetch now.
+// lastCheck is persisted on material changes and on the hourly heartbeat, not on
+// every unchanged poll. The checker also keeps per-source poll times locally so a
+// stale KV lastCheck cannot make a source due on the next 1-minute tick.
 export async function dueSources(env, now) {
   const out = [];
   for (const s of await loadSources(env)) {
     if (!s.enabled) continue;
     const st = await readState(env, s.slug);
     if (st.disabled || now < st.pauseUntil || now - st.lastCheck < s.interval - 15) continue;
-    const row = { slug: s.slug, feed: s.feed, format: s.format, robotsUrl: new URL("/robots.txt", s.format === "json-api-search" && s.apiUrl ? s.apiUrl : s.feed).href, robots: now - st.robots.checked >= 86400 };
+    const row = { slug: s.slug, feed: s.feed, format: s.format, interval: s.interval, robotsUrl: new URL("/robots.txt", s.format === "json-api-search" && s.apiUrl ? s.apiUrl : s.feed).href, robots: now - st.robots.checked >= 86400 };
     if (isSearchFormat(s.format)) {
       let queries = Array.isArray(s.queries) ? s.queries : null;
       if (!queries) { const map = await loadMakerMap(now); queries = map ? map.terms : []; }
@@ -316,14 +380,17 @@ export async function ingestPrivate(env, body, now, deps = {}) {
   const src = sources.find((s) => s.slug === body.slug);
   if (!src) return { error: "unknown source" };
   const st = await readState(env, src.slug);
+  const prev = cloneState(st);
   st.lastCheck = now;
+  let robotsUpdated = false;
   if (typeof body.robots === "string") {
     const parsed = parseRobots(body.robots, FAST_USER_AGENT);
     st.robots = { checked: now, ok: isSearchFormat(src.format) ? searchPaths(src).every((p) => robotsAllows(parsed, p)) : robotsAllows(parsed, src.feed) };
+    robotsUpdated = true;
     if (!st.robots.ok) {
       st.disabled = true;
       st.events.push({ t: now, kind: "robots_disallow" });
-      await writeState(env, src.slug, st);
+      await persistIfNeeded(env, src.slug, st, prev, now, { force: true });
       return { status: "robots_disallow", disabled: true };
     }
   }
@@ -336,12 +403,14 @@ export async function ingestPrivate(env, body, now, deps = {}) {
     st.pauseUntil = now + Math.max(Number.isFinite(ra) ? ra : 0, backoffSeconds(st.refusals));
     st.events.push({ t: now, kind: "refused", status });
     if (st.refusals >= MAX_REFUSALS) st.disabled = true;
-    await writeState(env, src.slug, st);
+    await persistIfNeeded(env, src.slug, st, prev, now, { force: true });
     return { status: "refused", refusals: st.refusals, disabled: st.disabled, pauseUntil: st.pauseUntil };
   }
   if (status !== 200) {
     st.events.push({ t: now, kind: "error", status });
-    await writeState(env, src.slug, st);
+    const lastErr = lastEventAt(prev, "error");
+    const force = robotsUpdated || lastErr === null || now - lastErr >= ERROR_WRITE_SEC || (prev.lastStatus !== status);
+    await persistIfNeeded(env, src.slug, st, prev, now, { force });
     return { status: "error", code: status };
   }
   st.refusals = 0;
@@ -352,7 +421,7 @@ export async function ingestPrivate(env, body, now, deps = {}) {
     const map = await loadMakerMap(now);
     if (!map) {
       st.events.push({ t: now, kind: "maker_map_unavailable" });
-      await writeState(env, src.slug, st);
+      await persistIfNeeded(env, src.slug, st, prev, now, { force: true });
       return { status: "maker_map_unavailable" };
     }
     items = items.filter((it) => titleNamesMaker(it.title, map));
@@ -363,7 +432,9 @@ export async function ingestPrivate(env, body, now, deps = {}) {
   }
   if (search) {
     // Search pages cover only a batch of maker terms, so merge into the stored list.
-    const retain = src.retainSec || 3 * 86400;
+    // lastSeen-only updates are not persisted on every poll. Expiry adds two heartbeat
+    // intervals of slack so a still-listed item is not dropped just because lastSeen writes were skipped.
+    const retain = (src.retainSec || 3 * 86400) + 2 * STATE_HEARTBEAT_SEC;
     const byId = new Map();
     for (const it of Array.isArray(st.items) ? st.items : []) if (it && it.id) byId.set(it.id, it);
     for (const it of items) byId.set(it.id, { ...it, lastSeen: now });
@@ -421,7 +492,8 @@ export async function ingestPrivate(env, body, now, deps = {}) {
     }
     st.events.push({ t: now, kind: "alert", n: restocks.length, sent: alert ? alert.sent : 0 });
   }
-  await writeState(env, src.slug, st);
+  const pendingNow = st.pending && Array.isArray(st.pending.variants) && st.pending.variants.length > 0;
+  await persistIfNeeded(env, src.slug, st, prev, now, { force: robotsUpdated || restocks.length > 0 || hasPending || pendingNow || wasBaseline });
   return { status: "ok", items: items.length, available: items.filter((i) => i.available).length, baseline: wasBaseline, restocks: restocks.length, sent: alert ? alert.sent : 0 };
 }
 

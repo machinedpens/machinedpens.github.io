@@ -7,6 +7,13 @@
 import { readFileSync, writeFileSync, existsSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { loadSigner, signRequest } from "./wba.mjs";
+import {
+  loadPrivatePollState,
+  savePrivatePollState,
+  privateLocallyDue,
+  withLocalCursor,
+  rememberPrivatePoll,
+} from "./private-poll.mjs";
 
 const UA = "MachinedPensStockWatch/1.0 (+https://machinedpens.github.io/stock-watch/; stock-availability notifier)";
 const WORKER = (process.env.WORKER_URL || "https://stock-watch-push.machinedpens.workers.dev").replace(/\/$/, "");
@@ -474,7 +481,11 @@ async function privateTick() {
   if (DRY || process.env.PRIVATE_SOURCES === "off") return;
   const due = await workerPost("/fast/private/due", {});
   const list = due && Array.isArray(due.sources) ? due.sources : [];
-  for (const src of list) {
+  const local = loadPrivatePollState(STATE_DIR);
+  const now = Math.floor(Date.now() / 1000);
+  for (const src0 of list) {
+    if (!privateLocallyDue(src0, local, now)) continue;
+    const src = withLocalCursor(src0, local);
     const report = { slug: src.slug };
     if (src.robots && src.robotsUrl) {
       try {
@@ -489,6 +500,8 @@ async function privateTick() {
       if (r0.skip) { log({ private: shortId(src.slug), note: "no search terms; skipped" }); continue; }
       if (r0.network) { log({ private: shortId(src.slug), note: "fetch failed (network/timeout); not reported" }); continue; }
       const res0 = await workerPost("/fast/private/ingest", report);
+      rememberPrivatePoll(local, src, Math.floor(Date.now() / 1000), report.cursorNext);
+      try { savePrivatePollState(local, STATE_DIR); } catch { /* in-memory lastCheck still gates this process */ }
       const rr0 = res0 && res0.result ? res0.result : {};
       log({ private: shortId(src.slug), status: report.status, pages: r0.pages, items: Array.isArray(report.items) ? report.items.length : null, worker: { status: rr0.status, available: rr0.available, restocks: rr0.restocks, sent: rr0.sent, refusals: rr0.refusals, disabled: rr0.disabled } });
       continue;
@@ -510,6 +523,8 @@ async function privateTick() {
     report.status = status;
     if (status === 0) { log({ private: shortId(src.slug), note: "fetch failed (network/timeout); not reported" }); continue; }
     const res = await workerPost("/fast/private/ingest", report);
+    rememberPrivatePoll(local, src, Math.floor(Date.now() / 1000));
+    try { savePrivatePollState(local, STATE_DIR); } catch { /* in-memory lastCheck still gates this process */ }
     const r = res && res.result ? res.result : {};
     log({ private: shortId(src.slug), status, items: Array.isArray(report.items) ? report.items.length : null, worker: { status: r.status, available: r.available, restocks: r.restocks, sent: r.sent, refusals: r.refusals, disabled: r.disabled } });
   }
