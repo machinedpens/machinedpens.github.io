@@ -1,0 +1,2257 @@
+{
+ "maker": "billetspin",
+ "name": "BilletSPIN",
+ "count": 225,
+ "pens": [
+  {
+   "id": "all-stainless-steel-soul-pen",
+   "title": "All Stainless Steel Soul Pen",
+   "date": "2019-04-15",
+   "date_approx": true,
+   "price": "$140",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/all-stainless-steel-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/all-stainless-steel-soul-pen.webp"
+  },
+  {
+   "id": "all-stainless-steel-clipless-soul-pen-1",
+   "title": "All Stainless Steel Clipless Soul Pen",
+   "date": "2019-04-22",
+   "date_approx": true,
+   "price": "$130",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/all-stainless-steel-clipless-soul-pen-1.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/all-stainless-steel-clipless-soul-pen-1.webp"
+  },
+  {
+   "id": "stainless-steel-with-copper-soul-pen",
+   "title": "Stainless Steel with Copper Soul Pen",
+   "date": "2019-04-29",
+   "date_approx": true,
+   "price": "$140",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/stainless-steel-with-copper-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/stainless-steel-with-copper-soul-pen.webp"
+  },
+  {
+   "id": "stainlessbrass-soul-pen",
+   "title": "Stainless/Brass Soul Pen",
+   "date": "2019-05-08",
+   "date_approx": true,
+   "price": "$140",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/stainlessbrass-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/stainlessbrass-soul-pen.webp"
+  },
+  {
+   "id": "clipless-stainless-soul-pen",
+   "title": "Clipless Stainless Soul Pen",
+   "date": "2019-05-13",
+   "date_approx": true,
+   "price": "$130",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/clipless-stainless-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/clipless-stainless-soul-pen.webp"
+  },
+  {
+   "id": "stainlesstimascus-soul-pen",
+   "title": "Stainless/Timascus Soul Pen",
+   "date": "2019-05-13",
+   "date_approx": true,
+   "price": "$400",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/stainlesstimascus-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/stainlesstimascus-soul-pen.webp"
+  },
+  {
+   "id": "flamed-stainless-steelflamed-titanium-soul-pen",
+   "title": "Flamed Stainless Steel/Flamed Titanium Soul Pen",
+   "date": "2019-05-20",
+   "date_approx": true,
+   "price": "$175",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/flamed-stainless-steelflamed-titanium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/flamed-stainless-steelflamed-titanium-soul-pen.webp"
+  },
+  {
+   "id": "stainless-steeltwist-soul-pen",
+   "title": "Stainless Steel/Twist Soul Pen",
+   "date": "2019-05-29",
+   "date_approx": true,
+   "price": "$260",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/stainless-steeltwist-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/stainless-steeltwist-soul-pen.webp"
+  },
+  {
+   "id": "stardust-titanium-soul-pen",
+   "title": "Stardust Titanium Soul Pen",
+   "date": "2019-10-07",
+   "date_approx": true,
+   "price": "$200",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/stardust-titanium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/stardust-titanium-soul-pen.webp"
+  },
+  {
+   "id": "thunderstorm-titanium-soul-pen",
+   "title": "Thunderstorm Titanium Soul Pen",
+   "date": "2019-10-07",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/thunderstorm-titanium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/thunderstorm-titanium-soul-pen.webp"
+  },
+  {
+   "id": "twist-dammytitanium-soul-pen",
+   "title": "Twist Dammy/Titanium Soul Pen",
+   "date": "2019-10-11",
+   "date_approx": true,
+   "price": "$290",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/twist-dammytitanium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/twist-dammytitanium-soul-pen.webp"
+  },
+  {
+   "id": "purple-amp-green-soul-pen",
+   "title": "Purple and Green Titanium Soul Pen",
+   "date": "2019-10-16",
+   "date_approx": true,
+   "price": "$225",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/purple-amp-green-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/purple-amp-green-soul-pen.webp"
+  },
+  {
+   "id": "tumbled-titanium-soul-pen",
+   "title": "Tumbled Titanium Soul Pen",
+   "date": "2019-11-09",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/tumbled-titanium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/tumbled-titanium-soul-pen.webp"
+  },
+  {
+   "id": "dragons-breath-titanium-soul-pen",
+   "title": "Dragon's Breath Titanium Soul Pen",
+   "date": "2019-11-11",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/dragons-breath-titanium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/dragons-breath-titanium-soul-pen.webp"
+  },
+  {
+   "id": "nio4c12t7ciha50zxetoww1p6k4tc6",
+   "title": "Dragonfire Titanium Soul Pen",
+   "date": "2019-11-11",
+   "date_approx": true,
+   "price": "$225",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/nio4c12t7ciha50zxetoww1p6k4tc6.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/nio4c12t7ciha50zxetoww1p6k4tc6.webp"
+  },
+  {
+   "id": "pvdbhim8m8ca1qip4l3x1r3aoa9a19",
+   "title": "Purple Rain Titanium Soul Pen",
+   "date": "2019-11-11",
+   "date_approx": true,
+   "price": "$205",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/pvdbhim8m8ca1qip4l3x1r3aoa9a19.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/pvdbhim8m8ca1qip4l3x1r3aoa9a19.webp"
+  },
+  {
+   "id": "satin-shine-titanium-soul-pen",
+   "title": "Satin Shine Titanium Soul Pen",
+   "date": "2019-11-11",
+   "date_approx": true,
+   "price": "$200",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/satin-shine-titanium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/satin-shine-titanium-soul-pen.webp"
+  },
+  {
+   "id": "sues-design-soul-pen-in-blue",
+   "title": "Sue's Design Titanium Soul Pen in blue",
+   "date": "2019-11-13",
+   "date_approx": true,
+   "price": "$205",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/sues-design-soul-pen-in-blue.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/sues-design-soul-pen-in-blue.webp"
+  },
+  {
+   "id": "thunderstorm-titanium-pen-version-2-clip",
+   "title": "Thunderstorm Titanium Soul Pen",
+   "date": "2020-03-02",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/thunderstorm-titanium-pen-version-2-clip.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/thunderstorm-titanium-pen-version-2-clip.webp"
+  },
+  {
+   "id": "stardust-titanium-soul-pen-version",
+   "title": "Tumbled Titanium Soul Pen",
+   "date": "2020-03-02",
+   "date_approx": true,
+   "price": "$200",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/stardust-titanium-soul-pen-version.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/stardust-titanium-soul-pen-version.webp"
+  },
+  {
+   "id": "purple-and-green-soul-pen-wversion-2-clip",
+   "title": "Purple and Green Soul Pen w/Version 2 Clip",
+   "date": "2020-03-17",
+   "date_approx": true,
+   "price": "$225",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/purple-and-green-soul-pen-wversion-2-clip.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/purple-and-green-soul-pen-wversion-2-clip.webp"
+  },
+  {
+   "id": "dragons-breath-version-2-clip-soul-pen",
+   "title": "Dragon's Breath Version 2 Clip Soul Pen",
+   "date": "2020-05-11",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/dragons-breath-version-2-clip-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/dragons-breath-version-2-clip-soul-pen.webp"
+  },
+  {
+   "id": "blurple-soul-pen-wversion-2-clip",
+   "title": "Blurple Soul Pen",
+   "date": "2020-06-29",
+   "date_approx": true,
+   "price": "$205",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/blurple-soul-pen-wversion-2-clip.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/blurple-soul-pen-wversion-2-clip.webp"
+  },
+  {
+   "id": "satin-shine-soul-pen-wversion-2-clip",
+   "title": "Satin Shine Titanium Soul Pen",
+   "date": "2020-08-04",
+   "date_approx": true,
+   "price": "$200",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/satin-shine-soul-pen-wversion-2-clip.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/satin-shine-soul-pen-wversion-2-clip.webp"
+  },
+  {
+   "id": "o8lhrdczs1yw9ui5reucszpwl3splb",
+   "title": "Tlurple Soul Pen w/Version 2 Clip",
+   "date": "2021-04-28",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/o8lhrdczs1yw9ui5reucszpwl3splb.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/o8lhrdczs1yw9ui5reucszpwl3splb.webp"
+  },
+  {
+   "id": "black-timascus-and-zirc-soul-pen-releasing-sept-29-noon-central",
+   "title": "Black Timascus and Zirc Soul Pen",
+   "date": "2021-09-29",
+   "date_approx": false,
+   "price": "$760",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/black-timascus-and-zirc-soul-pen-releasing-sept-29-noon-central.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/black-timascus-and-zirc-soul-pen-releasing-sept-29-noon-central.webp"
+  },
+  {
+   "id": "plue-soul-pen-releasing-oct-6-noon-central",
+   "title": "Plue Soul Pen",
+   "date": "2021-10-06",
+   "date_approx": false,
+   "price": "$205",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/plue-soul-pen-releasing-oct-6-noon-central.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/plue-soul-pen-releasing-oct-6-noon-central.webp"
+  },
+  {
+   "id": "zirc-soul-pen-releasing-oct-6-noon-central",
+   "title": "Zirc Soul Pen",
+   "date": "2021-10-06",
+   "date_approx": false,
+   "price": "$300",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-soul-pen-releasing-oct-6-noon-central.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-soul-pen-releasing-oct-6-noon-central.webp"
+  },
+  {
+   "id": "cotton-candy-soul-pen",
+   "title": "Cotton Candy Soul Pen",
+   "date": "2021-10-13",
+   "date_approx": true,
+   "price": "$205",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/cotton-candy-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/cotton-candy-soul-pen.webp"
+  },
+  {
+   "id": "green-accent-soul-pen",
+   "title": "Green Accent Soul Pen",
+   "date": "2021-10-13",
+   "date_approx": true,
+   "price": "$205",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/green-accent-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/green-accent-soul-pen.webp"
+  },
+  {
+   "id": "meteorite-soul-pen",
+   "title": "Meteorite Finish Soul Pen",
+   "date": "2021-10-27",
+   "date_approx": true,
+   "price": "$200",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/meteorite-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/meteorite-soul-pen.webp"
+  },
+  {
+   "id": "midnight-zirc-soul-pen-1-releasing-oct-27th-noon-central",
+   "title": "Midnight Zirc Soul Pen",
+   "date": "2021-10-27",
+   "date_approx": false,
+   "price": "$320",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/midnight-zirc-soul-pen-1-releasing-oct-27th-noon-central.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/midnight-zirc-soul-pen-1-releasing-oct-27th-noon-central.webp"
+  },
+  {
+   "id": "oil-slick-zirc-soul-pen-5-releasing-oct-27th-noon-central",
+   "title": "Twist Design Oil Slick Zirc Soul Pen",
+   "date": "2021-10-27",
+   "date_approx": false,
+   "price": "$300",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/oil-slick-zirc-soul-pen-5-releasing-oct-27th-noon-central.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/oil-slick-zirc-soul-pen-5-releasing-oct-27th-noon-central.webp"
+  },
+  {
+   "id": "oil-slick-zirc-soul-pen-5-releasing-oct-27th-noon-central-dn7hm",
+   "title": "Twist Design Titanium Soul Pen",
+   "date": "2021-10-27",
+   "date_approx": false,
+   "price": "$225",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/oil-slick-zirc-soul-pen-5-releasing-oct-27th-noon-central-dn7hm.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/oil-slick-zirc-soul-pen-5-releasing-oct-27th-noon-central-dn7hm.webp"
+  },
+  {
+   "id": "white-timascustitanium-soul-pen-1-releasing-oct-27th-noon-central",
+   "title": "White Timascus/Titanium Soul Pen",
+   "date": "2021-10-27",
+   "date_approx": false,
+   "price": "$685",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/white-timascustitanium-soul-pen-1-releasing-oct-27th-noon-central.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/white-timascustitanium-soul-pen-1-releasing-oct-27th-noon-central.webp"
+  },
+  {
+   "id": "matte-purple-soul-pen",
+   "title": "Matte Blurple Soul Pen",
+   "date": "2021-11-02",
+   "date_approx": true,
+   "price": "$205",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/matte-purple-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/matte-purple-soul-pen.webp"
+  },
+  {
+   "id": "full-white-timascus-soul-pen-1-releasing-nov-3rd-noon-central",
+   "title": "Full White Timascus Soul Pen",
+   "date": "2021-11-03",
+   "date_approx": false,
+   "price": "$1,000",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-white-timascus-soul-pen-1-releasing-nov-3rd-noon-central.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-white-timascus-soul-pen-1-releasing-nov-3rd-noon-central.webp"
+  },
+  {
+   "id": "oil-slick-zirc-with-black-timascus-1-releasing-nov-3rd-noon-central",
+   "title": "Oil-Slick Zirc with Black Timascus",
+   "date": "2021-11-03",
+   "date_approx": false,
+   "price": "$500",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/oil-slick-zirc-with-black-timascus-1-releasing-nov-3rd-noon-central.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/oil-slick-zirc-with-black-timascus-1-releasing-nov-3rd-noon-central.webp"
+  },
+  {
+   "id": "zircdamasteel-soul-pen-3-releasing-nov-3-noon-central",
+   "title": "Zirc/Damasteel Soul Pen",
+   "date": "2021-11-03",
+   "date_approx": false,
+   "price": "$365",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zircdamasteel-soul-pen-3-releasing-nov-3-noon-central.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zircdamasteel-soul-pen-3-releasing-nov-3-noon-central.webp"
+  },
+  {
+   "id": "black-timascus-with-spiro-soul-pen",
+   "title": "Black Timascus with Spiro Soul Pen",
+   "date": "2021-11-09",
+   "date_approx": true,
+   "price": "$860",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/black-timascus-with-spiro-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/black-timascus-with-spiro-soul-pen.webp"
+  },
+  {
+   "id": "c7phhppfbikuryfjs3lwgckb2fxi24",
+   "title": "White Timascus with Spiro Soul Pen",
+   "date": "2021-11-09",
+   "date_approx": true,
+   "price": "$815",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/c7phhppfbikuryfjs3lwgckb2fxi24.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/c7phhppfbikuryfjs3lwgckb2fxi24.webp"
+  },
+  {
+   "id": "vibrant-dragons-breath-soul-pen",
+   "title": "Vibrant Dragon's Breath Soul Pen",
+   "date": "2021-12-01",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/vibrant-dragons-breath-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/vibrant-dragons-breath-soul-pen.webp"
+  },
+  {
+   "id": "vibrant-green-accent-soul-pen",
+   "title": "Vibrant Green Accent Soul Pen",
+   "date": "2021-12-01",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/vibrant-green-accent-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/vibrant-green-accent-soul-pen.webp"
+  },
+  {
+   "id": "fenja-damasteel-and-black-timascus-soul-pen",
+   "title": "Fenja Damasteel and Black Timascus Soul Pen",
+   "date": "2021-12-02",
+   "date_approx": true,
+   "price": "$1,000",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/fenja-damasteel-and-black-timascus-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/fenja-damasteel-and-black-timascus-soul-pen.webp"
+  },
+  {
+   "id": "fenja-damasteel-and-timascus-soul-pen",
+   "title": "Fenja Damasteel and Timascus Soul Pen",
+   "date": "2021-12-02",
+   "date_approx": true,
+   "price": "$900",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/fenja-damasteel-and-timascus-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/fenja-damasteel-and-timascus-soul-pen.webp"
+  },
+  {
+   "id": "full-black-timascus-soul-pen",
+   "title": "Full Black Timascus Soul Pen",
+   "date": "2021-12-02",
+   "date_approx": true,
+   "price": "$1,100",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-black-timascus-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-black-timascus-soul-pen.webp"
+  },
+  {
+   "id": "satin-shine-titanium-soul-spin",
+   "title": "SPINNING Satin Shine Titanium Soul Pen",
+   "date": "2021-12-07",
+   "date_approx": true,
+   "price": "$200",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/satin-shine-titanium-soul-spin.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/satin-shine-titanium-soul-spin.webp"
+  },
+  {
+   "id": "vibrant-dark-blue-soul-pen",
+   "title": "Vibrant Dark Blue Soul Pen",
+   "date": "2021-12-07",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/vibrant-dark-blue-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/vibrant-dark-blue-soul-pen.webp"
+  },
+  {
+   "id": "fenjasprotimascus-soul-pen",
+   "title": "Fenja/Titanium Soul Pen",
+   "date": "2021-12-15",
+   "date_approx": true,
+   "price": "$480",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/fenjasprotimascus-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/fenjasprotimascus-soul-pen.webp"
+  },
+  {
+   "id": "twist-design-black-timascus-soul-pen",
+   "title": "Black Timascus Soul Pen",
+   "date": "2022-01-17",
+   "date_approx": true,
+   "price": "$1,100",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/twist-design-black-timascus-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/twist-design-black-timascus-soul-pen.webp"
+  },
+  {
+   "id": "minimalist-soul-pen",
+   "title": "Minimalist Titanium Soul Pen",
+   "date": "2022-01-17",
+   "date_approx": true,
+   "price": "$180",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/minimalist-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/minimalist-soul-pen.webp"
+  },
+  {
+   "id": "twist-thunderstorm-soul-pen",
+   "title": "Twist Design Thunderstorm Soul Pen",
+   "date": "2022-01-17",
+   "date_approx": true,
+   "price": "$240",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/twist-thunderstorm-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/twist-thunderstorm-soul-pen.webp"
+  },
+  {
+   "id": "twist-design-timascus-soul-pen",
+   "title": "Twist Design Timascus Soul Pen",
+   "date": "2022-01-17",
+   "date_approx": true,
+   "price": "$1,025",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/twist-design-timascus-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/twist-design-timascus-soul-pen.webp"
+  },
+  {
+   "id": "oil-slick-zirc-soul-pen",
+   "title": "Oil-Slick Zirc Soul Pen",
+   "date": "2022-01-24",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/oil-slick-zirc-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/oil-slick-zirc-soul-pen.webp"
+  },
+  {
+   "id": "twist-design-full-flamed-zirc-soul-pen",
+   "title": "Twist Design Full Flamed Zirc Soul Pen",
+   "date": "2022-01-24",
+   "date_approx": true,
+   "price": "$325",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/twist-design-full-flamed-zirc-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/twist-design-full-flamed-zirc-soul-pen.webp"
+  },
+  {
+   "id": "twist-design-timascusspiro-soul-pen",
+   "title": "Twist Design Timascus/Spiro Soul Pen",
+   "date": "2022-01-31",
+   "date_approx": true,
+   "price": "$835",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/twist-design-timascusspiro-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/twist-design-timascusspiro-soul-pen.webp"
+  },
+  {
+   "id": "twist-design-zircblurple-titanium-soul-pen",
+   "title": "Twist Design Zirc/Blurple Titanium Soul Pen",
+   "date": "2022-02-09",
+   "date_approx": true,
+   "price": "$295",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/twist-design-zircblurple-titanium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/twist-design-zircblurple-titanium-soul-pen.webp"
+  },
+  {
+   "id": "first-edition-campen",
+   "title": "First Edition CamPen with Stainless Steel Clip",
+   "date": "2022-04-05",
+   "date_approx": true,
+   "price": "$150",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/first-edition-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/first-edition-campen.webp"
+  },
+  {
+   "id": "full-titanium",
+   "title": "Titanium CamPen - Right and Left Hand",
+   "date": "2022-04-11",
+   "date_approx": false,
+   "price": "$150",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-titanium.webp"
+  },
+  {
+   "id": "left-handed",
+   "title": "Left Hand Titanium CamPen",
+   "date": "2022-04-25",
+   "date_approx": true,
+   "price": "$150",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/left-handed.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/left-handed.webp"
+  },
+  {
+   "id": "blue-accents",
+   "title": "Titanium CamPen with Blue Accents - Right and Left Hand",
+   "date": "2022-05-16",
+   "date_approx": false,
+   "price": "$165",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/blue-accents.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/blue-accents.webp"
+  },
+  {
+   "id": "lefthand-blueaccent",
+   "title": "Left Hand Titanium CamPen with Blue Accents",
+   "date": "2022-06-08",
+   "date_approx": true,
+   "price": "$165",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/lefthand-blueaccent.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/lefthand-blueaccent.webp"
+  },
+  {
+   "id": "tumbledtitanium",
+   "title": "Tumbled Titanium CamPen - Right and Left Hand",
+   "date": "2022-06-13",
+   "date_approx": false,
+   "price": "$160",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/tumbledtitanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/tumbledtitanium.webp"
+  },
+  {
+   "id": "left-hand-minimalist-titanium",
+   "title": "Left Hand Minimalist Titanium CamPen",
+   "date": "2022-06-20",
+   "date_approx": true,
+   "price": "$150",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/left-hand-minimalist-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/left-hand-minimalist-titanium.webp"
+  },
+  {
+   "id": "left-hand-tumbled-titanium",
+   "title": "Left Hand Tumbled Titanium CamPen",
+   "date": "2022-06-20",
+   "date_approx": true,
+   "price": "$160",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/left-hand-tumbled-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/left-hand-tumbled-titanium.webp"
+  },
+  {
+   "id": "right-hand-minimalistic-titanium",
+   "title": "Minimalist Titanium CamPen - Right and Left Hand",
+   "date": "2022-06-20",
+   "date_approx": false,
+   "price": "$150",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/right-hand-minimalistic-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/right-hand-minimalistic-titanium.webp"
+  },
+  {
+   "id": "left-hand-tumbled-titanium-minimalist",
+   "title": "Left Hand Tumbled Titanium Minimalist CamPen",
+   "date": "2022-06-27",
+   "date_approx": true,
+   "price": "$160",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/left-hand-tumbled-titanium-minimalist.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/left-hand-tumbled-titanium-minimalist.webp"
+  },
+  {
+   "id": "right-hand-tumbled-titanium-minimalist",
+   "title": "Tumbled Titanium Minimalist CamPen - Right and Left Hand",
+   "date": "2022-06-27",
+   "date_approx": false,
+   "price": "$160",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/right-hand-tumbled-titanium-minimalist.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/right-hand-tumbled-titanium-minimalist.webp"
+  },
+  {
+   "id": "left-hand-campen",
+   "title": "Left Hand Zirc CamPen w/ Titanium Accents",
+   "date": "2022-07-05",
+   "date_approx": true,
+   "price": "$190",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/left-hand-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/left-hand-campen.webp"
+  },
+  {
+   "id": "right-hand-zirc",
+   "title": "Zirc CamPen w/Titanium Accents - Right and Left Hand",
+   "date": "2022-07-05",
+   "date_approx": false,
+   "price": "$190",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/right-hand-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/right-hand-zirc.webp"
+  },
+  {
+   "id": "tumbledblueaccentslefthand",
+   "title": "Left Hand Tumbled Titanium CamPen with Blue Accents",
+   "date": "2022-07-12",
+   "date_approx": true,
+   "price": "$170",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/tumbledblueaccentslefthand.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/tumbledblueaccentslefthand.webp"
+  },
+  {
+   "id": "tumbledblueaccent",
+   "title": "Tumbled Titanium CamPen with Blue Accents",
+   "date": "2022-07-12",
+   "date_approx": false,
+   "price": "$170",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/tumbledblueaccent.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/tumbledblueaccent.webp"
+  },
+  {
+   "id": "left-handed-tumbled-titanium-minimalist-with-blue-accents",
+   "title": "Left Hand Tumbled Titanium Minimalist Campen with Blue Accents",
+   "date": "2022-07-19",
+   "date_approx": true,
+   "price": "$170",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/left-handed-tumbled-titanium-minimalist-with-blue-accents.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/left-handed-tumbled-titanium-minimalist-with-blue-accents.webp"
+  },
+  {
+   "id": "tumbled-minimalist-with-blue-accents",
+   "title": "Tumbled Titanium Minimalist CamPen with Blue Accents",
+   "date": "2022-07-19",
+   "date_approx": false,
+   "price": "$170",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/tumbled-minimalist-with-blue-accents.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/tumbled-minimalist-with-blue-accents.webp"
+  },
+  {
+   "id": "zirc-campen",
+   "title": "Zirc CamPen - Right and Left Hand",
+   "date": "2022-09-06",
+   "date_approx": false,
+   "price": "$280",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-campen.webp"
+  },
+  {
+   "id": "limited-edition-oil-slick-zirc-soul-pen",
+   "title": "Limited Edition Oil-Slick Zirc Soul Pen",
+   "date": "2022-09-27",
+   "date_approx": true,
+   "price": "$350",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/limited-edition-oil-slick-zirc-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/limited-edition-oil-slick-zirc-soul-pen.webp"
+  },
+  {
+   "id": "limited-edition-titianium-soul-pen",
+   "title": "Limited Edition Titanium Soul Pen",
+   "date": "2022-09-27",
+   "date_approx": true,
+   "price": "$250",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/limited-edition-titianium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/limited-edition-titianium-soul-pen.webp"
+  },
+  {
+   "id": "zirc-campen-with-blue-accents",
+   "title": "Zirc CamPen with Blue Accents - Right and Left Hand",
+   "date": "2022-10-05",
+   "date_approx": false,
+   "price": "$290",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-campen-with-blue-accents.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-campen-with-blue-accents.webp"
+  },
+  {
+   "id": "zirc-minimalist-campen",
+   "title": "Zirc Minimalist CamPen - Right and Left Hand",
+   "date": "2022-10-11",
+   "date_approx": false,
+   "price": "$280",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-minimalist-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-minimalist-campen.webp"
+  },
+  {
+   "id": "oil-slick-zirc-campen",
+   "title": "Oil-Slick Zirc CamPen - Right and Left Hand",
+   "date": "2022-10-18",
+   "date_approx": false,
+   "price": "$285",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/oil-slick-zirc-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/oil-slick-zirc-campen.webp"
+  },
+  {
+   "id": "oil-slicked-zirc-minimalist",
+   "title": "Oil-slicked Zirc Minimalist CamPen - Right and Left Hand",
+   "date": "2022-10-26",
+   "date_approx": false,
+   "price": "$285",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/oil-slicked-zirc-minimalist.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/oil-slicked-zirc-minimalist.webp"
+  },
+  {
+   "id": "distressed-zirc-campen",
+   "title": "Distressed Zirc CamPen",
+   "date": "2022-11-02",
+   "date_approx": false,
+   "price": "$280",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/distressed-zirc-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/distressed-zirc-campen.webp"
+  },
+  {
+   "id": "distressed-zirc-minimalist-campen",
+   "title": "Distressed Zirc Minimalist CamPen",
+   "date": "2022-11-02",
+   "date_approx": false,
+   "price": "$280",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/distressed-zirc-minimalist-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/distressed-zirc-minimalist-campen.webp"
+  },
+  {
+   "id": "distressed-zirc-soul-pen",
+   "title": "Distressed Zirc Soul Pen",
+   "date": "2022-11-02",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/distressed-zirc-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/distressed-zirc-soul-pen.webp"
+  },
+  {
+   "id": "distressed-zirc-twist-soul-pen",
+   "title": "Distressed Zirc Twist Soul Pen",
+   "date": "2022-11-02",
+   "date_approx": true,
+   "price": "$325",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/distressed-zirc-twist-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/distressed-zirc-twist-soul-pen.webp"
+  },
+  {
+   "id": "left-hand-distressed-zirc-campen",
+   "title": "Left Hand Distressed Zirc CamPen",
+   "date": "2022-11-02",
+   "date_approx": false,
+   "price": "$280",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/left-hand-distressed-zirc-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/left-hand-distressed-zirc-campen.webp"
+  },
+  {
+   "id": "reddit-energel-campen",
+   "title": "Reddit Energel CamPen",
+   "date": "2022-11-02",
+   "date_approx": true,
+   "price": "$215",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/reddit-energel-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/reddit-energel-campen.webp"
+  },
+  {
+   "id": "timascusoil-slicked-zirc-twist-soul-pen",
+   "title": "Timascus/Oil-Slicked Zirc Twist Soul Pen",
+   "date": "2022-11-02",
+   "date_approx": true,
+   "price": "$700",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/timascusoil-slicked-zirc-twist-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/timascusoil-slicked-zirc-twist-soul-pen.webp"
+  },
+  {
+   "id": "thunderstorm-titanium-campen",
+   "title": "Thunderstorm Titanium CamPen - Right and Left Hand",
+   "date": "2022-11-08",
+   "date_approx": false,
+   "price": "$170",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/thunderstorm-titanium-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/thunderstorm-titanium-campen.webp"
+  },
+  {
+   "id": "left-hand-zirc-campen",
+   "title": "Left Hand Zirc CamPen",
+   "date": "2023-01-10",
+   "date_approx": true,
+   "price": "$280",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/left-hand-zirc-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/left-hand-zirc-campen.webp"
+  },
+  {
+   "id": "left-hand-zirc-campen-with-blue-accents",
+   "title": "Left Hand Zirc CamPen with Blue Accents",
+   "date": "2023-01-10",
+   "date_approx": true,
+   "price": "$290",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/left-hand-zirc-campen-with-blue-accents.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/left-hand-zirc-campen-with-blue-accents.webp"
+  },
+  {
+   "id": "left-hand-zirc-minimalist-campen",
+   "title": "Left Hand Zirc Minimalist CamPen",
+   "date": "2023-01-10",
+   "date_approx": true,
+   "price": "$280",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/left-hand-zirc-minimalist-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/left-hand-zirc-minimalist-campen.webp"
+  },
+  {
+   "id": "zirc-with-black-timascus-nose-cap",
+   "title": "Zirc CamPen with Black Timascus Nose Cap",
+   "date": "2023-03-07",
+   "date_approx": false,
+   "price": "$400",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-with-black-timascus-nose-cap.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-with-black-timascus-nose-cap.webp"
+  },
+  {
+   "id": "zircblack-timascus-campen",
+   "title": "Zirc/Black Timascus CamPen",
+   "date": "2023-05-22",
+   "date_approx": false,
+   "price": "$530",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zircblack-timascus-campen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zircblack-timascus-campen.webp"
+  },
+  {
+   "id": "gen-2-satin-shine-titanium-soul-pen",
+   "title": "Gen II Satin Shine Titanium Soul Pen",
+   "date": "2024-01-09",
+   "date_approx": true,
+   "price": "$200",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-2-satin-shine-titanium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-2-satin-shine-titanium-soul-pen.webp"
+  },
+  {
+   "id": "gen-2-zirc-soul-pen",
+   "title": "Gen II Zirc Soul Pen",
+   "date": "2024-01-11",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-2-zirc-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-2-zirc-soul-pen.webp"
+  },
+  {
+   "id": "oil-slick-gen2-zirc-soul-pen",
+   "title": "Gen II Oil-Slicked Zirc Soul Pen",
+   "date": "2024-01-24",
+   "date_approx": false,
+   "price": "$300",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/oil-slick-gen2-zirc-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/oil-slick-gen2-zirc-soul-pen.webp"
+  },
+  {
+   "id": "gen2-stardust-tumbled-titanium-soul-pen",
+   "title": "Gen II Stardust Titanium Soul Pen",
+   "date": "2024-01-24",
+   "date_approx": false,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen2-stardust-tumbled-titanium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen2-stardust-tumbled-titanium-soul-pen.webp"
+  },
+  {
+   "id": "gen-2-twist-titanium",
+   "title": "Gen II Twist Design Titanium Soul Pen",
+   "date": "2024-02-05",
+   "date_approx": false,
+   "price": "$225",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-2-twist-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-2-twist-titanium.webp"
+  },
+  {
+   "id": "twist-full-flamed-zirc",
+   "title": "Gen II Twist Full-Flamed Zirc Soul Pen",
+   "date": "2024-02-13",
+   "date_approx": false,
+   "price": "$325",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/twist-full-flamed-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/twist-full-flamed-zirc.webp"
+  },
+  {
+   "id": "twist-oil-slicked-zirc",
+   "title": "Gen II Twist Oil-Slick Zirc Soul Pen",
+   "date": "2024-02-13",
+   "date_approx": false,
+   "price": "$325",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/twist-oil-slicked-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/twist-oil-slicked-zirc.webp"
+  },
+  {
+   "id": "gen-ii-thunderstorm-titanium-soul-pen",
+   "title": "GEN II Thunderstorm Titanium Soul Pen",
+   "date": "2024-02-16",
+   "date_approx": false,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-ii-thunderstorm-titanium-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-ii-thunderstorm-titanium-soul-pen.webp"
+  },
+  {
+   "id": "distressed-zirc-minimalist-campen-28xy7",
+   "title": "Aggressively Distressed Zirc Minimalist CamPen",
+   "date": "2024-03-06",
+   "date_approx": true,
+   "price": "$280",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/distressed-zirc-minimalist-campen-28xy7.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/distressed-zirc-minimalist-campen-28xy7.webp"
+  },
+  {
+   "id": "gen-ii-twist-thunderstorm-soul-pen",
+   "title": "Gen II Twist Design Thunderstorm Soul Pen",
+   "date": "2024-03-19",
+   "date_approx": true,
+   "price": "$240",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-ii-twist-thunderstorm-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-ii-twist-thunderstorm-soul-pen.webp"
+  },
+  {
+   "id": "gen-ii-diamond-zirc",
+   "title": "Gen II Diamond Zirc Soul Pen",
+   "date": "2024-03-21",
+   "date_approx": false,
+   "price": "$300",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-ii-diamond-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-ii-diamond-zirc.webp"
+  },
+  {
+   "id": "gen-ii-ring-zirc-soul-pen-yarbm",
+   "title": "Gen II Ring Titanium Soul Pen",
+   "date": "2024-04-12",
+   "date_approx": true,
+   "price": "$175",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-ii-ring-zirc-soul-pen-yarbm.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-ii-ring-zirc-soul-pen-yarbm.webp"
+  },
+  {
+   "id": "gen-ii-ring-zirc-soul-pen",
+   "title": "Gen II Ring Zirc Soul Pen",
+   "date": "2024-04-12",
+   "date_approx": false,
+   "price": "$275",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-ii-ring-zirc-soul-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-ii-ring-zirc-soul-pen.webp"
+  },
+  {
+   "id": "gen-ii-ring-oil-slick-zirc",
+   "title": "Gen II Ring Oil-Slick Zirc Soul Pen",
+   "date": "2024-04-17",
+   "date_approx": false,
+   "price": "$275",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-ii-ring-oil-slick-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-ii-ring-oil-slick-zirc.webp"
+  },
+  {
+   "id": "gen-ii-ring-thunderstorm",
+   "title": "Gen II Ring Thunderstorm Titanium Soul Pen",
+   "date": "2024-04-17",
+   "date_approx": true,
+   "price": "$190",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-ii-ring-thunderstorm.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-ii-ring-thunderstorm.webp"
+  },
+  {
+   "id": "diamond-oil-slick-zirc",
+   "title": "Gen II Diamond Oil-Slick Zirc Soul Pen",
+   "date": "2024-05-15",
+   "date_approx": false,
+   "price": "$300",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/diamond-oil-slick-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/diamond-oil-slick-zirc.webp"
+  },
+  {
+   "id": "diamond-thunderstorm-titanium",
+   "title": "Gen II Diamond Thunderstorm Titanium Soul Pen",
+   "date": "2024-05-15",
+   "date_approx": false,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/diamond-thunderstorm-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/diamond-thunderstorm-titanium.webp"
+  },
+  {
+   "id": "diamond-titanium",
+   "title": "Gen II Diamond Titanium Soul Pen",
+   "date": "2024-05-15",
+   "date_approx": false,
+   "price": "$200",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/diamond-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/diamond-titanium.webp"
+  },
+  {
+   "id": "zirc-campen-with-blue-accents-xp82x",
+   "title": "Zirc CamPen with Green Accents - Limited Drop",
+   "date": "2024-07-11",
+   "date_approx": true,
+   "price": "$290",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-campen-with-blue-accents-xp82x.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-campen-with-blue-accents-xp82x.webp"
+  },
+  {
+   "id": "right-hand-zirc-yfftl-xekjr-9gsjm",
+   "title": "G2 Oil-Slick Zirc CamPen",
+   "date": "2024-08-13",
+   "date_approx": true,
+   "price": "$295",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/right-hand-zirc-yfftl-xekjr-9gsjm.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/right-hand-zirc-yfftl-xekjr-9gsjm.webp"
+  },
+  {
+   "id": "right-hand-zirc-yfftl-xekjr",
+   "title": "G2 Zirc CamPen",
+   "date": "2024-08-13",
+   "date_approx": true,
+   "price": "$290",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/right-hand-zirc-yfftl-xekjr.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/right-hand-zirc-yfftl-xekjr.webp"
+  },
+  {
+   "id": "right-hand-zirc-yfftl",
+   "title": "G2 Zirc CamPen w/Titanium Accents",
+   "date": "2024-08-13",
+   "date_approx": true,
+   "price": "$200",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/right-hand-zirc-yfftl.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/right-hand-zirc-yfftl.webp"
+  },
+  {
+   "id": "oil-slick-zirc-campen-kahsg",
+   "title": "Damascus/Zirc Exotic CamPen",
+   "date": "2024-08-27",
+   "date_approx": true,
+   "price": "$520",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/oil-slick-zirc-campen-kahsg.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/oil-slick-zirc-campen-kahsg.webp"
+  },
+  {
+   "id": "right-hand-zirc-yfftl-xekjr-9gsjm-cg88w",
+   "title": "Energel Oil-Slick Zirc CamPen",
+   "date": "2024-09-09",
+   "date_approx": true,
+   "price": "$295",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/right-hand-zirc-yfftl-xekjr-9gsjm-cg88w.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/right-hand-zirc-yfftl-xekjr-9gsjm-cg88w.webp"
+  },
+  {
+   "id": "right-hand-zirc-yfftl-xekjr-8j3nh",
+   "title": "Energel Zirc CamPen",
+   "date": "2024-09-09",
+   "date_approx": true,
+   "price": "$290",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/right-hand-zirc-yfftl-xekjr-8j3nh.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/right-hand-zirc-yfftl-xekjr-8j3nh.webp"
+  },
+  {
+   "id": "right-hand-zirc-yfftl-pxtbb",
+   "title": "Energel Zirc CamPen w/Titanium Accents",
+   "date": "2024-09-09",
+   "date_approx": true,
+   "price": "$200",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/right-hand-zirc-yfftl-pxtbb.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/right-hand-zirc-yfftl-pxtbb.webp"
+  },
+  {
+   "id": "gen-2-zirc-soul-pen-dmjd6",
+   "title": "Gen II Copper Soul - Limited Drop",
+   "date": "2024-09-24",
+   "date_approx": true,
+   "price": "$350",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-2-zirc-soul-pen-dmjd6.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-2-zirc-soul-pen-dmjd6.webp"
+  },
+  {
+   "id": "gen-2-soul-pen-limited-blue-drops",
+   "title": "Gen II Limited Design Titanium Soul Pen - Blue Drops",
+   "date": "2025-01-22",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-2-soul-pen-limited-blue-drops.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-2-soul-pen-limited-blue-drops.webp"
+  },
+  {
+   "id": "gen-2-soul-pen-limited-dragons-breath-drops",
+   "title": "Gen II Limited Design Titanium Soul Pen - Dragon's Breath Drops",
+   "date": "2025-01-22",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-2-soul-pen-limited-dragons-breath-drops.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-2-soul-pen-limited-dragons-breath-drops.webp"
+  },
+  {
+   "id": "gen-2-soul-pen-limited-green-drops",
+   "title": "Gen II Limited Design Titanium Soul Pen - Green Drops",
+   "date": "2025-01-22",
+   "date_approx": true,
+   "price": "$215",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/gen-2-soul-pen-limited-green-drops.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/gen-2-soul-pen-limited-green-drops.webp"
+  },
+  {
+   "id": "damascus-tumbled-titanium",
+   "title": "Damascus/Tumbled Titanium Exotic CamPen",
+   "date": "2025-03-20",
+   "date_approx": true,
+   "price": "$430",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/damascus-tumbled-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/damascus-tumbled-titanium.webp"
+  },
+  {
+   "id": "damascus-tumbled-zirc",
+   "title": "Damascus/Tumbled Zirc Exotic CamPen",
+   "date": "2025-03-20",
+   "date_approx": true,
+   "price": "$520",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/damascus-tumbled-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/damascus-tumbled-zirc.webp"
+  },
+  {
+   "id": "twist-design-black-timascus-soul-pen-ypaam",
+   "title": "Full White Timascus Soul Pen",
+   "date": "2025-05-07",
+   "date_approx": true,
+   "price": "$1,000",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/twist-design-black-timascus-soul-pen-ypaam.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/twist-design-black-timascus-soul-pen-ypaam.webp"
+  },
+  {
+   "id": "copper-zirc-v3-gelion",
+   "title": "Copper with Zirc CamPen - Right Hand",
+   "date": "2026-01-16",
+   "date_approx": true,
+   "price": "$320",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/copper-zirc-v3-gelion.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/copper-zirc-v3-gelion.webp"
+  },
+  {
+   "id": "full-titanium-dgamy",
+   "title": "Full Mithril Titanium CamPen",
+   "date": "2026-01-23",
+   "date_approx": true,
+   "price": "$250",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-titanium-dgamy.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-titanium-dgamy.webp"
+  },
+  {
+   "id": "mithril-full-zirc",
+   "title": "Full Mithril Full-Flamed Zirc CamPen",
+   "date": "2026-01-28",
+   "date_approx": true,
+   "price": "$380",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-full-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-full-zirc.webp"
+  },
+  {
+   "id": "mithril-oil-slicked-zirc",
+   "title": "Full Mithril Oil-Slicked Zirc CamPen",
+   "date": "2026-01-28",
+   "date_approx": true,
+   "price": "$385",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-oil-slicked-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-oil-slicked-zirc.webp"
+  },
+  {
+   "id": "mithril-cotton-candy-titanium",
+   "title": "Full Mithril Cotton Candy Titanium CamPen",
+   "date": "2026-02-03",
+   "date_approx": true,
+   "price": "$260",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-cotton-candy-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-cotton-candy-titanium.webp"
+  },
+  {
+   "id": "mithril-full-zirc-black-timascus",
+   "title": "Full Mithril Full-Flamed Zirc CamPen with Black Timascus Accents",
+   "date": "2026-02-03",
+   "date_approx": true,
+   "price": "$550",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-full-zirc-black-timascus.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-full-zirc-black-timascus.webp"
+  },
+  {
+   "id": "mithril-titanium-timascus",
+   "title": "Full Mithril Titanium CamPen with Timascus Accents",
+   "date": "2026-02-11",
+   "date_approx": true,
+   "price": "$440",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-titanium-timascus.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-titanium-timascus.webp"
+  },
+  {
+   "id": "mithril-full-zirc-black-timascus-clip",
+   "title": "Full Mithril Full-Flamed Zirc CamPen with Black Timascus Clip",
+   "date": "2026-02-18",
+   "date_approx": true,
+   "price": "$440",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-full-zirc-black-timascus-clip.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-full-zirc-black-timascus-clip.webp"
+  },
+  {
+   "id": "mithril-black-timascus-zirc-1",
+   "title": "Full Mithril Black Timascus CamPen with Zirc Accents #1",
+   "date": "2026-02-23",
+   "date_approx": true,
+   "price": "$810",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-black-timascus-zirc-1.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-black-timascus-zirc-1.webp"
+  },
+  {
+   "id": "mithril-black-timascus-zirc-2",
+   "title": "Full Mithril Black Timascus CamPen with Zirc Accents #2",
+   "date": "2026-02-23",
+   "date_approx": true,
+   "price": "$810",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-black-timascus-zirc-2.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-black-timascus-zirc-2.webp"
+  },
+  {
+   "id": "mithril-black-timascus-zirc-spiro",
+   "title": "Full Mithril Black Timascus CamPen with Zirc and Spiro Accents",
+   "date": "2026-02-23",
+   "date_approx": true,
+   "price": "$850",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-black-timascus-zirc-spiro.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-black-timascus-zirc-spiro.webp"
+  },
+  {
+   "id": "full-mithril-blued-titanium-",
+   "title": "Full Mithril Blued Titanium CamPen",
+   "date": "2026-02-23",
+   "date_approx": true,
+   "price": "$265",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-blued-titanium-.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-blued-titanium-.webp"
+  },
+  {
+   "id": "mithril-brass-zirc",
+   "title": "Full Mithril Brass CamPen with Zirc Accents",
+   "date": "2026-02-23",
+   "date_approx": true,
+   "price": "$360",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-brass-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-brass-zirc.webp"
+  },
+  {
+   "id": "mithril-timascus-titanium",
+   "title": "Full Mithril High Contrast Timascus CamPen with Titanium Accents",
+   "date": "2026-02-23",
+   "date_approx": true,
+   "price": "$690",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-timascus-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-timascus-titanium.webp"
+  },
+  {
+   "id": "mithril-mokume-titanium",
+   "title": "Full Mithril Mokume CamPen with Titanium Accents",
+   "date": "2026-02-23",
+   "date_approx": true,
+   "price": "$530",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-mokume-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-mokume-titanium.webp"
+  },
+  {
+   "id": "mithril-mokume-titanium-timascus",
+   "title": "Full Mithril Mokume CamPen with Titanium and High Contrast Timascus Accents",
+   "date": "2026-02-23",
+   "date_approx": true,
+   "price": "$590",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-mokume-titanium-timascus.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-mokume-titanium-timascus.webp"
+  },
+  {
+   "id": "mithril-mokume-zirc-black-timascus",
+   "title": "Full Mithril Mokume CamPen with Zirc and Black Timascus Accents",
+   "date": "2026-02-23",
+   "date_approx": true,
+   "price": "$650",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-mokume-zirc-black-timascus.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-mokume-zirc-black-timascus.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus",
+   "title": "Full Mithril Dragon's Breath w/Timascus Clip CamPen - V3 Gelion",
+   "date": "2026-03-03",
+   "date_approx": true,
+   "price": "$340",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus.webp"
+  },
+  {
+   "id": "full-mithril-thunderstorm-titanium",
+   "title": "Full Mithril Thunderstorm Titanium CamPen",
+   "date": "2026-03-03",
+   "date_approx": true,
+   "price": "$270",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-thunderstorm-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-thunderstorm-titanium.webp"
+  },
+  {
+   "id": "full-mithril-tumbled-titanium",
+   "title": "Full Mithril Tumbled Titanium CamPen",
+   "date": "2026-03-03",
+   "date_approx": true,
+   "price": "$260",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-tumbled-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-tumbled-titanium.webp"
+  },
+  {
+   "id": "mithril-full-zirc-blue-accents",
+   "title": "Full Mithril Full-Flamed Zirc CamPen with Blue Accents",
+   "date": "2026-03-24",
+   "date_approx": true,
+   "price": "$390",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-full-zirc-blue-accents.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-full-zirc-blue-accents.webp"
+  },
+  {
+   "id": "mithril-full-zirc-green-accents",
+   "title": "Full Mithril Full-Flamed Zirc CamPen with Green Accents",
+   "date": "2026-03-24",
+   "date_approx": true,
+   "price": "$390",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-full-zirc-green-accents.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-full-zirc-green-accents.webp"
+  },
+  {
+   "id": "special-mithril",
+   "title": "High Contrast Timascus Mithril CamPen",
+   "date": "2026-03-25",
+   "date_approx": true,
+   "price": "$825",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/special-mithril.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/special-mithril.webp"
+  },
+  {
+   "id": "basketweave-black-timascus",
+   "title": "Basketweave Damascus CamPen with Black Timascus Accents - V3 Gelion",
+   "date": "2026-03-31",
+   "date_approx": true,
+   "price": "$680",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/basketweave-black-timascus.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/basketweave-black-timascus.webp"
+  },
+  {
+   "id": "basketweave-timascus",
+   "title": "Basketweave Damascus CamPen with Timascus Accents - V3 Gelion",
+   "date": "2026-03-31",
+   "date_approx": true,
+   "price": "$610",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/basketweave-timascus.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/basketweave-timascus.webp"
+  },
+  {
+   "id": "basketweave-titanium",
+   "title": "Basketweave Damascus CamPen with Titanium Accents",
+   "date": "2026-03-31",
+   "date_approx": true,
+   "price": "$430",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/basketweave-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/basketweave-titanium.webp"
+  },
+  {
+   "id": "basketweave-zirc",
+   "title": "Basketweave Damascus CamPen with Zirc Accents",
+   "date": "2026-03-31",
+   "date_approx": true,
+   "price": "$520",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/basketweave-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/basketweave-zirc.webp"
+  },
+  {
+   "id": "black-timascus-zirc-2",
+   "title": "Black Timascus CamPen with Zirc Accents",
+   "date": "2026-03-31",
+   "date_approx": true,
+   "price": "$710",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/black-timascus-zirc-2.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/black-timascus-zirc-2.webp"
+  },
+  {
+   "id": "mithril-black-timascus-zirc",
+   "title": "Full Mithril Black Timascus CamPen with Zirc Accents",
+   "date": "2026-03-31",
+   "date_approx": true,
+   "price": "$810",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-black-timascus-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-black-timascus-zirc.webp"
+  },
+  {
+   "id": "mithril-mokume-zirc",
+   "title": "Full Mithril Mokume CamPen with Zirc Accents",
+   "date": "2026-04-08",
+   "date_approx": true,
+   "price": "$620",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-mokume-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-mokume-zirc.webp"
+  },
+  {
+   "id": "mokume-zirc",
+   "title": "Mokume CamPen with Zirc Accents",
+   "date": "2026-04-08",
+   "date_approx": true,
+   "price": "$520",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mokume-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mokume-zirc.webp"
+  },
+  {
+   "id": "mithril-brass-titanium",
+   "title": "Full Mithril Brass CamPen with Titanium Accents",
+   "date": "2026-04-15",
+   "date_approx": true,
+   "price": "$270",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/mithril-brass-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/mithril-brass-titanium.webp"
+  },
+  {
+   "id": "timascus-titanium-2",
+   "title": "High Contrast Timascus CamPen with Titanium Accents (Pen 2) - V3 Gelion",
+   "date": "2026-04-15",
+   "date_approx": true,
+   "price": "$590",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/timascus-titanium-2.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/timascus-titanium-2.webp"
+  },
+  {
+   "id": "thunderstorm-titanium",
+   "title": "Energel Thunderstorm Titanium CamPen",
+   "date": "2026-05-06",
+   "date_approx": true,
+   "price": "$180",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/thunderstorm-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/thunderstorm-titanium.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp",
+   "title": "Trimmed Energel Full Mithril Blued Titanium CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$265",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6",
+   "title": "Trimmed Energel Full Mithril Brass with Titanium CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$270",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-4b33k",
+   "title": "Trimmed Energel Full Mithril Cotton Candy Titanium CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$260",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-4b33k.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-4b33k.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4",
+   "title": "Trimmed Energel Full Mithril Dragon's Breath Titanium with Titanium Clip CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$280",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3",
+   "title": "Trimmed Energel Full Mithril Dragon's Breath w/Timascus Clip CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$340",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4-ppmgg",
+   "title": "Trimmed Energel Full Mithril High Contrast Tiamscus with Titanium Accents CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$690",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4-ppmgg.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4-ppmgg.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-d5ywe",
+   "title": "Trimmed Energel Full Mithril Titanium CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$250",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-d5ywe.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-d5ywe.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-rtt93",
+   "title": "Trimmed Energel Full Mithril Zirc CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$380",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-rtt93.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-rtt93.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-asfkx",
+   "title": "Trimmed Energel Left Hand Titanium CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$150",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-asfkx.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-asfkx.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9-byktt-9hexa",
+   "title": "Trimmed Energel Left Hand Zirc CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$280",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9-byktt-9hexa.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9-byktt-9hexa.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9-pdbyt",
+   "title": "Trimmed Energel Left Hand Zirc with Titanium Accents CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$190",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9-pdbyt.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9-pdbyt.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp",
+   "title": "Trimmed Energel Right Hand Titanium CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$150",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4",
+   "title": "Trimmed Energel Right Hand Titanium Minimalist CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$150",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz",
+   "title": "Trimmed Energel Right Hand Titanium with Blue Accents CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$165",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9-byktt",
+   "title": "Trimmed Energel Right Hand Zirc CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$280",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9-byktt.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9-byktt.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9",
+   "title": "Trimmed Energel Right Hand Zirc with Titanium Accents CamPen",
+   "date": "2026-05-15",
+   "date_approx": true,
+   "price": "$190",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-9afwp-w6bt4-3p8w9.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-yymce",
+   "title": "Trimmed Energel Full Mithril Brass with Zirc CamPen",
+   "date": "2026-05-20",
+   "date_approx": true,
+   "price": "$360",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-yymce.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-yymce.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-rtt93-4rmf9",
+   "title": "Trimmed Energel Full Mithril Oil-Slicked Zirc CamPen",
+   "date": "2026-05-20",
+   "date_approx": true,
+   "price": "$385",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-rtt93-4rmf9.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-rtt93-4rmf9.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4-afrgt",
+   "title": "Trimmed Energel Full Mithril Thunderstorm Titanium CamPen",
+   "date": "2026-05-26",
+   "date_approx": true,
+   "price": "$270",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4-afrgt.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4-afrgt.webp"
+  },
+  {
+   "id": "aether-full-flamed-zirc",
+   "title": "Full Flamed Zirc Aether Soul Pen",
+   "date": "2026-05-28",
+   "date_approx": true,
+   "price": "$350",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/aether-full-flamed-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/aether-full-flamed-zirc.webp"
+  },
+  {
+   "id": "aether-oil-slick-zirc",
+   "title": "Oil-Slick Zirc Aether Soul Pen",
+   "date": "2026-05-28",
+   "date_approx": true,
+   "price": "$350",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/aether-oil-slick-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/aether-oil-slick-zirc.webp"
+  },
+  {
+   "id": "aether-titanium",
+   "title": "Titanium Aether Soul Pen",
+   "date": "2026-05-28",
+   "date_approx": true,
+   "price": "$250",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/aether-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/aether-titanium.webp"
+  },
+  {
+   "id": "aether-titanium-44e46",
+   "title": "Cotton Candy Titanium Aether Soul Pen",
+   "date": "2026-06-01",
+   "date_approx": true,
+   "price": "$255",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/aether-titanium-44e46.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/aether-titanium-44e46.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4-afrgt-ztj3w",
+   "title": "Trimmed Energel Right Hand Thunderstorm Titanium CamPen",
+   "date": "2026-06-05",
+   "date_approx": true,
+   "price": "$170",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4-afrgt-ztj3w.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-timascus-bljd3-td2wz-wmzm6-9akhp-l6ez4-afrgt-ztj3w.webp"
+  },
+  {
+   "id": "aether-thunderstorm-titanium-n4kwn-sffdc",
+   "title": "High Contrast Timascus with Titanium Accents Ring Soul Pen",
+   "date": "2026-06-24",
+   "date_approx": true,
+   "price": "$650",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/aether-thunderstorm-titanium-n4kwn-sffdc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/aether-thunderstorm-titanium-n4kwn-sffdc.webp"
+  },
+  {
+   "id": "limited-series-edition-titanium",
+   "title": "LSE Titanium Soul Pen",
+   "date": "2026-06-24",
+   "date_approx": true,
+   "price": "$225",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/limited-series-edition-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/limited-series-edition-titanium.webp"
+  },
+  {
+   "id": "limited-series-edition-zirc",
+   "title": "LSE Zirc Soul Pen",
+   "date": "2026-06-24",
+   "date_approx": true,
+   "price": "$325",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/limited-series-edition-zirc.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/limited-series-edition-zirc.webp"
+  },
+  {
+   "id": "aether-thunderstorm-titanium",
+   "title": "Thunderstorm Titanium Aether Soul Pen",
+   "date": "2026-06-24",
+   "date_approx": true,
+   "price": "$265",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/aether-thunderstorm-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/aether-thunderstorm-titanium.webp"
+  },
+  {
+   "id": "pilot-g2-zirc-brass-bullet-nose",
+   "title": "BilletSPIN Fusion - Pilot G2 Zirc/Brass Bullet Nose",
+   "date": "2026-08-04",
+   "date_approx": true,
+   "price": "$280",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/pilot-g2-zirc-brass-bullet-nose.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/pilot-g2-zirc-brass-bullet-nose.webp"
+  },
+  {
+   "id": "pilot-g2-zirc-brass-stepped-nose",
+   "title": "BilletSPIN Fusion - Pilot G2 Zirc/Brass Stepped Nose",
+   "date": "2026-08-04",
+   "date_approx": true,
+   "price": "$280",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/pilot-g2-zirc-brass-stepped-nose.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/pilot-g2-zirc-brass-stepped-nose.webp"
+  },
+  {
+   "id": "energel-titanium-brass-bullet-nose",
+   "title": "BilletSPIN Fusion - Energel Titanium/Brass",
+   "date": "2026-08-12",
+   "date_approx": true,
+   "price": "$150",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/energel-titanium-brass-bullet-nose.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/energel-titanium-brass-bullet-nose.webp"
+  },
+  {
+   "id": "parker-titanium",
+   "title": "BilletSPIN Fusion - Parker Style Titanium with Titanium Clip",
+   "date": "2026-08-12",
+   "date_approx": true,
+   "price": "$170",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/parker-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/parker-titanium.webp"
+  },
+  {
+   "id": "energel-thunderstorm-stepped-nose",
+   "title": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
+   "date": "2026-08-25",
+   "date_approx": true,
+   "price": "$180",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/energel-thunderstorm-stepped-nose.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/energel-thunderstorm-stepped-nose.webp"
+  },
+  {
+   "id": "energel-thunderstorm-bullet-nose",
+   "title": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Bullet Nose",
+   "date": "2026-08-25",
+   "date_approx": true,
+   "price": "$180",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/energel-thunderstorm-bullet-nose.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/energel-thunderstorm-bullet-nose.webp"
+  },
+  {
+   "id": "pilot-g2-titanium-bullet-nose",
+   "title": "BilletSPIN Fusion - Pilot G2 Titanium with Titanium Clip - Bullet Nose",
+   "date": "2026-09-09",
+   "date_approx": true,
+   "price": "$170",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/pilot-g2-titanium-bullet-nose.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/pilot-g2-titanium-bullet-nose.webp"
+  },
+  {
+   "id": "pilot-g2-titanium-stepped-nose",
+   "title": "BilletSPIN Fusion - Pilot G2 Titanium with Titanium Clip - Stepped Nose",
+   "date": "2026-09-09",
+   "date_approx": true,
+   "price": "$170",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/pilot-g2-titanium-stepped-nose.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/pilot-g2-titanium-stepped-nose.webp"
+  },
+  {
+   "id": "parker-tumbled-titanium-stepped-nose-cap",
+   "title": "BilletSPIN Fusion - Parker Style Tumbled Titanium with Titanium Clip - Stepped Nose",
+   "date": "2026-09-16",
+   "date_approx": true,
+   "price": "$170",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/parker-tumbled-titanium-stepped-nose-cap.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/parker-tumbled-titanium-stepped-nose-cap.webp"
+  },
+  {
+   "id": "zirc-uniball-bullet-nose",
+   "title": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
+   "date": "2026-09-16",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-uniball-bullet-nose.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-uniball-bullet-nose.webp"
+  },
+  {
+   "id": "zirc-uniball-stepped-nose",
+   "title": "BilletSPIN Fusion - Zirc Uniball - Stepped Nose",
+   "date": "2026-09-16",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-uniball-stepped-nose.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-uniball-stepped-nose.webp"
+  },
+  {
+   "id": "energel-titanium-original",
+   "title": "BilletSPIN Fusion - Energel Titanium - Original",
+   "date": "2026-09-28",
+   "date_approx": true,
+   "price": "$170–$180",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/energel-titanium-original.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/energel-titanium-original.webp"
+  },
+  {
+   "id": "zirc-pilot-precise",
+   "title": "BilletSPIN Fusion - Zirc Pilot Precise V5-RT *Limited Edition*",
+   "date": "2026-09-28",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-pilot-precise.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-pilot-precise.webp"
+  },
+  {
+   "id": "energel-zirc-choke-down-stepped-nose-cap",
+   "title": "BilletSPIN Fusion - Energel Zirc - Choke Down Stepped Nose",
+   "date": "2026-10-27",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/energel-zirc-choke-down-stepped-nose-cap.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/energel-zirc-choke-down-stepped-nose-cap.webp"
+  },
+  {
+   "id": "parker-zirc-choke-down-stepped-nose-cap",
+   "title": "BilletSPIN Fusion - Parker Style Zirc - Choke Down Stepped Nose",
+   "date": "2026-10-27",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/parker-zirc-choke-down-stepped-nose-cap.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/parker-zirc-choke-down-stepped-nose-cap.webp"
+  },
+  {
+   "id": "zirc-uniball-two-toned-nose-cap",
+   "title": "Limited Edition BilletSPIN Fusion - Zirc Uniball - Two Toned Nose Cap",
+   "date": "2026-11-11",
+   "date_approx": true,
+   "price": "$280",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-uniball-two-toned-nose-cap.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-uniball-two-toned-nose-cap.webp"
+  },
+  {
+   "id": "energel-ringed-satin-titanium",
+   "title": "BilletSPIN Fusion - Energel Ringed Satin Titanium",
+   "date": "2026-11-16",
+   "date_approx": true,
+   "price": "$170",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/energel-ringed-satin-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/energel-ringed-satin-titanium.webp"
+  },
+  {
+   "id": "energe-ringed-thunderstorm-titanium",
+   "title": "BilletSPIN Fusion - Energel Ringed Thunderstorm Titanium",
+   "date": "2026-11-16",
+   "date_approx": true,
+   "price": "$180",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/energe-ringed-thunderstorm-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/energe-ringed-thunderstorm-titanium.webp"
+  },
+  {
+   "id": "energel-ringed-tumbled-titanium",
+   "title": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
+   "date": "2026-11-16",
+   "date_approx": true,
+   "price": "$170",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/energel-ringed-tumbled-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/energel-ringed-tumbled-titanium.webp"
+  },
+  {
+   "id": "parker-ringed-satin-titanium",
+   "title": "BilletSPIN Fusion - Parker Ringed Satin Titanium",
+   "date": "2026-11-16",
+   "date_approx": true,
+   "price": "$170",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/parker-ringed-satin-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/parker-ringed-satin-titanium.webp"
+  },
+  {
+   "id": "parker-ringed-thunderstorm-titanium",
+   "title": "BilletSPIN Fusion - Parker Ringed Thunderstorm Titanium",
+   "date": "2026-11-16",
+   "date_approx": true,
+   "price": "$180",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/parker-ringed-thunderstorm-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/parker-ringed-thunderstorm-titanium.webp"
+  },
+  {
+   "id": "parker-ringed-tumbled-titanium",
+   "title": "BilletSPIN Fusion - Parker Ringed Tumbled Titanium",
+   "date": "2026-11-16",
+   "date_approx": true,
+   "price": "$170",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/parker-ringed-tumbled-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/parker-ringed-tumbled-titanium.webp"
+  },
+  {
+   "id": "billetspin-fusion-parker-titanium-original",
+   "title": "BilletSPIN Fusion - Parker Style - Titanium - Original",
+   "date": "2026-12-03",
+   "date_approx": false,
+   "price": "$170",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/billetspin-fusion-parker-titanium-original.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/billetspin-fusion-parker-titanium-original.webp"
+  },
+  {
+   "id": "billetspin-fusion-pilot-g2-titanium-original",
+   "title": "BilletSPIN Fusion - Pilot G2 - Titanium - Original",
+   "date": "2026-12-03",
+   "date_approx": false,
+   "price": "$170",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/billetspin-fusion-pilot-g2-titanium-original.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/billetspin-fusion-pilot-g2-titanium-original.webp"
+  },
+  {
+   "id": "pilot-g2-zirc-original",
+   "title": "BilletSPIN Fusion - Pilot G2 - Zirc/Brass - Original",
+   "date": "2026-12-03",
+   "date_approx": false,
+   "price": "$280",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/pilot-g2-zirc-original.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/pilot-g2-zirc-original.webp"
+  },
+  {
+   "id": "billetspin-fusion-uniball-zirc-original",
+   "title": "BilletSPIN Fusion - Uniball - Zirc - Original",
+   "date": "2026-12-03",
+   "date_approx": false,
+   "price": "$300",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/billetspin-fusion-uniball-zirc-original.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/billetspin-fusion-uniball-zirc-original.webp"
+  },
+  {
+   "id": "energel-distressed-zirc-stepped-nose-xc46a",
+   "title": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
+   "date": "2026-12-09",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/energel-distressed-zirc-stepped-nose-xc46a.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/energel-distressed-zirc-stepped-nose-xc46a.webp"
+  },
+  {
+   "id": "energel-distressed-zirc-stepped-nose",
+   "title": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
+   "date": "2026-12-09",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/energel-distressed-zirc-stepped-nose.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/energel-distressed-zirc-stepped-nose.webp"
+  },
+  {
+   "id": "pilot-g2-thunderstorm-titanium-stepped-nose",
+   "title": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
+   "date": "2026-12-15",
+   "date_approx": true,
+   "price": "$180",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/pilot-g2-thunderstorm-titanium-stepped-nose.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/pilot-g2-thunderstorm-titanium-stepped-nose.webp"
+  },
+  {
+   "id": "ctton-candy-diamond",
+   "title": "Cotton Candy Titanium Diamond Soul Pen",
+   "date": "2026-12-15",
+   "date_approx": true,
+   "price": "$205",
+   "line": "Soul Pen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/ctton-candy-diamond.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/ctton-candy-diamond.webp"
+  },
+  {
+   "id": "full-mithril-dragons-breath-titanium",
+   "title": "Full Mithril Dragon's Breath w/Titanium Clip CamPen",
+   "date": "2026-12-15",
+   "date_approx": true,
+   "price": "$255",
+   "line": "CamPen",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/full-mithril-dragons-breath-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/full-mithril-dragons-breath-titanium.webp"
+  },
+  {
+   "id": "zirc-uniball-bullet-nose-2",
+   "title": "BilletSPIN Fusion - Zirc Uniball - Bullet Nose",
+   "date": "2026-12-16",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-uniball-bullet-nose-2.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-uniball-bullet-nose-2.webp"
+  },
+  {
+   "id": "zirc-uniball-stepped-nose-2",
+   "title": "BilletSPIN Fusion - Zirc Uniball - Stepped Nose",
+   "date": "2026-12-16",
+   "date_approx": true,
+   "price": "$300",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-uniball-stepped-nose-2.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-uniball-stepped-nose-2.webp"
+  },
+  {
+   "id": "zirc-titanium-forward-balance",
+   "title": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
+   "date": "2026-12-17",
+   "date_approx": true,
+   "price": "$280",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-titanium-forward-balance.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-titanium-forward-balance.webp"
+  },
+  {
+   "id": "energel-titanium",
+   "title": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
+   "date": "2026-12-18",
+   "date_approx": true,
+   "price": "$170",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/energel-titanium.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/energel-titanium.webp"
+  },
+  {
+   "id": "zirc-titanium-forward-balance-parker",
+   "title": "BilletSPIN Fusion - Parker Zirc/Titanium (Forward Balance Point)",
+   "date": "2026-12-18",
+   "date_approx": true,
+   "price": "$280",
+   "line": "Fusion",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/full/zirc-titanium-forward-balance-parker.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/billetspin/thumb/zirc-titanium-forward-balance-parker.webp"
+  }
+ ]
+}

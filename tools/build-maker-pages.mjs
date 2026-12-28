@@ -785,7 +785,7 @@ ${sections.join("\n")}
   ${themeScript}
   <link rel="stylesheet" href="../../style.css?v=${VERSION}">
 ${restocksHtml ? `<link rel="stylesheet" href="/restocks.css?v=${STOCK_ASSET_V}">` : ""}
-${cardsAssets(m, restocksHtml, "css")}</head>
+${cardsAssets(m, restocksHtml, "css")}${historyAssets(m, "css")}</head>
 <body class="maker-page">
   <a class="skip" href="#main">Skip to content</a>
   ${header}
@@ -799,7 +799,7 @@ ${machining ? `    <p class="maker-machining"><span class="maker-machining-k">Ma
     ${dropsHtml}
     ${pastHtml}
     ${restocksHtml}
-
+${historySection(m)}
     <section class="maker-section" aria-labelledby="about-h">
       <h2 class="maker-kicker" id="about-h">About</h2>
       <dl class="maker-about">
@@ -815,7 +815,7 @@ ${about}
   </footer>
   ${upcoming.length ? STATE_SCRIPT : ""}
   ${restocksHtml ? `<script src="/restocks.js?v=${STOCK_ASSET_V}" defer><\/script>` : ""}
-  ${cardsAssets(m, restocksHtml, "js")}<script src="/track.js?v=20261214e" defer><\/script>
+  ${cardsAssets(m, restocksHtml, "js")}${historyAssets(m, "js")}<script src="/track.js?v=20261214e" defer><\/script>
   <script src="/xmas.js?v=20261224x" defer><\/script>
   <script>
     (function () {
@@ -830,6 +830,26 @@ ${about}
 </body>
 </html>
 `;
+}
+
+// Model History timeline: included on a maker page only when data/history/<slug>.json exists.
+// The section starts hidden; maker-history.js fills it after fetching that file.
+const HISTORY_ASSET_V = "20261227a";
+function hasModelHistory(m) {
+  return existsSync(join(ROOT, "data", "history", `${m.slug}.json`));
+}
+function historySection(m) {
+  if (!hasModelHistory(m)) return "";
+  return `    <section class="maker-section maker-history" aria-labelledby="model-history-h" data-maker-history="${esc(m.slug)}" hidden></section>
+`;
+}
+function historyAssets(m, kind) {
+  if (!hasModelHistory(m)) return "";
+  return kind === "css"
+    ? `<link rel="stylesheet" href="/maker-history.css?v=${HISTORY_ASSET_V}">
+`
+    : `<script src="/maker-history.js?v=${HISTORY_ASSET_V}" defer><\/script>
+  `;
 }
 
 function cardsAssets(m, restocksHtml, kind) {
