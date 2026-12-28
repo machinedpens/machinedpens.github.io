@@ -1,0 +1,927 @@
+{
+  "maker": "magnus-pens",
+  "name": "Magnus Pens",
+  "count": 92,
+  "pens": [
+    {
+      "id": "the-one-stealth-matte",
+      "title": "The One™ Titanium Pen (Stealth / Matte)",
+      "date": "2015-03-10",
+      "date_approx": false,
+      "price": "$125",
+      "line": "The One",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/the-one-stealth-matte.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/the-one-stealth-matte.webp"
+    },
+    {
+      "id": "the-one-blast",
+      "title": "The One™ Titanium Pen (Blast)",
+      "date": "2015-05-09",
+      "date_approx": true,
+      "price": "",
+      "line": "The One",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/the-one-blast.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/the-one-blast.webp"
+    },
+    {
+      "id": "the-one-semi-polished",
+      "title": "The One™ Titanium Pen (Semi-Polished)",
+      "date": "2015-05-09",
+      "date_approx": true,
+      "price": "",
+      "line": "The One",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/the-one-semi-polished.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/the-one-semi-polished.webp"
+    },
+    {
+      "id": "the-one-click",
+      "title": "The One™ Titanium Click Pen",
+      "date": "2017-02-07",
+      "date_approx": false,
+      "price": "$119",
+      "line": "The One Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/the-one-click.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/the-one-click.webp"
+    },
+    {
+      "id": "bolty-titanium-bolt-action-pen",
+      "title": "Bolty™ Titanium Bolt-Action Pen",
+      "date": "2019-11-20",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Bolty",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/bolty-titanium-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/bolty-titanium-bolt-action-pen.webp"
+    },
+    {
+      "id": "the-one-v2-parker",
+      "title": "The One™ V2 Titanium Pen (Parker Style Refill)",
+      "date": "2020-07-24",
+      "date_approx": false,
+      "price": "$119",
+      "line": "The One",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/the-one-v2-parker.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/the-one-v2-parker.webp"
+    },
+    {
+      "id": "clickshift-titanium-pen",
+      "title": "ClickShift™ Titanium Pen",
+      "date": "2020-11-25",
+      "date_approx": false,
+      "price": "$195",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-titanium-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-titanium-pen.webp"
+    },
+    {
+      "id": "clickshift-double-helix-stonewash",
+      "title": "ClickShift \"Double Helix\" (Stonewash)",
+      "date": "2025-08-14",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-double-helix-stonewash.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-double-helix-stonewash.webp"
+    },
+    {
+      "id": "clickshift-smooth-stonewash",
+      "title": "ClickShift \"Smooth\" (Stonewash)",
+      "date": "2025-08-14",
+      "date_approx": false,
+      "price": "$197",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-smooth-stonewash.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-smooth-stonewash.webp"
+    },
+    {
+      "id": "clickshift-golf-ball",
+      "title": "ClickShift \"Golf Ball\"",
+      "date": "2025-08-18",
+      "date_approx": false,
+      "price": "$227",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-golf-ball.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-golf-ball.webp"
+    },
+    {
+      "id": "clickshift-snake",
+      "title": "ClickShift \"Snake\"",
+      "date": "2025-08-18",
+      "date_approx": false,
+      "price": "$227",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-snake.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-snake.webp"
+    },
+    {
+      "id": "clickshift-flow",
+      "title": "ClickShift \"Flow\"",
+      "date": "2025-08-19",
+      "date_approx": false,
+      "price": "$227",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-flow.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-flow.webp"
+    },
+    {
+      "id": "clickshift-skelly-twist",
+      "title": "ClickShift \"Skelly Twist\"",
+      "date": "2025-08-19",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-skelly-twist.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-skelly-twist.webp"
+    },
+    {
+      "id": "clickshift-skelly-twist-stonewash",
+      "title": "ClickShift \"Skelly Twist\" (Stonewash)",
+      "date": "2025-08-19",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-skelly-twist-stonewash.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-skelly-twist-stonewash.webp"
+    },
+    {
+      "id": "clickshift-skelly",
+      "title": "ClickShift \"Skelly\"",
+      "date": "2025-08-19",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-skelly.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-skelly.webp"
+    },
+    {
+      "id": "clickshift-double-helix",
+      "title": "ClickShift \"Double Helix\"",
+      "date": "2025-08-21",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-double-helix.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-double-helix.webp"
+    },
+    {
+      "id": "clickshift-double-hex",
+      "title": "ClickShift \"Double Hex\"",
+      "date": "2025-08-28",
+      "date_approx": false,
+      "price": "$227",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-double-hex.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-double-hex.webp"
+    },
+    {
+      "id": "clickshift-octopus",
+      "title": "ClickShift \"Octopus\"",
+      "date": "2025-08-28",
+      "date_approx": false,
+      "price": "$227",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-octopus.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-octopus.webp"
+    },
+    {
+      "id": "clickshift-spiral",
+      "title": "ClickShift \"Spiral\"",
+      "date": "2025-08-28",
+      "date_approx": false,
+      "price": "$227",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-spiral.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-spiral.webp"
+    },
+    {
+      "id": "clickshift-geo",
+      "title": "ClickShift \"Geo\"",
+      "date": "2025-09-01",
+      "date_approx": false,
+      "price": "$227",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-geo.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-geo.webp"
+    },
+    {
+      "id": "clickshift-hex",
+      "title": "ClickShift \"Hex\"",
+      "date": "2025-09-02",
+      "date_approx": false,
+      "price": "$227",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-hex.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-hex.webp"
+    },
+    {
+      "id": "clickshift-medium-frag",
+      "title": "ClickShift \"Medium Frag\"",
+      "date": "2025-09-03",
+      "date_approx": false,
+      "price": "$227",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-medium-frag.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-medium-frag.webp"
+    },
+    {
+      "id": "clickshift-small-frag",
+      "title": "ClickShift \"Small Frag\"",
+      "date": "2025-09-04",
+      "date_approx": false,
+      "price": "$227",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-small-frag.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-small-frag.webp"
+    },
+    {
+      "id": "clickshift-grip-rivet",
+      "title": "ClickShift Grip \"Rivet\"",
+      "date": "2026-02-19",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-rivet.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-rivet.webp"
+    },
+    {
+      "id": "clickshift-grip-super-hex",
+      "title": "ClickShift Grip \"Super Hex\"",
+      "date": "2026-02-19",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-super-hex.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-super-hex.webp"
+    },
+    {
+      "id": "clickshift-grip-supergrip",
+      "title": "ClickShift Grip \"SuperGrip\"",
+      "date": "2026-02-19",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-supergrip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-supergrip.webp"
+    },
+    {
+      "id": "clickshift-grip-dot",
+      "title": "ClickShift Grip \"Dot\"",
+      "date": "2026-02-20",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-dot.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-dot.webp"
+    },
+    {
+      "id": "clickshift-grip-hex",
+      "title": "ClickShift Grip \"Hex\"",
+      "date": "2026-02-20",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-hex.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-hex.webp"
+    },
+    {
+      "id": "clickshift-grip-medium-ring",
+      "title": "ClickShift Grip \"Medium Ring\"",
+      "date": "2026-02-20",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-medium-ring.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-medium-ring.webp"
+    },
+    {
+      "id": "clickshift-grip-small-frag",
+      "title": "ClickShift Grip \"Small Frag\"",
+      "date": "2026-02-20",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-small-frag.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-small-frag.webp"
+    },
+    {
+      "id": "clickshift-grip-small-ring",
+      "title": "ClickShift Grip \"Small Ring\"",
+      "date": "2026-02-20",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-small-ring.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-small-ring.webp"
+    },
+    {
+      "id": "clickshift-grip-helix",
+      "title": "ClickShift Grip \"Helix\"",
+      "date": "2026-02-24",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-helix.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-helix.webp"
+    },
+    {
+      "id": "clickshift-grip-jewel",
+      "title": "ClickShift Grip \"Jewel\"",
+      "date": "2026-02-27",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-jewel.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-jewel.webp"
+    },
+    {
+      "id": "clickshift-kube",
+      "title": "ClickShift \"Kube\"",
+      "date": "2026-05-28",
+      "date_approx": false,
+      "price": "$277",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-kube.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-kube.webp"
+    },
+    {
+      "id": "clickshift-cell",
+      "title": "ClickShift \"Cell\"",
+      "date": "2026-06-18",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-cell.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-cell.webp"
+    },
+    {
+      "id": "clickshift-lattice",
+      "title": "ClickShift \"Lattice\"",
+      "date": "2026-06-18",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-lattice.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-lattice.webp"
+    },
+    {
+      "id": "clickshift-shard",
+      "title": "ClickShift \"Shard\"",
+      "date": "2026-06-18",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-shard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-shard.webp"
+    },
+    {
+      "id": "clickshift-large-frag",
+      "title": "ClickShift \"Large Frag\"",
+      "date": "2026-06-22",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-large-frag.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-large-frag.webp"
+    },
+    {
+      "id": "clickshift-saurus",
+      "title": "ClickShift \"Saurus\"",
+      "date": "2026-06-22",
+      "date_approx": false,
+      "price": "$227",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-saurus.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-saurus.webp"
+    },
+    {
+      "id": "clickshift-skelly-1000",
+      "title": "ClickShift \"Skelly 1000\"",
+      "date": "2026-06-30",
+      "date_approx": false,
+      "price": "$347",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-skelly-1000.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-skelly-1000.webp"
+    },
+    {
+      "id": "clickshift-vein",
+      "title": "ClickShift \"Vein\"",
+      "date": "2026-07-02",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-vein.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-vein.webp"
+    },
+    {
+      "id": "clickshift-viking",
+      "title": "ClickShift \"Viking\"",
+      "date": "2026-07-02",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-viking.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-viking.webp"
+    },
+    {
+      "id": "clickshift-small-worm",
+      "title": "ClickShift \"Small Worm\"",
+      "date": "2026-07-07",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-small-worm.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-small-worm.webp"
+    },
+    {
+      "id": "clickshift-mito",
+      "title": "ClickShift \"Mito\"",
+      "date": "2026-07-13",
+      "date_approx": false,
+      "price": "$297",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-mito.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-mito.webp"
+    },
+    {
+      "id": "bolty-maze",
+      "title": "Bolty \"Maze\"",
+      "date": "2026-07-14",
+      "date_approx": false,
+      "price": "$247",
+      "line": "Bolty",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/bolty-maze.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/bolty-maze.webp"
+    },
+    {
+      "id": "clickshift-mistle",
+      "title": "ClickShift \"Mistle\"",
+      "date": "2026-07-14",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-mistle.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-mistle.webp"
+    },
+    {
+      "id": "clickshift-sine",
+      "title": "ClickShift \"Sine\"",
+      "date": "2026-07-14",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-sine.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-sine.webp"
+    },
+    {
+      "id": "clickshift-suppressor",
+      "title": "ClickShift \"Suppressor\"",
+      "date": "2026-07-14",
+      "date_approx": false,
+      "price": "$297",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-suppressor.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-suppressor.webp"
+    },
+    {
+      "id": "clickshift-skelly-helix",
+      "title": "ClickShift \"Skelly Helix\"",
+      "date": "2026-07-15",
+      "date_approx": false,
+      "price": "$347",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-skelly-helix.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-skelly-helix.webp"
+    },
+    {
+      "id": "clickshift-big-worm",
+      "title": "ClickShift \"Big Worm\"",
+      "date": "2026-07-16",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-big-worm.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-big-worm.webp"
+    },
+    {
+      "id": "clickshift-skelly-hex",
+      "title": "ClickShift \"Skelly Hex\"",
+      "date": "2026-07-22",
+      "date_approx": false,
+      "price": "$347",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-skelly-hex.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-skelly-hex.webp"
+    },
+    {
+      "id": "bolty-box",
+      "title": "Bolty \"Box\"",
+      "date": "2026-07-31",
+      "date_approx": false,
+      "price": "$247",
+      "line": "Bolty",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/bolty-box.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/bolty-box.webp"
+    },
+    {
+      "id": "clickshift-silencer",
+      "title": "ClickShift \"Silencer\"",
+      "date": "2026-08-10",
+      "date_approx": false,
+      "price": "$347",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-silencer.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-silencer.webp"
+    },
+    {
+      "id": "clickshift-grip-geo",
+      "title": "ClickShift Grip \"Geo\"",
+      "date": "2026-08-10",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-geo.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-geo.webp"
+    },
+    {
+      "id": "clickshift-grip-inverse-geo",
+      "title": "ClickShift Grip \"Inverse Geo\"",
+      "date": "2026-08-10",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-inverse-geo.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-inverse-geo.webp"
+    },
+    {
+      "id": "clickshift-grip-ring",
+      "title": "ClickShift Grip \"Ring\"",
+      "date": "2026-08-10",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-ring.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-ring.webp"
+    },
+    {
+      "id": "clickshift-skelly-dragon",
+      "title": "ClickShift \"Skelly Dragon\"",
+      "date": "2026-08-12",
+      "date_approx": false,
+      "price": "$347",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-skelly-dragon.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-skelly-dragon.webp"
+    },
+    {
+      "id": "clickshift-bamboo",
+      "title": "ClickShift \"Bamboo\"",
+      "date": "2026-08-26",
+      "date_approx": false,
+      "price": "$297",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-bamboo.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-bamboo.webp"
+    },
+    {
+      "id": "bolty-smooth-dark-matter",
+      "title": "Bolty \"Smooth\" (Dark Matter)",
+      "date": "2026-09-09",
+      "date_approx": false,
+      "price": "$247",
+      "line": "Bolty",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/bolty-smooth-dark-matter.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/bolty-smooth-dark-matter.webp"
+    },
+    {
+      "id": "clickshift-grip-fine-golf",
+      "title": "ClickShift Grip \"Fine Golf\"",
+      "date": "2026-09-09",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-fine-golf.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-fine-golf.webp"
+    },
+    {
+      "id": "clickshift-grip-large-frag",
+      "title": "ClickShift Grip \"Large Frag\"",
+      "date": "2026-09-09",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-large-frag.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-large-frag.webp"
+    },
+    {
+      "id": "clickshift-grip-large-ring",
+      "title": "ClickShift Grip \"Large Ring\"",
+      "date": "2026-09-09",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-large-ring.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-large-ring.webp"
+    },
+    {
+      "id": "clickshift-grip-light-super-hex",
+      "title": "ClickShift Grip \"Light Super Hex\"",
+      "date": "2026-09-09",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-light-super-hex.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-light-super-hex.webp"
+    },
+    {
+      "id": "clickshift-grip-twist",
+      "title": "ClickShift Grip \"Twist\"",
+      "date": "2026-09-09",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-twist.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-twist.webp"
+    },
+    {
+      "id": "bolty-grip-fine-golf",
+      "title": "Bolty Grip \"Fine Golf\"",
+      "date": "2026-09-10",
+      "date_approx": false,
+      "price": "$247",
+      "line": "Bolty Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/bolty-grip-fine-golf.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/bolty-grip-fine-golf.webp"
+    },
+    {
+      "id": "bolty-ring",
+      "title": "Bolty \"Ring\"",
+      "date": "2026-09-11",
+      "date_approx": false,
+      "price": "$247",
+      "line": "Bolty",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/bolty-ring.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/bolty-ring.webp"
+    },
+    {
+      "id": "bolty-tile",
+      "title": "Bolty \"Tile\"",
+      "date": "2026-09-11",
+      "date_approx": false,
+      "price": "$247",
+      "line": "Bolty",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/bolty-tile.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/bolty-tile.webp"
+    },
+    {
+      "id": "bolty-wishbone",
+      "title": "Bolty \"Wishbone\"",
+      "date": "2026-09-11",
+      "date_approx": false,
+      "price": "$247",
+      "line": "Bolty",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/bolty-wishbone.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/bolty-wishbone.webp"
+    },
+    {
+      "id": "clickshift-grip-smooth",
+      "title": "ClickShift Grip \"Smooth\"",
+      "date": "2026-09-21",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-smooth.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-smooth.webp"
+    },
+    {
+      "id": "bolty-grip-polkadot",
+      "title": "Bolty Grip \"Polkadot\"",
+      "date": "2026-11-11",
+      "date_approx": false,
+      "price": "$247",
+      "line": "Bolty Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/bolty-grip-polkadot.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/bolty-grip-polkadot.webp"
+    },
+    {
+      "id": "bolty-grip-smooth",
+      "title": "Bolty Grip \"Smooth\"",
+      "date": "2026-11-24",
+      "date_approx": false,
+      "price": "$247",
+      "line": "Bolty Grip",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/bolty-grip-smooth.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/bolty-grip-smooth.webp"
+    },
+    {
+      "id": "clickshift-hex-ripple",
+      "title": "ClickShift \"Hex - Ripple\"",
+      "date": "2026-12-04",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-hex-ripple.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-hex-ripple.webp"
+    },
+    {
+      "id": "clickshift-hive",
+      "title": "ClickShift \"Hive\"",
+      "date": "2026-12-04",
+      "date_approx": false,
+      "price": "$347",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-hive.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-hive.webp"
+    },
+    {
+      "id": "clickshift-maze",
+      "title": "ClickShift \"Maze\"",
+      "date": "2026-12-04",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-maze.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-maze.webp"
+    },
+    {
+      "id": "clickshift-mort",
+      "title": "ClickShift \"Mort\"",
+      "date": "2026-12-04",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-mort.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-mort.webp"
+    },
+    {
+      "id": "clickshift-machinist",
+      "title": "ClickShift \"Machinist\"",
+      "date": "2026-12-08",
+      "date_approx": false,
+      "price": "$277",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-machinist.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-machinist.webp"
+    },
+    {
+      "id": "clickshift-augar",
+      "title": "ClickShift \"Augar\"",
+      "date": "2026-12-18",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-augar.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-augar.webp"
+    },
+    {
+      "id": "clickshift-fletch",
+      "title": "ClickShift \"Fletch\"",
+      "date": "2026-12-18",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-fletch.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-fletch.webp"
+    },
+    {
+      "id": "clickshift-intake",
+      "title": "ClickShift \"Intake\"",
+      "date": "2026-12-18",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-intake.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-intake.webp"
+    },
+    {
+      "id": "clickshift-mesh",
+      "title": "ClickShift \"Mesh\"",
+      "date": "2026-12-18",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-mesh.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-mesh.webp"
+    },
+    {
+      "id": "clickshift-moon",
+      "title": "ClickShift \"Moon\"",
+      "date": "2026-12-18",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-moon.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-moon.webp"
+    },
+    {
+      "id": "clickshift-tread",
+      "title": "ClickShift \"Tread\"",
+      "date": "2026-12-18",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-tread.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-tread.webp"
+    },
+    {
+      "id": "clickshift-blade-clean",
+      "title": "ClickShift \"Blade Clean\"",
+      "date": "2026-12-22",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-blade-clean.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-blade-clean.webp"
+    },
+    {
+      "id": "clickshift-blades",
+      "title": "ClickShift \"Blades\"",
+      "date": "2026-12-22",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-blades.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-blades.webp"
+    },
+    {
+      "id": "clickshift-extreme-hedgehog",
+      "title": "ClickShift \"Extreme Hedgehog\"",
+      "date": "2026-12-22",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-extreme-hedgehog.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-extreme-hedgehog.webp"
+    },
+    {
+      "id": "clickshift-hybrid-crystal",
+      "title": "ClickShift \"Hybrid Crystal\"",
+      "date": "2026-12-22",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-hybrid-crystal.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-hybrid-crystal.webp"
+    },
+    {
+      "id": "clickshift-hyper-torque",
+      "title": "ClickShift \"Hyper Torque\"",
+      "date": "2026-12-22",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-hyper-torque.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-hyper-torque.webp"
+    },
+    {
+      "id": "clickshift-hypercar-r3",
+      "title": "ClickShift \"Hypercar R3\"",
+      "date": "2026-12-22",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-hypercar-r3.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-hypercar-r3.webp"
+    },
+    {
+      "id": "clickshift-ribcage-machinist",
+      "title": "ClickShift \"Ribcage Machinist\"",
+      "date": "2026-12-22",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-ribcage-machinist.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-ribcage-machinist.webp"
+    },
+    {
+      "id": "clickshift-sine-twist-r2",
+      "title": "ClickShift \"Sine Twist R2\"",
+      "date": "2026-12-22",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-sine-twist-r2.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-sine-twist-r2.webp"
+    },
+    {
+      "id": "clickshift-smiley-a",
+      "title": "ClickShift \"Smiley A\"",
+      "date": "2026-12-22",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-smiley-a.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-smiley-a.webp"
+    },
+    {
+      "id": "clickshift-weave",
+      "title": "ClickShift \"Weave\"",
+      "date": "2026-12-22",
+      "date_approx": false,
+      "price": "$377",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-weave.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-weave.webp"
+    }
+  ]
+}
