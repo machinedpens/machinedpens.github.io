@@ -17913,6 +17913,21 @@
     "amount": 150,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-monkey-edge-57772-20261228T234644",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "fellhoelter",
+   "watch_id": "monkey-edge",
+   "product_name": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
+   "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
+   "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-bamboo/",
+   "detected_at": "2026-12-28T23:46:44.655Z",
+   "price": {
+    "amount": 230,
+    "currency": "USD"
+   }
   }
  ]
 }

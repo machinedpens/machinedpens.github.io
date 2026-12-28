@@ -9083,7 +9083,7 @@
           },
           "product": "Retract Click Pen",
           "product_url": "https://aerocrafted.com/products/retract-click-pen",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -11244,8 +11244,8 @@
       "baselined_at": "2026-12-12T13:42:17.351Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-24T05:18:26.293Z",
-      "in_stock": 204,
+      "changed_at": "2026-12-28T23:48:48.307Z",
+      "in_stock": 203,
       "total": 214,
       "items": [
         {
@@ -11909,19 +11909,6 @@
           "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-anarchy-kw0257/",
           "maker": "fellhoelter",
           "qty": 2,
-          "qty_variants": 1
-        },
-        {
-          "name": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
-          "url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-bamboo/",
-          "price": {
-            "amount": 230,
-            "currency": "USD"
-          },
-          "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
-          "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-bamboo/",
-          "maker": "fellhoelter",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -15064,7 +15051,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-28T23:33:07.025Z",
+      "changed_at": "2026-12-28T23:48:48.307Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15951,7 +15938,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-28T23:33:07.025Z",
+      "changed_at": "2026-12-28T23:48:48.307Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16706,7 +16693,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-28T23:33:07.025Z",
+      "changed_at": "2026-12-28T23:48:48.307Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17656,7 +17643,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-28T23:33:07.025Z",
+      "changed_at": "2026-12-28T23:48:48.307Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20681,7 +20668,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-28T23:33:07.025Z",
+      "changed_at": "2026-12-28T23:48:48.307Z",
       "in_stock": 142,
       "total": 176,
       "items": [
@@ -23281,7 +23268,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-28T23:33:07.025Z",
+      "changed_at": "2026-12-28T23:48:48.307Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24497,7 +24484,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-28T23:33:07.025Z",
+      "changed_at": "2026-12-28T23:48:48.307Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25496,7 +25483,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-28T23:33:07.025Z",
+      "changed_at": "2026-12-28T23:48:48.307Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26529,6 +26516,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-monkey-edge-57772-20261228T234644",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "monkey-edge",
+      "product_name": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo",
+      "product_url": "https://monkeyedge.com/fellhoelter-tibolt-pen-titanium-tumbled-bamboo/",
+      "detected_at": "2026-12-28T23:46:44.655Z",
+      "price": {
+        "amount": 230,
+        "currency": "USD"
+      },
+      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
+      "product": "Fellhoelter TiBolt Pen - Titanium Tumbled Bamboo"
+    },
     {
       "id": "soldout-arizona-custom-knives-1140992-20261228T220216",
       "type": "sold_out",
@@ -36092,21 +36095,6 @@
       },
       "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
       "product": "Dmitry Streltsov Pen: Ace - Titanium/Mokume Engraved"
-    },
-    {
-      "id": "soldout-schon-dsgn-39916528042117-20261214T234535",
-      "type": "sold_out",
-      "maker_slug": "schon-dsgn",
-      "watch_id": "schon-dsgn",
-      "product_name": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen – Azure Twilight Faceted",
-      "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
-      "detected_at": "2026-12-14T23:45:35.641Z",
-      "price": {
-        "amount": 260,
-        "currency": "USD"
-      },
-      "source_url": "https://www.schondsgn.com",
-      "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen"
     }
   ]
 }
