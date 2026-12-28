@@ -1,7 +1,7 @@
 {
   "maker": "seguin",
   "name": "Seguin",
-  "count": 19,
+  "count": 18,
   "pens": [
     {
       "id": "seguin-ink-v1-tumbled",
@@ -11,7 +11,8 @@
       "price": "$115",
       "line": "Click V1",
       "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/seguin/full/seguin-ink-v1-tumbled.webp",
-      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/seguin/thumb/seguin-ink-v1-tumbled.webp"
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/seguin/thumb/seguin-ink-v1-tumbled.webp",
+      "photoCredit": "Reddit r/machinedpens"
     },
     {
       "id": "seguin-ink-click-v1-bead-blast",
@@ -91,7 +92,8 @@
       "price": "$135",
       "line": "Northbolt V1",
       "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/seguin/full/seguin-ink-northbolt-v1-tumbled.webp",
-      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/seguin/thumb/seguin-ink-northbolt-v1-tumbled.webp"
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/seguin/thumb/seguin-ink-northbolt-v1-tumbled.webp",
+      "photoCredit": "Reddit r/machinedpens"
     },
     {
       "id": "northbolt-v1-jan-2026-option-blue",
@@ -152,16 +154,6 @@
       "line": "Northbolt V1",
       "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/seguin/full/northbolt-v1-jan-2026-option-silver.webp",
       "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/seguin/thumb/northbolt-v1-jan-2026-option-silver.webp"
-    },
-    {
-      "id": "seguin-ink-northbolt-v1-brass",
-      "title": "Seguin Ink Northbolt V1 Brass",
-      "date": "2026-01-23",
-      "date_approx": true,
-      "price": "",
-      "line": "Northbolt V1",
-      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/seguin/full/seguin-ink-northbolt-v1-brass.webp",
-      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/seguin/thumb/seguin-ink-northbolt-v1-brass.webp"
     },
     {
       "id": "seguin-ink-northbolt-v2-aloxide-blasted",
