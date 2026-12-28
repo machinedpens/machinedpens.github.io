@@ -9532,7 +9532,7 @@
           },
           "product": "Journeyman Pen - Titanium",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-titanium",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -14871,7 +14871,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-28T04:48:27.934Z",
+      "changed_at": "2026-12-28T05:03:14.957Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15758,7 +15758,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-28T04:48:27.934Z",
+      "changed_at": "2026-12-28T05:03:14.957Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16513,7 +16513,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-28T04:48:27.934Z",
+      "changed_at": "2026-12-28T05:03:14.957Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17463,7 +17463,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-28T04:48:27.934Z",
+      "changed_at": "2026-12-28T05:03:14.957Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20488,7 +20488,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-28T04:48:27.934Z",
+      "changed_at": "2026-12-28T05:03:14.957Z",
       "in_stock": 142,
       "total": 176,
       "items": [
@@ -23099,7 +23099,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-28T04:48:27.934Z",
+      "changed_at": "2026-12-28T05:03:14.957Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24315,7 +24315,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-28T04:48:27.934Z",
+      "changed_at": "2026-12-28T05:03:14.957Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25314,7 +25314,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-28T04:48:27.934Z",
+      "changed_at": "2026-12-28T05:03:14.957Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -36112,36 +36112,6 @@
       },
       "source_url": "https://www.dlttrading.com/pens",
       "product": "Tactile Turn Stonewashed Titanium Bolt Action - Short"
-    },
-    {
-      "id": "new-modern-fuel-56406552052003-20261214T050033",
-      "type": "new",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Carbon Fiber RFID Blocking Card – 2-pack",
-      "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-      "detected_at": "2026-12-14T05:00:33.303Z",
-      "price": {
-        "amount": 49,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Carbon Fiber RFID Blocking Card"
-    },
-    {
-      "id": "new-modern-fuel-56406552019235-20261214T050033",
-      "type": "new",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Carbon Fiber RFID Blocking Card – 1 card",
-      "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card",
-      "detected_at": "2026-12-14T05:00:33.303Z",
-      "price": {
-        "amount": 29,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Carbon Fiber RFID Blocking Card"
     }
   ]
 }
