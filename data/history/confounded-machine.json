@@ -1,0 +1,497 @@
+{
+ "maker": "confounded-machine",
+ "name": "Confounded Machine",
+ "count": 49,
+ "pens": [
+  {
+   "id": "mk1a-space-pen",
+   "title": "MK1A Space Pen (Aluminum)",
+   "date": "2015-07-03",
+   "date_approx": false,
+   "price": "",
+   "line": "MK1",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/mk1a-space-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/mk1a-space-pen.webp"
+  },
+  {
+   "id": "mk1-machinist-pen",
+   "title": "MK1 Machinist Pen",
+   "date": "2016-03-10",
+   "date_approx": true,
+   "price": "$70",
+   "line": "MK1",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/mk1-machinist-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/mk1-machinist-pen.webp"
+  },
+  {
+   "id": "mk2-bolt-action-pen",
+   "title": "MK2 Bolt Action Pen (Pre-Order)",
+   "date": "2016-03-10",
+   "date_approx": true,
+   "price": "$85",
+   "line": "MK2",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/mk2-bolt-action-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/mk2-bolt-action-pen.webp"
+  },
+  {
+   "id": "mk2-1-bolt-action-pen",
+   "title": "MK2.1 Bolt Action Pen",
+   "date": "2017-10-28",
+   "date_approx": false,
+   "price": "",
+   "line": "MK2",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/mk2-1-bolt-action-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/mk2-1-bolt-action-pen.webp"
+  },
+  {
+   "id": "edc-fluux-brass",
+   "title": "EDC Fluux - Brass",
+   "date": "2019-04-06",
+   "date_approx": true,
+   "price": "$45",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-brass.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-brass.webp"
+  },
+  {
+   "id": "edc-fluux-subnautic",
+   "title": "EDC Fluux Subnautic",
+   "date": "2020-07-24",
+   "date_approx": true,
+   "price": "$52",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-subnautic.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-subnautic.webp"
+  },
+  {
+   "id": "edc-fluux-dragon-scale",
+   "title": "EDC Fluux Dragon Scale",
+   "date": "2020-08-13",
+   "date_approx": true,
+   "price": "$48",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-dragon-scale.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-dragon-scale.webp"
+  },
+  {
+   "id": "edc-fluux-ring-grip",
+   "title": "EDC Fluux Ring Grip",
+   "date": "2020-08-15",
+   "date_approx": true,
+   "price": "$48",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-ring-grip.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-ring-grip.webp"
+  },
+  {
+   "id": "edc-bolt-mini-blue",
+   "title": "EDC Bolt Mini (Blue)",
+   "date": "2020-11-05",
+   "date_approx": true,
+   "price": "$106",
+   "line": "EDC Bolt Mini",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-mini-blue.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-mini-blue.webp"
+  },
+  {
+   "id": "edc-bolt-mini-natural",
+   "title": "EDC Bolt Mini (Natural)",
+   "date": "2020-11-05",
+   "date_approx": true,
+   "price": "$106",
+   "line": "EDC Bolt Mini",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-mini-natural.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-mini-natural.webp"
+  },
+  {
+   "id": "edc-fluux-custom-scale",
+   "title": "EDC Fluux Custom Scale",
+   "date": "2020-12-07",
+   "date_approx": true,
+   "price": "$52",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-custom-scale.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-custom-scale.webp"
+  },
+  {
+   "id": "edc-fluux-dragon-scale-custom",
+   "title": "EDC Fluux Dragon Scale Custom",
+   "date": "2020-12-07",
+   "date_approx": true,
+   "price": "$48",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-dragon-scale-custom.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-dragon-scale-custom.webp"
+  },
+  {
+   "id": "edc-fluux-matrix-scale",
+   "title": "EDC Fluux Matrix Scale",
+   "date": "2020-12-07",
+   "date_approx": true,
+   "price": "$52",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-matrix-scale.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-matrix-scale.webp"
+  },
+  {
+   "id": "edc-bolt-mini-gold",
+   "title": "EDC Bolt Mini (Gold)",
+   "date": "2021-01-25",
+   "date_approx": true,
+   "price": "$106",
+   "line": "EDC Bolt Mini",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-mini-gold.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-mini-gold.webp"
+  },
+  {
+   "id": "edc-bolt-mini-purple",
+   "title": "EDC Bolt Mini (Purple)",
+   "date": "2021-01-25",
+   "date_approx": true,
+   "price": "$106",
+   "line": "EDC Bolt Mini",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-mini-purple.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-mini-purple.webp"
+  },
+  {
+   "id": "edc-fluux-dragon-scale-blackened",
+   "title": "EDC Fluux Dragon Scale - Blackened",
+   "date": "2021-01-26",
+   "date_approx": true,
+   "price": "$48",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-dragon-scale-blackened.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-dragon-scale-blackened.webp"
+  },
+  {
+   "id": "edc-fluux-brass-blackened",
+   "title": "EDC Fluux Brass - Blackened",
+   "date": "2021-02-16",
+   "date_approx": true,
+   "price": "$48",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-brass-blackened.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-brass-blackened.webp"
+  },
+  {
+   "id": "edc-fluux-copper",
+   "title": "EDC Fluux Copper",
+   "date": "2021-02-16",
+   "date_approx": true,
+   "price": "$52",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-copper.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-copper.webp"
+  },
+  {
+   "id": "edc-fluux-copper-blackened",
+   "title": "EDC Fluux Copper - Blackened",
+   "date": "2021-02-16",
+   "date_approx": true,
+   "price": "$52",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-copper-blackened.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-copper-blackened.webp"
+  },
+  {
+   "id": "edc-fluux-copper-subnautic",
+   "title": "EDC Fluux Copper - Subnautic",
+   "date": "2021-02-16",
+   "date_approx": true,
+   "price": "$58",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-copper-subnautic.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-copper-subnautic.webp"
+  },
+  {
+   "id": "edc-fluux-brass-subnautic",
+   "title": "EDC Fluux Brass - Subnautic",
+   "date": "2021-02-18",
+   "date_approx": true,
+   "price": "$52",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-brass-subnautic.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-brass-subnautic.webp"
+  },
+  {
+   "id": "edc-bolt-full-size-blue",
+   "title": "EDC Bolt Full Size (Blue)",
+   "date": "2021-03-27",
+   "date_approx": true,
+   "price": "$106",
+   "line": "EDC Bolt",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-full-size-blue.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-full-size-blue.webp"
+  },
+  {
+   "id": "edc-bolt-full-size-gold",
+   "title": "EDC Bolt Full Size (Gold)",
+   "date": "2021-03-27",
+   "date_approx": true,
+   "price": "$106",
+   "line": "EDC Bolt",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-full-size-gold.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-full-size-gold.webp"
+  },
+  {
+   "id": "edc-bolt-full-size-natural",
+   "title": "EDC Bolt Full Size (Natural)",
+   "date": "2021-03-27",
+   "date_approx": true,
+   "price": "$106",
+   "line": "EDC Bolt",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-full-size-natural.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-full-size-natural.webp"
+  },
+  {
+   "id": "edc-bolt-full-size-purple",
+   "title": "EDC Bolt Full Size (Purple)",
+   "date": "2021-03-27",
+   "date_approx": true,
+   "price": "$106",
+   "line": "EDC Bolt",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-full-size-purple.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-full-size-purple.webp"
+  },
+  {
+   "id": "edc-fluux-brass-distressed",
+   "title": "EDC Fluux Brass - Distressed",
+   "date": "2021-04-24",
+   "date_approx": true,
+   "price": "$48",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-brass-distressed.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-brass-distressed.webp"
+  },
+  {
+   "id": "edc-fluux-brass-polished",
+   "title": "EDC Fluux Brass - Polished",
+   "date": "2021-04-24",
+   "date_approx": true,
+   "price": "$48",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-brass-polished.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-brass-polished.webp"
+  },
+  {
+   "id": "edc-fluux-snap-cap",
+   "title": "EDC Fluux - Snap Cap",
+   "date": "2021-08-06",
+   "date_approx": true,
+   "price": "$92",
+   "line": "Fluux",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-fluux-snap-cap.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-snap-cap.webp"
+  },
+  {
+   "id": "edc-bolt-energel",
+   "title": "EDC Bolt - Energel",
+   "date": "2023-05-09",
+   "date_approx": true,
+   "price": "$128",
+   "line": "EDC Bolt",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-energel.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-energel.webp"
+  },
+  {
+   "id": "edc-bolt-mini-2023",
+   "title": "EDC Bolt - Mini",
+   "date": "2023-05-09",
+   "date_approx": true,
+   "price": "$128",
+   "line": "EDC Bolt Mini",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-mini-2023.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-mini-2023.webp"
+  },
+  {
+   "id": "edc-bolt-parker",
+   "title": "EDC Bolt - Parker",
+   "date": "2023-05-09",
+   "date_approx": true,
+   "price": "$128",
+   "line": "EDC Bolt",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-parker.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-parker.webp"
+  },
+  {
+   "id": "blasted-fraggrip-blue",
+   "title": "Blasted FragGrip - Blue",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$248",
+   "line": "FragGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/blasted-fraggrip-blue.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/blasted-fraggrip-blue.webp"
+  },
+  {
+   "id": "blasted-fraggrip-bronze",
+   "title": "Blasted FragGrip - Bronze",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$248",
+   "line": "FragGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/blasted-fraggrip-bronze.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/blasted-fraggrip-bronze.webp"
+  },
+  {
+   "id": "blasted-nogrip-blue",
+   "title": "Blasted NoGrip - Blue",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$248",
+   "line": "NoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/blasted-nogrip-blue.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/blasted-nogrip-blue.webp"
+  },
+  {
+   "id": "blasted-nogrip-bronze",
+   "title": "Blasted NoGrip - Bronze",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$248",
+   "line": "NoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/blasted-nogrip-bronze.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/blasted-nogrip-bronze.webp"
+  },
+  {
+   "id": "full-blasted-fraggrip-nebula",
+   "title": "Full Blasted FragGrip - Nebula",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$248",
+   "line": "FragGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/full-blasted-fraggrip-nebula.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/full-blasted-fraggrip-nebula.webp"
+  },
+  {
+   "id": "full-blasted-isogrip-natural",
+   "title": "Full Blasted IsoGrip - Natural",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$429",
+   "line": "IsoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/full-blasted-isogrip-natural.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/full-blasted-isogrip-natural.webp"
+  },
+  {
+   "id": "full-blasted-nogrip-nebula",
+   "title": "Full Blasted NoGrip - Nebula",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$248",
+   "line": "NoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/full-blasted-nogrip-nebula.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/full-blasted-nogrip-nebula.webp"
+  },
+  {
+   "id": "satin-fraggrip-natural",
+   "title": "Satin FragGrip - Natural",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$248",
+   "line": "FragGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/satin-fraggrip-natural.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/satin-fraggrip-natural.webp"
+  },
+  {
+   "id": "satin-fraggrip-nebula",
+   "title": "Satin FragGrip - Nebula",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$248",
+   "line": "FragGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/satin-fraggrip-nebula.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/satin-fraggrip-nebula.webp"
+  },
+  {
+   "id": "satin-isogrip-blue",
+   "title": "Satin IsoGrip - Blue",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$429",
+   "line": "IsoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/satin-isogrip-blue.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/satin-isogrip-blue.webp"
+  },
+  {
+   "id": "satin-isogrip-bronze",
+   "title": "Satin IsoGrip - Bronze",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$429",
+   "line": "IsoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/satin-isogrip-bronze.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/satin-isogrip-bronze.webp"
+  },
+  {
+   "id": "satin-isogrip-green",
+   "title": "Satin IsoGrip - Green",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$429",
+   "line": "IsoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/satin-isogrip-green.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/satin-isogrip-green.webp"
+  },
+  {
+   "id": "satin-isogrip-nebula",
+   "title": "Satin IsoGrip - Nebula",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$429",
+   "line": "IsoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/satin-isogrip-nebula.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/satin-isogrip-nebula.webp"
+  },
+  {
+   "id": "satin-isogrip-purple",
+   "title": "Satin IsoGrip - Purple",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$429",
+   "line": "IsoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/satin-isogrip-purple.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/satin-isogrip-purple.webp"
+  },
+  {
+   "id": "satin-nogrip-natural",
+   "title": "Satin NoGrip - Natural",
+   "date": "2025-03-16",
+   "date_approx": true,
+   "price": "CA$248",
+   "line": "NoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/satin-nogrip-natural.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/satin-nogrip-natural.webp"
+  },
+  {
+   "id": "canada-isogrip-special-edition",
+   "title": "Canada Iso Grip Pen - Special Edition",
+   "date": "2025-08-08",
+   "date_approx": true,
+   "price": "CA$328",
+   "line": "IsoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/canada-isogrip-special-edition.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/canada-isogrip-special-edition.webp"
+  },
+  {
+   "id": "black-isogrip-vader",
+   "title": "Black (Vader) IsoGrip",
+   "date": "2026-03-06",
+   "date_approx": true,
+   "price": "",
+   "line": "IsoGrip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/black-isogrip-vader.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/black-isogrip-vader.webp"
+  },
+  {
+   "id": "presale-flute-grip-pen",
+   "title": "Presale - Flute Grip Pen",
+   "date": "2026-09-22",
+   "date_approx": false,
+   "price": "CA$248",
+   "line": "Flute Grip",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/presale-flute-grip-pen.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/presale-flute-grip-pen.webp"
+  }
+ ]
+}
