@@ -1,0 +1,1957 @@
+{
+  "maker": "tactile-turn",
+  "name": "Tactile Turn",
+  "count": 195,
+  "pens": [
+    {
+      "id": "eimim-pen",
+      "title": "EiMIM Pen (6061 Aluminum)",
+      "date": "2012-05-14",
+      "date_approx": false,
+      "price": "$30",
+      "line": "EiMIM (Early)",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/eimim-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/eimim-pen.webp"
+    },
+    {
+      "id": "eimim-x-pen",
+      "title": "EiMIM X Pen",
+      "date": "2013-07-09",
+      "date_approx": false,
+      "price": "",
+      "line": "EiMIM (Early)",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/eimim-x-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/eimim-x-pen.webp"
+    },
+    {
+      "id": "tactile-turn-y-pen",
+      "title": "Tactile Turn Y Pen",
+      "date": "2013-07-09",
+      "date_approx": false,
+      "price": "$75",
+      "line": "EiMIM (Early)",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/tactile-turn-y-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/tactile-turn-y-pen.webp"
+    },
+    {
+      "id": "tactile-turn-z-pen",
+      "title": "Tactile Turn Z Pen",
+      "date": "2013-07-09",
+      "date_approx": false,
+      "price": "$75",
+      "line": "EiMIM (Early)",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/tactile-turn-z-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/tactile-turn-z-pen.webp"
+    },
+    {
+      "id": "gist-polycarbonate-fountain-pen",
+      "title": "Gist Fountain Pen (Polycarbonate)",
+      "date": "2015-10-05",
+      "date_approx": false,
+      "price": "$49",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-polycarbonate-fountain-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-polycarbonate-fountain-pen.webp"
+    },
+    {
+      "id": "gist-brass-fountain-pen",
+      "title": "Gist Fountain Pen (Brass)",
+      "date": "2015-10-05",
+      "date_approx": false,
+      "price": "$79",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-brass-fountain-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-brass-fountain-pen.webp"
+    },
+    {
+      "id": "gist-copper-fountain-pen",
+      "title": "Gist Fountain Pen (Copper)",
+      "date": "2015-10-05",
+      "date_approx": false,
+      "price": "$99",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-copper-fountain-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-copper-fountain-pen.webp"
+    },
+    {
+      "id": "gist-stainless-steel-fountain-pen",
+      "title": "Gist Fountain Pen (Stainless Steel)",
+      "date": "2015-10-05",
+      "date_approx": false,
+      "price": "$129",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-stainless-steel-fountain-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-stainless-steel-fountain-pen.webp"
+    },
+    {
+      "id": "gist-titanium-fountain-pen",
+      "title": "Gist Fountain Pen (Titanium)",
+      "date": "2015-10-05",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-titanium-fountain-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-titanium-fountain-pen.webp"
+    },
+    {
+      "id": "gist-black-fountain-pen",
+      "title": "Black Gist Fountain Pen",
+      "date": "2019-01-30",
+      "date_approx": true,
+      "price": "$99",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-black-fountain-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-black-fountain-pen.webp"
+    },
+    {
+      "id": "gist-white-fountain-pen",
+      "title": "White Gist Fountain Pen",
+      "date": "2019-01-30",
+      "date_approx": true,
+      "price": "$99",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-white-fountain-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-white-fountain-pen.webp"
+    },
+    {
+      "id": "gist-black-white-fountain-pen",
+      "title": "Black and White Gist Fountain Pen",
+      "date": "2019-01-30",
+      "date_approx": true,
+      "price": "$99",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-black-white-fountain-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-black-white-fountain-pen.webp"
+    },
+    {
+      "id": "gist-copper-rollerball-pen",
+      "title": "Copper Gist Rollerball Pen",
+      "date": "2019-01-30",
+      "date_approx": true,
+      "price": "$139",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-copper-rollerball-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-copper-rollerball-pen.webp"
+    },
+    {
+      "id": "gist-white-rollerball-pen",
+      "title": "White Gist Rollerball Pen",
+      "date": "2019-01-30",
+      "date_approx": true,
+      "price": "$99",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-white-rollerball-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-white-rollerball-pen.webp"
+    },
+    {
+      "id": "gist-black-white-rollerball-pen",
+      "title": "Black and White Gist Rollerball Pen",
+      "date": "2019-01-30",
+      "date_approx": true,
+      "price": "$99",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-black-white-rollerball-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-black-white-rollerball-pen.webp"
+    },
+    {
+      "id": "bolt-action-pen",
+      "title": "Titanium Bolt Action Pen",
+      "date": "2019-07-10",
+      "date_approx": false,
+      "price": "$99–$179",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/bolt-action-pen.webp"
+    },
+    {
+      "id": "copper-bolt-action-pen",
+      "title": "Copper Bolt Action Pen",
+      "date": "2019-07-10",
+      "date_approx": true,
+      "price": "$99",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/copper-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/copper-bolt-action-pen.webp"
+    },
+    {
+      "id": "bronze-bolt-action-pen",
+      "title": "Bronze Bolt Action Pen",
+      "date": "2019-07-10",
+      "date_approx": true,
+      "price": "$99",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/bronze-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/bronze-bolt-action-pen.webp"
+    },
+    {
+      "id": "zirconium-bolt-action-pen",
+      "title": "Zirconium Bolt Action Pen",
+      "date": "2019-07-10",
+      "date_approx": true,
+      "price": "$299",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/zirconium-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/zirconium-bolt-action-pen.webp"
+    },
+    {
+      "id": "limited-edition-titanium-damascus-bolt-action-pens",
+      "title": "Titanium Damascus Bolt Action Pen",
+      "date": "2019-09-18",
+      "date_approx": false,
+      "price": "$249",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/limited-edition-titanium-damascus-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/limited-edition-titanium-damascus-bolt-action-pens.webp"
+    },
+    {
+      "id": "bead-blasted-dlc-titanium-bolt-action-pens",
+      "title": "Bead Blasted DLC Titanium Bolt Action Pen",
+      "date": "2020-04-07",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/bead-blasted-dlc-titanium-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/bead-blasted-dlc-titanium-bolt-action-pens.webp"
+    },
+    {
+      "id": "mokume-gane-bolt-action-pens",
+      "title": "Mokume Gane Bolt Action Pen",
+      "date": "2020-04-16",
+      "date_approx": false,
+      "price": "$249–$449",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/mokume-gane-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/mokume-gane-bolt-action-pens.webp"
+    },
+    {
+      "id": "full-titanium-damascus-bolt-action-pens",
+      "title": "Full Titanium Damascus Bolt Action Pens",
+      "date": "2020-04-17",
+      "date_approx": false,
+      "price": "$799",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-titanium-damascus-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-titanium-damascus-bolt-action-pens.webp"
+    },
+    {
+      "id": "superconductor-bolt-action-pens",
+      "title": "Superconductor Bolt Action Pens",
+      "date": "2020-04-17",
+      "date_approx": false,
+      "price": "$399",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/superconductor-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/superconductor-bolt-action-pens.webp"
+    },
+    {
+      "id": "zirconium-damascus-bolt-action-pens",
+      "title": "Zirconium Damascus Bolt Action Pens",
+      "date": "2020-04-17",
+      "date_approx": false,
+      "price": "$349",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/zirconium-damascus-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/zirconium-damascus-bolt-action-pens.webp"
+    },
+    {
+      "id": "side-click-pen",
+      "title": "Titanium Side Click Pen",
+      "date": "2020-06-02",
+      "date_approx": false,
+      "price": "$119–$199",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/side-click-pen.webp"
+    },
+    {
+      "id": "copper-side-click-pen",
+      "title": "Copper Side Click Pen",
+      "date": "2020-06-02",
+      "date_approx": true,
+      "price": "$119",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/copper-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/copper-side-click-pen.webp"
+    },
+    {
+      "id": "bronze-side-click-pen",
+      "title": "Bronze Side Click Pen",
+      "date": "2020-06-02",
+      "date_approx": true,
+      "price": "$119",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/bronze-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/bronze-side-click-pen.webp"
+    },
+    {
+      "id": "zirconium-side-click-pen",
+      "title": "Zirconium Side Click Pen",
+      "date": "2020-06-02",
+      "date_approx": true,
+      "price": "$299",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/zirconium-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/zirconium-side-click-pen.webp"
+    },
+    {
+      "id": "nebula-side-click-pens-standard",
+      "title": "Nebula Side Click Pens",
+      "date": "2020-06-08",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/nebula-side-click-pens-standard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/nebula-side-click-pens-standard.webp"
+    },
+    {
+      "id": "titanium-damascus-side-click-pens",
+      "title": "Titanium Damascus Side Click Pens",
+      "date": "2020-06-08",
+      "date_approx": false,
+      "price": "$299–$449",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/titanium-damascus-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/titanium-damascus-side-click-pens.webp"
+    },
+    {
+      "id": "lefty-bolt-action-pen",
+      "title": "Lefty Bolt Action Pen",
+      "date": "2020-07-28",
+      "date_approx": false,
+      "price": "$99–$299",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/lefty-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/lefty-bolt-action-pen.webp"
+    },
+    {
+      "id": "nebula-bolt-action-pens-standard",
+      "title": "Nebula Bolt Action Pens",
+      "date": "2020-09-13",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/nebula-bolt-action-pens-standard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/nebula-bolt-action-pens-standard.webp"
+    },
+    {
+      "id": "superconductor-side-click-pens",
+      "title": "Superconductor Side Click Pens",
+      "date": "2020-09-14",
+      "date_approx": false,
+      "price": "$299",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/superconductor-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/superconductor-side-click-pens.webp"
+    },
+    {
+      "id": "safety-first",
+      "title": "Safety First (Seasonal)",
+      "date": "2020-11-19",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/safety-first.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/safety-first.webp"
+    },
+    {
+      "id": "dark-matter-bolt-action-pens-standard",
+      "title": "Dark Matter Bolt Action Pens",
+      "date": "2020-12-12",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dark-matter-bolt-action-pens-standard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dark-matter-bolt-action-pens-standard.webp"
+    },
+    {
+      "id": "zirconium-damascus-side-click-pens",
+      "title": "Zirconium Damascus Side Click Pens",
+      "date": "2020-12-13",
+      "date_approx": false,
+      "price": "$449",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/zirconium-damascus-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/zirconium-damascus-side-click-pens.webp"
+    },
+    {
+      "id": "full-zirconium-damascus-bolt-action-pens",
+      "title": "Full Zirconium Damascus Bolt Action Pens",
+      "date": "2020-12-13",
+      "date_approx": false,
+      "price": "$899",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-zirconium-damascus-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-zirconium-damascus-bolt-action-pens.webp"
+    },
+    {
+      "id": "full-zirconium-damascus-side-click-pens",
+      "title": "Full Zirconium Damascus Side Click Pen",
+      "date": "2020-12-13",
+      "date_approx": false,
+      "price": "$899",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-zirconium-damascus-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-zirconium-damascus-side-click-pens.webp"
+    },
+    {
+      "id": "copper-pencil-current",
+      "title": "Copper Pencil",
+      "date": "2021-01-19",
+      "date_approx": true,
+      "price": "$119",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/copper-pencil-current.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/copper-pencil-current.webp"
+    },
+    {
+      "id": "bronze-pencil",
+      "title": "Bronze Pencil",
+      "date": "2021-01-19",
+      "date_approx": true,
+      "price": "$119",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/bronze-pencil.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/bronze-pencil.webp"
+    },
+    {
+      "id": "zirconium-pencil",
+      "title": "Zirconium Pencil",
+      "date": "2021-01-19",
+      "date_approx": true,
+      "price": "$319",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/zirconium-pencil.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/zirconium-pencil.webp"
+    },
+    {
+      "id": "pencil",
+      "title": "Pencil (Titanium)",
+      "date": "2021-01-19",
+      "date_approx": false,
+      "price": "$119–$319",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/pencil.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/pencil.webp"
+    },
+    {
+      "id": "slim-bolt-action-pen",
+      "title": "Titanium Slim Bolt Action Pen",
+      "date": "2021-02-24",
+      "date_approx": false,
+      "price": "$119–$199",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "overlander",
+      "title": "Overlander (Seasonal)",
+      "date": "2021-03-14",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/overlander.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/overlander.webp"
+    },
+    {
+      "id": "full-mokume-gane-bolt-action-pens",
+      "title": "Full Mokume Gane Bolt Action Pens",
+      "date": "2021-04-19",
+      "date_approx": false,
+      "price": "$799",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-mokume-gane-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-mokume-gane-bolt-action-pens.webp"
+    },
+    {
+      "id": "nautilus",
+      "title": "Nautilus (Seasonal)",
+      "date": "2021-06-30",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/nautilus.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/nautilus.webp"
+    },
+    {
+      "id": "zerofeud-x-best-damn-edc-bolt-action-short",
+      "title": "ZeroFeud x Best Damn EDC Bolt Action Short",
+      "date": "2021-07-06",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Collaboration",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/zerofeud-x-best-damn-edc-bolt-action-short.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/zerofeud-x-best-damn-edc-bolt-action-short.webp"
+    },
+    {
+      "id": "titanium-damascus-slim-bolt-action-pens",
+      "title": "Titanium Damascus Slim Bolt Action Pens",
+      "date": "2021-07-25",
+      "date_approx": false,
+      "price": "$349",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/titanium-damascus-slim-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/titanium-damascus-slim-bolt-action-pens.webp"
+    },
+    {
+      "id": "extraterrestrial-slim-bolt-action-pens-standard",
+      "title": "Extraterrestrial Slim Bolt Action Pen",
+      "date": "2021-07-25",
+      "date_approx": false,
+      "price": "$229",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/extraterrestrial-slim-bolt-action-pens-standard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/extraterrestrial-slim-bolt-action-pens-standard.webp"
+    },
+    {
+      "id": "full-titanium-damascus-slim-bolt-action-pens-standard",
+      "title": "Full Titanium Damascus Slim Bolt Action Pens",
+      "date": "2021-07-25",
+      "date_approx": false,
+      "price": "$899",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-titanium-damascus-slim-bolt-action-pens-standard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-titanium-damascus-slim-bolt-action-pens-standard.webp"
+    },
+    {
+      "id": "x82-slim-bolt-action-pens-short",
+      "title": "x82 Slim Bolt Action Pens [Short]",
+      "date": "2021-07-26",
+      "date_approx": false,
+      "price": "$349",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/x82-slim-bolt-action-pens-short.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/x82-slim-bolt-action-pens-short.webp"
+    },
+    {
+      "id": "extraterrestrial-bolt-action-pens-standard",
+      "title": "Extraterrestrial Bolt Action Pens",
+      "date": "2021-10-17",
+      "date_approx": false,
+      "price": "$229",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/extraterrestrial-bolt-action-pens-standard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/extraterrestrial-bolt-action-pens-standard.webp"
+    },
+    {
+      "id": "helix-side-click-pens",
+      "title": "Helix Side Click Pens",
+      "date": "2021-10-18",
+      "date_approx": false,
+      "price": "$149–$248",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/helix-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/helix-side-click-pens.webp"
+    },
+    {
+      "id": "stealth",
+      "title": "Stealth (Seasonal)",
+      "date": "2021-10-31",
+      "date_approx": false,
+      "price": "$179–$228",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/stealth.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/stealth.webp"
+    },
+    {
+      "id": "helix-bolt-action-pens",
+      "title": "Helix Bolt Action Pens",
+      "date": "2021-12-13",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/helix-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/helix-bolt-action-pens.webp"
+    },
+    {
+      "id": "dark-matter-side-click-pens",
+      "title": "Dark Matter Side Click Pens",
+      "date": "2021-12-13",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dark-matter-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dark-matter-side-click-pens.webp"
+    },
+    {
+      "id": "dark-matter-slim-bolt-action-pens",
+      "title": "Dark Matter Slim Bolt Action Pens",
+      "date": "2021-12-13",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dark-matter-slim-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dark-matter-slim-bolt-action-pens.webp"
+    },
+    {
+      "id": "nebula-lefty-bolt-action-pens-standard",
+      "title": "Nebula Lefty Bolt Action Pens",
+      "date": "2021-12-13",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/nebula-lefty-bolt-action-pens-standard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/nebula-lefty-bolt-action-pens-standard.webp"
+    },
+    {
+      "id": "gt",
+      "title": "GT (Seasonal)",
+      "date": "2022-01-22",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gt.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gt.webp"
+    },
+    {
+      "id": "otherlander",
+      "title": "Otherlander Side Click Pen",
+      "date": "2022-02-01",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/otherlander.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/otherlander.webp"
+    },
+    {
+      "id": "fairway",
+      "title": "Fairway (Seasonal)",
+      "date": "2022-04-04",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/fairway.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/fairway.webp"
+    },
+    {
+      "id": "anodized-shop-series",
+      "title": "Anodized Shop Series",
+      "date": "2022-05-26",
+      "date_approx": false,
+      "price": "$139–$229",
+      "line": "Shop Series",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/anodized-shop-series.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/anodized-shop-series.webp"
+    },
+    {
+      "id": "mixed-shop-series",
+      "title": "Mixed Shop Series",
+      "date": "2022-05-27",
+      "date_approx": false,
+      "price": "$229–$299",
+      "line": "Shop Series",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/mixed-shop-series.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/mixed-shop-series.webp"
+    },
+    {
+      "id": "eco-brass-bolt-action-pen",
+      "title": "Eco Brass Bolt Action Pen",
+      "date": "2022-05-27",
+      "date_approx": false,
+      "price": "$99",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/eco-brass-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/eco-brass-bolt-action-pen.webp"
+    },
+    {
+      "id": "706-copper-bolt-action-pen",
+      "title": "706 Copper Bolt Action Pen",
+      "date": "2022-05-27",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/706-copper-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/706-copper-bolt-action-pen.webp"
+    },
+    {
+      "id": "executive-side-click-pens",
+      "title": "Executive Side Click Pens",
+      "date": "2022-05-27",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/executive-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/executive-side-click-pens.webp"
+    },
+    {
+      "id": "ultem-bolt-action-pen",
+      "title": "Ultem Bolt Action Pen",
+      "date": "2022-06-10",
+      "date_approx": false,
+      "price": "$99",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/ultem-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/ultem-bolt-action-pen.webp"
+    },
+    {
+      "id": "copper-slim-side-click-pen",
+      "title": "Copper Slim Side Click Pen",
+      "date": "2022-08-17",
+      "date_approx": true,
+      "price": "$119",
+      "line": "Slim Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/copper-slim-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/copper-slim-side-click-pen.webp"
+    },
+    {
+      "id": "bronze-slim-side-click-pen",
+      "title": "Bronze Slim Side Click Pen",
+      "date": "2022-08-17",
+      "date_approx": true,
+      "price": "$119",
+      "line": "Slim Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/bronze-slim-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/bronze-slim-side-click-pen.webp"
+    },
+    {
+      "id": "zirconium-slim-side-click-pen",
+      "title": "Zirconium Slim Side Click Pen",
+      "date": "2022-08-17",
+      "date_approx": true,
+      "price": "$319",
+      "line": "Slim Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/zirconium-slim-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/zirconium-slim-side-click-pen.webp"
+    },
+    {
+      "id": "slim-side-click-pen",
+      "title": "Titanium Slim Side Click Pen",
+      "date": "2022-08-17",
+      "date_approx": false,
+      "price": "$119–$319",
+      "line": "Slim Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/slim-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/slim-side-click-pen.webp"
+    },
+    {
+      "id": "trailhead",
+      "title": "Trailhead (Seasonal)",
+      "date": "2022-08-24",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/trailhead.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/trailhead.webp"
+    },
+    {
+      "id": "void-bolt-action-pens-standard",
+      "title": "Void Bolt Action Pens",
+      "date": "2022-09-24",
+      "date_approx": false,
+      "price": "$229",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/void-bolt-action-pens-standard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/void-bolt-action-pens-standard.webp"
+    },
+    {
+      "id": "forced-patina-slim-side-click-pens",
+      "title": "Forced Patina Slim Side Click Pens",
+      "date": "2022-09-25",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Slim Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/forced-patina-slim-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/forced-patina-slim-side-click-pens.webp"
+    },
+    {
+      "id": "full-superconductor-bolt-action-pens",
+      "title": "Full Superconductor Bolt Action Pens",
+      "date": "2022-09-26",
+      "date_approx": false,
+      "price": "$1199",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-superconductor-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-superconductor-bolt-action-pens.webp"
+    },
+    {
+      "id": "nexus",
+      "title": "Nexus (Seasonal)",
+      "date": "2022-11-10",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/nexus.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/nexus.webp"
+    },
+    {
+      "id": "dlc-special-bolt-action-pen",
+      "title": "DLC Special Bolt Action Pen",
+      "date": "2022-11-23",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dlc-special-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dlc-special-bolt-action-pen.webp"
+    },
+    {
+      "id": "bead-blasted-copper-side-click-pens",
+      "title": "Bead Blasted Copper Side Click Pens",
+      "date": "2022-12-13",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/bead-blasted-copper-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/bead-blasted-copper-side-click-pens.webp"
+    },
+    {
+      "id": "full-titanium-damascus-side-click-pens",
+      "title": "Full Titanium Damascus Side Click Pens",
+      "date": "2022-12-13",
+      "date_approx": false,
+      "price": "$899",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-titanium-damascus-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-titanium-damascus-side-click-pens.webp"
+    },
+    {
+      "id": "full-zirconium-damascus-slim-side-click-pens",
+      "title": "Full Zirconium Damascus Slim Side Click Pen",
+      "date": "2022-12-13",
+      "date_approx": false,
+      "price": "$899",
+      "line": "Slim Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-zirconium-damascus-slim-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-zirconium-damascus-slim-side-click-pens.webp"
+    },
+    {
+      "id": "deep-space",
+      "title": "Deep Space (Seasonal)",
+      "date": "2023-01-18",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/deep-space.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/deep-space.webp"
+    },
+    {
+      "id": "smooth-operator",
+      "title": "Smooth Operator Slim Bolt Action Pen",
+      "date": "2023-02-21",
+      "date_approx": false,
+      "price": "$99–$149",
+      "line": "Smooth Operator",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/smooth-operator.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/smooth-operator.webp"
+    },
+    {
+      "id": "aurora-bolt-action-pens",
+      "title": "Aurora Bolt Action Pens",
+      "date": "2023-03-21",
+      "date_approx": false,
+      "price": "$229",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/aurora-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/aurora-bolt-action-pens.webp"
+    },
+    {
+      "id": "mixed-material-side-click-pens",
+      "title": "Mixed Material Side Click Pens",
+      "date": "2023-03-21",
+      "date_approx": false,
+      "price": "$99",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/mixed-material-side-click-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/mixed-material-side-click-pens.webp"
+    },
+    {
+      "id": "8-bit",
+      "title": "8-Bit (Seasonal)",
+      "date": "2023-04-21",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/8-bit.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/8-bit.webp"
+    },
+    {
+      "id": "8-bit-pencil",
+      "title": "8-Bit Pencil (Seasonal)",
+      "date": "2023-05-11",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/8-bit-pencil.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/8-bit-pencil.webp"
+    },
+    {
+      "id": "nebula-pencils",
+      "title": "Nebula Pencils",
+      "date": "2023-07-13",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/nebula-pencils.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/nebula-pencils.webp"
+    },
+    {
+      "id": "dual-tone-ano-slim-bolt-action-pens",
+      "title": "Dual Tone Ano Slim Bolt Action Pen",
+      "date": "2023-07-13",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dual-tone-ano-slim-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dual-tone-ano-slim-bolt-action-pens.webp"
+    },
+    {
+      "id": "relic-side-click-pens-standard",
+      "title": "Relic Side Click Pens",
+      "date": "2023-07-13",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/relic-side-click-pens-standard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/relic-side-click-pens-standard.webp"
+    },
+    {
+      "id": "stainless-steel-bolt-action-pens",
+      "title": "Stainless Steel Bolt Action Pen",
+      "date": "2023-07-13",
+      "date_approx": false,
+      "price": "$99",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/stainless-steel-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/stainless-steel-bolt-action-pens.webp"
+    },
+    {
+      "id": "ember",
+      "title": "Ember (Seasonal)",
+      "date": "2023-07-19",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/ember.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/ember.webp"
+    },
+    {
+      "id": "tecaform-bolt-action-pen",
+      "title": "Tecaform Bolt Action Pen",
+      "date": "2023-08-28",
+      "date_approx": false,
+      "price": "$99",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/tecaform-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/tecaform-bolt-action-pen.webp"
+    },
+    {
+      "id": "polished-bolt-action-pen",
+      "title": "Polished Bolt Action Pen",
+      "date": "2023-08-28",
+      "date_approx": false,
+      "price": "$139",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/polished-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/polished-bolt-action-pen.webp"
+    },
+    {
+      "id": "gila-patina-bolt-action-pen",
+      "title": "Gila Patina Bolt Action Pen",
+      "date": "2023-08-28",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gila-patina-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gila-patina-bolt-action-pen.webp"
+    },
+    {
+      "id": "full-damasteel-bolt-action-pen",
+      "title": "Full Damasteel Bolt Action Pen",
+      "date": "2023-09-26",
+      "date_approx": false,
+      "price": "$1199",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-damasteel-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-damasteel-bolt-action-pen.webp"
+    },
+    {
+      "id": "damasteel-bolt-action-pen",
+      "title": "Damasteel Bolt Action Pen",
+      "date": "2023-09-26",
+      "date_approx": false,
+      "price": "$349–$399",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/damasteel-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/damasteel-bolt-action-pen.webp"
+    },
+    {
+      "id": "dlc-special-side-click-pen",
+      "title": "DLC Special Side Click Pen",
+      "date": "2023-09-26",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dlc-special-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dlc-special-side-click-pen.webp"
+    },
+    {
+      "id": "thick-titanium-x-tone-bolt-action-pen",
+      "title": "Thick Titanium X-Tone Bolt Action Pen",
+      "date": "2023-09-26",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/thick-titanium-x-tone-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/thick-titanium-x-tone-bolt-action-pen.webp"
+    },
+    {
+      "id": "executive-slim-bolt-action-pen",
+      "title": "Executive Slim Bolt Action Pen",
+      "date": "2023-09-26",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/executive-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/executive-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "aluminum-bolt-action-pen",
+      "title": "Anodized Aluminum Bolt Action Pen",
+      "date": "2023-10-10",
+      "date_approx": false,
+      "price": "$79",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/aluminum-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/aluminum-bolt-action-pen.webp"
+    },
+    {
+      "id": "nitro",
+      "title": "Nitro (Seasonal)",
+      "date": "2023-10-24",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/nitro.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/nitro.webp"
+    },
+    {
+      "id": "distressed-dlc-bolt-action-pen",
+      "title": "Distressed DLC Bolt Action Pen",
+      "date": "2023-11-22",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/distressed-dlc-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/distressed-dlc-bolt-action-pen.webp"
+    },
+    {
+      "id": "lefty-dual-tone-ano-bolt-action-pens",
+      "title": "Lefty Dual Tone Ano Bolt Action Pen",
+      "date": "2023-12-11",
+      "date_approx": false,
+      "price": "$159",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/lefty-dual-tone-ano-bolt-action-pens.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/lefty-dual-tone-ano-bolt-action-pens.webp"
+    },
+    {
+      "id": "green-dual-tone-ano-side-click-pen",
+      "title": "Green Dual Tone Ano Side Click Pen",
+      "date": "2023-12-11",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/green-dual-tone-ano-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/green-dual-tone-ano-side-click-pen.webp"
+    },
+    {
+      "id": "g10-bolt-action-pen",
+      "title": "G10 Bolt Action Pen",
+      "date": "2023-12-11",
+      "date_approx": false,
+      "price": "$99–$119",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/g10-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/g10-bolt-action-pen.webp"
+    },
+    {
+      "id": "bead-blasted-copper-bolt-action-pen",
+      "title": "Bead Blasted Copper Bolt Action Pen",
+      "date": "2023-12-11",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/bead-blasted-copper-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/bead-blasted-copper-bolt-action-pen.webp"
+    },
+    {
+      "id": "alt-full-superconductor-bolt-action-pen",
+      "title": "ALT Full Superconductor Bolt Action Pen",
+      "date": "2023-12-11",
+      "date_approx": false,
+      "price": "$799",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/alt-full-superconductor-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/alt-full-superconductor-bolt-action-pen.webp"
+    },
+    {
+      "id": "alt-superconductor-bolt-action-pen",
+      "title": "ALT Superconductor Bolt Action Pen",
+      "date": "2023-12-11",
+      "date_approx": false,
+      "price": "$399",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/alt-superconductor-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/alt-superconductor-bolt-action-pen.webp"
+    },
+    {
+      "id": "lefty-slim-bolt-action-pen",
+      "title": "Lefty Slim Bolt Action Pen",
+      "date": "2024-01-17",
+      "date_approx": false,
+      "price": "$119",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/lefty-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/lefty-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "icefall",
+      "title": "Icefall (Seasonal)",
+      "date": "2024-01-22",
+      "date_approx": false,
+      "price": "$149–$248",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/icefall.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/icefall.webp"
+    },
+    {
+      "id": "the-smoking-tire-bolt-action-pen",
+      "title": "The Smoking Tire Bolt Action Pen",
+      "date": "2024-01-24",
+      "date_approx": false,
+      "price": "$119–$149",
+      "line": "Collaboration",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/the-smoking-tire-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/the-smoking-tire-bolt-action-pen.webp"
+    },
+    {
+      "id": "embrite-bolt-action-pen",
+      "title": "Embrite Bolt Action Pen",
+      "date": "2024-03-11",
+      "date_approx": false,
+      "price": "$99–$159",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/embrite-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/embrite-bolt-action-pen.webp"
+    },
+    {
+      "id": "aluminum-pencil",
+      "title": "Anodized Aluminum Pencil",
+      "date": "2024-03-11",
+      "date_approx": false,
+      "price": "$99",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/aluminum-pencil.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/aluminum-pencil.webp"
+    },
+    {
+      "id": "ufo-bolt-action-pen-standard",
+      "title": "UFO Bolt Action Pen",
+      "date": "2024-03-11",
+      "date_approx": false,
+      "price": "$229",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/ufo-bolt-action-pen-standard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/ufo-bolt-action-pen-standard.webp"
+    },
+    {
+      "id": "ufo-pencil",
+      "title": "UFO Pencil",
+      "date": "2024-03-11",
+      "date_approx": false,
+      "price": "$229",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/ufo-pencil.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/ufo-pencil.webp"
+    },
+    {
+      "id": "thick-titanium-bolt-action-pen",
+      "title": "Thick Titanium Bolt Action Pen",
+      "date": "2024-03-11",
+      "date_approx": false,
+      "price": "$119",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/thick-titanium-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/thick-titanium-bolt-action-pen.webp"
+    },
+    {
+      "id": "sprout",
+      "title": "Sprout (Seasonal)",
+      "date": "2024-04-23",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/sprout.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/sprout.webp"
+    },
+    {
+      "id": "stonewashed-titanium-slim-side-click-pen",
+      "title": "Stonewashed Titanium Slim Side Click Pen",
+      "date": "2024-05-13",
+      "date_approx": false,
+      "price": "$119",
+      "line": "Slim Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/stonewashed-titanium-slim-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/stonewashed-titanium-slim-side-click-pen.webp"
+    },
+    {
+      "id": "scumbling-slim-bolt-action-pen",
+      "title": "Scumbling Slim Bolt Action Pen",
+      "date": "2024-07-01",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/scumbling-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/scumbling-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "fallout-side-click-pen",
+      "title": "Fallout Side Click Pen",
+      "date": "2024-07-01",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/fallout-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/fallout-side-click-pen.webp"
+    },
+    {
+      "id": "full-mokume-gane-slim-bolt-action-pen",
+      "title": "Full Mokume Gane Slim Bolt Action Pen",
+      "date": "2024-07-01",
+      "date_approx": false,
+      "price": "$799–$899",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-mokume-gane-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-mokume-gane-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "vice",
+      "title": "Vice (Seasonal)",
+      "date": "2024-07-23",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/vice.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/vice.webp"
+    },
+    {
+      "id": "switch",
+      "title": "Switch Pen (Titanium)",
+      "date": "2024-08-20",
+      "date_approx": false,
+      "price": "$129–$209",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/switch.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/switch.webp"
+    },
+    {
+      "id": "crystallized-titanium-bolt-action-pen",
+      "title": "Crystallized Titanium Bolt Action Pen",
+      "date": "2024-09-28",
+      "date_approx": false,
+      "price": "$499",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/crystallized-titanium-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/crystallized-titanium-bolt-action-pen.webp"
+    },
+    {
+      "id": "thick-titanium-dual-tone-bolt-action-pen",
+      "title": "Thick Titanium Dual Tone Bolt Action Pen",
+      "date": "2024-09-28",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/thick-titanium-dual-tone-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/thick-titanium-dual-tone-bolt-action-pen.webp"
+    },
+    {
+      "id": "dual-tone-switch-pen",
+      "title": "Dual Tone Ano Slim Switch Pen",
+      "date": "2024-09-28",
+      "date_approx": false,
+      "price": "$179",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dual-tone-switch-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dual-tone-switch-pen.webp"
+    },
+    {
+      "id": "buccaneer",
+      "title": "Buccaneer (Seasonal)",
+      "date": "2024-10-29",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/buccaneer.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/buccaneer.webp"
+    },
+    {
+      "id": "tactile-turn-x-carryology-essentials-slim-bolt-action-pen",
+      "title": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
+      "date": "2024-11-14",
+      "date_approx": false,
+      "price": "$159",
+      "line": "Collaboration",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/tactile-turn-x-carryology-essentials-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/tactile-turn-x-carryology-essentials-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "zirconium-switch-pen",
+      "title": "Zirconium Switch Pen",
+      "date": "2024-12-10",
+      "date_approx": false,
+      "price": "$349",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/zirconium-switch-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/zirconium-switch-pen.webp"
+    },
+    {
+      "id": "micarta-bolt-action-pen",
+      "title": "Micarta Bolt Action Pen",
+      "date": "2024-12-11",
+      "date_approx": false,
+      "price": "$99",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/micarta-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/micarta-bolt-action-pen.webp"
+    },
+    {
+      "id": "artifact-side-click-pen-standard",
+      "title": "Artifact Side Click Pen",
+      "date": "2024-12-11",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/artifact-side-click-pen-standard.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/artifact-side-click-pen-standard.webp"
+    },
+    {
+      "id": "groove",
+      "title": "Groove (Seasonal)",
+      "date": "2025-01-22",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/groove.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/groove.webp"
+    },
+    {
+      "id": "thick-stonewashed-titanium-bolt-action-pen",
+      "title": "Stonewashed Titanium Thick Bolt Action Pen",
+      "date": "2025-02-06",
+      "date_approx": false,
+      "price": "$119",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/thick-stonewashed-titanium-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/thick-stonewashed-titanium-bolt-action-pen.webp"
+    },
+    {
+      "id": "dlc-slim-bolt-action-pen",
+      "title": "DLC Slim Bolt Action Pen",
+      "date": "2025-02-06",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dlc-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dlc-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "tonal-bolt-action-pen",
+      "title": "Tonal Bolt Action Pen",
+      "date": "2025-02-19",
+      "date_approx": false,
+      "price": "$129",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/tonal-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/tonal-bolt-action-pen.webp"
+    },
+    {
+      "id": "groove-lp",
+      "title": "Groove LP (Seasonal)",
+      "date": "2025-02-26",
+      "date_approx": false,
+      "price": "$179",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/groove-lp.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/groove-lp.webp"
+    },
+    {
+      "id": "carryology-essentials-limited-slim-bolt-action-pen",
+      "title": "Carryology Blaze Orange Essentials Slim Bolt Action Pen",
+      "date": "2025-03-07",
+      "date_approx": false,
+      "price": "$229",
+      "line": "Collaboration",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/carryology-essentials-limited-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/carryology-essentials-limited-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "aurora-switch-pen",
+      "title": "Aurora Switch Pen",
+      "date": "2025-03-24",
+      "date_approx": false,
+      "price": "$229",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/aurora-switch-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/aurora-switch-pen.webp"
+    },
+    {
+      "id": "dark-dual-tone-side-click-pen",
+      "title": "Dark Dual Tone Side Click Pen",
+      "date": "2025-03-24",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dark-dual-tone-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dark-dual-tone-side-click-pen.webp"
+    },
+    {
+      "id": "year-of-the-snake-bolt-action-pen",
+      "title": "Year of the Snake Bolt Action Pen",
+      "date": "2025-03-24",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/year-of-the-snake-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/year-of-the-snake-bolt-action-pen.webp"
+    },
+    {
+      "id": "16-bit",
+      "title": "16-Bit (Seasonal)",
+      "date": "2025-04-21",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/16-bit.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/16-bit.webp"
+    },
+    {
+      "id": "16-bit-pencil",
+      "title": "16-Bit Pencil (Seasonal)",
+      "date": "2025-04-28",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/16-bit-pencil.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/16-bit-pencil.webp"
+    },
+    {
+      "id": "skeletonized-aluminum-bolt-action-pen",
+      "title": "Skeletonized Aluminum Bolt Action Pen",
+      "date": "2025-06-27",
+      "date_approx": false,
+      "price": "$119",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/skeletonized-aluminum-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/skeletonized-aluminum-bolt-action-pen.webp"
+    },
+    {
+      "id": "carbon-fiber-bolt-action-pen",
+      "title": "Carbon Fiber Bolt Action Pen",
+      "date": "2025-06-27",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/carbon-fiber-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/carbon-fiber-bolt-action-pen.webp"
+    },
+    {
+      "id": "dark-matter-switch",
+      "title": "Dark Matter Switch Pen",
+      "date": "2025-06-30",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dark-matter-switch.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dark-matter-switch.webp"
+    },
+    {
+      "id": "pvd-slim-bolt-action-pen",
+      "title": "PVD Slim Bolt Action Pen",
+      "date": "2025-06-30",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/pvd-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/pvd-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "slim-switch-pen",
+      "title": "Slim Switch Pen (Titanium)",
+      "date": "2025-07-16",
+      "date_approx": false,
+      "price": "$149–$169",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/slim-switch-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/slim-switch-pen.webp"
+    },
+    {
+      "id": "all-star",
+      "title": "All Star (Seasonal)",
+      "date": "2025-07-30",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/all-star.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/all-star.webp"
+    },
+    {
+      "id": "trout-bolt-action-pen",
+      "title": "Trout Bolt Action Pen",
+      "date": "2025-09-24",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/trout-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/trout-bolt-action-pen.webp"
+    },
+    {
+      "id": "nebula-slim-switch-pen",
+      "title": "Smooth Nebula Slim Switch Pen",
+      "date": "2025-09-24",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/nebula-slim-switch-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/nebula-slim-switch-pen.webp"
+    },
+    {
+      "id": "skeletonized-titanium-bolt-action-pen",
+      "title": "Skeletonized Titanium Bolt Action Pen",
+      "date": "2025-09-24",
+      "date_approx": false,
+      "price": "$149–$169",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/skeletonized-titanium-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/skeletonized-titanium-bolt-action-pen.webp"
+    },
+    {
+      "id": "cryptex-bolt-action-pen",
+      "title": "Cryptex Bolt Action Pen",
+      "date": "2025-09-24",
+      "date_approx": false,
+      "price": "$150",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/cryptex-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/cryptex-bolt-action-pen.webp"
+    },
+    {
+      "id": "anso-pen",
+      "title": "Ansø Pen",
+      "date": "2025-10-20",
+      "date_approx": false,
+      "price": "$179–$219",
+      "line": "Ansø",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/anso-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/anso-pen.webp"
+    },
+    {
+      "id": "the-grey-nato-side-click-pen",
+      "title": "The Grey NATO Side Click Pen",
+      "date": "2025-10-21",
+      "date_approx": false,
+      "price": "$139",
+      "line": "Collaboration",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/the-grey-nato-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/the-grey-nato-side-click-pen.webp"
+    },
+    {
+      "id": "slasher-side-click-pen",
+      "title": "Slasher Side Click Pen",
+      "date": "2025-10-24",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/slasher-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/slasher-side-click-pen.webp"
+    },
+    {
+      "id": "deep-sea",
+      "title": "Deep Sea (Seasonal)",
+      "date": "2025-11-05",
+      "date_approx": false,
+      "price": "$159",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/deep-sea.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/deep-sea.webp"
+    },
+    {
+      "id": "topo-bolt-action-pen",
+      "title": "Topo Bolt Action Pen",
+      "date": "2025-12-28",
+      "date_approx": false,
+      "price": "$179",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/topo-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/topo-bolt-action-pen.webp"
+    },
+    {
+      "id": "c510-bronze-bolt-action-pen",
+      "title": "C510 Bronze Bolt Action Pen",
+      "date": "2025-12-28",
+      "date_approx": false,
+      "price": "$99",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/c510-bronze-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/c510-bronze-bolt-action-pen.webp"
+    },
+    {
+      "id": "ti2-design-x-tactile-turn-paisley-bolt-action-pen",
+      "title": "Ti2 Design x Tactile Turn Paisley Bolt Action Pen",
+      "date": "2025-12-28",
+      "date_approx": false,
+      "price": "$299",
+      "line": "Collaboration",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/ti2-design-x-tactile-turn-paisley-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/ti2-design-x-tactile-turn-paisley-bolt-action-pen.webp"
+    },
+    {
+      "id": "distressed-ano-slim-switch-pen",
+      "title": "Distressed Ano Slim Switch Pen",
+      "date": "2025-12-28",
+      "date_approx": false,
+      "price": "$179",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/distressed-ano-slim-switch-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/distressed-ano-slim-switch-pen.webp"
+    },
+    {
+      "id": "divot-switch-pen",
+      "title": "Divot Switch Pen",
+      "date": "2025-12-28",
+      "date_approx": false,
+      "price": "$199–$219",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/divot-switch-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/divot-switch-pen.webp"
+    },
+    {
+      "id": "abstract",
+      "title": "Abstract (Seasonal)",
+      "date": "2026-02-05",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/abstract.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/abstract.webp"
+    },
+    {
+      "id": "terzuola-slim-bolt-action-pen",
+      "title": "Terzuola Slim Bolt Action Pen",
+      "date": "2026-03-02",
+      "date_approx": false,
+      "price": "$249",
+      "line": "Collaboration",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/terzuola-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/terzuola-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "engraved-anso-pen",
+      "title": "Engraved Ansø Pen",
+      "date": "2026-03-27",
+      "date_approx": false,
+      "price": "$249",
+      "line": "Ansø",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/engraved-anso-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/engraved-anso-pen.webp"
+    },
+    {
+      "id": "shallows-pen",
+      "title": "Shallows Bolt Action Pen",
+      "date": "2026-03-27",
+      "date_approx": false,
+      "price": "$299",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/shallows-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/shallows-pen.webp"
+    },
+    {
+      "id": "arcade-pen",
+      "title": "Arcade Pen",
+      "date": "2026-03-27",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Limited",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/arcade-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/arcade-pen.webp"
+    },
+    {
+      "id": "orange-peel-side-click-pen",
+      "title": "Orange Peel Side Click Pen",
+      "date": "2026-03-27",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/orange-peel-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/orange-peel-side-click-pen.webp"
+    },
+    {
+      "id": "ti2-design-x-tactile-turn-celtic-bolt-action-pen",
+      "title": "Ti2 Design x Tactile Turn Celtic Bolt Action Pen",
+      "date": "2026-03-27",
+      "date_approx": false,
+      "price": "$299",
+      "line": "Collaboration",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/ti2-design-x-tactile-turn-celtic-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/ti2-design-x-tactile-turn-celtic-bolt-action-pen.webp"
+    },
+    {
+      "id": "off-grid",
+      "title": "Off Grid (Seasonal)",
+      "date": "2026-04-27",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/off-grid.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/off-grid.webp"
+    },
+    {
+      "id": "copper-slim-bolt-action-pen",
+      "title": "Copper Slim Bolt Action Pen",
+      "date": "2026-05-20",
+      "date_approx": true,
+      "price": "$119",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/copper-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/copper-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "bronze-slim-bolt-action-pen",
+      "title": "Bronze Slim Bolt Action Pen",
+      "date": "2026-05-20",
+      "date_approx": true,
+      "price": "$119",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/bronze-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/bronze-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "zirconium-slim-bolt-action-pen",
+      "title": "Zirconium Slim Bolt Action Pen",
+      "date": "2026-05-20",
+      "date_approx": true,
+      "price": "$319",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/zirconium-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/zirconium-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "clip-action-pen",
+      "title": "Clip Action Pen (Titanium)",
+      "date": "2026-05-26",
+      "date_approx": false,
+      "price": "$119–$199",
+      "line": "Clip Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/clip-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/clip-action-pen.webp"
+    },
+    {
+      "id": "camo-bolt-action-pen",
+      "title": "Camo Bolt Action Pen",
+      "date": "2026-06-28",
+      "date_approx": false,
+      "price": "$179",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/camo-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/camo-bolt-action-pen.webp"
+    },
+    {
+      "id": "camo-side-click-pen",
+      "title": "Camo Side Click Pen",
+      "date": "2026-06-28",
+      "date_approx": false,
+      "price": "$179",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/camo-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/camo-side-click-pen.webp"
+    },
+    {
+      "id": "chevron-bolt-action-pen",
+      "title": "Chevron Bolt Action Pen",
+      "date": "2026-06-28",
+      "date_approx": false,
+      "price": "$179",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/chevron-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/chevron-bolt-action-pen.webp"
+    },
+    {
+      "id": "dark-tumble-clip-action-pen",
+      "title": "Dark Tumble Clip Action Pen",
+      "date": "2026-06-28",
+      "date_approx": false,
+      "price": "$179",
+      "line": "Clip Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dark-tumble-clip-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dark-tumble-clip-action-pen.webp"
+    },
+    {
+      "id": "anodized-slim-switch-pen",
+      "title": "Anodized Slim Switch Pen",
+      "date": "2026-06-28",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/anodized-slim-switch-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/anodized-slim-switch-pen.webp"
+    },
+    {
+      "id": "sakura-anso-pen",
+      "title": "Sakura Ansø Pen",
+      "date": "2026-06-28",
+      "date_approx": false,
+      "price": "$249",
+      "line": "Ansø",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/sakura-anso-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/sakura-anso-pen.webp"
+    },
+    {
+      "id": "sakura-bolt-action-pen",
+      "title": "Sakura Bolt Action Pen",
+      "date": "2026-06-28",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/sakura-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/sakura-bolt-action-pen.webp"
+    },
+    {
+      "id": "constitution-bolt-action-pen",
+      "title": "Constitution Bolt Action Pen",
+      "date": "2026-06-28",
+      "date_approx": false,
+      "price": "$177.60",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/constitution-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/constitution-bolt-action-pen.webp"
+    },
+    {
+      "id": "fugio-bolt-action-pen",
+      "title": "Fugio Bolt Action Pen",
+      "date": "2026-06-28",
+      "date_approx": false,
+      "price": "$177.60",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/fugio-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/fugio-bolt-action-pen.webp"
+    },
+    {
+      "id": "roswell",
+      "title": "Roswell (Seasonal)",
+      "date": "2026-08-13",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/roswell.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/roswell.webp"
+    },
+    {
+      "id": "the-smoking-tire-side-click-pen",
+      "title": "The Smoking Tire Side Click Pen",
+      "date": "2026-09-24",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Collaboration",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/the-smoking-tire-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/the-smoking-tire-side-click-pen.webp"
+    },
+    {
+      "id": "rainbow-pvd-slim-switch-pen",
+      "title": "Rainbow PVD Slim Switch Pen",
+      "date": "2026-10-23",
+      "date_approx": false,
+      "price": "$179",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/rainbow-pvd-slim-switch-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/rainbow-pvd-slim-switch-pen.webp"
+    },
+    {
+      "id": "thick-tungsten-copper-bolt-action-pen",
+      "title": "Thick Tungsten Copper Bolt Action Pen",
+      "date": "2026-10-23",
+      "date_approx": false,
+      "price": "$499",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/thick-tungsten-copper-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/thick-tungsten-copper-bolt-action-pen.webp"
+    },
+    {
+      "id": "thick-executive-bolt-action-pen",
+      "title": "Thick Executive Bolt Action Pen",
+      "date": "2026-10-23",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/thick-executive-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/thick-executive-bolt-action-pen.webp"
+    },
+    {
+      "id": "exoskeleton-bolt-action-pen",
+      "title": "Exoskeleton Bolt Action Pen",
+      "date": "2026-10-23",
+      "date_approx": false,
+      "price": "$179–$899",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/exoskeleton-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/exoskeleton-bolt-action-pen.webp"
+    },
+    {
+      "id": "camo-slim-bolt-action-pen",
+      "title": "Camo Slim Bolt Action Pen",
+      "date": "2026-10-23",
+      "date_approx": false,
+      "price": "$199",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/camo-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/camo-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "ti2-design-x-tactile-turn-art-deco-bolt-action-pen",
+      "title": "Ti2 Design x Tactile Turn Art Deco Bolt Action Pen",
+      "date": "2026-10-23",
+      "date_approx": false,
+      "price": "$299",
+      "line": "Collaboration",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/ti2-design-x-tactile-turn-art-deco-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/ti2-design-x-tactile-turn-art-deco-bolt-action-pen.webp"
+    },
+    {
+      "id": "full-titanium-damascus-clip-action-pen",
+      "title": "Full Titanium Damascus Clip Action Pen",
+      "date": "2026-10-23",
+      "date_approx": false,
+      "price": "$799",
+      "line": "Clip Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-titanium-damascus-clip-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-titanium-damascus-clip-action-pen.webp"
+    },
+    {
+      "id": "roswell-slim-bolt-action-pen",
+      "title": "Roswell Slim Bolt Action Pen",
+      "date": "2026-10-26",
+      "date_approx": false,
+      "price": "$169",
+      "line": "Slim Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/roswell-slim-bolt-action-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/roswell-slim-bolt-action-pen.webp"
+    },
+    {
+      "id": "titanium-nitride-dlc-switch-pen",
+      "title": "Titanium Nitride + DLC Switch Pen",
+      "date": "2026-12-03",
+      "date_approx": false,
+      "price": "$209",
+      "line": "Switch",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/titanium-nitride-dlc-switch-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/titanium-nitride-dlc-switch-pen.webp"
+    },
+    {
+      "id": "draftsman",
+      "title": "Draftsman (Seasonal)",
+      "date": "2026-12-25",
+      "date_approx": false,
+      "price": "$159",
+      "line": "Seasonal",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/draftsman.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/draftsman.webp"
+    }
+  ]
+}
