@@ -1,0 +1,837 @@
+{
+  "maker": "grimsmo",
+  "name": "Grimsmo",
+  "count": 83,
+  "pens": [
+    {
+      "id": "saga-0047-launch",
+      "title": "Saga #0047 - Raw Tumbled Titanium with Nickel Aluminum Bronze Slider",
+      "date": "2019-05-27",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-0047-launch.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-0047-launch.webp"
+    },
+    {
+      "id": "saga-0068-blue-bronze-flakes",
+      "title": "Saga #0068 - Blue Anodized with Bronze Flakes, Nickel Aluminum Bronze Slider",
+      "date": "2019-05-29",
+      "date_approx": false,
+      "price": "$340",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-0068-blue-bronze-flakes.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-0068-blue-bronze-flakes.webp"
+    },
+    {
+      "id": "saga-0041-tumbled-raw-nab-helix",
+      "title": "Saga #0041 - Tumbled Raw Titanium, Nickel Aluminum Bronze Helix Slider",
+      "date": "2019-07-04",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-0041-tumbled-raw-nab-helix.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-0041-tumbled-raw-nab-helix.webp"
+    },
+    {
+      "id": "saga-0044-blue-anodized-crosshatch",
+      "title": "Saga #0044 - Blue Anodized Titanium, Crosshatch Slider",
+      "date": "2019-07-04",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-0044-blue-anodized-crosshatch.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-0044-blue-anodized-crosshatch.webp"
+    },
+    {
+      "id": "saga-0045-forced-patina-nab",
+      "title": "Saga #0045 - Tumbled Raw Titanium, Forced Patina Nickel Aluminum Bronze Helix Slider",
+      "date": "2019-07-04",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-0045-forced-patina-nab.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-0045-forced-patina-nab.webp"
+    },
+    {
+      "id": "saga-0061-bronzurple-pink-accents",
+      "title": "Saga #0061 - Bronzurple Anodized with Pink Accents",
+      "date": "2019-07-04",
+      "date_approx": false,
+      "price": "$340",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-0061-bronzurple-pink-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-0061-bronzurple-pink-accents.webp"
+    },
+    {
+      "id": "saga-0066-gold-anodized-early",
+      "title": "Saga #0066 - Gold Anodized Titanium, Crosshatch Slider",
+      "date": "2019-07-04",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-0066-gold-anodized-early.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-0066-gold-anodized-early.webp"
+    },
+    {
+      "id": "saga-0080-distressed-purple-early",
+      "title": "Saga #0080 - Distressed Purple Anodized with Ice Blue Accents",
+      "date": "2019-07-04",
+      "date_approx": false,
+      "price": "$340",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-0080-distressed-purple-early.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-0080-distressed-purple-early.webp"
+    },
+    {
+      "id": "saga-dlc-helix",
+      "title": "Saga - DLC Coated Titanium, Helix Slider",
+      "date": "2019-10-28",
+      "date_approx": false,
+      "price": "$380",
+      "line": "DLC / PVD",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-dlc-helix.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-dlc-helix.webp"
+    },
+    {
+      "id": "saga-dlc-crosshatch",
+      "title": "Saga - DLC Coated Titanium, Crosshatch Slider",
+      "date": "2019-10-28",
+      "date_approx": false,
+      "price": "$380",
+      "line": "DLC / PVD",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-dlc-crosshatch.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-dlc-crosshatch.webp"
+    },
+    {
+      "id": "saga-green-bronze-flakes",
+      "title": "Saga - Green Anodized with Bronze Flakes, Nickel Aluminum Bronze Helix Slider",
+      "date": "2019-10-28",
+      "date_approx": false,
+      "price": "$340",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-green-bronze-flakes.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-green-bronze-flakes.webp"
+    },
+    {
+      "id": "saga-bronze-anodized",
+      "title": "Saga - Bronze Anodized Titanium, Crosshatch Slider",
+      "date": "2019-10-28",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-bronze-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-bronze-anodized.webp"
+    },
+    {
+      "id": "saga-purple-anodized",
+      "title": "Saga - Purple Anodized Titanium, Helix Slider",
+      "date": "2019-10-28",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-purple-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-purple-anodized.webp"
+    },
+    {
+      "id": "saga-blue-anodized-helix",
+      "title": "Saga - Blue Anodized Titanium, Helix Slider",
+      "date": "2019-10-28",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-blue-anodized-helix.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-blue-anodized-helix.webp"
+    },
+    {
+      "id": "saga-silver-crosshatch",
+      "title": "Saga - Silver Titanium, Crosshatch Slider",
+      "date": "2019-10-30",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-silver-crosshatch.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-silver-crosshatch.webp"
+    },
+    {
+      "id": "saga-silver-nab-helix",
+      "title": "Saga - Silver Titanium, Nickel Aluminum Bronze Helix Slider",
+      "date": "2019-10-31",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-silver-nab-helix.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-silver-nab-helix.webp"
+    },
+    {
+      "id": "saga-ice-blue-anodized",
+      "title": "Saga - Ice Blue Anodized Titanium, Crosshatch Slider",
+      "date": "2019-10-31",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-ice-blue-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-ice-blue-anodized.webp"
+    },
+    {
+      "id": "saga-silver-helix",
+      "title": "Saga - Silver Titanium, Helix Slider",
+      "date": "2019-11-04",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-silver-helix.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-silver-helix.webp"
+    },
+    {
+      "id": "saga-logoless-tip",
+      "title": "Saga - Silver Titanium with Custom Logoless Tip",
+      "date": "2019-11-18",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-logoless-tip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-logoless-tip.webp"
+    },
+    {
+      "id": "saga-brass-tip",
+      "title": "Saga - Brass Logoless Tip, Nickel Aluminum Bronze Helix Slider",
+      "date": "2019-12-23",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-brass-tip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-brass-tip.webp"
+    },
+    {
+      "id": "saga-bronze-tip",
+      "title": "Saga - Silver Titanium with Bronze Tip, Crosshatch Slider",
+      "date": "2019-12-24",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-bronze-tip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-bronze-tip.webp"
+    },
+    {
+      "id": "saga-fuchsia-anodized",
+      "title": "Saga - Fuchsia Anodized Titanium, Helix Slider",
+      "date": "2020-01-09",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-fuchsia-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-fuchsia-anodized.webp"
+    },
+    {
+      "id": "saga-light-blue-anodized",
+      "title": "Saga - Light Blue Anodized Titanium, Helix Slider",
+      "date": "2020-02-19",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-light-blue-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-light-blue-anodized.webp"
+    },
+    {
+      "id": "saga-blue-accents",
+      "title": "Saga - Silver Titanium with Blue Accents, Logoless Tip",
+      "date": "2020-04-11",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-blue-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-blue-accents.webp"
+    },
+    {
+      "id": "saga-silver-body-blue-clip-tip",
+      "title": "Saga - Silver Body with Blue Anodized Clip and Tip",
+      "date": "2020-06-18",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-silver-body-blue-clip-tip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-silver-body-blue-clip-tip.webp"
+    },
+    {
+      "id": "saga-turquoise-anodized",
+      "title": "Saga - Turquoise Anodized Titanium, Silver Crosshatch Slider",
+      "date": "2020-07-29",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-turquoise-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-turquoise-anodized.webp"
+    },
+    {
+      "id": "saga-pink-anodized",
+      "title": "Saga - Pink Anodized Titanium, Silver Helix Slider",
+      "date": "2020-07-29",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-pink-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-pink-anodized.webp"
+    },
+    {
+      "id": "saga-green-anodized",
+      "title": "Saga - Green Anodized Titanium, Silver Crosshatch Slider",
+      "date": "2020-07-29",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-green-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-green-anodized.webp"
+    },
+    {
+      "id": "saga-tialn-pvd-2020",
+      "title": "Saga - TiAlN PVD Coated",
+      "date": "2020-09-18",
+      "date_approx": false,
+      "price": "$380",
+      "line": "DLC / PVD",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-tialn-pvd-2020.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-tialn-pvd-2020.webp"
+    },
+    {
+      "id": "saga-high-polish-stonewashed",
+      "title": "Saga - High Polish Stonewashed Titanium, Nickel Aluminum Bronze Helix Slider",
+      "date": "2020-09-21",
+      "date_approx": false,
+      "price": "$335",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-high-polish-stonewashed.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-high-polish-stonewashed.webp"
+    },
+    {
+      "id": "saga-glass-bead-blasted-nab-slider",
+      "title": "Saga - Silver Titanium, Glass Bead Blasted Forced Patina Nickel Aluminum Bronze Helix Slider",
+      "date": "2020-10-13",
+      "date_approx": false,
+      "price": "$310",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-glass-bead-blasted-nab-slider.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-glass-bead-blasted-nab-slider.webp"
+    },
+    {
+      "id": "saga-blurple-anodized",
+      "title": "Saga - Blurple Anodized Titanium, Crosshatch Slider",
+      "date": "2020-11-09",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-blurple-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-blurple-anodized.webp"
+    },
+    {
+      "id": "saga-bronze-body",
+      "title": "Saga - Bronze Body and Clip, Bronze Anodized Helix Slider",
+      "date": "2021-01-21",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Nickel Bronze",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-bronze-body.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-bronze-body.webp"
+    },
+    {
+      "id": "saga-sea-blue-slider",
+      "title": "Saga - Silver Titanium, Sea Blue Anodized Crosshatch Slider",
+      "date": "2021-02-19",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-sea-blue-slider.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-sea-blue-slider.webp"
+    },
+    {
+      "id": "saga-citrus-anodized",
+      "title": "Saga - Citrus Anodized Titanium, Blue Crosshatch Slider",
+      "date": "2021-03-11",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-citrus-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-citrus-anodized.webp"
+    },
+    {
+      "id": "saga-rose-gold-anodized",
+      "title": "Saga - Rose Gold Anodized Titanium, Helix Slider",
+      "date": "2021-03-31",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-rose-gold-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-rose-gold-anodized.webp"
+    },
+    {
+      "id": "saga-nickel-bronze-body",
+      "title": "Saga - Nickel Aluminum Bronze Body and Tip with Titanium Clip",
+      "date": "2021-04-22",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Nickel Bronze",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-nickel-bronze-body.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-nickel-bronze-body.webp"
+    },
+    {
+      "id": "saga-copper-brushed",
+      "title": "Saga - Brushed Copper Body and Tip with Titanium Clip",
+      "date": "2021-04-30",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Copper",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-copper-brushed.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-copper-brushed.webp"
+    },
+    {
+      "id": "saga-satin-titanium",
+      "title": "Saga - Hand Satin Brushed Titanium, Silver Crosshatch Slider",
+      "date": "2021-06-03",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-satin-titanium.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-satin-titanium.webp"
+    },
+    {
+      "id": "saga-nickel-bronze-tumbled",
+      "title": "Saga - Tumbled Nickel Aluminum Bronze Body, Helix Slider",
+      "date": "2021-06-03",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Nickel Bronze",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-nickel-bronze-tumbled.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-nickel-bronze-tumbled.webp"
+    },
+    {
+      "id": "saga-distressed-blue",
+      "title": "Saga - Distressed Blue Anodized Titanium",
+      "date": "2021-06-22",
+      "date_approx": false,
+      "price": "$335",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-distressed-blue.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-distressed-blue.webp"
+    },
+    {
+      "id": "saga-plum-anodized",
+      "title": "Saga - Plum Anodized Titanium, Helix Slider",
+      "date": "2021-10-08",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-plum-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-plum-anodized.webp"
+    },
+    {
+      "id": "saga-nickel-bronze-satin",
+      "title": "Saga - Hand Brushed Satin Nickel Aluminum Bronze Body and Tip",
+      "date": "2021-11-17",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Nickel Bronze",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-nickel-bronze-satin.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-nickel-bronze-satin.webp"
+    },
+    {
+      "id": "saga-silver-blue-anodized-clip",
+      "title": "Saga - Silver Body and Tip with Blue Anodized Clip",
+      "date": "2021-11-17",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-silver-blue-anodized-clip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-silver-blue-anodized-clip.webp"
+    },
+    {
+      "id": "saga-timascus-slider",
+      "title": "Saga - Silver Titanium, Timascus Helix Slider",
+      "date": "2021-12-07",
+      "date_approx": false,
+      "price": "$400",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-timascus-slider.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-timascus-slider.webp"
+    },
+    {
+      "id": "saga-teal-slider",
+      "title": "Saga - Silver Titanium, Teal Anodized Helix Slider",
+      "date": "2022-02-22",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-teal-slider.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-teal-slider.webp"
+    },
+    {
+      "id": "saga-rambo-nickel-bronze",
+      "title": "Saga - Rambo Tumbled Nickel Aluminum Bronze Body and Tip",
+      "date": "2022-03-04",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Nickel Bronze",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-rambo-nickel-bronze.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-rambo-nickel-bronze.webp"
+    },
+    {
+      "id": "saga-violet-anodized",
+      "title": "Saga - Violet Anodized Titanium, Crosshatch Slider",
+      "date": "2022-04-08",
+      "date_approx": false,
+      "price": "$325",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-violet-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-violet-anodized.webp"
+    },
+    {
+      "id": "saga-bronze-to-blue-fade",
+      "title": "Saga - Bronze to Blue Fade Anodized Titanium",
+      "date": "2022-07-29",
+      "date_approx": false,
+      "price": "$340",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-bronze-to-blue-fade.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-bronze-to-blue-fade.webp"
+    },
+    {
+      "id": "saga-badge-7815-memorial",
+      "title": "Saga Badge #7815 - Memorial Edition, Blue Accents Anodized",
+      "date": "2022-09-20",
+      "date_approx": false,
+      "price": "$325",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-badge-7815-memorial.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-badge-7815-memorial.webp"
+    },
+    {
+      "id": "saga-raw-tumbled",
+      "title": "Saga - Raw Tumbled Titanium, Fuchsia Helix Slider",
+      "date": "2022-10-26",
+      "date_approx": false,
+      "price": "$300",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-raw-tumbled.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-raw-tumbled.webp"
+    },
+    {
+      "id": "saga-two-tone-satin-experimental",
+      "title": "Saga - Experimental Two-Tone Satin Blue and Fuchsia Anodized",
+      "date": "2022-11-23",
+      "date_approx": false,
+      "price": "$340",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-two-tone-satin-experimental.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-two-tone-satin-experimental.webp"
+    },
+    {
+      "id": "saga-stonewashed",
+      "title": "Saga - Stonewashed Titanium, Raw Helix Slider",
+      "date": "2023-03-14",
+      "date_approx": false,
+      "price": "$330",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-stonewashed.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-stonewashed.webp"
+    },
+    {
+      "id": "saga-saint-patricks-green",
+      "title": "Saga - Saint Patrick's Day Green Anodized, Nickel Aluminum Bronze Helix Slider",
+      "date": "2023-03-17",
+      "date_approx": false,
+      "price": "$355",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-saint-patricks-green.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-saint-patricks-green.webp"
+    },
+    {
+      "id": "saga-copper-stonewashed",
+      "title": "Saga - Stonewashed Copper Body and Tip, Raw Helix Slider",
+      "date": "2023-04-25",
+      "date_approx": false,
+      "price": "$355",
+      "line": "Copper",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-copper-stonewashed.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-copper-stonewashed.webp"
+    },
+    {
+      "id": "saga-light-blue-to-citrus-fade",
+      "title": "Saga - Light Blue to Citrus Fade Anodized Titanium",
+      "date": "2023-05-03",
+      "date_approx": false,
+      "price": "$380",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-light-blue-to-citrus-fade.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-light-blue-to-citrus-fade.webp"
+    },
+    {
+      "id": "saga-harlequin-stonewashed",
+      "title": "Saga - Harlequin Stonewashed Body with Blue Anodized Clip and Tip",
+      "date": "2023-08-15",
+      "date_approx": false,
+      "price": "$355",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-harlequin-stonewashed.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-harlequin-stonewashed.webp"
+    },
+    {
+      "id": "saga-full-tialn",
+      "title": "Saga - Full Titanium Aluminum Nitride Coating, Crosshatch Slider",
+      "date": "2023-10-19",
+      "date_approx": false,
+      "price": "$390",
+      "line": "DLC / PVD",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-full-tialn.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-full-tialn.webp"
+    },
+    {
+      "id": "saga-dimpled-grip",
+      "title": "Saga - Light Blue Anodized with Dimpled Grip Tip",
+      "date": "2023-12-28",
+      "date_approx": false,
+      "price": "$355",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-dimpled-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-dimpled-grip.webp"
+    },
+    {
+      "id": "saga-caramel-pvd",
+      "title": "Saga - Caramel PVD Coated Titanium, Crosshatch Slider",
+      "date": "2024-03-01",
+      "date_approx": false,
+      "price": "$390",
+      "line": "DLC / PVD",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-caramel-pvd.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-caramel-pvd.webp"
+    },
+    {
+      "id": "saga-mini-combo-kit",
+      "title": "Saga Mini Combo Kit - Plum with Bronze Flakes Anodized, Bronze Helix Slider",
+      "date": "2024-04-19",
+      "date_approx": false,
+      "price": "$415",
+      "line": "Mini Saga",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-mini-combo-kit.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-mini-combo-kit.webp"
+    },
+    {
+      "id": "saga-buyers-choice-stonewashed",
+      "title": "Saga - Buyer's Choice Stonewashed Titanium, Raw Crosshatch Slider",
+      "date": "2024-05-16",
+      "date_approx": false,
+      "price": "$330",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-buyers-choice-stonewashed.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-buyers-choice-stonewashed.webp"
+    },
+    {
+      "id": "saga-1000-blade-show-timascus",
+      "title": "Saga #1000 - Blade Show 2024 DLC with Timascus Clip and Smooth Slider",
+      "date": "2024-06-13",
+      "date_approx": false,
+      "price": "$730",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-1000-blade-show-timascus.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-1000-blade-show-timascus.webp"
+    },
+    {
+      "id": "saga-2000-blade-show-timascus",
+      "title": "Saga #2000 - Blade Show 2024 Caramel PVD with Timascus Clip and Smooth Slider",
+      "date": "2024-06-13",
+      "date_approx": false,
+      "price": "$710",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-2000-blade-show-timascus.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-2000-blade-show-timascus.webp"
+    },
+    {
+      "id": "saga-blade-show-2024",
+      "title": "Saga - Blade Show 2024 Stonewashed Titanium, Raw Helix Slider",
+      "date": "2024-06-13",
+      "date_approx": false,
+      "price": "$330",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-blade-show-2024.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-blade-show-2024.webp"
+    },
+    {
+      "id": "saga-stonewashed-bronze-slider",
+      "title": "Saga - Stonewashed Titanium, Bronze Helix Slider",
+      "date": "2024-07-08",
+      "date_approx": false,
+      "price": "$330",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-stonewashed-bronze-slider.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-stonewashed-bronze-slider.webp"
+    },
+    {
+      "id": "saga-boo-2024-orange-cerakote",
+      "title": "Boo Saga 2024 - Orange Cerakote Body with DLC Tip and Clip",
+      "date": "2024-10-26",
+      "date_approx": false,
+      "price": "$405",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-boo-2024-orange-cerakote.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-boo-2024-orange-cerakote.webp"
+    },
+    {
+      "id": "saga-full-dlc",
+      "title": "Saga - DLC Coated Titanium Body, Crosshatch Slider, Button and Sleeve",
+      "date": "2024-11-08",
+      "date_approx": false,
+      "price": "$420",
+      "line": "DLC / PVD",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-full-dlc.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-full-dlc.webp"
+    },
+    {
+      "id": "saga-stonewashed-blue-accents",
+      "title": "Saga - Stonewashed with Blue Accents Anodized Titanium",
+      "date": "2024-11-11",
+      "date_approx": false,
+      "price": "$355",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-stonewashed-blue-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-stonewashed-blue-accents.webp"
+    },
+    {
+      "id": "saga-maple-leaf-button",
+      "title": "Saga - Stonewashed Titanium with Maple Leaf Button Engraving",
+      "date": "2024-12-11",
+      "date_approx": false,
+      "price": "$330",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-maple-leaf-button.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-maple-leaf-button.webp"
+    },
+    {
+      "id": "saga-satin-titanium-stonewashed-clip",
+      "title": "Saga - Hand Brushed Satin Titanium with Stonewashed Clip",
+      "date": "2025-01-20",
+      "date_approx": false,
+      "price": "$330",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-satin-titanium-stonewashed-clip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-satin-titanium-stonewashed-clip.webp"
+    },
+    {
+      "id": "lucky-saga-green-dlc",
+      "title": "Lucky Saga - Green Anodized Body with DLC Tip and Clip",
+      "date": "2025-03-18",
+      "date_approx": false,
+      "price": "$410",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/lucky-saga-green-dlc.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/lucky-saga-green-dlc.webp"
+    },
+    {
+      "id": "saga-toronto-knife-show-2025",
+      "title": "Saga - Toronto Knife Show 2025 Bronze to Purple Fade, Maple Leaf Button",
+      "date": "2025-04-29",
+      "date_approx": false,
+      "price": "$390",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-toronto-knife-show-2025.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-toronto-knife-show-2025.webp"
+    },
+    {
+      "id": "saga-blasted-black",
+      "title": "Saga - Blasted Black Anodized Titanium, Pink Helix Slider",
+      "date": "2025-08-06",
+      "date_approx": false,
+      "price": "$390",
+      "line": "Titanium",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-blasted-black.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-blasted-black.webp"
+    },
+    {
+      "id": "boo-saga-spider-2025",
+      "title": "Spider Boo Saga 2025 - Distressed Blasted Black, Spider Boo Slider",
+      "date": "2025-10-31",
+      "date_approx": false,
+      "price": "$450",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/boo-saga-spider-2025.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/boo-saga-spider-2025.webp"
+    },
+    {
+      "id": "saga-gentlemans-expo-2026",
+      "title": "Saga - 2026 Gentleman's Expo Blurple Anodized, Bronze Crosshatch Slider",
+      "date": "2026-03-16",
+      "date_approx": false,
+      "price": "$355",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-gentlemans-expo-2026.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-gentlemans-expo-2026.webp"
+    },
+    {
+      "id": "saga-toronto-knife-show-2026",
+      "title": "Saga - Toronto Knife Show 2026 Satin Titanium, Maple Leaf Button",
+      "date": "2026-04-16",
+      "date_approx": false,
+      "price": "$330",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-toronto-knife-show-2026.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-toronto-knife-show-2026.webp"
+    },
+    {
+      "id": "saga-blade-show-2026-bronze",
+      "title": "Saga - Blade Show 2026 Satin Bronze Body with DLC Tip and Clip",
+      "date": "2026-05-29",
+      "date_approx": false,
+      "price": "$410",
+      "line": "Nickel Bronze",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/saga-blade-show-2026-bronze.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-blade-show-2026-bronze.webp"
+    },
+    {
+      "id": "mini-saga-raw-to-plum-fade",
+      "title": "Mini Saga - Stonewashed Raw to Plum Fade, Plum Helix Slider",
+      "date": "2026-08-27",
+      "date_approx": false,
+      "price": "$345",
+      "line": "Mini Saga",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/mini-saga-raw-to-plum-fade.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/mini-saga-raw-to-plum-fade.webp"
+    },
+    {
+      "id": "mini-saga-stonewashed",
+      "title": "Mini Saga - Stonewashed Titanium, Raw Crosshatch Slider",
+      "date": "2026-08-27",
+      "date_approx": false,
+      "price": "$295",
+      "line": "Mini Saga",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/mini-saga-stonewashed.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/mini-saga-stonewashed.webp"
+    },
+    {
+      "id": "boo-saga-2026-bronze-carousel",
+      "title": "Boo Saga 2026 - Satin Bronze Body, Bronze Boo Carousel Slider",
+      "date": "2026-10-25",
+      "date_approx": false,
+      "price": "$415",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/boo-saga-2026-bronze-carousel.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/boo-saga-2026-bronze-carousel.webp"
+    },
+    {
+      "id": "boo-saga-2026-dlc-carousel",
+      "title": "Boo Saga 2026 - DLC Coated, DLC Boo Carousel Slider",
+      "date": "2026-10-25",
+      "date_approx": false,
+      "price": "$420",
+      "line": "DLC / Special",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/boo-saga-2026-dlc-carousel.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/boo-saga-2026-dlc-carousel.webp"
+    },
+    {
+      "id": "boo-saga-mini-kit-2026",
+      "title": "Boo Saga Mini Kit 2026 - Satin Bronze Body, Bronze Boo Carousel Slider",
+      "date": "2026-10-25",
+      "date_approx": false,
+      "price": "$450",
+      "line": "Mini Saga",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/full/boo-saga-mini-kit-2026.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/boo-saga-mini-kit-2026.webp"
+    }
+  ]
+}
