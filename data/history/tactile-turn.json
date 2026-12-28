@@ -1,7 +1,7 @@
 {
   "maker": "tactile-turn",
   "name": "Tactile Turn",
-  "count": 195,
+  "count": 230,
   "pens": [
     {
       "id": "eimim-pen",
@@ -42,6 +42,106 @@
       "line": "EiMIM (Early)",
       "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/tactile-turn-z-pen.webp",
       "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/tactile-turn-z-pen.webp"
+    },
+    {
+      "id": "aluminum-mover-pen",
+      "title": "Anodized Aluminum Mover Pen",
+      "date": "2014-01-13",
+      "date_approx": false,
+      "price": "$45",
+      "line": "Mover",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/aluminum-mover-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/aluminum-mover-pen.webp"
+    },
+    {
+      "id": "aluminum-shaker-pen",
+      "title": "Anodized Aluminum Shaker Pen",
+      "date": "2014-01-13",
+      "date_approx": false,
+      "price": "$45",
+      "line": "Shaker",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/aluminum-shaker-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/aluminum-shaker-pen.webp"
+    },
+    {
+      "id": "brass-mover-pen",
+      "title": "Brass Mover Pen",
+      "date": "2014-07-22",
+      "date_approx": false,
+      "price": "$55",
+      "line": "Mover",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/brass-mover-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/brass-mover-pen.webp"
+    },
+    {
+      "id": "brass-shaker-pen",
+      "title": "Brass Shaker Pen",
+      "date": "2014-07-22",
+      "date_approx": false,
+      "price": "$55",
+      "line": "Shaker",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/brass-shaker-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/brass-shaker-pen.webp"
+    },
+    {
+      "id": "bronze-mover-pen",
+      "title": "Bronze Mover Pen",
+      "date": "2014-07-22",
+      "date_approx": false,
+      "price": "$90",
+      "line": "Mover",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/bronze-mover-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/bronze-mover-pen.webp"
+    },
+    {
+      "id": "bronze-shaker-pen",
+      "title": "Bronze Shaker Pen",
+      "date": "2014-07-22",
+      "date_approx": false,
+      "price": "$90",
+      "line": "Shaker",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/bronze-shaker-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/bronze-shaker-pen.webp"
+    },
+    {
+      "id": "copper-mover-pen",
+      "title": "Copper Mover Pen",
+      "date": "2014-07-22",
+      "date_approx": false,
+      "price": "$75",
+      "line": "Mover",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/copper-mover-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/copper-mover-pen.webp"
+    },
+    {
+      "id": "copper-shaker-pen",
+      "title": "Copper Shaker Pen",
+      "date": "2014-07-22",
+      "date_approx": false,
+      "price": "$75",
+      "line": "Shaker",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/copper-shaker-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/copper-shaker-pen.webp"
+    },
+    {
+      "id": "titanium-mover-pen",
+      "title": "Titanium Mover Pen",
+      "date": "2014-07-22",
+      "date_approx": false,
+      "price": "$100",
+      "line": "Mover",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/titanium-mover-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/titanium-mover-pen.webp"
+    },
+    {
+      "id": "titanium-shaker-pen",
+      "title": "Titanium Shaker Pen",
+      "date": "2014-07-22",
+      "date_approx": false,
+      "price": "$100",
+      "line": "Shaker",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/titanium-shaker-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/titanium-shaker-pen.webp"
     },
     {
       "id": "gist-polycarbonate-fountain-pen",
@@ -92,6 +192,246 @@
       "line": "Gist",
       "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-titanium-fountain-pen.webp",
       "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-titanium-fountain-pen.webp"
+    },
+    {
+      "id": "gist-zirconium-fountain-pen",
+      "title": "Gist Fountain Pen (Zirconium)",
+      "date": "2016-06-10",
+      "date_approx": true,
+      "price": "$349",
+      "line": "Gist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/gist-zirconium-fountain-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/gist-zirconium-fountain-pen.webp"
+    },
+    {
+      "id": "brass-glider-pen",
+      "title": "Brass Glider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$49",
+      "line": "Glider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/brass-glider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/brass-glider-pen.webp"
+    },
+    {
+      "id": "brass-slider-pen",
+      "title": "Brass Slider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$49",
+      "line": "Slider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/brass-slider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/brass-slider-pen.webp"
+    },
+    {
+      "id": "copper-glider-pen",
+      "title": "Copper Glider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$59",
+      "line": "Glider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/copper-glider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/copper-glider-pen.webp"
+    },
+    {
+      "id": "copper-slider-pen",
+      "title": "Copper Slider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$59",
+      "line": "Slider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/copper-slider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/copper-slider-pen.webp"
+    },
+    {
+      "id": "damascus-steel-glider-pen",
+      "title": "Damascus Steel Glider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$239",
+      "line": "Glider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/damascus-steel-glider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/damascus-steel-glider-pen.webp"
+    },
+    {
+      "id": "damascus-steel-slider-pen",
+      "title": "Damascus Steel Slider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$239",
+      "line": "Slider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/damascus-steel-slider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/damascus-steel-slider-pen.webp"
+    },
+    {
+      "id": "dlc-coated-titanium-glider-pen",
+      "title": "DLC Coated Titanium Glider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$109",
+      "line": "Glider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dlc-coated-titanium-glider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dlc-coated-titanium-glider-pen.webp"
+    },
+    {
+      "id": "dlc-coated-titanium-slider-pen",
+      "title": "DLC Coated Titanium Slider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$109",
+      "line": "Slider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/dlc-coated-titanium-slider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/dlc-coated-titanium-slider-pen.webp"
+    },
+    {
+      "id": "stainless-steel-glider-pen",
+      "title": "Stainless Steel Glider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$49",
+      "line": "Glider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/stainless-steel-glider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/stainless-steel-glider-pen.webp"
+    },
+    {
+      "id": "stainless-steel-slider-pen",
+      "title": "Stainless Steel Slider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$49",
+      "line": "Slider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/stainless-steel-slider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/stainless-steel-slider-pen.webp"
+    },
+    {
+      "id": "titanium-glider-pen",
+      "title": "Titanium Glider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$69",
+      "line": "Glider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/titanium-glider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/titanium-glider-pen.webp"
+    },
+    {
+      "id": "titanium-slider-pen",
+      "title": "Titanium Slider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$69",
+      "line": "Slider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/titanium-slider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/titanium-slider-pen.webp"
+    },
+    {
+      "id": "zirconium-glider-pen",
+      "title": "Zirconium Glider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$159",
+      "line": "Glider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/zirconium-glider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/zirconium-glider-pen.webp"
+    },
+    {
+      "id": "zirconium-slider-pen",
+      "title": "Zirconium Slider Pen",
+      "date": "2016-09-12",
+      "date_approx": false,
+      "price": "$159",
+      "line": "Slider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/zirconium-slider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/zirconium-slider-pen.webp"
+    },
+    {
+      "id": "stainless-steel-mover-pen",
+      "title": "Stainless Steel Mover Pen",
+      "date": "2017-10-31",
+      "date_approx": false,
+      "price": "$59",
+      "line": "Mover",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/stainless-steel-mover-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/stainless-steel-mover-pen.webp"
+    },
+    {
+      "id": "stainless-steel-shaker-pen",
+      "title": "Stainless Steel Shaker Pen",
+      "date": "2017-10-31",
+      "date_approx": false,
+      "price": "$59",
+      "line": "Shaker",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/stainless-steel-shaker-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/stainless-steel-shaker-pen.webp"
+    },
+    {
+      "id": "anodized-aluminum-glider-pen",
+      "title": "Anodized Aluminum Glider Pen",
+      "date": "2018-06-11",
+      "date_approx": false,
+      "price": "$40",
+      "line": "Glider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/anodized-aluminum-glider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/anodized-aluminum-glider-pen.webp"
+    },
+    {
+      "id": "anodized-aluminum-slider-pen",
+      "title": "Anodized Aluminum Slider Pen",
+      "date": "2018-06-11",
+      "date_approx": false,
+      "price": "$40",
+      "line": "Slider",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/anodized-aluminum-slider-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/anodized-aluminum-slider-pen.webp"
+    },
+    {
+      "id": "aluminum-pencil-ks",
+      "title": "Anodized Aluminum Pencil",
+      "date": "2018-08-16",
+      "date_approx": false,
+      "price": "$49",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/aluminum-pencil-ks.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/aluminum-pencil-ks.webp"
+    },
+    {
+      "id": "brass-pencil",
+      "title": "Brass Pencil",
+      "date": "2018-08-16",
+      "date_approx": false,
+      "price": "$49",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/brass-pencil.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/brass-pencil.webp"
+    },
+    {
+      "id": "copper-pencil",
+      "title": "Copper Pencil",
+      "date": "2018-08-16",
+      "date_approx": false,
+      "price": "$59",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/copper-pencil.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/copper-pencil.webp"
+    },
+    {
+      "id": "stainless-steel-pencil",
+      "title": "Stainless Steel Pencil",
+      "date": "2018-08-16",
+      "date_approx": false,
+      "price": "$59",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/stainless-steel-pencil.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/stainless-steel-pencil.webp"
+    },
+    {
+      "id": "titanium-pencil",
+      "title": "Titanium Pencil",
+      "date": "2018-08-16",
+      "date_approx": false,
+      "price": "$59",
+      "line": "Pencil",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/titanium-pencil.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/titanium-pencil.webp"
     },
     {
       "id": "gist-black-fountain-pen",
@@ -762,6 +1102,16 @@
       "line": "Bolt Action",
       "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/full-superconductor-bolt-action-pens.webp",
       "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/full-superconductor-bolt-action-pens.webp"
+    },
+    {
+      "id": "stonewashed-titanium-side-click-pen",
+      "title": "Stonewashed Titanium Side Click Pen",
+      "date": "2022-10-24",
+      "date_approx": false,
+      "price": "$99",
+      "line": "Side Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/full/stonewashed-titanium-side-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/tactile-turn/thumb/stonewashed-titanium-side-click-pen.webp"
     },
     {
       "id": "nexus",
