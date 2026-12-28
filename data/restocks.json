@@ -3693,7 +3693,7 @@
           },
           "product": "Machine Era Pen | Original Brass",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-solid-brass",
-          "qty": 36,
+          "qty": 35,
           "qty_variants": 1
         },
         {
@@ -15074,7 +15074,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-28T20:33:15.670Z",
+      "changed_at": "2026-12-28T20:48:38.754Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15961,7 +15961,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-28T20:33:15.670Z",
+      "changed_at": "2026-12-28T20:48:38.754Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16716,7 +16716,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-28T20:33:15.670Z",
+      "changed_at": "2026-12-28T20:48:38.754Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17666,7 +17666,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-28T20:33:15.670Z",
+      "changed_at": "2026-12-28T20:48:38.754Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20691,7 +20691,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-28T20:33:15.670Z",
+      "changed_at": "2026-12-28T20:48:38.754Z",
       "in_stock": 142,
       "total": 176,
       "items": [
@@ -23302,7 +23302,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-28T20:33:15.670Z",
+      "changed_at": "2026-12-28T20:48:38.754Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24518,7 +24518,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-28T20:33:15.670Z",
+      "changed_at": "2026-12-28T20:48:38.754Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25517,7 +25517,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-28T20:33:15.670Z",
+      "changed_at": "2026-12-28T20:48:38.754Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -36670,36 +36670,6 @@
       "product": "Mini Tibolt AFK w/ Engraved Top TiNyBolt",
       "in_stock_since": "2026-12-14T20:31:31.166Z",
       "sold_out_in_ms": 1802038
-    },
-    {
-      "id": "soldout-karas-pen-co-48632612651108-20261214T204524",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Petrified Vertex Special Release",
-      "product_url": "https://karaskustoms.com/products/petrified-vertex-special-release",
-      "detected_at": "2026-12-14T20:45:24.955Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Petrified Vertex Special Release"
-    },
-    {
-      "id": "soldout-karas-pen-co-68016702816356-20261214T204524",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Creme Caramel Vertex Fountain Pen Day Special Release",
-      "product_url": "https://karaskustoms.com/products/creme-caramel-vertex-fountain-pen-day-special-release",
-      "detected_at": "2026-12-14T20:45:24.955Z",
-      "price": {
-        "amount": 160,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Creme Caramel Vertex Fountain Pen Day Special Release"
     }
   ]
 }
