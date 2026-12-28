@@ -1,8 +1,9 @@
 /* Model History: a maker's past pens as a timeline (hero swiper + thumbnail strip + optional grid).
  *
  * Any maker page with <section data-maker-history="<slug>"> loads /data/history/<slug>.json
- * ({ pens: [{ id, title, date, date_approx, price, line, img, thumb }] }) after the page has loaded,
- * so the first paint is not affected. tools/build-maker-pages.mjs adds that section whenever the file exists.
+ * ({ name, pens: [{ id, title, date, date_approx, price, line, img, thumb, photoCredit?, photoCreditUrl? }] }) after the page has loaded,
+ * so the first paint is not affected. photoCredit names a third-party photo source (review blog, YouTube,
+ * Reddit); maker photos have none and are covered by the footer line. tools/build-maker-pages.mjs adds that section whenever the file exists.
  */
 (function () {
   'use strict';
@@ -35,12 +36,21 @@
         var pens = (Array.isArray(data) ? data : (data && data.pens) || []).filter(function (p) {
           return p && p.id && p.title && p.img;
         });
-        if (pens.length) render(section, pens);
+        if (pens.length) render(section, pens, (data && !Array.isArray(data) && data.name) || '');
       })
       .catch(function () { /* no history: leave the section hidden */ });
   }
 
-  function render(section, all) {
+  function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
+
+  // 'Photo: <a>Source</a>' (or plain text when no URL), empty when the pen has no third-party credit.
+  function creditHtml(p, link) {
+    if (!p.photoCredit) return '';
+    var url = link ? safeUrl(p.photoCreditUrl) : '';
+    return 'Photo: ' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.photoCredit) + '</a>' : esc(p.photoCredit));
+  }
+
+  function render(section, all, makerName) {
     var state = { line: 'All', sort: 'oldest', index: 0, grid: false, gridBuilt: false, q: '' };
     // Search text per pen: title, line, date (ISO, year and written-out month) and price, lowercased.
     all.forEach(function (p) {
@@ -82,13 +92,15 @@
             '<span class="mh-meta"><span data-mh-date></span><span class="mh-dot" aria-hidden="true">&middot;</span><span class="mh-price" data-mh-price></span>' +
             '<span class="mh-line" data-mh-linetag></span></span>' +
             '<span class="mh-pos" data-mh-pos aria-live="polite"></span>' +
+            '<span class="mh-credit" data-mh-credit hidden></span>' +
           '</figcaption>' +
         '</figure>' +
         '<button type="button" class="mh-arrow mh-next" data-mh-step="1" aria-label="Next pen">&#8250;</button>' +
       '</div>' +
       '<div class="mh-strip" data-mh-strip role="listbox" aria-label="All pens in this view"></div>' +
       '<div class="mh-grid" id="mh-grid" data-mh-grid hidden></div>' +
-      '<p class="mh-empty" data-mh-empty hidden>No pens match your search.</p>';
+      '<p class="mh-empty" data-mh-empty hidden>No pens match your search.</p>' +
+      (makerName ? '<p class="mh-footnote">Official product photos by ' + esc(makerName) + ' unless credited otherwise.</p>' : '');
 
     var $ = function (sel) { return section.querySelector(sel); };
     var hero = $('[data-mh-hero]'), img = $('[data-mh-img]'), strip = $('[data-mh-strip]'), grid = $('[data-mh-grid]');
@@ -122,7 +134,8 @@
         return '<button type="button" class="mh-card" data-mh-i="' + i + '">' +
           '<img src="' + esc(p.thumb || p.img) + '" alt="" loading="lazy" decoding="async">' +
           '<span class="mh-card-title">' + esc(p.title) + '</span>' +
-          '<span class="mh-card-meta">' + esc(fmtDate(p)) + (p.price ? ' &middot; ' + esc(p.price) : '') + '</span></button>';
+          '<span class="mh-card-meta">' + esc(fmtDate(p)) + (p.price ? ' &middot; ' + esc(p.price) : '') + '</span>' +
+          (p.photoCredit ? '<span class="mh-card-credit">' + creditHtml(p, false) + '</span>' : '') + '</button>';
       }).join('');
       state.gridBuilt = true;
     }
@@ -148,6 +161,9 @@
       $('[data-mh-price]').textContent = p.price || '';
       $('[data-mh-linetag]').textContent = p.line || '';
       $('[data-mh-pos]').textContent = (state.index + 1) + ' / ' + view.length;
+      var creditEl = $('[data-mh-credit]');
+      creditEl.innerHTML = creditHtml(p, true);
+      creditEl.hidden = !p.photoCredit;
       $('[data-mh-step="-1"]').disabled = state.index === 0;
       $('[data-mh-step="1"]').disabled = state.index === view.length - 1;
       var thumbs = strip.children;
