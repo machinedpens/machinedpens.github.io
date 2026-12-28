@@ -17253,6 +17253,20 @@
     "amount": 99,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-karas-pen-co-67679286689892-20261228T000058",
+   "type": "sold_out",
+   "maker_slug": "karas-pen-co",
+   "watch_id": "karas-pen-co",
+   "product_name": "Blue Bolt Pen – Smooth - Blue / Monteverde P42BK Fine Gel - Black",
+   "product": "Blue Bolt Pen",
+   "product_url": "https://karaskustoms.com/products/blue-bolt-pen",
+   "detected_at": "2026-12-28T00:00:58.164Z",
+   "price": {
+    "amount": 70,
+    "currency": "USD"
+   }
   }
  ]
 }
