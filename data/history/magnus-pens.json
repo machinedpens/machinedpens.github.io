@@ -1,7 +1,7 @@
 {
   "maker": "magnus-pens",
   "name": "Magnus Pens",
-  "count": 92,
+  "count": 99,
   "pens": [
     {
       "id": "the-one-stealth-matte",
@@ -44,6 +44,26 @@
       "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/the-one-click.webp"
     },
     {
+      "id": "titanium-twist-pen",
+      "title": "Titanium \"Twist\" Pen (Canceled Kickstarter)",
+      "date": "2019-02-19",
+      "date_approx": false,
+      "price": "$149",
+      "line": "Twist",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/titanium-twist-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/titanium-twist-pen.webp"
+    },
+    {
+      "id": "tin-click-pen-hangkey",
+      "title": "TiN Click Pen + HangKey",
+      "date": "2019-02-22",
+      "date_approx": false,
+      "price": "$299",
+      "line": "The One Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/tin-click-pen-hangkey.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/tin-click-pen-hangkey.webp"
+    },
+    {
       "id": "bolty-titanium-bolt-action-pen",
       "title": "Bolty™ Titanium Bolt-Action Pen",
       "date": "2019-11-20",
@@ -64,6 +84,16 @@
       "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/the-one-v2-parker.webp"
     },
     {
+      "id": "pocketpen-mini-edc",
+      "title": "PocketPen™ - Mini EDC Titanium Pen",
+      "date": "2020-11-02",
+      "date_approx": false,
+      "price": "$149",
+      "line": "PocketPen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/pocketpen-mini-edc.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/pocketpen-mini-edc.webp"
+    },
+    {
       "id": "clickshift-titanium-pen",
       "title": "ClickShift™ Titanium Pen",
       "date": "2020-11-25",
@@ -72,6 +102,46 @@
       "line": "ClickShift",
       "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-titanium-pen.webp",
       "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-titanium-pen.webp"
+    },
+    {
+      "id": "founty-full-tidam",
+      "title": "Founty™ - Titanium Fountain Pen (FULL Ti.Dam.)",
+      "date": "2021-02-11",
+      "date_approx": false,
+      "price": "$895",
+      "line": "Founty",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/founty-full-tidam.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/founty-full-tidam.webp"
+    },
+    {
+      "id": "founty-standard-grade-5",
+      "title": "Founty™ - Titanium Fountain Pen (Standard Grade 5 Titanium)",
+      "date": "2021-02-11",
+      "date_approx": false,
+      "price": "$295",
+      "line": "Founty",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/founty-standard-grade-5.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/founty-standard-grade-5.webp"
+    },
+    {
+      "id": "founty-standards-titanium-ends",
+      "title": "Founty™ - Titanium Fountain Pen (Standards Titanium Ends)",
+      "date": "2021-02-11",
+      "date_approx": false,
+      "price": "$795",
+      "line": "Founty",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/founty-standards-titanium-ends.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/founty-standards-titanium-ends.webp"
+    },
+    {
+      "id": "founty-tidam-ends-and-tip",
+      "title": "Founty™ - Titanium Fountain Pen (Ti.Dam. Ends and Tip)",
+      "date": "2021-02-11",
+      "date_approx": false,
+      "price": "$495",
+      "line": "Founty",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/founty-tidam-ends-and-tip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/founty-tidam-ends-and-tip.webp"
     },
     {
       "id": "clickshift-double-helix-stonewash",
@@ -124,6 +194,16 @@
       "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-flow.webp"
     },
     {
+      "id": "clickshift-skelly",
+      "title": "ClickShift \"Skelly\"",
+      "date": "2025-08-19",
+      "date_approx": false,
+      "price": "$247",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-skelly.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-skelly.webp"
+    },
+    {
       "id": "clickshift-skelly-twist",
       "title": "ClickShift \"Skelly Twist\"",
       "date": "2025-08-19",
@@ -142,16 +222,6 @@
       "line": "ClickShift",
       "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-skelly-twist-stonewash.webp",
       "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-skelly-twist-stonewash.webp"
-    },
-    {
-      "id": "clickshift-skelly",
-      "title": "ClickShift \"Skelly\"",
-      "date": "2025-08-19",
-      "date_approx": false,
-      "price": "$247",
-      "line": "ClickShift",
-      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-skelly.webp",
-      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-skelly.webp"
     },
     {
       "id": "clickshift-double-helix",
@@ -524,16 +594,6 @@
       "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/bolty-box.webp"
     },
     {
-      "id": "clickshift-silencer",
-      "title": "ClickShift \"Silencer\"",
-      "date": "2026-08-10",
-      "date_approx": false,
-      "price": "$347",
-      "line": "ClickShift",
-      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-silencer.webp",
-      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-silencer.webp"
-    },
-    {
       "id": "clickshift-grip-geo",
       "title": "ClickShift Grip \"Geo\"",
       "date": "2026-08-10",
@@ -562,6 +622,16 @@
       "line": "ClickShift Grip",
       "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-grip-ring.webp",
       "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-grip-ring.webp"
+    },
+    {
+      "id": "clickshift-silencer",
+      "title": "ClickShift \"Silencer\"",
+      "date": "2026-08-10",
+      "date_approx": false,
+      "price": "$347",
+      "line": "ClickShift",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/full/clickshift-silencer.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/clickshift-silencer.webp"
     },
     {
       "id": "clickshift-skelly-dragon",
