@@ -270,7 +270,8 @@
       "exclude": [
         "titanium pens"
       ],
-      "qty_source": "magnus-enterprise"
+      "qty_source": "magnus-enterprise",
+      "supplemental_pages": true
     },
     {
       "id": "everyday-karas",

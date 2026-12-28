@@ -720,7 +720,253 @@ export async function fetchMagentoCategoryItems(watch) {
   return items;
 }
 
+
+// --- Supplemental custom drop pages (opt-in via watch.supplemental_pages) ---
+// Some shops (Magnus Pens) publish drop pens as unlisted Shopify products: they are
+// missing from /products.json but linked from custom /pages/... landing pages, and
+// /products/<handle>.js still returns them with live availability (prices in cents).
+
+function sitemapLocs(xml, origin) {
+  const out = [];
+  const re = /<loc>\s*(?:<!\[CDATA\[)?\s*([\s\S]*?)\s*(?:\]\]>)?\s*<\/loc>/gi;
+  let m;
+  while ((m = re.exec(String(xml || '')))) {
+    const raw = decodeEntities(m[1].trim());
+    if (!raw) continue;
+    try {
+      out.push(new URL(raw, origin).href);
+    } catch {}
+  }
+  return out;
+}
+
+// Sitemap index XML -> every pages sitemap URL (query strings like ?from=..&to=.. preserved).
+export function parsePagesSitemapUrls(xml, origin) {
+  return sitemapLocs(xml, origin).filter(u => {
+    try { return new URL(u).pathname.includes('sitemap_pages_'); } catch { return false; }
+  });
+}
+
+// Pages sitemap XML -> every /pages/... URL.
+export function parsePageUrls(xml, origin) {
+  return sitemapLocs(xml, origin).filter(u => {
+    try { return new URL(u).pathname.startsWith('/pages/'); } catch { return false; }
+  });
+}
+
+export const SUPPLEMENTAL_NAV_HANDLES = new Set(['stock-titanium-pens', 'titanium-pens']);
+
+// Unique product handles linked from a page, in order of appearance.
+export function extractProductHandles(html) {
+  const out = [];
+  const seen = new Set();
+  const re = /\/products\/([^\/\s"'?#<>\\&]+)/g;
+  let m;
+  while ((m = re.exec(String(html || '')))) {
+    let h = m[1];
+    try { h = decodeURIComponent(h); } catch {}
+    h = h.trim();
+    if (!h || seen.has(h)) continue;
+    seen.add(h);
+    out.push(h);
+  }
+  return out;
+}
+
+// Handles from the fetched pages, minus nav handles and handles already in /products.json.
+export function supplementalHandlesFromPages(htmlList, listedHandles) {
+  const listed = listedHandles instanceof Set ? listedHandles : new Set(listedHandles || []);
+  const out = [];
+  const seen = new Set();
+  for (const html of htmlList || []) {
+    for (const h of extractProductHandles(html)) {
+      if (seen.has(h) || SUPPLEMENTAL_NAV_HANDLES.has(h) || listed.has(h)) continue;
+      seen.add(h);
+      out.push(h);
+    }
+  }
+  return out;
+}
+
+// Parsed /products/<handle>.js -> [variantId, record] pairs in the shopify-collection record shape.
+// Each record carries a temporary _img (removed by the caller before storing).
+export function shopifyJsRecords(pj, handle, base, currency = 'USD') {
+  const out = [];
+  if (!pj || typeof pj !== 'object' || !Array.isArray(pj.variants)) return out;
+  const productTitle = pj.title;
+  const url = base + '/products/' + (pj.handle || handle);
+  const listedAt = pj.published_at || pj.created_at || null;
+  for (const v of pj.variants) {
+    if (!v || v.id === undefined || v.id === null) continue;
+    const variantTitle = v.title;
+    const name = variantTitle && variantTitle !== 'Default Title' ? productTitle + ' – ' + variantTitle : productTitle;
+    const cents = Number(v.price);
+    const record = {
+      name,
+      url,
+      available: v.available === true,
+      price: cents > 0 ? { amount: cents / 100, currency } : null,
+      product: productTitle,
+      product_url: url,
+      listed_at: listedAt,
+      ...(titleIsPreorder(name) ? { preorder: true } : {})
+    };
+    const img = extractShopifyImage(pj, v);
+    if (img) record._img = img;
+    out.push([String(v.id), record]);
+  }
+  return out;
+}
+
+async function mapLimit(items, limit, fn) {
+  const results = new Array(items.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.max(1, Math.min(limit, items.length)) }, async () => {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await fn(items[i], i);
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
+
+const SUPPLEMENTAL_PAGE_CAP = 80;
+const SUPPLEMENTAL_CONCURRENCY = 4;
+
+function handleFromProductUrl(u) {
+  const m = /\/products\/([^\/?#]+)/.exec(String(u || ''));
+  if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch { return m[1]; }
+}
+
+// Discover unlisted products from custom pages and poll their .js endpoints.
+// Never throws. Returns { records, handles, variants, note }.
+export async function fetchSupplementalShopifyPages({ origin, base, currency = 'USD', listedHandles, savedWatch, fetchText, fetchProduct }) {
+  const listed = listedHandles instanceof Set ? listedHandles : new Set(listedHandles || []);
+  const savedProducts = (savedWatch && savedWatch.products) || {};
+  const savedVariants = (savedWatch && savedWatch.supplemental_variants && typeof savedWatch.supplemental_variants === 'object') ? savedWatch.supplemental_variants : {};
+  const remembered = Array.isArray(savedWatch && savedWatch.supplemental_handles) ? savedWatch.supplemental_handles.map(String) : [];
+  const records = {};
+  const variants = {};
+  const handles = [];
+  const keep = new Set();
+
+  const previousIds = (handle) => {
+    if (Array.isArray(savedVariants[handle])) return savedVariants[handle].map(String);
+    return Object.entries(savedProducts)
+      .filter(([, p]) => p && handleFromProductUrl(p.product_url || p.url) === handle)
+      .map(([id]) => String(id));
+  };
+  const carryOver = (handle) => {
+    const ids = previousIds(handle);
+    const kept = [];
+    for (const id of ids) {
+      if (savedProducts[id]) {
+        if (!(id in records)) records[id] = { ...savedProducts[id] };
+        kept.push(id);
+      }
+    }
+    if (!keep.has(handle)) { keep.add(handle); handles.push(handle); }
+    variants[handle] = Array.isArray(savedVariants[handle]) ? ids : kept;
+  };
+
+  let discoveryFailed = false;
+  let discovered = [];
+  try {
+    let pageUrls = [];
+    try {
+      const indexXml = await fetchText(origin + '/sitemap.xml');
+      const pagesSitemaps = parsePagesSitemapUrls(indexXml, origin);
+      if (pagesSitemaps.length === 0) discoveryFailed = true;
+      for (const sm of pagesSitemaps) {
+        try {
+          const xml = await fetchText(sm);
+          for (const u of parsePageUrls(xml, origin)) if (!pageUrls.includes(u)) pageUrls.push(u);
+        } catch {
+          discoveryFailed = true;
+        }
+      }
+    } catch {
+      discoveryFailed = true;
+    }
+    if (pageUrls.length > SUPPLEMENTAL_PAGE_CAP) pageUrls = pageUrls.slice(0, SUPPLEMENTAL_PAGE_CAP);
+    const htmls = await mapLimit(pageUrls, SUPPLEMENTAL_CONCURRENCY, async (u) => {
+      try { return await fetchText(u); } catch { discoveryFailed = true; return null; }
+    });
+    discovered = supplementalHandlesFromPages(htmls.filter(h => typeof h === 'string'), listed);
+  } catch {
+    discoveryFailed = true;
+  }
+
+  try {
+    const candidates = [];
+    const seen = new Set();
+    for (const h of [...discovered, ...remembered]) {
+      if (seen.has(h) || listed.has(h) || SUPPLEMENTAL_NAV_HANDLES.has(h)) continue;
+      seen.add(h);
+      candidates.push(h);
+    }
+    const dropped = new Set();
+    const polled = new Set();
+    await mapLimit(candidates, SUPPLEMENTAL_CONCURRENCY, async (handle) => {
+      let res;
+      try {
+        res = await fetchProduct(base + '/products/' + encodeURIComponent(handle) + '.js');
+      } catch {
+        res = null;
+      }
+      const status = res && Number(res.status);
+      if (status === 404 || status === 410) {
+        dropped.add(handle);
+        return;
+      }
+      const pj = res && res.json;
+      if (status === 200 && pj && typeof pj === 'object' && Array.isArray(pj.variants)) {
+        const pairs = shopifyJsRecords(pj, handle, base, currency);
+        const ids = [];
+        for (const [id, rec] of pairs) {
+          records[id] = rec;
+          ids.push(id);
+        }
+        polled.add(handle);
+        keep.add(handle);
+        handles.push(handle);
+        variants[handle] = ids;
+        return;
+      }
+      // Network error, 429, 5xx, or an unreadable body: keep what we had.
+      carryOver(handle);
+    });
+
+    if (discoveryFailed) {
+      for (const h of remembered) {
+        if (dropped.has(h) || polled.has(h) || keep.has(h) || listed.has(h)) continue;
+        carryOver(h);
+      }
+      // Carry over every previous supplemental record for handles still remembered.
+      for (const h of handles) {
+        if (polled.has(h)) continue;
+        for (const id of previousIds(h)) {
+          if (savedProducts[id] && !(id in records)) records[id] = { ...savedProducts[id] };
+        }
+      }
+    }
+  } catch {
+    // Unexpected error: behave like a failed discovery and keep previous supplemental data.
+    for (const h of remembered) {
+      if (keep.has(h) || listed.has(h)) continue;
+      carryOver(h);
+    }
+    discoveryFailed = true;
+  }
+
+  const note = discoveryFailed ? 'discovery incomplete, previous supplemental records kept' : 'ok';
+  return { records, handles, variants, note };
+}
+
 async function main() {
+
   const [restocksData, stateData] = await Promise.all([
     readJSON(RESTOCKS_FILE, { updated: todayISO(), watch: [], restocks: [] }),
     readJSON(STATE_FILE, { watches: {} })
@@ -1160,6 +1406,7 @@ async function main() {
     const shopifyHandles = new Map();
     const products = {};
     let inStockCount = 0;
+    let supplementalMemory = null;
     const excludedIds = new Set();
 
     // Optional watch.exclude: case-insensitive substrings of the title to skip.
@@ -1322,6 +1569,42 @@ async function main() {
       }
     }
 
+    // Supplemental custom drop pages (opt-in via watch.supplemental_pages): unlisted products linked from /pages/*.
+    // Failures here never fail the watch; previous supplemental records are kept instead.
+    if (method === 'shopify-collection' && watch.supplemental_pages === true) {
+      const origin = new URL(watch.check.url).origin;
+      const base = watch.check.product_base || origin;
+      const listedHandles = new Set(items.map(p => p.handle).filter(Boolean));
+      const result = await fetchSupplementalShopifyPages({
+        origin,
+        base,
+        currency: watch.currency || 'USD',
+        listedHandles,
+        savedWatch,
+        fetchText: (u) => fetchTextWithTimeout(u),
+        fetchProduct: async (u) => {
+          const res = await fetch(u, { signal: AbortSignal.timeout(FETCH_TIMEOUT), headers: { 'User-Agent': USER_AGENT, 'Accept': 'application/json' } });
+          let json = null;
+          try { if (res.ok) json = await res.json(); } catch {}
+          return { status: res.status, json };
+        }
+      });
+      for (const [id, rec] of Object.entries(result.records)) {
+        const img = rec._img;
+        delete rec._img;
+        if (products[id]) continue; // never overwrite /products.json data
+        if (checkExclude(rec.product) || checkExclude(rec.name)) {
+          excludedIds.add(id);
+          continue;
+        }
+        products[id] = rec;
+        if (img && !freshImages.has(rec.url)) freshImages.set(rec.url, img);
+        if (rec.available) inStockCount++;
+      }
+      supplementalMemory = { supplemental_handles: result.handles, supplemental_variants: result.variants };
+      console.error('supplemental pages ' + watchId + ': ' + result.handles.length + ' handles, ' + Object.keys(result.records).length + ' variants (' + result.note + ')');
+    }
+
     // Shopify exact quantities (opt-in via watch.shopify_qty): one /products/<handle>.js per in-stock product.
     // Failures here never fail the watch and never change availability or events.
     if (method === 'shopify-collection' && watch.shopify_qty === true && shopifyHandles.size > 0) {
@@ -1399,7 +1682,8 @@ async function main() {
       state[watchId] = {
         baselined_at: checkedAt,
         checked_at: checkedAt,
-        products
+        products,
+        ...(supplementalMemory || {})
       };
       baselined.push(watchId);
       continue;
@@ -1455,7 +1739,8 @@ async function main() {
       state[watchId] = {
         baselined_at: checkedAt,
         checked_at: checkedAt,
-        products
+        products,
+        ...(supplementalMemory || {})
       };
       baselined.push(watchId);
       continue;
@@ -1681,7 +1966,8 @@ async function main() {
       checked_at: changed ? checkedAt : savedWatch.checked_at,
       products: updatedProducts,
       ...(savedWatch.cart_meta ? { cart_meta: savedWatch.cart_meta } : {}),
-      ...((watch.baseline_new_sources || []).length ? { baselined_sources: Array.from(new Set([...(savedWatch.baselined_sources || []), ...watch.baseline_new_sources])) } : (savedWatch.baselined_sources ? { baselined_sources: savedWatch.baselined_sources } : {}))
+      ...((watch.baseline_new_sources || []).length ? { baselined_sources: Array.from(new Set([...(savedWatch.baselined_sources || []), ...watch.baseline_new_sources])) } : (savedWatch.baselined_sources ? { baselined_sources: savedWatch.baselined_sources } : {})),
+      ...(supplementalMemory || {})
     };
   }
 
