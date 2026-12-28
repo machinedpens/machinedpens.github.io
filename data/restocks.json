@@ -3725,7 +3725,7 @@
       "short_label": "MF",
       "changed_at": "2026-12-27T22:33:05.833Z",
       "in_stock": 33,
-      "total": 173,
+      "total": 174,
       "items": [
         {
           "name": "ADJUSTABLE BOLT ACTION PEN – Bronze / Grooved",
@@ -14799,7 +14799,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-28T08:18:06.614Z",
+      "changed_at": "2026-12-28T08:32:58.313Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15686,7 +15686,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-28T08:18:06.614Z",
+      "changed_at": "2026-12-28T08:32:58.313Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16441,7 +16441,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-28T08:18:06.614Z",
+      "changed_at": "2026-12-28T08:32:58.313Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17391,7 +17391,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-28T08:18:06.614Z",
+      "changed_at": "2026-12-28T08:32:58.313Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20416,7 +20416,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-28T08:18:06.614Z",
+      "changed_at": "2026-12-28T08:32:58.313Z",
       "in_stock": 142,
       "total": 176,
       "items": [
@@ -23027,7 +23027,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-28T08:18:06.614Z",
+      "changed_at": "2026-12-28T08:32:58.313Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24243,7 +24243,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-28T08:18:06.614Z",
+      "changed_at": "2026-12-28T08:32:58.313Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25242,7 +25242,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-28T08:18:06.614Z",
+      "changed_at": "2026-12-28T08:32:58.313Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26275,6 +26275,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-modern-fuel-56588668338467-20261228T083034",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Adjustment kit for Adjustable Bolt Action Pen",
+      "product_url": "https://modernfuel.com/products/adjustment-kit-for-adjustable-bolt-action-pen",
+      "detected_at": "2026-12-28T08:30:34.733Z",
+      "price": {
+        "amount": 5,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Adjustment kit for Adjustable Bolt Action Pen",
+      "fast": true,
+      "listed_at": "2026-12-28T08:29:38.000Z"
+    },
     {
       "id": "soldout-karas-pen-co-67694815871076-20261228T061529",
       "type": "sold_out",
