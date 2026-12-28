@@ -2627,8 +2627,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-28T16:18:35.493Z",
-      "in_stock": 87,
+      "changed_at": "2026-12-28T16:48:41.157Z",
+      "in_stock": 88,
       "total": 183,
       "items": [
         {
@@ -3176,6 +3176,18 @@
           },
           "product": "Ochre Vertex Limited Edition",
           "product_url": "https://karaskustoms.com/products/ochre-vertex-limited-edition"
+        },
+        {
+          "name": "Petrified Vertex Special Release",
+          "url": "https://karaskustoms.com/products/petrified-vertex-special-release",
+          "price": {
+            "amount": 175,
+            "currency": "USD"
+          },
+          "product": "Petrified Vertex Special Release",
+          "product_url": "https://karaskustoms.com/products/petrified-vertex-special-release",
+          "qty": 16,
+          "qty_variants": 1
         },
         {
           "name": "Prospector Dragonskin Pocket Modal Special Release – Monteverde P41BK Extra Fine Gel - Black",
@@ -8845,7 +8857,7 @@
       "baselined_at": "2026-12-15T00:45:59.650Z",
       "short": "CWT",
       "short_label": "CWT",
-      "changed_at": "2026-12-28T16:03:49.142Z",
+      "changed_at": "2026-12-28T16:48:41.157Z",
       "in_stock": 3,
       "total": 4,
       "items": [
@@ -8872,9 +8884,9 @@
           },
           "product": "Pen Type-C",
           "product_url": "https://cwandt.com/products/pen-type-c",
-          "qty": 110,
-          "qty_variants": 8,
-          "variants_in_stock": 8,
+          "qty": 120,
+          "qty_variants": 9,
+          "variants_in_stock": 9,
           "variants_total": 22
         },
         {
@@ -14801,7 +14813,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-28T16:33:12.580Z",
+      "changed_at": "2026-12-28T16:48:41.157Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15688,7 +15700,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-28T16:33:12.580Z",
+      "changed_at": "2026-12-28T16:48:41.157Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16443,7 +16455,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-28T16:33:12.580Z",
+      "changed_at": "2026-12-28T16:48:41.157Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17393,7 +17405,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-28T16:33:12.580Z",
+      "changed_at": "2026-12-28T16:48:41.157Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20418,7 +20430,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-28T16:33:12.580Z",
+      "changed_at": "2026-12-28T16:48:41.157Z",
       "in_stock": 142,
       "total": 176,
       "items": [
@@ -23029,7 +23041,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-28T16:33:12.580Z",
+      "changed_at": "2026-12-28T16:48:41.157Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24245,7 +24257,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-28T16:33:12.580Z",
+      "changed_at": "2026-12-28T16:48:41.157Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25244,7 +25256,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-28T16:33:12.580Z",
+      "changed_at": "2026-12-28T16:48:41.157Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26277,6 +26289,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-karas-pen-co-48632612651108-20261228T164530",
+      "type": "restock",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Petrified Vertex Special Release",
+      "product_url": "https://karaskustoms.com/products/petrified-vertex-special-release",
+      "detected_at": "2026-12-28T16:45:30.232Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Petrified Vertex Special Release"
+    },
     {
       "id": "soldout-karas-pen-co-69274951319652-20261228T161528",
       "type": "sold_out",
@@ -36066,37 +36093,6 @@
       },
       "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
       "product": "Fellhoelter TiNyBolt Pen - Zirconium Celtic w/Rings"
-    },
-    {
-      "id": "restock-modern-fuel-56363412914467-20261214T164526",
-      "type": "restock",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Titanium Wallet – 12-card",
-      "product_url": "https://modernfuel.com/products/titanium-wallet",
-      "detected_at": "2026-12-14T16:45:26.892Z",
-      "price": {
-        "amount": 199,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Titanium Wallet"
-    },
-    {
-      "id": "soldout-monkey-edge-58909-20261214T164558",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": "dmitry-streltsov",
-      "watch_id": "monkey-edge",
-      "product_name": "Dmitry Streltsov Pen: Hitori - Dragon Engraved",
-      "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-hitori-dragon-engraved-jvro/",
-      "detected_at": "2026-12-14T16:45:58.725Z",
-      "price": {
-        "amount": 799,
-        "currency": "USD"
-      },
-      "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
-      "product": "Dmitry Streltsov Pen: Hitori - Dragon Engraved"
     }
   ]
 }

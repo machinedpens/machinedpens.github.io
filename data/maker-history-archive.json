@@ -17448,6 +17448,20 @@
     "amount": 210,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-karas-pen-co-48632612651108-20261228T164530",
+   "type": "restock",
+   "maker_slug": "karas-pen-co",
+   "watch_id": "karas-pen-co",
+   "product_name": "Petrified Vertex Special Release",
+   "product": "Petrified Vertex Special Release",
+   "product_url": "https://karaskustoms.com/products/petrified-vertex-special-release",
+   "detected_at": "2026-12-28T16:45:30.232Z",
+   "price": {
+    "amount": 175,
+    "currency": "USD"
+   }
   }
  ]
 }
