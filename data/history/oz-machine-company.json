@@ -1,0 +1,517 @@
+{
+  "maker": "oz-machine-company",
+  "name": "Oz Machine Company",
+  "count": 51,
+  "pens": [
+    {
+      "id": "little-john-satin-blurple-accents",
+      "title": "Little John Satin with Blurple Accents",
+      "date": "2023-04-02",
+      "date_approx": false,
+      "price": "$200",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-satin-blurple-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-satin-blurple-accents.webp"
+    },
+    {
+      "id": "little-john-bead-blasted-stonewashed",
+      "title": "Little John Bead Blasted Stonewashed (25V Blue Accents)",
+      "date": "2023-04-02",
+      "date_approx": false,
+      "price": "$220",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-bead-blasted-stonewashed.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-bead-blasted-stonewashed.webp"
+    },
+    {
+      "id": "little-john-satin",
+      "title": "Little John Satin",
+      "date": "2023-05-05",
+      "date_approx": false,
+      "price": "$200",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-satin.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-satin.webp"
+    },
+    {
+      "id": "little-john-satin-sky-blue-accents",
+      "title": "Little John Satin with Sky Blue Accents",
+      "date": "2023-05-05",
+      "date_approx": false,
+      "price": "$200",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-satin-sky-blue-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-satin-sky-blue-accents.webp"
+    },
+    {
+      "id": "little-john-blue-x-bronze",
+      "title": "Little John Blue x Bronze (Dual Anodized)",
+      "date": "2023-05-05",
+      "date_approx": false,
+      "price": "$220",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-blue-x-bronze.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-blue-x-bronze.webp"
+    },
+    {
+      "id": "little-john-gen2-gray-stonewash",
+      "title": "Little John Gen 2 Gray Stonewash",
+      "date": "2023-07-16",
+      "date_approx": false,
+      "price": "$200",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-gen2-gray-stonewash.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-gen2-gray-stonewash.webp"
+    },
+    {
+      "id": "little-john-gen2-gray-stonewash-purple",
+      "title": "Little John Gen 2 Gray Stonewash x Purple",
+      "date": "2023-07-16",
+      "date_approx": true,
+      "price": "",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-gen2-gray-stonewash-purple.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-gen2-gray-stonewash-purple.webp"
+    },
+    {
+      "id": "little-john-gen2-satin",
+      "title": "Little John Gen 2 Satin",
+      "date": "2023-08-06",
+      "date_approx": false,
+      "price": "$200",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-gen2-satin.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-gen2-satin.webp"
+    },
+    {
+      "id": "little-john-gen2-satin-black-accents",
+      "title": "Little John Gen 2 Satin x Black Accents",
+      "date": "2023-08-06",
+      "date_approx": false,
+      "price": "$200",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-gen2-satin-black-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-gen2-satin-black-accents.webp"
+    },
+    {
+      "id": "little-john-stonewashed",
+      "title": "Little John Stonewashed (Raw Ti Accents)",
+      "date": "2023-10-12",
+      "date_approx": false,
+      "price": "$200",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-stonewashed.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-stonewashed.webp"
+    },
+    {
+      "id": "little-john-dark-tumble",
+      "title": "Little John Dark Tumble Finish",
+      "date": "2023-10-22",
+      "date_approx": false,
+      "price": "$200",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-dark-tumble.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-dark-tumble.webp"
+    },
+    {
+      "id": "little-john-satin-blackened-clip",
+      "title": "Little John Satin with Blackened Clip",
+      "date": "2023-11-17",
+      "date_approx": false,
+      "price": "$200",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-satin-blackened-clip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-satin-blackened-clip.webp"
+    },
+    {
+      "id": "little-john-fade-yellow-purple",
+      "title": "Little John Fade Anodized (Yellow to Purple)",
+      "date": "2023-12-31",
+      "date_approx": false,
+      "price": "$220",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-fade-yellow-purple.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-fade-yellow-purple.webp"
+    },
+    {
+      "id": "little-john-fade-green-blue",
+      "title": "Little John Fade Anodized (Green to Blue)",
+      "date": "2023-12-31",
+      "date_approx": false,
+      "price": "$220",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-fade-green-blue.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-fade-green-blue.webp"
+    },
+    {
+      "id": "little-john-fade-blue-purple",
+      "title": "Little John Fade Anodized (Blue to Purple)",
+      "date": "2023-12-31",
+      "date_approx": false,
+      "price": "$220",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-fade-blue-purple.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-fade-blue-purple.webp"
+    },
+    {
+      "id": "little-john-dark-stonewashed",
+      "title": "Little John Dark Stonewashed",
+      "date": "2024-02-01",
+      "date_approx": false,
+      "price": "$150",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-dark-stonewashed.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-dark-stonewashed.webp"
+    },
+    {
+      "id": "long-john-fade-yellow-purple",
+      "title": "Long John Yellow to Purple Fade Anodized",
+      "date": "2024-02-12",
+      "date_approx": false,
+      "price": "$190",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-fade-yellow-purple.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-fade-yellow-purple.webp"
+    },
+    {
+      "id": "long-john-bronze-anodized",
+      "title": "Long John Bronze Anodized (Grey Washed Base)",
+      "date": "2024-02-15",
+      "date_approx": false,
+      "price": "$190",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-bronze-anodized.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-bronze-anodized.webp"
+    },
+    {
+      "id": "long-john-grey-washed-green-clip",
+      "title": "Long John Grey Washed with Green Clip and Green Accents",
+      "date": "2024-02-15",
+      "date_approx": false,
+      "price": "$190",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-grey-washed-green-clip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-grey-washed-green-clip.webp"
+    },
+    {
+      "id": "long-john-grey-washed",
+      "title": "Long John Grey Washed",
+      "date": "2024-02-15",
+      "date_approx": false,
+      "price": "$180",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-grey-washed.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-grey-washed.webp"
+    },
+    {
+      "id": "long-john-dark-stonewashed-blue-clip",
+      "title": "Long John Dark Stonewashed with Blue Clip & Accents",
+      "date": "2024-03-07",
+      "date_approx": false,
+      "price": "$190",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-dark-stonewashed-blue-clip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-dark-stonewashed-blue-clip.webp"
+    },
+    {
+      "id": "long-john-grey-washed-green-accents",
+      "title": "Long John Grey Washed with Gray Washed Clip and Green Accents",
+      "date": "2024-03-07",
+      "date_approx": false,
+      "price": "$190",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-grey-washed-green-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-grey-washed-green-accents.webp"
+    },
+    {
+      "id": "long-john-zirblasted-blurple",
+      "title": "Long John Zirblasted with Blurple Accents",
+      "date": "2024-03-07",
+      "date_approx": false,
+      "price": "$190",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-zirblasted-blurple.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-zirblasted-blurple.webp"
+    },
+    {
+      "id": "little-john-zirblasted",
+      "title": "Little John Zirblasted",
+      "date": "2024-04-15",
+      "date_approx": true,
+      "price": "$150",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-zirblasted.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-zirblasted.webp"
+    },
+    {
+      "id": "long-john-stonewashed-logo-grip",
+      "title": "Long John Stonewashed with Dark Blasted Logo Grip",
+      "date": "2024-04-16",
+      "date_approx": false,
+      "price": "$135",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-stonewashed-logo-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-stonewashed-logo-grip.webp"
+    },
+    {
+      "id": "long-john-dark-stonewashed-accents",
+      "title": "Long John Dark Stonewashed with Stonewashed and Satin Accents",
+      "date": "2024-05-09",
+      "date_approx": false,
+      "price": "$135",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-dark-stonewashed-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-dark-stonewashed-accents.webp"
+    },
+    {
+      "id": "little-john-dark-stonewashed-engraved-clip",
+      "title": "Little John Dark Stonewashed, Engraved Clip, Stonewashed & Satin Accents",
+      "date": "2024-06-05",
+      "date_approx": false,
+      "price": "$150",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-dark-stonewashed-engraved-clip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-dark-stonewashed-engraved-clip.webp"
+    },
+    {
+      "id": "little-john-satin-logo-grip",
+      "title": "Little John Satin with OZ Logo Grip",
+      "date": "2024-09-25",
+      "date_approx": false,
+      "price": "$100",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-satin-logo-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-satin-logo-grip.webp"
+    },
+    {
+      "id": "long-john-satin",
+      "title": "Long John Satin",
+      "date": "2024-09-25",
+      "date_approx": false,
+      "price": "$120",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-satin.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-satin.webp"
+    },
+    {
+      "id": "little-john-green-bronze",
+      "title": "Little John Green & Bronze Anodized",
+      "date": "2024-11-06",
+      "date_approx": false,
+      "price": "$120",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-green-bronze.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-green-bronze.webp"
+    },
+    {
+      "id": "long-john-green-bronze-double",
+      "title": "Long John Green & Bronze Double Anodized",
+      "date": "2024-11-26",
+      "date_approx": false,
+      "price": "$130",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-green-bronze-double.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-green-bronze-double.webp"
+    },
+    {
+      "id": "little-john-mermaid-fade",
+      "title": "Little John Mermaid Fade Anodized",
+      "date": "2025-01-09",
+      "date_approx": false,
+      "price": "$130",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-mermaid-fade.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-mermaid-fade.webp"
+    },
+    {
+      "id": "little-john-grey-washed-blurple",
+      "title": "Little John Grey Washed with Blurple Accents",
+      "date": "2025-03-14",
+      "date_approx": false,
+      "price": "$120",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-grey-washed-blurple.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-grey-washed-blurple.webp"
+    },
+    {
+      "id": "little-john-mermaid-smooth",
+      "title": "Little John \"Mermaid\" Fade Anodized, Smooth Body",
+      "date": "2025-06-12",
+      "date_approx": false,
+      "price": "$120",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-mermaid-smooth.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-mermaid-smooth.webp"
+    },
+    {
+      "id": "little-john-graphite-smooth",
+      "title": "Little John \"Graphite\" Body, Smooth Body",
+      "date": "2025-06-12",
+      "date_approx": false,
+      "price": "$110",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-graphite-smooth.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-graphite-smooth.webp"
+    },
+    {
+      "id": "long-john-satin-smooth",
+      "title": "Long John Satin Body, Smooth Body",
+      "date": "2025-06-12",
+      "date_approx": false,
+      "price": "$120",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-satin-smooth.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-satin-smooth.webp"
+    },
+    {
+      "id": "long-john-mermaid-smooth",
+      "title": "Long John \"Mermaid\" Fade Anodized, Smooth Body",
+      "date": "2025-06-12",
+      "date_approx": false,
+      "price": "$130",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-mermaid-smooth.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-mermaid-smooth.webp"
+    },
+    {
+      "id": "long-john-graphite-smooth",
+      "title": "Long John Distressed \"Graphite\" Body, Smooth Body",
+      "date": "2025-06-12",
+      "date_approx": false,
+      "price": "$120",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-graphite-smooth.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-graphite-smooth.webp"
+    },
+    {
+      "id": "little-john-sunrise-smooth",
+      "title": "Little John \"Sunrise\" Fade Anodized, Smooth Body",
+      "date": "2025-06-26",
+      "date_approx": false,
+      "price": "$120",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-sunrise-smooth.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-sunrise-smooth.webp"
+    },
+    {
+      "id": "little-john-dark-stonewashed-smooth",
+      "title": "Little John Dark Stonewashed, Smooth Body",
+      "date": "2025-06-26",
+      "date_approx": false,
+      "price": "$110",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-dark-stonewashed-smooth.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-dark-stonewashed-smooth.webp"
+    },
+    {
+      "id": "long-john-green-bronze-2025",
+      "title": "Long John Green and Bronze Anodizing, Smooth Body",
+      "date": "2025-07-25",
+      "date_approx": false,
+      "price": "$130",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-green-bronze-2025.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-green-bronze-2025.webp"
+    },
+    {
+      "id": "long-john-stonewashed-no-grip",
+      "title": "Long John Stonewashed Finish",
+      "date": "2025-10-29",
+      "date_approx": true,
+      "price": "",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-stonewashed-no-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-stonewashed-no-grip.webp"
+    },
+    {
+      "id": "long-john-green-bronze-sw-accents",
+      "title": "Long John Green/Bronze with Stonewashed Accents",
+      "date": "2025-10-29",
+      "date_approx": true,
+      "price": "",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-green-bronze-sw-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-green-bronze-sw-accents.webp"
+    },
+    {
+      "id": "long-john-gold-bronze-sw-accents",
+      "title": "Long John Gold/Bronze with Stonewashed Accents",
+      "date": "2025-10-29",
+      "date_approx": true,
+      "price": "",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-gold-bronze-sw-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-gold-bronze-sw-accents.webp"
+    },
+    {
+      "id": "long-john-ice-blue-sw-accents",
+      "title": "Long John Ice Blue/Blue with Stonewashed Accents",
+      "date": "2025-10-29",
+      "date_approx": true,
+      "price": "",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-ice-blue-sw-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-ice-blue-sw-accents.webp"
+    },
+    {
+      "id": "long-john-fade-sw-accents",
+      "title": "Long John Fade Anodized with Stonewashed Accents",
+      "date": "2025-10-29",
+      "date_approx": true,
+      "price": "",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-fade-sw-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-fade-sw-accents.webp"
+    },
+    {
+      "id": "long-john-dark-stonewashed-sw-accents",
+      "title": "Long John Dark Stonewashed with Stonewashed Accents",
+      "date": "2025-10-29",
+      "date_approx": true,
+      "price": "",
+      "line": "Long John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/long-john-dark-stonewashed-sw-accents.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/long-john-dark-stonewashed-sw-accents.webp"
+    },
+    {
+      "id": "little-john-grey-washed-gold-grips",
+      "title": "Little John Grey Washed Body with Gold Anodized Grips",
+      "date": "2025-11-26",
+      "date_approx": true,
+      "price": "",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-grey-washed-gold-grips.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-grey-washed-gold-grips.webp"
+    },
+    {
+      "id": "little-john-grey-washed-blasted-grips",
+      "title": "Little John Grey Washed Body with Dark Blasted Grips",
+      "date": "2025-11-26",
+      "date_approx": true,
+      "price": "",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-grey-washed-blasted-grips.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-grey-washed-blasted-grips.webp"
+    },
+    {
+      "id": "little-john-dark-stonewashed-body",
+      "title": "Little John Dark Stonewashed Body",
+      "date": "2025-11-26",
+      "date_approx": true,
+      "price": "",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-dark-stonewashed-body.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-dark-stonewashed-body.webp"
+    },
+    {
+      "id": "little-john-dark-stonewashed-smooth-body",
+      "title": "Little John Dark Stonewashed Smooth Body",
+      "date": "2025-11-26",
+      "date_approx": true,
+      "price": "",
+      "line": "Little John",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/full/little-john-dark-stonewashed-smooth-body.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-dark-stonewashed-smooth-body.webp"
+    }
+  ]
+}
