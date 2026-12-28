@@ -17281,6 +17281,20 @@
     "amount": 70,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-machine-era-16397495045-20261228T040046",
+   "type": "sold_out",
+   "maker_slug": "machine-era",
+   "watch_id": "machine-era",
+   "product_name": "Machine Era Pen | Stainless Steel – Stainless Steel | 0.7",
+   "product": "Machine Era Pen | Stainless Steel",
+   "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
+   "detected_at": "2026-12-28T04:00:46.088Z",
+   "price": {
+    "amount": 55,
+    "currency": "USD"
+   }
   }
  ]
 }

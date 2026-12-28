@@ -3649,8 +3649,8 @@
       "baselined_at": "2026-12-10T15:51:45.757Z",
       "short": "ME",
       "short_label": "ME",
-      "changed_at": "2026-12-27T15:18:00.785Z",
-      "in_stock": 7,
+      "changed_at": "2026-12-28T04:03:05.535Z",
+      "in_stock": 6,
       "total": 35,
       "items": [
         {
@@ -3711,18 +3711,6 @@
           "product": "Machine Era Pen | Original Brass",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-solid-brass",
           "qty": 38,
-          "qty_variants": 1
-        },
-        {
-          "name": "Machine Era Pen | Stainless Steel – Stainless Steel | 0.7",
-          "url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
-          "price": {
-            "amount": 55,
-            "currency": "USD"
-          },
-          "product": "Machine Era Pen | Stainless Steel",
-          "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -14883,7 +14871,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-28T03:48:11.168Z",
+      "changed_at": "2026-12-28T04:03:05.535Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15770,7 +15758,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-28T03:48:11.168Z",
+      "changed_at": "2026-12-28T04:03:05.535Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16525,7 +16513,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-28T03:48:11.168Z",
+      "changed_at": "2026-12-28T04:03:05.535Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17475,7 +17463,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-28T03:48:11.168Z",
+      "changed_at": "2026-12-28T04:03:05.535Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20500,7 +20488,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-28T03:48:11.168Z",
+      "changed_at": "2026-12-28T04:03:05.535Z",
       "in_stock": 142,
       "total": 176,
       "items": [
@@ -23111,7 +23099,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-28T03:48:11.168Z",
+      "changed_at": "2026-12-28T04:03:05.535Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24327,7 +24315,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-28T03:48:11.168Z",
+      "changed_at": "2026-12-28T04:03:05.535Z",
       "in_stock": 60,
       "total": 270,
       "items": [
@@ -25337,7 +25325,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-28T03:48:11.168Z",
+      "changed_at": "2026-12-28T04:03:05.535Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26370,6 +26358,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-machine-era-16397495045-20261228T040046",
+      "type": "sold_out",
+      "maker_slug": "machine-era",
+      "watch_id": "machine-era",
+      "product_name": "Machine Era Pen | Stainless Steel – Stainless Steel | 0.7",
+      "product_url": "https://www.machine-era.com/products/machine-era-pen-stainless-steel",
+      "detected_at": "2026-12-28T04:00:46.088Z",
+      "price": {
+        "amount": 55,
+        "currency": "USD"
+      },
+      "source_url": "https://www.machine-era.com/collections/catalog",
+      "product": "Machine Era Pen | Stainless Steel"
+    },
     {
       "id": "soldout-karas-pen-co-49073540694116-20261228T024527",
       "type": "sold_out",
@@ -36134,22 +36137,6 @@
       },
       "source_url": "https://modernfuel.com/",
       "product": "Carbon Fiber RFID Blocking Card"
-    },
-    {
-      "id": "soldout-dlttrading-131237-20261214T040121",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": "nottingham-tactical",
-      "watch_id": "dlttrading",
-      "product_name": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - Standard - Tumbled",
-      "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-standard-tumbled",
-      "detected_at": "2026-12-14T04:01:21.701Z",
-      "price": {
-        "amount": 150,
-        "currency": "USD"
-      },
-      "source_url": "https://www.dlttrading.com/pens",
-      "product": "Nottingham Tactical TiButton Titanium Single Lock - Pilot G2 Full Size - Standard - Tumbled"
     }
   ]
 }
