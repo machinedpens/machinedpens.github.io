@@ -1,0 +1,677 @@
+{
+  "maker": "the-right-choice-painting-company",
+  "name": "The Right Choice Painting Company",
+  "count": 67,
+  "pens": [
+    {
+      "id": "brass-click-pen",
+      "title": "Brass Click Pen",
+      "date": "2016-03-12",
+      "date_approx": false,
+      "price": "$33",
+      "line": "Click Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/brass-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/brass-click-pen.webp"
+    },
+    {
+      "id": "copper-click-pen",
+      "title": "Copper Click Pen",
+      "date": "2016-03-12",
+      "date_approx": false,
+      "price": "$39",
+      "line": "Click Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/copper-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/copper-click-pen.webp"
+    },
+    {
+      "id": "titanium-click-pen",
+      "title": "Titanium Click Pen (Stonewashed)",
+      "date": "2016-03-12",
+      "date_approx": false,
+      "price": "$59",
+      "line": "Click Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-click-pen.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-click-pen.webp"
+    },
+    {
+      "id": "tiliner-brass-copper-grip",
+      "title": "TiLiner Brass Fountain Pen w/ Copper Grip",
+      "date": "2018-03-19",
+      "date_approx": false,
+      "price": "$36",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-brass-copper-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-brass-copper-grip.webp"
+    },
+    {
+      "id": "tiliner-brass-titanium-grip",
+      "title": "TiLiner Brass Fountain Pen w/ Titanium Grip",
+      "date": "2018-03-19",
+      "date_approx": false,
+      "price": "$44",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-brass-titanium-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-brass-titanium-grip.webp"
+    },
+    {
+      "id": "tiliner-copper-brass-grip",
+      "title": "TiLiner Copper Fountain Pen w/ Brass Grip",
+      "date": "2018-03-19",
+      "date_approx": false,
+      "price": "$40",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-copper-brass-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-copper-brass-grip.webp"
+    },
+    {
+      "id": "tiliner-copper-titanium-grip",
+      "title": "TiLiner Copper Fountain Pen w/ Titanium Grip",
+      "date": "2018-03-19",
+      "date_approx": false,
+      "price": "$45",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-copper-titanium-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-copper-titanium-grip.webp"
+    },
+    {
+      "id": "tiliner-full-brass",
+      "title": "TiLiner Full Brass Fountain Pen",
+      "date": "2018-03-19",
+      "date_approx": false,
+      "price": "$35",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-full-brass.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-full-brass.webp"
+    },
+    {
+      "id": "tiliner-full-copper",
+      "title": "TiLiner Full Copper Fountain Pen",
+      "date": "2018-03-19",
+      "date_approx": false,
+      "price": "$41",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-full-copper.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-full-copper.webp"
+    },
+    {
+      "id": "tiliner-full-titanium",
+      "title": "TiLiner Full Titanium Fountain Pen",
+      "date": "2018-03-19",
+      "date_approx": false,
+      "price": "$59",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-full-titanium.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-full-titanium.webp"
+    },
+    {
+      "id": "tiliner-titanium-brass-grip",
+      "title": "TiLiner Titanium Fountain Pen w/ Brass Grip",
+      "date": "2018-03-19",
+      "date_approx": false,
+      "price": "$46",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-titanium-brass-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-titanium-brass-grip.webp"
+    },
+    {
+      "id": "tiliner-titanium-copper-grip",
+      "title": "TiLiner Titanium Fountain Pen w/ Copper Grip",
+      "date": "2018-03-19",
+      "date_approx": false,
+      "price": "$47",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-titanium-copper-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-titanium-copper-grip.webp"
+    },
+    {
+      "id": "titanium-cap-pen-full-titanium",
+      "title": "Titanium Cap Pen (Full Titanium)",
+      "date": "2018-08-27",
+      "date_approx": true,
+      "price": "$55",
+      "line": "Cap Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-cap-pen-full-titanium.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-cap-pen-full-titanium.webp"
+    },
+    {
+      "id": "titanium-cap-pen-ti-brass",
+      "title": "Titanium Cap Pen with Brass (Titanium-Brass)",
+      "date": "2018-08-27",
+      "date_approx": true,
+      "price": "$55",
+      "line": "Cap Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-cap-pen-ti-brass.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-cap-pen-ti-brass.webp"
+    },
+    {
+      "id": "titanium-cap-pen-ti-copper",
+      "title": "Titanium Cap Pen with Copper Grips (Ti-Copper)",
+      "date": "2018-08-27",
+      "date_approx": true,
+      "price": "$55",
+      "line": "Cap Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-cap-pen-ti-copper.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-cap-pen-ti-copper.webp"
+    },
+    {
+      "id": "tiliner-titanium-blue-grip",
+      "title": "TiLiner Titanium Fountain Pen w/ Blue Grip",
+      "date": "2019-02-19",
+      "date_approx": false,
+      "price": "$84",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-titanium-blue-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-titanium-blue-grip.webp"
+    },
+    {
+      "id": "tiliner-titanium-bluepurple-grip",
+      "title": "TiLiner Titanium Fountain Pen w/ BluePurple Grip",
+      "date": "2019-02-19",
+      "date_approx": false,
+      "price": "$84",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-titanium-bluepurple-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-titanium-bluepurple-grip.webp"
+    },
+    {
+      "id": "tiliner-titanium-bronze-grip",
+      "title": "TiLiner Titanium Fountain Pen w/ Bronze Grip",
+      "date": "2019-02-19",
+      "date_approx": false,
+      "price": "$84",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-titanium-bronze-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-titanium-bronze-grip.webp"
+    },
+    {
+      "id": "tiliner-titanium-green-grip",
+      "title": "TiLiner Titanium Fountain Pen w/ Green Grip",
+      "date": "2019-02-19",
+      "date_approx": false,
+      "price": "$84",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-titanium-green-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-titanium-green-grip.webp"
+    },
+    {
+      "id": "tiliner-titanium-rainbow-grip",
+      "title": "TiLiner Titanium Fountain Pen w/ Rainbow Grip",
+      "date": "2019-02-19",
+      "date_approx": false,
+      "price": "$84",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/tiliner-titanium-rainbow-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/tiliner-titanium-rainbow-grip.webp"
+    },
+    {
+      "id": "titanium-click-pen-blue-ano",
+      "title": "Titanium Click Pen (Blue Ano)",
+      "date": "2019-05-10",
+      "date_approx": false,
+      "price": "$45",
+      "line": "Click Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-click-pen-blue-ano.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-click-pen-blue-ano.webp"
+    },
+    {
+      "id": "titanium-click-pen-polished",
+      "title": "Titanium Click Pen (Polished)",
+      "date": "2019-05-10",
+      "date_approx": false,
+      "price": "$40",
+      "line": "Click Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-click-pen-polished.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-click-pen-polished.webp"
+    },
+    {
+      "id": "titanium-click-pen-purple-ano",
+      "title": "Titanium Click Pen (Purple Ano)",
+      "date": "2019-05-10",
+      "date_approx": false,
+      "price": "$45",
+      "line": "Click Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-click-pen-purple-ano.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-click-pen-purple-ano.webp"
+    },
+    {
+      "id": "titanium-click-pen-rainbow-ano",
+      "title": "Titanium Click Pen (Rainbow Ano)",
+      "date": "2019-05-10",
+      "date_approx": false,
+      "price": "$45",
+      "line": "Click Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-click-pen-rainbow-ano.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-click-pen-rainbow-ano.webp"
+    },
+    {
+      "id": "cap-pen-full-brass",
+      "title": "Cap Pen (Full Brass)",
+      "date": "2019-08-20",
+      "date_approx": false,
+      "price": "$29",
+      "line": "Cap Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/cap-pen-full-brass.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/cap-pen-full-brass.webp"
+    },
+    {
+      "id": "cap-pen-full-copper",
+      "title": "Cap Pen (Full Copper)",
+      "date": "2019-08-20",
+      "date_approx": false,
+      "price": "$29",
+      "line": "Cap Pen",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/cap-pen-full-copper.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/cap-pen-full-copper.webp"
+    },
+    {
+      "id": "aluminum-tiliner-limited-edition",
+      "title": "Aluminum TiLiner Limited Edition",
+      "date": "2020-01-04",
+      "date_approx": false,
+      "price": "$10",
+      "line": "TiLiner",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/aluminum-tiliner-limited-edition.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/aluminum-tiliner-limited-edition.webp"
+    },
+    {
+      "id": "copper-bolt-stone-wash",
+      "title": "Copper Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2020-04-12",
+      "date_approx": false,
+      "price": "$39",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/copper-bolt-stone-wash.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/copper-bolt-stone-wash.webp"
+    },
+    {
+      "id": "copper-bolt-mini",
+      "title": "Mini Copper Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2020-04-12",
+      "date_approx": false,
+      "price": "$39",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/copper-bolt-mini.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/copper-bolt-mini.webp"
+    },
+    {
+      "id": "titanium-bolt-mini",
+      "title": "Mini Titanium Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2020-04-12",
+      "date_approx": false,
+      "price": "$49",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-bolt-mini.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-bolt-mini.webp"
+    },
+    {
+      "id": "titanium-bolt-mini-smooth-grip",
+      "title": "Mini Titanium Bolt Pen (Stone Wash, Smooth Grip)",
+      "date": "2020-04-12",
+      "date_approx": false,
+      "price": "$49",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-bolt-mini-smooth-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-bolt-mini-smooth-grip.webp"
+    },
+    {
+      "id": "titanium-bolt-polished",
+      "title": "Titanium Bolt Pen (Polished, Grooved Grip)",
+      "date": "2020-04-12",
+      "date_approx": false,
+      "price": "$49",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-bolt-polished.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-bolt-polished.webp"
+    },
+    {
+      "id": "titanium-bolt-stone-wash",
+      "title": "Titanium Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2020-04-12",
+      "date_approx": false,
+      "price": "$49",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-bolt-stone-wash.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-bolt-stone-wash.webp"
+    },
+    {
+      "id": "brass-bolt-left-hand",
+      "title": "Left Hand Brass Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2021-09-05",
+      "date_approx": false,
+      "price": "$39",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/brass-bolt-left-hand.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/brass-bolt-left-hand.webp"
+    },
+    {
+      "id": "copper-bolt-left-hand",
+      "title": "Left Hand Copper Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2021-09-05",
+      "date_approx": false,
+      "price": "$39",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/copper-bolt-left-hand.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/copper-bolt-left-hand.webp"
+    },
+    {
+      "id": "brass-bolt-left-hand-mini",
+      "title": "Left Hand Mini Brass Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2021-09-05",
+      "date_approx": false,
+      "price": "$39",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/brass-bolt-left-hand-mini.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/brass-bolt-left-hand-mini.webp"
+    },
+    {
+      "id": "copper-bolt-left-hand-mini",
+      "title": "Left Hand Mini Copper Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2021-09-05",
+      "date_approx": false,
+      "price": "$39",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/copper-bolt-left-hand-mini.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/copper-bolt-left-hand-mini.webp"
+    },
+    {
+      "id": "brass-bolt-stone-wash",
+      "title": "Brass Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2021-09-08",
+      "date_approx": false,
+      "price": "$39",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/brass-bolt-stone-wash.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/brass-bolt-stone-wash.webp"
+    },
+    {
+      "id": "brass-bolt-mini",
+      "title": "Mini Brass Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2021-09-08",
+      "date_approx": false,
+      "price": "$39",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/brass-bolt-mini.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/brass-bolt-mini.webp"
+    },
+    {
+      "id": "titanium-bolt-mini-zirconium-bolt-handle",
+      "title": "Mini Titanium Bolt Pen with Zirconium Bolt Handle",
+      "date": "2021-12-09",
+      "date_approx": true,
+      "price": "$49",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-bolt-mini-zirconium-bolt-handle.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-bolt-mini-zirconium-bolt-handle.webp"
+    },
+    {
+      "id": "titanium-bolt-zirconium-bolt-handle",
+      "title": "Titanium Bolt Pen with Zirconium Bolt Handle",
+      "date": "2021-12-09",
+      "date_approx": true,
+      "price": "$49",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-bolt-zirconium-bolt-handle.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-bolt-zirconium-bolt-handle.webp"
+    },
+    {
+      "id": "timascus-bolt-full-size",
+      "title": "Timascus Bolt Pen (Full Size)",
+      "date": "2022-01-31",
+      "date_approx": true,
+      "price": "$100",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/timascus-bolt-full-size.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/timascus-bolt-full-size.webp"
+    },
+    {
+      "id": "timascus-bolt-mini",
+      "title": "Timascus Bolt Pen (Mini)",
+      "date": "2022-01-31",
+      "date_approx": true,
+      "price": "$100",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/timascus-bolt-mini.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/timascus-bolt-mini.webp"
+    },
+    {
+      "id": "zircuti-bolt-full-size",
+      "title": "Zircuti (ZircTimascus) Bolt Pen (Full Size)",
+      "date": "2022-01-31",
+      "date_approx": true,
+      "price": "$125",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/zircuti-bolt-full-size.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/zircuti-bolt-full-size.webp"
+    },
+    {
+      "id": "timascus-bolt-limited-zircti-bolt",
+      "title": "Timascus Bolt Pen Limited Edition (Black Cerakote Clip, ZircTi Bolt)",
+      "date": "2022-05-23",
+      "date_approx": true,
+      "price": "$115",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/timascus-bolt-limited-zircti-bolt.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/timascus-bolt-limited-zircti-bolt.webp"
+    },
+    {
+      "id": "billet-click-timascus-pocket-grip",
+      "title": "Billet Click Pen Timascus (Pocket Grip)",
+      "date": "2023-05-20",
+      "date_approx": false,
+      "price": "$145",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-timascus-pocket-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-timascus-pocket-grip.webp"
+    },
+    {
+      "id": "billet-click-titanium-smooth-grip",
+      "title": "Billet Click Pen Titanium (Machined Smooth Grip)",
+      "date": "2023-05-20",
+      "date_approx": false,
+      "price": "$55",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-titanium-smooth-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-titanium-smooth-grip.webp"
+    },
+    {
+      "id": "billet-click-titanium-pocket-grip",
+      "title": "Billet Click Pen Titanium (Pocket Grip)",
+      "date": "2023-05-20",
+      "date_approx": false,
+      "price": "$55",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-titanium-pocket-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-titanium-pocket-grip.webp"
+    },
+    {
+      "id": "billet-click-zirconium-smooth-grip",
+      "title": "Billet Click Pen Zirconium (Machined Smooth Grip)",
+      "date": "2023-05-20",
+      "date_approx": false,
+      "price": "$105",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-zirconium-smooth-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-zirconium-smooth-grip.webp"
+    },
+    {
+      "id": "billet-click-zirconium-smooth-grip-polished",
+      "title": "Billet Click Pen Zirconium (Machined Smooth Grip, Polished)",
+      "date": "2023-05-20",
+      "date_approx": false,
+      "price": "$105",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-zirconium-smooth-grip-polished.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-zirconium-smooth-grip-polished.webp"
+    },
+    {
+      "id": "billet-click-zirconium-pocket-grip",
+      "title": "Billet Click Pen Zirconium (Pocket Grip)",
+      "date": "2023-05-20",
+      "date_approx": false,
+      "price": "$105",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-zirconium-pocket-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-zirconium-pocket-grip.webp"
+    },
+    {
+      "id": "billet-click-zirconium-pocket-grip-polished",
+      "title": "Billet Click Pen Zirconium (Pocket Grip, Polished)",
+      "date": "2023-05-20",
+      "date_approx": false,
+      "price": "$105",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-zirconium-pocket-grip-polished.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-zirconium-pocket-grip-polished.webp"
+    },
+    {
+      "id": "billet-click-copper-smooth-grip",
+      "title": "Billet Click Pen Copper (Machined Smooth Grip)",
+      "date": "2023-09-25",
+      "date_approx": true,
+      "price": "$65",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-copper-smooth-grip.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-copper-smooth-grip.webp"
+    },
+    {
+      "id": "billet-click-zircuti-smooth-polished-limited",
+      "title": "Billet Click Pen Zircuti (Smooth Polished Limited)",
+      "date": "2024-10-09",
+      "date_approx": true,
+      "price": "$235",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-zircuti-smooth-polished-limited.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-zircuti-smooth-polished-limited.webp"
+    },
+    {
+      "id": "pr5-blue-ano-titanium-bolt",
+      "title": "PR5 Blue Ano Titanium Bolt Pen",
+      "date": "2025-01-09",
+      "date_approx": true,
+      "price": "$61",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/pr5-blue-ano-titanium-bolt.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/pr5-blue-ano-titanium-bolt.webp"
+    },
+    {
+      "id": "pr5-purple-ano-titanium-bolt",
+      "title": "PR5 Purple Ano Titanium Bolt Pen",
+      "date": "2025-01-09",
+      "date_approx": true,
+      "price": "$61",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/pr5-purple-ano-titanium-bolt.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/pr5-purple-ano-titanium-bolt.webp"
+    },
+    {
+      "id": "pr5-titanium-bolt",
+      "title": "PR5 Titanium Bolt Pen",
+      "date": "2025-01-09",
+      "date_approx": true,
+      "price": "$49",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/pr5-titanium-bolt.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/pr5-titanium-bolt.webp"
+    },
+    {
+      "id": "billet-click-timascus-smooth-polished-limited",
+      "title": "Billet Click Pen Timascus (Smooth Polished Limited)",
+      "date": "2025-01-22",
+      "date_approx": true,
+      "price": "$175",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-timascus-smooth-polished-limited.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-timascus-smooth-polished-limited.webp"
+    },
+    {
+      "id": "billet-click-timascus-zirconium-tip-smooth-polished-limited",
+      "title": "Billet Click Pen Timascus w/ Zirconium Tip (Smooth Polished Limited)",
+      "date": "2025-01-22",
+      "date_approx": true,
+      "price": "$175",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-timascus-zirconium-tip-smooth-polished-limited.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-timascus-zirconium-tip-smooth-polished-limited.webp"
+    },
+    {
+      "id": "billet-click-zircuti-zirconium-tip-smooth-polished-limited",
+      "title": "Billet Click Pen Zircuti w/ Zirconium Tip (Smooth Polished Limited)",
+      "date": "2025-01-22",
+      "date_approx": true,
+      "price": "$235",
+      "line": "Billet Click",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/billet-click-zircuti-zirconium-tip-smooth-polished-limited.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/billet-click-zircuti-zirconium-tip-smooth-polished-limited.webp"
+    },
+    {
+      "id": "pr5-titanium-bolt-entropic-milled-pockets",
+      "title": "PR5 Titanium Bolt Pen (Entropic Finish, Milled Pockets)",
+      "date": "2025-02-22",
+      "date_approx": true,
+      "price": "$96",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/pr5-titanium-bolt-entropic-milled-pockets.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/pr5-titanium-bolt-entropic-milled-pockets.webp"
+    },
+    {
+      "id": "pr5-titanium-bolt-full-entropic",
+      "title": "PR5 Titanium Bolt Pen (Full Entropic Finish)",
+      "date": "2025-05-24",
+      "date_approx": true,
+      "price": "$96",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/pr5-titanium-bolt-full-entropic.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/pr5-titanium-bolt-full-entropic.webp"
+    },
+    {
+      "id": "titanium-bolt-smooth-body",
+      "title": "Titanium Bolt Pen (Stone Wash, Smooth Body)",
+      "date": "2025-06-13",
+      "date_approx": true,
+      "price": "$49",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/titanium-bolt-smooth-body.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/titanium-bolt-smooth-body.webp"
+    },
+    {
+      "id": "pr5-copper-bolt",
+      "title": "PR5 Copper Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2025-07-10",
+      "date_approx": true,
+      "price": "$61",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/pr5-copper-bolt.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/pr5-copper-bolt.webp"
+    },
+    {
+      "id": "pr5-copper-bolt-short",
+      "title": "PR5 Copper Bolt Pen Short Version (Stone Wash, Groove Grip)",
+      "date": "2025-07-10",
+      "date_approx": true,
+      "price": "$61",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/pr5-copper-bolt-short.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/pr5-copper-bolt-short.webp"
+    },
+    {
+      "id": "pr5-copper-bolt-zirc-tip-blemish",
+      "title": "PR5 Copper Bolt Pen w/ Zirc Tip, Clip Retainer and Bolt (Blemish)",
+      "date": "2025-12-18",
+      "date_approx": true,
+      "price": "$100.99",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/pr5-copper-bolt-zirc-tip-blemish.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/pr5-copper-bolt-zirc-tip-blemish.webp"
+    },
+    {
+      "id": "brass-bolt-frag-milled",
+      "title": "Frag Milled Brass Bolt Pen (Stone Wash, Groove Grip)",
+      "date": "2026-08-16",
+      "date_approx": true,
+      "price": "$74",
+      "line": "Bolt Action",
+      "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/full/brass-bolt-frag-milled.webp",
+      "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/the-right-choice-painting-company/thumb/brass-bolt-frag-milled.webp"
+    }
+  ]
+}
