@@ -17420,6 +17420,20 @@
     "amount": 5,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-modern-fuel-56588668338467-20261228T084531",
+   "type": "restock",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "Adjustment kit for Adjustable Bolt Action Pen",
+   "product": "Adjustment kit for Adjustable Bolt Action Pen",
+   "product_url": "https://modernfuel.com/products/adjustment-kit-for-adjustable-bolt-action-pen",
+   "detected_at": "2026-12-28T08:45:31.677Z",
+   "price": {
+    "amount": 8,
+    "currency": "USD"
+   }
   }
  ]
 }
