@@ -7613,8 +7613,8 @@
       "baselined_at": "2026-12-12T06:49:00.949Z",
       "short": "SPOKE",
       "short_label": "SPOKE",
-      "changed_at": "2026-12-27T16:33:09.404Z",
-      "in_stock": 69,
+      "changed_at": "2026-12-28T05:33:30.841Z",
+      "in_stock": 64,
       "total": 179,
       "items": [
         {
@@ -7741,7 +7741,7 @@
           },
           "product": "LeadStream / Aluminum - 0.3mm",
           "product_url": "https://spokedesign.com/products/leadstream-0-3mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7778,66 +7778,6 @@
           "product": "LeadStream / Aluminum - 0.3mm",
           "product_url": "https://spokedesign.com/products/leadstream-0-3mm",
           "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "LeadStream / Aluminum - 0.7mm – Black/Black",
-          "url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "price": {
-            "amount": 59,
-            "currency": "USD"
-          },
-          "product": "LeadStream / Aluminum - 0.7mm",
-          "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "LeadStream / Aluminum - 0.7mm – Black/Red Slot",
-          "url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "price": {
-            "amount": 59,
-            "currency": "USD"
-          },
-          "product": "LeadStream / Aluminum - 0.7mm",
-          "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "LeadStream / Aluminum - 0.7mm – Graphite/Black",
-          "url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "price": {
-            "amount": 59,
-            "currency": "USD"
-          },
-          "product": "LeadStream / Aluminum - 0.7mm",
-          "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "LeadStream / Aluminum - 0.7mm – Orange/Black Slot",
-          "url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "price": {
-            "amount": 59,
-            "currency": "USD"
-          },
-          "product": "LeadStream / Aluminum - 0.7mm",
-          "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "LeadStream / Aluminum - 0.7mm – Purple/Black Slot",
-          "url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "price": {
-            "amount": 59,
-            "currency": "USD"
-          },
-          "product": "LeadStream / Aluminum - 0.7mm",
-          "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -14871,7 +14811,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-28T05:18:05.345Z",
+      "changed_at": "2026-12-28T05:33:30.841Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15758,7 +15698,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-28T05:18:05.345Z",
+      "changed_at": "2026-12-28T05:33:30.841Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16513,7 +16453,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-28T05:18:05.345Z",
+      "changed_at": "2026-12-28T05:33:30.841Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17463,7 +17403,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-28T05:18:05.345Z",
+      "changed_at": "2026-12-28T05:33:30.841Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20488,7 +20428,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-28T05:18:05.345Z",
+      "changed_at": "2026-12-28T05:33:30.841Z",
       "in_stock": 142,
       "total": 176,
       "items": [
@@ -23099,7 +23039,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-28T05:18:05.345Z",
+      "changed_at": "2026-12-28T05:33:30.841Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24315,7 +24255,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-28T05:18:05.345Z",
+      "changed_at": "2026-12-28T05:33:30.841Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25314,7 +25254,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-28T05:18:05.345Z",
+      "changed_at": "2026-12-28T05:33:30.841Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26347,6 +26287,91 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-spoke-design-47597318176980-20261228T053105",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "LeadStream / Aluminum - 0.7mm – Black/Black",
+      "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
+      "detected_at": "2026-12-28T05:31:05.027Z",
+      "price": {
+        "amount": 59,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "LeadStream / Aluminum - 0.7mm",
+      "in_stock_since": "2026-12-16T20:01:19.404Z",
+      "sold_out_in_ms": 984585623
+    },
+    {
+      "id": "soldout-spoke-design-47493820154068-20261228T053105",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "LeadStream / Aluminum - 0.7mm – Graphite/Black",
+      "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
+      "detected_at": "2026-12-28T05:31:05.027Z",
+      "price": {
+        "amount": 59,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "LeadStream / Aluminum - 0.7mm",
+      "in_stock_since": "2026-12-16T20:01:19.404Z",
+      "sold_out_in_ms": 984585623
+    },
+    {
+      "id": "soldout-spoke-design-47244563120340-20261228T053105",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "LeadStream / Aluminum - 0.7mm – Black/Red Slot",
+      "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
+      "detected_at": "2026-12-28T05:31:05.027Z",
+      "price": {
+        "amount": 59,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "LeadStream / Aluminum - 0.7mm",
+      "in_stock_since": "2026-12-16T20:01:19.404Z",
+      "sold_out_in_ms": 984585623
+    },
+    {
+      "id": "soldout-spoke-design-47244563087572-20261228T053105",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "LeadStream / Aluminum - 0.7mm – Purple/Black Slot",
+      "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
+      "detected_at": "2026-12-28T05:31:05.027Z",
+      "price": {
+        "amount": 59,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "LeadStream / Aluminum - 0.7mm",
+      "in_stock_since": "2026-12-16T20:01:19.404Z",
+      "sold_out_in_ms": 984585623
+    },
+    {
+      "id": "soldout-spoke-design-47244563054804-20261228T053105",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "LeadStream / Aluminum - 0.7mm – Orange/Black Slot",
+      "product_url": "https://spokedesign.com/products/adstream-aluminum-0-7mm",
+      "detected_at": "2026-12-28T05:31:05.027Z",
+      "price": {
+        "amount": 59,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "LeadStream / Aluminum - 0.7mm",
+      "in_stock_since": "2026-12-16T20:01:19.404Z",
+      "sold_out_in_ms": 984585623
+    },
     {
       "id": "soldout-american-edge-20027-20261228T041754",
       "type": "sold_out",
