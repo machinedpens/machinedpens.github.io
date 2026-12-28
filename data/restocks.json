@@ -2627,8 +2627,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-28T00:03:48.942Z",
-      "in_stock": 90,
+      "changed_at": "2026-12-28T02:48:02.849Z",
+      "in_stock": 89,
       "total": 183,
       "items": [
         {
@@ -3449,18 +3449,6 @@
           "product": "Red Modal Pen",
           "product_url": "https://karaskustoms.com/products/red-modal-pen",
           "qty": 9,
-          "qty_variants": 1
-        },
-        {
-          "name": "Satin Olive Bolt Pen – Smooth - Olive / Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/olive-bolt-pen",
-          "price": {
-            "amount": 70,
-            "currency": "USD"
-          },
-          "product": "Satin Olive Bolt Pen",
-          "product_url": "https://karaskustoms.com/products/olive-bolt-pen",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -14895,7 +14883,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-28T02:33:00.407Z",
+      "changed_at": "2026-12-28T02:48:02.849Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15782,7 +15770,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-28T02:33:00.407Z",
+      "changed_at": "2026-12-28T02:48:02.849Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16537,7 +16525,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-28T02:33:00.407Z",
+      "changed_at": "2026-12-28T02:48:02.849Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17487,7 +17475,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-28T02:33:00.407Z",
+      "changed_at": "2026-12-28T02:48:02.849Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20512,7 +20500,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-28T02:33:00.407Z",
+      "changed_at": "2026-12-28T02:48:02.849Z",
       "in_stock": 142,
       "total": 176,
       "items": [
@@ -23123,7 +23111,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-28T02:33:00.407Z",
+      "changed_at": "2026-12-28T02:48:02.849Z",
       "in_stock": 70,
       "total": 99,
       "items": [
@@ -24339,7 +24327,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-28T02:33:00.407Z",
+      "changed_at": "2026-12-28T02:48:02.849Z",
       "in_stock": 60,
       "total": 270,
       "items": [
@@ -25349,7 +25337,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-28T02:33:00.407Z",
+      "changed_at": "2026-12-28T02:48:02.849Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26382,6 +26370,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-49073540694116-20261228T024527",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Satin Olive Bolt Pen – Smooth - Olive / Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/olive-bolt-pen",
+      "detected_at": "2026-12-28T02:45:27.745Z",
+      "price": {
+        "amount": 70,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Satin Olive Bolt Pen"
+    },
     {
       "id": "soldout-karas-pen-co-67679286689892-20261228T000058",
       "type": "sold_out",
