@@ -2627,8 +2627,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-28T16:48:41.157Z",
-      "in_stock": 88,
+      "changed_at": "2026-12-28T18:59:26.118Z",
+      "in_stock": 87,
       "total": 183,
       "items": [
         {
@@ -2664,7 +2664,7 @@
           },
           "product": "Bankers \"Illuminated\" Dragonskin Pocket Modal",
           "product_url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release",
-          "qty": 5,
+          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -3156,16 +3156,6 @@
           },
           "product": "Green Apple Vertex Fountain Pen Day Special Release",
           "product_url": "https://karaskustoms.com/products/green-apple-vertex-fountain-pen-day-special-release"
-        },
-        {
-          "name": "Neon Pumpkin Decograph Cerakote Limited Release",
-          "url": "https://karaskustoms.com/products/neon-pumpkin-decograph-cerakote-release",
-          "price": {
-            "amount": 130,
-            "currency": "USD"
-          },
-          "product": "Neon Pumpkin Decograph Cerakote Limited Release",
-          "product_url": "https://karaskustoms.com/products/neon-pumpkin-decograph-cerakote-release"
         },
         {
           "name": "Ochre Vertex Limited Edition",
@@ -7378,7 +7368,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 102,
+          "qty": 101,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -7544,7 +7534,7 @@
           },
           "product": "Slim Click Pen",
           "product_url": "https://bigidesign.com/products/slim-click-pen",
-          "qty": 173,
+          "qty": 172,
           "qty_variants": 4,
           "variants_in_stock": 4,
           "variants_total": 6
@@ -14813,7 +14803,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-28T18:48:09.475Z",
+      "changed_at": "2026-12-28T18:59:26.118Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15700,7 +15690,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-28T18:48:09.475Z",
+      "changed_at": "2026-12-28T18:59:26.118Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16455,7 +16445,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-28T18:48:09.475Z",
+      "changed_at": "2026-12-28T18:59:26.118Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17405,7 +17395,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-28T18:48:09.475Z",
+      "changed_at": "2026-12-28T18:59:26.118Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20430,7 +20420,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-28T18:48:09.475Z",
+      "changed_at": "2026-12-28T18:59:26.118Z",
       "in_stock": 142,
       "total": 176,
       "items": [
@@ -23041,7 +23031,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-28T18:48:09.475Z",
+      "changed_at": "2026-12-28T18:59:26.118Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24257,7 +24247,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-28T18:48:09.475Z",
+      "changed_at": "2026-12-28T18:59:26.118Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25256,7 +25246,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-28T18:48:09.475Z",
+      "changed_at": "2026-12-28T18:59:26.118Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26289,6 +26279,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-67821746192484-20261228T185640",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Neon Pumpkin Decograph Cerakote Limited Release",
+      "product_url": "https://karaskustoms.com/products/neon-pumpkin-decograph-cerakote-release",
+      "detected_at": "2026-12-28T18:56:40.828Z",
+      "price": {
+        "amount": 130,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Neon Pumpkin Decograph Cerakote Limited Release"
+    },
     {
       "id": "restock-karas-pen-co-48632612651108-20261228T164530",
       "type": "restock",
