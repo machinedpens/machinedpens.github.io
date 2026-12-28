@@ -17295,6 +17295,21 @@
     "amount": 55,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-american-edge-20027-20261228T041754",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "maverick-customs",
+   "watch_id": "american-edge",
+   "product_name": "Maverick Customs Flipper Universal Pen Sculpted Light Blue Titanium w/ Brass Flipper 106",
+   "product": "Maverick Customs Flipper Universal Pen Sculpted Light Blue Titanium w/ Brass Flipper 106",
+   "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-sculpted-light-blue-titanium-w-brass-flipper-106/",
+   "detected_at": "2026-12-28T04:17:54.647Z",
+   "price": {
+    "amount": 175,
+    "currency": "USD"
+   }
   }
  ]
 }
