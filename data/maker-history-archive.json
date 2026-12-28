@@ -17434,6 +17434,20 @@
     "amount": 8,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-karas-pen-co-69274951319652-20261228T161528",
+   "type": "sold_out",
+   "maker_slug": "karas-pen-co",
+   "watch_id": "karas-pen-co",
+   "product_name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
+   "product": "XVIII Anniversary Limited Edition Bundle",
+   "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+   "detected_at": "2026-12-28T16:15:28.104Z",
+   "price": {
+    "amount": 210,
+    "currency": "USD"
+   }
   }
  ]
 }

@@ -2627,8 +2627,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-28T06:18:19.674Z",
-      "in_stock": 88,
+      "changed_at": "2026-12-28T16:18:35.493Z",
+      "in_stock": 87,
       "total": 183,
       "items": [
         {
@@ -3534,16 +3534,6 @@
           "product_url": "https://karaskustoms.com/products/winter-wonderland-vertex-limited-edition"
         },
         {
-          "name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
-          "url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
-          "price": {
-            "amount": 210,
-            "currency": "USD"
-          },
-          "product": "XVIII Anniversary Limited Edition Bundle",
-          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
-        },
-        {
           "name": "XVIII Anniversary Limited Edition Bundle – Monteverde P41BK Extra Fine Gel - Black",
           "url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
           "price": {
@@ -3551,7 +3541,9 @@
             "currency": "USD"
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
-          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
+          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "XVIII Anniversary Limited Edition Bundle – Monteverde P42BK Fine Gel - Black",
@@ -3561,7 +3553,9 @@
             "currency": "USD"
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
-          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
+          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "XVIII Anniversary Limited Edition Bundle – Schmidt EasyFlow 9000 - Black",
@@ -3571,7 +3565,9 @@
             "currency": "USD"
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
-          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle"
+          "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Zombie Blood Splatter Decograph Cerakote Limited Release",
@@ -7068,7 +7064,7 @@
           },
           "product": "Anodized Aluminum \"Full Sized\" Fountain Pen",
           "product_url": "https://www.schondsgn.com/products/new-schon-dsgn-full-sized-fountain-pen",
-          "qty": 313,
+          "qty": 311,
           "qty_variants": 34,
           "variants_in_stock": 34,
           "variants_total": 35
@@ -7082,7 +7078,7 @@
           },
           "product": "Anodized Aluminum \"Pocket Six\" Fountain Pen",
           "product_url": "https://www.schondsgn.com/products/pocket-six-matching-grip",
-          "qty": 193,
+          "qty": 192,
           "qty_variants": 22,
           "variants_in_stock": 22,
           "variants_total": 23
@@ -8131,7 +8127,7 @@
           },
           "product": "Roady XL (v3) - Black Accents",
           "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -8143,7 +8139,7 @@
           },
           "product": "Roady XL (v3) - Black Accents",
           "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -8155,7 +8151,7 @@
           },
           "product": "Roady XL (v3) - Black Accents",
           "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -8167,7 +8163,7 @@
           },
           "product": "Roady XL (v3) - Black Accents",
           "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -10593,7 +10589,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-28T16:03:49.142Z",
+      "changed_at": "2026-12-28T16:18:35.493Z",
       "in_stock": 13,
       "total": 19,
       "items": [
@@ -10709,7 +10705,7 @@
           "name": "Nova Pocket Ultem",
           "url": "https://www.namisu.com/products/nova-pocket-ultem",
           "price": {
-            "amount": 76,
+            "amount": 77,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem",
@@ -14805,7 +14801,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-28T16:03:49.142Z",
+      "changed_at": "2026-12-28T16:18:35.493Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15692,7 +15688,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-28T16:03:49.142Z",
+      "changed_at": "2026-12-28T16:18:35.493Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16447,7 +16443,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-28T16:03:49.142Z",
+      "changed_at": "2026-12-28T16:18:35.493Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17397,7 +17393,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-28T16:03:49.142Z",
+      "changed_at": "2026-12-28T16:18:35.493Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20422,7 +20418,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-28T16:03:49.142Z",
+      "changed_at": "2026-12-28T16:18:35.493Z",
       "in_stock": 142,
       "total": 176,
       "items": [
@@ -23033,7 +23029,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-28T16:03:49.142Z",
+      "changed_at": "2026-12-28T16:18:35.493Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24249,7 +24245,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-28T16:03:49.142Z",
+      "changed_at": "2026-12-28T16:18:35.493Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25248,7 +25244,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-28T16:03:49.142Z",
+      "changed_at": "2026-12-28T16:18:35.493Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26281,6 +26277,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-69274951319652-20261228T161528",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "XVIII Anniversary Limited Edition Bundle – Fisher Space Pen® refill - Black",
+      "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
+      "detected_at": "2026-12-28T16:15:28.104Z",
+      "price": {
+        "amount": 210,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "XVIII Anniversary Limited Edition Bundle"
+    },
     {
       "id": "restock-modern-fuel-56588668338467-20261228T084531",
       "type": "restock",
