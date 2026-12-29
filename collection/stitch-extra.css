@@ -1,0 +1,88 @@
+/* Stitch rebuild: base fixes, legacy screens, responsive layout. */
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+  display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box;
+  overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+[hidden] { display: none !important; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+dialog::backdrop { background-color: rgba(35, 25, 23, 0.45); }
+dialog { border: 0; }
+
+body.stitch-on { background: #FFF8F6 !important; color: #231917; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+body.stitch-on > header.site-header, body.stitch-on > .mc-header, body.stitch-on > #mc-nav { display: none !important; }
+body.stitch-on .mc-main, body.stitch-on main#main { max-width: none !important; padding: 0 !important; margin: 0 !important; width: 100%; }
+body.stitch-on #mc-app { padding: 0; margin: 0; }
+body.stitch-on .skip { position: absolute; left: -9999px; }
+
+/* Search: give the icon and placeholder room */
+body.stitch-on #search-input { padding-left: 40px !important; }
+body.stitch-on #search-input::-webkit-search-cancel-button { display: none; }
+
+/* Photos inside Stitch frames */
+.stitch-screen img[data-photo-kind], .stitch-screen .ux-photo img, dialog img[data-photo-kind] { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stitch-photo-empty { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #89726D; background: #FFF0EE; }
+.stitch-photo-empty .material-symbols-outlined { font-size: 32px; }
+
+/* Legacy screens (wishlist, settings, sign-in) in the Stitch palette */
+body.stitch-on #mc-app.stitch-legacy { max-width: 640px; margin: 0 auto !important; padding: 16px !important; }
+body.stitch-on .stitch-legacy-bar { max-width: 640px; margin: 0 auto; padding: 12px 16px 0; }
+body.stitch-on .stitch-legacy .mc-card, body.stitch-on .stitch-legacy .mc-section { background: #fff; border: 1px solid rgba(221,192,186,.5); border-radius: 16px; box-shadow: 0 4px 16px -4px rgba(35,25,23,.08); }
+body.stitch-on .stitch-legacy h1, body.stitch-on .stitch-legacy h2 { font-family: "Fraunces", serif; }
+
+/* Menus */
+.stitch-menu { position: absolute; right: 16px; top: 60px; z-index: 40; min-width: 200px; display: flex; flex-direction: column; }
+.stitch-menu button, .stitch-menu a { display: block; width: 100%; text-align: left; padding: 10px 14px; border-radius: 10px; font: 600 14px "Plus Jakarta Sans", sans-serif; color: #231917; background: transparent; border: 0; text-decoration: none; cursor: pointer; }
+.stitch-menu button:hover, .stitch-menu a:hover { background: #FFF0EE; }
+
+/* Autocomplete lists on the add screen */
+body.stitch-on .mc-ac-list { position: absolute; z-index: 30; left: 0; right: 0; top: 100%; background: #fff; border: 1px solid #DDC0BA; border-radius: 12px; box-shadow: 0 8px 24px -6px rgba(35,25,23,.18); max-height: 280px; overflow: auto; }
+body.stitch-on .mc-field, body.stitch-on .stitch-ac-wrap { position: relative; }
+
+/* Desktop */
+@media (min-width: 768px) {
+  body.stitch-on .stitch-wrap { max-width: 1120px !important; padding-left: 24px; padding-right: 24px; }
+  body.stitch-on .stitch-wrap > header, body.stitch-on .stitch-wrap > main { padding-left: 24px; padding-right: 24px; }
+  body.stitch-on .stitch-screen #pen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  body.stitch-on .stitch-form-wrap, body.stitch-on .stitch-spending { max-width: 760px !important; }
+  body.stitch-on dialog { max-width: 560px !important; }
+}
+@media (min-width: 1100px) {
+  body.stitch-on .stitch-screen #pen-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  body.stitch-on .stitch-details main { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start; }
+  body.stitch-on .stitch-details main > section:first-of-type { grid-row: span 6; position: sticky; top: 88px; }
+}
+
+/* Photo wrappers from the old UI must fill the Stitch photo frame */
+.stitch-screen .ux-photo, dialog .ux-photo { display: block !important; width: 100%; height: 100%; background: #FFF0EE; }
+.stitch-screen .ux-photo > img, dialog .ux-photo > img { width: 100%; height: 100%; object-fit: cover; }
+.stitch-screen .aspect-square > img, .stitch-screen .aspect-\[4\/3\] > img { width: 100%; height: 100%; object-fit: cover; }
+
+body.stitch-on #mc-app .mc-qa-head { display: none !important; }
+body.stitch-on #collection-summary { white-space: nowrap; }
+body.stitch-on .stitch-screen h1 { white-space: nowrap; }
+body.stitch-on .mc-qa-secondary { text-align: center; padding: 0 16px 32px; }
+body.stitch-on .mc-qa-secondary .mc-qa-link { font: 600 12px "Plus Jakarta Sans", sans-serif; color: #56423E; }
+body.stitch-on #mc-banner { max-width: 448px; margin: 8px auto 0; }
+
+/* Add screen: old form controls restyled to the Stitch inputs and chips */
+body.stitch-on #mc-app input[type=text], body.stitch-on #mc-app input[type=number],
+body.stitch-on #mc-app input[type=url], body.stitch-on #mc-app input:not([type]),
+body.stitch-on #mc-app select, body.stitch-on #mc-app textarea {
+  background: #FFFFFF !important; border: 1px solid #DDC0BA !important; border-radius: 12px !important;
+  color: #231917 !important; font-family: "Plus Jakarta Sans", sans-serif; box-shadow: none !important;
+}
+body.stitch-on #mc-app #pf-price, body.stitch-on #mc-app #pf-opt-weight, body.stitch-on #mc-app #pf-opt-diameter,
+body.stitch-on #mc-app #pf-opt-length, body.stitch-on #mc-app #pf-opt-refill { font-family: "JetBrains Mono", monospace !important; }
+body.stitch-on #mc-app label, body.stitch-on #mc-app .mc-field > label { color: #231917; font-weight: 600; }
+body.stitch-on #mc-app [data-next-bought], body.stitch-on #mc-app .ux-chip {
+  background: #FFFFFF !important; border: 1px solid #DDC0BA !important; color: #231917 !important; border-radius: 9999px !important;
+  padding: 8px 16px !important; font: 600 12px "Plus Jakarta Sans", sans-serif !important; min-height: 36px;
+}
+body.stitch-on #mc-app [aria-pressed=true], body.stitch-on #mc-app .alloy-chip[aria-pressed=true] {
+  background: #515F74 !important; border-color: #515F74 !important; color: #FFFFFF !important;
+}
+body.stitch-on #mc-app [data-next-market] { border-radius: 9999px !important; }
+body.stitch-on #mc-app .mc-qa-date-actions, body.stitch-on #mc-app #pf-date-hint:empty { }
+body.stitch-on #mc-app .next-compact { background: transparent !important; border: 0 !important; padding: 0 !important; }
