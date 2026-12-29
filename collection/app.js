@@ -461,6 +461,7 @@
           '<p class="mc-privacy">This page only accesses the collection files it creates.</p>' +
         '</div>';
       var btn = $('#mc-signin');
+      if (window.MPStore.prepareSignIn) window.MPStore.prepareSignIn();
       if (btn) btn.addEventListener('click', function () {
         setBusy(btn, true, 'Signing in…');
         window.MPStore.signIn().then(function () {
@@ -590,14 +591,27 @@
   function renderError() {
     navEl.hidden = true;
     var msg = state.error && state.error.message ? state.error.message : 'Something went wrong.';
+    var needsSignIn = !state.demo && state.error && (state.error.code === 'auth' || state.error.code === 'cancelled' || state.error.status === 401 || !window.MPStore.isSignedIn());
     appEl.innerHTML =
       '<div class="mc-card mc-center">' +
         '<h1>Couldn\'t load your collection</h1>' +
         '<p>' + esc(msg) + '</p>' +
-        '<button type="button" class="mc-btn mc-btn-primary" id="mc-retry">Retry</button>' +
+        '<button type="button" class="mc-btn mc-btn-primary" id="mc-retry">' + (needsSignIn ? 'Sign in again' : 'Retry') + '</button>' +
       '</div>';
     $('#mc-retry').addEventListener('click', function () {
       if (state.demo) startLoad(true);
+      else if (needsSignIn) {
+        var retry = this;
+        setBusy(retry, true, 'Signing in…');
+        window.MPStore.signIn().then(function () {
+          state.signedIn = true;
+          state.error = null;
+          afterSignIn();
+        }).catch(function (err) {
+          setBusy(retry, false);
+          toast(err && err.message ? err.message : 'Sign in failed.', true);
+        });
+      }
       else if (state.signedIn) startLoad(false);
       else renderSignedOut(false);
     });
@@ -1318,11 +1332,11 @@
         var api = dataApi();
         Promise.resolve()
           .then(function () {
-            return Promise.all(p.txns.map(function (t) { return api.deleteTxn(t.id); }));
+            return api.deleteTxns ? api.deleteTxns(p.txns.map(function (t) { return t.id; })) : Promise.all(p.txns.map(function (t) { return api.deleteTxn(t.id); }));
           })
           .then(function () {
-            return Promise.all(state.model.usage.filter(function (u) { return u.penId === p.id; })
-              .map(function (u) { return api.deleteUsage(u.id); }));
+            var usage = state.model.usage.filter(function (u) { return u.penId === p.id; });
+            return api.deleteUsages ? api.deleteUsages(usage.map(function (u) { return u.id; })) : Promise.all(usage.map(function (u) { return api.deleteUsage(u.id); }));
           })
           .then(function () { return api.deletePenRow(p.id); })
           .then(function () {
