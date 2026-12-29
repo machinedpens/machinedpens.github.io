@@ -15085,7 +15085,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T20:18:12.070Z",
+      "changed_at": "2026-12-29T20:33:54.104Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15972,7 +15972,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T20:18:12.070Z",
+      "changed_at": "2026-12-29T20:33:54.104Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16727,7 +16727,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T20:18:12.070Z",
+      "changed_at": "2026-12-29T20:33:54.104Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17677,7 +17677,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T20:18:12.070Z",
+      "changed_at": "2026-12-29T20:33:54.104Z",
       "in_stock": 247,
       "total": 524,
       "items": [
@@ -20680,7 +20680,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T20:18:12.070Z",
+      "changed_at": "2026-12-29T20:33:54.104Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23260,7 +23260,7 @@
           "product": "URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Blue Ti Chaos Seigaiha™",
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-blue-ti-chaos-seigaiha",
           "maker": "magnus-pens",
-          "qty": 24,
+          "qty": 23,
           "qty_variants": 1
         },
         {
@@ -23299,7 +23299,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T20:18:12.070Z",
+      "changed_at": "2026-12-29T20:33:54.104Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24515,7 +24515,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T20:18:12.070Z",
+      "changed_at": "2026-12-29T20:33:54.104Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25514,7 +25514,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T20:18:12.070Z",
+      "changed_at": "2026-12-29T20:33:54.104Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -36092,70 +36092,6 @@
       "product": "Quick-Release Cap Keychain",
       "in_stock_since": "2026-12-14T20:31:31.166Z",
       "sold_out_in_ms": 89101345
-    },
-    {
-      "id": "new-arizona-custom-knives-1161004-20261215T203133",
-      "type": "new",
-      "maker_slug": null,
-      "maker": "fellhoelter",
-      "watch_id": "arizona-custom-knives",
-      "product_name": "Full ZircuTi Fluted TiBolt G2",
-      "product_url": "https://www.arizonacustomknives.com/products/1161004/",
-      "detected_at": "2026-12-15T20:31:33.903Z",
-      "price": {
-        "amount": 1800,
-        "currency": "USD"
-      },
-      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
-      "product": "Full ZircuTi Fluted TiBolt G2"
-    },
-    {
-      "id": "new-arizona-custom-knives-1161002-20261215T203133",
-      "type": "new",
-      "maker_slug": null,
-      "maker": "fellhoelter",
-      "watch_id": "arizona-custom-knives",
-      "product_name": "TiBolt Pen - Fellhoelter x Strider FWP",
-      "product_url": "https://www.arizonacustomknives.com/products/1161002/",
-      "detected_at": "2026-12-15T20:31:33.903Z",
-      "price": {
-        "amount": 450,
-        "currency": "USD"
-      },
-      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
-      "product": "TiBolt Pen - Fellhoelter x Strider FWP"
-    },
-    {
-      "id": "new-arizona-custom-knives-1160996-20261215T203133",
-      "type": "new",
-      "maker_slug": null,
-      "maker": "fellhoelter",
-      "watch_id": "arizona-custom-knives",
-      "product_name": "Captain Axel Wilson Tibolt - Red Wilson Face & Monochrome Zircuti Clip",
-      "product_url": "https://www.arizonacustomknives.com/products/1160996/",
-      "detected_at": "2026-12-15T20:31:33.903Z",
-      "price": {
-        "amount": 500,
-        "currency": "USD"
-      },
-      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
-      "product": "Captain Axel Wilson Tibolt - Red Wilson Face & Monochrome Zircuti Clip"
-    },
-    {
-      "id": "new-arizona-custom-knives-1160994-20261215T203133",
-      "type": "new",
-      "maker_slug": null,
-      "maker": "fellhoelter",
-      "watch_id": "arizona-custom-knives",
-      "product_name": "9TiBolt Prototype (Slender)",
-      "product_url": "https://www.arizonacustomknives.com/products/1160994/",
-      "detected_at": "2026-12-15T20:31:33.903Z",
-      "price": {
-        "amount": 265,
-        "currency": "USD"
-      },
-      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
-      "product": "9TiBolt Prototype (Slender)"
     }
   ]
 }
