@@ -15085,7 +15085,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T19:18:30.507Z",
+      "changed_at": "2026-12-29T19:33:32.623Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15972,7 +15972,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T19:18:30.507Z",
+      "changed_at": "2026-12-29T19:33:32.623Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16727,7 +16727,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T19:18:30.507Z",
+      "changed_at": "2026-12-29T19:33:32.623Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17677,7 +17677,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T19:18:30.507Z",
+      "changed_at": "2026-12-29T19:33:32.623Z",
       "in_stock": 247,
       "total": 524,
       "items": [
@@ -20680,8 +20680,8 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T19:18:30.507Z",
-      "in_stock": 141,
+      "changed_at": "2026-12-29T19:33:32.623Z",
+      "in_stock": 140,
       "total": 176,
       "items": [
         {
@@ -21487,17 +21487,6 @@
           },
           "product": "Sergey Rogovets Custom Bolt Action Pen Titanium 5.5\" Parker",
           "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-5-5-parker-gdwx/",
-          "maker": "sergey-rogovets"
-        },
-        {
-          "name": "Sergey Rogovets Custom Bolt Action Pen Titanium/Brass 5.5\" Parker",
-          "url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-brass-5-5-parker/",
-          "price": {
-            "amount": 360,
-            "currency": "USD"
-          },
-          "product": "Sergey Rogovets Custom Bolt Action Pen Titanium/Brass 5.5\" Parker",
-          "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-brass-5-5-parker/",
           "maker": "sergey-rogovets"
         },
         {
@@ -23321,7 +23310,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T19:18:30.507Z",
+      "changed_at": "2026-12-29T19:33:32.623Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24537,7 +24526,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T19:18:30.507Z",
+      "changed_at": "2026-12-29T19:33:32.623Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25536,7 +25525,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T19:18:30.507Z",
+      "changed_at": "2026-12-29T19:33:32.623Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26569,6 +26558,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-eknives-40623-20261229T193205",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "sergey-rogovets",
+      "watch_id": "eknives",
+      "product_name": "Sergey Rogovets Custom Bolt Action Pen Titanium/Brass 5.5\" Parker",
+      "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-brass-5-5-parker/",
+      "detected_at": "2026-12-29T19:32:05.304Z",
+      "price": null,
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Sergey Rogovets Custom Bolt Action Pen Titanium/Brass 5.5\" Parker",
+      "in_stock_since": "2026-12-23T00:46:58.683Z",
+      "sold_out_in_ms": 585906621
+    },
     {
       "id": "new-inventery-49154002026668-20261229T190037",
       "type": "new",

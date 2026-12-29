@@ -18275,6 +18275,20 @@
     "amount": 415,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-eknives-40623-20261229T193205",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "sergey-rogovets",
+   "watch_id": "eknives",
+   "product_name": "Sergey Rogovets Custom Bolt Action Pen Titanium/Brass 5.5\" Parker",
+   "product": "Sergey Rogovets Custom Bolt Action Pen Titanium/Brass 5.5\" Parker",
+   "product_url": "https://eknives.com/sergey-rogovets-custom-bolt-action-pen-titanium-brass-5-5-parker/",
+   "detected_at": "2026-12-29T19:32:05.304Z",
+   "price": null,
+   "in_stock_since": "2026-12-23T00:46:58.683Z",
+   "sold_out_in_ms": 585906621
   }
  ]
 }
