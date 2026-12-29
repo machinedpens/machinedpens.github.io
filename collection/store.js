@@ -76,10 +76,15 @@
       script.defer = true;
       script.onload = function () {
         if (window.google && window.google.accounts && window.google.accounts.oauth2) resolve();
-        else reject(makeError('Google sign-in failed to load.', 'auth'));
+        else {
+          GIS_PROMISE = null;
+          script.remove();
+          reject(makeError('Google sign-in failed to load.', 'auth'));
+        }
       };
       script.onerror = function () {
         GIS_PROMISE = null;
+        script.remove();
         reject(makeError('Google sign-in failed to load. Check your connection.', 'offline'));
       };
       document.head.appendChild(script);
@@ -109,35 +114,73 @@
     });
   }
 
+  var AUTH_PENDING = null;
+  var NEED_CONSENT = false;
+
   function requestToken(promptValue) {
-    return ensureTokenClient().then(function (base) {
+    if (AUTH_PENDING) return AUTH_PENDING;
+
+    function launch(client) {
       return new Promise(function (resolve, reject) {
         var settled = false;
-        function done(resp) {
+        function finish(err, value) {
           if (settled) return;
           settled = true;
+          if (err) reject(err);
+          else resolve(value);
+        }
+        client.callback = function (resp) {
+          if (settled) return;
           if (resp && resp.access_token) {
+            var granted = resp.scope === undefined ? [SCOPE] : String(resp.scope).split(' ');
+            if (granted.indexOf(SCOPE) < 0) {
+              TOKEN = null;
+              NEED_CONSENT = true;
+              finish(makeError('Allow access to the collection files in Google Drive to continue.', 'auth'));
+              return;
+            }
             var expiresIn = Number(resp.expires_in) || 3600;
+            NEED_CONSENT = false;
             TOKEN = {
               accessToken: resp.access_token,
               expiresAt: Date.now() + (expiresIn * 1000) - 30000
             };
-            resolve(TOKEN);
+            finish(null, TOKEN);
           } else if (resp && resp.error) {
             var code = resp.error === 'access_denied' ? 'cancelled' : 'auth';
-            reject(makeError(resp.error_description || 'Sign in was cancelled or failed.', code));
+            finish(makeError(resp.error === 'access_denied' ? 'Google sign-in was cancelled or access was denied.' : (resp.error_description || 'Sign in was cancelled or failed.'), code));
           } else {
-            reject(makeError('Sign in was cancelled or failed.', 'auth'));
+            finish(makeError('Sign in was cancelled or failed.', 'auth'));
           }
-        }
+        };
+        client.error_callback = function (err) {
+          var type = err && err.type;
+          var msg = type === 'popup_failed_to_open'
+            ? 'The Google sign-in window was blocked. Allow pop-ups for this site and try again.'
+            : type === 'popup_closed'
+              ? 'The Google sign-in window was closed. Try again.'
+              : 'Sign in failed. Try again.';
+          finish(makeError(msg, type === 'popup_closed' ? 'cancelled' : 'auth'));
+        };
         try {
-          base.callback = done;
-          base.requestAccessToken({ prompt: promptValue || '' });
+          client.requestAccessToken({ prompt: NEED_CONSENT ? 'consent' : (promptValue || '') });
         } catch (e) {
-          reject(makeError('Sign in failed. Try again.', 'auth'));
+          finish(makeError('Sign in failed. Try again.', 'auth'));
         }
       });
-    });
+    }
+
+    // Open the popup synchronously when the library is already loaded, preserving the user gesture.
+    var p = TOKEN_CLIENT ? launch(TOKEN_CLIENT) : ensureTokenClient().then(launch);
+    AUTH_PENDING = p;
+    function clear() { if (AUTH_PENDING === p) AUTH_PENDING = null; }
+    p.then(clear, clear);
+    return p;
+  }
+
+  function prepareSignIn() {
+    if (!isConfigured()) return Promise.resolve();
+    return ensureTokenClient().then(function () {}, function () { /* retry when the user clicks */ });
   }
 
   function signIn() {
@@ -145,7 +188,11 @@
     return requestToken('');
   }
 
-  function refreshSilently() {
+  function refreshAfter401(usedToken) {
+    // Another concurrent request may already have refreshed the token.
+    if (TOKEN && TOKEN.accessToken !== usedToken && TOKEN.expiresAt > Date.now()) {
+      return Promise.resolve(TOKEN.accessToken);
+    }
     TOKEN = null;
     return requestToken('').catch(function () {
       throw makeError('Sign in again to continue.', 'auth');
@@ -184,17 +231,30 @@
       var headers = Object.assign({}, options.headers || {});
       headers.Authorization = 'Bearer ' + token;
       var init = Object.assign({}, options, { headers: headers });
-      return fetch(url, init).then(function (resp) {
-        if (resp.status === 401) {
-          if (retried) return resp;
-          return refreshSilently().then(function () {
-            return apiFetch(url, options, true);
-          });
-        }
-        return resp;
-      }, function () {
-        throw makeError("You're offline. Changes can't be saved right now.", 'offline');
-      });
+      function send(attempt) {
+        var h = Object.assign({}, options.headers || {});
+        // Use the current token if an earlier retry refreshed it.
+        h.Authorization = 'Bearer ' + (TOKEN && attempt > 0 ? TOKEN.accessToken : token);
+        var sentToken = h.Authorization.slice(7);
+        return fetch(url, Object.assign({}, init, { headers: h })).then(function (resp) {
+          if (resp.status === 401) {
+            if (retried) return resp;
+            return refreshAfter401(sentToken).then(function () {
+              return apiFetch(url, options, true);
+            });
+          }
+          // 429 means Google rejected the request before applying it.
+          if (resp.status === 429 && attempt < 2) {
+            return new Promise(function (resolve) {
+              setTimeout(resolve, (attempt + 1) * 1500 + Math.floor(Math.random() * 500));
+            }).then(function () { return send(attempt + 1); });
+          }
+          return resp;
+        }, function () {
+          throw makeError("You're offline. Changes can't be saved right now.", 'offline');
+        });
+      }
+      return send(0);
     });
   }
 
@@ -210,15 +270,30 @@
     });
   }
 
+  // Google repeated query parameters must appear as separate key=value pairs.
+  function queryString(query) {
+    var params = new URLSearchParams();
+    Object.keys(query).forEach(function (key) {
+      var value = query[key];
+      if (value === undefined || value === null) return;
+      if (Array.isArray(value)) {
+        value.forEach(function (item) { params.append(key, String(item)); });
+      } else {
+        params.append(key, String(value));
+      }
+    });
+    return params.toString();
+  }
+
   function driveUrl(path, query) {
     var url = 'https://www.googleapis.com/drive/v3/' + path;
-    if (query) url += '?' + new URLSearchParams(query).toString();
+    if (query) url += '?' + queryString(query);
     return url;
   }
 
   function sheetsUrl(path, query) {
     var url = 'https://sheets.googleapis.com/v4/' + path;
-    if (query) url += '?' + new URLSearchParams(query).toString();
+    if (query) url += '?' + queryString(query);
     return url;
   }
 
@@ -254,7 +329,6 @@
       .then(function (f) { return !!f && !f.trashed; })
       .catch(function (err) {
         if (err.status === 404) return false;
-        if (err.status === 403) return false;
         throw err;
       });
   }
@@ -342,7 +416,7 @@
       tx + '$C$2:$C$' + LAST + '=$A' + r + ',REGEXMATCH(' + tx + '$D$2:$D$' + LAST + ',"^(Sell|Trade Out|Gift Given|Return)$")),1,FALSE),' +
       'SWITCH(INDEX(d,1,2),"Sell","Sold","Trade Out","Traded","Gift Given","Gifted","Return","Returned","Owned")),"Owned"))';
     var acquired = '=IF($A' + r + '="","",IFERROR(MIN(FILTER(' + tx + '$B$2:$B$' + LAST + ',' + tx + '$C$2:$C$' + LAST + '=$A' + r +
-      ',REGEXMATCH(' + tx + '$D$2:$D$' + LAST + ',"^(Buy|Trade In|Gift Received)$"))),"")';
+      ',REGEXMATCH(' + tx + '$D$2:$D$' + LAST + ',"^(Buy|Trade In|Gift Received)$"))),""))';
     function sumM(type) { return 'SUMIFS(' + tx + '$M$2:$M$' + LAST + ',' + tx + '$C$2:$C$' + LAST + ',$A' + r + ',' + tx + '$D$2:$D$' + LAST + ',"' + type + '")'; }
     function sumI(type) { return 'SUMIFS(' + tx + '$I$2:$I$' + LAST + ',' + tx + '$C$2:$C$' + LAST + ',$A' + r + ',' + tx + '$D$2:$D$' + LAST + ',"' + type + '")'; }
     var landed = '=IF($A' + r + '="","",' + sumM('Buy') + '+' + sumM('Upgrade/Part') + '+' + sumM('Trade In') + '+' + sumM('Gift Received') +
@@ -375,12 +449,35 @@
     return [line, cash];
   }
 
+  var CREATING = null;
   function createCollection() {
-    return Promise.all([createFolder(), createSpreadsheet()]).then(function (results) {
-      var ids = { folderId: results[0], sheetId: results[1] };
-      writeIds(ids);
-      return setupWorkbook(ids.sheetId).then(function () { return ids; });
+    if (CREATING) return CREATING;
+    CREATING = findCollection().then(function (found) {
+      var ids = { folderId: found && found.folderId, sheetId: found && found.sheetId };
+      var sheetExisted = !!ids.sheetId;
+      var folderP = ids.folderId ? Promise.resolve(ids.folderId) : createFolder().then(function (id) {
+        ids.folderId = id;
+        writeIds(ids);
+        return id;
+      });
+      var sheetP = ids.sheetId ? Promise.resolve(ids.sheetId) : createSpreadsheet().then(function (id) {
+        ids.sheetId = id;
+        writeIds(ids);
+        return id;
+      });
+      return Promise.all([folderP, sheetP]).then(function () {
+        writeIds(ids);
+        READY[ids.sheetId] = null;
+        return (sheetExisted ? ensureWorkbook(ids.sheetId) : setupWorkbook(ids.sheetId)).then(function () {
+          READY[ids.sheetId] = Promise.resolve();
+          return ids;
+        });
+      });
     });
+    var current = CREATING;
+    function clear() { if (CREATING === current) CREATING = null; }
+    current.then(clear, clear);
+    return current;
   }
 
   function createFolder() {
@@ -400,7 +497,7 @@
   }
 
   function getMeta(sheetId) {
-    return apiJson('GET', sheetsUrl('spreadsheets/' + sheetId, { fields: 'sheets(properties(sheetId,title,index),charts(chartId))' }));
+    return apiJson('GET', sheetsUrl('spreadsheets/' + sheetId, { fields: 'sheets(properties(sheetId,title,index,gridProperties),charts(chartId),conditionalFormats)' }));
   }
 
   // Safe to call again: only adds missing tabs, rewrites headers/formulas, skips charts if present.
@@ -409,7 +506,7 @@
     return getMeta(sheetId).then(function (meta) {
       var titles = (meta.sheets || []).map(function (s) { return s.properties.title; });
       var requests = [];
-      if (titles.indexOf('Dashboard') < 0 && meta.sheets && meta.sheets.length) {
+      if (titles.indexOf('Dashboard') < 0 && meta.sheets && meta.sheets.length === 1 && TABS.indexOf(titles[0]) < 0) {
         requests.push({ updateSheetProperties: { properties: { sheetId: meta.sheets[0].properties.sheetId, title: 'Dashboard' }, fields: 'title' } });
         titles[0] = 'Dashboard';
       }
@@ -421,6 +518,11 @@
       if (!requests.length) return meta;
       return apiJson('POST', base + ':batchUpdate', { requests: requests }).then(function () { return getMeta(sheetId); });
     }).then(function (meta) {
+      return apiJson('GET', sheetsUrl('spreadsheets/' + sheetId + '/values/' + encodeURIComponent("'Settings'!A1:G100"), { valueRenderOption: 'FORMULA' }))
+        .then(function (res) { return { meta: meta, settings: res.values || [] }; });
+    }).then(function (initial) {
+      var meta = initial.meta;
+      var existingSettings = initial.settings;
       var byTitle = {};
       (meta.sheets || []).forEach(function (s) { byTitle[s.properties.title] = s.properties; });
       var writes = [];
@@ -441,7 +543,12 @@
         lists.forEach(function (l) { row.push(l[i] || ''); });
         settings[i + 1] = row;
       }
-      put("'Settings'!A1:G" + settings.length, settings);
+      if (!existingSettings.length) {
+        put("'Settings'!A1:G" + settings.length, settings);
+      } else {
+        // Preserve any settings already saved in an interrupted setup.
+        put("'Settings'!D1:G" + settings.length, settings.map(function (row) { return row.slice(3, 7); }));
+      }
 
       var pens = [], txns = [];
       for (var r = 2; r <= LAST; r++) { pens.push(pensFormulas(r)); txns.push(txnFormulas(r)); }
@@ -498,16 +605,45 @@
       put("'Dashboard'!Q3", [['=IFERROR(FILTER({Snapshots!A2:A1000,Snapshots!D2:D1000},Snapshots!A2:A1000<>""),"")']]);
 
       return apiJson('POST', base + '/values:batchUpdate', { valueInputOption: 'USER_ENTERED', data: writes })
-        .then(function () { return applyFormattingAndValidation(sheetId, byTitle); })
+        .then(function () { return applyFormattingAndValidation(sheetId, byTitle, meta); })
         .then(function () {
           var hasCharts = (meta.sheets || []).some(function (s) { return s.properties.title === 'Dashboard' && s.charts && s.charts.length; });
           if (hasCharts) return null;
           return addCharts(sheetId, byTitle);
+        })
+        .then(function () {
+          var rows = existingSettings.length ? existingSettings : settings;
+          for (var i = 1; i < rows.length; i++) {
+            if (rows[i] && rows[i][0] === 'Schema version') {
+              return batchWrite(sheetId, [{ range: "'Settings'!B" + (i + 1), values: [[2]] }], 'RAW');
+            }
+          }
+          return null;
         });
     });
   }
 
-  function applyFormattingAndValidation(sheetId, byTitle) {
+  function dashboardTableFormats(dashId) {
+    function f(r1, r2, c1, c2, type, pattern) {
+      return { repeatCell: {
+        range: { sheetId: dashId, startRowIndex: r1, endRowIndex: r2, startColumnIndex: c1, endColumnIndex: c2 },
+        cell: { userEnteredFormat: { numberFormat: { type: type, pattern: pattern } } },
+        fields: 'userEnteredFormat.numberFormat'
+      } };
+    }
+    return [
+      f(2, 7, 1, 2, 'NUMBER', '#,##0'),
+      f(9, 12, 1, 2, 'NUMBER', '#,##0'),
+      f(2, 2 + TABLE_ROWS, 4, 5, 'CURRENCY', '$#,##0.00'),
+      f(2, 121 + 1, 7, 8, 'CURRENCY', '$#,##0.00'),
+      f(2, 2 + TABLE_ROWS, 10, 12, 'CURRENCY', '$#,##0.00'),
+      f(2, 500, 14, 15, 'NUMBER', '#,##0'),
+      f(2, 500, 16, 17, 'DATE', 'yyyy-mm-dd'),
+      f(2, 500, 17, 18, 'CURRENCY', '$#,##0.00')
+    ];
+  }
+
+  function applyFormattingAndValidation(sheetId, byTitle, meta) {
     var base = sheetsUrl('spreadsheets/' + sheetId);
     var requests = [];
     function sid(t) { return byTitle[t].sheetId; }
@@ -554,7 +690,7 @@
     fmt('Snapshots', 'D', 'CURRENCY', '$#,##0.00');
     [['Pens', 'L'], ['Pens', 'Q'], ['Pens', 'V'], ['Transactions', 'B'], ['Usage', 'B'], ['Snapshots', 'A']].forEach(function (p) { fmt(p[0], p[1], 'DATE', 'yyyy-mm-dd'); });
     requests.push({ repeatCell: { range: { sheetId: sid('Dashboard'), startRowIndex: 1, endRowIndex: 9, startColumnIndex: 1, endColumnIndex: 2 },
-      cell: { userEnteredFormat: { numberFormat: { type: 'NUMBER', pattern: '#,##0.##' } } }, fields: 'userEnteredFormat.numberFormat' } });
+      cell: { userEnteredFormat: { numberFormat: { type: 'NUMBER', pattern: '#,##0' } } }, fields: 'userEnteredFormat.numberFormat' } });
     [1, 7, 8].forEach(function (rowIdx) {
       requests.push({ repeatCell: { range: { sheetId: sid('Dashboard'), startRowIndex: rowIdx, endRowIndex: rowIdx + 1, startColumnIndex: 1, endColumnIndex: 2 },
         cell: { userEnteredFormat: { numberFormat: { type: 'CURRENCY', pattern: '$#,##0.00' } } }, fields: 'userEnteredFormat.numberFormat' } });
@@ -573,7 +709,11 @@
     dropdownRange('Wishlist', 'F', '=Settings!$F$2:$F$' + (1 + PRIORITIES.length));
     dropdownRange('Pens', 'E', '=Settings!$G$2:$G$' + (1 + MATERIALS.length));
 
+    var hasConditional = ((meta && meta.sheets) || []).some(function (sh) {
+      return sh.properties.title === 'Pens' && sh.conditionalFormats && sh.conditionalFormats.length;
+    });
     function cond(title, letter, formula, bg) {
+      if (hasConditional) return;
       var c = colToIndex(letter);
       requests.push({ addConditionalFormatRule: { index: 0, rule: {
         ranges: [{ sheetId: sid(title), startRowIndex: 1, endRowIndex: LAST, startColumnIndex: c, endColumnIndex: c + 1 }],
@@ -588,6 +728,7 @@
     cond('Pens', 'T', '=AND(ISNUMBER($T2),$T2>0)', { red: 0.85, green: 0.95, blue: 0.86 });
     cond('Pens', 'Y', '=$Y2="Rotate"', { red: 1, green: 0.93, blue: 0.75 });
     cond('Pens', 'Y', '=$Y2="Never logged"', { red: 0.95, green: 0.93, blue: 0.88 });
+    requests = requests.concat(dashboardTableFormats(sid('Dashboard')));
 
     return apiJson('POST', base + ':batchUpdate', { requests: requests });
   }
@@ -657,8 +798,217 @@
     return isFinite(n) ? n : 0;
   }
 
+  var READY = {};
+
+  function batchGet(sheetId, ranges, render) {
+    return apiJson('GET', sheetsUrl('spreadsheets/' + sheetId + '/values:batchGet', {
+      ranges: ranges,
+      valueRenderOption: render || 'UNFORMATTED_VALUE',
+      dateTimeRenderOption: 'SERIAL_NUMBER'
+    })).then(function (res) {
+      var vr = res.valueRanges || [];
+      return ranges.map(function (_, i) { return (vr[i] && vr[i].values) || []; });
+    });
+  }
+
+  function batchWrite(sheetId, data, inputOption) {
+    if (!data.length) return Promise.resolve({});
+    return apiJson('POST', sheetsUrl('spreadsheets/' + sheetId) + '/values:batchUpdate', {
+      valueInputOption: inputOption || 'USER_ENTERED',
+      data: data
+    });
+  }
+
+  function cell(rows, r, c) {
+    var row = rows[r] || [];
+    return row[c || 0] === undefined ? '' : row[c || 0];
+  }
+
+  function oldAcquiredFormula(r) {
+    var f = pensFormulas(r)[1];
+    return f.slice(0, -1);
+  }
+
+  // Check an existing workbook once per page load. Repair only missing or known
+  // broken setup, preserving user data, settings, custom formulas and charts.
+  function ensureWorkbook(sheetId) {
+    if (READY[sheetId]) return READY[sheetId];
+    var p = getMeta(sheetId).then(function (meta) {
+      var byTitle = {};
+      (meta.sheets || []).forEach(function (sh) { byTitle[sh.properties.title] = sh.properties; });
+      var missing = TABS.filter(function (t) { return !byTitle[t]; });
+
+      if (missing.length) {
+        // A new or interrupted workbook has no collection data. Inspect every
+        // existing tab before restarting setup so user-created content is safe.
+        var existing = (meta.sheets || []).map(function (sh) { return quoteSheet(sh.properties.title) + '!A1:O' + LAST; });
+        return batchGet(sheetId, existing, 'FORMULA').then(function (tabs) {
+          var initialized = false;
+          tabs.forEach(function (rows, i) {
+            var title = meta.sheets[i].properties.title;
+            rows.forEach(function (row, r) {
+              if (!row || !row.some(function (v) { return v !== ''; })) return;
+              // Settings and headers created by setup are not collection data.
+              if (title === 'Settings') return;
+              if (r === 0 && HEADERS[title] && row[0] === HEADERS[title][0]) return;
+              if (title === 'Dashboard') return;
+              initialized = true;
+            });
+          });
+          if (initialized) {
+            throw makeError('Your collection sheet is missing these tabs: ' + missing.join(', ') + '. Restore the original tab names and try again.', 'collection');
+          }
+          return setupWorkbook(sheetId);
+        });
+      }
+
+      var ranges = TABS.filter(function (t) { return t !== 'Dashboard'; }).map(function (t) {
+        return quoteSheet(t) + '!A1:' + col(HEADERS[t].length) + '1';
+      });
+      ranges.push("'Settings'!A2:B5", "'Pens'!Q2:Q" + LAST, "'Dashboard'!A1", "'Pens'!A2:A" + LAST, "'Transactions'!A2:A" + LAST);
+      return batchGet(sheetId, ranges, 'FORMULA').then(function (data) {
+        var headerTitles = TABS.filter(function (t) { return t !== 'Dashboard'; });
+        var n = headerTitles.length;
+        var settings = data[n], acquired = data[n + 1], dashboard = data[n + 2];
+        var penHeader = data[headerTitles.indexOf('Pens')];
+
+        // Setup never reached its first data write.
+        if (!cell(penHeader, 0) && !cell(dashboard, 0)) {
+          var editable = headerTitles.filter(function (t) { return t !== 'Settings'; });
+          var lastCols = { Pens: 'O', Transactions: 'L', Usage: 'E', Wishlist: 'J', Snapshots: 'E' };
+          return batchGet(sheetId, editable.map(function (t) { return quoteSheet(t) + '!' + 'A2:' + lastCols[t] + LAST; }), 'FORMULA')
+            .then(function (content) {
+              if (content.some(function (rows) { return rows.length > 0; })) {
+                throw makeError('Your collection sheet is missing its headers. Restore them and try again.', 'collection');
+              }
+              return setupWorkbook(sheetId);
+            });
+        }
+
+        var writes = [];
+        var formats = [];
+        var dashId = byTitle.Dashboard.sheetId;
+
+        // Add headers that are blank. Never replace a header the user wrote.
+        headerTitles.forEach(function (t, i) {
+          var row = data[i][0] || [];
+          HEADERS[t].forEach(function (h, c) {
+            if (row[c] === undefined || row[c] === '') {
+              writes.push({ range: quoteSheet(t) + '!' + col(c + 1) + '1', values: [[h]] });
+              formats.push({ repeatCell: {
+                range: { sheetId: byTitle[t].sheetId, startRowIndex: 0, endRowIndex: 1, startColumnIndex: c, endColumnIndex: c + 1 },
+                cell: { userEnteredFormat: { textFormat: { bold: true }, backgroundColor: { red: 0.953, green: 0.914, blue: 0.843 } } },
+                fields: 'userEnteredFormat(textFormat,backgroundColor)'
+              } });
+            }
+          });
+        });
+
+        var changed = false;
+        var q = [];
+        for (var r = 2; r <= LAST; r++) {
+          var current = cell(acquired, r - 2);
+          if (current === oldAcquiredFormula(r) || current === '') {
+            q.push([pensFormulas(r)[1]]);
+            changed = true;
+          } else {
+            // null leaves the existing cell unchanged.
+            q.push([null]);
+          }
+        }
+        if (changed) writes.push({ range: "'Pens'!Q2:Q" + LAST, values: q });
+
+        var version = '';
+        settings.forEach(function (row) { if (row[0] === 'Schema version') version = row[1]; });
+        var upgrade = Number(version || 0) < 2;
+        var chain = Promise.resolve();
+
+        if (upgrade) {
+          formats = formats.concat(dashboardTableFormats(dashId));
+
+          // Recover a setup that stopped after writing headers but before all formulas.
+          var calcRanges = ["'Pens'!P2:Y" + LAST, "'Transactions'!M2:N" + LAST, "'Dashboard'!A1:R" + (2 + TABLE_ROWS)];
+          chain = batchGet(sheetId, calcRanges, 'FORMULA').then(function (calc) {
+            function fillMissing(sheet, startCol, rows, generator, skipCols) {
+              for (var r = 2; r <= LAST; r++) {
+                var existingRow = rows[r - 2] || [];
+                var formulas = generator(r);
+                var repair = formulas.some(function (_, c) {
+                  return skipCols.indexOf(c) < 0 && (existingRow[c] === undefined || existingRow[c] === '');
+                });
+                if (!repair) continue;
+                formulas.forEach(function (formula, c) {
+                  if (skipCols.indexOf(c) >= 0) return;
+                  if (existingRow[c] === undefined || existingRow[c] === '') {
+                    writes.push({ partial: sheet + ':' + c, row: r, formula: formula });
+                  }
+                });
+              }
+            }
+            fillMissing('Pens', 15, calc[0], pensFormulas, [1]);
+            fillMissing('Transactions', 12, calc[1], txnFormulas, []);
+            // Compress individual missing cells into column ranges.
+            var groups = {};
+            writes = writes.filter(function (w) {
+              if (!w.partial) return true;
+              (groups[w.partial] = groups[w.partial] || {})[w.row] = w.formula;
+              return false;
+            });
+            Object.keys(groups).forEach(function (key) {
+              var parts = key.split(':');
+              var sheet = parts[0], c = Number(parts[1]);
+              var letter = col((sheet === 'Pens' ? 15 : 12) + c + 1);
+              var values = [];
+              for (var r = 2; r <= LAST; r++) values.push([groups[key][r] === undefined ? null : groups[key][r]]);
+              writes.push({ range: quoteSheet(sheet) + '!' + letter + '2:' + letter + LAST, values: values });
+            });
+          });
+        }
+
+        return chain.then(function () {
+          return batchWrite(sheetId, writes, 'USER_ENTERED');
+        }).then(function () {
+          if (!formats.length) return null;
+          return apiJson('POST', sheetsUrl('spreadsheets/' + sheetId) + ':batchUpdate', { requests: formats });
+        }).then(function () {
+          if (!upgrade) return null;
+          var dashboardSheet = meta.sheets.filter(function (sh) { return sh.properties.title === 'Dashboard'; })[0];
+          var pensSheet = meta.sheets.filter(function (sh) { return sh.properties.title === 'Pens'; })[0];
+          var hasFormat = pensSheet.conditionalFormats && pensSheet.conditionalFormats.length;
+          var hasCharts = dashboardSheet.charts && dashboardSheet.charts.length;
+
+          // Only an interrupted initial setup lacks both formatting and charts.
+          var recovery = Promise.resolve();
+          if (!hasFormat && !hasCharts) {
+            recovery = applyFormattingAndValidation(sheetId, byTitle, meta).then(function () {
+              return addCharts(sheetId, byTitle);
+            });
+          } else if (!hasCharts && !data[n + 3].length && !data[n + 4].length) {
+            recovery = addCharts(sheetId, byTitle);
+          }
+          return recovery;
+        }).then(function () {
+          if (!upgrade) return null;
+          for (var i = 0; i < settings.length; i++) {
+            if (settings[i][0] === 'Schema version') {
+              return batchWrite(sheetId, [{ range: "'Settings'!B" + (i + 2), values: [[2]] }], 'RAW');
+            }
+          }
+          return null;
+        });
+      });
+    });
+    READY[sheetId] = p;
+    p.catch(function () { if (READY[sheetId] === p) delete READY[sheetId]; });
+    return p;
+  }
+
   function loadAll() {
     var sheetId = getSheetId();
+    return ensureWorkbook(sheetId).then(function () { return readAll(sheetId); });
+  }
+
+  function readAll(sheetId) {
     var ranges = [
       quoteSheet('Pens') + '!A2:O1000',
       quoteSheet('Transactions') + '!A2:L1000',
@@ -670,7 +1020,7 @@
     var url = sheetsUrl('spreadsheets/' + sheetId + '/values:batchGet', {
       ranges: ranges,
       valueRenderOption: 'UNFORMATTED_VALUE',
-      dateTimeRenderOption: 'FORMATTED_STRING'
+      dateTimeRenderOption: 'SERIAL_NUMBER'
     });
     return apiJson('GET', url).then(function (res) {
       var vr = res.valueRanges || [];
@@ -773,21 +1123,45 @@
   /* Writes                                                              */
   /* ------------------------------------------------------------------ */
 
-  function valuesAppend(sheetTitle, range, values) {
-    var sheetId = getSheetId();
-    var url = sheetsUrl('spreadsheets/' + sheetId + '/values/' + encodeURIComponent(quoteSheet(sheetTitle) + '!' + range) + ':append', {
-      valueInputOption: 'USER_ENTERED',
-      insertDataOption: 'INSERT_ROWS'
-    });
-    return apiJson('POST', url, { values: values });
+  var DATE_COLUMNS = { Pens: ['L'], Transactions: ['B'], Usage: ['B'], Snapshots: ['A'] };
+
+  // Store entered data literally. Dates are written as Sheets serial numbers so
+  // they do not depend on the spreadsheet locale.
+  function encodeValue(sheet, letter, value) {
+    if (value === undefined || value === null) return '';
+    if ((DATE_COLUMNS[sheet] || []).indexOf(letter) >= 0 && typeof value === 'string') {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+      if (m) return Math.round((Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) - EPOCH) / 86400000);
+    }
+    return value;
   }
 
   function valuesUpdate(sheetTitle, range, values) {
     var sheetId = getSheetId();
-    var url = sheetsUrl('spreadsheets/' + sheetId + '/values/' + encodeURIComponent(quoteSheet(sheetTitle) + '!' + range), {
-      valueInputOption: 'USER_ENTERED'
+    var start = (range.match(/^[A-Z]+/) || ['A'])[0];
+    var startIndex = colToIndex(start);
+    var encoded = values.map(function (row) {
+      return row.map(function (v, i) { return encodeValue(sheetTitle, col(startIndex + i + 1), v); });
     });
-    return apiJson('PUT', url, { values: values });
+    var url = sheetsUrl('spreadsheets/' + sheetId + '/values/' + encodeURIComponent(quoteSheet(sheetTitle) + '!' + range), {
+      valueInputOption: 'RAW'
+    });
+    return apiJson('PUT', url, { values: encoded });
+  }
+
+  function updateFields(sheetTitle, mapping, id, fields, missingMessage) {
+    return findRowById(sheetTitle, 'A', id).then(function (row) {
+      if (!row) throw makeError(missingMessage, 'notfound');
+      var data = [];
+      Object.keys(fields || {}).forEach(function (k) {
+        var c = mapping[k];
+        if (!c) return; // ignore formula and computed columns
+        var v = fields[k];
+        if (k === 'photoIds' && Array.isArray(v)) v = v.join(',');
+        data.push({ range: quoteSheet(sheetTitle) + '!' + c + row, values: [[encodeValue(sheetTitle, c, v)]] });
+      });
+      return batchWrite(getSheetId(), data, 'RAW').then(function () { return { row: row }; });
+    });
   }
 
   function valuesClear(sheetTitle, range) {
@@ -806,14 +1180,18 @@
     return prefix + String(max + 1).padStart(pad, '0');
   }
 
-  // Find first empty row in a column (returns row number >= 2)
+  var INPUT_END = { Pens: 'O', Transactions: 'L', Usage: 'E', Wishlist: 'J', Snapshots: 'E' };
+
+  // Find the first completely empty input row, preserving calculated columns.
   function firstEmptyRow(sheetTitle, colLetter) {
     var sheetId = getSheetId();
-    var url = sheetsUrl('spreadsheets/' + sheetId + '/values/' + encodeURIComponent(quoteSheet(sheetTitle) + '!' + colLetter + '2:' + colLetter + '1000'));
+    var end = INPUT_END[sheetTitle] || colLetter;
+    var url = sheetsUrl('spreadsheets/' + sheetId + '/values/' + encodeURIComponent(quoteSheet(sheetTitle) + '!' + colLetter + '2:' + end + LAST));
     return apiJson('GET', url).then(function (res) {
       var rows = res.values || [];
       var i = 0;
-      while (i < rows.length && rows[i] && rows[i][0] !== '' && rows[i][0] !== undefined && rows[i][0] !== null) i++;
+      while (i < rows.length && rows[i] && rows[i].some(function (v) { return v !== '' && v !== undefined && v !== null; })) i++;
+      if (i + 2 > LAST) throw makeError('The ' + sheetTitle + ' tab is full (999 rows).', 'collection');
       return i + 2;
     });
   }
@@ -844,7 +1222,7 @@
         pen.officialPhoto || '',
         Array.isArray(pen.photoIds) ? pen.photoIds.join(',') : (pen.photoIds || ''),
         pen.photoLink || '',
-        pen.estValue || '',
+        pen.estValue === undefined || pen.estValue === null ? '' : pen.estValue,
         pen.valueDate || '',
         pen.condition || '',
         pen.storage || '',
@@ -864,18 +1242,7 @@
   };
 
   function updatePen(id, fields) {
-    return findRowById('Pens', 'A', id).then(function (row) {
-      if (!row) throw makeError('Pen not found.', 'notfound');
-      var updates = [];
-      Object.keys(fields || {}).forEach(function (k) {
-        var c = PEN_FIELD_COL[k];
-        if (!c) return; // ignore formula/computed fields
-        var v = fields[k];
-        if (k === 'photoIds' && Array.isArray(v)) v = v.join(',');
-        updates.push(valuesUpdate('Pens', c + row, [[v === undefined || v === null ? '' : v]]));
-      });
-      return Promise.all(updates).then(function () { return { row: row }; });
-    });
+    return updateFields('Pens', PEN_FIELD_COL, id, fields, 'Pen not found.');
   }
 
   function deletePenRow(id) {
@@ -914,17 +1281,7 @@
   };
 
   function updateTxn(id, fields) {
-    return findRowById('Transactions', 'A', id).then(function (row) {
-      if (!row) throw makeError('Transaction not found.', 'notfound');
-      var updates = [];
-      Object.keys(fields || {}).forEach(function (k) {
-        var c = TXN_FIELD_COL[k];
-        if (!c) return;
-        var v = fields[k];
-        updates.push(valuesUpdate('Transactions', c + row, [[v === undefined || v === null ? '' : v]]));
-      });
-      return Promise.all(updates).then(function () { return { row: row }; });
-    });
+    return updateFields('Transactions', TXN_FIELD_COL, id, fields, 'Transaction not found.');
   }
 
   function deleteTxn(id) {
@@ -971,17 +1328,7 @@
   };
 
   function updateWish(id, fields) {
-    return findRowById('Wishlist', 'A', id).then(function (row) {
-      if (!row) throw makeError('Wishlist item not found.', 'notfound');
-      var updates = [];
-      Object.keys(fields || {}).forEach(function (k) {
-        var c = WISH_FIELD_COL[k];
-        if (!c) return;
-        var v = fields[k];
-        updates.push(valuesUpdate('Wishlist', c + row, [[v === undefined || v === null ? '' : v]]));
-      });
-      return Promise.all(updates).then(function () { return { row: row }; });
-    });
+    return updateFields('Wishlist', WISH_FIELD_COL, id, fields, 'Wishlist item not found.');
   }
 
   function deleteWish(id) {
@@ -1019,8 +1366,29 @@
       if (row) {
         return valuesUpdate('Settings', 'B' + row, [[value]]);
       }
-      // append new key
-      return valuesAppend('Settings', 'A:B', [[key, value]]);
+      // Use the first empty setting row without inserting rows.
+      var target = 2;
+      while (rows[target - 2] && rows[target - 2][0] !== '' && rows[target - 2][0] !== undefined) target++;
+      if (target > 100) throw makeError('The Settings tab is full.', 'collection');
+      return valuesUpdate('Settings', 'A' + target + ':B' + target, [[key, value]]);
+    });
+  }
+
+  function deleteMany(sheetTitle, lastCol, ids) {
+    var wanted = {};
+    (ids || []).forEach(function (id) { wanted[String(id)] = true; });
+    if (!(ids || []).length) return Promise.resolve();
+    var sheetId = getSheetId();
+    var url = sheetsUrl('spreadsheets/' + sheetId + '/values/' + encodeURIComponent(quoteSheet(sheetTitle) + '!A2:A' + LAST));
+    return apiJson('GET', url).then(function (res) {
+      var ranges = [];
+      (res.values || []).forEach(function (r, i) {
+        if (r && Object.prototype.hasOwnProperty.call(wanted, String(r[0]))) {
+          ranges.push(quoteSheet(sheetTitle) + '!A' + (i + 2) + ':' + lastCol + (i + 2));
+        }
+      });
+      if (!ranges.length) return {};
+      return apiJson('POST', sheetsUrl('spreadsheets/' + sheetId) + '/values:batchClear', { ranges: ranges });
     });
   }
 
@@ -1042,7 +1410,20 @@
   }
 
   function uploadPhoto(blob, filename) {
-    var folderId = getFolderId();
+    var ids = readIds();
+    if (!ids || !ids.sheetId) return Promise.reject(makeError('No collection found.', 'collection'));
+    var folder = ids.folderId ? Promise.resolve(ids.folderId) : findByProperty('photos').then(function (id) {
+      return id || createFolder();
+    }).then(function (id) {
+      var current = readIds() || {};
+      current.folderId = id;
+      writeIds(current);
+      return id;
+    });
+    return folder.then(function (folderId) { return uploadPhotoTo(folderId, blob, filename); });
+  }
+
+  function uploadPhotoTo(folderId, blob, filename) {
     var boundary = 'mpcol_' + Math.random().toString(36).slice(2);
     var meta = {
       name: filename || ('photo-' + Date.now() + '.webp'),
@@ -1063,6 +1444,7 @@
         return resp.text().then(function (text) {
           if (!resp.ok) throw parseError(resp.status, text);
           var j = text ? JSON.parse(text) : {};
+          if (!j.id) throw makeError('Google Drive did not return the uploaded photo.', 'upload');
           return j.id;
         });
       });
@@ -1108,6 +1490,21 @@
     };
   }
 
+  // Serialize sheet mutations so concurrent additions cannot choose the same row.
+  var WRITE_QUEUE = Promise.resolve();
+  function serialized(fn) {
+    return function () {
+      var args = arguments;
+      var task = WRITE_QUEUE.then(function () { return fn.apply(null, args); });
+      WRITE_QUEUE = task.then(function () {}, function () {});
+      return task;
+    };
+  }
+  var bulkQueue = (function () {
+    var run = serialized(deleteMany);
+    return function (sheet, lastCol, ids) { return run(sheet, lastCol, ids); };
+  })();
+
   /* ------------------------------------------------------------------ */
   /* Expose                                                              */
   /* ------------------------------------------------------------------ */
@@ -1116,6 +1513,7 @@
     // config / auth
     isConfigured: isConfigured,
     signIn: signIn,
+    prepareSignIn: prepareSignIn,
     signOut: signOut,
     isSignedIn: isSignedIn,
     // discovery / setup
@@ -1131,8 +1529,10 @@
     addTxn: addTxn,
     updateTxn: updateTxn,
     deleteTxn: deleteTxn,
+    deleteTxns: function (ids) { return bulkQueue('Transactions', 'L', ids); },
     addUsage: addUsage,
     deleteUsage: deleteUsage,
+    deleteUsages: function (ids) { return bulkQueue('Usage', 'E', ids); },
     addWish: addWish,
     updateWish: updateWish,
     deleteWish: deleteWish,
@@ -1150,4 +1550,9 @@
     toDateString: toDateString,
     quoteSheet: quoteSheet
   };
+  ['addPen', 'updatePen', 'deletePenRow', 'addTxn', 'updateTxn', 'deleteTxn',
+    'addUsage', 'deleteUsage', 'addWish', 'updateWish', 'deleteWish',
+    'addSnapshot', 'setSetting', 'setPenPhotos'].forEach(function (name) {
+    window.MPStore[name] = serialized(window.MPStore[name]);
+  });
 })();
