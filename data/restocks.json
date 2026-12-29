@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -3657,7 +3657,7 @@
           },
           "product": "Field Pen Bolt | Draftsman",
           "product_url": "https://www.machine-era.com/products/field-pen-bolt-draftsman-edition",
-          "qty": 26,
+          "qty": 25,
           "qty_variants": 1
         },
         {
@@ -3693,7 +3693,7 @@
           },
           "product": "Machine Era Pen | Original Brass",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-solid-brass",
-          "qty": 35,
+          "qty": 34,
           "qty_variants": 1
         },
         {
@@ -9537,7 +9537,7 @@
           },
           "product": "Squire Classic Pen",
           "product_url": "https://baronfig.com/products/squire",
-          "qty": 216,
+          "qty": 215,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 4
@@ -15051,7 +15051,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T00:33:10.003Z",
+      "changed_at": "2026-12-29T00:48:27.884Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15938,7 +15938,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T00:33:10.003Z",
+      "changed_at": "2026-12-29T00:48:27.884Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16693,7 +16693,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T00:33:10.003Z",
+      "changed_at": "2026-12-29T00:48:27.884Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17643,7 +17643,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T00:33:10.003Z",
+      "changed_at": "2026-12-29T00:48:27.884Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20668,8 +20668,8 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T00:33:10.003Z",
-      "in_stock": 142,
+      "changed_at": "2026-12-29T00:48:27.884Z",
+      "in_stock": 141,
       "total": 176,
       "items": [
         {
@@ -21068,17 +21068,6 @@
           },
           "product": "Nottingham Tactical TiButton Exotic Pen 250th \"Merica\" DarkTi 5.5\" G2 RHDL",
           "product_url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-250th-merica-darkti-5-5-g2-rhdl/",
-          "maker": "nottingham-tactical"
-        },
-        {
-          "name": "Nottingham Tactical TiButton Exotic Pen 250th \"Merica\" DarkTi 5.5\" G2 RHSL",
-          "url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-250th-merica-darkti-5-5-g2-rhsl/",
-          "price": {
-            "amount": 1760,
-            "currency": "USD"
-          },
-          "product": "Nottingham Tactical TiButton Exotic Pen 250th \"Merica\" DarkTi 5.5\" G2 RHSL",
-          "product_url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-250th-merica-darkti-5-5-g2-rhsl/",
           "maker": "nottingham-tactical"
         },
         {
@@ -23268,7 +23257,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T00:33:10.003Z",
+      "changed_at": "2026-12-29T00:48:27.884Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24484,7 +24473,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T00:33:10.003Z",
+      "changed_at": "2026-12-29T00:48:27.884Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25483,7 +25472,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T00:33:10.003Z",
+      "changed_at": "2026-12-29T00:48:27.884Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26516,6 +26505,19 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-eknives-38453-20261229T004702",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "eknives",
+      "product_name": "Nottingham Tactical TiButton Exotic Pen 250th \"Merica\" DarkTi 5.5\" G2 RHSL",
+      "product_url": "https://eknives.com/nottingham-tactical-tibutton-exotic-pen-250th-merica-darkti-5-5-g2-rhsl/",
+      "detected_at": "2026-12-29T00:47:02.720Z",
+      "price": null,
+      "source_url": "https://eknives.com/gear/pens/",
+      "product": "Nottingham Tactical TiButton Exotic Pen 250th \"Merica\" DarkTi 5.5\" G2 RHSL"
+    },
     {
       "id": "soldout-monkey-edge-57772-20261228T234644",
       "type": "sold_out",
