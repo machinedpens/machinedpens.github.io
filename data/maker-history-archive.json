@@ -17956,6 +17956,51 @@
    },
    "in_stock_since": "2026-12-17T17:36:20.000Z",
    "sold_out_in_ms": 982465716
+  },
+  {
+   "id": "new-urbanedc-67904994771037-20261229T064714",
+   "type": "new",
+   "maker_slug": null,
+   "maker": "nottingham-tactical",
+   "watch_id": "urbanedc",
+   "product_name": "Drop Date (01/06): URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Mini",
+   "product": "Drop Date (01/06): URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+   "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-tumbled-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+   "detected_at": "2026-12-29T06:47:14.851Z",
+   "price": {
+    "amount": 345,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "new-urbanedc-67904994803805-20261229T064714",
+   "type": "new",
+   "maker_slug": null,
+   "maker": "nottingham-tactical",
+   "watch_id": "urbanedc",
+   "product_name": "Drop Date (01/06): URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
+   "product": "Drop Date (01/06): URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+   "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-tumbled-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+   "detected_at": "2026-12-29T06:47:14.851Z",
+   "price": {
+    "amount": 345,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "new-urbanedc-67904994836573-20261229T064714",
+   "type": "new",
+   "maker_slug": null,
+   "maker": "nottingham-tactical",
+   "watch_id": "urbanedc",
+   "product_name": "Drop Date (01/06): URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
+   "product": "Drop Date (01/06): URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+   "product_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-tumbled-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+   "detected_at": "2026-12-29T06:47:14.851Z",
+   "price": {
+    "amount": 345,
+    "currency": "USD"
+   }
   }
  ]
 }
