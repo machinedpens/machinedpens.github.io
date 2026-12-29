@@ -88,7 +88,7 @@
 
   function money(ctx, n) {
     if (n === '' || n == null || isNaN(Number(n))) return '';
-    return ctx.money ? ctx.money(Number(n)) : String(n);
+    return ctx.money ? String(ctx.money(Number(n))).replace(/([.,]00)(?![0-9])/, '') : String(n);
   }
 
   function asArr(v) { return Array.isArray(v) ? v : []; }
@@ -2018,21 +2018,26 @@
     var prov = val('#edit-provenance');
     var notes = val('#edit-notes');
 
-    var extrasPatch = {
+    var extrasPatch = {};
+    if (form.querySelector('#edit-weight')) extrasPatch['Weight'] = weight || null;
+    if (form.querySelector('#edit-diameter')) extrasPatch['Diameter'] = diameter || null;
+    if (form.querySelector('#edit-length')) extrasPatch['Length'] = length || null;
+    if (form.querySelector('#edit-clip')) extrasPatch['Clip'] = clip || null;
+    var extrasPatchUnused = {
       'Weight': weight || null,
       'Diameter': diameter || null,
       'Length': length || null,
       'Clip': clip || null
     };
 
-    var p = Promise.resolve(api.updatePen(pen.id, {
-      maker: maker,
-      model: model,
-      variant: variant,
-      material: material,
-      mechanism: mechanism,
-      notes: notes
-    }));
+    var penUpd = {};
+    if (form.querySelector('#edit-maker')) penUpd.maker = maker;
+    if (form.querySelector('#edit-model')) penUpd.model = model;
+    if (form.querySelector('#edit-finish')) penUpd.variant = variant;
+    if (form.querySelector('#edit-material')) penUpd.material = material;
+    if (form.querySelector('#edit-mechanism')) penUpd.mechanism = mechanism;
+    if (form.querySelector('#edit-notes')) penUpd.notes = notes;
+    var p = Promise.resolve(api.updatePen(pen.id, penUpd));
 
     p = p.then(function () { return Dsave(ctx, pen.id, extrasPatch); });
 
@@ -2207,7 +2212,47 @@
   var addRotation = false;
   var addExtraFields = {};
 
+
+  function tidyOptionalDuplicates() {
+    ['pf-variant', 'pf-shipping', 'pf-tax', 'pf-payment'].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (!n) return;
+      var wrap = n.closest('.mc-field') || n.parentElement;
+      if (wrap) wrap.hidden = true;
+    });
+    var seller = document.getElementById('pf-seller');
+    var slot = document.getElementById('pf-seller-slot');
+    var secondary = document.getElementById('secondary-details');
+    if (seller && slot && secondary && !secondary.contains(slot)) {
+      var label = slot.closest('label');
+      secondary.appendChild(label || slot);
+    }
+    var notes = document.getElementById('pf-notes');
+    if (notes) {
+      var nl = notes.closest('.mc-field');
+      var lab = nl && nl.querySelector('label');
+      if (lab) lab.textContent = 'Finish & patina notes';
+    }
+    var compact = document.getElementById('next-compact');
+    if (compact) {
+      var mg = compact.querySelector('.next-compact-group');
+      if (mg && mg.querySelector('#next-market-label')) mg.hidden = true;
+    }
+    var mh = document.getElementById('next-market-hint');
+    if (mh) mh.hidden = true;
+    var more = document.getElementById('pf-more');
+    if (more) {
+      var sum = more.querySelector('summary');
+      if (sum) sum.hidden = true;
+      Array.prototype.forEach.call(more.querySelectorAll('label'), function (lab) {
+        var t = (lab.textContent || '').trim();
+        if (t === 'Material' || t === 'Seller' || t === 'Photo') lab.hidden = true;
+      });
+    }
+  }
+
   function tidyAddScreen(form) {
+    tidyOptionalDuplicates();
     if (!form) return;
     var optBody = document.getElementById('pf-optional-body');
     var slot = document.getElementById('next-maker-slot');
@@ -2812,6 +2857,10 @@
           }
           date.dispatchEvent(new Event('input', { bubbles: true }));
           date.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        if (date) {
+          var prec = key === 'month' ? 'month' : (key === 'year' ? 'year' : (key === 'longago' ? 'longago' : ''));
+          if (prec) date.dataset.stitchPrecision = prec; else delete date.dataset.stitchPrecision;
         }
         // highlight
         qsa('[data-acq-key]', document).forEach(function (x) {

@@ -18,7 +18,10 @@
   }
 
   function money(ctx, n) {
-    if (ctx && typeof ctx.money === 'function') return ctx.money(n);
+    if (ctx && typeof ctx.money === 'function') {
+      var formatted = String(ctx.money(n));
+      return formatted.replace(/([.,]00)(?![0-9])/, '');
+    }
     if (n == null || isNaN(n)) return '';
     return '$' + Math.round(Number(n));
   }
@@ -146,6 +149,10 @@
       }
       if (!hasAcq) return '';
       if (lc == null) return '';
+    }
+    if (zero) {
+      var gift = (pen.txns || []).some(function (t) { return t && t.type === 'Gift Received'; });
+      if (gift) return 'Gift';
     }
     return money(ctx, lc);
   }
@@ -965,9 +972,9 @@
       '<div class="pt-sm border-t border-light-outline-variant/40 flex flex-col gap-sm">' +
         '<span class="font-label text-label-sm text-light-on-surface-variant">More</span>' +
         '<div class="flex items-center gap-md flex-wrap">' +
-          '<button type="button" data-action="duplicate" class="font-label text-label-sm text-light-on-surface-variant underline">Duplicate</button>' +
-          '<button type="button" data-action="delete" class="font-label text-label-sm text-light-on-surface-variant underline">Delete pen</button>' +
-          '<button type="button" data-action="add-photos" class="font-label text-label-sm text-light-on-surface-variant underline">Add photos</button>' +
+          '<button type="button" data-action="duplicate" class="px-md py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">Duplicate</button>' +
+          '<button type="button" data-action="delete" class="px-md py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-error">Delete pen</button>' +
+          '<button type="button" data-action="add-photos" class="px-md py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">Add photos</button>' +
         '</div>' +
       '</div>';
 
@@ -1367,9 +1374,9 @@
       var sd = s(sweet.diameter || sweet.diameterRange || sweet.dia || '');
       var sf = s(sweet.format || sweet.topFormat || sweet.refill || '');
       var swKeepers = sweet.keepers != null ? String(sweet.keepers) : (keepers + ' Keepers');
-      var swDirect = s(sweet.direct || sweet.directLabel || '');
-      var swSecondary = s(sweet.secondary || sweet.secondaryLabel || '');
-      var swBlurb = s(sweet.blurb || sweet.description || '');
+      var swDirect = sweet.direct && typeof sweet.direct === 'object' ? (sweet.direct.total ? 'Direct: ' + sweet.direct.kept + '/' + sweet.direct.total + ' kept' : '') : s(sweet.direct || sweet.directLabel || '');
+      var swSecondary = sweet.secondary && typeof sweet.secondary === 'object' ? (sweet.secondary.total ? 'Secondary: ' + sweet.secondary.kept + '/' + sweet.secondary.total + ' kept' : '') : s(sweet.secondary || sweet.secondaryLabel || '');
+      var swBlurb = s(sweet.blurb || sweet.description || sweet.sentence || '');
       sweetSection =
         '<section aria-label="Collector sweet spot" class="flex flex-col gap-md">' +
           '<div class="flex items-baseline justify-between gap-sm">' +
