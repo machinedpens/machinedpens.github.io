@@ -407,7 +407,9 @@
         });
         f.materialList = ranked(mats);
         f.variantList = ranked(vars);
-        f.material = f.materialList.length === 1 ? f.materialList[0] : '';
+        // Only fill a material when every listing in the family names the same one.
+        var allKnown = f.items.length > 0 && f.items.every(function (it) { return !!it.material; });
+        f.material = allKnown && f.materialList.length === 1 ? f.materialList[0] : '';
         f.variant = '';
         f.hay = ' ' + norm(m.name + ' ' + f.name) + ' ';
         families.push(f);

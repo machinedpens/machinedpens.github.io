@@ -34,7 +34,86 @@
     return (maker + ' ' + model).trim();
   }
 
-  function money(n) { return M && M.money ? M.money(n) : String(n); }
+
+  /* ===== next: currency, aliases ===== */
+  var nextAliasReady = null;
+  function nextLoadAliases() {
+    if (nextAliasReady) return nextAliasReady;
+    if (!window.MPMakerAliases) return Promise.resolve();
+    nextAliasReady = Promise.all([
+      fetch('/makers.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+      fetch('/data/retailer-brand-aliases.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    ]).then(function (res) {
+      var makers = Array.isArray(res[0]) ? res[0] : (res[0].makers || []);
+      var extra = [];
+      if (state.data && state.data.pens) state.data.pens.forEach(function (p) { if (p.maker) extra.push({ name: p.maker, slug: '' }); });
+      window.MPMakerAliases.init(makers.concat(extra), res[1] || {});
+    }).catch(function () {});
+    return nextAliasReady;
+  }
+  function nextAliasNames(q) {
+    if (!window.MPMakerAliases || !q) return [];
+    try { return window.MPMakerAliases.lookup(q) || []; } catch (e) { return []; }
+  }
+  function nextCanonicalMaker(s) {
+    var raw = String(s || '').trim();
+    if (!raw || !window.MPMakerAliases) return null;
+    try { return window.MPMakerAliases.canonical(raw); } catch (e) { return null; }
+  }
+  function nextDefaultCurrency() {
+    var c = state.data && state.data.settings && state.data.settings['Currency'];
+    c = String(c || 'USD').toUpperCase();
+    return window.MPCurrency && window.MPCurrency.CODES.indexOf(c) >= 0 ? c : 'USD';
+  }
+  function nextApplyCurrency() {
+    if (!window.MPCurrency) return;
+    window.MPCurrency.setDefaultCode(nextDefaultCurrency());
+  }
+  function nextRecordCurrency(txn) {
+    if (window.MPCurrency) return window.MPCurrency.recordCurrency(txn);
+    return (txn && txn.currency) || 'USD';
+  }
+  // Build a display copy with amounts converted into the default currency.
+  // Original records in state.data stay unchanged so edits save the recorded amounts.
+  function nextDisplayData(data) {
+    if (!data || !window.MPCurrency) return data;
+    nextApplyCurrency();
+    var target = window.MPCurrency.defaultCode();
+    var unconverted = 0;
+    var copy = Object.assign({}, data);
+    copy.txns = (data.txns || []).map(function (t) {
+      var from = nextRecordCurrency(t);
+      if (from === target) return t;
+      var c = Object.assign({}, t);
+      ['amount', 'shipping', 'fees', 'tradeValue'].forEach(function (k) {
+        if (c[k] === null || c[k] === undefined || c[k] === '') return;
+        var v = window.MPCurrency.convert(Number(c[k]), from, target);
+        if (v === null) { unconverted++; }
+        else c[k] = Math.round(v * 100) / 100;
+      });
+      return c;
+    });
+    copy.pens = (data.pens || []).map(function (p) {
+      var details = window.MPNextForm ? window.MPNextForm.parseDetails(p.extraDetails || '') : {};
+      var from = details['Value currency'] || 'USD';
+      if (p.estValue === null || p.estValue === undefined || p.estValue === '' || from === target) return p;
+      var v = window.MPCurrency.convert(Number(p.estValue), from, target);
+      if (v === null) { unconverted++; return p; }
+      var c = Object.assign({}, p);
+      c.estValue = Math.round(v * 100) / 100;
+      return c;
+    });
+    state.nextUnconverted = unconverted;
+    return copy;
+  }
+  function nextBuild(data) {
+    return M.build(nextDisplayData(data), todayStr());
+  }
+
+  function money(n) {
+    if (window.MPCurrency) return window.MPCurrency.format(n, window.MPCurrency.defaultCode());
+    return M && M.money ? M.money(n) : String(n);
+  }
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function todayStr() {
@@ -569,8 +648,13 @@
       return historyP.then(function () { return data; });
     }).then(function (data) {
       state.data = data;
-      state.model = M.build(data, todayStr());
+      nextApplyCurrency();
+      state.model = nextBuild(data);
       state.loading = false;
+      nextLoadAliases();
+      if (window.MPCurrency) window.MPCurrency.loadRates().then(function () {
+        if (state.data) { state.model = nextBuild(state.data); if (!state.loading) render(); }
+      }).catch(function () {});
       state.signedIn = true;
       updateAccountButton();
       navEl.hidden = false;
@@ -612,7 +696,7 @@
     var api = dataApi();
     return api.loadAll().then(function (data) {
       state.data = data;
-      state.model = M.build(data, todayStr());
+      state.model = nextBuild(data);
       uxApplyPending();
       render();
       return data;
@@ -893,7 +977,7 @@
   }
   function uxRebuild() {
     if (!state.data) return;
-    state.model = M.build(state.data, uxToday());
+    state.model = nextBuild(state.data);
   }
   function uxApplyPending() {
     if (!state.data || !uxPending.length) return;
@@ -1768,6 +1852,13 @@
       (uses.length ? '<details class="ux-details"><summary>Show usage history</summary><div class="mc-list">' + uses.map(function (u) { return usageRowHtml(u); }).join('') + '</div></details>' : '<div class="mc-empty">Not used yet.</div>') +
     '</div>';
 
+    var rawPen = (state.data.pens || []).filter(function (x) { return x.id === p.id; })[0] || p;
+    if (window.MPNextForm && rawPen.extraDetails) {
+      var detailObj = window.MPNextForm.parseDetails(rawPen.extraDetails);
+      delete detailObj['Value currency'];
+      var detailHtml = window.MPNextForm.detailsListHtml(detailObj, esc);
+      if (detailHtml) html += '<section class="mc-card next-extra"><h2>Details</h2>' + detailHtml + '</section>';
+    }
     html += '<details class="ux-details ux-record"><summary>Record details</summary><p>Pen: ' + esc(p.id) + '</p>' +
       p.txns.map(function (t) { return '<p>' + esc(t.id) + ' · ' + esc(t.type) + ' · ' + esc(t.date ? uxFullDate(t.date) : 'Date unknown') + '</p>'; }).join('') +
       '</details>';
@@ -1775,6 +1866,7 @@
     // edit + delete
     html += '<div class="mc-row-actions" style="margin-top:18px;">' +
       '<button type="button" class="mc-btn" id="mc-edit-pen">Edit pen</button>' +
+      '<button type="button" class="mc-btn" id="mc-dup-pen">Duplicate</button>' +
       '<button type="button" class="mc-btn" id="ux-detail-pin" aria-pressed="' + uxIsFav(p) + '">' + (uxIsFav(p) ? 'Unpin favorite' : 'Pin favorite') + '</button>' +
       '<button type="button" class="mc-btn mc-btn-danger" id="mc-delete-pen">Delete pen</button>' +
     '</div></div></div>';
@@ -1811,6 +1903,14 @@
     if (window.MPCatalogUI) { bindCatalogCard(p); if (p.catalogId) ensureCatalog(); }
 
     $('#mc-edit-pen').addEventListener('click', function () { openEditPenModal(p); });
+    var dupBtn = $('#mc-dup-pen');
+    if (dupBtn) dupBtn.addEventListener('click', function () {
+      var raw = (state.data.pens || []).filter(function (x) { return x.id === p.id; })[0] || p;
+      state.nextDuplicate = { maker: raw.maker, model: raw.model, variant: raw.variant, material: raw.material, extraDetails: raw.extraDetails || '' };
+      state.addTab = 'pen';
+      state.wishAdd = false;
+      location.hash = '#add';
+    });
     $('#mc-delete-pen').addEventListener('click', function () {
       confirmModal('Delete pen?', 'This permanently deletes ' + penTitle(p) + ' along with its transactions and usage entries. Photos stay in your Drive folder.', 'Delete', function () {
         if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
@@ -2011,6 +2111,7 @@
       '</div>' +
       '<div class="mc-field"><label for="ep-est">Est. current value</label><input id="ep-est" type="number" inputmode="decimal" step="0.01" value="' + (p.estValue === null || p.estValue === undefined ? '' : esc(p.estValue)) + '"></div>' +
       '<div class="mc-field"><label for="ep-notes">Notes</label><textarea id="ep-notes">' + esc(p.notes || '') + '</textarea></div>' +
+      (window.MPNextForm ? '<div id="ep-extra-slot">' + window.MPNextForm.makerFieldsHtml(p.maker, (function () { var d = window.MPNextForm.parseDetails(p.extraDetails || ''); delete d['Value currency']; return d; })(), esc) + '</div>' : '') +
       datalistsHtml();
 
     promptModal('Edit pen', fields, 'Save', function (form) {
@@ -2030,6 +2131,12 @@
         estValue: est === null ? '' : est
       };
       if (est !== null) updates.valueDate = todayStr();
+      if (window.MPNextForm && form.querySelector('#ep-extra-slot')) {
+        var prevDetails = window.MPNextForm.parseDetails(p.extraDetails || '');
+        var nextDetails = window.MPNextForm.readMakerFields(form.querySelector('#ep-extra-slot'));
+        if (prevDetails['Value currency']) nextDetails['Value currency'] = prevDetails['Value currency'];
+        updates.extraDetails = window.MPNextForm.serializeDetails(nextDetails);
+      }
       // refresh catalog match if changed, but never replace a link the user chose
       var match = p.catalogId ? null : matchCatalog(maker, model);
       if (match) {
@@ -2113,7 +2220,7 @@
     if (!qaScriptPromise) {
       qaScriptPromise = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/collection/quick-suggestions.js?v=20261228e';
+        script.src = '/collection/quick-suggestions.js?v=20261228h';
         script.onload = resolve;
         script.onerror = function () { script.remove(); reject(new Error('Could not load suggestions.')); };
         document.head.appendChild(script);
@@ -2221,13 +2328,16 @@
             '<select id="pf-year" aria-label="Year bought"><option value="">Year</option>' + years + '</select>' +
           '</div>' +
           '<div class="mc-qa-date-actions">' +
-            '<button type="button" class="mc-qa-link" id="pf-today">Today</button>' +
+            (wish || !window.MPNextForm ? '<button type="button" class="mc-qa-link" id="pf-today">Today</button>' : '') +
             '<button type="button" class="mc-qa-link" id="pf-month-toggle" aria-pressed="false">Month / year</button>' +
             '<button type="button" class="mc-qa-link" id="pf-date-clear" hidden>Clear</button>' +
           '</div>' +
           '<span class="mc-qa-hint" id="pf-date-hint" aria-live="polite"></span>' +
         '</div>' +
       '</div>' +
+      (wish || !window.MPNextForm ? '' : window.MPNextForm.boughtHtml(esc)) +
+      (wish || !window.MPNextForm ? '' : window.MPNextForm.compactRowHtml(esc)) +
+      (wish || !window.MPNextForm ? '' : '<div id="next-qty-extra"></div>') +
       '<details class="mc-qa-more" id="pf-more">' +
         '<summary>More details</summary>' +
         '<div class="mc-qa-more-body">' +
@@ -2248,6 +2358,7 @@
           (wish ? '<div class="mc-field"><label for="pf-priority">Priority</label><select id="pf-priority"><option value=""></option>' +
               PRIORITIES.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select></div>' +
             '<div class="mc-field"><label for="pf-link">Link</label><input id="pf-link" type="url" inputmode="url" placeholder="https://"></div>' : '') +
+          (wish || !window.MPNextForm ? '' : '<div id="next-maker-slot"></div>') +
           '<div class="mc-field"><label for="pf-notes">Notes</label><textarea id="pf-notes"></textarea></div>' +
           '<div class="mc-field"><label for="pf-photo">Photo</label><input id="pf-photo" type="file" accept="image/*"></div>' +
         '</div>' +
@@ -2276,7 +2387,44 @@
     return '<span class="mc-qa-status is-past">Past catalog</span>';
   }
 
+  // Typical price for a model family. Family prices only counted USD listings, so
+  // makers priced in other currencies (e.g. Autmog in CAD) had none. Use the median
+  // of the family's listing prices, converted to USD when rates are available.
+  function qaFamilyPrice(f) {
+    if (!f || f.kind !== 'family') return null;
+    if (f.price != null && f.price !== '') return { amount: Number(f.price), currency: String(f.currency || 'USD').toUpperCase() };
+    var items = Array.isArray(f.items) ? f.items : [];
+    var usdVals = [], byCur = {};
+    items.forEach(function (it) {
+      if (!it || it.price == null || it.price === '') return;
+      var n = Number(it.price);
+      if (!isFinite(n) || n <= 0) return;
+      var c = String(it.currency || 'USD').toUpperCase();
+      (byCur[c] = byCur[c] || []).push(n);
+      if (window.MPCurrency) {
+        var u = window.MPCurrency.convert(n, c, 'USD');
+        if (u != null && isFinite(u)) usdVals.push(u);
+      } else if (c === 'USD') usdVals.push(n);
+    });
+    function med(a) {
+      a = a.slice().sort(function (x, y) { return x - y; });
+      if (!a.length) return null;
+      var i = Math.floor(a.length / 2);
+      return a.length % 2 ? a[i] : Math.round((a[i - 1] + a[i]) * 50) / 100;
+    }
+    var priced = Object.keys(byCur).reduce(function (t, c) { return t + byCur[c].length; }, 0);
+    if (usdVals.length && usdVals.length === priced) return { amount: Math.round(med(usdVals) * 100) / 100, currency: 'USD' };
+    var curs = Object.keys(byCur);
+    if (curs.length === 1) return { amount: med(byCur[curs[0]]), currency: curs[0] };
+    return null;
+  }
+
   function qaPrice(item) {
+    if (item && item.kind === 'family' && (item.price == null || item.price === '')) {
+      var fp = qaFamilyPrice(item);
+      if (!fp) return '';
+      item = { price: fp.amount, currency: fp.currency };
+    }
     if (!item || item.price == null || item.price === '') return '';
     var n = Number(item.price);
     if (!isFinite(n)) return '';
@@ -2303,7 +2451,9 @@
     }
     function canonical(s) {
       var m = idx() && idx().findMaker(s);
-      return m ? m.name : String(s || '').trim();
+      if (m) return m.name;
+      var alias = nextCanonicalMaker(s);
+      return alias || String(s || '').trim();
     }
     function mk(s) {
       var m = idx() && idx().findMaker(s);
@@ -2357,7 +2507,15 @@
             out.push({ value: p.name, title: p.name, sub: 'In your collection' });
           }
         });
+        var aliasHits = nextAliasNames(q);
+        aliasHits.forEach(function (name) {
+          var m = x.findMaker(name);
+          if (!m || seen.has(m.key)) return;
+          seen.add(m.key);
+          out.push({ value: m.name, title: m.name, sub: 'Alias for ' + String(q || '').trim().toUpperCase() });
+        });
         x.searchMakers(q, keys, 8).forEach(function (m) {
+          if (seen.has(m.key)) return;
           seen.add(m.key);
           out.push({ value: m.name, title: m.name, sub: keys.indexOf(m.key) >= 0 ? 'In your collection' : (m.items.length ? m.items.length + (m.items.length === 1 ? ' listing' : ' listings') : '') , order: keys.indexOf(m.key) });
         });
@@ -2377,12 +2535,13 @@
     function modelOptions(q) {
       var x = idx();
       var name = maker.value.trim();
+      if (name && !(x && x.findMaker(name))) name = nextCanonicalMaker(name) || name;
       var out = [];
       if (x) {
         x.searchModels(q, name, 8).forEach(function (it) {
           var info = it.maker || '';
           if (it.kind === 'family') {
-            info += (info ? ' · ' : '') + (it.stockCount ? 'Stock Watch' : 'Model family');
+            info += (info ? ' · ' : '') + (it.stockCount ? 'Stock Watch' : 'Several versions');
           } else if (it.stockSource) {
             var shop = it.stockShop || it.shop || it.maker;
             info = shop === it.maker ? shop : (it.maker + ' · ' + shop);
@@ -2462,7 +2621,7 @@
       var statusBox = el('stock-status');
       var badge = qaStatus(picked);
       if (badge) {
-        var pickedShop = picked.kind === 'family' ? 'Model family' : picked.stockSource ? (picked.stockShop || picked.shop || picked.maker) : 'Model History';
+        var pickedShop = picked.kind === 'family' ? 'Several versions' : picked.stockSource ? (picked.stockShop || picked.shop || picked.maker) : 'Model History';
         statusBox.innerHTML = badge + '<span>' + esc(pickedShop) + '</span>';
         statusBox.hidden = false;
       } else {
@@ -2471,7 +2630,7 @@
       }
       if (!picked) { box.hidden = true; box.innerHTML = ''; return; }
       box.innerHTML = qaThumb(picked.image);
-      box.title = picked.kind === 'family' ? 'Model family' : 'Linked to catalog';
+      box.title = picked.kind === 'family' ? 'Several versions' : 'Linked to catalog';
       box.hidden = false;
       bindImages(box);
     }
@@ -2486,20 +2645,69 @@
       });
     }
 
+    function nextRetailSuggestion() {
+      if (!picked) return null;
+      var basePrice = picked.price, baseCur = picked.currency;
+      if (picked.kind === 'family' && (basePrice == null || basePrice === '')) {
+        var fp = qaFamilyPrice(picked);
+        if (fp) { basePrice = fp.amount; baseCur = fp.currency; }
+      }
+      if (basePrice == null || basePrice === '') return null;
+      var n = Number(basePrice);
+      if (!isFinite(n) || n <= 0) return null;
+      var from = String(baseCur || 'USD').toUpperCase();
+      var target = window.MPCurrency ? window.MPCurrency.defaultCode() : 'USD';
+      if (from === target) return { amount: n, from: from, converted: false };
+      if (!window.MPCurrency) return null;
+      var v = window.MPCurrency.convert(n, from, target);
+      if (v === null) return { amount: null, from: from, converted: false, unavailable: true };
+      var rounded = target === 'JPY' ? Math.round(v) : Math.round(v * 100) / 100;
+      return { amount: rounded, from: from, converted: true };
+    }
+
     function updatePriceHint() {
       var hint = el('price-hint');
-      var suggested = picked ? window.MPSuggest.usd(picked) : null;
-      if (suggested != null && el('price').value === '') {
-        hint.innerHTML = '<button type="button" class="ux-chip ux-retail" id="pf-use-retail">Use ' +
-          (picked.kind === 'family' ? 'typical retail' : 'retail') + ' price ' + esc(qaPrice(picked)) + '</button>';
-        hint.firstChild.addEventListener('click', function () {
-          el('price').value = String(suggested);
-          touched.price = true;
-          updatePriceHint();
-        });
-      } else if (picked && picked.price != null && suggested == null && !el('price').value) {
-        hint.textContent = 'Listed at ' + qaPrice(picked) + '. Enter USD.';
+      var sug = nextRetailSuggestion();
+      var priceEl = el('price');
+      if (sug && sug.amount != null && priceEl.value === '' && !touched.price) {
+        var dc = window.MPCurrency ? window.MPCurrency.defaultCode() : 'USD';
+        priceEl.value = dc === 'JPY' ? String(Math.round(sug.amount)) : Number(sug.amount).toFixed(2);
+        priceEl.setAttribute('data-retail-filled', '1');
+      }
+      if (sug && sug.amount != null && priceEl.getAttribute('data-retail-filled') === '1' && priceEl.value !== '') {
+        var label = picked.kind === 'family' ? 'Typical retail price' : 'Retail price';
+        var shown = window.MPCurrency ? window.MPCurrency.format(sug.amount, window.MPCurrency.defaultCode()) : String(sug.amount);
+        hint.textContent = label + ' ' + shown + ' filled in' +
+          (sug.converted ? ' (converted from ' + qaPrice(picked) + (window.MPCurrency && window.MPCurrency.ratesDate() ? ', ' + window.MPCurrency.note() : '') + ')' : '') +
+          '. Change it to what you paid.';
+      } else if (sug && sug.unavailable && !priceEl.value) {
+        hint.textContent = 'Listed at ' + qaPrice(picked) + '. Exchange rate unavailable, so enter the price yourself.';
+      } else if (picked && picked.price != null && !sug && !priceEl.value) {
+        hint.textContent = 'Listed at ' + qaPrice(picked) + '.';
       } else hint.textContent = '';
+    }
+
+    function nextMatchTypedModel() {
+      if (picked || !idx()) return;
+      var m = idx().findMaker(canonical(maker.value));
+      if (!m) return;
+      var want = window.MPSuggest.norm(model.value);
+      if (!want) return;
+      var hits = m.items.filter(function (it) { return it.catalogId && it.n === want; });
+      if (hits.length === 1) {
+        picked = hits[0];
+        addPick = picked.catalogId ? picked : null;
+        renderSelected();
+        updatePriceHint();
+      } else if (!hits.length) {
+        // A unique family name typed exactly also counts.
+        var fam = (m.families ? Array.from(m.families.values()) : []).filter(function (f) { return f && f.n === want; });
+        if (fam.length === 1) {
+          picked = fam[0];
+          renderSelected();
+          updatePriceHint();
+        }
+      }
     }
 
     function setAuto(values) {
@@ -2707,12 +2915,34 @@
     model.addEventListener('input', function () {
       if (picked && model.value !== picked.name) detach();
     });
+    model.addEventListener('change', function () { nextMatchTypedModel(); });
+    maker.addEventListener('change', function () { nextMatchTypedModel(); });
     autoFields.forEach(function (id) {
       el(id).addEventListener('input', function () {
         touched[id] = true;
-        if (id === 'price') updatePriceHint();
+        if (id === 'price') { el('price').removeAttribute('data-retail-filled'); updatePriceHint(); }
       });
     });
+    // A retail price that was filled in is a suggestion. The first edit replaces it
+    // instead of appending, so typing 300 over 575 does not become 575300.
+    (function () {
+      var priceEl = el('price');
+      function retailStillThere() { return priceEl.getAttribute('data-retail-filled') === '1' && priceEl.value !== ''; }
+      priceEl.addEventListener('focus', function () {
+        if (retailStillThere()) setTimeout(function () { if (retailStillThere()) priceEl.select(); }, 0);
+      });
+      priceEl.addEventListener('beforeinput', function (e) {
+        if (!retailStillThere()) return;
+        var all = priceEl.selectionStart === 0 && priceEl.selectionEnd === priceEl.value.length;
+        if (all) return;
+        if (e.inputType && e.inputType.indexOf('insert') === 0) {
+          priceEl.value = '';
+        } else if (e.inputType && e.inputType.indexOf('delete') === 0) {
+          priceEl.value = '';
+          e.preventDefault();
+        }
+      });
+    })();
     el('selected').addEventListener('click', function (e) {
       var b = e.target.closest('[data-qa-material]');
       if (!b) return;
@@ -2771,7 +3001,7 @@
       el('date').value = value || '';
       syncDate();
     }
-    el('today').addEventListener('click', function () { setDate(todayStr()); });
+    if (el('today')) el('today').addEventListener('click', function () { setDate(todayStr()); });
     el('calendar').max = todayStr();
     el('calendar').addEventListener('change', function () { setDate(this.value); });
     el('month-toggle').addEventListener('click', function () {
@@ -2786,7 +3016,147 @@
       }
       syncDate();
     });
-    el('date-clear').addEventListener('click', function () { setDate(''); });
+    el('date-clear').addEventListener('click', function () { setDate(''); nextBoughtPrecision = ''; });
+    var nextBoughtPrecision = '';
+    var nextMarket = '';
+    var nextMarketTouched = false;
+    var nextBasis = 'each';
+    if (window.MPNextForm) window.MPNextForm.injectStyles();
+    $all('[data-next-bought]', form).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var kind = b.getAttribute('data-next-bought');
+        var v = window.MPNextForm.boughtValue(kind, todayStr());
+        monthMode = false;
+        el('month-box').hidden = true;
+        el('date').value = kind === 'today' ? todayStr() : (kind === 'longago' ? '' : v.label.replace(/^This month \(|\)$/g, '').replace(/^This year \(|\)$/g, ''));
+        if (kind === 'month') el('date').value = v.label.replace('This month (', '').replace(')', '');
+        if (kind === 'year') el('date').value = v.date.slice(0, 4);
+        if (kind === 'longago') el('date').value = 'Long ago';
+        nextBoughtPrecision = v.precision;
+        $all('[data-next-bought]', form).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var hint = el('date-hint');
+        hint.textContent = v.label;
+      });
+    });
+    ['date'].forEach(function (id) {
+      el(id).addEventListener('input', function () {
+        nextBoughtPrecision = '';
+        $all('[data-next-bought]', form).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      });
+    });
+    function nextRefreshMakerFields() {
+      var slot = form.querySelector('#next-maker-slot');
+      if (!slot || !window.MPNextForm) return;
+      var prev = window.MPNextForm.readMakerFields(slot);
+      slot.innerHTML = window.MPNextForm.makerFieldsHtml(canonical(maker.value), prev, esc);
+      var addBtn = slot.querySelector('#next-custom-add');
+      if (addBtn) addBtn.addEventListener('click', function () {
+        var input = slot.querySelector('#next-custom-label');
+        var label = (input.value || '').trim();
+        if (!label) return;
+        var vals = window.MPNextForm.readMakerFields(slot);
+        if (!(label in vals)) vals[label] = ' ';
+        slot.innerHTML = window.MPNextForm.makerFieldsHtml(canonical(maker.value), vals, esc);
+        var created = slot.querySelector('[data-next-mf="' + label.replace(/"/g, '') + '"]');
+        if (created) created.focus();
+        nextRefreshMakerFieldsKeep(slot);
+      });
+    }
+    function nextRefreshMakerFieldsKeep(slot) {
+      var addBtn = slot.querySelector('#next-custom-add');
+      if (addBtn && !addBtn.__bound) {
+        addBtn.__bound = true;
+        addBtn.addEventListener('click', function () {
+          var input = slot.querySelector('#next-custom-label');
+          var label = (input.value || '').trim();
+          if (!label) return;
+          var vals = window.MPNextForm.readMakerFields(slot);
+          vals[label] = vals[label] || ' ';
+          slot.innerHTML = window.MPNextForm.makerFieldsHtml(canonical(maker.value), vals, esc);
+          nextRefreshMakerFieldsKeep(slot);
+        });
+      }
+    }
+    function nextSuggestMarket() {
+      if (nextMarketTouched || !window.MPNextForm) return;
+      var sellerEl = el('seller');
+      var seller = sellerEl ? sellerEl.value.trim() : '';
+      var makerName = canonical(maker.value);
+      var retailer = false;
+      try {
+        var x = idx();
+        if (x && seller && x.retailers) retailer = x.retailers.some(function (r) { return String(r).toLowerCase() === seller.toLowerCase(); });
+      } catch (e) {}
+      var sug = window.MPNextForm.suggestMarket({ seller: seller, maker: makerName, sellerIsRetailer: retailer, sellerIsMaker: !seller });
+      nextMarket = sug.market || '';
+      $all('[data-next-market]', form).forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-next-market') === nextMarket ? 'true' : 'false');
+      });
+      var hint = form.querySelector('#next-market-hint');
+      if (hint) hint.textContent = nextMarket ? sug.reason : '';
+    }
+    $all('[data-next-market]', form).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-next-market');
+        nextMarketTouched = true;
+        nextMarket = nextMarket === v ? '' : v;
+        $all('[data-next-market]', form).forEach(function (x) {
+          x.setAttribute('aria-pressed', x.getAttribute('data-next-market') === nextMarket ? 'true' : 'false');
+        });
+        var hint = form.querySelector('#next-market-hint');
+        if (hint) hint.textContent = '';
+      });
+    });
+    if (el('seller')) el('seller').addEventListener('change', nextSuggestMarket);
+    maker.addEventListener('change', function () { nextRefreshMakerFields(); nextSuggestMarket(); });
+    var qty = form.querySelector('#next-qty');
+    var qtyExtra = form.querySelector('#next-qty-extra');
+    if (qty && qtyExtra && window.MPNextForm) {
+      qtyExtra.innerHTML =
+        '<div role="group" aria-label="Price is" class="next-qty-basis" id="next-qty-basis" hidden>' +
+        '<button type="button" class="ux-chip" data-next-basis="each" aria-pressed="true">Price is per pen</button>' +
+        '<button type="button" class="ux-chip" data-next-basis="total" aria-pressed="false">Price is the total</button>' +
+        '</div><span class="mc-qa-hint" id="next-qty-hint"></span>';
+    }
+    $all('[data-next-step]', form).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!qty) return;
+        var n = parseInt(qty.value, 10) || 1;
+        n = Math.max(1, Math.min(50, n + Number(b.getAttribute('data-next-step'))));
+        qty.value = String(n);
+        qty.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+    if (qty) qty.addEventListener('input', function () {
+      var n = parseInt(qty.value, 10) || 1;
+      var basis = form.querySelector('#next-qty-basis');
+      if (basis) basis.hidden = n <= 1;
+      var hint = form.querySelector('#next-qty-hint');
+      if (hint) hint.textContent = n > 1 ? ('Adds ' + n + ' separate pens, so each can be used, sold or numbered on its own.') : '';
+    });
+    $all('[data-next-basis]', form).forEach(function (b) {
+      b.addEventListener('click', function () {
+        nextBasis = b.getAttribute('data-next-basis');
+        $all('[data-next-basis]', form).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+    });
+    nextRefreshMakerFields();
+    nextSuggestMarket();
+    if (state.nextDuplicate) {
+      var dup = state.nextDuplicate;
+      state.nextDuplicate = null;
+      maker.value = dup.maker || '';
+      model.value = dup.model || '';
+      if (dup.variant) el('variant').value = dup.variant;
+      if (dup.material) el('material').value = dup.material;
+      var slot = form.querySelector('#next-maker-slot');
+      if (slot && window.MPNextForm) {
+        slot.innerHTML = window.MPNextForm.makerFieldsHtml(dup.maker, window.MPNextForm.parseDetails(dup.extraDetails || ''), esc);
+        nextRefreshMakerFieldsKeep(slot);
+      }
+      var head = document.querySelector('.mc-qa-head h1');
+      if (head) head.textContent = 'Duplicate pen';
+    }
     ['date', 'month', 'year'].forEach(function (id) {
       el(id).addEventListener('input', syncDate);
       el(id).addEventListener('change', syncDate);
@@ -2820,19 +3190,27 @@
 
       var date = '';
       var approx = false;
-      if (!wishMode && !monthMode) {
+      var nextPrecision = '';
+      if (!wishMode && nextBoughtPrecision === 'longago') {
+        date = '';
+        nextPrecision = 'longago';
+      } else if (!wishMode && nextBoughtPrecision === 'year') {
+        date = String(new Date().getFullYear()) + '-01-01';
+        nextPrecision = 'year';
+      } else if (!wishMode && !monthMode) {
         var enteredDate = parsedDate();
         if (!enteredDate.ok && !enteredDate.empty) {
           showError(enteredDate.error || 'Check the date.', el('date'));
           return;
         }
-        if (enteredDate.ok) { date = enteredDate.date; approx = !!enteredDate.approx; }
+        if (enteredDate.ok) { date = enteredDate.date; approx = !!enteredDate.approx; if (approx) nextPrecision = 'month'; }
       }
       if (!wishMode && monthMode) {
         var mm = el('month').value, yy = el('year').value;
         if ((mm && !yy) || (!mm && yy)) { showError('Choose both a month and a year, or clear the date.', el('month')); return; }
         date = mm && yy ? yy + '-' + mm + '-01' : '';
         approx = !!date;
+        if (approx) nextPrecision = 'month';
       }
 
       var amounts = {};
@@ -2867,8 +3245,18 @@
         if (m) exact = m.items.find(function (it) { return it.catalogId && it.n === window.MPSuggest.norm(modelV); }) || null;
       }
       var link = picked || exact;
+      var extraDetails = '';
+      if (window.MPNextForm) {
+        var slot = form.querySelector('#next-maker-slot');
+        var details = slot ? window.MPNextForm.readMakerFields(slot) : {};
+        Object.keys(details).forEach(function (k) { if (String(details[k]).trim() === '') delete details[k]; });
+        extraDetails = window.MPNextForm.serializeDetails(details);
+      }
+      var qtyEl = form.querySelector('#next-qty');
+      var qty = qtyEl ? Math.max(1, Math.min(50, parseInt(qtyEl.value, 10) || 1)) : 1;
       var pen = {
         id: newId, maker: makerV, model: modelV,
+        extraDetails: extraDetails,
         variant: el('variant').value.trim(),
         material: el('material').value.trim(),
         mechanism: '',
@@ -2939,31 +3327,77 @@
           progress.photoId = fid;
         });
       }
+      var noteText = '';
+      if (nextPrecision === 'month' && date) noteText = 'Purchase month: ' + date.slice(0, 7);
+      else if (nextPrecision === 'year' && date) noteText = 'Purchase year: ' + date.slice(0, 4);
+      else if (nextPrecision === 'longago') noteText = 'Purchase: long ago';
+      var currencyCode = nextDefaultCurrency();
+      function splitOrEach(value, n, index) {
+        if (value === null || value === undefined) return '';
+        if (n <= 1 || nextBasis !== 'total') return value;
+        return window.MPNextForm.splitAmount(value, n)[index];
+      }
+      function nextWriteCopyTxn(copyId, index) {
+        var needsTxn = date || nextPrecision || amounts.price !== null || amounts.shipping !== null || amounts.tax !== null || seller || payment || nextMarket;
+        progress.savedTxn = progress.savedTxn || {};
+        if (!needsTxn) { progress.savedTxn[index] = true; progress.savedCopies = index + 1; return Promise.resolve(); }
+        if (!progress.txnFor) progress.txnFor = {};
+        if (!progress.txnFor[index]) {
+          progress.txnFor[index] = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }).concat(Object.keys(progress.txnFor).map(function (k) { return progress.txnFor[k]; })), 4);
+        }
+        var txnId = progress.txnFor[index];
+        return api.addTxn({
+          id: txnId, date: date || '', penId: copyId, type: 'Buy',
+          counterparty: seller,
+          amount: splitOrEach(amounts.price, qty, index),
+          shipping: splitOrEach(amounts.shipping, qty, index),
+          fees: splitOrEach(amounts.tax, qty, index),
+          tradeValue: '', payment: payment, tradeId: '',
+          notes: noteText,
+          market: nextMarket || '',
+          datePrecision: nextPrecision || '',
+          currency: currencyCode
+        }).then(function () { progress.savedTxn[index] = true; progress.savedCopies = index + 1; progress.txnSaved = true; });
+      }
       job.then(function () {
         if (progress.photoId) pen.photoIds = [progress.photoId];
-        if (progress.penSaved) return;
-        return api.addPen(pen).then(function () { progress.penSaved = true; });
-      }).then(function () {
-        if (progress.txnSaved) return;
-        if (date || amounts.price !== null || amounts.shipping !== null || amounts.tax !== null || seller || payment) {
-          var txnId = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }), 4);
-          return api.addTxn({
-            id: txnId, date: date || '', penId: newId, type: 'Buy',
-            counterparty: seller,
-            amount: amounts.price === null ? '' : amounts.price,
-            shipping: amounts.shipping === null ? '' : amounts.shipping,
-            fees: amounts.tax === null ? '' : amounts.tax,
-            tradeValue: '', payment: payment, tradeId: '',
-            notes: approx ? 'Purchase month: ' + date.slice(0, 7) : ''
-          }).then(function () { progress.txnSaved = true; });
+        if (!progress.savedCopies) progress.savedCopies = 0;
+        var chain = Promise.resolve();
+        for (var qi = 0; qi < qty; qi++) {
+          (function (index) {
+            chain = chain.then(function () {
+              if (progress.savedPen && progress.savedPen[index]) {
+                if (progress.savedTxn && progress.savedTxn[index]) return;
+                return nextWriteCopyTxn(progress.savedPen[index], index);
+              }
+              var copy = Object.assign({}, pen);
+              var copyId = index === 0 ? newId : M.nextId('P-', state.data.pens.map(function (p) { return p.id; }).concat(progress.copyIds || []), 3);
+              copy.id = copyId;
+              progress.copyIds = (progress.copyIds || []).concat([copyId]);
+              if (index > 0 && copy.extraDetails && window.MPNextForm) {
+                // A serial number belongs to one physical pen, so extra copies start without it.
+                var det = window.MPNextForm.parseDetails(copy.extraDetails);
+                Object.keys(det).forEach(function (k) { if (/^serial/i.test(k)) delete det[k]; });
+                copy.extraDetails = window.MPNextForm.serializeDetails(det);
+              }
+              if (index > 0) copy.photoIds = [];
+              return api.addPen(copy).then(function () {
+                progress.savedPen = progress.savedPen || {};
+                progress.savedPen[index] = copyId;
+                progress.penSaved = true;
+                return nextWriteCopyTxn(copyId, index);
+              });
+            });
+          })(qi);
         }
+        return chain;
       }).then(function () {
         progress.done = true;
         qaRecentMakers = [makerV].concat(qaRecentMakers.filter(function (m) { return mk(m) !== mk(makerV); })).slice(0, 8);
         addPick = null;
         return api.loadAll().then(function (data) {
           state.data = data;
-          state.model = M.build(data, todayStr());
+          state.model = nextBuild(data);
         }, function () {
           // The write succeeded. Keep local state usable even if the refresh failed.
           state.data.pens.push(pen);

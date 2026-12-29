@@ -145,6 +145,35 @@
       appCard.appendChild(row('Theme', select));
       wrap.appendChild(appCard);
 
+      if (window.MPCurrency && ctx.state && ctx.state.data) {
+        var cur = document.createElement('select');
+        cur.className = 'ux-set-select';
+        cur.id = 'next-currency';
+        cur.setAttribute('aria-label', 'Default currency');
+        var current = String((ctx.state.data.settings && ctx.state.data.settings['Currency']) || 'USD').toUpperCase();
+        window.MPCurrency.CODES.forEach(function (code) {
+          var o = document.createElement('option');
+          o.value = code;
+          o.textContent = code;
+          if (code === current) o.selected = true;
+          cur.appendChild(o);
+        });
+        cur.addEventListener('change', function () {
+          var code = cur.value;
+          var api = typeof ctx.api === "function" ? ctx.api() : ctx.api;
+          Promise.resolve(api.setSetting('Currency', code)).then(function () {
+            ctx.state.data.settings['Currency'] = code;
+            window.MPCurrency.setDefaultCode(code);
+            if (ctx.reload) return ctx.reload();
+          }).catch(function () {});
+        });
+        appCard.appendChild(row('Default currency', cur));
+        var note = document.createElement('p');
+        note.className = 'ux-demo-note';
+        note.textContent = 'Totals use this currency. Catalog prices in another currency are converted with free ECB rates when available, and labeled. Amounts you entered keep the currency they were recorded in.';
+        appCard.appendChild(note);
+      }
+
       // classify existing cards
       var rotationCard = null, dataCard = null, accountCard = null;
       for (var c = 0; c < cards.length; c++) {
