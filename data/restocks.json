@@ -2628,8 +2628,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-29T15:03:04.639Z",
-      "in_stock": 85,
+      "changed_at": "2026-12-29T18:03:57.573Z",
+      "in_stock": 84,
       "total": 183,
       "items": [
         {
@@ -2641,18 +2641,6 @@
           },
           "product": "Bankers \"Illuminated\" Dragonskin Bolt",
           "product_url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Bankers \"Illuminated\" Dragonskin Pocket Modal – Monteverde P41BK Extra Fine Gel - Black",
-          "url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release",
-          "price": {
-            "amount": 89,
-            "currency": "USD"
-          },
-          "product": "Bankers \"Illuminated\" Dragonskin Pocket Modal",
-          "product_url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release",
           "qty": 1,
           "qty_variants": 1
         },
@@ -7615,7 +7603,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 95,
+          "qty": 94,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -15037,7 +15025,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T17:48:27.640Z",
+      "changed_at": "2026-12-29T18:03:57.573Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15924,7 +15912,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T17:48:27.640Z",
+      "changed_at": "2026-12-29T18:03:57.573Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16679,7 +16667,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T17:48:27.640Z",
+      "changed_at": "2026-12-29T18:03:57.573Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17629,9 +17617,9 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T17:48:27.640Z",
-      "in_stock": 245,
-      "total": 522,
+      "changed_at": "2026-12-29T18:03:57.573Z",
+      "in_stock": 247,
+      "total": 524,
       "items": [
         {
           "name": "Big Idea Design - Lil Sancho Bolt Action Pen - Brass",
@@ -20173,6 +20161,28 @@
           "maker": "tactile-turn"
         },
         {
+          "name": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Short",
+          "url": "https://www.dlttrading.com/tactile-turn-draftsman-pen-super-grip-cerakote-titanium-short-1229",
+          "price": {
+            "amount": 159,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Short",
+          "product_url": "https://www.dlttrading.com/tactile-turn-draftsman-pen-super-grip-cerakote-titanium-short-1229",
+          "maker": "tactile-turn"
+        },
+        {
+          "name": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Standard",
+          "url": "https://www.dlttrading.com/tactile-turn-draftsman-pen-super-grip-cerakote-titanium-standard-1229",
+          "price": {
+            "amount": 159,
+            "currency": "USD"
+          },
+          "product": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Standard",
+          "product_url": "https://www.dlttrading.com/tactile-turn-draftsman-pen-super-grip-cerakote-titanium-standard-1229",
+          "maker": "tactile-turn"
+        },
+        {
           "name": "Tactile Turn Side Click Mini - Bronze",
           "url": "https://www.dlttrading.com/tactile-turn-side-click-mini-bronze-820",
           "price": {
@@ -20610,7 +20620,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T17:48:27.640Z",
+      "changed_at": "2026-12-29T18:03:57.573Z",
       "in_stock": 141,
       "total": 176,
       "items": [
@@ -23212,7 +23222,7 @@
           "product": "URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Blue Ti Chaos Seigaiha™",
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-blue-ti-chaos-seigaiha",
           "maker": "magnus-pens",
-          "qty": 40,
+          "qty": 25,
           "qty_variants": 1
         },
         {
@@ -23238,7 +23248,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T17:48:27.640Z",
+      "changed_at": "2026-12-29T18:03:57.573Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24454,7 +24464,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T17:48:27.640Z",
+      "changed_at": "2026-12-29T18:03:57.573Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25453,7 +25463,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T17:48:27.640Z",
+      "changed_at": "2026-12-29T18:03:57.573Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26486,6 +26496,53 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-dlttrading-183631-20261229T180212",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "dlttrading",
+      "product_name": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Short",
+      "product_url": "https://www.dlttrading.com/tactile-turn-draftsman-pen-super-grip-cerakote-titanium-short-1229",
+      "detected_at": "2026-12-29T18:02:12.375Z",
+      "price": {
+        "amount": 159,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Short"
+    },
+    {
+      "id": "new-dlttrading-183630-20261229T180212",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "dlttrading",
+      "product_name": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Standard",
+      "product_url": "https://www.dlttrading.com/tactile-turn-draftsman-pen-super-grip-cerakote-titanium-standard-1229",
+      "detected_at": "2026-12-29T18:02:12.375Z",
+      "price": {
+        "amount": 159,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Standard"
+    },
+    {
+      "id": "soldout-karas-pen-co-68498619039844-20261229T180037",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Bankers \"Illuminated\" Dragonskin Pocket Modal – Monteverde P41BK Extra Fine Gel - Black",
+      "product_url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release",
+      "detected_at": "2026-12-29T18:00:37.262Z",
+      "price": {
+        "amount": 89,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Bankers \"Illuminated\" Dragonskin Pocket Modal"
+    },
     {
       "id": "soldout-dlttrading-182623-20261229T160217",
       "type": "sold_out",
@@ -35958,36 +36015,6 @@
       },
       "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
       "product": "Brass basik.001+COMPAKT.bxx1 Limited Bundle"
-    },
-    {
-      "id": "restock-billetspin-fusion-6a8da74a0a85fb63b4129347-20261215T180032",
-      "type": "restock",
-      "maker_slug": "billetspin",
-      "watch_id": "billetspin-fusion",
-      "product_name": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose",
-      "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-      "detected_at": "2026-12-15T18:00:32.209Z",
-      "price": {
-        "amount": 180,
-        "currency": "USD"
-      },
-      "source_url": "https://www.billetspin.com/fusion",
-      "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium with Titanium Clip - Stepped Nose"
-    },
-    {
-      "id": "new-billetspin-fusion-6b217d8f9ec3e4700e6fb4c9-20261215T180032",
-      "type": "new",
-      "maker_slug": "billetspin",
-      "watch_id": "billetspin-fusion",
-      "product_name": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
-      "product_url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-thunderstorm-titanium-stepped-nose",
-      "detected_at": "2026-12-15T18:00:32.209Z",
-      "price": {
-        "amount": 170,
-        "currency": "USD"
-      },
-      "source_url": "https://www.billetspin.com/fusion",
-      "product": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose"
     }
   ]
 }

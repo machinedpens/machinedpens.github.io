@@ -18132,6 +18132,50 @@
     "amount": 400,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-karas-pen-co-68498619039844-20261229T180037",
+   "type": "sold_out",
+   "maker_slug": "karas-pen-co",
+   "watch_id": "karas-pen-co",
+   "product_name": "Bankers \"Illuminated\" Dragonskin Pocket Modal – Monteverde P41BK Extra Fine Gel - Black",
+   "product": "Bankers \"Illuminated\" Dragonskin Pocket Modal",
+   "product_url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release",
+   "detected_at": "2026-12-29T18:00:37.262Z",
+   "price": {
+    "amount": 89,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "new-dlttrading-183630-20261229T180212",
+   "type": "new",
+   "maker_slug": null,
+   "maker": "tactile-turn",
+   "watch_id": "dlttrading",
+   "product_name": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Standard",
+   "product": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Standard",
+   "product_url": "https://www.dlttrading.com/tactile-turn-draftsman-pen-super-grip-cerakote-titanium-standard-1229",
+   "detected_at": "2026-12-29T18:02:12.375Z",
+   "price": {
+    "amount": 159,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "new-dlttrading-183631-20261229T180212",
+   "type": "new",
+   "maker_slug": null,
+   "maker": "tactile-turn",
+   "watch_id": "dlttrading",
+   "product_name": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Short",
+   "product": "Tactile Turn Draftsman Pen - Super Grip Cerakote Titanium - Short",
+   "product_url": "https://www.dlttrading.com/tactile-turn-draftsman-pen-super-grip-cerakote-titanium-short-1229",
+   "detected_at": "2026-12-29T18:02:12.375Z",
+   "price": {
+    "amount": 159,
+    "currency": "USD"
+   }
   }
  ]
 }
