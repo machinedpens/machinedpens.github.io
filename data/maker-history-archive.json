@@ -18058,6 +18058,20 @@
     "amount": 124,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-karas-pen-co-68476589375588-20261229T150036",
+   "type": "sold_out",
+   "maker_slug": "karas-pen-co",
+   "watch_id": "karas-pen-co",
+   "product_name": "Wide-Boy Copper Bolt Experimental Release",
+   "product": "Wide-Boy Copper Bolt Experimental Release",
+   "product_url": "https://karaskustoms.com/products/wide-boy-copper-bolt-experimental-release",
+   "detected_at": "2026-12-29T15:00:36.955Z",
+   "price": {
+    "amount": 125,
+    "currency": "USD"
+   }
   }
  ]
 }
