@@ -4038,9 +4038,9 @@
       "baselined_at": "2026-12-10T20:29:27.497Z",
       "short": "INV",
       "short_label": "INV",
-      "changed_at": "2026-12-28T21:33:13.070Z",
-      "in_stock": 56,
-      "total": 154,
+      "changed_at": "2026-12-29T19:03:27.635Z",
+      "in_stock": 62,
+      "total": 160,
       "items": [
         {
           "name": "Bolt Action Pen v.03 - Damascus Steel – Damascus Steel",
@@ -4151,6 +4151,66 @@
           },
           "product": "Bolt Action Pen v.03 - Fluted",
           "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-fluted"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope I / Full Barrel",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+          "price": {
+            "amount": 465,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope I / Grip",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+          "price": {
+            "amount": 415,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope II / Full Barrel",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+          "price": {
+            "amount": 465,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope II / Grip",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+          "price": {
+            "amount": 415,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope III / Full Barrel",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+          "price": {
+            "amount": 465,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium"
+        },
+        {
+          "name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope III / Grip",
+          "url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+          "price": {
+            "amount": 415,
+            "currency": "USD"
+          },
+          "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium",
+          "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium"
         },
         {
           "name": "Bolt Action Pen v.03 - Isotope Series – Titanium / Isotope I / Full Barrel",
@@ -15025,7 +15085,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T18:48:35.595Z",
+      "changed_at": "2026-12-29T19:03:27.635Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15912,7 +15972,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T18:48:35.595Z",
+      "changed_at": "2026-12-29T19:03:27.635Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16667,7 +16727,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T18:48:35.595Z",
+      "changed_at": "2026-12-29T19:03:27.635Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17617,7 +17677,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T18:48:35.595Z",
+      "changed_at": "2026-12-29T19:03:27.635Z",
       "in_stock": 247,
       "total": 524,
       "items": [
@@ -20620,7 +20680,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T18:48:35.595Z",
+      "changed_at": "2026-12-29T19:03:27.635Z",
       "in_stock": 141,
       "total": 176,
       "items": [
@@ -23261,7 +23321,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T18:48:35.595Z",
+      "changed_at": "2026-12-29T19:03:27.635Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24477,7 +24537,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T18:48:35.595Z",
+      "changed_at": "2026-12-29T19:03:27.635Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25476,7 +25536,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T18:48:35.595Z",
+      "changed_at": "2026-12-29T19:03:27.635Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26509,6 +26569,96 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-inventery-49154002026668-20261229T190037",
+      "type": "new",
+      "maker_slug": "inventery",
+      "watch_id": "inventery",
+      "product_name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope III / Grip",
+      "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+      "detected_at": "2026-12-29T19:00:37.370Z",
+      "price": {
+        "amount": 415,
+        "currency": "USD"
+      },
+      "source_url": "https://www.inventery.co/",
+      "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium"
+    },
+    {
+      "id": "new-inventery-49154001993900-20261229T190037",
+      "type": "new",
+      "maker_slug": "inventery",
+      "watch_id": "inventery",
+      "product_name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope III / Full Barrel",
+      "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+      "detected_at": "2026-12-29T19:00:37.370Z",
+      "price": {
+        "amount": 465,
+        "currency": "USD"
+      },
+      "source_url": "https://www.inventery.co/",
+      "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium"
+    },
+    {
+      "id": "new-inventery-49154001961132-20261229T190037",
+      "type": "new",
+      "maker_slug": "inventery",
+      "watch_id": "inventery",
+      "product_name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope II / Grip",
+      "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+      "detected_at": "2026-12-29T19:00:37.370Z",
+      "price": {
+        "amount": 415,
+        "currency": "USD"
+      },
+      "source_url": "https://www.inventery.co/",
+      "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium"
+    },
+    {
+      "id": "new-inventery-49154001928364-20261229T190037",
+      "type": "new",
+      "maker_slug": "inventery",
+      "watch_id": "inventery",
+      "product_name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope II / Full Barrel",
+      "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+      "detected_at": "2026-12-29T19:00:37.370Z",
+      "price": {
+        "amount": 465,
+        "currency": "USD"
+      },
+      "source_url": "https://www.inventery.co/",
+      "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium"
+    },
+    {
+      "id": "new-inventery-49154001895596-20261229T190037",
+      "type": "new",
+      "maker_slug": "inventery",
+      "watch_id": "inventery",
+      "product_name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope I / Grip",
+      "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+      "detected_at": "2026-12-29T19:00:37.370Z",
+      "price": {
+        "amount": 415,
+        "currency": "USD"
+      },
+      "source_url": "https://www.inventery.co/",
+      "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium"
+    },
+    {
+      "id": "new-inventery-49154001862828-20261229T190037",
+      "type": "new",
+      "maker_slug": "inventery",
+      "watch_id": "inventery",
+      "product_name": "Bolt Action Pen v.03 - Isotope Series - Zirconium – Zirconium / Isotope I / Full Barrel",
+      "product_url": "https://www.inventery.co/products/bolt-action-pen-v-03-isotope-zirconium",
+      "detected_at": "2026-12-29T19:00:37.370Z",
+      "price": {
+        "amount": 465,
+        "currency": "USD"
+      },
+      "source_url": "https://www.inventery.co/",
+      "product": "Bolt Action Pen v.03 - Isotope Series - Zirconium"
+    },
     {
       "id": "restock-urbanedc-67634484084829-20261229T181730",
       "type": "restock",
