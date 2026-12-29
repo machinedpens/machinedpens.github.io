@@ -5737,7 +5737,7 @@
       "baselined_at": "2026-12-12T06:30:28.508Z",
       "short": "TW",
       "short_label": "TW",
-      "changed_at": "2026-12-28T11:33:49.969Z",
+      "changed_at": "2026-12-29T17:18:18.565Z",
       "in_stock": 6,
       "total": 46,
       "items": [
@@ -5750,7 +5750,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 19,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-29T17:14:30.258Z"
@@ -5764,7 +5764,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 1,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-29T17:14:30.258Z"
@@ -5778,7 +5778,7 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 25,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-29T17:14:30.258Z"
@@ -5792,10 +5792,10 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 23,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-29T17:14:30.258Z"
+          "qty_at": "2026-12-28T11:24:55.113Z"
         },
         {
           "name": "Precision Press Pen - Aluminum – Plasma Purple",
@@ -5806,10 +5806,10 @@
           },
           "product": "Precision Press Pen - Aluminum",
           "product_url": "https://tuffwriter.com/products/precision-press-pen",
-          "qty": 3,
+          "qty": 25,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-29T17:14:30.258Z"
+          "qty_at": "2026-12-28T11:24:55.113Z"
         },
         {
           "name": "Precision Press Pen - Aluminum – Slate Gray",
@@ -7823,7 +7823,7 @@
           },
           "product": "USA Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -9684,7 +9684,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-29T16:18:22.303Z",
+      "changed_at": "2026-12-29T17:18:18.565Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9692,7 +9692,7 @@
           "name": "Journeyman Pen - Brass",
           "url": "https://wingback.co.uk/products/journeyman-pen-brass",
           "price": {
-            "amount": 262,
+            "amount": 261,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Brass",
@@ -9706,7 +9706,7 @@
           "name": "Journeyman Pen - Titanium",
           "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
           "price": {
-            "amount": 362,
+            "amount": 361,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Titanium",
@@ -9734,7 +9734,7 @@
           "name": "Mechanical Pen - Brass",
           "url": "https://wingback.co.uk/products/mechanical-pen-brass",
           "price": {
-            "amount": 215,
+            "amount": 214,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Brass",
@@ -9748,7 +9748,7 @@
           "name": "Mechanical Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "price": {
-            "amount": 371,
+            "amount": 370,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -9762,7 +9762,7 @@
           "name": "Mechanical Pen - Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-steel",
           "price": {
-            "amount": 215,
+            "amount": 214,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Steel",
@@ -9804,7 +9804,7 @@
           "name": "Pocket Pen - Black Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-black-steel",
           "price": {
-            "amount": 235,
+            "amount": 234,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Black Steel",
@@ -9832,7 +9832,7 @@
           "name": "Pocket Pen - Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-steel",
           "price": {
-            "amount": 128,
+            "amount": 127,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Steel",
@@ -10838,7 +10838,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-29T15:18:45.224Z",
+      "changed_at": "2026-12-29T17:18:18.565Z",
       "in_stock": 13,
       "total": 19,
       "items": [
@@ -10846,7 +10846,7 @@
           "name": "Ixion Pocket Aluminium",
           "url": "https://www.namisu.com/products/ixion-pocket-aluminium",
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Aluminium",
@@ -10858,7 +10858,7 @@
           "name": "Ixion Pocket Aluminium Ballpoint",
           "url": "https://www.namisu.com/products/ixion-pocket-aluminium-ballpoint",
           "price": {
-            "amount": 40,
+            "amount": 39,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Aluminium Ballpoint",
@@ -10894,7 +10894,7 @@
           "name": "N2 Al & Steel",
           "url": "https://www.namisu.com/products/n2-al-steel",
           "price": {
-            "amount": 66,
+            "amount": 65,
             "currency": "GBP"
           },
           "product": "N2 Al & Steel",
@@ -10906,7 +10906,7 @@
           "name": "N2 Titanium",
           "url": "https://www.namisu.com/products/n2-ti",
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "N2 Titanium",
@@ -10918,7 +10918,7 @@
           "name": "N2 Titanium - Rollerball",
           "url": "https://www.namisu.com/products/n2-rollerball",
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "N2 Titanium - Rollerball",
@@ -10930,7 +10930,7 @@
           "name": "Nova Pocket Titanium",
           "url": "https://www.namisu.com/products/nova-pocket-fountain-pen",
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "Nova Pocket Titanium",
@@ -10942,7 +10942,7 @@
           "name": "Nova Pocket Titanium Ballpoint",
           "url": "https://www.namisu.com/products/nova-pocket-titanium-ballpoint",
           "price": {
-            "amount": 84,
+            "amount": 83,
             "currency": "GBP"
           },
           "product": "Nova Pocket Titanium Ballpoint",
@@ -10954,7 +10954,7 @@
           "name": "Nova Pocket Ultem",
           "url": "https://www.namisu.com/products/nova-pocket-ultem",
           "price": {
-            "amount": 77,
+            "amount": 76,
             "currency": "GBP"
           },
           "product": "Nova Pocket Ultem",
@@ -15037,7 +15037,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T17:03:31.943Z",
+      "changed_at": "2026-12-29T17:18:18.565Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15924,7 +15924,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T17:03:31.943Z",
+      "changed_at": "2026-12-29T17:18:18.565Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16679,7 +16679,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T17:03:31.943Z",
+      "changed_at": "2026-12-29T17:18:18.565Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17629,7 +17629,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T17:03:31.943Z",
+      "changed_at": "2026-12-29T17:18:18.565Z",
       "in_stock": 245,
       "total": 522,
       "items": [
@@ -20610,7 +20610,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T17:03:31.943Z",
+      "changed_at": "2026-12-29T17:18:18.565Z",
       "in_stock": 141,
       "total": 176,
       "items": [
@@ -23238,7 +23238,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T17:03:31.943Z",
+      "changed_at": "2026-12-29T17:18:18.565Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24454,7 +24454,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T17:03:31.943Z",
+      "changed_at": "2026-12-29T17:18:18.565Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25453,7 +25453,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T17:03:31.943Z",
+      "changed_at": "2026-12-29T17:18:18.565Z",
       "in_stock": 23,
       "total": 61,
       "items": [
