@@ -2222,7 +2222,7 @@
     if (!qaScriptPromise) {
       qaScriptPromise = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/collection/quick-suggestions.js?v=20261229b';
+        script.src = '/collection/quick-suggestions.js?v=20261229c';
         script.onload = resolve;
         script.onerror = function () { script.remove(); reject(new Error('Could not load suggestions.')); };
         document.head.appendChild(script);

@@ -86,3 +86,8 @@ body.stitch-on #mc-app [aria-pressed=true], body.stitch-on #mc-app .alloy-chip[a
 body.stitch-on #mc-app [data-next-market] { border-radius: 9999px !important; }
 body.stitch-on #mc-app .mc-qa-date-actions, body.stitch-on #mc-app #pf-date-hint:empty { }
 body.stitch-on #mc-app .next-compact { background: transparent !important; border: 0 !important; padding: 0 !important; }
+
+/* Edit drawer: keep it scrollable on short phone screens */
+dialog#edit-drawer { max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
+dialog#edit-drawer #edit-form { max-height: calc(90vh - 64px); max-height: calc(90dvh - 64px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+dialog#edit-drawer > header { position: sticky; top: 0; z-index: 10; }

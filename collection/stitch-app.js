@@ -2003,68 +2003,86 @@
     var pen = findModelPen(ctx, ctx.state.penId);
     if (!pen) return;
     var api = ctx.api();
-    var val = function (id) { var n = form.querySelector(id); return n ? n.value.trim() : ''; };
+    var rawPen = findRawPen(ctx, pen.id) || pen;
 
-    var maker = val('#edit-maker');
-    var model = val('#edit-model');
-    var variant = val('#edit-finish');
-    var material = val('#edit-material');
-    var mechanism = val('#edit-mechanism');
-    var price = val('#edit-price');
-    var weight = val('#edit-weight');
-    var diameter = val('#edit-diameter');
-    var length = val('#edit-length');
-    var clip = val('#edit-clip');
-    var prov = val('#edit-provenance');
-    var notes = val('#edit-notes');
-
-    var extrasPatch = {};
-    if (form.querySelector('#edit-weight')) extrasPatch['Weight'] = weight || null;
-    if (form.querySelector('#edit-diameter')) extrasPatch['Diameter'] = diameter || null;
-    if (form.querySelector('#edit-length')) extrasPatch['Length'] = length || null;
-    if (form.querySelector('#edit-clip')) extrasPatch['Clip'] = clip || null;
-    var extrasPatchUnused = {
-      'Weight': weight || null,
-      'Diameter': diameter || null,
-      'Length': length || null,
-      'Clip': clip || null
-    };
+    // A field counts as changed only if the user altered what the drawer showed.
+    function field(id) {
+      var n = form.querySelector(id);
+      if (!n) return null;
+      var now = String(n.value == null ? '' : n.value).trim();
+      var was = String(n.defaultValue == null ? '' : n.defaultValue).trim();
+      return { now: now, was: was, changed: now !== was };
+    }
+    function sameNumber(a, b) {
+      if (a === b) return true;
+      if (a === '' || b === '') return false;
+      var x = Number(a), y = Number(b);
+      return !isNaN(x) && !isNaN(y) && x === y;
+    }
 
     var penUpd = {};
-    if (form.querySelector('#edit-maker')) penUpd.maker = maker;
-    if (form.querySelector('#edit-model')) penUpd.model = model;
-    if (form.querySelector('#edit-finish')) penUpd.variant = variant;
-    if (form.querySelector('#edit-material')) penUpd.material = material;
-    if (form.querySelector('#edit-mechanism')) penUpd.mechanism = mechanism;
-    if (form.querySelector('#edit-notes')) penUpd.notes = notes;
-    var p = Promise.resolve(api.updatePen(pen.id, penUpd));
+    [['#edit-maker', 'maker'], ['#edit-model', 'model'], ['#edit-finish', 'variant'],
+     ['#edit-material', 'material'], ['#edit-mechanism', 'mechanism'], ['#edit-notes', 'notes']].forEach(function (pair) {
+      var f = field(pair[0]);
+      if (!f || !f.changed) return;
+      // notes: compare against the stored text so trimming alone never rewrites multi-line notes
+      if (pair[1] === 'notes' && String(rawPen.notes == null ? '' : rawPen.notes) === f.now) return;
+      penUpd[pair[1]] = f.now;
+    });
 
-    p = p.then(function () { return Dsave(ctx, pen.id, extrasPatch); });
+    var extrasPatch = {};
+    var extrasChanged = false;
+    [['#edit-weight', 'Weight'], ['#edit-diameter', 'Diameter'], ['#edit-length', 'Length'], ['#edit-clip', 'Clip']].forEach(function (pair) {
+      var f = field(pair[0]);
+      if (!f || !f.changed) return;
+      extrasPatch[pair[1]] = f.now || null;
+      extrasChanged = true;
+    });
 
-    // price -> buy txn
-    var modelData = ctx.state.model || {};
+    // price / provenance -> the Buy txn, in the txn's own recorded amount and currency
+    var rawTxns = asArr(ctx.state.data && ctx.state.data.txns);
+    if (!rawTxns.length) rawTxns = asArr((ctx.state.model || {}).txns);
     var buy = null;
-    asArr(modelData.txns).forEach(function (t) { if (t && t.penId === pen.id && t.type === 'Buy') buy = t; });
-    if (price !== '' || buy) {
-      if (buy) {
-        p = p.then(function () { return api.updateTxn(buy.id, { amount: price, counterparty: prov }); });
-      } else if (price !== '') {
-        var ids = asArr(modelData.txns).map(function (t) { return t.id; });
-        p = p.then(function () {
-          return api.addTxn({
-            id: nextId('T-', ids, 4),
-            date: pen.acquired || today(ctx),
-            penId: pen.id,
-            type: 'Buy',
-            amount: price,
-            shipping: '', fees: '', tradeValue: '',
-            counterparty: prov,
-            payment: '', tradeId: '', notes: ''
-          });
-        });
-      } else if (buy && prov) {
-        p = p.then(function () { return api.updateTxn(buy.id, { counterparty: prov }); });
+    rawTxns.forEach(function (t) { if (!buy && t && String(t.penId) === String(pen.id) && t.type === 'Buy') buy = t; });
+
+    var priceF = field('#edit-price');
+    var provF = field('#edit-provenance');
+    var priceChanged = !!(priceF && priceF.changed && !sameNumber(priceF.now, priceF.was));
+    var provChanged = !!(provF && provF.changed);
+    var txnUpd = {};
+    var newBuy = null;
+    if (buy) {
+      if (priceChanged) txnUpd.amount = priceF.now;
+      if (provChanged) txnUpd.counterparty = provF.now;
+    } else {
+      if (priceChanged && priceF.now !== '' && Number(priceF.now) !== 0) {
+        newBuy = {
+          date: pen.acquired || today(ctx),
+          penId: pen.id,
+          type: 'Buy',
+          amount: priceF.now,
+          shipping: '', fees: '', tradeValue: '',
+          counterparty: provF ? provF.now : '',
+          payment: '', tradeId: '', notes: ''
+        };
+      } else if (provChanged) {
+        // no Buy to hold the seller: keep it in Extra details instead of creating a $0 Buy
+        extrasPatch.other = { 'Seller': provF.now || null };
+        extrasChanged = true;
       }
+    }
+
+    var p = Promise.resolve();
+    if (Object.keys(penUpd).length) p = p.then(function () { return api.updatePen(pen.id, penUpd); });
+    if (extrasChanged) p = p.then(function () { return Dsave(ctx, pen.id, extrasPatch); });
+    if (buy && Object.keys(txnUpd).length) p = p.then(function () { return api.updateTxn(buy.id, txnUpd); });
+    if (newBuy) {
+      p = p.then(function () {
+        var ids = asArr((ctx.state.model || {}).txns).map(function (t) { return t.id; })
+          .concat(rawTxns.map(function (t) { return t.id; }));
+        newBuy.id = nextId('T-', ids, 4);
+        return api.addTxn(newBuy);
+      });
     }
 
     p.then(function () {

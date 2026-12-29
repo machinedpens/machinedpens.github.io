@@ -39,7 +39,7 @@
       var label = part.slice(0, idx).trim();
       var value = part.slice(idx + 1).trim();
       if (!label) continue;
-      value = value.replace(/%3B/gi, ';');
+      value = value.replace(/%3B/gi, ';').replace(/%0A/gi, '\n');
       out[label] = value;
     }
     return out;
@@ -53,7 +53,7 @@
       if (value === null || value === undefined) return;
       var s = String(value);
       if (s === '') return;
-      s = s.replace(/[\r\n]+/g, ' ');
+      s = s.replace(/\r\n|\r|\n/g, '%0A');
       s = s.replace(/;/g, '%3B');
       parts.push(label + ': ' + s);
     });
