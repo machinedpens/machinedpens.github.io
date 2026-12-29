@@ -2641,7 +2641,7 @@
           },
           "product": "Bankers \"Illuminated\" Dragonskin Bolt",
           "product_url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -2653,7 +2653,7 @@
           },
           "product": "Bankers \"Illuminated\" Dragonskin Pocket Modal",
           "product_url": "https://karaskustoms.com/products/bankers-2-0-dragonskin-pocket-modal-special-release",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -15039,7 +15039,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T06:03:11.234Z",
+      "changed_at": "2026-12-29T06:18:13.695Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15926,7 +15926,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T06:03:11.234Z",
+      "changed_at": "2026-12-29T06:18:13.695Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16681,7 +16681,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T06:03:11.234Z",
+      "changed_at": "2026-12-29T06:18:13.695Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17631,7 +17631,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T06:03:11.234Z",
+      "changed_at": "2026-12-29T06:18:13.695Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20656,7 +20656,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T06:03:11.234Z",
+      "changed_at": "2026-12-29T06:18:13.695Z",
       "in_stock": 141,
       "total": 176,
       "items": [
@@ -23245,7 +23245,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T06:03:11.234Z",
+      "changed_at": "2026-12-29T06:18:13.695Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24461,7 +24461,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T06:03:11.234Z",
+      "changed_at": "2026-12-29T06:18:13.695Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25460,7 +25460,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T06:03:11.234Z",
+      "changed_at": "2026-12-29T06:18:13.695Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -36021,22 +36021,6 @@
       "product": "Blackside Customs Click Tank Pen Brass Body Titanium Clip",
       "in_stock_since": "2026-12-13T06:46:17.279Z",
       "sold_out_in_ms": 171907163
-    },
-    {
-      "id": "new-urbanedc-67926864986205-20261215T061638",
-      "type": "new",
-      "maker_slug": null,
-      "maker": "magnus-pens",
-      "watch_id": "urbanedc",
-      "product_name": "Drop Date (12/23): URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™",
-      "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-bolt-action-pen-matte-titanium-w-blue-chaos-seigaiha",
-      "detected_at": "2026-12-15T06:16:38.966Z",
-      "price": {
-        "amount": 249,
-        "currency": "USD"
-      },
-      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
-      "product": "Drop Date (12/23): URBAN x Magnus Titanium Bolt-Action Pen - Matte Titanium w/ Blue Chaos Seigaiha™"
     }
   ]
 }
