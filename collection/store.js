@@ -1556,7 +1556,21 @@
     // helpers exposed for app.js
     nextIdFromRows: nextIdFromRows,
     toDateString: toDateString,
-    quoteSheet: quoteSheet
+    quoteSheet: quoteSheet,
+    // Raw access for next-store.js (optional appended columns).
+    __raw: {
+      getSheetId: getSheetId,
+      batchGet: function (sheetId, ranges, render) {
+        return batchGet(sheetId, ranges, render).then(function (rows) {
+          return { valueRanges: rows.map(function (v) { return { values: v }; }) };
+        });
+      },
+      batchWrite: batchWrite,
+      spreadsheetMeta: getMeta,
+      batchUpdateSpreadsheet: function (sheetId, requests) {
+        return apiJson('POST', sheetsUrl('spreadsheets/' + sheetId) + ':batchUpdate', { requests: requests });
+      }
+    }
   };
   ['addPen', 'updatePen', 'deletePenRow', 'addTxn', 'updateTxn', 'deleteTxn',
     'addUsage', 'updateUsage', 'deleteUsage', 'addWish', 'updateWish', 'deleteWish',

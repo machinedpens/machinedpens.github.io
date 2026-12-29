@@ -347,7 +347,15 @@
       pen.maker, pen.model, pen.variant, pen.material, pen.mechanism,
       pen.condition, pen.storage, pen.notes, pen.status
     ].map(function (v) { return normalize(v); }).join(' ');
-    return hay.indexOf(q) !== -1;
+    if (hay.indexOf(q) !== -1) return true;
+    if (window.MPMakerAliases && q) {
+      try {
+        var names = window.MPMakerAliases.lookup(q) || [];
+        var mk = normalize(pen.maker);
+        for (var i = 0; i < names.length; i++) if (normalize(names[i]) === mk) return true;
+      } catch (e) {}
+    }
+    return false;
   }
 
   function isUnvalued(pen) {

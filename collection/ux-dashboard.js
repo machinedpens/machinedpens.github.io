@@ -1,6 +1,7 @@
 (function () {
   'use strict';
 
+  var nextGlanceMode = 'count';
   var DEFAULT_SECTIONS = ['stats', 'makers', 'time', 'value', 'usage'];
   var SECTION_TITLES = {
     stats: 'Stats',
@@ -256,7 +257,7 @@
       h += '<div class="ux-hint">No spending recorded yet.</div>';
     } else {
       h += renderPeriods(ctx, periods, grain);
-      h += '<div class="ux-hint">Select a bar to see its log entries.</div>';
+      h += '<div class="ux-hint">Select a bar to see the pens behind it.</div>';
     }
     var undated = 0;
     (model.txns || []).forEach(function (t) {
@@ -339,7 +340,7 @@
 
   function renderSection(ctx, key) {
     if (key === 'stats') return renderStats(ctx);
-    if (key === 'makers') return renderMakers(ctx);
+    if (key === 'makers') return window.MPNextDash ? window.MPNextDash.makerSectionHtml(ctx, nextGlanceMode) : renderMakers(ctx);
     if (key === 'time') return renderTime(ctx);
     if (key === 'value') return renderValue(ctx);
     if (key === 'usage') return renderUsage(ctx);
@@ -433,6 +434,18 @@
       });
     });
 
+    if (window.MPNextDash) {
+      window.MPNextDash.bindMakerSection(root, ctx, {
+        toggle: function () {
+          nextGlanceMode = nextGlanceMode === 'spend' ? 'count' : 'spend';
+          ctx.render();
+        },
+        maker: function (maker, mode) {
+          var pens = window.MPNextDash.pensForMaker(ctx.model(), maker, mode);
+          window.MPNextDash.showPens(ctx, maker, pens.map(function (p) { return { pen: p }; }));
+        }
+      });
+    }
     root.querySelectorAll('[data-ux-maker]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var maker = btn.getAttribute('data-ux-maker') || '';
@@ -454,13 +467,24 @@
       btn.addEventListener('click', function () {
         var key = btn.getAttribute('data-ux-period') || '';
         var grain = btn.getAttribute('data-ux-grain') || 'month';
+        if (window.MPNextDash) {
+          var rows = window.MPNextDash.pensForPeriod(ctx.model(), grain, key);
+          window.MPNextDash.showPens(ctx, key, rows);
+          return;
+        }
         if (grain === 'year') ctx.openLog({ year: key });
         else ctx.openLog({ period: key });
       });
     });
 
     root.querySelectorAll('[data-ux-undated]').forEach(function (btn) {
-      btn.addEventListener('click', function () { ctx.openLog({ undated: true }); });
+      btn.addEventListener('click', function () {
+        if (window.MPNextDash) {
+          window.MPNextDash.showPens(ctx, 'Without a date', window.MPNextDash.pensUndated(ctx.model()));
+          return;
+        }
+        ctx.openLog({ undated: true });
+      });
     });
 
     root.querySelectorAll('[data-ux-snapshot]').forEach(function (btn) {

@@ -325,8 +325,20 @@
       });
       raw.aliases = results[5 + SLUGS.length] || {};
       var catalog = buildCatalog(raw);
-      state.catalog = catalog;
-      return catalog;
+      var seeded = Promise.resolve();
+      if (window.MPCatalogAutmog) {
+        seeded = window.MPCatalogAutmog.load().then(function (seed) {
+          var extra = window.MPCatalogAutmog.merge(catalog._swItems.concat(catalog._histItems), seed);
+          extra.forEach(function (it) {
+            catalog._swItems.push(it);
+            catalog._swById[it.catalogId] = it;
+          });
+        }).catch(function () {});
+      }
+      return seeded.then(function () {
+        state.catalog = catalog;
+        return catalog;
+      });
     }).catch(function (err) {
       state.promise = null;
       state.catalog = null;
@@ -343,6 +355,9 @@
 
   function parseId(catalogId) {
     if (!catalogId || typeof catalogId !== 'string') return null;
+    if (catalogId.indexOf('seed:') === 0) {
+      return { kind: 'sw', watchId: 'autmog', pid: catalogId };
+    }
     if (catalogId.indexOf('sw:') === 0) {
       var parts = catalogId.slice(3).split(':');
       if (parts.length < 2) return null;

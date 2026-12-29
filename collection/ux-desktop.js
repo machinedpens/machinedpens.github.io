@@ -227,7 +227,14 @@
       }
       var match = function (p) {
         var s = [p.maker, p.model, p.variant, p.material].join(' ').toLowerCase();
-        return s.indexOf(q) >= 0;
+        if (s.indexOf(q) >= 0) return true;
+        if (window.MPMakerAliases) {
+          try {
+            var names = window.MPMakerAliases.lookup(q) || [];
+            for (var ai = 0; ai < names.length; ai++) if (String(p.maker || '').toLowerCase() === String(names[ai]).toLowerCase()) return true;
+          } catch (e) {}
+        }
+        return false;
       };
       var ownedM = (model.pens || []).filter(function (p) { return (p.status === 'Owned' || !p.status) && match(p); });
       var otherM = (model.pens || []).filter(function (p) { return p.status && p.status !== 'Owned' && match(p); });
@@ -391,7 +398,14 @@
         var p = pens[i];
         var name = ctx.title(p);
         var hay = [name, p.maker, p.model, p.variant, p.material].join(' ').toLowerCase();
-        if (q && hay.indexOf(q) < 0) continue;
+        var aliasHit = false;
+        if (q && window.MPMakerAliases) {
+          try {
+            var an = window.MPMakerAliases.lookup(q) || [];
+            for (var ai = 0; ai < an.length; ai++) if (String(p.maker || '').toLowerCase() === String(an[ai]).toLowerCase()) aliasHit = true;
+          } catch (e) {}
+        }
+        if (q && hay.indexOf(q) < 0 && !aliasHit) continue;
         var isCur = current && p.id === current.id;
         var curAttr = isCur ? ' aria-current="true"' : '';
         var photo = ctx.photo(p, 'ux-side-photo');
