@@ -1,7 +1,7 @@
 {
  "maker": "confounded-machine",
  "name": "Confounded Machine",
- "count": 49,
+ "count": 52,
  "pens": [
   {
    "id": "mk1a-space-pen",
@@ -284,6 +284,18 @@
    "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-fluux-snap-cap.webp"
   },
   {
+   "id": "novo-watch-pen-00-track",
+   "title": "NOVO Watch × Confounded Machine Pen 00 - Track (Limited to 20)",
+   "date": "2022-06-30",
+   "date_approx": true,
+   "price": "CA$250",
+   "line": "Collaborations",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/novo-watch-pen-00-track.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/novo-watch-pen-00-track.webp",
+   "photoCredit": "NOVO Watch",
+   "photoCreditUrl": "https://www.novowatch.com/products/pen-00-track"
+  },
+  {
    "id": "edc-bolt-energel",
    "title": "EDC Bolt - Energel",
    "date": "2023-05-09",
@@ -312,6 +324,18 @@
    "line": "EDC Bolt",
    "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/edc-bolt-parker.webp",
    "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/edc-bolt-parker.webp"
+  },
+  {
+   "id": "special-edition-zirc-200",
+   "title": "Special Edition Zirc Pen #200 (One-off, Nebula Clip & Bolt)",
+   "date": "2023-12-20",
+   "date_approx": false,
+   "price": "$290",
+   "line": "Prototypes & One-offs",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/special-edition-zirc-200.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/special-edition-zirc-200.webp",
+   "photoCredit": "Confounded Machine on Reddit",
+   "photoCreditUrl": "https://www.reddit.com/r/machinedpens/comments/18n82y4/special_edition_zirc_pen/"
   },
   {
    "id": "blasted-fraggrip-blue",
@@ -482,6 +506,18 @@
    "line": "IsoGrip",
    "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/black-isogrip-vader.webp",
    "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/black-isogrip-vader.webp"
+  },
+  {
+   "id": "ultem-titanium-prototype",
+   "title": "Prototype Ultem and Titanium Bolt Action Pen",
+   "date": "2026-04-01",
+   "date_approx": false,
+   "price": "",
+   "line": "Prototypes & One-offs",
+   "img": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/full/ultem-titanium-prototype.webp",
+   "thumb": "https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/ultem-titanium-prototype.webp",
+   "photoCredit": "Confounded Machine on Instagram",
+   "photoCreditUrl": "https://www.instagram.com/reel/DWmR5NWD-jj/"
   },
   {
    "id": "presale-flute-grip-pen",
