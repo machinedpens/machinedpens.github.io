@@ -7811,7 +7811,7 @@
           },
           "product": "USA Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -15025,7 +15025,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T18:18:28.831Z",
+      "changed_at": "2026-12-29T18:34:07.575Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15912,7 +15912,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T18:18:28.831Z",
+      "changed_at": "2026-12-29T18:34:07.575Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16667,7 +16667,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T18:18:28.831Z",
+      "changed_at": "2026-12-29T18:34:07.575Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17617,7 +17617,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T18:18:28.831Z",
+      "changed_at": "2026-12-29T18:34:07.575Z",
       "in_stock": 247,
       "total": 524,
       "items": [
@@ -20620,7 +20620,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T18:18:28.831Z",
+      "changed_at": "2026-12-29T18:34:07.575Z",
       "in_stock": 141,
       "total": 176,
       "items": [
@@ -23261,7 +23261,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T18:18:28.831Z",
+      "changed_at": "2026-12-29T18:34:07.575Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24477,7 +24477,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T18:18:28.831Z",
+      "changed_at": "2026-12-29T18:34:07.575Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25476,7 +25476,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T18:18:28.831Z",
+      "changed_at": "2026-12-29T18:34:07.575Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -36014,36 +36014,6 @@
       },
       "source_url": "https://monkeyedge.com/edc-holsters/writing-tools/",
       "product": "Fellhoelter TiNyBolt Pen - Titanium Tuxedo ISO Cptn Axel Collab"
-    },
-    {
-      "id": "new-everyday-karas-68191792300281-20261215T183034",
-      "type": "new",
-      "maker_slug": "everyday-karas",
-      "watch_id": "everyday-karas",
-      "product_name": "Brass basik.009+COMPAKT.bxx9 Limited Bundle",
-      "product_url": "https://everydaykaras.com/products/brass-basik-009-compakt-bxx9-limited-bundle",
-      "detected_at": "2026-12-15T18:30:34.748Z",
-      "price": {
-        "amount": 75,
-        "currency": "USD"
-      },
-      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
-      "product": "Brass basik.009+COMPAKT.bxx9 Limited Bundle"
-    },
-    {
-      "id": "new-everyday-karas-68191791055097-20261215T183034",
-      "type": "new",
-      "maker_slug": "everyday-karas",
-      "watch_id": "everyday-karas",
-      "product_name": "Brass basik.001+COMPAKT.bxx1 Limited Bundle",
-      "product_url": "https://everydaykaras.com/products/brass-basik-001-compakt-bxx1-limited-bundle",
-      "detected_at": "2026-12-15T18:30:34.748Z",
-      "price": {
-        "amount": 75,
-        "currency": "USD"
-      },
-      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
-      "product": "Brass basik.001+COMPAKT.bxx1 Limited Bundle"
     }
   ]
 }
