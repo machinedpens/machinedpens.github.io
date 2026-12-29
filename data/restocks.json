@@ -1484,7 +1484,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
-          "qty": 5,
+          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -3671,7 +3671,7 @@
           },
           "product": "Machine Era Pen | Original Brass",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-solid-brass",
-          "qty": 34,
+          "qty": 33,
           "qty_variants": 1
         },
         {
@@ -9523,7 +9523,7 @@
           },
           "product": "Squire Classic Pen",
           "product_url": "https://baronfig.com/products/squire",
-          "qty": 217,
+          "qty": 216,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 4
@@ -15037,7 +15037,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T15:48:24.796Z",
+      "changed_at": "2026-12-29T16:03:57.383Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15924,7 +15924,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T15:48:24.796Z",
+      "changed_at": "2026-12-29T16:03:57.383Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16679,7 +16679,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T15:48:24.796Z",
+      "changed_at": "2026-12-29T16:03:57.383Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17629,8 +17629,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T15:48:24.796Z",
-      "in_stock": 249,
+      "changed_at": "2026-12-29T16:03:57.383Z",
+      "in_stock": 245,
       "total": 522,
       "items": [
         {
@@ -18427,28 +18427,6 @@
           },
           "product": "MachineWise ROTA Pen - Aqua Fade Dimple Titanium - Click Mechanism - #0423",
           "product_url": "https://www.dlttrading.com/machinewise-rota-pen-aqua-fade-dimple-titanium-click-mechanism-0423-818",
-          "maker": "machinewise"
-        },
-        {
-          "name": "MachineWise ROTA Pen - Green Straight Fluted Titanium - Click Mechanism - #0375",
-          "url": "https://www.dlttrading.com/machinewise-rota-pen-green-straight-fluted-titanium-click-mechanism-0375-818",
-          "price": {
-            "amount": 340,
-            "currency": "USD"
-          },
-          "product": "MachineWise ROTA Pen - Green Straight Fluted Titanium - Click Mechanism - #0375",
-          "product_url": "https://www.dlttrading.com/machinewise-rota-pen-green-straight-fluted-titanium-click-mechanism-0375-818",
-          "maker": "machinewise"
-        },
-        {
-          "name": "MachineWise ROTA Pen - Polished Raw Dimple Titanium - Parker Length Tip - Twist Mechanism #0498",
-          "url": "https://www.dlttrading.com/machinewise-rota-pen-polished-raw-dimple-titanium-parker-length-tip-twist-mechanism-0498-1116",
-          "price": {
-            "amount": 400,
-            "currency": "USD"
-          },
-          "product": "MachineWise ROTA Pen - Polished Raw Dimple Titanium - Parker Length Tip - Twist Mechanism #0498",
-          "product_url": "https://www.dlttrading.com/machinewise-rota-pen-polished-raw-dimple-titanium-parker-length-tip-twist-mechanism-0498-1116",
           "maker": "machinewise"
         },
         {
@@ -20476,28 +20454,6 @@
           "maker": "tactile-turn"
         },
         {
-          "name": "Tactile Turn Switch Pen Short - Titanium - Bronze Switch",
-          "url": "https://www.dlttrading.com/tactile-turn-switch-pen-short-titanium-bronze-switch",
-          "price": {
-            "amount": 149,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Switch Pen Short - Titanium - Bronze Switch",
-          "product_url": "https://www.dlttrading.com/tactile-turn-switch-pen-short-titanium-bronze-switch",
-          "maker": "tactile-turn"
-        },
-        {
-          "name": "Tactile Turn Switch Standard - DLC Titanium",
-          "url": "https://www.dlttrading.com/tactile-turn-switch-standard-dlc-titanium-819",
-          "price": {
-            "amount": 209,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn Switch Standard - DLC Titanium",
-          "product_url": "https://www.dlttrading.com/tactile-turn-switch-standard-dlc-titanium-819",
-          "maker": "tactile-turn"
-        },
-        {
           "name": "Tactile Turn Tonal Bolt Action Mini - Slate",
           "url": "https://www.dlttrading.com/tactile-turn-tonal-bolt-action-mini-slate",
           "price": {
@@ -20654,7 +20610,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T15:48:24.796Z",
+      "changed_at": "2026-12-29T16:03:57.383Z",
       "in_stock": 141,
       "total": 176,
       "items": [
@@ -23282,7 +23238,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T15:48:24.796Z",
+      "changed_at": "2026-12-29T16:03:57.383Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24498,7 +24454,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T15:48:24.796Z",
+      "changed_at": "2026-12-29T16:03:57.383Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25497,7 +25453,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T15:48:24.796Z",
+      "changed_at": "2026-12-29T16:03:57.383Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26530,6 +26486,70 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-dlttrading-182623-20261229T160217",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "machinewise",
+      "watch_id": "dlttrading",
+      "product_name": "MachineWise ROTA Pen - Polished Raw Dimple Titanium - Parker Length Tip - Twist Mechanism #0498",
+      "product_url": "https://www.dlttrading.com/machinewise-rota-pen-polished-raw-dimple-titanium-parker-length-tip-twist-mechanism-0498-1116",
+      "detected_at": "2026-12-29T16:02:17.929Z",
+      "price": {
+        "amount": 400,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "MachineWise ROTA Pen - Polished Raw Dimple Titanium - Parker Length Tip - Twist Mechanism #0498"
+    },
+    {
+      "id": "soldout-dlttrading-180116-20261229T160217",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "dlttrading",
+      "product_name": "Tactile Turn Switch Standard - DLC Titanium",
+      "product_url": "https://www.dlttrading.com/tactile-turn-switch-standard-dlc-titanium-819",
+      "detected_at": "2026-12-29T16:02:17.929Z",
+      "price": {
+        "amount": 209,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Tactile Turn Switch Standard - DLC Titanium"
+    },
+    {
+      "id": "soldout-dlttrading-180043-20261229T160217",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "machinewise",
+      "watch_id": "dlttrading",
+      "product_name": "MachineWise ROTA Pen - Green Straight Fluted Titanium - Click Mechanism - #0375",
+      "product_url": "https://www.dlttrading.com/machinewise-rota-pen-green-straight-fluted-titanium-click-mechanism-0375-818",
+      "detected_at": "2026-12-29T16:02:17.929Z",
+      "price": {
+        "amount": 340,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "MachineWise ROTA Pen - Green Straight Fluted Titanium - Click Mechanism - #0375"
+    },
+    {
+      "id": "soldout-dlttrading-155345-20261229T160217",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "tactile-turn",
+      "watch_id": "dlttrading",
+      "product_name": "Tactile Turn Switch Pen Short - Titanium - Bronze Switch",
+      "product_url": "https://www.dlttrading.com/tactile-turn-switch-pen-short-titanium-bronze-switch",
+      "detected_at": "2026-12-29T16:02:17.929Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "Tactile Turn Switch Pen Short - Titanium - Bronze Switch"
+    },
     {
       "id": "soldout-karas-pen-co-68476589375588-20261229T150036",
       "type": "sold_out",
