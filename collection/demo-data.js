@@ -33,14 +33,14 @@
 
   var db = {
     pens: [
-      { id: 'P-001', maker: 'Tactile Turn', model: 'Bolt Action', variant: 'Stonewashed titanium', material: 'Titanium', mechanism: 'Bolt', catalogId: '', officialPhoto: '', photoIds: [photos['demo-photo-1']], photoLink: '', estValue: 165, valueDate: daysAgo(20), condition: 'Excellent', storage: 'Case', notes: '' },
+      { id: 'P-001', maker: 'Tactile Turn', model: 'Bolt Action', variant: 'Stonewashed titanium', material: 'Titanium', mechanism: 'Bolt', catalogId: 'sw:tactile-turn:p:15116894568816', officialPhoto: '', photoIds: [photos['demo-photo-1']], photoLink: '', estValue: 165, valueDate: daysAgo(20), condition: 'Excellent', storage: 'Case', notes: '' },
       { id: 'P-002', maker: 'BilletSPIN', model: 'Soul Pen', variant: 'Zirconium', material: 'Zirconium', mechanism: 'Bolt', catalogId: '', officialPhoto: '', photoIds: [photos['demo-photo-2']], photoLink: '', estValue: 210, valueDate: daysAgo(20), condition: 'Excellent', storage: 'Case', notes: '' },
-      { id: 'P-003', maker: 'Grimsmo', model: 'Saga', variant: 'Raw titanium', material: 'Titanium', mechanism: 'Bolt', catalogId: '', officialPhoto: 'https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-0047-launch.webp', photoIds: [], photoLink: '', estValue: 340, valueDate: daysAgo(20), condition: 'Good', storage: 'Desk', notes: '' },
+      { id: 'P-003', maker: 'Grimsmo', model: 'Saga', variant: 'Raw titanium', material: 'Titanium', mechanism: 'Bolt', catalogId: 'sw:grimsmo:68915936133208', officialPhoto: 'https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/grimsmo/thumb/saga-0047-launch.webp', photoIds: [], photoLink: '', estValue: 340, valueDate: daysAgo(20), condition: 'Good', storage: 'Desk', notes: '' },
       { id: 'P-004', maker: 'MachineWise', model: 'ROTA V1', variant: 'Raw titanium', material: 'Titanium', mechanism: 'Bolt', catalogId: '', officialPhoto: '', photoIds: [photos['demo-photo-3']], photoLink: '', estValue: null, valueDate: '', condition: 'Good', storage: 'Drawer', notes: '' },
       { id: 'P-005', maker: 'Magnus Pens', model: 'The One', variant: 'Stealth matte', material: 'Titanium', mechanism: 'Bolt', catalogId: '', officialPhoto: 'https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/magnus-pens/thumb/the-one-stealth-matte.webp', photoIds: [], photoLink: '', estValue: 150, valueDate: daysAgo(40), condition: 'Good', storage: '', notes: 'Sold to a collector' },
       { id: 'P-006', maker: 'Oz Machine Company', model: 'Little John', variant: 'Satin', material: 'Titanium', mechanism: 'Bolt', catalogId: '', officialPhoto: 'https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/oz-machine-company/thumb/little-john-satin-blurple-accents.webp', photoIds: [], photoLink: '', estValue: null, valueDate: '', condition: '', storage: '', notes: '' },
       { id: 'P-007', maker: 'Seguin', model: 'Seguin Ink V1', variant: 'Tumbled', material: 'Titanium', mechanism: 'Click', catalogId: '', officialPhoto: 'https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/seguin/thumb/seguin-ink-v1-tumbled.webp', photoIds: [], photoLink: '', estValue: 120, valueDate: daysAgo(10), condition: 'New', storage: 'Case', notes: '' },
-      { id: 'P-008', maker: 'Confounded Machine', model: 'MK1A Space Pen', variant: 'Aluminum', material: 'Aluminum', mechanism: 'Bolt', catalogId: '', officialPhoto: 'https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/mk1a-space-pen.webp', photoIds: [], photoLink: '', estValue: null, valueDate: '', condition: '', storage: '', notes: 'Gifted' }
+      { id: 'P-008', maker: 'Confounded Machine', model: 'MK1A Space Pen', variant: 'Aluminum', material: 'Aluminum', mechanism: 'Bolt', catalogId: 'hist:confounded-machine:mk1a-space-pen', officialPhoto: 'https://cdn.jsdelivr.net/gh/machinedpens/pen-history-assets@main/confounded-machine/thumb/mk1a-space-pen.webp', photoIds: [], photoLink: '', estValue: null, valueDate: '', condition: '', storage: '', notes: 'Gifted' }
     ],
     txns: [
       { id: 'T-0001', date: '2025-02-14', penId: 'P-001', type: 'Buy', counterparty: 'Maker site', amount: 145, shipping: 8, fees: 0, tradeValue: '', payment: 'Credit card', tradeId: '', notes: '' },
@@ -59,7 +59,7 @@
     usage: [],
     wishlist: [
       { id: 'W-001', maker: 'Grimsmo', model: 'Norseman', variant: 'Titanium', targetPrice: 450, priority: 'High', link: '', notes: '', bought: '' },
-      { id: 'W-002', maker: 'BilletSPIN', model: 'Campen', variant: '', targetPrice: 180, priority: 'Medium', link: '', notes: 'Watch for a restock', bought: '' }
+      { id: 'W-002', maker: 'BilletSPIN', model: 'Campen', variant: '', targetPrice: 180, priority: 'Medium', link: '', notes: 'Watch for a restock', bought: '' , catalogId: 'sw:billetspin-fusion:63179497ac6a307a04d96649' }
     ],
     snapshots: [
       { date: '2026-07-01', ownedPens: 5, landedCost: 1120, estValue: 1180, source: 'Manual' },

@@ -303,7 +303,7 @@
       'Shipping', 'Fees/Tax', 'Trade Value', 'Payment Method', 'Trade ID', 'Notes',
       'Line Total', 'Cash Flow'],
     Usage: ['Usage ID', 'Date', 'Pen ID', 'Refill', 'Note'],
-    Wishlist: ['Wish ID', 'Maker', 'Model', 'Variant/Material', 'Target Price', 'Priority', 'Link', 'Notes', 'Bought'],
+    Wishlist: ['Wish ID', 'Maker', 'Model', 'Variant/Material', 'Target Price', 'Priority', 'Link', 'Notes', 'Bought', 'Catalog ID'],
     Snapshots: ['Date', 'Owned Pens', 'Landed Cost', 'Estimated Value', 'Source'],
     Settings: ['Key', 'Value']
   };
@@ -663,7 +663,7 @@
       quoteSheet('Pens') + '!A2:O1000',
       quoteSheet('Transactions') + '!A2:L1000',
       quoteSheet('Usage') + '!A2:E1000',
-      quoteSheet('Wishlist') + '!A2:I1000',
+      quoteSheet('Wishlist') + '!A2:J1000',
       quoteSheet('Snapshots') + '!A2:E1000',
       quoteSheet('Settings') + '!A1:B10'
     ];
@@ -741,7 +741,8 @@
           priority: r[5] || '',
           link: r[6] || '',
           notes: r[7] || '',
-          bought: r[8] || ''
+          bought: r[8] || '',
+          catalogId: r[9] || ''
         };
       }).filter(Boolean);
 
@@ -956,9 +957,9 @@
       var r = [
         w.id || '', w.maker || '', w.model || '', w.variant || '',
         w.targetPrice === undefined || w.targetPrice === null ? '' : w.targetPrice,
-        w.priority || '', w.link || '', w.notes || '', w.bought || ''
+        w.priority || '', w.link || '', w.notes || '', w.bought || '', w.catalogId || ''
       ];
-      return valuesUpdate('Wishlist', 'A' + row + ':I' + row, [r]).then(function () {
+      return valuesUpdate('Wishlist', 'A' + row + ':J' + row, [r]).then(function () {
         return { row: row, id: w.id };
       });
     });
@@ -966,7 +967,7 @@
 
   var WISH_FIELD_COL = {
     id: 'A', maker: 'B', model: 'C', variant: 'D', targetPrice: 'E',
-    priority: 'F', link: 'G', notes: 'H', bought: 'I'
+    priority: 'F', link: 'G', notes: 'H', bought: 'I', catalogId: 'J'
   };
 
   function updateWish(id, fields) {
@@ -986,7 +987,7 @@
   function deleteWish(id) {
     return findRowById('Wishlist', 'A', id).then(function (row) {
       if (!row) return;
-      return valuesClear('Wishlist', 'A' + row + ':I' + row);
+      return valuesClear('Wishlist', 'A' + row + ':J' + row);
     });
   }
 
