@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>My Collection · Machined Pens</title>
+  <meta name="theme-color" content="#f5ecdd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2410c'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%231b1612' stroke-width='2.5'/%3E%3C/svg%3E">
+  <script>
+    /* Apply the saved site theme before first paint (same keys as the rest of the site). */
+    (function () {
+      var root = document.documentElement, theme = "default", mode = "";
+      try {
+        theme = localStorage.getItem("maker-map-theme") || "default";
+        mode = localStorage.getItem("maker-map-mode") || "";
+      } catch (e) {}
+      var q = new URLSearchParams(location.search).get("mode");
+      if (q === "light" || q === "dark") { theme = "default"; mode = q; }
+      if (["default", "terminal", "notebook", "coffee"].indexOf(theme) < 0) theme = "default";
+      if (mode !== "light" && mode !== "dark") {
+        mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      root.setAttribute("data-theme", theme === "default" ? mode : theme);
+      root.setAttribute("data-family", theme);
+      root.setAttribute("data-mode", mode);
+      if (theme === "terminal" || theme === "notebook" || theme === "coffee") root.setAttribute("data-fun", "1");
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=20261209b">
+  <link rel="stylesheet" href="/maker-history.css?v=20261227a">
+  <link rel="stylesheet" href="/collection/collection.css?v=20261228a">
+</head>
+<body class="collection-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header mc-header">
+    <div class="header-row">
+      <p class="title"><a class="title-link" href="/collection/">My Collection</a> <span class="mc-private">Private</span></p>
+      <div class="header-actions">
+        <button type="button" class="mc-linkbtn" id="mc-account" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mc-nav" id="mc-nav" aria-label="Collection sections" hidden>
+    <button type="button" data-view="dashboard"><span aria-hidden="true">▦</span>Dashboard</button>
+    <button type="button" data-view="pens"><span aria-hidden="true">▤</span>Pens</button>
+    <button type="button" data-view="add" class="mc-nav-add"><span aria-hidden="true">＋</span>Add</button>
+    <button type="button" data-view="usage"><span aria-hidden="true">✓</span>Usage</button>
+    <button type="button" data-view="log"><span aria-hidden="true">≡</span>Log</button>
+  </nav>
+
+  <main id="main" class="mc-main">
+    <div id="mc-banner" class="mc-banner" hidden></div>
+    <div id="mc-app" aria-live="polite"></div>
+  </main>
+
+  <div id="mc-toast" class="mc-toast" role="status" hidden></div>
+  <div id="mc-modal" class="mc-modal" hidden></div>
+
+  <script src="/collection/config.js?v=20261228a"></script>
+  <script src="/collection/model.js?v=20261228a"></script>
+  <script src="/collection/store.js?v=20261228a"></script>
+  <script src="/collection/demo-data.js?v=20261228a"></script>
+  <script src="/collection/app.js?v=20261228a"></script>
+</body>
+</html>
