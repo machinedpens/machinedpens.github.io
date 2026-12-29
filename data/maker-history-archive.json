@@ -18044,6 +18044,20 @@
     "amount": 190,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-ti2-design-43807713722584-20261229T144549",
+   "type": "restock",
+   "maker_slug": "ti2-design",
+   "watch_id": "ti2-design",
+   "product_name": "TechLiner Grid -- Copper (Acid Washed) – Regular 5.75\" (Pilot G2)",
+   "product": "TechLiner Grid -- Copper (Acid Washed)",
+   "product_url": "https://ti2design.com/products/techliner-grid-copper-acid-washed",
+   "detected_at": "2026-12-29T14:45:49.358Z",
+   "price": {
+    "amount": 124,
+    "currency": "USD"
+   }
   }
  ]
 }
