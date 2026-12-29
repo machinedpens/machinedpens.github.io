@@ -1,0 +1,2415 @@
+/* collection/app.js — My Collection UI.
+ * Plain ES2019 browser script. Uses window.MPModel, window.MPStore, window.MPDemo (demo mode).
+ */
+(function () {
+  'use strict';
+
+  /* ================================================================== helpers */
+
+  var M = window.MPModel;
+  var appEl, navEl, bannerEl, toastTimer = null, modalEl;
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function safeLink(u) {
+    var s = String(u || '').trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
+
+  function esc(v) {
+    if (v === null || v === undefined) return '';
+    return String(v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function penTitle(p) {
+    var maker = String(p.maker || '').trim();
+    var model = String(p.model || '').trim();
+    if (maker && model.toLowerCase().indexOf(maker.toLowerCase()) === 0) return model;
+    return (maker + ' ' + model).trim();
+  }
+
+  function money(n) { return M && M.money ? M.money(n) : String(n); }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function monthKey(dateStr) { return dateStr ? String(dateStr).slice(0, 7) : ''; }
+
+  function fmtTs(dateStr) { return dateStr ? String(dateStr) : '—'; }
+
+  function parseNum(v) {
+    if (v === null || v === undefined) return null;
+    var s = String(v).trim();
+    if (!s) return null;
+    var n = Number(s.replace(/[$,]/g, ''));
+    return isFinite(n) ? n : null;
+  }
+
+  function toast(msg, isError) {
+    if (toastTimer) clearTimeout(toastTimer);
+    var el = $('#mc-toast');
+    el.textContent = msg;
+    el.className = 'mc-toast' + (isError ? ' is-error' : '');
+    el.hidden = false;
+    toastTimer = setTimeout(function () {
+      el.hidden = true;
+      toastTimer = null;
+    }, isError ? 3600 : 2000);
+  }
+
+  function setBusy(btn, busy, label) {
+    if (!btn) return;
+    if (busy) {
+      btn.disabled = true;
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+      btn.textContent = label || 'Saving…';
+    } else {
+      btn.disabled = false;
+      if (btn.dataset.origLabel) {
+        btn.textContent = btn.dataset.origLabel;
+        delete btn.dataset.origLabel;
+      }
+    }
+  }
+
+  /* Wrap store writes: disable button, toast on success/error. */
+  function saveAction(btn, fn) {
+    if (!isOnline()) {
+      toast("You're offline. Changes can't be saved right now.", true);
+      return Promise.resolve(null);
+    }
+    setBusy(btn, true);
+    return Promise.resolve().then(fn).then(function (res) {
+      setBusy(btn, false);
+      toast('Saved');
+      return res;
+    }).catch(function (err) {
+      setBusy(btn, false);
+      toast(err && err.message ? err.message : 'Something went wrong.', true);
+      throw err;
+    });
+  }
+
+  function isOnline() {
+    if (state.demo) return true;
+    return navigator.onLine !== false;
+  }
+
+  /* ================================================================== state */
+
+  var state = {
+    demo: false,
+    configured: false,
+    signedIn: false,
+    loading: false,
+    error: null,
+    data: null,
+    model: null,
+    view: 'dashboard',
+    penId: null,
+    filters: {
+      search: '',
+      maker: '',
+      material: '',
+      status: 'All',
+      sort: 'Newest',
+      spendGrain: 'month',
+      usagePeriod: '30',
+      logType: '',
+      logPen: ''
+    },
+    history: [],
+    historyByMaker: {},
+    addTab: 'pen',
+    photoCounting: {}
+  };
+
+  function dataApi() {
+    return state.demo ? window.MPDemo : window.MPStore;
+  }
+
+  /* ================================================================== history */
+
+  var HISTORY_FILES = [
+    'billetspin.json',
+    'confounded-machine.json',
+    'grimsmo.json',
+    'machinewise.json',
+    'magnus-pens.json',
+    'oz-machine-company.json',
+    'seguin.json',
+    'tactile-turn.json',
+    'the-right-choice-painting-company.json'
+  ];
+
+  function loadHistory() {
+    var fetches = HISTORY_FILES.map(function (file) {
+      return fetch('/data/history/' + file, { cache: 'force-cache' })
+        .then(function (r) {
+          if (!r.ok) return null;
+          return r.json();
+        })
+        .catch(function () { return null; });
+    });
+    return Promise.all(fetches).then(function (list) {
+      state.history = list.filter(function (h) { return h && Array.isArray(h.pens); });
+      state.historyByMaker = {};
+      state.history.forEach(function (h) {
+        var key = normMaker(h.name || h.maker || '');
+        if (key) state.historyByMaker[key] = h;
+      });
+    });
+  }
+
+  function normMaker(s) {
+    return String(s || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function makersFromHistory() {
+    var names = state.history.map(function (h) { return h.name || h.maker || ''; }).filter(Boolean);
+    // Also from existing pens.
+    if (state.model) {
+      state.model.pens.forEach(function (p) { if (p.maker) names.push(p.maker); });
+    }
+    var seen = {}, out = [];
+    names.forEach(function (n) {
+      var k = normMaker(n);
+      if (!k || seen[k]) return;
+      seen[k] = true;
+      out.push(n);
+    });
+    out.sort(function (a, b) { return a.localeCompare(b); });
+    return out;
+  }
+
+  function modelsForMaker(maker) {
+    var h = state.historyByMaker[normMaker(maker)];
+    var out = [];
+    if (h) {
+      h.pens.forEach(function (p) {
+        if (p && p.title && out.indexOf(p.title) < 0) out.push(p.title);
+      });
+    }
+    // Also existing pens of this maker.
+    if (state.model) {
+      state.model.pens.forEach(function (p) {
+        if (normMaker(p.maker) === normMaker(maker) && p.model && out.indexOf(p.model) < 0) out.push(p.model);
+      });
+    }
+    return out;
+  }
+
+  function matchCatalog(maker, model) {
+    var h = state.historyByMaker[normMaker(maker)];
+    if (!h || !model) return null;
+    var cand = String(model).trim().toLowerCase();
+    if (!cand) return null;
+    var needle = normMaker(cand);
+    var found = null;
+    for (var i = 0; i < h.pens.length; i++) {
+      var p = h.pens[i];
+      if (!p || !p.title) continue;
+      var t = String(p.title).trim().toLowerCase();
+      if (!t) continue;
+      // exact or contains (case-insensitive), prefer exact
+      if (t === cand) { found = p; break; }
+      if (!found && (t.indexOf(cand) >= 0 || normMaker(t).indexOf(needle) >= 0)) found = p;
+    }
+    if (!found) return null;
+    var slug = h.maker || h.name || '';
+    return {
+      catalogId: slug + '/' + found.id,
+      officialPhoto: found.thumb || found.img || ''
+    };
+  }
+
+  /* ================================================================== init */
+
+  function init() {
+    appEl = $('#mc-app');
+    navEl = $('#mc-nav');
+    bannerEl = $('#mc-banner');
+    modalEl = $('#mc-modal');
+
+    var params = new URLSearchParams(location.search);
+    state.demo = params.get('demo') === '1';
+    state.configured = window.MPStore ? window.MPStore.isConfigured() : false;
+
+    wireNav();
+    wireAccount();
+    wireHash();
+    wireOnline();
+    wireModal();
+
+    window.addEventListener('hashchange', onHashChange);
+
+    if (state.demo) {
+      state.signedIn = true;
+      startLoad(true);
+    } else if (!state.configured) {
+      renderSignedOut(true);
+    } else if (window.MPStore.isSignedIn()) {
+      state.signedIn = true;
+      afterSignIn();
+    } else {
+      renderSignedOut(false);
+    }
+  }
+
+  function wireNav() {
+    navEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-view]');
+      if (!btn) return;
+      var v = btn.getAttribute('data-view');
+      location.hash = '#' + v;
+    });
+  }
+
+  function wireAccount() {
+    var btn = $('#mc-account');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      doAccountAction(btn);
+    });
+  }
+
+  function updateAccountButton() {
+    var btn = $('#mc-account');
+    if (!btn) return;
+    if (!state.signedIn) {
+      btn.hidden = true;
+      return;
+    }
+    btn.hidden = false;
+    btn.textContent = state.demo ? 'Exit demo' : 'Sign out';
+  }
+
+  function doAccountAction(btn) {
+    if (state.demo) {
+      // Leave demo: go back to clean URL.
+      var url = location.pathname;
+      location.href = url;
+      return;
+    }
+    confirmModal('Sign out?', 'You can sign back in anytime with Google.', 'Sign out', function () {
+      setBusy(btn, true, 'Signing out…');
+      state.signedIn = false;
+      state.data = null;
+      state.model = null;
+      updateAccountButton();
+      var p = window.MPStore.signOut();
+      Promise.resolve(p).then(function () {
+        navEl.hidden = true;
+        renderSignedOut(false);
+      });
+    });
+  }
+
+  function wireOnline() {
+    window.addEventListener('online', updateOfflineBanner);
+    window.addEventListener('offline', updateOfflineBanner);
+  }
+
+  function updateOfflineBanner() {
+    if (state.demo) return;
+    if (navigator.onLine === false) {
+      showBanner("You're offline. Changes can't be saved right now.", true);
+    } else if (bannerEl.getAttribute('data-kind') === 'offline') {
+      hideBanner();
+    }
+  }
+
+  function showBanner(text, warn) {
+    bannerEl.textContent = text;
+    bannerEl.className = 'mc-banner' + (warn ? ' is-warn' : '');
+    bannerEl.hidden = false;
+  }
+  function hideBanner() {
+    bannerEl.hidden = true;
+    bannerEl.textContent = '';
+    bannerEl.removeAttribute('data-kind');
+  }
+
+  function wireHash() {
+    if (!location.hash) location.hash = '#dashboard';
+  }
+
+  function onHashChange() {
+    if (!state.signedIn || !state.data) return;
+    parseHashAndRender();
+  }
+
+  function parseHashAndRender() {
+    var h = (location.hash || '#dashboard').replace(/^#/, '');
+    var parts = h.split('/');
+    var view = parts[0] || 'dashboard';
+    state.penId = null;
+    if (view === 'pen' && parts[1]) {
+      state.penId = decodeURIComponent(parts[1]);
+      state.view = 'pen';
+    } else {
+      state.view = view;
+    }
+    if (state.model && state.model.pens.length === 0 && state.view !== 'add' && state.view !== 'wishlist' && state.view !== 'settings') {
+      // Empty collection view; still render the current view (dashboard shows empty CTA).
+    }
+    render();
+  }
+
+  /* ================================================================== modal */
+
+  var modalResolve = null;
+
+  function wireModal() {
+    modalEl.addEventListener('click', function (e) {
+      if (e.target === modalEl) closeModal(null);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modalEl.hidden) closeModal(null);
+    });
+  }
+
+  function openModal(html) {
+    modalEl.innerHTML = '<div class="mc-sheet" role="dialog" aria-modal="true">' + html + '</div>';
+    modalEl.hidden = false;
+    var first = modalEl.querySelector('input, select, textarea, button');
+    if (first) setTimeout(function () { first.focus(); }, 30);
+  }
+
+  function closeModal(result) {
+    modalEl.hidden = true;
+    modalEl.innerHTML = '';
+    if (modalResolve) {
+      var r = modalResolve;
+      modalResolve = null;
+      r(result);
+    }
+  }
+
+  function confirmModal(title, text, confirmLabel, onConfirm, danger) {
+    openModal(
+      '<h3>' + esc(title) + '</h3>' +
+      '<p>' + esc(text) + '</p>' +
+      '<div class="mc-sheet-actions">' +
+      '<button type="button" class="mc-btn" data-modal-cancel>Cancel</button>' +
+      '<button type="button" class="mc-btn ' + (danger ? 'mc-btn-danger' : 'mc-btn-primary') + '" data-modal-ok>' + esc(confirmLabel || 'Confirm') + '</button>' +
+      '</div>'
+    );
+    modalEl.querySelector('[data-modal-cancel]').addEventListener('click', function () { closeModal(null); });
+    modalEl.querySelector('[data-modal-ok]').addEventListener('click', function () { closeModal('ok'); if (onConfirm) onConfirm(); });
+  }
+
+  function promptModal(title, fieldsHtml, submitLabel, onSubmit, validate) {
+    openModal(
+      '<form class="mc-form" id="mc-modal-form">' +
+      '<h3>' + esc(title) + '</h3>' +
+      fieldsHtml +
+      '<div class="mc-sheet-actions">' +
+      '<button type="button" class="mc-btn" data-modal-cancel>Cancel</button>' +
+      '<button type="submit" class="mc-btn mc-btn-primary">' + esc(submitLabel || 'Save') + '</button>' +
+      '</div>' +
+      '</form>'
+    );
+    modalEl.querySelector('[data-modal-cancel]').addEventListener('click', function () { closeModal(null); });
+    var form = modalEl.querySelector('#mc-modal-form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      if (validate && !validate()) return;
+      setBusy(btn, true);
+      Promise.resolve(onSubmit(form)).then(function (ok) {
+        setBusy(btn, false);
+        if (ok !== false) closeModal('ok');
+      }).catch(function (err) {
+        setBusy(btn, false);
+        toast(err && err.message ? err.message : 'Something went wrong.', true);
+      });
+    });
+  }
+
+  /* ================================================================== auth flow */
+
+  function renderSignedOut(notConfigured) {
+    updateAccountButton();
+    state.view = 'signedout';
+    navEl.hidden = true;
+    hideBanner();
+    if (state.demo) return;
+    if (notConfigured) {
+      appEl.innerHTML =
+        '<div class="mc-card mc-center">' +
+          '<h1>My Collection</h1>' +
+          '<p>Sign in with Google to open your collection. Your pens, transactions and photos stay in your own Google Drive.</p>' +
+          '<button type="button" class="mc-btn mc-btn-primary" disabled>Sign in with Google</button>' +
+          '<p class="mc-privacy">Google sign-in isn\'t set up yet.</p>' +
+          '<p class="mc-privacy">This page only accesses the collection files it creates.</p>' +
+        '</div>';
+    } else {
+      appEl.innerHTML =
+        '<div class="mc-card mc-center">' +
+          '<h1>My Collection</h1>' +
+          '<p>Sign in with Google to open your collection. Your pens, transactions and photos stay in your own Google Drive.</p>' +
+          '<button type="button" class="mc-btn mc-btn-primary" id="mc-signin">Sign in with Google</button>' +
+          '<p class="mc-privacy">This page only accesses the collection files it creates.</p>' +
+        '</div>';
+      var btn = $('#mc-signin');
+      if (btn) btn.addEventListener('click', function () {
+        setBusy(btn, true, 'Signing in…');
+        window.MPStore.signIn().then(function () {
+          state.signedIn = true;
+          afterSignIn();
+        }).catch(function (err) {
+          setBusy(btn, false);
+          toast(err && err.message ? err.message : 'Sign in failed.', true);
+        });
+      });
+    }
+  }
+
+  function afterSignIn() {
+    updateAccountButton();
+    state.loading = true;
+    render();
+    window.MPStore.findCollection().then(function (found) {
+      state.loading = false;
+      if (!found || !found.sheetId) {
+        renderFirstRun();
+      } else {
+        startLoad(false);
+      }
+    }).catch(function (err) {
+      state.loading = false;
+      state.error = err;
+      renderError();
+    });
+  }
+
+  function renderFirstRun() {
+    navEl.hidden = true;
+    appEl.innerHTML =
+      '<div class="mc-card mc-center">' +
+        '<h1>Create your collection</h1>' +
+        '<p>We\'ll create a Google Sheet called “Machined Pens – My Collection” and a private folder for photos in your Drive.</p>' +
+        '<button type="button" class="mc-btn mc-btn-primary" id="mc-create">Create my collection</button>' +
+        '<div style="margin-top:12px"><button type="button" class="mc-linkbtn" id="mc-find">Find an existing collection</button></div>' +
+      '</div>';
+    $('#mc-create').addEventListener('click', function () {
+      var b = this;
+      saveAction(b, function () {
+        return window.MPStore.createCollection().then(function () { startLoad(false); });
+      }).catch(function () {});
+    });
+    $('#mc-find').addEventListener('click', function () {
+      var b = this;
+      setBusy(b, true, 'Searching…');
+      window.MPStore.findCollection().then(function (found) {
+        setBusy(b, false);
+        if (found && found.sheetId) startLoad(false);
+        else toast('No existing collection found in your Drive.', true);
+      }).catch(function (err) {
+        setBusy(b, false);
+        toast(err && err.message ? err.message : 'Search failed.', true);
+      });
+    });
+  }
+
+  function startLoad(isDemo) {
+    state.loading = true;
+    state.error = null;
+    render();
+
+    var api = dataApi();
+    var historyP = loadHistory();
+    var maybeSheetSignIn = state.demo ? Promise.resolve() : Promise.resolve();
+
+    maybeSheetSignIn.then(function () {
+      return api.loadAll();
+    }).then(function (data) {
+      return historyP.then(function () { return data; });
+    }).then(function (data) {
+      state.data = data;
+      state.model = M.build(data, todayStr());
+      state.loading = false;
+      state.signedIn = true;
+      updateAccountButton();
+      navEl.hidden = false;
+      if (state.demo) {
+        showBanner('Demo data', false);
+        bannerEl.setAttribute('data-kind', 'demo');
+      } else {
+        updateOfflineBanner();
+      }
+      // route
+      if (!location.hash || location.hash === '#signedout') location.hash = '#dashboard';
+      parseHashAndRender();
+      // monthly snapshot
+      return maybeMonthlySnapshot();
+    }).catch(function (err) {
+      state.loading = false;
+      state.error = err;
+      renderError();
+    });
+  }
+
+  function maybeMonthlySnapshot() {
+    if (!state.model || state.demo && isDemoNoWrite()) return Promise.resolve();
+    var settings = state.data.settings || {};
+    var on = String(settings.monthlySnapshot || 'Off').toLowerCase() === 'on';
+    if (!on) return Promise.resolve();
+    var mk = monthKey(state.model.today);
+    var exists = state.model.snapshots.some(function (s) { return monthKey(s.date) === mk; });
+    if (exists) return Promise.resolve();
+    return writeSnapshot('Monthly', true).catch(function () { /* silent */ });
+  }
+
+  function isDemoNoWrite() {
+    // Demo store writes are in-memory and safe; keep this as a hook.
+    return false;
+  }
+
+  function reloadData() {
+    var api = dataApi();
+    return api.loadAll().then(function (data) {
+      state.data = data;
+      state.model = M.build(data, todayStr());
+      render();
+      return data;
+    });
+  }
+
+  /* ================================================================== error */
+
+  function renderError() {
+    navEl.hidden = true;
+    var msg = state.error && state.error.message ? state.error.message : 'Something went wrong.';
+    appEl.innerHTML =
+      '<div class="mc-card mc-center">' +
+        '<h1>Couldn\'t load your collection</h1>' +
+        '<p>' + esc(msg) + '</p>' +
+        '<button type="button" class="mc-btn mc-btn-primary" id="mc-retry">Retry</button>' +
+      '</div>';
+    $('#mc-retry').addEventListener('click', function () {
+      if (state.demo) startLoad(true);
+      else if (state.signedIn) startLoad(false);
+      else renderSignedOut(false);
+    });
+  }
+
+  /* ================================================================== loading */
+
+  function renderLoading() {
+    appEl.innerHTML =
+      '<p class="mc-loading-text">Loading your collection…</p>' +
+      '<div class="mc-skel-stats">' +
+        '<div class="mc-skeleton mc-skel-tile"></div>' +
+        '<div class="mc-skeleton mc-skel-tile"></div>' +
+        '<div class="mc-skeleton mc-skel-tile"></div>' +
+        '<div class="mc-skeleton mc-skel-tile"></div>' +
+      '</div>' +
+      '<div class="mc-skeleton mc-skel-chart"></div>' +
+      '<div class="mc-card"><div class="mc-skeleton mc-skel-line"></div><div class="mc-skeleton mc-skel-line" style="width:80%"></div></div>' +
+      '<div class="mc-card"><div class="mc-skeleton mc-skel-line"></div><div class="mc-skeleton mc-skel-line" style="width:70%"></div></div>';
+  }
+
+  /* ================================================================== render router */
+
+  function render() {
+    if (state.loading) { renderLoading(); return; }
+    if (state.error) { renderError(); return; }
+    if (!state.signedIn) { renderSignedOut(false); return; }
+    if (!state.model) { renderLoading(); return; }
+
+    updateNav();
+
+    switch (state.view) {
+      case 'dashboard': renderDashboard(); break;
+      case 'pens': renderPens(); break;
+      case 'pen': renderPenDetail(); break;
+      case 'add': renderAdd(); break;
+      case 'usage': renderUsage(); break;
+      case 'log': renderLog(); break;
+      case 'wishlist': renderWishlist(); break;
+      case 'settings': renderSettings(); break;
+      default: renderDashboard();
+    }
+  }
+
+  function updateNav() {
+    navEl.hidden = false;
+    var map = { 'pen': 'pens' };
+    var active = map[state.view] || state.view;
+    $all('button[data-view]', navEl).forEach(function (b) {
+      if (b.getAttribute('data-view') === active) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+  }
+
+  /* ================================================================== photos: lazy loader */
+
+  var photoObserver = null;
+  var photoCache = {};
+
+  function ensurePhotoObserver() {
+    if (photoObserver) return photoObserver;
+    if (!('IntersectionObserver' in window)) return null;
+    photoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var img = entry.target;
+        photoObserver.unobserve(img);
+        loadImg(img);
+      });
+    }, { rootMargin: '150px' });
+    return photoObserver;
+  }
+
+  function loadImg(img) {
+    var kind = img.getAttribute('data-photo-kind');
+    var key = img.getAttribute('data-photo-key');
+    if (!kind || !key) return;
+    if (kind === 'url') {
+      img.src = key;
+      img.removeAttribute('data-photo-kind');
+      return;
+    }
+    if (kind === 'drive') {
+      if (photoCache[key]) {
+        img.src = photoCache[key];
+        return;
+      }
+      window.MPStore.photoBlobUrl(key).then(function (url) {
+        photoCache[key] = url;
+        img.src = url;
+      }).catch(function () {
+        var p = img.closest('.mc-pen-thumb, .mc-photo');
+        if (p) p.classList.add('is-failed');
+        img.remove();
+      });
+    }
+  }
+
+  function watchPhoto(img) {
+    var io = ensurePhotoObserver();
+    if (io) io.observe(img);
+    else loadImg(img);
+  }
+
+  /* Photo priority for a pen card: personal first (blob), else official, else placeholder. */
+  function penThumbHtml(pen, cls) {
+    var personal = pen.photoIds && pen.photoIds.length ? pen.photoIds[0] : '';
+    var official = pen.officialPhoto || '';
+    if (personal) {
+      var kind = state.demo ? 'url' : 'drive';
+      return '<img data-photo-kind="' + kind + '" data-photo-key="' + esc(personal) + '" alt="">';
+    }
+    if (official) {
+      return '<img data-photo-kind="url" data-photo-key="' + esc(official) + '" alt="" loading="lazy">';
+    }
+    return '<span class="mc-placeholder">No photo</span>';
+  }
+
+  /* ================================================================== dashboard */
+
+  function renderDashboard() {
+    var m = state.model;
+    var t = m.totals;
+    var hasPens = m.pens.length > 0;
+
+    var html = '';
+
+    if (!hasPens) {
+      html +=
+        '<div class="mc-card mc-center">' +
+          '<h1>No pens yet.</h1>' +
+          '<p>Add your first pen to start tracking spend, value and usage.</p>' +
+          '<button type="button" class="mc-btn mc-btn-primary" id="mc-first-pen">Add your first pen</button>' +
+        '</div>';
+      appEl.innerHTML = html;
+      bindClick('#mc-first-pen', function () { location.hash = '#add'; state.addTab = 'pen'; });
+      return;
+    }
+
+    // 4 stat tiles
+    var unvalued = t.unvaluedOwned;
+    var realizedCls = t.realizedPL < 0 ? 'mc-neg' : (t.realizedPL > 0 ? 'mc-pos' : '');
+    html += '<div class="mc-stats">' +
+      statTile('Total spent', money(t.totalSpent), '') +
+      statTile('Owned now', String(t.ownedNow), 'of ' + t.pensEver + ' ever owned') +
+      statTile('Realized P/L', '<span class="' + realizedCls + '">' + money(t.realizedPL) + '</span>', '') +
+      statTile('Est. value', money(t.estimatedValue), unvalued ? (unvalued + ' unvalued') : '') +
+    '</div>';
+
+    // Spent by maker
+    html += '<div class="mc-card">' +
+      '<div class="mc-section-head"><h2>Spent by maker</h2></div>' +
+      chartSpentByMaker(m.spendByMaker) +
+    '</div>';
+
+    // Spent over time
+    html += '<div class="mc-card">' +
+      '<div class="mc-section-head"><h2>Spent over time</h2>' +
+        '<div class="mc-segmented" role="group" aria-label="Spend over time grain">' +
+          '<button type="button" data-grain="month" aria-pressed="' + (state.filters.spendGrain === 'month') + '">Month</button>' +
+          '<button type="button" data-grain="year" aria-pressed="' + (state.filters.spendGrain === 'year') + '">Year</button>' +
+        '</div>' +
+      '</div>' +
+      chartSpentOverTime(state.filters.spendGrain === 'year' ? m.spendByYear : m.spendByMonth, state.filters.spendGrain) +
+    '</div>';
+
+    // Collection value line chart
+    html += '<div class="mc-card">' +
+      '<div class="mc-section-head"><h2>Collection value</h2>' +
+        '<button type="button" class="mc-btn mc-btn-sm" id="mc-snapshot">Save snapshot</button>' +
+      '</div>' +
+      chartCollectionValue(m.snapshots) +
+    '</div>';
+
+    // Usage summary
+    html += '<div class="mc-card">' +
+      '<div class="mc-section-head"><h2>Usage</h2>' +
+        '<button type="button" class="mc-linkbtn mc-btn-sm" data-goto="usage">Open usage</button>' +
+      '</div>' +
+      '<div class="mc-stats" style="margin-bottom:0;">' +
+        statTile('Uses last 30 days', String(t.usesLast30Days), '') +
+        statTile('Pens to rotate', String(t.pensToRotate), m.rotationDays + '-day rotation') +
+      '</div>' +
+    '</div>';
+
+    // Actions
+    html += '<div class="mc-card">' +
+      '<div class="mc-row-actions">' +
+        '<button type="button" class="mc-btn" data-goto="wishlist">Wishlist</button>' +
+        '<button type="button" class="mc-btn" data-goto="settings">Settings</button>' +
+      '</div>' +
+      linksHtml() +
+    '</div>';
+
+    appEl.innerHTML = html;
+
+    // bind
+    $all('.mc-segmented button[data-grain]', appEl).forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.filters.spendGrain = b.getAttribute('data-grain');
+        renderDashboard();
+      });
+    });
+    bindClick('#mc-snapshot', function () {
+      saveAction(this, function () { return writeSnapshot('Manual', false); });
+    });
+    bindGoto();
+  }
+
+  function statTile(label, value, detail) {
+    return '<div class="mc-stat">' +
+      '<p class="mc-stat-label">' + esc(label) + '</p>' +
+      '<p class="mc-stat-value">' + (value.indexOf('<') >= 0 ? value : esc(value)) + '</p>' +
+      (detail ? '<p class="mc-stat-detail">' + esc(detail) + '</p>' : '') +
+    '</div>';
+  }
+
+  function linksHtml() {
+    if (state.demo) return '';
+    var links = window.MPStore.links();
+    var out = '';
+    if (links.sheetUrl || links.folderUrl) {
+      out = '<div class="mc-links">';
+      if (links.sheetUrl) out += '<a class="mc-btn mc-btn-sm" href="' + esc(links.sheetUrl) + '" target="_blank" rel="noopener">Open Google Sheet</a>';
+      if (links.folderUrl) out += '<a class="mc-btn mc-btn-sm" href="' + esc(links.folderUrl) + '" target="_blank" rel="noopener">Open photos folder</a>';
+      out += '</div>';
+    }
+    return out;
+  }
+
+  function writeSnapshot(source, quiet) {
+    var m = state.model;
+    var t = m.totals;
+    var snap = {
+      date: m.today,
+      ownedPens: t.ownedNow,
+      landedCost: t.landedOwned,
+      estValue: t.estimatedValue,
+      source: source
+    };
+    return dataApi().addSnapshot(snap).then(function () {
+      if (!quiet) toast('Saved');
+      return reloadData();
+    }).catch(function (err) {
+      if (!quiet) toast(err && err.message ? err.message : 'Could not save snapshot.', true);
+      throw err;
+    });
+  }
+
+  /* ================================================================== charts */
+
+  function svgOpen(w, h, label) {
+    return '<svg class="mc-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(label) + '" preserveAspectRatio="xMinYMin meet">';
+  }
+
+  function niceMax(v) {
+    if (!(v > 0)) return 1;
+    var exp = Math.floor(Math.log(v) / Math.LN10);
+    var base = Math.pow(10, exp);
+    var n = v / base;
+    var step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+    return step * base;
+  }
+
+  function shortMoney(n) {
+    var a = Math.abs(n);
+    if (a >= 1000000) return '$' + (n / 1000000).toFixed(a >= 10000000 ? 0 : 1) + 'M';
+    if (a >= 1000) return '$' + (n / 1000).toFixed(a >= 10000 ? 0 : 1) + 'k';
+    return '$' + Math.round(n);
+  }
+
+  function chartSpentByMaker(rows) {
+    var items = rows.filter(function (r) { return r.spend !== 0; }).slice(0, 8);
+    if (!items.length) return '<div class="mc-chart-empty">No spending yet.</div>';
+    var max = Math.max.apply(null, items.map(function (r) { return Math.abs(r.spend); })) || 1;
+    return '<div class="mc-hbars" role="img" aria-label="Spent by maker">' + items.map(function (r) {
+      var pct = Math.max(2, Math.abs(r.spend) / max * 100);
+      return '<div class="mc-hbar">' +
+        '<span class="mc-hbar-label">' + esc(r.maker) + '</span>' +
+        '<span class="mc-hbar-track"><span class="mc-hbar-fill" style="width:' + pct.toFixed(1) + '%"></span></span>' +
+        '<span class="mc-hbar-value">' + esc(money(r.spend)) + '</span>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  function chartSpentOverTime(rows, grain) {
+    var items = rows.filter(function (r) { return r.spend !== 0; });
+    if (!items.length) return '<div class="mc-chart-empty">No spending yet.</div>';
+    // last 12 buckets max
+    if (items.length > 12) items = items.slice(items.length - 12);
+    var max = niceMax(Math.max.apply(null, items.map(function (r) { return Math.abs(r.spend); })));
+    var W = 560, H = 200, padL = 44, padB = 34, padT = 12, padR = 8;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var bw = plotW / items.length;
+    var barW = Math.max(6, Math.min(38, bw * 0.68));
+    var s = svgOpen(W, H, 'Spent over time');
+    // baseline
+    s += '<line class="mc-axis" x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '"></line>';
+    // y ticks
+    for (var g = 0; g <= 2; g++) {
+      var vy = max * g / 2;
+      var y = (H - padB) - (vy / max) * plotH;
+      s += '<line class="mc-grid" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '"></line>';
+      s += '<text class="mc-label" x="0" y="' + (y + 4).toFixed(1) + '">' + esc(shortMoney(vy)) + '</text>';
+    }
+    items.forEach(function (r, i) {
+      var v = Math.abs(r.spend);
+      var h = max ? (v / max) * plotH : 0;
+      var x = padL + i * bw + (bw - barW) / 2;
+      var y = (H - padB) - h;
+      s += '<rect class="mc-bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0.5, h).toFixed(1) + '" rx="2"></rect>';
+      var key = grain === 'year' ? r.year : (r.month ? r.month.slice(2).replace('-', '/') : '');
+      s += '<text class="mc-label" x="' + (padL + i * bw + bw / 2).toFixed(1) + '" y="' + (H - padB + 16) + '" text-anchor="middle">' + esc(key) + '</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+
+  function chartCollectionValue(snaps) {
+    var pts = snaps.filter(function (s) { return s.date && isFinite(s.estimatedValue); });
+    if (pts.length < 2) {
+      var last = pts.length ? pts[0] : null;
+      return '<div class="mc-chart-empty">' +
+        (last ? 'Latest snapshot: ' + esc(last.date) + ' — ' + esc(money(last.estimatedValue)) + '. ' : '') +
+        'Save snapshots over time to see a value trend.</div>';
+    }
+    if (pts.length > 24) pts = pts.slice(pts.length - 24);
+    var max = niceMax(Math.max.apply(null, pts.map(function (p) { return p.estimatedValue; })));
+    var W = 560, H = 200, padL = 44, padB = 28, padT = 12, padR = 10;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    function x(i) { return padL + (pts.length === 1 ? plotW / 2 : i / (pts.length - 1) * plotW); }
+    function y(v) { return (H - padB) - (v / max) * plotH; }
+    var s = svgOpen(W, H, 'Collection value over time');
+    s += '<line class="mc-axis" x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '"></line>';
+    for (var g = 0; g <= 2; g++) {
+      var vy = max * g / 2;
+      var yy = y(vy);
+      s += '<line class="mc-grid" x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '"></line>';
+      s += '<text class="mc-label" x="0" y="' + (yy + 4).toFixed(1) + '">' + esc(shortMoney(vy)) + '</text>';
+    }
+    var d = '';
+    pts.forEach(function (p, i) {
+      d += (i ? ' L ' : 'M ') + x(i).toFixed(1) + ' ' + y(p.estimatedValue).toFixed(1);
+    });
+    s += '<path class="mc-line" d="' + d + '"></path>';
+    pts.forEach(function (p, i) {
+      s += '<circle class="mc-dot" cx="' + x(i).toFixed(1) + '" cy="' + y(p.estimatedValue).toFixed(1) + '" r="3.2"></circle>';
+    });
+    var first = pts[0], lastP = pts[pts.length - 1];
+    s += '<text class="mc-label" x="' + padL + '" y="' + (H - 8) + '">' + esc(first.date.slice(2)) + '</text>';
+    s += '<text class="mc-label" x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end">' + esc(lastP.date.slice(2)) + '</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  /* ================================================================== pens gallery */
+
+  function renderPens() {
+    var m = state.model;
+    var f = state.filters;
+    var makers = uniqueSorted(m.pens.map(function (p) { return p.maker; }).filter(Boolean));
+    var materials = uniqueSorted(m.pens.map(function (p) { return p.material; }).filter(Boolean));
+
+    var html = '';
+    html += '<div class="mc-filter-bar">' +
+      '<input type="search" id="mc-search" placeholder="Search pens" aria-label="Search pens" value="' + esc(f.search) + '">' +
+      '<select id="mc-maker-filter" aria-label="Filter by maker"><option value="">All makers</option>' +
+        makers.map(function (x) { return '<option value="' + esc(x) + '"' + (f.maker === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') +
+      '</select>' +
+      '<select id="mc-material-filter" aria-label="Filter by material"><option value="">All materials</option>' +
+        materials.map(function (x) { return '<option value="' + esc(x) + '"' + (f.material === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') +
+      '</select>' +
+    '</div>';
+
+    html += '<div class="mc-filter-row">' +
+      '<div class="mc-pills" role="group" aria-label="Status">' +
+        ['All', 'Owned', 'Sold', 'Traded', 'Gifted'].map(function (st) {
+          return '<button type="button" class="mc-pill" data-status="' + st + '" aria-pressed="' + (f.status === st) + '">' + st + '</button>';
+        }).join('') +
+      '</div>' +
+      '<select id="mc-sort" aria-label="Sort">' +
+        [['Newest', 'Newest'], ['Maker', 'Maker'], ['Cost', 'Cost'], ['Last used', 'Last used']].map(function (o) {
+          return '<option value="' + o[0] + '"' + (f.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+        }).join('') +
+      '</select>' +
+    '</div>';
+
+    var list = filteredPens();
+    if (!m.pens.length) {
+      html += '<div class="mc-card mc-center"><h1>No pens yet.</h1>' +
+        '<p>Add your first pen to get started.</p>' +
+        '<button type="button" class="mc-btn mc-btn-primary" id="mc-first-pen">Add your first pen</button></div>';
+    } else if (!list.length) {
+      html += '<div class="mc-empty">No pens match these filters.</div>';
+    } else {
+      html += '<div class="mc-grid">' + list.map(penCardHtml).join('') + '</div>';
+    }
+
+    appEl.innerHTML = html;
+
+    // bind
+    var search = $('#mc-search');
+    var t = null;
+    search.addEventListener('input', function () {
+      clearTimeout(t);
+      var v = search.value;
+      t = setTimeout(function () {
+        state.filters.search = v;
+        renderPens();
+        var again = $('#mc-search');
+        if (again) {
+          again.focus();
+          var n = again.value.length;
+          try { again.setSelectionRange(n, n); } catch (e) {}
+        }
+      }, 160);
+    });
+    $('#mc-maker-filter').addEventListener('change', function () { state.filters.maker = this.value; renderPens(); });
+    $('#mc-material-filter').addEventListener('change', function () { state.filters.material = this.value; renderPens(); });
+    $('#mc-sort').addEventListener('change', function () { state.filters.sort = this.value; renderPens(); });
+    $all('.mc-pill[data-status]', appEl).forEach(function (b) {
+      b.addEventListener('click', function () { state.filters.status = b.getAttribute('data-status'); renderPens(); });
+    });
+    $all('.mc-pen-card', appEl).forEach(function (c) {
+      c.addEventListener('click', function () {
+        location.hash = '#pen/' + encodeURIComponent(c.getAttribute('data-id'));
+      });
+    });
+    bindClick('#mc-first-pen', function () { location.hash = '#add'; state.addTab = 'pen'; });
+
+    // observe photos
+    $all('.mc-pen-thumb img[data-photo-kind]', appEl).forEach(watchPhoto);
+  }
+
+  function uniqueSorted(arr) {
+    var seen = {}, out = [];
+    arr.forEach(function (x) {
+      var k = String(x);
+      if (!k || seen[k]) return;
+      seen[k] = true;
+      out.push(k);
+    });
+    out.sort(function (a, b) { return a.localeCompare(b); });
+    return out;
+  }
+
+  function filteredPens() {
+    var m = state.model;
+    var f = state.filters;
+    var q = (f.search || '').trim().toLowerCase();
+    var out = m.pens.filter(function (p) {
+      if (f.status !== 'All' && p.status !== f.status) return false;
+      if (f.maker && p.maker !== f.maker) return false;
+      if (f.material && p.material !== f.material) return false;
+      if (q) {
+        var hay = (p.maker + ' ' + p.model + ' ' + (p.variant || '') + ' ' + (p.material || '') + ' ' + (p.notes || '')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+
+    out.sort(function (a, b) {
+      switch (f.sort) {
+        case 'Maker':
+          return (a.maker + ' ' + a.model).toLowerCase().localeCompare((b.maker + ' ' + b.model).toLowerCase());
+        case 'Cost':
+          return (b.landedCost || 0) - (a.landedCost || 0);
+        case 'Last used':
+          return (b.lastUsed || '').localeCompare(a.lastUsed || '');
+        default: // Newest: acquired desc, then id desc
+          return ((b.acquired || '') .localeCompare(a.acquired || '')) || (b.id || '').localeCompare(a.id || '');
+      }
+    });
+    return out;
+  }
+
+  function penCardHtml(p) {
+    var badge = p.status !== 'Owned' ? '<span class="mc-badge mc-badge-' + p.status.toLowerCase() + '">' + esc(p.status) + '</span>' : '';
+    var modelLine = p.model + (p.variant ? ' · ' + p.variant : '');
+    return '<button type="button" class="mc-pen-card" data-id="' + esc(p.id) + '">' +
+      '<div class="mc-pen-thumb">' + badge + penThumbHtml(p) + '</div>' +
+      '<div class="mc-pen-body">' +
+        '<span class="mc-pen-maker">' + esc(p.maker || '—') + '</span>' +
+        '<span class="mc-pen-model">' + esc(modelLine || '—') + '</span>' +
+        '<span class="mc-pen-cost">' + esc(money(p.landedCost)) + '</span>' +
+      '</div>' +
+    '</button>';
+  }
+
+  /* ================================================================== pen detail */
+
+  function findPen(id) {
+    if (!state.model) return null;
+    for (var i = 0; i < state.model.pens.length; i++) {
+      if (state.model.pens[i].id === id) return state.model.pens[i];
+    }
+    return null;
+  }
+
+  function renderPenDetail() {
+    var p = findPen(state.penId);
+    if (!p) {
+      appEl.innerHTML = '<button type="button" class="mc-back" data-back>← Back</button>' +
+        '<div class="mc-empty">That pen could not be found.</div>';
+      bindBack();
+      return;
+    }
+
+    var html = '<button type="button" class="mc-back" data-back>← Back</button>';
+
+    html += '<div class="mc-detail-head">' +
+      '<h1>' + esc(penTitle(p) || '—') + (p.variant ? ' <span class="mc-muted">' + esc(p.variant) + '</span>' : '') + '</h1>' +
+      '<p class="mc-muted">' + esc(p.id) + ' · ' +
+        '<span class="mc-badge mc-badge-' + p.status.toLowerCase() + '">' + esc(p.status) + '</span>' +
+        (p.rotation === 'Rotate' ? ' <span class="mc-badge mc-badge-rotate">Rotate</span>' : '') +
+      '</p>' +
+    '</div>';
+
+    // photo strip
+    html += '<div class="mc-photo-strip" id="mc-photos">' + photoStripHtml(p) + '</div>';
+    html += '<div class="mc-upload-progress" id="mc-upload-progress" aria-live="polite"></div>';
+
+    html += '<div class="mc-row-actions" style="margin-bottom:14px;">' +
+      '<label class="mc-btn" style="position:relative;overflow:hidden;cursor:pointer;">' +
+        (p.photoIds.length >= 6 ? 'Photo limit reached' : 'Add photos') +
+        '<input type="file" id="mc-photo-input" accept="image/*" multiple style="position:absolute;inset:0;opacity:0;cursor:pointer;"' + (p.photoIds.length >= 6 ? ' disabled' : '') + '>' +
+      '</label>' +
+      '<button type="button" class="mc-btn' + (isUsedToday(p.id) ? ' mc-btn-primary' : '') + '" id="mc-used-today" aria-pressed="' + isUsedToday(p.id) + '">' +
+        (isUsedToday(p.id) ? 'Used today ✓' : 'Used today') +
+      '</button>' +
+    '</div>';
+
+    // facts
+    html += '<div class="mc-section"><h2 class="mc-sr-only">Facts</h2>' +
+      '<dl class="mc-facts">' +
+        fact('Status', esc(p.status)) +
+        fact('Acquired', esc(p.acquired || '—')) +
+        fact('Landed cost', esc(money(p.landedCost))) +
+        fact('Est. current value',
+          '<span class="mc-inline-edit">' +
+            '<input type="number" inputmode="decimal" step="0.01" id="mc-est-value" value="' + (p.estValue === null || p.estValue === undefined ? '' : esc(p.estValue)) + '" placeholder="—" aria-label="Estimated current value">' +
+            '<button type="button" class="mc-btn mc-btn-sm" id="mc-est-save">Save</button>' +
+          '</span>') +
+        fact('Realized P/L', p.realized === null ? '—' : '<span class="' + (p.realized < 0 ? 'mc-neg' : p.realized > 0 ? 'mc-pos' : '') + '">' + esc(money(p.realized)) + '</span>') +
+        fact('Days used', String(p.daysUsed)) +
+        fact('Last used', esc(p.lastUsed || '—')) +
+        fact('Days since last used', p.daysSinceUsed === null ? '—' : String(p.daysSinceUsed)) +
+        fact('Cost per use', p.costPerUse === null ? '—' : esc(money(p.costPerUse))) +
+      '</dl>' +
+    '</div>';
+
+    // transactions for pen
+    var txns = p.txns.slice().reverse(); // newest first
+    var sumIn = 0, sumOut = 0;
+    p.txns.forEach(function (t) { if (t.tradeValue === undefined) return; });
+    html += '<div class="mc-section">' +
+      '<div class="mc-section-head"><h2>Transactions</h2>' +
+        '<button type="button" class="mc-btn mc-btn-sm" id="mc-add-txn">Add transaction</button>' +
+      '</div>' +
+      (txns.length ? '<div class="mc-list">' + txns.map(function (t) { return txnRowHtml(t, p); }).join('') + '</div>' : '<div class="mc-empty">No transactions yet.</div>') +
+    '</div>';
+
+    // usage history for pen
+    var uses = state.model.usage.filter(function (u) { return u.penId === p.id; })
+      .sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+    html += '<div class="mc-section">' +
+      '<div class="mc-section-head"><h2>Usage history (' + p.daysUsed + ')</h2></div>' +
+      (uses.length ? '<div class="mc-list">' + uses.map(function (u) { return usageRowHtml(u); }).join('') + '</div>' : '<div class="mc-empty">Not used yet.</div>') +
+    '</div>';
+
+    // edit + delete
+    html += '<div class="mc-row-actions" style="margin-top:18px;">' +
+      '<button type="button" class="mc-btn" id="mc-edit-pen">Edit pen</button>' +
+      '<button type="button" class="mc-btn mc-btn-danger" id="mc-delete-pen">Delete pen</button>' +
+    '</div>';
+
+    appEl.innerHTML = html;
+
+    bindBack();
+    $all('#mc-photos img[data-photo-kind]', appEl).forEach(watchPhoto);
+
+    var input = $('#mc-photo-input');
+    if (input) input.addEventListener('change', function () { handlePhotoUpload(p, input); });
+
+    $('#mc-used-today').addEventListener('click', function () { toggleUsedToday(p, this); });
+
+    $('#mc-est-save').addEventListener('click', function () {
+      var val = parseNum($('#mc-est-value').value);
+      saveAction(this, function () {
+        return dataApi().updatePen(p.id, { estValue: val === null ? '' : val, valueDate: todayStr() })
+          .then(function () { return reloadData(); });
+      }).catch(function () {});
+    });
+
+    $('#mc-add-txn').addEventListener('click', function () {
+      location.hash = '#add';
+      state.addTab = 'txn';
+      state.presetPenId = p.id;
+    });
+
+    bindTxnRowClicks(p);
+    bindUsageDelete();
+    bindBack();
+
+    $('#mc-edit-pen').addEventListener('click', function () { openEditPenModal(p); });
+    $('#mc-delete-pen').addEventListener('click', function () {
+      confirmModal('Delete pen?', 'This deletes ' + p.id + ' along with its transactions and usage entries. Photos stay in your Drive folder.', 'Delete', function () {
+        if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
+        var api = dataApi();
+        Promise.resolve()
+          .then(function () {
+            return Promise.all(p.txns.map(function (t) { return api.deleteTxn(t.id); }));
+          })
+          .then(function () {
+            return Promise.all(state.model.usage.filter(function (u) { return u.penId === p.id; })
+              .map(function (u) { return api.deleteUsage(u.id); }));
+          })
+          .then(function () { return api.deletePenRow(p.id); })
+          .then(function () {
+            toast('Saved');
+            location.hash = '#pens';
+            return reloadData();
+          })
+          .catch(function (err) {
+            toast(err && err.message ? err.message : 'Delete failed.', true);
+          });
+      }, true);
+    });
+  }
+
+  function fact(label, valueHtml) {
+    return '<div class="mc-fact"><dt>' + esc(label) + '</dt><dd>' + valueHtml + '</dd></div>';
+  }
+
+  function photoStripHtml(p) {
+    var html = '';
+    var ids = p.photoIds || [];
+    ids.forEach(function (fid) {
+      var kind = state.demo ? 'url' : 'drive';
+      html += '<div class="mc-photo">' +
+        '<img data-photo-kind="' + kind + '" data-photo-key="' + esc(fid) + '" alt="">' +
+        '<button type="button" class="mc-photo-del" data-del-photo="' + esc(fid) + '" aria-label="Delete photo">✕</button>' +
+      '</div>';
+    });
+    if (!ids.length && p.officialPhoto) {
+      html += '<div class="mc-photo"><img data-photo-kind="url" data-photo-key="' + esc(p.officialPhoto) + '" alt=""></div>';
+    }
+    if (!ids.length) {
+      html += '<div class="mc-photo-empty">No photos yet</div>';
+    }
+    // wire deletes after insertion (handled in renderPenDetail via delegation)
+    return html;
+  }
+
+  // Global delegation for photo delete buttons (added once below).
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-del-photo]');
+    if (!btn) return;
+    var fid = btn.getAttribute('data-del-photo');
+    var p = state.penId ? findPen(state.penId) : null;
+    if (!p) return;
+    e.preventDefault();
+    confirmModal('Delete photo?', 'The photo is moved to Trash in your Drive.', 'Delete', function () {
+      if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
+      var api = dataApi();
+      var next = p.photoIds.filter(function (x) { return x !== fid; });
+      Promise.resolve()
+        .then(function () { return api.trashPhoto(fid); })
+        .then(function () { return api.setPenPhotos(p.id, next); })
+        .then(function () { delete photoCache[fid]; toast('Saved'); return reloadData(); })
+        .catch(function (err) { toast(err && err.message ? err.message : 'Could not delete photo.', true); });
+    }, true);
+  });
+
+  /* ---- photo upload (resize + upload) ---- */
+
+  function handlePhotoUpload(pen, input) {
+    var files = Array.prototype.slice.call(input.files || []);
+    input.value = '';
+    if (!files.length) return;
+    var room = 6 - pen.photoIds.length;
+    if (room <= 0) { toast('Photo limit reached (6).', true); return; }
+    if (files.length > room) {
+      toast('Only ' + room + ' more photo' + (room === 1 ? '' : 's') + ' can be added.', true);
+      files = files.slice(0, room);
+    }
+    if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
+
+    var progress = $('#mc-upload-progress');
+    var api = dataApi();
+    var ids = pen.photoIds.slice();
+    var total = files.length;
+    var idx = 0;
+
+    function next() {
+      if (idx >= files.length) {
+        progress.textContent = '';
+        return api.setPenPhotos(pen.id, ids).then(function () {
+          toast('Saved');
+          return reloadData();
+        });
+      }
+      var file = files[idx];
+      progress.textContent = 'Uploading ' + (idx + 1) + ' of ' + total + '…';
+      resizeImage(file).then(function (blob) {
+        var name = 'pen-' + pen.id + '-' + Date.now() + (blob.type === 'image/webp' ? '.webp' : '.jpg');
+        return api.uploadPhoto(blob, name);
+      }).then(function (fid) {
+        ids.push(fid);
+        photoCache[fid] = state.demo ? fid : null;
+        delete photoCache[fid];
+        idx += 1;
+        return next();
+      }).catch(function (err) {
+        progress.textContent = '';
+        toast(err && err.message ? err.message : 'Upload failed.', true);
+        // still persist whatever succeeded
+        if (ids.length !== pen.photoIds.length) {
+          api.setPenPhotos(pen.id, ids).then(function () { reloadData(); }).catch(function () {});
+        }
+      });
+    }
+    next();
+  }
+
+  function resizeImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var maxLong = 1600;
+          var w = img.naturalWidth, h = img.naturalHeight;
+          var scale = Math.min(1, maxLong / Math.max(w, h));
+          var tw = Math.max(1, Math.round(w * scale));
+          var th = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = tw;
+          canvas.height = th;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, tw, th);
+          URL.revokeObjectURL(url);
+          function toBlob(type, q) {
+            return new Promise(function (res) {
+              canvas.toBlob(function (b) { res(b); }, type, q);
+            });
+          }
+          toBlob('image/webp', 0.85).then(function (blob) {
+            if (blob && blob.type === 'image/webp') return resolve(blob);
+            return toBlob('image/jpeg', 0.9).then(function (jpg) { resolve(jpg); });
+          });
+        } catch (e) {
+          URL.revokeObjectURL(url);
+          reject(e);
+        }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('Could not read that image.'));
+      };
+      img.src = url;
+    });
+  }
+
+  /* ---- usage today toggle ---- */
+
+  function isUsedToday(penId) {
+    var t = state.model ? state.model.today : todayStr();
+    if (!state.data) return false;
+    return state.data.usage.some(function (u) { return u.penId === penId && M.isoDate(u.date) === t; });
+  }
+
+  function findTodayUsage(penId) {
+    var t = state.model ? state.model.today : todayStr();
+    if (!state.data) return null;
+    for (var i = 0; i < state.data.usage.length; i++) {
+      var u = state.data.usage[i];
+      if (u.penId === penId && M.isoDate(u.date) === t) return u;
+    }
+    return null;
+  }
+
+  function toggleUsedToday(pen, btn) {
+    if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
+    var api = dataApi();
+    var existing = findTodayUsage(pen.id);
+    var t = state.model.today;
+
+    if (existing) {
+      btn.disabled = true;
+      api.deleteUsage(existing.id).then(function () {
+        toast('Saved');
+        return reloadData();
+      }).catch(function (err) {
+        btn.disabled = false;
+        toast(err && err.message ? err.message : 'Could not undo.', true);
+      });
+    } else {
+      var wid = M.nextId('U-', state.data.usage.map(function (u) { return u.id; }), 4);
+      btn.disabled = true;
+      api.addUsage({ id: wid, date: t, penId: pen.id, refill: '', note: '' }).then(function () {
+        toast('Saved');
+        return reloadData();
+      }).catch(function (err) {
+        btn.disabled = false;
+        toast(err && err.message ? err.message : 'Could not log usage.', true);
+      });
+    }
+  }
+
+  /* ---- edit pen modal ---- */
+
+  function openEditPenModal(p) {
+    var fields =
+      '<div class="mc-field"><label for="ep-maker">Maker</label><input id="ep-maker" list="dl-makers" value="' + esc(p.maker) + '" required></div>' +
+      '<div class="mc-field"><label for="ep-model">Model</label><input id="ep-model" list="dl-models" value="' + esc(p.model) + '" required></div>' +
+      '<div class="mc-field"><label for="ep-variant">Variant</label><input id="ep-variant" value="' + esc(p.variant || '') + '"></div>' +
+      '<div class="mc-grid-2">' +
+        '<div class="mc-field"><label for="ep-material">Material</label><input id="ep-material" list="dl-materials" value="' + esc(p.material || '') + '"></div>' +
+        '<div class="mc-field"><label for="ep-mechanism">Mechanism</label><input id="ep-mechanism" value="' + esc(p.mechanism || '') + '"></div>' +
+      '</div>' +
+      '<div class="mc-grid-2">' +
+        '<div class="mc-field"><label for="ep-condition">Condition</label><input id="ep-condition" value="' + esc(p.condition || '') + '"></div>' +
+        '<div class="mc-field"><label for="ep-storage">Storage</label><input id="ep-storage" value="' + esc(p.storage || '') + '"></div>' +
+      '</div>' +
+      '<div class="mc-field"><label for="ep-est">Est. current value</label><input id="ep-est" type="number" inputmode="decimal" step="0.01" value="' + (p.estValue === null || p.estValue === undefined ? '' : esc(p.estValue)) + '"></div>' +
+      '<div class="mc-field"><label for="ep-notes">Notes</label><textarea id="ep-notes">' + esc(p.notes || '') + '</textarea></div>' +
+      datalistsHtml();
+
+    promptModal('Edit pen', fields, 'Save', function (form) {
+      var maker = form.querySelector('#ep-maker').value.trim();
+      var model = form.querySelector('#ep-model').value.trim();
+      if (!maker || !model) { toast('Maker and model are required.', true); return false; }
+      var est = parseNum(form.querySelector('#ep-est').value);
+      var updates = {
+        maker: maker,
+        model: model,
+        variant: form.querySelector('#ep-variant').value.trim(),
+        material: form.querySelector('#ep-material').value.trim(),
+        mechanism: form.querySelector('#ep-mechanism').value.trim(),
+        condition: form.querySelector('#ep-condition').value.trim(),
+        storage: form.querySelector('#ep-storage').value.trim(),
+        notes: form.querySelector('#ep-notes').value.trim(),
+        estValue: est === null ? '' : est
+      };
+      if (est !== null) updates.valueDate = todayStr();
+      // refresh catalog match if changed
+      var match = matchCatalog(maker, model);
+      if (match) {
+        updates.catalogId = match.catalogId;
+        updates.officialPhoto = match.officialPhoto;
+      }
+      return saveAction(form.querySelector('button[type="submit"]'), function () {
+        return dataApi().updatePen(p.id, updates).then(function () { return reloadData(); });
+      }).then(function () { return true; }).catch(function () { return false; });
+    });
+  }
+
+  /* ================================================================== transactions row */
+
+  function txnRowHtml(t, pen) {
+    var label = t.type;
+    var amt = t.cashFlow;
+    var amtCls = amt > 0 ? 'mc-pos' : amt < 0 ? 'mc-neg' : '';
+    var amtText = amt === 0 ? '' : (amt > 0 ? '+' : '') + money(amt);
+    return '<button type="button" class="mc-list-row is-button" data-txn-id="' + esc(t.id) + '">' +
+      '<div class="mc-list-main">' +
+        '<span class="mc-list-title">' + esc(label) + (t.counterparty ? ' · ' + esc(t.counterparty) : '') + '</span>' +
+        '<span class="mc-list-sub">' + esc(t.date || '—') + (t.payment ? ' · ' + esc(t.payment) : '') + (t.notes ? ' · ' + esc(t.notes) : '') + '</span>' +
+      '</div>' +
+      '<div class="mc-list-amt ' + amtCls + '">' + esc(amtText) + '</div>' +
+    '</button>';
+  }
+
+  function bindTxnRowClicks() {
+    $all('[data-txn-id]', appEl).forEach(function (el) {
+      el.addEventListener('click', function () {
+        var id = el.getAttribute('data-txn-id');
+        openTxnModal(id);
+      });
+    });
+  }
+
+  function usageRowHtml(u) {
+    var p = u.penId ? findPen(u.penId) : null;
+    var name = p ? penTitle(p) : (u.penId || '—');
+    var onDetail = state.view === 'pen';
+    return '<div class="mc-list-row">' +
+      '<div class="mc-list-main">' +
+        '<span class="mc-list-title">' + esc(onDetail ? (u.date || '—') : name) + '</span>' +
+        '<span class="mc-list-sub">' + (onDetail ? '' : esc(u.date || '—')) + (u.refill ? (onDetail ? '' : ' · ') + esc(u.refill) : '') + (u.note ? ' · ' + esc(u.note) : '') + '</span>' +
+      '</div>' +
+      '<button type="button" class="mc-btn mc-btn-sm" data-del-usage="' + esc(u.id) + '">Delete</button>' +
+    '</div>';
+  }
+
+  function bindUsageDelete() {
+    $all('[data-del-usage]', appEl).forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var id = btn.getAttribute('data-del-usage');
+        confirmModal('Delete usage entry?', 'This removes one day of use from the pen.', 'Delete', function () {
+          if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
+          dataApi().deleteUsage(id).then(function () { toast('Saved'); return reloadData(); })
+            .catch(function (err) { toast(err && err.message ? err.message : 'Delete failed.', true); });
+        }, true);
+      });
+    });
+  }
+
+  /* ================================================================== add view */
+
+  function renderAdd() {
+    var html = '<div class="mc-segmented" role="group" aria-label="Add what">' +
+      '<button type="button" data-addtab="pen" aria-pressed="' + (state.addTab === 'pen') + '">Pen</button>' +
+      '<button type="button" data-addtab="txn" aria-pressed="' + (state.addTab === 'txn') + '">Transaction</button>' +
+    '</div>';
+
+    if (state.addTab === 'txn') html += txnFormHtml();
+    else html += penFormHtml();
+
+    appEl.innerHTML = html;
+
+    $all('[data-addtab]', appEl).forEach(function (b) {
+      b.addEventListener('click', function () { state.addTab = b.getAttribute('data-addtab'); renderAdd(); });
+    });
+
+    if (state.addTab === 'pen') bindPenForm();
+    else bindTxnForm();
+  }
+
+  function datalistsHtml() {
+    var makers = makersFromHistory();
+    var materials = MATERIALS_LIST();
+    var allModels = [];
+    state.history.forEach(function (h) {
+      h.pens.forEach(function (p) { if (p.title && allModels.indexOf(p.title) < 0) allModels.push(p.title); });
+    });
+    allModels.sort();
+    return '<datalist id="dl-makers">' + makers.map(function (m) { return '<option value="' + esc(m) + '">'; }).join('') + '</datalist>' +
+      '<datalist id="dl-models">' + allModels.map(function (m) { return '<option value="' + esc(m) + '">'; }).join('') + '</datalist>' +
+      '<datalist id="dl-materials">' + materials.map(function (m) { return '<option value="' + esc(m) + '">'; }).join('') + '</datalist>';
+  }
+
+  var PAYMENTS = ['Credit card', 'Debit card', 'PayPal', 'Venmo', 'Cash', 'Check', 'Trade', 'Other'];
+  var PRIORITIES = ['High', 'Medium', 'Low'];
+  var TYPES = ['Buy', 'Sell', 'Trade Out', 'Trade In', 'Refund', 'Return', 'Upgrade/Part', 'Gift Received', 'Gift Given'];
+
+  function MATERIALS_LIST() {
+    var fromSettings = state.data && state.data.settings && state.data.settings._materials;
+    var list = ['Titanium', 'Zirconium', 'Stainless steel', 'Aluminum', 'Copper', 'Brass', 'Bronze', 'Mokume', 'Damascus', 'Carbon fiber', 'Ultem', 'Other'];
+    var seen = {}, out = [];
+    list.concat(fromSettings || []).forEach(function (x) {
+      if (x && !seen[x]) { seen[x] = true; out.push(x); }
+    });
+    return out;
+  }
+
+  function penFormHtml() {
+    var t = todayStr();
+    return '<form class="mc-form" id="mc-pen-form">' +
+      '<div class="mc-field"><label for="pf-maker">Maker</label><input id="pf-maker" list="dl-makers" autocomplete="off" required></div>' +
+      '<div class="mc-field"><label for="pf-model">Model</label><input id="pf-model" list="dl-models" autocomplete="off" required></div>' +
+      '<div class="mc-grid-2">' +
+        '<div class="mc-field"><label for="pf-variant">Variant / finish</label><input id="pf-variant"></div>' +
+        '<div class="mc-field"><label for="pf-material">Material</label><input id="pf-material" list="dl-materials"></div>' +
+      '</div>' +
+      '<div class="mc-field"><label for="pf-date">Date bought</label><input id="pf-date" type="date" value="' + t + '"></div>' +
+      '<div class="mc-grid-2">' +
+        '<div class="mc-field"><label for="pf-price">Price paid</label><input id="pf-price" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
+        '<div class="mc-field"><label for="pf-shipping">Shipping</label><input id="pf-shipping" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
+      '</div>' +
+      '<div class="mc-grid-2">' +
+        '<div class="mc-field"><label for="pf-tax">Tax / fees</label><input id="pf-tax" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
+        '<div class="mc-field"><label for="pf-seller">Seller</label><input id="pf-seller"></div>' +
+      '</div>' +
+      '<div class="mc-field"><label for="pf-payment">Payment method</label><select id="pf-payment"><option value=""></option>' +
+        PAYMENTS.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="mc-field"><label for="pf-notes">Notes</label><textarea id="pf-notes"></textarea></div>' +
+      '<button type="submit" class="mc-btn mc-btn-primary mc-btn-block">Save pen</button>' +
+      datalistsHtml() +
+    '</form>';
+  }
+
+  function bindPenForm() {
+    var form = $('#mc-pen-form');
+    var makerInput = $('#pf-maker');
+    var modelInput = $('#pf-model');
+    var dlModels = $('#dl-models');
+
+    // Refresh model datalist as maker changes.
+    function refreshModels() {
+      var list = modelsForMaker(makerInput.value);
+      dlModels.innerHTML = list.map(function (m) { return '<option value="' + esc(m) + '">'; }).join('');
+    }
+    makerInput.addEventListener('change', refreshModels);
+    makerInput.addEventListener('input', refreshModels);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      var maker = makerInput.value.trim();
+      var model = modelInput.value.trim();
+      if (!maker || !model) { toast('Maker and model are required.', true); return; }
+
+      var date = form.querySelector('#pf-date').value;
+      var price = parseNum(form.querySelector('#pf-price').value);
+      var shipping = parseNum(form.querySelector('#pf-shipping').value);
+      var tax = parseNum(form.querySelector('#pf-tax').value);
+      var seller = form.querySelector('#pf-seller').value.trim();
+      var payment = form.querySelector('#pf-payment').value;
+      var notes = form.querySelector('#pf-notes').value.trim();
+      var variant = form.querySelector('#pf-variant').value.trim();
+      var material = form.querySelector('#pf-material').value.trim();
+      var match = matchCatalog(maker, model);
+
+      var api = dataApi();
+      var newId = M.nextId('P-', state.data.pens.map(function (p) { return p.id; }), 3);
+      var pen = {
+        id: newId,
+        maker: maker,
+        model: model,
+        variant: variant,
+        material: material,
+        mechanism: '',
+        catalogId: match ? match.catalogId : '',
+        officialPhoto: match ? match.officialPhoto : '',
+        photoIds: [],
+        photoLink: '',
+        estValue: null,
+        valueDate: '',
+        condition: '',
+        storage: '',
+        notes: notes
+      };
+
+      saveAction(btn, function () {
+        return api.addPen(pen).then(function () {
+          if (date || price !== null || shipping !== null || tax !== null) {
+            var txnId = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }), 4);
+            return api.addTxn({
+              id: txnId,
+              date: date || todayStr(),
+              penId: newId,
+              type: 'Buy',
+              counterparty: seller,
+              amount: price === null ? '' : price,
+              shipping: shipping === null ? '' : shipping,
+              fees: tax === null ? '' : tax,
+              tradeValue: '',
+              payment: payment,
+              tradeId: '',
+              notes: ''
+            });
+          }
+        }).then(function () {
+          state.addTab = 'pen';
+          location.hash = '#pen/' + encodeURIComponent(newId);
+          return reloadData();
+        });
+      }).catch(function () {});
+    });
+  }
+
+  /* ---- transaction form ---- */
+
+  function txnFormHtml() {
+    var t = todayStr();
+    var pens = state.model ? state.model.pens : [];
+    var preset = state.presetPenId || '';
+    var penOpts = pens.map(function (p) {
+      return '<option value="' + esc(p.id) + '"' + (preset === p.id ? ' selected' : '') + '>' + esc(p.id + ' · ' + penTitle(p) + (p.variant ? ' ' + p.variant : '')) + '</option>';
+    }).join('');
+
+    var html = '<form class="mc-form" id="mc-txn-form">' +
+      '<div class="mc-field"><label for="tf-type">Type</label><select id="tf-type">' +
+        TYPES.map(function (ty) { return '<option value="' + esc(ty) + '">' + esc(ty) + '</option>'; }).join('') +
+      '</select></div>';
+
+    // Standard mode fields
+    html += '<div id="tf-standard">' +
+      '<div class="mc-field"><label for="tf-pen">Pen</label><select id="tf-pen"><option value="">— choose pen —</option>' + penOpts + '</select></div>' +
+      '<div class="mc-field"><label for="tf-date">Date</label><input id="tf-date" type="date" value="' + t + '"></div>' +
+      '<div class="mc-grid-2">' +
+        '<div class="mc-field"><label for="tf-amount">Amount</label><input id="tf-amount" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
+        '<div class="mc-field"><label for="tf-shipping">Shipping</label><input id="tf-shipping" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
+      '</div>' +
+      '<div class="mc-grid-2">' +
+        '<div class="mc-field"><label for="tf-fees">Fees / tax</label><input id="tf-fees" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
+        '<div class="mc-field"><label for="tf-tradeval">Trade value</label><input id="tf-tradeval" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
+      '</div>' +
+      '<div class="mc-grid-2">' +
+        '<div class="mc-field"><label for="tf-counterparty">Counterparty / seller</label><input id="tf-counterparty"></div>' +
+        '<div class="mc-field"><label for="tf-payment">Payment method</label><select id="tf-payment"><option value=""></option>' +
+          PAYMENTS.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('') +
+        '</select></div>' +
+      '</div>' +
+      '<div class="mc-field"><label for="tf-notes">Notes</label><textarea id="tf-notes"></textarea></div>' +
+    '</div>';
+
+    // Trade Out mode fields
+    html += '<div id="tf-trade" hidden>' +
+      '<div class="mc-field"><label for="tf-out-pen">Outgoing pen</label><select id="tf-out-pen"><option value="">— choose pen —</option>' + penOpts + '</select></div>' +
+      '<div class="mc-field"><label for="tf-in-maker">Incoming maker</label><input id="tf-in-maker" list="dl-makers" autocomplete="off"></div>' +
+      '<div class="mc-field"><label for="tf-in-model">Incoming model</label><input id="tf-in-model" list="dl-models" autocomplete="off"></div>' +
+      '<div class="mc-field"><label for="tf-in-variant">Incoming variant / finish</label><input id="tf-in-variant"></div>' +
+      '<div class="mc-field"><label for="tf-tradeval2">Agreed trade value (optional)</label><input id="tf-tradeval2" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
+      '<div class="mc-grid-2">' +
+        '<div class="mc-field"><label for="tf-cash-dir">Cash</label><select id="tf-cash-dir">' +
+          '<option value="paid">I paid</option><option value="received">I received</option>' +
+        '</select></div>' +
+        '<div class="mc-field"><label for="tf-cash-amt">Cash difference</label><input id="tf-cash-amt" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
+      '</div>' +
+      '<div class="mc-field"><label for="tf-trade-date">Date</label><input id="tf-trade-date" type="date" value="' + t + '"></div>' +
+      '<div class="mc-field"><label for="tf-trade-notes">Notes</label><textarea id="tf-trade-notes"></textarea></div>' +
+    '</div>';
+
+    html += '<button type="submit" class="mc-btn mc-btn-primary mc-btn-block">Save transaction</button>';
+    html += datalistsHtml() + '</form>';
+    return html;
+  }
+
+  function bindTxnForm() {
+    var form = $('#mc-txn-form');
+    var typeSel = $('#tf-type');
+    var std = $('#tf-standard');
+    var trade = $('#tf-trade');
+
+    function syncMode() {
+      var isTrade = typeSel.value === 'Trade Out';
+      std.hidden = isTrade;
+      trade.hidden = !isTrade;
+    }
+    typeSel.addEventListener('change', syncMode);
+    syncMode();
+
+    // Incoming model datalist follows incoming maker.
+    var inMaker = $('#tf-in-maker'), inModel = $('#tf-in-model'), dlModels = $('#dl-models');
+    function refreshModels() {
+      var list = modelsForMaker(inMaker.value);
+      dlModels.innerHTML = list.map(function (m) { return '<option value="' + esc(m) + '">'; }).join('');
+    }
+    if (inMaker) { inMaker.addEventListener('input', refreshModels); inMaker.addEventListener('change', refreshModels); }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      var type = typeSel.value;
+      var api = dataApi();
+
+      if (type === 'Trade Out') {
+        var outId = $('#tf-out-pen').value;
+        var inMakerV = $('#tf-in-maker').value.trim();
+        var inModelV = $('#tf-in-model').value.trim();
+        if (!outId) { toast('Choose the outgoing pen.', true); return; }
+        if (!inMakerV || !inModelV) { toast('Incoming maker and model are required.', true); return; }
+        var outPen = findPen(outId);
+        var agreed = parseNum($('#tf-tradeval2').value);
+        var cashDir = $('#tf-cash-dir').value;
+        var cashAmt = parseNum($('#tf-cash-amt').value) || 0;
+        var d = $('#tf-trade-date').value || todayStr();
+        var notes = $('#tf-trade-notes').value.trim();
+        var estimated = false;
+        var tradeValue = agreed;
+        if (tradeValue === null) {
+          tradeValue = outPen ? outPen.landedCost : 0;
+          estimated = true;
+          notes = (notes ? notes + ' ' : '') + 'Trade value estimated from landed cost';
+        }
+
+        var newPenId = M.nextId('P-', state.data.pens.map(function (p) { return p.id; }), 3);
+        var tradeId = M.nextId('TR-', state.data.txns.map(function (t) { return t.tradeId; }).filter(Boolean), 3);
+        var match = matchCatalog(inMakerV, inModelV);
+        var inPen = {
+          id: newPenId, maker: inMakerV, model: inModelV,
+          variant: $('#tf-in-variant').value.trim(), material: '',
+          mechanism: '', catalogId: match ? match.catalogId : '',
+          officialPhoto: match ? match.officialPhoto : '',
+          photoIds: [], photoLink: '', estValue: null, valueDate: '', condition: '', storage: '', notes: ''
+        };
+        var outTxnId = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }), 4);
+        var inTxnId = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }).concat([outTxnId]), 4);
+
+        saveAction(btn, function () {
+          return api.addPen(inPen).then(function () {
+            // Trade Out: amount = cash received (if I received), tradeValue = agreed
+            return api.addTxn({
+              id: outTxnId,
+              date: d,
+              penId: outId,
+              type: 'Trade Out',
+              counterparty: '',
+              amount: cashDir === 'received' ? cashAmt : 0,
+              shipping: '',
+              fees: '',
+              tradeValue: tradeValue,
+              payment: '',
+              tradeId: tradeId,
+              notes: notes
+            });
+          }).then(function () {
+            // Trade In: amount = cash paid (if I paid), tradeValue = agreed
+            return api.addTxn({
+              id: inTxnId,
+              date: d,
+              penId: newPenId,
+              type: 'Trade In',
+              counterparty: '',
+              amount: cashDir === 'paid' ? cashAmt : 0,
+              shipping: '',
+              fees: '',
+              tradeValue: tradeValue,
+              payment: '',
+              tradeId: tradeId,
+              notes: notes
+            });
+          }).then(function () {
+            state.addTab = 'txn';
+            location.hash = '#pen/' + encodeURIComponent(newPenId);
+            return reloadData();
+          });
+        }).catch(function () {});
+        return;
+      }
+
+      // Standard mode
+      var penId = $('#tf-pen').value;
+      if (!penId) { toast('Choose a pen.', true); return; }
+      var txnId = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }), 4);
+      var txn = {
+        id: txnId,
+        date: $('#tf-date').value || todayStr(),
+        penId: penId,
+        type: type,
+        counterparty: $('#tf-counterparty').value.trim(),
+        amount: parseNum($('#tf-amount').value) === null ? '' : parseNum($('#tf-amount').value),
+        shipping: parseNum($('#tf-shipping').value) === null ? '' : parseNum($('#tf-shipping').value),
+        fees: parseNum($('#tf-fees').value) === null ? '' : parseNum($('#tf-fees').value),
+        tradeValue: parseNum($('#tf-tradeval').value) === null ? '' : parseNum($('#tf-tradeval').value),
+        payment: $('#tf-payment').value,
+        tradeId: '',
+        notes: $('#tf-notes').value.trim()
+      };
+      saveAction(btn, function () {
+        return api.addTxn(txn).then(function () {
+          state.addTab = 'txn';
+          return reloadData();
+        });
+      }).catch(function () {});
+    });
+
+    // A nudge: hide trade value except for trade types? Keep visible; harmless.
+  }
+
+  /* ---- edit transaction modal ---- */
+
+  function openTxnModal(txnId) {
+    var t = null;
+    for (var i = 0; i < state.data.txns.length; i++) {
+      var x = state.data.txns[i];
+      if (x.id === txnId) { t = x; break; }
+    }
+    if (!t) return;
+    var pens = state.model.pens;
+    var penOpts = pens.map(function (p) {
+      return '<option value="' + esc(p.id) + '"' + (p.id === t.penId ? ' selected' : '') + '>' + esc(p.id + ' · ' + penTitle(p)) + '</option>';
+    }).join('');
+    var fields =
+      '<div class="mc-field"><label for="et-pen">Pen</label><select id="et-pen">' + penOpts + '</select></div>' +
+      '<div class="mc-field"><label for="et-type">Type</label><select id="et-type">' +
+        TYPES.map(function (ty) { return '<option value="' + esc(ty) + '"' + (ty === t.type ? ' selected' : '') + '>' + esc(ty) + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="mc-field"><label for="et-date">Date</label><input id="et-date" type="date" value="' + esc(t.date || '') + '"></div>' +
+      '<div class="mc-grid-2">' +
+        '<div class="mc-field"><label for="et-amount">Amount</label><input id="et-amount" type="number" inputmode="decimal" step="0.01" value="' + (t.amount === null || t.amount === undefined ? '' : esc(t.amount)) + '"></div>' +
+        '<div class="mc-field"><label for="et-shipping">Shipping</label><input id="et-shipping" type="number" inputmode="decimal" step="0.01" value="' + (t.shipping === null || t.shipping === undefined ? '' : esc(t.shipping)) + '"></div>' +
+      '</div>' +
+      '<div class="mc-grid-2">' +
+        '<div class="mc-field"><label for="et-fees">Fees / tax</label><input id="et-fees" type="number" inputmode="decimal" step="0.01" value="' + (t.fees === null || t.fees === undefined ? '' : esc(t.fees)) + '"></div>' +
+        '<div class="mc-field"><label for="et-tradeval">Trade value</label><input id="et-tradeval" type="number" inputmode="decimal" step="0.01" value="' + (t.tradeValue === null || t.tradeValue === undefined ? '' : esc(t.tradeValue)) + '"></div>' +
+      '</div>' +
+      '<div class="mc-field"><label for="et-counterparty">Counterparty / seller</label><input id="et-counterparty" value="' + esc(t.counterparty || '') + '"></div>' +
+      '<div class="mc-field"><label for="et-payment">Payment method</label><select id="et-payment"><option value=""></option>' +
+        PAYMENTS.map(function (x) { return '<option value="' + esc(x) + '"' + (x === t.payment ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="mc-field"><label for="et-notes">Notes</label><textarea id="et-notes">' + esc(t.notes || '') + '</textarea></div>' +
+      '<button type="button" class="mc-btn mc-btn-danger mc-btn-block" id="et-delete">Delete transaction</button>';
+
+    promptModal('Edit transaction', fields, 'Save', function (form) {
+      var updates = {
+        penId: form.querySelector('#et-pen').value,
+        type: form.querySelector('#et-type').value,
+        date: form.querySelector('#et-date').value,
+        amount: parseNum(form.querySelector('#et-amount').value) === null ? '' : parseNum(form.querySelector('#et-amount').value),
+        shipping: parseNum(form.querySelector('#et-shipping').value) === null ? '' : parseNum(form.querySelector('#et-shipping').value),
+        fees: parseNum(form.querySelector('#et-fees').value) === null ? '' : parseNum(form.querySelector('#et-fees').value),
+        tradeValue: parseNum(form.querySelector('#et-tradeval').value) === null ? '' : parseNum(form.querySelector('#et-tradeval').value),
+        counterparty: form.querySelector('#et-counterparty').value.trim(),
+        payment: form.querySelector('#et-payment').value,
+        notes: form.querySelector('#et-notes').value.trim()
+      };
+      return saveAction(form.querySelector('button[type="submit"]'), function () {
+        return dataApi().updateTxn(t.id, updates).then(function () { return reloadData(); });
+      }).then(function () { return true; }).catch(function () { return false; });
+    });
+
+    var del = modalEl.querySelector('#et-delete');
+    if (del) del.addEventListener('click', function () {
+      closeModal(null);
+      confirmModal('Delete transaction?', 'This removes ' + t.id + ' (' + t.type + ').', 'Delete', function () {
+        if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
+        dataApi().deleteTxn(t.id).then(function () { toast('Saved'); return reloadData(); })
+          .catch(function (err) { toast(err && err.message ? err.message : 'Delete failed.', true); });
+      }, true);
+    });
+  }
+
+  /* ================================================================== usage view */
+
+  function renderUsage() {
+    var m = state.model;
+    var owned = m.pens.filter(function (p) { return p.status === 'Owned'; });
+    var t = m.today;
+
+    var html = '<div class="mc-section">' +
+      '<div class="mc-section-head"><h2>Today</h2></div>' +
+      '<p class="mc-muted" style="margin:0 0 8px;">Tap a pen to log today\'s use. Tap again to undo.</p>';
+
+    if (!owned.length) {
+      html += '<div class="mc-empty">No owned pens to log.</div>';
+    } else {
+      html += '<div class="mc-usage-list">';
+      owned.sort(function (a, b) { return (a.maker + ' ' + a.model).toLowerCase().localeCompare((b.maker + ' ' + b.model).toLowerCase()); });
+      owned.forEach(function (p) {
+        var used = isUsedToday(p.id);
+        html += '<div class="mc-usage-row' + (used ? ' is-logged' : '') + '">' +
+          '<span class="mc-usage-name">' + esc(penTitle(p)) +
+            '<small>' + esc(p.id) + (p.rotation === 'Rotate' ? ' · Rotate' : '') + '</small>' +
+          '</span>' +
+          '<div class="mc-usage-actions">' +
+            '<button type="button" class="mc-toggle" data-toggle-use="' + esc(p.id) + '" aria-pressed="' + used + '">' +
+              (used ? 'Logged ✓' : 'Used today') +
+            '</button>' +
+            (used ? '<button type="button" class="mc-note-btn" data-add-note="' + esc(p.id) + '">Add note</button>' : '') +
+          '</div>' +
+        '</div>';
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+
+    // period pills
+    html += '<div class="mc-section">' +
+      '<div class="mc-section-head"><h2>Most used</h2>' +
+        '<div class="mc-pills" role="group" aria-label="Period">' +
+          [['30', '30 days'], ['90', '90 days'], ['all', 'All time']].map(function (o) {
+            return '<button type="button" class="mc-pill" data-period="' + o[0] + '" aria-pressed="' + (state.filters.usagePeriod === o[0]) + '">' + o[1] + '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+
+    var stats = m.usageStats(state.filters.usagePeriod === 'all' ? 'all' : state.filters.usagePeriod + 'd');
+    if (!stats.mostUsed.length) {
+      html += '<div class="mc-empty">No uses logged in this period.</div>';
+    } else {
+      html += '<div class="mc-list">' + stats.mostUsed.slice(0, 8).map(function (r) {
+        return '<button type="button" class="mc-list-row is-button" data-pen-link="' + esc(r.id) + '">' +
+          '<div class="mc-list-main"><span class="mc-list-title">' + esc(penTitle(r)) + '</span>' +
+          '<span class="mc-list-sub">' + esc(r.id) + (r.lastUsed ? ' · last ' + esc(r.lastUsed) : '') + '</span></div>' +
+          '<div class="mc-list-amt">' + r.uses + '</div>' +
+        '</button>';
+      }).join('') + '</div>';
+    }
+    html += '</div>';
+
+    // least used
+    html += '<div class="mc-section">' +
+      '<div class="mc-section-head"><h2>Least used</h2></div>';
+    if (!stats.leastUsed.length) {
+      html += '<div class="mc-empty">No owned pens.</div>';
+    } else {
+      html += '<div class="mc-list">' + stats.leastUsed.slice(0, 8).map(function (r) {
+        return '<button type="button" class="mc-list-row is-button" data-pen-link="' + esc(r.id) + '">' +
+          '<div class="mc-list-main"><span class="mc-list-title">' + esc(penTitle(r)) + '</span>' +
+          '<span class="mc-list-sub">' + esc(r.id) + '</span></div>' +
+          '<div class="mc-list-amt">' + r.uses + '</div>' +
+        '</button>';
+      }).join('') + '</div>';
+    }
+    html += '</div>';
+
+    // rotation
+    html += '<div class="mc-section">' +
+      '<div class="mc-section-head"><h2>Rotation</h2></div>';
+    if (!m.rotation.length) {
+      html += '<div class="mc-empty">No owned pens.</div>';
+    } else {
+      html += '<div class="mc-list">' + m.rotation.map(function (p) {
+        var sub = p.lastUsed
+          ? (p.daysSinceUsed === 0 ? 'Used today' : p.daysSinceUsed + ' day' + (p.daysSinceUsed === 1 ? '' : 's') + ' ago')
+          : 'Never logged';
+        var highlight = p.rotation === 'Rotate' ? ' <span class="mc-badge mc-badge-rotate">Rotate</span>' : '';
+        return '<button type="button" class="mc-list-row is-button" data-pen-link="' + esc(p.id) + '">' +
+          '<div class="mc-list-main"><span class="mc-list-title">' + esc(penTitle(p)) + highlight + '</span>' +
+          '<span class="mc-list-sub">' + esc(sub) + '</span></div>' +
+          '<div class="mc-list-amt">' + esc(p.id) + '</div>' +
+        '</button>';
+      }).join('') + '</div>';
+    }
+    html += '</div>';
+
+    // recent history
+    var recent = state.data ? state.data.usage.slice().sort(function (a, b) {
+      return (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || '');
+    }).slice(0, 40) : [];
+    html += '<div class="mc-section">' +
+      '<div class="mc-section-head"><h2>Recent usage</h2></div>' +
+      (recent.length ? '<div class="mc-list">' + recent.map(usageRowHtml).join('') + '</div>' : '<div class="mc-empty">No usage yet.</div>') +
+    '</div>';
+
+    appEl.innerHTML = html;
+
+    $all('[data-toggle-use]', appEl).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = findPen(b.getAttribute('data-toggle-use'));
+        if (p) toggleUsedToday(p, b);
+      });
+    });
+    $all('[data-add-note]', appEl).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var pid = b.getAttribute('data-add-note');
+        var u = findTodayUsage(pid);
+        if (!u) return;
+        promptModal('Add note',
+          '<div class="mc-field"><label for="un-refill">Refill</label><input id="un-refill" value="' + esc(u.refill || '') + '"></div>' +
+          '<div class="mc-field"><label for="un-note">Note</label><textarea id="un-note">' + esc(u.note || '') + '</textarea></div>',
+          'Save', function (form) {
+            var refill = form.querySelector('#un-refill').value.trim();
+            var note = form.querySelector('#un-note').value.trim();
+            // Update: store has no updateUsage, so delete + re-add preserving id/date.
+            var api = dataApi();
+            return saveAction(form.querySelector('button[type="submit"]'), function () {
+              return api.deleteUsage(u.id).then(function () {
+                return api.addUsage({ id: u.id, date: u.date, penId: u.penId, refill: refill, note: note });
+              }).then(function () { return reloadData(); });
+            }).then(function () { return true; }).catch(function () { return false; });
+          });
+      });
+    });
+    $all('[data-period]', appEl).forEach(function (b) {
+      b.addEventListener('click', function () { state.filters.usagePeriod = b.getAttribute('data-period'); renderUsage(); });
+    });
+    bindPenLinks();
+    bindUsageDelete();
+  }
+
+  function bindPenLinks() {
+    $all('[data-pen-link]', appEl).forEach(function (el) {
+      el.addEventListener('click', function () {
+        location.hash = '#pen/' + encodeURIComponent(el.getAttribute('data-pen-link'));
+      });
+    });
+  }
+
+  /* ================================================================== log view */
+
+  function renderLog() {
+    var m = state.model;
+    var f = state.filters;
+    var types = uniqueSorted(m.txns.map(function (t) { return t.type; }).filter(Boolean));
+    var pens = m.pens;
+
+    var list = m.txns.slice().filter(function (t) {
+      if (f.logType && t.type !== f.logType) return false;
+      if (f.logPen && t.penId !== f.logPen) return false;
+      return true;
+    }).sort(function (a, b) {
+      return (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || '');
+    });
+
+    var out = 0, inn = 0;
+    list.forEach(function (t) {
+      if (t.cashFlow > 0) inn += t.cashFlow;
+      else if (t.cashFlow < 0) out += -t.cashFlow;
+    });
+
+    var html = '<div class="mc-totals">' +
+      statTile('Cash out', money(out), '') +
+      statTile('Cash in', money(inn), '') +
+    '</div>';
+
+    html += '<div class="mc-txn-filters">' +
+      '<select id="lf-type" aria-label="Filter by type"><option value="">All types</option>' +
+        types.map(function (ty) { return '<option value="' + esc(ty) + '"' + (f.logType === ty ? ' selected' : '') + '>' + esc(ty) + '</option>'; }).join('') +
+      '</select>' +
+      '<select id="lf-pen" aria-label="Filter by pen"><option value="">All pens</option>' +
+        pens.map(function (p) { return '<option value="' + esc(p.id) + '"' + (f.logPen === p.id ? ' selected' : '') + '>' + esc(p.id + ' · ' + penTitle(p)) + '</option>'; }).join('') +
+      '</select>' +
+    '</div>';
+
+    html += '<div class="mc-row-actions" style="margin-bottom:12px;">' +
+      '<button type="button" class="mc-btn mc-btn-primary" id="lg-add">Add transaction</button>' +
+    '</div>';
+
+    if (!list.length) {
+      html += '<div class="mc-empty">No transactions match these filters.</div>';
+    } else {
+      html += '<div class="mc-list">';
+      list.forEach(function (t) {
+        var p = t.penId ? findPen(t.penId) : null;
+        var penLabel = p ? penTitle(p) : (t.penId || '');
+        var amt = t.cashFlow;
+        var amtCls = amt > 0 ? 'mc-pos' : amt < 0 ? 'mc-neg' : '';
+        html += '<button type="button" class="mc-list-row is-button" data-txn-id="' + esc(t.id) + '">' +
+          '<div class="mc-list-main">' +
+            '<span class="mc-list-title">' + esc(t.type) + (penLabel ? ' · ' + esc(penLabel) : '') + '</span>' +
+            '<span class="mc-list-sub">' + esc(t.date || '—') + ' · ' + esc(t.id) + (t.counterparty ? ' · ' + esc(t.counterparty) : '') + '</span>' +
+          '</div>' +
+          '<div class="mc-list-amt ' + amtCls + '">' + esc(amt === 0 ? '' : (amt > 0 ? '+' : '') + money(amt)) + '</div>' +
+        '</button>';
+      });
+      html += '</div>';
+    }
+
+    appEl.innerHTML = html;
+
+    $('#lf-type').addEventListener('change', function () { state.filters.logType = this.value; renderLog(); });
+    $('#lf-pen').addEventListener('change', function () { state.filters.logPen = this.value; renderLog(); });
+    bindTxnRowClicks();
+    $('#lg-add').addEventListener('click', function () {
+      state.addTab = 'txn';
+      location.hash = '#add';
+    });
+  }
+
+  /* ================================================================== wishlist */
+
+  function renderWishlist() {
+    var items = (state.data.wishlist || []).slice().sort(function (a, b) {
+      var pa = PRIORITIES.indexOf(a.priority), pb = PRIORITIES.indexOf(b.priority);
+      if (pa < 0) pa = 99; if (pb < 0) pb = 99;
+      return pa - pb;
+    });
+
+    var html = '<div class="mc-section">' +
+      '<div class="mc-section-head"><h2>Wishlist</h2></div>';
+
+    if (!items.length) {
+      html += '<div class="mc-empty">No wishlist items yet.</div>';
+    } else {
+      items.forEach(function (w) {
+        var bought = !!w.bought;
+        html += '<div class="mc-wish' + (bought ? ' is-bought' : '') + '">' +
+          '<div class="mc-wish-head">' +
+            '<span class="mc-wish-title">' + esc(w.maker || '—') + ' ' + esc(w.model || '') + (w.variant ? ' · ' + esc(w.variant) : '') + '</span>' +
+            (w.priority ? '<span class="mc-badge">' + esc(w.priority) + '</span>' : '') +
+          '</div>' +
+          '<div class="mc-wish-sub">' +
+            (w.targetPrice !== null && w.targetPrice !== undefined ? 'Target ' + esc(money(w.targetPrice)) : 'No target price') +
+            (bought ? ' · Bought' : '') +
+          '</div>' +
+          (w.notes ? '<div class="mc-wish-sub">' + esc(w.notes) + '</div>' : '') +
+          (safeLink(w.link) ? '<div><a href="' + esc(safeLink(w.link)) + '" target="_blank" rel="noopener noreferrer">' + esc(w.link) + '</a></div>' : '') +
+          '<div class="mc-wish-actions">' +
+            (bought ? '' : '<button type="button" class="mc-btn mc-btn-sm" data-wish-bought="' + esc(w.id) + '">Bought</button>') +
+            '<button type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-wish-del="' + esc(w.id) + '">Delete</button>' +
+          '</div>' +
+        '</div>';
+      });
+    }
+    html += '</div>';
+
+    // add form
+    html += '<div class="mc-card">' +
+      '<h2>Add to wishlist</h2>' +
+      '<form class="mc-form" id="wish-form">' +
+        '<div class="mc-grid-2">' +
+          '<div class="mc-field"><label for="wf-maker">Maker</label><input id="wf-maker" list="dl-makers" autocomplete="off" required></div>' +
+          '<div class="mc-field"><label for="wf-model">Model</label><input id="wf-model" list="dl-models" autocomplete="off" required></div>' +
+        '</div>' +
+        '<div class="mc-field"><label for="wf-variant">Variant / finish</label><input id="wf-variant"></div>' +
+        '<div class="mc-grid-2">' +
+          '<div class="mc-field"><label for="wf-price">Target price</label><input id="wf-price" type="number" inputmode="decimal" step="0.01"></div>' +
+          '<div class="mc-field"><label for="wf-priority">Priority</label><select id="wf-priority"><option value=""></option>' +
+            PRIORITIES.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('') +
+          '</select></div>' +
+        '</div>' +
+        '<div class="mc-field"><label for="wf-link">Link</label><input id="wf-link" type="url" inputmode="url"></div>' +
+        '<div class="mc-field"><label for="wf-notes">Notes</label><textarea id="wf-notes"></textarea></div>' +
+        '<button type="submit" class="mc-btn mc-btn-primary mc-btn-block">Add wishlist item</button>' +
+        datalistsHtml() +
+      '</form>' +
+    '</div>';
+
+    appEl.innerHTML = html;
+
+    $('#wish-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var form = this;
+      var btn = form.querySelector('button[type="submit"]');
+      var maker = form.querySelector('#wf-maker').value.trim();
+      var model = form.querySelector('#wf-model').value.trim();
+      if (!maker || !model) { toast('Maker and model are required.', true); return; }
+      var id = M.nextId('W-', (state.data.wishlist || []).map(function (w) { return w.id; }), 3);
+      var item = {
+        id: id,
+        maker: maker, model: model,
+        variant: form.querySelector('#wf-variant').value.trim(),
+        targetPrice: parseNum(form.querySelector('#wf-price').value) === null ? '' : parseNum(form.querySelector('#wf-price').value),
+        priority: form.querySelector('#wf-priority').value,
+        link: form.querySelector('#wf-link').value.trim(),
+        notes: form.querySelector('#wf-notes').value.trim(),
+        bought: ''
+      };
+      saveAction(btn, function () {
+        return dataApi().addWish(item).then(function () { return reloadData(); });
+      }).then(function () { form.reset(); }).catch(function () {});
+    });
+
+    $all('[data-wish-bought]', appEl).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-wish-bought');
+        var w = (state.data.wishlist || []).filter(function (x) { return x.id === id; })[0];
+        if (!w) return;
+        convertWishToPen(w, b);
+      });
+    });
+    $all('[data-wish-del]', appEl).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-wish-del');
+        confirmModal('Delete wishlist item?', 'This removes it from your wishlist.', 'Delete', function () {
+          if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
+          dataApi().deleteWish(id).then(function () { toast('Saved'); return reloadData(); })
+            .catch(function (err) { toast(err && err.message ? err.message : 'Delete failed.', true); });
+        }, true);
+      });
+    });
+  }
+
+  function convertWishToPen(w, btn) {
+    var newId = M.nextId('P-', state.data.pens.map(function (p) { return p.id; }), 3);
+    var txnId = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }), 4);
+    var match = matchCatalog(w.maker, w.model);
+    var price = w.targetPrice === null || w.targetPrice === undefined ? '' : w.targetPrice;
+    var api = dataApi();
+    saveAction(btn, function () {
+      return api.addPen({
+        id: newId, maker: w.maker, model: w.model, variant: w.variant || '',
+        material: '', mechanism: '', catalogId: match ? match.catalogId : '',
+        officialPhoto: match ? match.officialPhoto : '',
+        photoIds: [], photoLink: '', estValue: null, valueDate: '',
+        condition: '', storage: '', notes: w.notes || ''
+      }).then(function () {
+        return api.addTxn({
+          id: txnId, date: todayStr(), penId: newId, type: 'Buy',
+          counterparty: '', amount: price, shipping: '', fees: '', tradeValue: '',
+          payment: '', tradeId: '', notes: 'From wishlist ' + w.id
+        });
+      }).then(function () {
+        return api.updateWish(w.id, { bought: 'Yes' });
+      }).then(function () {
+        location.hash = '#pen/' + encodeURIComponent(newId);
+        return reloadData();
+      });
+    }).catch(function () {});
+  }
+
+  /* ================================================================== settings */
+
+  function renderSettings() {
+    var s = state.data.settings || {};
+    var rot = Number(s.rotationDays) || 30;
+    var monthly = String(s.monthlySnapshot || 'Off').toLowerCase() === 'on';
+    var links = state.demo ? { sheetUrl: '', folderUrl: '' } : window.MPStore.links();
+
+    var html = '<div class="mc-card">' +
+      '<h2>Settings</h2>' +
+      '<div class="mc-form">' +
+        '<div class="mc-field"><label for="st-rot">Rotation days</label>' +
+          '<div class="mc-inline-edit"><input id="st-rot" type="number" min="1" step="1" value="' + esc(rot) + '">' +
+          '<button type="button" class="mc-btn mc-btn-sm" id="st-rot-save">Save</button></div>' +
+          '<span class="mc-muted">Pens not used in this many days are flagged to rotate.</span>' +
+        '</div>' +
+        '<div class="mc-field"><label for="st-monthly">Monthly snapshot</label>' +
+          '<select id="st-monthly"><option value="Off"' + (!monthly ? ' selected' : '') + '>Off</option><option value="On"' + (monthly ? ' selected' : '') + '>On</option></select>' +
+          '<span class="mc-muted">Saves a value snapshot automatically once a month.</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+    html += '<div class="mc-card">' +
+      '<h2>Data</h2>' +
+      '<div class="mc-row-actions">' +
+        '<button type="button" class="mc-btn" id="st-export">Export pens CSV</button>' +
+      '</div>' +
+      (links.sheetUrl ? '<div class="mc-links"><a class="mc-btn mc-btn-sm" href="' + esc(links.sheetUrl) + '" target="_blank" rel="noopener">Open Google Sheet</a>' : '') +
+      (links.folderUrl ? '<a class="mc-btn mc-btn-sm" href="' + esc(links.folderUrl) + '" target="_blank" rel="noopener">Open photos folder</a></div>' : '') +
+    '</div>';
+
+    if (!state.demo) {
+      html += '<div class="mc-card">' +
+        '<h2>Account</h2>' +
+        '<div class="mc-row-actions">' +
+          '<button type="button" class="mc-btn" id="st-signout">Sign out</button>' +
+          '<button type="button" class="mc-btn mc-btn-danger" id="st-forget">Forget this device</button>' +
+        '</div>' +
+        '<p class="mc-muted" style="margin-top:10px;">Forget this device removes the saved spreadsheet and folder IDs from this browser. Your files stay in Drive.</p>' +
+      '</div>';
+    }
+
+    appEl.innerHTML = html;
+
+    $('#st-rot-save').addEventListener('click', function () {
+      var v = parseNum($('#st-rot').value);
+      if (v === null || v < 1) { toast('Enter a number of days.', true); return; }
+      saveAction(this, function () {
+        return dataApi().setSetting('Rotation days', Math.round(v))
+          .then(function () { state.data.settings.rotationDays = Math.round(v); return reloadData(); });
+      }).catch(function () {});
+    });
+
+    $('#st-monthly').addEventListener('change', function () {
+      var val = this.value;
+      var sel = this;
+      saveAction(null, function () {
+        return dataApi().setSetting('Monthly snapshot', val)
+          .then(function () { state.data.settings.monthlySnapshot = val; return reloadData(); });
+      }).then(function () {
+        if (val === 'On') maybeMonthlySnapshot();
+      }).catch(function () { sel.value = val === 'On' ? 'Off' : 'On'; });
+    });
+
+    $('#st-export').addEventListener('click', exportPensCsv);
+
+    if (!state.demo) {
+      $('#st-signout').addEventListener('click', function () { doAccountAction(this); });
+      $('#st-forget').addEventListener('click', function () {
+        confirmModal('Forget this device?', 'You can find the collection again by signing in and choosing "Find an existing collection".', 'Forget', function () {
+          window.MPStore.forgetIds();
+          state.signedIn = false;
+          state.data = null;
+          state.model = null;
+          updateAccountButton();
+          navEl.hidden = true;
+          toast('Saved');
+          location.hash = '#dashboard';
+          setTimeout(function () { renderSignedOut(false); }, 50);
+        }, true);
+      });
+    }
+  }
+
+  function exportPensCsv() {
+    var m = state.model;
+    var rows = [
+      ['Pen ID', 'Maker', 'Model', 'Variant/Material', 'Material', 'Mechanism', 'Status', 'Acquired', 'Landed Cost', 'Est. Current Value', 'Realized P/L', 'Days Used', 'Last Used', 'Cost per Use', 'Rotation', 'Notes']
+    ];
+    m.pens.forEach(function (p) {
+      rows.push([
+        p.id, p.maker, p.model, p.variant || '', p.material || '', p.mechanism || '',
+        p.status, p.acquired || '', p.landedCost, p.estValue === null ? '' : p.estValue,
+        p.realized === null ? '' : p.realized, p.daysUsed, p.lastUsed || '',
+        p.costPerUse === null ? '' : p.costPerUse, p.rotation || '', p.notes || ''
+      ]);
+    });
+    var csv = rows.map(function (r) {
+      return r.map(function (v) {
+        var s = v === null || v === undefined ? '' : String(v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(',');
+    }).join('\r\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'my-collection-pens-' + todayStr() + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast('Exported');
+  }
+
+  /* ================================================================== misc bindings */
+
+  function bindClick(sel, fn) {
+    var el = $(sel, appEl);
+    if (el) el.addEventListener('click', fn);
+  }
+
+  function bindGoto() {
+    $all('[data-goto]', appEl).forEach(function (b) {
+      if (b.tagName === 'A') return;
+      b.addEventListener('click', function () { location.hash = '#' + b.getAttribute('data-goto'); });
+    });
+  }
+
+  function bindBack() {
+    var b = $('[data-back]', appEl);
+    if (!b) return;
+    b.addEventListener('click', function () {
+      if (history.length > 1) history.back();
+      else location.hash = '#pens';
+    });
+  }
+
+  /* ================================================================== boot */
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
