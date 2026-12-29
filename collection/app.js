@@ -2222,7 +2222,7 @@
     if (!qaScriptPromise) {
       qaScriptPromise = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/collection/quick-suggestions.js?v=20261229a';
+        script.src = '/collection/quick-suggestions.js?v=20261229c';
         script.onload = resolve;
         script.onerror = function () { script.remove(); reject(new Error('Could not load suggestions.')); };
         document.head.appendChild(script);
@@ -2956,8 +2956,9 @@
     function outside(e) {
       if (!form.isConnected) { cleanup(); return; }
       Object.keys(controls).forEach(function (id) {
-        var wrap = el(id).closest('.mc-ac');
-        if (!wrap.contains(e.target)) controls[id].close();
+        var field = el(id);
+        var wrap = field && field.closest('.mc-ac');
+        if (wrap && !wrap.contains(e.target)) controls[id].close();
       });
     }
     function cleanup() { document.removeEventListener('pointerdown', outside, true); }
@@ -3193,11 +3194,13 @@
       var date = '';
       var approx = false;
       var nextPrecision = '';
+      if (!wishMode && !nextBoughtPrecision && el('date') && el('date').dataset.stitchPrecision) nextBoughtPrecision = el('date').dataset.stitchPrecision;
       if (!wishMode && nextBoughtPrecision === 'longago') {
         date = '';
         nextPrecision = 'longago';
       } else if (!wishMode && nextBoughtPrecision === 'year') {
-        date = String(new Date().getFullYear()) + '-01-01';
+        var yEntered = /^(\d{4})/.exec(el('date').value.trim());
+        date = (yEntered ? yEntered[1] : String(new Date().getFullYear())) + '-01-01';
         nextPrecision = 'year';
       } else if (!wishMode && !monthMode) {
         var enteredDate = parsedDate();
@@ -3206,6 +3209,7 @@
           return;
         }
         if (enteredDate.ok) { date = enteredDate.date; approx = !!enteredDate.approx; if (approx) nextPrecision = 'month'; }
+        if (enteredDate.ok && nextBoughtPrecision === 'month') nextPrecision = 'month';
       }
       if (!wishMode && monthMode) {
         var mm = el('month').value, yy = el('year').value;

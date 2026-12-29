@@ -18,7 +18,10 @@
   }
 
   function money(ctx, n) {
-    if (ctx && typeof ctx.money === 'function') return ctx.money(n);
+    if (ctx && typeof ctx.money === 'function') {
+      var formatted = String(ctx.money(n));
+      return formatted.replace(/([.,]00)(?![0-9])/, '');
+    }
     if (n == null || isNaN(n)) return '';
     return '$' + Math.round(Number(n));
   }
@@ -146,6 +149,10 @@
       }
       if (!hasAcq) return '';
       if (lc == null) return '';
+    }
+    if (zero) {
+      var gift = (pen.txns || []).some(function (t) { return t && t.type === 'Gift Received'; });
+      if (gift) return 'Gift';
     }
     return money(ctx, lc);
   }
@@ -788,6 +795,30 @@
     var mechanism = s(pen.mechanism) || pickExtra(e, ['Mechanism']);
     var clip = pickExtra(e, ['Clip']);
 
+    // Edit drawer: prefill from stored values only (never derived text or landed cost).
+    var rawTxns = (ctx.state && ctx.state.data && Array.isArray(ctx.state.data.txns)) ? ctx.state.data.txns : (pen.txns || []);
+    var editBuy = null;
+    for (var bi = 0; bi < rawTxns.length; bi++) {
+      var bt = rawTxns[bi];
+      if (bt && String(bt.penId) === String(pen.id) && bt.type === 'Buy') { editBuy = bt; break; }
+    }
+    var editPrice = editBuy && editBuy.amount != null ? String(editBuy.amount) : '';
+    var editCur = editBuy && editBuy.currency ? String(editBuy.currency).toUpperCase() : '';
+    var editPriceLabel = 'Price' + (editCur && editCur !== 'USD' ? ' (' + editCur + ')' : ' ($)');
+    var editProv = editBuy ? s(editBuy.counterparty) : '';
+    if (!editProv) {
+      var rawPenX = null;
+      var rawPensX = (ctx.state && ctx.state.data && ctx.state.data.pens) || [];
+      for (var pi = 0; pi < rawPensX.length; pi++) { if (rawPensX[pi] && String(rawPensX[pi].id) === String(pen.id)) rawPenX = rawPensX[pi]; }
+      var detX = {};
+      try { if (window.MPNextForm && rawPenX && rawPenX.extraDetails) detX = window.MPNextForm.parseDetails(rawPenX.extraDetails) || {}; } catch (eX) { detX = {}; }
+      editProv = s(detX['Seller'] || detX['Provenance'] || '');
+    }
+    var editMech = s(pen.mechanism);
+    var editWeight = pickExtra(e, ['Weight']);
+    var editDiameter = pickExtra(e, ['Diameter']);
+    var editLength = pickExtra(e, ['Length']);
+
     var specCells = '';
     if (weight) specCells += specCell(ctx, 'Weight', weight, 'spec-weight', true);
     if (diameter) specCells += specCell(ctx, 'Diameter', diameter, 'spec-diameter', true);
@@ -965,9 +996,9 @@
       '<div class="pt-sm border-t border-light-outline-variant/40 flex flex-col gap-sm">' +
         '<span class="font-label text-label-sm text-light-on-surface-variant">More</span>' +
         '<div class="flex items-center gap-md flex-wrap">' +
-          '<button type="button" data-action="duplicate" class="font-label text-label-sm text-light-on-surface-variant underline">Duplicate</button>' +
-          '<button type="button" data-action="delete" class="font-label text-label-sm text-light-on-surface-variant underline">Delete pen</button>' +
-          '<button type="button" data-action="add-photos" class="font-label text-label-sm text-light-on-surface-variant underline">Add photos</button>' +
+          '<button type="button" data-action="duplicate" class="px-md py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">Duplicate</button>' +
+          '<button type="button" data-action="delete" class="px-md py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-error">Delete pen</button>' +
+          '<button type="button" data-action="add-photos" class="px-md py-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">Add photos</button>' +
         '</div>' +
       '</div>';
 
@@ -1093,46 +1124,68 @@
           '</form>' +
         '</dialog>' +
 
-        '<dialog id="edit-drawer" aria-labelledby="edit-drawer-title" class="w-full max-w-md m-auto mb-0 rounded-t-xl bg-light-surface-container-lowest text-light-on-surface p-0 shadow-[0_-8px_32px_rgba(35,25,23,0.16)]">' +
-          '<header class="flex items-center justify-between px-lg py-md border-b border-light-outline-variant/50">' +
-            '<h2 id="edit-drawer-title" class="font-title text-title-md text-light-on-surface">Edit specs &amp; provenance</h2>' +
+        '<dialog id="edit-drawer" aria-labelledby="edit-drawer-title" class="w-full max-w-md m-auto mb-0 max-h-[90dvh] overflow-y-auto rounded-t-xl bg-light-surface-container-lowest text-light-on-surface p-0 shadow-[0_-8px_32px_rgba(35,25,23,0.16)]">' +
+          '<header class="sticky top-0 z-10 flex items-center justify-between px-lg py-md border-b border-light-outline-variant/50 bg-light-surface-container-lowest">' +
+            '<h2 id="edit-drawer-title" class="font-title text-title-md text-light-on-surface">Edit pen</h2>' +
             '<button id="close-edit-btn" type="button" aria-label="Close edit drawer" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high">' +
               '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>' +
             '</button>' +
           '</header>' +
-          '<form id="edit-form" class="p-lg flex flex-col gap-md">' +
+          '<form id="edit-form" class="p-lg flex flex-col gap-md max-h-[calc(90dvh-64px)] overflow-y-auto overscroll-contain">' +
             '<div class="grid grid-cols-2 gap-sm">' +
-              '<label class="flex flex-col gap-xs">' +
-                '<span class="font-label text-label-sm text-light-on-surface-variant">Price ($)</span>' +
-                '<input id="edit-price" type="number" min="0" step="1" value="' + attr(ctx, pen.landedCost != null ? pen.landedCost : '') + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
-              '</label>' +
-              '<label class="flex flex-col gap-xs">' +
-                '<span class="font-label text-label-sm text-light-on-surface-variant">Mechanism</span>' +
-                '<input id="edit-mechanism" type="text" value="' + attr(ctx, mechanism) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
-              '</label>' +
-            '</div>' +
-            '<label class="flex flex-col gap-xs">' +
-              '<span class="font-label text-label-sm text-light-on-surface-variant">Finish</span>' +
-              '<input id="edit-finish" type="text" value="' + attr(ctx, variant) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
-            '</label>' +
-            '<label class="flex flex-col gap-xs">' +
-              '<span class="font-label text-label-sm text-light-on-surface-variant">Provenance</span>' +
-              '<input id="edit-provenance" type="text" value="' + attr(ctx, prov) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
-            '</label>' +
+'<label class="flex flex-col gap-xs">' +
+  '<span class="font-label text-label-sm text-light-on-surface-variant">Maker</span>' +
+  '<input id="edit-maker" type="text" value="' + attr(ctx, maker) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
+'</label>' +
+'<label class="flex flex-col gap-xs">' +
+  '<span class="font-label text-label-sm text-light-on-surface-variant">Model</span>' +
+  '<input id="edit-model" type="text" value="' + attr(ctx, model) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
+'</label>' +
+'</div>' +
+            '<div class="grid grid-cols-2 gap-sm">' +
+'<label class="flex flex-col gap-xs">' +
+  '<span class="font-label text-label-sm text-light-on-surface-variant">Finish</span>' +
+  '<input id="edit-finish" type="text" value="' + attr(ctx, variant) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
+'</label>' +
+'<label class="flex flex-col gap-xs">' +
+  '<span class="font-label text-label-sm text-light-on-surface-variant">Material</span>' +
+  '<input id="edit-material" type="text" value="' + attr(ctx, material) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
+'</label>' +
+'</div>' +
+            '<div class="grid grid-cols-2 gap-sm">' +
+'<label class="flex flex-col gap-xs">' +
+  '<span class="font-label text-label-sm text-light-on-surface-variant">' + esc(ctx, editPriceLabel) + '</span>' +
+  '<input id="edit-price" type="number" min="0" step="any" inputmode="decimal" value="' + attr(ctx, editPrice) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
+'</label>' +
+'<label class="flex flex-col gap-xs">' +
+  '<span class="font-label text-label-sm text-light-on-surface-variant">Mechanism</span>' +
+  '<input id="edit-mechanism" type="text" value="' + attr(ctx, editMech) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
+'</label>' +
+'</div>' +
+            '<div class="grid grid-cols-2 gap-sm">' +
+'<label class="flex flex-col gap-xs">' +
+  '<span class="font-label text-label-sm text-light-on-surface-variant">Clip</span>' +
+  '<input id="edit-clip" type="text" value="' + attr(ctx, clip) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
+'</label>' +
+'<label class="flex flex-col gap-xs">' +
+  '<span class="font-label text-label-sm text-light-on-surface-variant">Provenance / seller</span>' +
+  '<input id="edit-provenance" type="text" value="' + attr(ctx, editProv) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
+'</label>' +
+'</div>' +
             '<div class="grid grid-cols-3 gap-sm">' +
-              '<label class="flex flex-col gap-xs">' +
-                '<span class="font-label text-label-sm text-light-on-surface-variant">Weight</span>' +
-                '<input id="edit-weight" type="text" value="' + attr(ctx, weight) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
-              '</label>' +
-              '<label class="flex flex-col gap-xs">' +
-                '<span class="font-label text-label-sm text-light-on-surface-variant">Diameter</span>' +
-                '<input id="edit-diameter" type="text" value="' + attr(ctx, diameter) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
-              '</label>' +
-              '<label class="flex flex-col gap-xs">' +
-                '<span class="font-label text-label-sm text-light-on-surface-variant">Length</span>' +
-                '<input id="edit-length" type="text" value="' + attr(ctx, length) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
-              '</label>' +
-            '</div>' +
+'<label class="flex flex-col gap-xs">' +
+  '<span class="font-label text-label-sm text-light-on-surface-variant">Weight</span>' +
+  '<input id="edit-weight" type="text" value="' + attr(ctx, editWeight) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
+'</label>' +
+'<label class="flex flex-col gap-xs">' +
+  '<span class="font-label text-label-sm text-light-on-surface-variant">Diameter</span>' +
+  '<input id="edit-diameter" type="text" value="' + attr(ctx, editDiameter) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
+'</label>' +
+'<label class="flex flex-col gap-xs">' +
+  '<span class="font-label text-label-sm text-light-on-surface-variant">Length</span>' +
+  '<input id="edit-length" type="text" value="' + attr(ctx, editLength) + '" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-md py-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">' +
+'</label>' +
+'</div>' +
             '<button type="submit" class="mt-sm w-full inline-flex items-center justify-center py-md px-xl rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">' +
               '<span>Save changes</span>' +
             '</button>' +
@@ -1367,9 +1420,9 @@
       var sd = s(sweet.diameter || sweet.diameterRange || sweet.dia || '');
       var sf = s(sweet.format || sweet.topFormat || sweet.refill || '');
       var swKeepers = sweet.keepers != null ? String(sweet.keepers) : (keepers + ' Keepers');
-      var swDirect = s(sweet.direct || sweet.directLabel || '');
-      var swSecondary = s(sweet.secondary || sweet.secondaryLabel || '');
-      var swBlurb = s(sweet.blurb || sweet.description || '');
+      var swDirect = sweet.direct && typeof sweet.direct === 'object' ? (sweet.direct.total ? 'Direct: ' + sweet.direct.kept + '/' + sweet.direct.total + ' kept' : '') : s(sweet.direct || sweet.directLabel || '');
+      var swSecondary = sweet.secondary && typeof sweet.secondary === 'object' ? (sweet.secondary.total ? 'Secondary: ' + sweet.secondary.kept + '/' + sweet.secondary.total + ' kept' : '') : s(sweet.secondary || sweet.secondaryLabel || '');
+      var swBlurb = s(sweet.blurb || sweet.description || sweet.sentence || '');
       sweetSection =
         '<section aria-label="Collector sweet spot" class="flex flex-col gap-md">' +
           '<div class="flex items-baseline justify-between gap-sm">' +

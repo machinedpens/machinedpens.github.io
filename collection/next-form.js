@@ -267,7 +267,7 @@
       var label = String(keys[i] == null ? '' : keys[i]).trim();
       var value = obj[keys[i]];
       if (label === '' || value == null) continue;
-      var v = String(value).replace(/\r\n|\r|\n/g, ' ').replace(/;/g, '%3B').trim();
+      var v = String(value).replace(/\r\n|\r|\n/g, '%0A').replace(/;/g, '%3B').trim();
       if (v === '') continue;
       parts.push(label + ': ' + v);
     }
@@ -284,7 +284,7 @@
       var idx = part.indexOf(':');
       if (idx < 0) continue;
       var label = part.slice(0, idx).trim();
-      var value = part.slice(idx + 1).trim().replace(/%3B/gi, ';');
+      var value = part.slice(idx + 1).trim().replace(/%3B/gi, ';').replace(/%0A/gi, '\n');
       if (label) res[label] = value;
     }
     return res;
