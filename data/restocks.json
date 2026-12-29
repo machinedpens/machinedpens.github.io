@@ -6326,9 +6326,9 @@
       "baselined_at": "2026-12-12T06:37:42.184Z",
       "short": "TI2",
       "short_label": "TI2",
-      "changed_at": "2026-12-28T22:33:20.523Z",
-      "in_stock": 42,
-      "total": 57,
+      "changed_at": "2026-12-29T14:33:40.279Z",
+      "in_stock": 43,
+      "total": 58,
       "items": [
         {
           "name": "Brass TechLiner Die Cap Pen -- (Acid Washed) – Regular 5.75\" (Pilot G2)",
@@ -6889,6 +6889,16 @@
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-24T01:27:06.002Z"
+        },
+        {
+          "name": "Titanium TechLiner Grid Pen -- Robot Heart (Matte TRD /  Bronze Ano) – Shorty 5.0\" (Pilot G2)",
+          "url": "https://ti2design.com/products/titanium-techliner-grid-pen-robot-heart-fallout-trd-bronze-ano",
+          "price": {
+            "amount": 190,
+            "currency": "USD"
+          },
+          "product": "Titanium TechLiner Grid Pen -- Robot Heart (Matte TRD /  Bronze Ano)",
+          "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-robot-heart-fallout-trd-bronze-ano"
         },
         {
           "name": "Titanium TechLiner Grid Pen -- Sakura LE (Gold / Violet Ano) – Shorty 5.0\" (Pilot G2)",
@@ -15029,7 +15039,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T14:17:56.924Z",
+      "changed_at": "2026-12-29T14:33:40.279Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15916,7 +15926,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T14:17:56.924Z",
+      "changed_at": "2026-12-29T14:33:40.279Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16671,7 +16681,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T14:17:56.924Z",
+      "changed_at": "2026-12-29T14:33:40.279Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17621,7 +17631,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T14:17:56.924Z",
+      "changed_at": "2026-12-29T14:33:40.279Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20646,7 +20656,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T14:17:56.924Z",
+      "changed_at": "2026-12-29T14:33:40.279Z",
       "in_stock": 141,
       "total": 176,
       "items": [
@@ -23274,7 +23284,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T14:17:56.924Z",
+      "changed_at": "2026-12-29T14:33:40.279Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24490,7 +24500,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T14:17:56.924Z",
+      "changed_at": "2026-12-29T14:33:40.279Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25489,7 +25499,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T14:17:56.924Z",
+      "changed_at": "2026-12-29T14:33:40.279Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26522,6 +26532,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-ti2-design-50377332392152-20261229T143058",
+      "type": "new",
+      "maker_slug": "ti2-design",
+      "watch_id": "ti2-design",
+      "product_name": "Titanium TechLiner Grid Pen -- Robot Heart (Matte TRD /  Bronze Ano) – Shorty 5.0\" (Pilot G2)",
+      "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-robot-heart-fallout-trd-bronze-ano",
+      "detected_at": "2026-12-29T14:30:58.662Z",
+      "price": {
+        "amount": 190,
+        "currency": "USD"
+      },
+      "source_url": "https://ti2design.com/collections/pens",
+      "product": "Titanium TechLiner Grid Pen -- Robot Heart (Matte TRD /  Bronze Ano)"
+    },
     {
       "id": "soldout-karas-pen-co-68472923979876-20261229T100038",
       "type": "sold_out",
