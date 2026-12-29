@@ -619,6 +619,111 @@
       '<div class="mc-card"><div class="mc-skeleton mc-skel-line"></div><div class="mc-skeleton mc-skel-line" style="width:70%"></div></div>';
   }
 
+
+  /* ================================================================== catalog links (Stock Watch + past catalog) */
+
+  var catalogState = { loading: false, failed: false };
+  var addPick = null;   // catalog item picked on the Add pen form
+  var wishPick = null;  // catalog item picked on the wishlist form
+
+  function catalogReady() { return !!(window.MPCatalog && window.MPCatalog.ready); }
+
+  // Load public catalog data once, then re-render the current view if it shows catalog info.
+  function ensureCatalog() {
+    if (!window.MPCatalog || catalogReady() || catalogState.loading || catalogState.failed) return;
+    catalogState.loading = true;
+    window.MPCatalog.load().then(function () {
+      catalogState.loading = false;
+      if (state.view === 'pen' || state.view === 'wishlist') render();
+      else refreshChips();
+    }).catch(function () {
+      catalogState.loading = false;
+      catalogState.failed = true;
+      if (state.view === 'pen' || state.view === 'wishlist') render();
+    });
+  }
+
+  function refreshChips() {
+    var c = $('#pf-cat-chip');
+    if (c && addPick) c.innerHTML = window.MPCatalogUI.chipHtml(addPick.catalogId);
+    var w = $('#wf-cat-chip');
+    if (w && wishPick) w.innerHTML = window.MPCatalogUI.chipHtml(wishPick.catalogId);
+  }
+
+  // Legacy PR #61 ids are "<makerSlug>/<penId>"; store history links as hist:<makerSlug>:<penId>.
+  function histId(legacy) {
+    if (!legacy) return '';
+    if (legacy.indexOf('hist:') === 0 || legacy.indexOf('sw:') === 0) return legacy;
+    var i = legacy.indexOf('/');
+    return i > 0 ? 'hist:' + legacy.slice(0, i) + ':' + legacy.slice(i + 1) : legacy;
+  }
+
+  function openCatalogLinkModal(kind, id) {
+    var q = '';
+    if (kind === 'pen') { var p = findPen(id); if (p) q = ((p.maker || '') + ' ' + (p.model || '')).trim(); }
+    else {
+      var w = (state.data.wishlist || []).filter(function (x) { return x.id === id; })[0];
+      if (w) q = ((w.maker || '') + ' ' + (w.model || '')).trim();
+    }
+    openModal(
+      '<h3>Link to catalog</h3>' +
+      '<p class="mc-muted">Search Stock Watch (in stock and sold out) and past catalog models.</p>' +
+      window.MPCatalogUI.pickerHtml('modal', { initialQuery: q }) +
+      '<div class="mc-sheet-actions"><button type="button" class="mc-btn" data-modal-cancel>Cancel</button></div>'
+    );
+    modalEl.querySelector('[data-modal-cancel]').addEventListener('click', function () { closeModal(null); });
+    window.MPCatalogUI.bindPicker(modalEl, 'modal', {
+      onPick: function (item) {
+        closeModal(null);
+        if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
+        var api = dataApi();
+        var job;
+        if (kind === 'pen') {
+          var p = findPen(id);
+          var upd = { catalogId: item.catalogId };
+          if (item.image && (!p || !p.officialPhoto)) upd.officialPhoto = item.image;
+          job = api.updatePen(id, upd);
+        } else {
+          var w = (state.data.wishlist || []).filter(function (x) { return x.id === id; })[0];
+          var wu = { catalogId: item.catalogId };
+          if (item.source === 'sw' && item.url && w && !w.link) wu.link = item.url;
+          job = api.updateWish(id, wu);
+        }
+        job.then(function () { toast('Linked to ' + item.name); return reloadData(); })
+          .catch(function (err) { toast(err && err.message ? err.message : 'Could not save the link.', true); });
+      }
+    });
+  }
+
+  function removeCatalogLink(kind, id) {
+    if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
+    var api = dataApi();
+    var job = kind === 'pen' ? api.updatePen(id, { catalogId: '' }) : api.updateWish(id, { catalogId: '' });
+    job.then(function () { toast('Catalog link removed'); return reloadData(); })
+      .catch(function (err) { toast(err && err.message ? err.message : 'Could not remove the link.', true); });
+  }
+
+  function bindCatalogCard(p) {
+    $all('[data-cat-link]', appEl).forEach(function (b) {
+      b.addEventListener('click', function () { openCatalogLinkModal('pen', p.id); });
+    });
+    $all('.mc-cat-card [data-cat-unlink]', appEl).forEach(function (b) {
+      b.addEventListener('click', function () {
+        confirmModal('Remove catalog link?', 'The pen stays in your collection. Only its link to Stock Watch or the past catalog is removed.', 'Remove link', function () {
+          removeCatalogLink('pen', p.id);
+        });
+      });
+    });
+    var useBtn = $('[data-cat-use-value]', appEl);
+    if (useBtn) useBtn.addEventListener('click', function () {
+      var v = parseNum(useBtn.getAttribute('data-cat-use-value'));
+      if (v === null) return;
+      saveAction(useBtn, function () {
+        return dataApi().updatePen(p.id, { estValue: v, valueDate: todayStr() }).then(function () { return reloadData(); });
+      }).catch(function () {});
+    });
+  }
+
   /* ================================================================== render router */
 
   function render() {
@@ -1149,6 +1254,9 @@
       '</dl>' +
     '</div>';
 
+    // catalog link / Stock Watch
+    html += window.MPCatalogUI ? (catalogState.failed && p.catalogId ? '<div class="mc-card mc-cat-card"><div class="mc-section-head"><h2>Catalog link</h2></div><p class="mc-muted">Catalog data unavailable right now.</p></div>' : window.MPCatalogUI.penCardHtml(p)) : '';
+
     // transactions for pen
     var txns = p.txns.slice().reverse(); // newest first
     var sumIn = 0, sumOut = 0;
@@ -1201,6 +1309,7 @@
     bindTxnRowClicks(p);
     bindUsageDelete();
     bindBack();
+    if (window.MPCatalogUI) { bindCatalogCard(p); if (p.catalogId) ensureCatalog(); }
 
     $('#mc-edit-pen').addEventListener('click', function () { openEditPenModal(p); });
     $('#mc-delete-pen').addEventListener('click', function () {
@@ -1444,9 +1553,10 @@
         estValue: est === null ? '' : est
       };
       if (est !== null) updates.valueDate = todayStr();
-      // refresh catalog match if changed
-      var match = matchCatalog(maker, model);
+      // refresh catalog match if changed, but never replace a link the user chose
+      var match = p.catalogId ? null : matchCatalog(maker, model);
       if (match) {
+        match = { catalogId: histId(match.catalogId), officialPhoto: match.officialPhoto };
         updates.catalogId = match.catalogId;
         updates.officialPhoto = match.officialPhoto;
       }
@@ -1558,7 +1668,9 @@
 
   function penFormHtml() {
     var t = todayStr();
+    addPick = null;
     return '<form class="mc-form" id="mc-pen-form">' +
+      (window.MPCatalogUI ? '<div class="mc-cat-box">' + window.MPCatalogUI.pickerHtml('add') + '<div id="pf-cat-chip"></div></div>' : '') +
       '<div class="mc-field"><label for="pf-maker">Maker</label><input id="pf-maker" list="dl-makers" autocomplete="off" required></div>' +
       '<div class="mc-field"><label for="pf-model">Model</label><input id="pf-model" list="dl-models" autocomplete="off" required></div>' +
       '<div class="mc-grid-2">' +
@@ -1597,6 +1709,32 @@
     makerInput.addEventListener('change', refreshModels);
     makerInput.addEventListener('input', refreshModels);
 
+    if (window.MPCatalogUI && $('[data-cat-picker="add"]', form)) {
+      var chipEl = $('#pf-cat-chip', form);
+      var clearPick = function () { if (addPick) { addPick = null; chipEl.innerHTML = ''; } };
+      makerInput.addEventListener('input', clearPick);
+      modelInput.addEventListener('input', clearPick);
+      chipEl.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-cat-unlink]')) clearPick();
+      });
+      window.MPCatalogUI.bindPicker(form, 'add', {
+        onPick: function (item) {
+          addPick = item;
+          makerInput.value = item.maker || makerInput.value;
+          modelInput.value = item.name || modelInput.value;
+          refreshModels();
+          var priceEl = form.querySelector('#pf-price');
+          if (item.source === 'sw' && item.price !== null && item.price !== undefined && !priceEl.value &&
+              (!item.currency || String(item.currency).toUpperCase() === 'USD')) {
+            priceEl.value = item.price;
+          }
+          var q = $('#mc-cat-q-add', form);
+          if (q) { q.value = ''; q.dispatchEvent(new Event('input')); }
+          chipEl.innerHTML = window.MPCatalogUI.chipHtml(item.catalogId);
+        }
+      });
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
@@ -1614,6 +1752,7 @@
       var variant = form.querySelector('#pf-variant').value.trim();
       var material = form.querySelector('#pf-material').value.trim();
       var match = matchCatalog(maker, model);
+      var pick = addPick;
 
       var api = dataApi();
       var newId = M.nextId('P-', state.data.pens.map(function (p) { return p.id; }), 3);
@@ -1624,8 +1763,8 @@
         variant: variant,
         material: material,
         mechanism: '',
-        catalogId: match ? match.catalogId : '',
-        officialPhoto: match ? match.officialPhoto : '',
+        catalogId: pick ? pick.catalogId : (match ? histId(match.catalogId) : ''),
+        officialPhoto: pick ? (pick.image || (match ? match.officialPhoto : '')) : (match ? match.officialPhoto : ''),
         photoIds: [],
         photoLink: '',
         estValue: null,
@@ -1655,6 +1794,7 @@
             });
           }
         }).then(function () {
+          addPick = null;
           state.addTab = 'pen';
           location.hash = '#pen/' + encodeURIComponent(newId);
           return reloadData();
@@ -2162,6 +2302,7 @@
           '</div>' +
           (w.notes ? '<div class="mc-wish-sub">' + esc(w.notes) + '</div>' : '') +
           (safeLink(w.link) ? '<div><a href="' + esc(safeLink(w.link)) + '" target="_blank" rel="noopener noreferrer">' + esc(w.link) + '</a></div>' : '') +
+          (window.MPCatalogUI ? '<div class="mc-wish-cat" data-wish-cat="' + esc(w.id) + '">' + window.MPCatalogUI.wishHtml(w) + '</div>' : '') +
           '<div class="mc-wish-actions">' +
             (bought ? '' : '<button type="button" class="mc-btn mc-btn-sm" data-wish-bought="' + esc(w.id) + '">Bought</button>') +
             '<button type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-wish-del="' + esc(w.id) + '">Delete</button>' +
@@ -2172,9 +2313,11 @@
     html += '</div>';
 
     // add form
+    wishPick = null;
     html += '<div class="mc-card">' +
       '<h2>Add to wishlist</h2>' +
       '<form class="mc-form" id="wish-form">' +
+        (window.MPCatalogUI ? '<div class="mc-cat-box">' + window.MPCatalogUI.pickerHtml('wish') + '<div id="wf-cat-chip"></div></div>' : '') +
         '<div class="mc-grid-2">' +
           '<div class="mc-field"><label for="wf-maker">Maker</label><input id="wf-maker" list="dl-makers" autocomplete="off" required></div>' +
           '<div class="mc-field"><label for="wf-model">Model</label><input id="wf-model" list="dl-models" autocomplete="off" required></div>' +
@@ -2211,12 +2354,44 @@
         priority: form.querySelector('#wf-priority').value,
         link: form.querySelector('#wf-link').value.trim(),
         notes: form.querySelector('#wf-notes').value.trim(),
-        bought: ''
+        bought: '',
+        catalogId: wishPick ? wishPick.catalogId : ''
       };
       saveAction(btn, function () {
-        return dataApi().addWish(item).then(function () { return reloadData(); });
+        return dataApi().addWish(item).then(function () { wishPick = null; return reloadData(); });
       }).then(function () { form.reset(); }).catch(function () {});
     });
+
+    if (window.MPCatalogUI) {
+      ensureCatalog();
+      var wishForm = $('#wish-form');
+      var wchip = $('#wf-cat-chip');
+      if ($('[data-cat-picker="wish"]', wishForm)) {
+        var clearWishPick = function () { if (wishPick) { wishPick = null; wchip.innerHTML = ''; } };
+        $('#wf-maker', wishForm).addEventListener('input', clearWishPick);
+        $('#wf-model', wishForm).addEventListener('input', clearWishPick);
+        wchip.addEventListener('click', function (e) {
+          if (e.target.closest && e.target.closest('[data-cat-unlink]')) clearWishPick();
+        });
+        window.MPCatalogUI.bindPicker(wishForm, 'wish', {
+          onPick: function (item) {
+            wishPick = item;
+            $('#wf-maker', wishForm).value = item.maker || '';
+            $('#wf-model', wishForm).value = item.name || '';
+            if (item.source === 'sw' && item.url && !$('#wf-link', wishForm).value) $('#wf-link', wishForm).value = item.url;
+            var q = $('#mc-cat-q-wish', wishForm);
+            if (q) { q.value = ''; q.dispatchEvent(new Event('input')); }
+            wchip.innerHTML = window.MPCatalogUI.chipHtml(item.catalogId);
+          }
+        });
+      }
+      $all('[data-wish-cat]', appEl).forEach(function (box) {
+        var wid = box.getAttribute('data-wish-cat');
+        $all('[data-cat-link]', box).forEach(function (b) {
+          b.addEventListener('click', function () { openCatalogLinkModal('wish', wid); });
+        });
+      });
+    }
 
     $all('[data-wish-bought]', appEl).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -2242,13 +2417,19 @@
     var newId = M.nextId('P-', state.data.pens.map(function (p) { return p.id; }), 3);
     var txnId = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }), 4);
     var match = matchCatalog(w.maker, w.model);
+    var wishCatalogId = w.catalogId || (match ? histId(match.catalogId) : '');
+    var wishPhoto = match ? match.officialPhoto : '';
+    if (w.catalogId && catalogReady()) {
+      var linked = window.MPCatalog.get(w.catalogId);
+      if (linked && linked.image) wishPhoto = linked.image;
+    }
     var price = w.targetPrice === null || w.targetPrice === undefined ? '' : w.targetPrice;
     var api = dataApi();
     saveAction(btn, function () {
       return api.addPen({
         id: newId, maker: w.maker, model: w.model, variant: w.variant || '',
-        material: '', mechanism: '', catalogId: match ? match.catalogId : '',
-        officialPhoto: match ? match.officialPhoto : '',
+        material: '', mechanism: '', catalogId: wishCatalogId,
+        officialPhoto: wishPhoto,
         photoIds: [], photoLink: '', estValue: null, valueDate: '',
         condition: '', storage: '', notes: w.notes || ''
       }).then(function () {
