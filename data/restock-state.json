@@ -34196,7 +34196,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-28T11:24:55.113Z",
+          "qty_cart_at": "2026-12-29T17:14:30.258Z",
           "qty_cart": 19,
           "qty_cart_status": "ok"
         },
@@ -34213,7 +34213,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-28T11:24:55.113Z",
+          "qty_cart_at": "2026-12-29T17:14:30.258Z",
           "qty_cart": 1,
           "qty_cart_status": "ok"
         },
@@ -34244,7 +34244,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-28T11:24:55.113Z",
+          "qty_cart_at": "2026-12-29T17:14:30.258Z",
           "qty_cart": 25,
           "qty_cart_status": "ok"
         },
@@ -34263,7 +34263,7 @@
           "baseline": true,
           "qty_cart_at": "2026-12-28T11:24:55.113Z",
           "qty_cart": 23,
-          "qty_cart_status": "ok"
+          "qty_cart_status": "blocked"
         },
         "43247050915891": {
           "name": "Precision Press Pen - Aluminum – Plasma Purple",
@@ -34309,9 +34309,9 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-28T01:03:44.720Z",
+          "qty_cart_at": "2026-12-29T17:14:30.258Z",
           "qty_cart": 3,
-          "qty_cart_status": "blocked"
+          "qty_cart_status": "ok"
         },
         "44345825525811": {
           "name": "Precision Press Pen - NETRUNNER V-SPEC",
@@ -34470,7 +34470,7 @@
       },
       "cart_meta": {
         "blocks": 1,
-        "backoff_until": "2026-12-29T11:24:55.113Z"
+        "backoff_until": "2026-12-30T17:14:30.258Z"
       }
     },
     "ensso": {
