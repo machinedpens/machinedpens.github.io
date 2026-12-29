@@ -34,7 +34,86 @@
     return (maker + ' ' + model).trim();
   }
 
-  function money(n) { return M && M.money ? M.money(n) : String(n); }
+
+  /* ===== next: currency, aliases ===== */
+  var nextAliasReady = null;
+  function nextLoadAliases() {
+    if (nextAliasReady) return nextAliasReady;
+    if (!window.MPMakerAliases) return Promise.resolve();
+    nextAliasReady = Promise.all([
+      fetch('/makers.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+      fetch('/data/retailer-brand-aliases.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    ]).then(function (res) {
+      var makers = Array.isArray(res[0]) ? res[0] : (res[0].makers || []);
+      var extra = [];
+      if (state.data && state.data.pens) state.data.pens.forEach(function (p) { if (p.maker) extra.push({ name: p.maker, slug: '' }); });
+      window.MPMakerAliases.init(makers.concat(extra), res[1] || {});
+    }).catch(function () {});
+    return nextAliasReady;
+  }
+  function nextAliasNames(q) {
+    if (!window.MPMakerAliases || !q) return [];
+    try { return window.MPMakerAliases.lookup(q) || []; } catch (e) { return []; }
+  }
+  function nextCanonicalMaker(s) {
+    var raw = String(s || '').trim();
+    if (!raw || !window.MPMakerAliases) return null;
+    try { return window.MPMakerAliases.canonical(raw); } catch (e) { return null; }
+  }
+  function nextDefaultCurrency() {
+    var c = state.data && state.data.settings && state.data.settings['Currency'];
+    c = String(c || 'USD').toUpperCase();
+    return window.MPCurrency && window.MPCurrency.CODES.indexOf(c) >= 0 ? c : 'USD';
+  }
+  function nextApplyCurrency() {
+    if (!window.MPCurrency) return;
+    window.MPCurrency.setDefaultCode(nextDefaultCurrency());
+  }
+  function nextRecordCurrency(txn) {
+    if (window.MPCurrency) return window.MPCurrency.recordCurrency(txn);
+    return (txn && txn.currency) || 'USD';
+  }
+  // Build a display copy with amounts converted into the default currency.
+  // Original records in state.data stay unchanged so edits save the recorded amounts.
+  function nextDisplayData(data) {
+    if (!data || !window.MPCurrency) return data;
+    nextApplyCurrency();
+    var target = window.MPCurrency.defaultCode();
+    var unconverted = 0;
+    var copy = Object.assign({}, data);
+    copy.txns = (data.txns || []).map(function (t) {
+      var from = nextRecordCurrency(t);
+      if (from === target) return t;
+      var c = Object.assign({}, t);
+      ['amount', 'shipping', 'fees', 'tradeValue'].forEach(function (k) {
+        if (c[k] === null || c[k] === undefined || c[k] === '') return;
+        var v = window.MPCurrency.convert(Number(c[k]), from, target);
+        if (v === null) { unconverted++; }
+        else c[k] = Math.round(v * 100) / 100;
+      });
+      return c;
+    });
+    copy.pens = (data.pens || []).map(function (p) {
+      var details = window.MPNextForm ? window.MPNextForm.parseDetails(p.extraDetails || '') : {};
+      var from = details['Value currency'] || 'USD';
+      if (p.estValue === null || p.estValue === undefined || p.estValue === '' || from === target) return p;
+      var v = window.MPCurrency.convert(Number(p.estValue), from, target);
+      if (v === null) { unconverted++; return p; }
+      var c = Object.assign({}, p);
+      c.estValue = Math.round(v * 100) / 100;
+      return c;
+    });
+    state.nextUnconverted = unconverted;
+    return copy;
+  }
+  function nextBuild(data) {
+    return M.build(nextDisplayData(data), todayStr());
+  }
+
+  function money(n) {
+    if (window.MPCurrency) return window.MPCurrency.format(n, window.MPCurrency.defaultCode());
+    return M && M.money ? M.money(n) : String(n);
+  }
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function todayStr() {
@@ -43,7 +122,7 @@
   }
   function monthKey(dateStr) { return dateStr ? String(dateStr).slice(0, 7) : ''; }
 
-  function fmtTs(dateStr) { return dateStr ? String(dateStr) : '—'; }
+  function fmtTs(dateStr) { return uxFullDate(dateStr); }
 
   function parseNum(v) {
     if (v === null || v === undefined) return null;
@@ -54,6 +133,10 @@
   }
 
   function toast(msg, isError) {
+    if (window.MPUXToast) {
+      window.MPUXToast.show(msg, { error: !!isError });
+      return;
+    }
     if (toastTimer) clearTimeout(toastTimer);
     var el = $('#mc-toast');
     el.textContent = msg;
@@ -119,7 +202,7 @@
       search: '',
       maker: '',
       material: '',
-      status: 'All',
+      status: 'Owned',
       sort: 'Newest',
       spendGrain: 'month',
       usagePeriod: '30',
@@ -245,6 +328,7 @@
 
     wireNav();
     wireAccount();
+    if (window.MPUXDesktop) window.MPUXDesktop.init(ux);
     wireHash();
     wireOnline();
     wireModal();
@@ -306,6 +390,21 @@
     }
     confirmModal('Sign out?', 'You can sign back in anytime with Google.', 'Sign out', function () {
       setBusy(btn, true, 'Signing out…');
+      if (uxPending.length) {
+        uxFlush().then(function () {
+          if (uxRestoredAfterFailure) { uxRestoredAfterFailure = false; setBusy(btn, false); return; }
+          state.signedIn = false;
+          state.data = null;
+          state.model = null;
+          updateAccountButton();
+          Promise.resolve(window.MPStore.signOut()).then(function () {
+            setBusy(btn, false);
+            navEl.hidden = true;
+            renderSignedOut(false);
+          });
+        });
+        return;
+      }
       state.signedIn = false;
       state.data = null;
       state.model = null;
@@ -357,6 +456,13 @@
     var parts = h.split('/');
     var view = parts[0] || 'dashboard';
     state.penId = null;
+    if (view === 'log' && state.pendingLogChart) {
+      state.filters.logChart = state.pendingLogChart;
+    } else {
+      state.filters.logChart = null;
+    }
+    state.pendingLogChart = null;
+    if (view !== 'wishlist') state.wishAdd = false;
     if (view === 'pen' && parts[1]) {
       state.penId = decodeURIComponent(parts[1]);
       state.view = 'pen';
@@ -542,8 +648,13 @@
       return historyP.then(function () { return data; });
     }).then(function (data) {
       state.data = data;
-      state.model = M.build(data, todayStr());
+      nextApplyCurrency();
+      state.model = nextBuild(data);
       state.loading = false;
+      nextLoadAliases();
+      if (window.MPCurrency) window.MPCurrency.loadRates().then(function () {
+        if (state.data) { state.model = nextBuild(state.data); if (!state.loading) render(); }
+      }).catch(function () {});
       state.signedIn = true;
       updateAccountButton();
       navEl.hidden = false;
@@ -585,7 +696,8 @@
     var api = dataApi();
     return api.loadAll().then(function (data) {
       state.data = data;
-      state.model = M.build(data, todayStr());
+      state.model = nextBuild(data);
+      uxApplyPending();
       render();
       return data;
     });
@@ -697,6 +809,12 @@
         if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
         var api = dataApi();
         var job;
+        var pendingLink = uxPending.filter(function (x) { return x.kind === (kind === 'pen' ? 'link-pen' : 'link-wish') && String(x.id) === String(id); })[0];
+        if (pendingLink && pendingLink.status === 'waiting') {
+          clearTimeout(pendingLink.timer);
+          pendingLink.status = 'undone';
+          uxDrop(pendingLink);
+        }
         if (kind === 'pen') {
           var p = findPen(id);
           var upd = { catalogId: item.catalogId };
@@ -715,11 +833,19 @@
   }
 
   function removeCatalogLink(kind, id) {
-    if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
     var api = dataApi();
-    var job = kind === 'pen' ? api.updatePen(id, { catalogId: '' }) : api.updateWish(id, { catalogId: '' });
-    job.then(function () { toast('Catalog link removed'); return reloadData(); })
-      .catch(function (err) { toast(err && err.message ? err.message : 'Could not remove the link.', true); });
+    var list = kind === 'pen' ? state.data.pens : state.data.wishlist;
+    var item = (list || []).filter(function (x) { return String(x.id) === String(id); })[0];
+    if (!item || !item.catalogId) return;
+    var old = item.catalogId;
+    uxDeferred(kind === 'pen' ? 'link-pen' : 'link-wish', id, 'Catalog link removed', function () {
+      return kind === 'pen' ? api.updatePen(id, { catalogId: '' }) : api.updateWish(id, { catalogId: '' });
+    }, function () {
+      if (!state.data) return;
+      var arr = kind === 'pen' ? state.data.pens : state.data.wishlist;
+      var target = (arr || []).filter(function (x) { return String(x.id) === String(id); })[0];
+      if (target && !target.catalogId) target.catalogId = old;
+    });
   }
 
   function bindCatalogCard(p) {
@@ -727,11 +853,7 @@
       b.addEventListener('click', function () { openCatalogLinkModal('pen', p.id); });
     });
     $all('.mc-cat-card [data-cat-unlink]', appEl).forEach(function (b) {
-      b.addEventListener('click', function () {
-        confirmModal('Remove catalog link?', 'The pen stays in your collection. Only its link to Stock Watch or the past catalog is removed.', 'Remove link', function () {
-          removeCatalogLink('pen', p.id);
-        });
-      });
+      b.addEventListener('click', function () { removeCatalogLink('pen', p.id); });
     });
     var useBtn = $('[data-cat-use-value]', appEl);
     if (useBtn) useBtn.addEventListener('click', function () {
@@ -743,15 +865,434 @@
     });
   }
 
+  /* ================================================================== UX integration */
+
+  var uxPending = [];
+  var uxRestoredAfterFailure = false;
+
+  // Closing the page should not silently lose a confirmed-by-action removal;
+  // if the browser stops it, the original data simply remains.
+  window.addEventListener('pagehide', function () {
+    if (uxPending.length) uxFlush();
+  });
+  window.addEventListener('beforeunload', function (e) {
+    if (!state.demo && uxPending.length) {
+      uxFlush();
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+  var uxBusy = {};
+  var uxGalleryLoaded = false;
+  var uxPrefQueue = Promise.resolve();
+  var UX_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function uxDateParts(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''));
+    return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+  }
+  function uxFullDate(s) {
+    var p = uxDateParts(s);
+    return p ? UX_MONTHS[p[1] - 1] + ' ' + p[2] + ', ' + p[0] : (s ? String(s) : '—');
+  }
+  function uxDate(s) {
+    var p = uxDateParts(s);
+    if (!p) return s ? String(s) : '—';
+    var t = state.model ? state.model.today : todayStr();
+    return Number(t.slice(0, 4)) === p[0] ? UX_MONTHS[p[1] - 1] + ' ' + p[2] : uxFullDate(s);
+  }
+  function uxAddDays(s, n) {
+    var p = uxDateParts(s);
+    if (!p) return '';
+    var d = new Date(p[0], p[1] - 1, p[2] + n);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function uxDiff(a, b) {
+    return M.dayDiff(a, b);
+  }
+  function uxToday() { return state.model ? state.model.today : todayStr(); }
+  function uxAgo(s) {
+    if (!s) return 'never';
+    var d = uxDiff(s, uxToday());
+    if (d === 0) return 'today';
+    if (d === 1) return 'yesterday';
+    if (d > 1 && d < 30) return d + ' days ago';
+    return uxDate(s);
+  }
+
+  function uxPrefs() {
+    var raw = state.data && state.data.settings && state.data.settings['UX preferences'];
+    if (!raw) return {};
+    if (typeof raw === 'object') return raw;
+    try { var v = JSON.parse(raw); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+    catch (e) { return {}; }
+  }
+  function uxPref(k, def) {
+    var p = uxPrefs();
+    return Object.prototype.hasOwnProperty.call(p, k) ? p[k] : def;
+  }
+  function uxSetPref(k, v) {
+    var api = dataApi();
+    var p = uxPrefs();
+    p = Object.assign({}, p);
+    p[k] = v;
+    var json = JSON.stringify(p);
+    state.data.settings['UX preferences'] = json;
+    var job = uxPrefQueue.then(function () { return api.setSetting('UX preferences', json); });
+    uxPrefQueue = job.catch(function () {});
+    return job.catch(function (err) {
+      toast(err && err.message ? err.message : 'Could not save preference.', true);
+      return reloadData().then(function () { throw err; });
+    });
+  }
+
+  function uxGalleryKey() { return state.demo ? 'mp-collection-gallery-demo' : 'mp-collection-gallery'; }
+  function uxLoadGallery() {
+    if (uxGalleryLoaded) return;
+    uxGalleryLoaded = true;
+    try {
+      var g = JSON.parse(localStorage.getItem(uxGalleryKey()) || 'null');
+      if (g && typeof g === 'object') {
+        ['maker','material','status','sort','album','layout'].forEach(function (k) {
+          if (typeof g[k] === 'string') state.filters[k] = g[k];
+        });
+      }
+    } catch (e) {}
+  }
+  function uxSaveGallery() {
+    var f = state.filters, g = {};
+    ['maker','material','status','sort','album','layout'].forEach(function (k) { g[k] = f[k] || ''; });
+    try { localStorage.setItem(uxGalleryKey(), JSON.stringify(g)); } catch (e) {}
+  }
+
+  function uxToast(msg, opts) {
+    if (window.MPUXToast) return window.MPUXToast.show(msg, opts || {});
+    toast(msg, opts && opts.error);
+  }
+  function uxFeedback() {
+    if (uxPref('motion', true) && window.MPUXToast) window.MPUXToast.feedback();
+    if (uxPref('motion', true)) {
+      document.querySelectorAll('#mc-app [aria-pressed="true"]#mc-used-today').forEach(function (b) { b.classList.add('ux-checking'); });
+    }
+  }
+  function uxRebuild() {
+    if (!state.data) return;
+    state.model = nextBuild(state.data);
+  }
+  function uxApplyPending() {
+    if (!state.data || !uxPending.length) return;
+    var changed = false;
+    uxPending.forEach(function (p) {
+      if (p.kind === 'usage' || p.kind === 'wish') {
+        var list = p.kind === 'usage' ? state.data.usage : state.data.wishlist;
+        for (var i = list.length - 1; i >= 0; i--) {
+          if (String(list[i].id) === String(p.id)) { list.splice(i, 1); changed = true; }
+        }
+      } else if (p.kind === 'link-pen' || p.kind === 'link-wish') {
+        var arr = p.kind === 'link-pen' ? state.data.pens : state.data.wishlist;
+        arr.forEach(function (x) {
+          if (String(x.id) === String(p.id) && x.catalogId) { x.catalogId = ''; changed = true; }
+        });
+      }
+    });
+    if (changed) uxRebuild();
+  }
+
+  function uxDeferred(kind, id, message, commit, restore) {
+    if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
+    if (uxPending.some(function (p) { return p.kind === kind && String(p.id) === String(id); })) return;
+    var entry = { kind: kind, id: id, status: 'waiting', commit: commit, restore: restore };
+    if (kind === 'usage') {
+      entry.usage = Object.assign({}, state.data.usage.filter(function (u) { return String(u.id) === String(id); })[0] || {});
+    }
+    entry.cancel = function () {
+      if (entry.status !== 'waiting') return;
+      clearTimeout(entry.timer);
+      entry.status = 'undone';
+      uxDrop(entry);
+      entry.restore();
+      uxRebuild();
+      if (window.MPUXToast && window.MPUXToast.dismiss) window.MPUXToast.dismiss(entry);
+      if (!(state.view === 'add' || (state.view === 'wishlist' && state.wishAdd))) render();
+      toast('Restored');
+    };
+    uxPending.push(entry);
+    uxApplyPending();
+    render();
+
+    // Each removal has its own timer.
+    entry.timer = setTimeout(function () { uxCommit(entry); }, 6000);
+    uxToast(message, {
+      duration: 6000,
+      keep: true,
+      owner: entry,
+      actions: [{
+        label: 'Undo',
+        run: function () {
+          if (entry.status !== 'waiting') return;
+          entry.cancel();
+        }
+      }]
+    });
+  }
+  function uxDrop(entry) {
+    var i = uxPending.indexOf(entry);
+    if (i >= 0) uxPending.splice(i, 1);
+  }
+  function uxCommit(entry) {
+    if (entry.status !== 'waiting') return entry.promise || Promise.resolve();
+    clearTimeout(entry.timer);
+    entry.status = 'committing';
+    entry.promise = Promise.resolve().then(entry.commit).then(function () {
+      uxDrop(entry);
+    }).catch(function (err) {
+      uxRestoredAfterFailure = true;
+      uxDrop(entry);
+      entry.restore();
+      uxRebuild();
+      toast((err && err.message ? err.message : 'Could not remove this item.') + ' The item was restored.', true);
+      if (state.view !== 'add') render();
+    });
+    return entry.promise;
+  }
+  function uxFlush() {
+    return Promise.all(uxPending.map(uxCommit));
+  }
+
+  function uxReservedIds(kind, ids) {
+    return ids.concat(uxPending.filter(function (p) { return p.kind === kind; }).map(function (p) { return p.id; }));
+  }
+
+  function uxUsageOn(penId, date) {
+    if (!state.data) return null;
+    for (var i = 0; i < state.data.usage.length; i++) {
+      var u = state.data.usage[i];
+      if (String(u.penId) === String(penId) && M.isoDate(u.date) === date) return u;
+    }
+    return null;
+  }
+
+  function uxRemoveUsage(u) {
+    if (!u) return;
+    var copy = Object.assign({}, u);
+    var api = dataApi();
+    uxDeferred('usage', copy.id, 'Usage removed', function () {
+      return api.deleteUsage(copy.id);
+    }, function () {
+      if (!state.data.usage.some(function (x) { return String(x.id) === String(copy.id); })) state.data.usage.push(copy);
+    });
+  }
+
+  function uxLog(p, date, quiet) {
+    date = date || uxToday();
+    if (!p) return Promise.resolve(null);
+    if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return Promise.resolve(null); }
+    var existing = uxUsageOn(p.id, date);
+    if (existing) return Promise.resolve(existing);
+    // Logging again before a pending removal expires keeps the original entry and its notes.
+    var pendingSame = uxPending.filter(function (e) {
+      return e.kind === 'usage' && e.status === 'waiting' && e.usage &&
+        String(e.usage.penId) === String(p.id) && M.isoDate(e.usage.date) === date;
+    })[0];
+    if (pendingSame && pendingSame.cancel) {
+      pendingSame.cancel();
+      return Promise.resolve(Object.assign({}, pendingSame.usage));
+    }
+    var lock = p.id + '|' + date;
+    if (uxBusy[lock]) return uxBusy[lock];
+    var api = dataApi();
+    var usage = { id: '', date: date, penId: p.id, refill: '', note: '' };
+
+    var job = uxLogQueue.then(function () {
+      usage.id = M.nextId('U-', uxReservedIds('usage', state.data.usage.map(function (u) { return u.id; })), 4);
+      return api.addUsage(usage);
+    }).then(function () {
+      if (!uxUsageOn(p.id, date)) state.data.usage.push(usage);
+      uxRebuild();
+      if (!(state.view === 'add' || (state.view === 'wishlist' && state.wishAdd))) render();
+      uxFeedback();
+      if (!quiet) {
+        var modelPen = findPen(p.id);
+        var days = modelPen ? modelPen.daysUsed : 0;
+        var msg = 'Logged ' + (p.model || penTitle(p)) + ' for ' + (date === uxToday() ? 'today' : date === uxAddDays(uxToday(), -1) ? 'yesterday' : uxDate(date));
+        if ([10, 50, 100].indexOf(days) >= 0 && uxPref('memories', true)) msg += ' · ' + days + ' days of use';
+        uxToast(msg, {
+          duration: 6000,
+          check: true,
+          actions: [
+            { label: 'Add note', run: function () { uxNote(p, date); } },
+            { label: 'Undo', run: function () {
+                var current = state.data.usage.filter(function (u) { return String(u.id) === String(usage.id); })[0];
+                if (current) uxRemoveUsage(current);
+            } }
+          ]
+        });
+      }
+      return usage;
+    }).catch(function (err) {
+      toast(err && err.message ? err.message : 'Could not log usage.', true);
+      return null;
+    }).then(function (res) {
+      delete uxBusy[lock];
+      return res;
+    });
+    uxLogQueue = job;
+    return job;
+  }
+  var uxLogQueue = Promise.resolve();
+
+  var UX_TAGS = [
+    ['Smooth', 'Smooth'],
+    ['New refill', 'New refill'],
+    ['Pocket carry', 'Pocket carry'],
+    ['Desk day', 'Desk day']
+  ];
+
+  function uxNote(p, date) {
+    date = date || uxToday();
+    return uxLog(p, date, true).then(function (u) {
+      if (!u) return;
+      var current = uxUsageOn(p.id, date) || u;
+      var rawNote = current.note || '';
+      var refill = current.refill || '';
+      openModal(
+        '<form class="mc-form ux-note-form" id="ux-note-form">' +
+          '<h3>' + esc(penTitle(p)) + '</h3>' +
+          '<p class="mc-muted">' + esc(uxFullDate(date)) + '</p>' +
+          '<div class="ux-tags">' + UX_TAGS.map(function (t) {
+            var on = rawNote.toLowerCase().indexOf(t[0].toLowerCase()) >= 0;
+            return '<button type="button" class="ux-chip" data-ux-tag="' + esc(t[0]) + '" aria-pressed="' + on + '">' + esc(t[1]) + '</button>';
+          }).join('') + '</div>' +
+          '<div class="mc-field"><label for="ux-note">How does it feel today?</label><textarea id="ux-note" placeholder="Optional note">' + esc(rawNote) + '</textarea></div>' +
+          '<div class="mc-field"><label for="ux-refill">Refill</label><input id="ux-refill" value="' + esc(refill) + '" placeholder="Optional"></div>' +
+          '<div class="mc-sheet-actions"><button type="button" class="mc-btn" id="ux-note-cancel">Skip</button>' +
+          '<button type="submit" class="mc-btn mc-btn-primary">Save note</button></div>' +
+        '</form>'
+      );
+      var form = $('#ux-note-form');
+      var noteEl = $('#ux-note');
+      $all('[data-ux-tag]', form).forEach(function (b) {
+        b.addEventListener('click', function () {
+          var tag = b.getAttribute('data-ux-tag');
+          var parts = noteEl.value.split(/\s+·\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
+          var i = parts.findIndex(function (s) { return s.toLowerCase() === tag.toLowerCase(); });
+          if (b.getAttribute('aria-pressed') === 'true') {
+            if (i >= 0) parts.splice(i, 1);
+            else parts = parts.map(function (s) { return s.replace(new RegExp(tag, 'ig'), '').trim(); }).filter(Boolean);
+            b.setAttribute('aria-pressed', 'false');
+          } else {
+            parts.push(tag);
+            b.setAttribute('aria-pressed', 'true');
+          }
+          noteEl.value = parts.join(' · ');
+        });
+      });
+      $('#ux-note-cancel').addEventListener('click', function () { closeModal(null); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        if (btn.disabled) return;
+        var fields = { refill: $('#ux-refill').value.trim(), note: noteEl.value.trim() };
+        saveAction(btn, function () {
+          return dataApi().updateUsage(current.id, fields).then(function () {
+            var target = state.data.usage.filter(function (x) { return String(x.id) === String(current.id); })[0];
+            if (target) { target.refill = fields.refill; target.note = fields.note; }
+
+            uxRebuild();
+            closeModal(null);
+            render();
+          });
+        }).catch(function () {});
+      });
+    });
+  }
+
+  function uxFavorites() {
+    var f = uxPref('favorites', []);
+    return Array.isArray(f) ? f.map(String).filter(function (id) { return !!findPen(id); }).slice(0, 3) : [];
+  }
+  function uxIsFav(p) { return !!p && uxFavorites().indexOf(String(p.id)) >= 0; }
+  function uxPin(p) {
+    if (!p) return;
+    if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
+    var f = uxFavorites(), id = String(p.id), i = f.indexOf(id);
+    if (i >= 0) f.splice(i, 1);
+    else {
+      if (f.length >= 3) { toast('You can pin three favorites. Unpin one first.'); return; }
+      f.push(id);
+    }
+    uxSetPref('favorites', f).then(function () {
+      render();
+      toast(i >= 0 ? 'Favorite unpinned' : 'Pinned to favorites');
+    }).catch(function () {});
+  }
+
+  function uxPhoto(p, cls) {
+    var inner = p ? penThumbHtml(p) : '';
+    if (!p || inner.indexOf('mc-placeholder') >= 0) {
+      inner = '<span class="ux-photo-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 20l4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/></svg></span>';
+    }
+    return '<span class="ux-photo ' + esc(cls || '') + '">' + inner + '</span>';
+  }
+  function uxWatch(root) {
+    $all('img[data-photo-kind]', root || appEl).forEach(watchPhoto);
+  }
+
+  var ux = {
+    state: state,
+    model: function () { return state.model; },
+    root: function () { return appEl; },
+    esc: esc, title: penTitle, money: money,
+    date: uxDate, fullDate: uxFullDate, ago: uxAgo, addDays: uxAddDays, diff: uxDiff,
+    photo: uxPhoto, watch: uxWatch,
+    find: findPen,
+    go: function (h) { location.hash = h; },
+    render: function () { render(); },
+    toast: function (m, e) { toast(m, e); },
+    undo: function (m, fn) { uxToast(m, { duration: 6000, actions: [{ label: 'Undo', run: fn }] }); },
+    api: dataApi,
+    reload: function () { return reloadData(); },
+    isOnline: isOnline,
+    openModal: openModal, closeModal: closeModal,
+    modal: function () { return modalEl; },
+    confirm: confirmModal,
+    pref: uxPref, setPref: uxSetPref,
+    usageOn: uxUsageOn,
+    log: function (p, d) { return uxLog(p, d, false); },
+    unlog: function (p, d) { var u = uxUsageOn(p.id, d || uxToday()); if (u) uxRemoveUsage(u); },
+    note: uxNote,
+    removeUsage: uxRemoveUsage,
+    isFav: uxIsFav, pin: uxPin,
+    loadGallery: uxLoadGallery, saveGallery: uxSaveGallery,
+    bindPenActions: function (root) { if (window.MPUXActions) window.MPUXActions.bind(root, ux); },
+    openTxn: function (id) { openTxnModal(id); },
+    links: linksHtml,
+    snapshot: function (btn) { saveAction(btn, function () { return writeSnapshot('Manual', false); }).catch(function () {}); },
+    openLog: function (filter) {
+      state.filters.logType = '';
+      state.filters.logPen = '';
+      state.filters.logChart = filter || null;
+      if (location.hash === '#log') render(); else { state.pendingLogChart = filter || null; location.hash = '#log'; }
+    },
+    prepareAdd: function () { state.addTab = 'pen'; state.wishAdd = false; }
+  };
+
   /* ================================================================== render router */
 
   function render() {
     if (state.loading) { renderLoading(); return; }
     if (state.error) { renderError(); return; }
-    if (!state.signedIn) { renderSignedOut(false); return; }
+    if (!state.signedIn) {
+      renderSignedOut(false);
+      if (window.MPUXDesktop) window.MPUXDesktop.afterRender(ux);
+      return;
+    }
     if (!state.model) { renderLoading(); return; }
 
+    uxApplyPending();
     updateNav();
+    document.body.setAttribute('data-view', state.view);
+    document.body.classList.toggle('ux-reduced-motion', !uxPref('motion', true));
 
     switch (state.view) {
       case 'dashboard': renderDashboard(); break;
@@ -761,14 +1302,23 @@
       case 'usage': renderUsage(); break;
       case 'log': renderLog(); break;
       case 'wishlist': renderWishlist(); break;
-      case 'settings': renderSettings(); break;
+      case 'settings':
+        renderSettings();
+        if (window.MPUXSettings) window.MPUXSettings.decorate(ux);
+        break;
+      case 'recap':
+        if (window.MPUXRecap) window.MPUXRecap.render(ux);
+        else renderDashboard();
+        break;
       default: renderDashboard();
     }
+    uxWatch(appEl);
+    if (window.MPUXDesktop) window.MPUXDesktop.afterRender(ux);
   }
 
   function updateNav() {
     navEl.hidden = false;
-    var map = { 'pen': 'pens' };
+    var map = { 'pen': 'pens', 'wishlist': 'pens', 'recap': 'dashboard' };
     var active = map[state.view] || state.view;
     $all('button[data-view]', navEl).forEach(function (b) {
       if (b.getAttribute('data-view') === active) b.setAttribute('aria-current', 'page');
@@ -843,6 +1393,7 @@
   /* ================================================================== dashboard */
 
   function renderDashboard() {
+    if (window.MPUXDashboard) { window.MPUXDashboard.render(ux); return; }
     var m = state.model;
     var t = m.totals;
     var hasPens = m.pens.length > 0;
@@ -1080,6 +1631,7 @@
   /* ================================================================== pens gallery */
 
   function renderPens() {
+    if (window.MPUXCase) { window.MPUXCase.render(ux); return; }
     var m = state.model;
     var f = state.filters;
     var makers = uniqueSorted(m.pens.map(function (p) { return p.maker; }).filter(Boolean));
@@ -1232,9 +1784,10 @@
 
     var html = '<button type="button" class="mc-back" data-back>← Back</button>';
 
-    html += '<div class="mc-detail-head">' +
-      '<h1>' + esc(penTitle(p) || '—') + (p.variant ? ' <span class="mc-muted">' + esc(p.variant) + '</span>' : '') + '</h1>' +
-      '<p class="mc-muted">' + esc(p.id) + ' · ' +
+    html += '<div class="ux-detail-grid"><div class="ux-detail-left"><div class="mc-detail-head">' +
+      '<h1>' + esc(penTitle(p) || '—') + '</h1>' +
+      (p.variant ? '<p class="mc-muted">' + esc(p.variant) + '</p>' : '') +
+      '<p class="mc-muted">' +
         '<span class="mc-badge mc-badge-' + p.status.toLowerCase() + '">' + esc(p.status) + '</span>' +
         (p.rotation === 'Rotate' ? ' <span class="mc-badge mc-badge-rotate">Rotate</span>' : '') +
       '</p>' +
@@ -1257,24 +1810,28 @@
     // facts
     html += '<div class="mc-section"><h2 class="mc-sr-only">Facts</h2>' +
       '<dl class="mc-facts">' +
-        fact('Status', esc(p.status)) +
-        fact('Acquired', esc(p.acquired || '—')) +
+        fact('Acquired', esc(p.acquired ? uxFullDate(p.acquired) : 'Unknown')) +
         fact('Landed cost', esc(money(p.landedCost))) +
         fact('Est. current value',
           '<span class="mc-inline-edit">' +
             '<input type="number" inputmode="decimal" step="0.01" id="mc-est-value" value="' + (p.estValue === null || p.estValue === undefined ? '' : esc(p.estValue)) + '" placeholder="—" aria-label="Estimated current value">' +
             '<button type="button" class="mc-btn mc-btn-sm" id="mc-est-save">Save</button>' +
           '</span>') +
-        fact('Realized P/L', p.realized === null ? '—' : '<span class="' + (p.realized < 0 ? 'mc-neg' : p.realized > 0 ? 'mc-pos' : '') + '">' + esc(money(p.realized)) + '</span>') +
+        fact('Profit from sales', p.realized === null ? '—' : '<span class="' + (p.realized < 0 ? 'mc-neg' : p.realized > 0 ? 'mc-pos' : '') + '">' + esc(money(p.realized)) + '</span>') +
         fact('Days used', String(p.daysUsed)) +
-        fact('Last used', esc(p.lastUsed || '—')) +
-        fact('Days since last used', p.daysSinceUsed === null ? '—' : String(p.daysSinceUsed)) +
+        fact('Last used', p.lastUsed ? '<span title="' + esc(uxFullDate(p.lastUsed)) + '">' + esc(uxAgo(p.lastUsed)) + '</span>' : 'Never') +
         fact('Cost per use', p.costPerUse === null ? '—' : esc(money(p.costPerUse))) +
+        (p.material ? fact('Material', esc(p.material)) : '') +
+        (p.storage ? fact('Storage', esc(p.storage)) : '') +
       '</dl>' +
     '</div>';
 
     // catalog link / Stock Watch
     html += window.MPCatalogUI ? (catalogState.failed && p.catalogId ? '<div class="mc-card mc-cat-card"><div class="mc-section-head"><h2>Catalog link</h2></div><p class="mc-muted">Catalog data unavailable right now.</p></div>' : window.MPCatalogUI.penCardHtml(p)) : '';
+
+    html += '</div><div class="ux-detail-right">';
+
+    if (window.MPUXRecap) html += window.MPUXRecap.detail(ux, p);
 
     // transactions for pen
     var txns = p.txns.slice().reverse(); // newest first
@@ -1292,18 +1849,33 @@
       .sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
     html += '<div class="mc-section">' +
       '<div class="mc-section-head"><h2>Usage history (' + p.daysUsed + ')</h2></div>' +
-      (uses.length ? '<div class="mc-list">' + uses.map(function (u) { return usageRowHtml(u); }).join('') + '</div>' : '<div class="mc-empty">Not used yet.</div>') +
+      (uses.length ? '<details class="ux-details"><summary>Show usage history</summary><div class="mc-list">' + uses.map(function (u) { return usageRowHtml(u); }).join('') + '</div></details>' : '<div class="mc-empty">Not used yet.</div>') +
     '</div>';
+
+    var rawPen = (state.data.pens || []).filter(function (x) { return x.id === p.id; })[0] || p;
+    if (window.MPNextForm && rawPen.extraDetails) {
+      var detailObj = window.MPNextForm.parseDetails(rawPen.extraDetails);
+      delete detailObj['Value currency'];
+      var detailHtml = window.MPNextForm.detailsListHtml(detailObj, esc);
+      if (detailHtml) html += '<section class="mc-card next-extra"><h2>Details</h2>' + detailHtml + '</section>';
+    }
+    html += '<details class="ux-details ux-record"><summary>Record details</summary><p>Pen: ' + esc(p.id) + '</p>' +
+      p.txns.map(function (t) { return '<p>' + esc(t.id) + ' · ' + esc(t.type) + ' · ' + esc(t.date ? uxFullDate(t.date) : 'Date unknown') + '</p>'; }).join('') +
+      '</details>';
 
     // edit + delete
     html += '<div class="mc-row-actions" style="margin-top:18px;">' +
       '<button type="button" class="mc-btn" id="mc-edit-pen">Edit pen</button>' +
+      '<button type="button" class="mc-btn" id="mc-dup-pen">Duplicate</button>' +
+      '<button type="button" class="mc-btn" id="ux-detail-pin" aria-pressed="' + uxIsFav(p) + '">' + (uxIsFav(p) ? 'Unpin favorite' : 'Pin favorite') + '</button>' +
       '<button type="button" class="mc-btn mc-btn-danger" id="mc-delete-pen">Delete pen</button>' +
-    '</div>';
+    '</div></div></div>';
 
     appEl.innerHTML = html;
 
     bindBack();
+    bindClick('#ux-detail-pin', function () { uxPin(p); });
+    if (window.MPUXRecap) window.MPUXRecap.bindDetail(ux, p);
     $all('#mc-photos img[data-photo-kind]', appEl).forEach(watchPhoto);
 
     var input = $('#mc-photo-input');
@@ -1331,11 +1903,19 @@
     if (window.MPCatalogUI) { bindCatalogCard(p); if (p.catalogId) ensureCatalog(); }
 
     $('#mc-edit-pen').addEventListener('click', function () { openEditPenModal(p); });
+    var dupBtn = $('#mc-dup-pen');
+    if (dupBtn) dupBtn.addEventListener('click', function () {
+      var raw = (state.data.pens || []).filter(function (x) { return x.id === p.id; })[0] || p;
+      state.nextDuplicate = { maker: raw.maker, model: raw.model, variant: raw.variant, material: raw.material, extraDetails: raw.extraDetails || '' };
+      state.addTab = 'pen';
+      state.wishAdd = false;
+      location.hash = '#add';
+    });
     $('#mc-delete-pen').addEventListener('click', function () {
-      confirmModal('Delete pen?', 'This deletes ' + p.id + ' along with its transactions and usage entries. Photos stay in your Drive folder.', 'Delete', function () {
+      confirmModal('Delete pen?', 'This permanently deletes ' + penTitle(p) + ' along with its transactions and usage entries. Photos stay in your Drive folder.', 'Delete', function () {
         if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
         var api = dataApi();
-        Promise.resolve()
+        uxFlush()
           .then(function () {
             return api.deleteTxns ? api.deleteTxns(p.txns.map(function (t) { return t.id; })) : Promise.all(p.txns.map(function (t) { return api.deleteTxn(t.id); }));
           })
@@ -1373,8 +1953,8 @@
     if (!ids.length && p.officialPhoto) {
       html += '<div class="mc-photo"><img data-photo-kind="url" data-photo-key="' + esc(p.officialPhoto) + '" alt=""></div>';
     }
-    if (!ids.length) {
-      html += '<div class="mc-photo-empty">No photos yet</div>';
+    if (!ids.length && !p.officialPhoto) {
+      html = uxPhoto(p, 'ux-detail-placeholder');
     }
     // wire deletes after insertion (handled in renderPenDetail via delegation)
     return html;
@@ -1509,31 +2089,9 @@
   }
 
   function toggleUsedToday(pen, btn) {
-    if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
-    var api = dataApi();
     var existing = findTodayUsage(pen.id);
-    var t = state.model.today;
-
-    if (existing) {
-      btn.disabled = true;
-      api.deleteUsage(existing.id).then(function () {
-        toast('Saved');
-        return reloadData();
-      }).catch(function (err) {
-        btn.disabled = false;
-        toast(err && err.message ? err.message : 'Could not undo.', true);
-      });
-    } else {
-      var wid = M.nextId('U-', state.data.usage.map(function (u) { return u.id; }), 4);
-      btn.disabled = true;
-      api.addUsage({ id: wid, date: t, penId: pen.id, refill: '', note: '' }).then(function () {
-        toast('Saved');
-        return reloadData();
-      }).catch(function (err) {
-        btn.disabled = false;
-        toast(err && err.message ? err.message : 'Could not log usage.', true);
-      });
-    }
+    if (existing) uxRemoveUsage(existing);
+    else uxLog(pen, state.model.today, false);
   }
 
   /* ---- edit pen modal ---- */
@@ -1553,6 +2111,7 @@
       '</div>' +
       '<div class="mc-field"><label for="ep-est">Est. current value</label><input id="ep-est" type="number" inputmode="decimal" step="0.01" value="' + (p.estValue === null || p.estValue === undefined ? '' : esc(p.estValue)) + '"></div>' +
       '<div class="mc-field"><label for="ep-notes">Notes</label><textarea id="ep-notes">' + esc(p.notes || '') + '</textarea></div>' +
+      (window.MPNextForm ? '<div id="ep-extra-slot">' + window.MPNextForm.makerFieldsHtml(p.maker, (function () { var d = window.MPNextForm.parseDetails(p.extraDetails || ''); delete d['Value currency']; return d; })(), esc) + '</div>' : '') +
       datalistsHtml();
 
     promptModal('Edit pen', fields, 'Save', function (form) {
@@ -1572,6 +2131,12 @@
         estValue: est === null ? '' : est
       };
       if (est !== null) updates.valueDate = todayStr();
+      if (window.MPNextForm && form.querySelector('#ep-extra-slot')) {
+        var prevDetails = window.MPNextForm.parseDetails(p.extraDetails || '');
+        var nextDetails = window.MPNextForm.readMakerFields(form.querySelector('#ep-extra-slot'));
+        if (prevDetails['Value currency']) nextDetails['Value currency'] = prevDetails['Value currency'];
+        updates.extraDetails = window.MPNextForm.serializeDetails(nextDetails);
+      }
       // refresh catalog match if changed, but never replace a link the user chose
       var match = p.catalogId ? null : matchCatalog(maker, model);
       if (match) {
@@ -1595,7 +2160,7 @@
     return '<button type="button" class="mc-list-row is-button" data-txn-id="' + esc(t.id) + '">' +
       '<div class="mc-list-main">' +
         '<span class="mc-list-title">' + esc(label) + (t.counterparty ? ' · ' + esc(t.counterparty) : '') + '</span>' +
-        '<span class="mc-list-sub">' + esc(t.date || '—') + (t.payment ? ' · ' + esc(t.payment) : '') + (t.notes ? ' · ' + esc(t.notes) : '') + '</span>' +
+        '<span class="mc-list-sub">' + esc(t.date ? uxDate(t.date) : 'Date unknown') + (t.payment ? ' · ' + esc(t.payment) : '') + (t.notes ? ' · ' + esc(t.notes) : '') + '</span>' +
       '</div>' +
       '<div class="mc-list-amt ' + amtCls + '">' + esc(amtText) + '</div>' +
     '</button>';
@@ -1616,10 +2181,11 @@
     var onDetail = state.view === 'pen';
     return '<div class="mc-list-row">' +
       '<div class="mc-list-main">' +
-        '<span class="mc-list-title">' + esc(onDetail ? (u.date || '—') : name) + '</span>' +
-        '<span class="mc-list-sub">' + (onDetail ? '' : esc(u.date || '—')) + (u.refill ? (onDetail ? '' : ' · ') + esc(u.refill) : '') + (u.note ? ' · ' + esc(u.note) : '') + '</span>' +
+        '<span class="mc-list-title">' + esc(onDetail ? uxFullDate(u.date) : name) + '</span>' +
+        '<span class="mc-list-sub">' + (onDetail ? '' : esc(uxDate(u.date))) + (u.refill ? (onDetail ? '' : ' · ') + esc(u.refill) : '') + (u.note ? ' · ' + esc(u.note) : '') + '</span>' +
       '</div>' +
-      '<button type="button" class="mc-btn mc-btn-sm" data-del-usage="' + esc(u.id) + '">Delete</button>' +
+      '<span class="ux-row-buttons">' + (p && u.date ? '<button type="button" class="mc-btn mc-btn-sm" data-edit-usage="' + esc(u.id) + '">Note</button>' : '') +
+      '<button type="button" class="mc-btn mc-btn-sm" data-del-usage="' + esc(u.id) + '">Delete</button></span>' +
     '</div>';
   }
 
@@ -1628,11 +2194,16 @@
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         var id = btn.getAttribute('data-del-usage');
-        confirmModal('Delete usage entry?', 'This removes one day of use from the pen.', 'Delete', function () {
-          if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
-          dataApi().deleteUsage(id).then(function () { toast('Saved'); return reloadData(); })
-            .catch(function (err) { toast(err && err.message ? err.message : 'Delete failed.', true); });
-        }, true);
+        var u = state.data.usage.filter(function (x) { return String(x.id) === String(id); })[0];
+        if (u) uxRemoveUsage(u);
+      });
+    });
+    $all('[data-edit-usage]', appEl).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-edit-usage');
+        var u = state.data.usage.filter(function (x) { return String(x.id) === String(id); })[0];
+        var p = u && findPen(u.penId);
+        if (p && M.isoDate(u.date)) uxNote(p, M.isoDate(u.date));
       });
     });
   }
@@ -1649,7 +2220,7 @@
     if (!qaScriptPromise) {
       qaScriptPromise = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/collection/quick-suggestions.js?v=20261228d';
+        script.src = '/collection/quick-suggestions.js?v=20261228h';
         script.onload = resolve;
         script.onerror = function () { script.remove(); reject(new Error('Could not load suggestions.')); };
         document.head.appendChild(script);
@@ -1665,7 +2236,9 @@
       html = '<div class="mc-qa-head"><h1>Add transaction</h1>' +
         '<button type="button" class="mc-qa-link" data-addtab="pen">Add a pen instead</button></div>' + txnFormHtml();
     } else {
-      html = '<div class="mc-qa-head"><h1>Add pen</h1></div>' + penFormHtml() +
+      html = '<div class="mc-qa-head"><h1>Add pen</h1>' +
+        (window.MPUXParse ? '<button type="button" class="ux-chip ux-line-toggle" id="pf-line-toggle" aria-expanded="false" aria-controls="pf-line-box">One-line entry</button>' : '') +
+        '</div>' + penFormHtml() +
         '<div class="mc-qa-secondary"><button type="button" class="mc-qa-link" data-addtab="txn">Log a sale, trade or other transaction</button></div>';
     }
     appEl.innerHTML = html;
@@ -1678,6 +2251,12 @@
     });
     if (state.addTab === 'pen') bindPenForm();
     else bindTxnForm();
+    bindClick('#pf-line-toggle', function () {
+      var box = $('#pf-line-box');
+      box.open = !box.open;
+      this.setAttribute('aria-expanded', box.open ? 'true' : 'false');
+      if (box.open) $('#pf-line').focus();
+    });
   }
 
   function datalistsHtml() {
@@ -1725,15 +2304,23 @@
         (id === 'pf-model' ? '<div id="pf-stock-status" class="mc-qa-picked-status" hidden></div>' : '');
     }
 
-    return '<form class="mc-form mc-qa" id="mc-pen-form" novalidate>' +
+    var wish = state.view === 'wishlist' && state.wishAdd;
+    return '<form class="mc-form mc-qa' + (wish ? ' is-wish' : '') + '" id="mc-pen-form" novalidate>' +
+      (wish || !window.MPUXParse ? '' :
+        '<details class="ux-line" id="pf-line-box"><summary>Or describe it in one line</summary>' +
+        '<div class="mc-field"><label for="pf-line">Describe your pen</label>' +
+        '<input id="pf-line" type="text" autocomplete="off" placeholder="Grimsmo Saga titanium $325 yesterday">' +
+        '<button type="button" class="mc-btn" id="pf-line-fill">Fill in the form</button></div>' +
+        '<div id="pf-line-result" aria-live="polite"></div></details>') +
       text('pf-maker', 'Maker', 'Type a maker') +
       text('pf-model', 'Model', 'Type a model') +
       '<div class="mc-qa-pair">' +
-        '<div class="mc-field"><label for="pf-price">Price paid</label>' +
+        '<div class="mc-field"><label for="pf-price">' + (wish ? 'Target price' : 'Price paid') + '</label>' +
           '<input id="pf-price" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="pf-price-hint">' +
           '<span class="mc-qa-hint" id="pf-price-hint"></span></div>' +
         '<div class="mc-field"><label for="pf-date" id="pf-date-label">Date bought <span>(optional)</span></label>' +
-          '<input id="pf-date" type="date" value="">' +
+          '<div class="ux-date-wrap" id="pf-date-wrap"><input id="pf-date" type="text" value="" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. yesterday" aria-describedby="pf-date-hint">' +
+          '<label class="ux-calendar-btn" title="Choose from calendar"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><input id="pf-calendar" class="ux-calendar" type="date" aria-label="Choose date from calendar" title="Choose date from calendar"></label></div>' +
           '<div class="mc-qa-month" id="pf-month-box" hidden>' +
             '<select id="pf-month" aria-label="Month bought"><option value="">Month</option>' +
               months.map(function (m, i) { return '<option value="' + pad2(i + 1) + '">' + m.slice(0, 3) + '</option>'; }).join('') +
@@ -1741,12 +2328,16 @@
             '<select id="pf-year" aria-label="Year bought"><option value="">Year</option>' + years + '</select>' +
           '</div>' +
           '<div class="mc-qa-date-actions">' +
-            '<button type="button" class="mc-qa-link" id="pf-today">Today</button>' +
+            (wish || !window.MPNextForm ? '<button type="button" class="mc-qa-link" id="pf-today">Today</button>' : '') +
             '<button type="button" class="mc-qa-link" id="pf-month-toggle" aria-pressed="false">Month / year</button>' +
             '<button type="button" class="mc-qa-link" id="pf-date-clear" hidden>Clear</button>' +
           '</div>' +
+          '<span class="mc-qa-hint" id="pf-date-hint" aria-live="polite"></span>' +
         '</div>' +
       '</div>' +
+      (wish || !window.MPNextForm ? '' : window.MPNextForm.boughtHtml(esc)) +
+      (wish || !window.MPNextForm ? '' : window.MPNextForm.compactRowHtml(esc)) +
+      (wish || !window.MPNextForm ? '' : '<div id="next-qty-extra"></div>') +
       '<details class="mc-qa-more" id="pf-more">' +
         '<summary>More details</summary>' +
         '<div class="mc-qa-more-body">' +
@@ -1764,16 +2355,21 @@
               PAYMENTS.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('') +
             '</select></div>' +
           '</div>' +
+          (wish ? '<div class="mc-field"><label for="pf-priority">Priority</label><select id="pf-priority"><option value=""></option>' +
+              PRIORITIES.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select></div>' +
+            '<div class="mc-field"><label for="pf-link">Link</label><input id="pf-link" type="url" inputmode="url" placeholder="https://"></div>' : '') +
+          (wish || !window.MPNextForm ? '' : '<div id="next-maker-slot"></div>') +
           '<div class="mc-field"><label for="pf-notes">Notes</label><textarea id="pf-notes"></textarea></div>' +
           '<div class="mc-field"><label for="pf-photo">Photo</label><input id="pf-photo" type="file" accept="image/*"></div>' +
         '</div>' +
       '</details>' +
       '<p class="mc-qa-error" id="pf-error" role="alert" hidden></p>' +
       '<div class="mc-qa-actions">' +
-        '<button type="submit" class="mc-btn mc-btn-primary" id="pf-save">Add pen</button>' +
+        '<button type="submit" class="mc-btn mc-btn-primary" id="pf-save">' + (wish ? 'Add to wishlist' : 'Add pen') + '</button>' +
         '<button type="submit" class="mc-btn" id="pf-next">Add &amp; next</button>' +
       '</div>' +
     '</form>';
+
   }
 
   function qaThumb(image) {
@@ -1791,7 +2387,44 @@
     return '<span class="mc-qa-status is-past">Past catalog</span>';
   }
 
+  // Typical price for a model family. Family prices only counted USD listings, so
+  // makers priced in other currencies (e.g. Autmog in CAD) had none. Use the median
+  // of the family's listing prices, converted to USD when rates are available.
+  function qaFamilyPrice(f) {
+    if (!f || f.kind !== 'family') return null;
+    if (f.price != null && f.price !== '') return { amount: Number(f.price), currency: String(f.currency || 'USD').toUpperCase() };
+    var items = Array.isArray(f.items) ? f.items : [];
+    var usdVals = [], byCur = {};
+    items.forEach(function (it) {
+      if (!it || it.price == null || it.price === '') return;
+      var n = Number(it.price);
+      if (!isFinite(n) || n <= 0) return;
+      var c = String(it.currency || 'USD').toUpperCase();
+      (byCur[c] = byCur[c] || []).push(n);
+      if (window.MPCurrency) {
+        var u = window.MPCurrency.convert(n, c, 'USD');
+        if (u != null && isFinite(u)) usdVals.push(u);
+      } else if (c === 'USD') usdVals.push(n);
+    });
+    function med(a) {
+      a = a.slice().sort(function (x, y) { return x - y; });
+      if (!a.length) return null;
+      var i = Math.floor(a.length / 2);
+      return a.length % 2 ? a[i] : Math.round((a[i - 1] + a[i]) * 50) / 100;
+    }
+    var priced = Object.keys(byCur).reduce(function (t, c) { return t + byCur[c].length; }, 0);
+    if (usdVals.length && usdVals.length === priced) return { amount: Math.round(med(usdVals) * 100) / 100, currency: 'USD' };
+    var curs = Object.keys(byCur);
+    if (curs.length === 1) return { amount: med(byCur[curs[0]]), currency: curs[0] };
+    return null;
+  }
+
   function qaPrice(item) {
+    if (item && item.kind === 'family' && (item.price == null || item.price === '')) {
+      var fp = qaFamilyPrice(item);
+      if (!fp) return '';
+      item = { price: fp.amount, currency: fp.currency };
+    }
     if (!item || item.price == null || item.price === '') return '';
     var n = Number(item.price);
     if (!isFinite(n)) return '';
@@ -1802,6 +2435,7 @@
 
   function bindPenForm() {
     var form = $('#mc-pen-form');
+    var wishMode = form.classList.contains('is-wish');
     function el(id) { return form.querySelector('#pf-' + id); }
     var maker = el('maker'), model = el('model');
     var touched = {};
@@ -1817,7 +2451,9 @@
     }
     function canonical(s) {
       var m = idx() && idx().findMaker(s);
-      return m ? m.name : String(s || '').trim();
+      if (m) return m.name;
+      var alias = nextCanonicalMaker(s);
+      return alias || String(s || '').trim();
     }
     function mk(s) {
       var m = idx() && idx().findMaker(s);
@@ -1871,7 +2507,15 @@
             out.push({ value: p.name, title: p.name, sub: 'In your collection' });
           }
         });
+        var aliasHits = nextAliasNames(q);
+        aliasHits.forEach(function (name) {
+          var m = x.findMaker(name);
+          if (!m || seen.has(m.key)) return;
+          seen.add(m.key);
+          out.push({ value: m.name, title: m.name, sub: 'Alias for ' + String(q || '').trim().toUpperCase() });
+        });
         x.searchMakers(q, keys, 8).forEach(function (m) {
+          if (seen.has(m.key)) return;
           seen.add(m.key);
           out.push({ value: m.name, title: m.name, sub: keys.indexOf(m.key) >= 0 ? 'In your collection' : (m.items.length ? m.items.length + (m.items.length === 1 ? ' listing' : ' listings') : '') , order: keys.indexOf(m.key) });
         });
@@ -1891,12 +2535,13 @@
     function modelOptions(q) {
       var x = idx();
       var name = maker.value.trim();
+      if (name && !(x && x.findMaker(name))) name = nextCanonicalMaker(name) || name;
       var out = [];
       if (x) {
         x.searchModels(q, name, 8).forEach(function (it) {
           var info = it.maker || '';
           if (it.kind === 'family') {
-            info += (info ? ' · ' : '') + (it.stockCount ? 'Stock Watch' : 'Model family');
+            info += (info ? ' · ' : '') + (it.stockCount ? 'Stock Watch' : 'Several versions');
           } else if (it.stockSource) {
             var shop = it.stockShop || it.shop || it.maker;
             info = shop === it.maker ? shop : (it.maker + ' · ' + shop);
@@ -1976,7 +2621,7 @@
       var statusBox = el('stock-status');
       var badge = qaStatus(picked);
       if (badge) {
-        var pickedShop = picked.kind === 'family' ? 'Model family' : picked.stockSource ? (picked.stockShop || picked.shop || picked.maker) : 'Model History';
+        var pickedShop = picked.kind === 'family' ? 'Several versions' : picked.stockSource ? (picked.stockShop || picked.shop || picked.maker) : 'Model History';
         statusBox.innerHTML = badge + '<span>' + esc(pickedShop) + '</span>';
         statusBox.hidden = false;
       } else {
@@ -1985,7 +2630,7 @@
       }
       if (!picked) { box.hidden = true; box.innerHTML = ''; return; }
       box.innerHTML = qaThumb(picked.image);
-      box.title = picked.kind === 'family' ? 'Model family' : 'Linked to catalog';
+      box.title = picked.kind === 'family' ? 'Several versions' : 'Linked to catalog';
       box.hidden = false;
       bindImages(box);
     }
@@ -2000,14 +2645,69 @@
       });
     }
 
+    function nextRetailSuggestion() {
+      if (!picked) return null;
+      var basePrice = picked.price, baseCur = picked.currency;
+      if (picked.kind === 'family' && (basePrice == null || basePrice === '')) {
+        var fp = qaFamilyPrice(picked);
+        if (fp) { basePrice = fp.amount; baseCur = fp.currency; }
+      }
+      if (basePrice == null || basePrice === '') return null;
+      var n = Number(basePrice);
+      if (!isFinite(n) || n <= 0) return null;
+      var from = String(baseCur || 'USD').toUpperCase();
+      var target = window.MPCurrency ? window.MPCurrency.defaultCode() : 'USD';
+      if (from === target) return { amount: n, from: from, converted: false };
+      if (!window.MPCurrency) return null;
+      var v = window.MPCurrency.convert(n, from, target);
+      if (v === null) return { amount: null, from: from, converted: false, unavailable: true };
+      var rounded = target === 'JPY' ? Math.round(v) : Math.round(v * 100) / 100;
+      return { amount: rounded, from: from, converted: true };
+    }
+
     function updatePriceHint() {
       var hint = el('price-hint');
-      var suggested = picked ? window.MPSuggest.usd(picked) : null;
-      if (!touched.price && suggested != null && el('price').value !== '') {
-        hint.textContent = picked.kind === 'family' ? 'Typical retail price, suggested' : 'Retail price, suggested';
-      } else if (picked && picked.price != null && suggested == null && !el('price').value) {
-        hint.textContent = 'Listed at ' + qaPrice(picked) + '. Enter USD.';
+      var sug = nextRetailSuggestion();
+      var priceEl = el('price');
+      if (sug && sug.amount != null && priceEl.value === '' && !touched.price) {
+        var dc = window.MPCurrency ? window.MPCurrency.defaultCode() : 'USD';
+        priceEl.value = dc === 'JPY' ? String(Math.round(sug.amount)) : Number(sug.amount).toFixed(2);
+        priceEl.setAttribute('data-retail-filled', '1');
+      }
+      if (sug && sug.amount != null && priceEl.getAttribute('data-retail-filled') === '1' && priceEl.value !== '') {
+        var label = picked.kind === 'family' ? 'Typical retail price' : 'Retail price';
+        var shown = window.MPCurrency ? window.MPCurrency.format(sug.amount, window.MPCurrency.defaultCode()) : String(sug.amount);
+        hint.textContent = label + ' ' + shown + ' filled in' +
+          (sug.converted ? ' (converted from ' + qaPrice(picked) + (window.MPCurrency && window.MPCurrency.ratesDate() ? ', ' + window.MPCurrency.note() : '') + ')' : '') +
+          '. Change it to what you paid.';
+      } else if (sug && sug.unavailable && !priceEl.value) {
+        hint.textContent = 'Listed at ' + qaPrice(picked) + '. Exchange rate unavailable, so enter the price yourself.';
+      } else if (picked && picked.price != null && !sug && !priceEl.value) {
+        hint.textContent = 'Listed at ' + qaPrice(picked) + '.';
       } else hint.textContent = '';
+    }
+
+    function nextMatchTypedModel() {
+      if (picked || !idx()) return;
+      var m = idx().findMaker(canonical(maker.value));
+      if (!m) return;
+      var want = window.MPSuggest.norm(model.value);
+      if (!want) return;
+      var hits = m.items.filter(function (it) { return it.catalogId && it.n === want; });
+      if (hits.length === 1) {
+        picked = hits[0];
+        addPick = picked.catalogId ? picked : null;
+        renderSelected();
+        updatePriceHint();
+      } else if (!hits.length) {
+        // A unique family name typed exactly also counts.
+        var fam = (m.families ? Array.from(m.families.values()) : []).filter(function (f) { return f && f.n === want; });
+        if (fam.length === 1) {
+          picked = fam[0];
+          renderSelected();
+          updatePriceHint();
+        }
+      }
     }
 
     function setAuto(values) {
@@ -2033,7 +2733,7 @@
         maker.value = picked.maker;
         model.value = picked.name;
         setAuto({
-          price: window.MPSuggest.usd(picked),
+          price: '',
           variant: picked.variant || '',
           material: picked.material || '',
           seller: picked.seller || ''
@@ -2215,12 +2915,34 @@
     model.addEventListener('input', function () {
       if (picked && model.value !== picked.name) detach();
     });
+    model.addEventListener('change', function () { nextMatchTypedModel(); });
+    maker.addEventListener('change', function () { nextMatchTypedModel(); });
     autoFields.forEach(function (id) {
       el(id).addEventListener('input', function () {
         touched[id] = true;
-        if (id === 'price') updatePriceHint();
+        if (id === 'price') { el('price').removeAttribute('data-retail-filled'); updatePriceHint(); }
       });
     });
+    // A retail price that was filled in is a suggestion. The first edit replaces it
+    // instead of appending, so typing 300 over 575 does not become 575300.
+    (function () {
+      var priceEl = el('price');
+      function retailStillThere() { return priceEl.getAttribute('data-retail-filled') === '1' && priceEl.value !== ''; }
+      priceEl.addEventListener('focus', function () {
+        if (retailStillThere()) setTimeout(function () { if (retailStillThere()) priceEl.select(); }, 0);
+      });
+      priceEl.addEventListener('beforeinput', function (e) {
+        if (!retailStillThere()) return;
+        var all = priceEl.selectionStart === 0 && priceEl.selectionEnd === priceEl.value.length;
+        if (all) return;
+        if (e.inputType && e.inputType.indexOf('insert') === 0) {
+          priceEl.value = '';
+        } else if (e.inputType && e.inputType.indexOf('delete') === 0) {
+          priceEl.value = '';
+          e.preventDefault();
+        }
+      });
+    })();
     el('selected').addEventListener('click', function (e) {
       var b = e.target.closest('[data-qa-material]');
       if (!b) return;
@@ -2240,44 +2962,211 @@
     document.addEventListener('pointerdown', outside, true);
     qaCleanup = cleanup;
 
+    function parsedDate() {
+      var raw = el('date').value.trim();
+      if (!raw) return { ok: false, empty: true };
+      if (window.MPUXParse) return window.MPUXParse.date(raw, todayStr());
+      return /^\d{4}-\d{2}-\d{2}$/.test(raw) ? { ok: true, date: raw, approx: false } : { ok: false, error: 'Enter a date.' };
+    }
+
     function syncDate() {
-      var has = monthMode ? !!(el('month').value || el('year').value) : !!el('date').value;
+      var parsed = parsedDate();
+      var has = monthMode ? !!(el('month').value || el('year').value) : !!el('date').value.trim();
       el('date-clear').hidden = !has;
       el('date').hidden = monthMode;
+      el('date-wrap').hidden = monthMode;
       el('month-box').hidden = !monthMode;
       el('month-toggle').setAttribute('aria-pressed', monthMode ? 'true' : 'false');
       el('month-toggle').textContent = monthMode ? 'Exact date' : 'Month / year';
       el('date-label').setAttribute('for', monthMode ? 'pf-month' : 'pf-date');
+      var hint = el('date-hint');
+      hint.textContent = '';
+      el('date').removeAttribute('aria-invalid');
+      if (!monthMode && has) {
+        if (parsed.ok) {
+          hint.textContent = parsed.approx ? 'Month: ' + UX_MONTHS[Number(parsed.date.slice(5, 7)) - 1] + ' ' + parsed.date.slice(0, 4) + ' (day not recorded)' : uxFullDate(parsed.date);
+          el('calendar').value = parsed.date;
+        } else {
+          hint.textContent = parsed.error || 'Enter a date such as yesterday or Mar 2025.';
+          el('date').setAttribute('aria-invalid', 'true');
+        }
+      } else if (!has) {
+        el('calendar').value = '';
+      }
     }
-    el('today').addEventListener('click', function () {
+    function setDate(value) {
       monthMode = false;
       el('month').value = '';
       el('year').value = '';
-      el('date').value = todayStr();
+      el('date').value = value || '';
       syncDate();
-    });
+    }
+    if (el('today')) el('today').addEventListener('click', function () { setDate(todayStr()); });
+    el('calendar').max = todayStr();
+    el('calendar').addEventListener('change', function () { setDate(this.value); });
     el('month-toggle').addEventListener('click', function () {
       monthMode = !monthMode;
       if (monthMode) {
-        var d = el('date').value;
+        var pd = parsedDate(), d = pd.ok ? pd.date : '';
         el('month').value = d ? d.slice(5, 7) : '';
         el('year').value = d ? d.slice(0, 4) : '';
       } else {
         var mm = el('month').value, yy = el('year').value;
-        el('date').value = mm && yy ? yy + '-' + mm + '-01' : '';
+        el('date').value = mm && yy ? UX_MONTHS[Number(mm) - 1] + ' ' + yy : '';
       }
       syncDate();
     });
-    el('date-clear').addEventListener('click', function () {
-      el('date').value = '';
-      el('month').value = '';
-      el('year').value = '';
-      syncDate();
+    el('date-clear').addEventListener('click', function () { setDate(''); nextBoughtPrecision = ''; });
+    var nextBoughtPrecision = '';
+    var nextMarket = '';
+    var nextMarketTouched = false;
+    var nextBasis = 'each';
+    if (window.MPNextForm) window.MPNextForm.injectStyles();
+    $all('[data-next-bought]', form).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var kind = b.getAttribute('data-next-bought');
+        var v = window.MPNextForm.boughtValue(kind, todayStr());
+        monthMode = false;
+        el('month-box').hidden = true;
+        el('date').value = kind === 'today' ? todayStr() : (kind === 'longago' ? '' : v.label.replace(/^This month \(|\)$/g, '').replace(/^This year \(|\)$/g, ''));
+        if (kind === 'month') el('date').value = v.label.replace('This month (', '').replace(')', '');
+        if (kind === 'year') el('date').value = v.date.slice(0, 4);
+        if (kind === 'longago') el('date').value = 'Long ago';
+        nextBoughtPrecision = v.precision;
+        $all('[data-next-bought]', form).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var hint = el('date-hint');
+        hint.textContent = v.label;
+      });
     });
+    ['date'].forEach(function (id) {
+      el(id).addEventListener('input', function () {
+        nextBoughtPrecision = '';
+        $all('[data-next-bought]', form).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      });
+    });
+    function nextRefreshMakerFields() {
+      var slot = form.querySelector('#next-maker-slot');
+      if (!slot || !window.MPNextForm) return;
+      var prev = window.MPNextForm.readMakerFields(slot);
+      slot.innerHTML = window.MPNextForm.makerFieldsHtml(canonical(maker.value), prev, esc);
+      var addBtn = slot.querySelector('#next-custom-add');
+      if (addBtn) addBtn.addEventListener('click', function () {
+        var input = slot.querySelector('#next-custom-label');
+        var label = (input.value || '').trim();
+        if (!label) return;
+        var vals = window.MPNextForm.readMakerFields(slot);
+        if (!(label in vals)) vals[label] = ' ';
+        slot.innerHTML = window.MPNextForm.makerFieldsHtml(canonical(maker.value), vals, esc);
+        var created = slot.querySelector('[data-next-mf="' + label.replace(/"/g, '') + '"]');
+        if (created) created.focus();
+        nextRefreshMakerFieldsKeep(slot);
+      });
+    }
+    function nextRefreshMakerFieldsKeep(slot) {
+      var addBtn = slot.querySelector('#next-custom-add');
+      if (addBtn && !addBtn.__bound) {
+        addBtn.__bound = true;
+        addBtn.addEventListener('click', function () {
+          var input = slot.querySelector('#next-custom-label');
+          var label = (input.value || '').trim();
+          if (!label) return;
+          var vals = window.MPNextForm.readMakerFields(slot);
+          vals[label] = vals[label] || ' ';
+          slot.innerHTML = window.MPNextForm.makerFieldsHtml(canonical(maker.value), vals, esc);
+          nextRefreshMakerFieldsKeep(slot);
+        });
+      }
+    }
+    function nextSuggestMarket() {
+      if (nextMarketTouched || !window.MPNextForm) return;
+      var sellerEl = el('seller');
+      var seller = sellerEl ? sellerEl.value.trim() : '';
+      var makerName = canonical(maker.value);
+      var retailer = false;
+      try {
+        var x = idx();
+        if (x && seller && x.retailers) retailer = x.retailers.some(function (r) { return String(r).toLowerCase() === seller.toLowerCase(); });
+      } catch (e) {}
+      var sug = window.MPNextForm.suggestMarket({ seller: seller, maker: makerName, sellerIsRetailer: retailer, sellerIsMaker: !seller });
+      nextMarket = sug.market || '';
+      $all('[data-next-market]', form).forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-next-market') === nextMarket ? 'true' : 'false');
+      });
+      var hint = form.querySelector('#next-market-hint');
+      if (hint) hint.textContent = nextMarket ? sug.reason : '';
+    }
+    $all('[data-next-market]', form).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-next-market');
+        nextMarketTouched = true;
+        nextMarket = nextMarket === v ? '' : v;
+        $all('[data-next-market]', form).forEach(function (x) {
+          x.setAttribute('aria-pressed', x.getAttribute('data-next-market') === nextMarket ? 'true' : 'false');
+        });
+        var hint = form.querySelector('#next-market-hint');
+        if (hint) hint.textContent = '';
+      });
+    });
+    if (el('seller')) el('seller').addEventListener('change', nextSuggestMarket);
+    maker.addEventListener('change', function () { nextRefreshMakerFields(); nextSuggestMarket(); });
+    var qty = form.querySelector('#next-qty');
+    var qtyExtra = form.querySelector('#next-qty-extra');
+    if (qty && qtyExtra && window.MPNextForm) {
+      qtyExtra.innerHTML =
+        '<div role="group" aria-label="Price is" class="next-qty-basis" id="next-qty-basis" hidden>' +
+        '<button type="button" class="ux-chip" data-next-basis="each" aria-pressed="true">Price is per pen</button>' +
+        '<button type="button" class="ux-chip" data-next-basis="total" aria-pressed="false">Price is the total</button>' +
+        '</div><span class="mc-qa-hint" id="next-qty-hint"></span>';
+    }
+    $all('[data-next-step]', form).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!qty) return;
+        var n = parseInt(qty.value, 10) || 1;
+        n = Math.max(1, Math.min(50, n + Number(b.getAttribute('data-next-step'))));
+        qty.value = String(n);
+        qty.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+    if (qty) qty.addEventListener('input', function () {
+      var n = parseInt(qty.value, 10) || 1;
+      var basis = form.querySelector('#next-qty-basis');
+      if (basis) basis.hidden = n <= 1;
+      var hint = form.querySelector('#next-qty-hint');
+      if (hint) hint.textContent = n > 1 ? ('Adds ' + n + ' separate pens, so each can be used, sold or numbered on its own.') : '';
+    });
+    $all('[data-next-basis]', form).forEach(function (b) {
+      b.addEventListener('click', function () {
+        nextBasis = b.getAttribute('data-next-basis');
+        $all('[data-next-basis]', form).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+    });
+    nextRefreshMakerFields();
+    nextSuggestMarket();
+    if (state.nextDuplicate) {
+      var dup = state.nextDuplicate;
+      state.nextDuplicate = null;
+      maker.value = dup.maker || '';
+      model.value = dup.model || '';
+      if (dup.variant) el('variant').value = dup.variant;
+      if (dup.material) el('material').value = dup.material;
+      var slot = form.querySelector('#next-maker-slot');
+      if (slot && window.MPNextForm) {
+        slot.innerHTML = window.MPNextForm.makerFieldsHtml(dup.maker, window.MPNextForm.parseDetails(dup.extraDetails || ''), esc);
+        nextRefreshMakerFieldsKeep(slot);
+      }
+      var head = document.querySelector('.mc-qa-head h1');
+      if (head) head.textContent = 'Duplicate pen';
+    }
     ['date', 'month', 'year'].forEach(function (id) {
       el(id).addEventListener('input', syncDate);
       el(id).addEventListener('change', syncDate);
     });
+
+    if (wishMode) {
+      ['date'].forEach(function () { el('date').closest('.mc-field').hidden = true; });
+      ['shipping', 'seller'].forEach(function (id) { el(id).closest('.mc-qa-pair').hidden = true; });
+      el('photo').closest('.mc-field').hidden = true;
+    }
 
     function showError(msg, focus) {
       el('error').textContent = msg;
@@ -2299,13 +3188,29 @@
       if (!makerV) { showError('Enter a maker.', maker); return; }
       if (!modelV) { showError('Enter a model.', model); return; }
 
-      var date = el('date').value;
+      var date = '';
       var approx = false;
-      if (monthMode) {
+      var nextPrecision = '';
+      if (!wishMode && nextBoughtPrecision === 'longago') {
+        date = '';
+        nextPrecision = 'longago';
+      } else if (!wishMode && nextBoughtPrecision === 'year') {
+        date = String(new Date().getFullYear()) + '-01-01';
+        nextPrecision = 'year';
+      } else if (!wishMode && !monthMode) {
+        var enteredDate = parsedDate();
+        if (!enteredDate.ok && !enteredDate.empty) {
+          showError(enteredDate.error || 'Check the date.', el('date'));
+          return;
+        }
+        if (enteredDate.ok) { date = enteredDate.date; approx = !!enteredDate.approx; if (approx) nextPrecision = 'month'; }
+      }
+      if (!wishMode && monthMode) {
         var mm = el('month').value, yy = el('year').value;
         if ((mm && !yy) || (!mm && yy)) { showError('Choose both a month and a year, or clear the date.', el('month')); return; }
         date = mm && yy ? yy + '-' + mm + '-01' : '';
         approx = !!date;
+        if (approx) nextPrecision = 'month';
       }
 
       var amounts = {};
@@ -2340,8 +3245,18 @@
         if (m) exact = m.items.find(function (it) { return it.catalogId && it.n === window.MPSuggest.norm(modelV); }) || null;
       }
       var link = picked || exact;
+      var extraDetails = '';
+      if (window.MPNextForm) {
+        var slot = form.querySelector('#next-maker-slot');
+        var details = slot ? window.MPNextForm.readMakerFields(slot) : {};
+        Object.keys(details).forEach(function (k) { if (String(details[k]).trim() === '') delete details[k]; });
+        extraDetails = window.MPNextForm.serializeDetails(details);
+      }
+      var qtyEl = form.querySelector('#next-qty');
+      var qty = qtyEl ? Math.max(1, Math.min(50, parseInt(qtyEl.value, 10) || 1)) : 1;
       var pen = {
         id: newId, maker: makerV, model: modelV,
+        extraDetails: extraDetails,
         variant: el('variant').value.trim(),
         material: el('material').value.trim(),
         mechanism: '',
@@ -2358,6 +3273,41 @@
           pen.catalogId = histId((legacy.maker || '') + '/' + found.id);
           pen.officialPhoto = found.thumb || found.img || '';
         }
+      }
+
+      if (wishMode) {
+        var wishLink = el('link').value.trim();
+        if (wishLink && !safeLink(wishLink)) { el('more').open = true; showError('Enter a link starting with http:// or https://.', el('link')); return; }
+        if (!wishLink && link && link.source === 'sw' && safeLink(link.url)) wishLink = link.url;
+        var wishNotes = pen.notes;
+        if (pen.material && !pen.variant) pen.variant = pen.material;
+        var wishItem = {
+          id: M.nextId('W-', uxReservedIds('wish', (state.data.wishlist || []).map(function (w) { return w.id; })), 3),
+          maker: pen.maker, model: pen.model, variant: pen.variant,
+          targetPrice: amounts.price === null ? '' : amounts.price,
+          priority: el('priority').value, link: wishLink, notes: wishNotes,
+          bought: '', catalogId: pen.catalogId
+        };
+        qaSaving = true;
+        form.setAttribute('aria-busy', 'true');
+        el('save').disabled = true;
+        el('next').disabled = true;
+        api.addWish(wishItem).then(function () {
+          state.data.wishlist.push(wishItem);
+          qaSaving = false;
+          addPick = null;
+          if (!next && state.view === 'wishlist') state.wishAdd = false;
+          toast('Added ' + penTitle(wishItem) + ' to wishlist');
+          render();
+          return reloadData().catch(function () {});
+        }).catch(function (err) {
+          qaSaving = false;
+          form.removeAttribute('aria-busy');
+          el('save').disabled = false;
+          el('next').disabled = false;
+          showError(err && err.message ? err.message : 'Could not save the wishlist item.');
+        });
+        return;
       }
 
       qaSaving = true;
@@ -2377,31 +3327,77 @@
           progress.photoId = fid;
         });
       }
+      var noteText = '';
+      if (nextPrecision === 'month' && date) noteText = 'Purchase month: ' + date.slice(0, 7);
+      else if (nextPrecision === 'year' && date) noteText = 'Purchase year: ' + date.slice(0, 4);
+      else if (nextPrecision === 'longago') noteText = 'Purchase: long ago';
+      var currencyCode = nextDefaultCurrency();
+      function splitOrEach(value, n, index) {
+        if (value === null || value === undefined) return '';
+        if (n <= 1 || nextBasis !== 'total') return value;
+        return window.MPNextForm.splitAmount(value, n)[index];
+      }
+      function nextWriteCopyTxn(copyId, index) {
+        var needsTxn = date || nextPrecision || amounts.price !== null || amounts.shipping !== null || amounts.tax !== null || seller || payment || nextMarket;
+        progress.savedTxn = progress.savedTxn || {};
+        if (!needsTxn) { progress.savedTxn[index] = true; progress.savedCopies = index + 1; return Promise.resolve(); }
+        if (!progress.txnFor) progress.txnFor = {};
+        if (!progress.txnFor[index]) {
+          progress.txnFor[index] = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }).concat(Object.keys(progress.txnFor).map(function (k) { return progress.txnFor[k]; })), 4);
+        }
+        var txnId = progress.txnFor[index];
+        return api.addTxn({
+          id: txnId, date: date || '', penId: copyId, type: 'Buy',
+          counterparty: seller,
+          amount: splitOrEach(amounts.price, qty, index),
+          shipping: splitOrEach(amounts.shipping, qty, index),
+          fees: splitOrEach(amounts.tax, qty, index),
+          tradeValue: '', payment: payment, tradeId: '',
+          notes: noteText,
+          market: nextMarket || '',
+          datePrecision: nextPrecision || '',
+          currency: currencyCode
+        }).then(function () { progress.savedTxn[index] = true; progress.savedCopies = index + 1; progress.txnSaved = true; });
+      }
       job.then(function () {
         if (progress.photoId) pen.photoIds = [progress.photoId];
-        if (progress.penSaved) return;
-        return api.addPen(pen).then(function () { progress.penSaved = true; });
-      }).then(function () {
-        if (progress.txnSaved) return;
-        if (date || amounts.price !== null || amounts.shipping !== null || amounts.tax !== null || seller || payment) {
-          var txnId = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }), 4);
-          return api.addTxn({
-            id: txnId, date: date || '', penId: newId, type: 'Buy',
-            counterparty: seller,
-            amount: amounts.price === null ? '' : amounts.price,
-            shipping: amounts.shipping === null ? '' : amounts.shipping,
-            fees: amounts.tax === null ? '' : amounts.tax,
-            tradeValue: '', payment: payment, tradeId: '',
-            notes: approx ? 'Purchase month: ' + date.slice(0, 7) : ''
-          }).then(function () { progress.txnSaved = true; });
+        if (!progress.savedCopies) progress.savedCopies = 0;
+        var chain = Promise.resolve();
+        for (var qi = 0; qi < qty; qi++) {
+          (function (index) {
+            chain = chain.then(function () {
+              if (progress.savedPen && progress.savedPen[index]) {
+                if (progress.savedTxn && progress.savedTxn[index]) return;
+                return nextWriteCopyTxn(progress.savedPen[index], index);
+              }
+              var copy = Object.assign({}, pen);
+              var copyId = index === 0 ? newId : M.nextId('P-', state.data.pens.map(function (p) { return p.id; }).concat(progress.copyIds || []), 3);
+              copy.id = copyId;
+              progress.copyIds = (progress.copyIds || []).concat([copyId]);
+              if (index > 0 && copy.extraDetails && window.MPNextForm) {
+                // A serial number belongs to one physical pen, so extra copies start without it.
+                var det = window.MPNextForm.parseDetails(copy.extraDetails);
+                Object.keys(det).forEach(function (k) { if (/^serial/i.test(k)) delete det[k]; });
+                copy.extraDetails = window.MPNextForm.serializeDetails(det);
+              }
+              if (index > 0) copy.photoIds = [];
+              return api.addPen(copy).then(function () {
+                progress.savedPen = progress.savedPen || {};
+                progress.savedPen[index] = copyId;
+                progress.penSaved = true;
+                return nextWriteCopyTxn(copyId, index);
+              });
+            });
+          })(qi);
         }
+        return chain;
       }).then(function () {
         progress.done = true;
         qaRecentMakers = [makerV].concat(qaRecentMakers.filter(function (m) { return mk(m) !== mk(makerV); })).slice(0, 8);
         addPick = null;
         return api.loadAll().then(function (data) {
           state.data = data;
-          state.model = M.build(data, todayStr());
+          state.model = nextBuild(data);
         }, function () {
           // The write succeeded. Keep local state usable even if the refresh failed.
           state.data.pens.push(pen);
@@ -2438,6 +3434,68 @@
         showError(msg);
       });
     });
+    if (el('line')) {
+      var lineResult = el('line-result');
+      var applyLine = function (r, item) {
+        if (qaSaving) return;
+        detach();
+        maker.value = item ? item.maker : (r.maker || '');
+        model.value = r.model || '';
+        ['price', 'material', 'variant'].forEach(function (k) { touched[k] = false; });
+        if (item) pickModel({ item: item });
+        el('price').value = r.price == null ? '' : String(r.price);
+        touched.price = r.price != null;
+        if (r.material) {
+          el('material').value = r.material;
+          touched.material = true;
+          el('more').open = true;
+        }
+        setDate(r.date ? (r.approx ? UX_MONTHS[Number(r.date.slice(5, 7)) - 1] + ' ' + r.date.slice(0, 4) : r.date) : '');
+        Object.keys(controls).forEach(function (k) { controls[k].close(); });
+        updatePriceHint();
+        var messages = [];
+        if (maker.value) messages.push('Maker: ' + maker.value);
+        if (model.value) messages.push('Model: ' + model.value);
+        messages.push(r.price == null ? 'Price: left blank' : 'Price: ' + money(r.price));
+        messages.push(r.date ? 'Date: ' + (r.approx ? el('date').value : uxFullDate(r.date)) : 'Date: left blank');
+        var warnings = (r.warnings || []).slice();
+        lineResult.innerHTML = '<p class="mc-qa-hint">Filled in. Review the fields below before saving.</p><ul>' +
+          messages.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +
+          warnings.map(function (w) { return '<p class="mc-qa-error">' + esc(w) + '</p>'; }).join('') +
+          (!item && r.candidates && r.candidates.length ?
+            '<p class="mc-qa-hint">Several catalog entries could match. Choose one or edit the fields:</p>' + r.candidates.map(function (c, i) {
+              return '<button type="button" class="mc-btn ux-line-choice" data-line-choice="' + i + '">' + esc(c.maker + ' · ' + c.name) + '</button>';
+            }).join('') : '');
+        $all('[data-line-choice]', lineResult).forEach(function (b) {
+          b.addEventListener('click', function () { applyLine(r, r.candidates[Number(b.getAttribute('data-line-choice'))]); });
+        });
+      };
+      var fillLine = function (button) {
+        var raw = el('line').value.trim();
+        if (!raw) { el('line').focus(); return; }
+        var run = function () {
+          if (!form.isConnected) return;
+          var x = idx();
+          var makers = [];
+          pens().forEach(function (p) { if (p.maker) makers.push({ name: p.maker, aliases: [] }); });
+          if (x) x.makers.forEach(function (m) { makers.push({ name: m.name, aliases: m.names || [] }); });
+          // Very short aliases can match unrelated words.
+          makers = makers.map(function (m) { return { name: m.name, aliases: m.aliases.filter(function (a) { return String(a).length > 2; }) }; });
+          var catalog = {
+            makers: makers,
+            search: function (q, makerName) { return x ? x.searchModels(q, makerName || '', 8) : []; }
+          };
+          var r = window.MPUXParse.line(raw, catalog, todayStr());
+          applyLine(r, r.match);
+        };
+        loadQuickAdd().then(run, run);
+      };
+      el('line-fill').addEventListener('click', fillLine);
+      el('line').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); fillLine(); }
+      });
+    }
+
     var lastSubmit = '';
     el('save').addEventListener('click', function () { lastSubmit = 'pf-save'; });
     el('next').addEventListener('click', function () { lastSubmit = 'pf-next'; });
@@ -2464,7 +3522,7 @@
     var pens = state.model ? state.model.pens : [];
     var preset = state.presetPenId || '';
     var penOpts = pens.map(function (p) {
-      return '<option value="' + esc(p.id) + '"' + (preset === p.id ? ' selected' : '') + '>' + esc(p.id + ' · ' + penTitle(p) + (p.variant ? ' ' + p.variant : '')) + '</option>';
+      return '<option value="' + esc(p.id) + '"' + (preset === p.id ? ' selected' : '') + '>' + esc(penTitle(p) + (p.variant ? ' · ' + p.variant : '')) + '</option>';
     }).join('');
 
     var html = '<form class="mc-form" id="mc-txn-form">' +
@@ -2701,7 +3759,7 @@
     if (!t) return;
     var pens = state.model.pens;
     var penOpts = pens.map(function (p) {
-      return '<option value="' + esc(p.id) + '"' + (p.id === t.penId ? ' selected' : '') + '>' + esc(p.id + ' · ' + penTitle(p)) + '</option>';
+      return '<option value="' + esc(p.id) + '"' + (p.id === t.penId ? ' selected' : '') + '>' + esc(penTitle(p) + (p.variant ? ' · ' + p.variant : '')) + '</option>';
     }).join('');
     var fields =
       '<div class="mc-field"><label for="et-pen">Pen</label><select id="et-pen">' + penOpts + '</select></div>' +
@@ -2756,6 +3814,7 @@
   /* ================================================================== usage view */
 
   function renderUsage() {
+    if (window.MPUXCarry) { window.MPUXCarry.usage(ux); return; }
     var m = state.model;
     var owned = m.pens.filter(function (p) { return p.status === 'Owned'; });
     var t = m.today;
@@ -2908,9 +3967,21 @@
     var types = uniqueSorted(m.txns.map(function (t) { return t.type; }).filter(Boolean));
     var pens = m.pens;
 
+    var chart = f.logChart;
     var list = m.txns.slice().filter(function (t) {
       if (f.logType && t.type !== f.logType) return false;
       if (f.logPen && t.penId !== f.logPen) return false;
+      if (chart) {
+        if (['Buy', 'Upgrade/Part', 'Trade In', 'Refund', 'Return'].indexOf(t.type) < 0) return false;
+        if (chart.maker !== undefined) {
+          var cp = pens.filter(function (x) { return x.id === t.penId; })[0];
+          var maker = cp && cp.maker ? cp.maker.trim() : 'Unknown';
+          if ((maker || 'Unknown') !== chart.maker) return false;
+        }
+        if (chart.period && String(t.date || '').slice(0, 7) !== chart.period) return false;
+        if (chart.year && String(t.date || '').slice(0, 4) !== String(chart.year)) return false;
+        if (chart.undated && t.date) return false;
+      }
       return true;
     }).sort(function (a, b) {
       return (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || '');
@@ -2932,7 +4003,7 @@
         types.map(function (ty) { return '<option value="' + esc(ty) + '"' + (f.logType === ty ? ' selected' : '') + '>' + esc(ty) + '</option>'; }).join('') +
       '</select>' +
       '<select id="lf-pen" aria-label="Filter by pen"><option value="">All pens</option>' +
-        pens.map(function (p) { return '<option value="' + esc(p.id) + '"' + (f.logPen === p.id ? ' selected' : '') + '>' + esc(p.id + ' · ' + penTitle(p)) + '</option>'; }).join('') +
+        pens.map(function (p) { return '<option value="' + esc(p.id) + '"' + (f.logPen === p.id ? ' selected' : '') + '>' + esc(penTitle(p)) + '</option>'; }).join('') +
       '</select>' +
     '</div>';
 
@@ -2946,13 +4017,13 @@
       html += '<div class="mc-list">';
       list.forEach(function (t) {
         var p = t.penId ? findPen(t.penId) : null;
-        var penLabel = p ? penTitle(p) : (t.penId || '');
+        var penLabel = p ? penTitle(p) : (t.penId ? 'Removed pen' : '');
         var amt = t.cashFlow;
         var amtCls = amt > 0 ? 'mc-pos' : amt < 0 ? 'mc-neg' : '';
         html += '<button type="button" class="mc-list-row is-button" data-txn-id="' + esc(t.id) + '">' +
           '<div class="mc-list-main">' +
             '<span class="mc-list-title">' + esc(t.type) + (penLabel ? ' · ' + esc(penLabel) : '') + '</span>' +
-            '<span class="mc-list-sub">' + esc(t.date || '—') + ' · ' + esc(t.id) + (t.counterparty ? ' · ' + esc(t.counterparty) : '') + '</span>' +
+            '<span class="mc-list-sub">' + esc(t.date ? uxFullDate(t.date) : 'Date unknown') + (t.counterparty ? ' · ' + esc(t.counterparty) : '') + '</span>' +
           '</div>' +
           '<div class="mc-list-amt ' + amtCls + '">' + esc(amt === 0 ? '' : (amt > 0 ? '+' : '') + money(amt)) + '</div>' +
         '</button>';
@@ -2960,7 +4031,15 @@
       html += '</div>';
     }
 
+    if (chart) {
+      var chartLabel = chart.maker !== undefined ? chart.maker :
+        chart.period ? uxFullDate(chart.period + '-01').replace(/^(\w+) 1, /, '$1 ') :
+        chart.year ? String(chart.year) : 'Without a date';
+      html = '<div class="ux-log-filter"><span>Spending: <strong>' + esc(chartLabel) + '</strong></span>' +
+        '<button type="button" class="ux-chip" id="ux-clear-log">Clear filter</button></div>' + html;
+    }
     appEl.innerHTML = html;
+    bindClick('#ux-clear-log', function () { state.filters.logChart = null; renderLog(); });
 
     $('#lf-type').addEventListener('change', function () { state.filters.logType = this.value; renderLog(); });
     $('#lf-pen').addEventListener('change', function () { state.filters.logPen = this.value; renderLog(); });
@@ -2974,6 +4053,19 @@
   /* ================================================================== wishlist */
 
   function renderWishlist() {
+    if (qaCleanup) { qaCleanup(); qaCleanup = null; }
+    if (state.wishAdd) {
+      appEl.innerHTML = '<div class="mc-qa-head"><h1>Add to wishlist</h1>' +
+        '<button type="button" class="mc-qa-link" id="ux-wish-cancel">Cancel</button></div>' + penFormHtml();
+      bindClick('#ux-wish-cancel', function () {
+        if (qaSaving) return;
+        state.wishAdd = false;
+        renderWishlist();
+      });
+      bindPenForm();
+      return;
+    }
+
     var items = (state.data.wishlist || []).slice().sort(function (a, b) {
       var pa = PRIORITIES.indexOf(a.priority), pb = PRIORITIES.indexOf(b.priority);
       if (pa < 0) pa = 99; if (pb < 0) pb = 99;
@@ -2981,10 +4073,11 @@
     });
 
     var html = '<div class="mc-section">' +
-      '<div class="mc-section-head"><h2>Wishlist</h2></div>';
+      '<div class="mc-section-head ux-wish-titlebar"><h1>Wishlist</h1>' +
+      '<button type="button" class="mc-btn mc-btn-primary" id="ux-wish-add">Add to wishlist</button></div>';
 
     if (!items.length) {
-      html += '<div class="mc-empty">No wishlist items yet.</div>';
+      html += '<div class="mc-empty">No wishlist items yet. Add a pen you would like to own.</div>';
     } else {
       items.forEach(function (w) {
         var bought = !!w.bought;
@@ -2994,121 +4087,94 @@
             (w.priority ? '<span class="mc-badge">' + esc(w.priority) + '</span>' : '') +
           '</div>' +
           '<div class="mc-wish-sub">' +
-            (w.targetPrice !== null && w.targetPrice !== undefined ? 'Target ' + esc(money(w.targetPrice)) : 'No target price') +
+            (w.targetPrice !== null && w.targetPrice !== undefined && w.targetPrice !== '' ? 'Target ' + esc(money(w.targetPrice)) : 'No target price') +
             (bought ? ' · Bought' : '') +
           '</div>' +
           (w.notes ? '<div class="mc-wish-sub">' + esc(w.notes) + '</div>' : '') +
-          (safeLink(w.link) ? '<div><a href="' + esc(safeLink(w.link)) + '" target="_blank" rel="noopener noreferrer">' + esc(w.link) + '</a></div>' : '') +
+          (safeLink(w.link) ? '<div><a href="' + esc(safeLink(w.link)) + '" target="_blank" rel="noopener noreferrer">View listing</a></div>' : '') +
           (window.MPCatalogUI ? '<div class="mc-wish-cat" data-wish-cat="' + esc(w.id) + '">' + window.MPCatalogUI.wishHtml(w) + '</div>' : '') +
           '<div class="mc-wish-actions">' +
             (bought ? '' : '<button type="button" class="mc-btn mc-btn-sm" data-wish-bought="' + esc(w.id) + '">Bought</button>') +
-            '<button type="button" class="mc-btn mc-btn-sm mc-btn-danger" data-wish-del="' + esc(w.id) + '">Delete</button>' +
+            '<button type="button" class="mc-btn mc-btn-sm" data-wish-more="' + esc(w.id) + '" aria-label="More actions for ' + esc(penTitle(w)) + '">More</button>' +
           '</div>' +
         '</div>';
       });
     }
-    html += '</div>';
-
-    // add form
-    wishPick = null;
-    html += '<div class="mc-card">' +
-      '<h2>Add to wishlist</h2>' +
-      '<form class="mc-form" id="wish-form">' +
-        (window.MPCatalogUI ? '<div class="mc-cat-box">' + window.MPCatalogUI.pickerHtml('wish') + '<div id="wf-cat-chip"></div></div>' : '') +
-        '<div class="mc-grid-2">' +
-          '<div class="mc-field"><label for="wf-maker">Maker</label><input id="wf-maker" list="dl-makers" autocomplete="off" required></div>' +
-          '<div class="mc-field"><label for="wf-model">Model</label><input id="wf-model" list="dl-models" autocomplete="off" required></div>' +
-        '</div>' +
-        '<div class="mc-field"><label for="wf-variant">Variant / finish</label><input id="wf-variant"></div>' +
-        '<div class="mc-grid-2">' +
-          '<div class="mc-field"><label for="wf-price">Target price</label><input id="wf-price" type="number" inputmode="decimal" step="0.01"></div>' +
-          '<div class="mc-field"><label for="wf-priority">Priority</label><select id="wf-priority"><option value=""></option>' +
-            PRIORITIES.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('') +
-          '</select></div>' +
-        '</div>' +
-        '<div class="mc-field"><label for="wf-link">Link</label><input id="wf-link" type="url" inputmode="url"></div>' +
-        '<div class="mc-field"><label for="wf-notes">Notes</label><textarea id="wf-notes"></textarea></div>' +
-        '<button type="submit" class="mc-btn mc-btn-primary mc-btn-block">Add wishlist item</button>' +
-        datalistsHtml() +
-      '</form>' +
-    '</div>';
-
+    html += '</div><button type="button" class="mc-btn" data-goto="pens">Back to pens</button>';
     appEl.innerHTML = html;
+    bindGoto();
 
-    $('#wish-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var form = this;
-      var btn = form.querySelector('button[type="submit"]');
-      var maker = form.querySelector('#wf-maker').value.trim();
-      var model = form.querySelector('#wf-model').value.trim();
-      if (!maker || !model) { toast('Maker and model are required.', true); return; }
-      var id = M.nextId('W-', (state.data.wishlist || []).map(function (w) { return w.id; }), 3);
-      var item = {
-        id: id,
-        maker: maker, model: model,
-        variant: form.querySelector('#wf-variant').value.trim(),
-        targetPrice: parseNum(form.querySelector('#wf-price').value) === null ? '' : parseNum(form.querySelector('#wf-price').value),
-        priority: form.querySelector('#wf-priority').value,
-        link: form.querySelector('#wf-link').value.trim(),
-        notes: form.querySelector('#wf-notes').value.trim(),
-        bought: '',
-        catalogId: wishPick ? wishPick.catalogId : ''
-      };
-      saveAction(btn, function () {
-        return dataApi().addWish(item).then(function () { wishPick = null; return reloadData(); });
-      }).then(function () { form.reset(); }).catch(function () {});
-    });
-
-    if (window.MPCatalogUI) {
-      ensureCatalog();
-      var wishForm = $('#wish-form');
-      var wchip = $('#wf-cat-chip');
-      if ($('[data-cat-picker="wish"]', wishForm)) {
-        var clearWishPick = function () { if (wishPick) { wishPick = null; wchip.innerHTML = ''; } };
-        $('#wf-maker', wishForm).addEventListener('input', clearWishPick);
-        $('#wf-model', wishForm).addEventListener('input', clearWishPick);
-        wchip.addEventListener('click', function (e) {
-          if (e.target.closest && e.target.closest('[data-cat-unlink]')) clearWishPick();
-        });
-        window.MPCatalogUI.bindPicker(wishForm, 'wish', {
-          onPick: function (item) {
-            wishPick = item;
-            $('#wf-maker', wishForm).value = item.maker || '';
-            $('#wf-model', wishForm).value = item.name || '';
-            if (item.source === 'sw' && item.url && !$('#wf-link', wishForm).value) $('#wf-link', wishForm).value = item.url;
-            var q = $('#mc-cat-q-wish', wishForm);
-            if (q) { q.value = ''; q.dispatchEvent(new Event('input')); }
-            wchip.innerHTML = window.MPCatalogUI.chipHtml(item.catalogId);
-          }
-        });
-      }
-      $all('[data-wish-cat]', appEl).forEach(function (box) {
-        var wid = box.getAttribute('data-wish-cat');
-        $all('[data-cat-link]', box).forEach(function (b) {
-          b.addEventListener('click', function () { openCatalogLinkModal('wish', wid); });
-        });
-      });
-    }
+    $all('.mc-wish-cat [data-cat-link]', appEl).forEach(function (b) { b.hidden = true; });
+    bindClick('#ux-wish-add', function () { state.wishAdd = true; renderWishlist(); });
+    if (window.MPCatalogUI) ensureCatalog();
 
     $all('[data-wish-bought]', appEl).forEach(function (b) {
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-wish-bought');
         var w = (state.data.wishlist || []).filter(function (x) { return x.id === id; })[0];
         if (!w) return;
+        if (b.disabled) return;
+        b.disabled = true;
         convertWishToPen(w, b);
+        Promise.resolve(uxWishConversion).then(function () { if (b.isConnected && state.data && state.data.wishlist.indexOf(w) >= 0 && !w.bought) b.disabled = false; });
       });
     });
-    $all('[data-wish-del]', appEl).forEach(function (b) {
+
+    function removeWish(w) {
+      var copy = Object.assign({}, w), api = dataApi();
+      closeModal(null);
+      uxDeferred('wish', copy.id, 'Wishlist item removed', function () {
+        return api.deleteWish(copy.id);
+      }, function () {
+        if (state.data && !state.data.wishlist.some(function (x) { return String(x.id) === String(copy.id); })) state.data.wishlist.push(copy);
+      });
+    }
+
+    $all('[data-wish-more]', appEl).forEach(function (b) {
       b.addEventListener('click', function () {
-        var id = b.getAttribute('data-wish-del');
-        confirmModal('Delete wishlist item?', 'This removes it from your wishlist.', 'Delete', function () {
-          if (!isOnline()) { toast("You're offline. Changes can't be saved right now.", true); return; }
-          dataApi().deleteWish(id).then(function () { toast('Saved'); return reloadData(); })
-            .catch(function (err) { toast(err && err.message ? err.message : 'Delete failed.', true); });
-        }, true);
+        var id = b.getAttribute('data-wish-more');
+        var w = state.data.wishlist.filter(function (x) { return x.id === id; })[0];
+        if (!w) return;
+        openModal('<h3>' + esc(penTitle(w)) + '</h3><div class="ux-menu-list">' +
+          '<button type="button" class="mc-btn" data-wm="edit">Edit details</button>' +
+          (window.MPCatalogUI ? '<button type="button" class="mc-btn" data-wm="link">' + (w.catalogId ? 'Change catalog link' : 'Link to catalog') + '</button>' : '') +
+          (w.catalogId ? '<button type="button" class="mc-btn" data-wm="unlink">Remove catalog link</button>' : '') +
+          '<button type="button" class="mc-btn mc-btn-danger" data-wm="delete">Remove from wishlist</button>' +
+          '<button type="button" class="mc-btn" data-wm="cancel">Cancel</button></div>');
+        $all('[data-wm]', modalEl).forEach(function (x) {
+          x.addEventListener('click', function () {
+            var action = x.getAttribute('data-wm');
+            closeModal(null);
+            if (action === 'link') openCatalogLinkModal('wish', id);
+            else if (action === 'unlink') removeCatalogLink('wish', id);
+            else if (action === 'delete') removeWish(w);
+            else if (action === 'edit') editWish(w);
+          });
+        });
       });
     });
+
+    function editWish(w) {
+      var fields =
+        '<div class="mc-field"><label for="uw-price">Target price</label><input id="uw-price" inputmode="decimal" value="' + esc(w.targetPrice == null ? '' : w.targetPrice) + '"></div>' +
+        '<div class="mc-field"><label for="uw-priority">Priority</label><select id="uw-priority"><option value=""></option>' +
+        PRIORITIES.map(function (x) { return '<option' + (w.priority === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="mc-field"><label for="uw-link">Link</label><input id="uw-link" type="url" value="' + esc(w.link || '') + '"></div>' +
+        '<div class="mc-field"><label for="uw-notes">Notes</label><textarea id="uw-notes">' + esc(w.notes || '') + '</textarea></div>';
+      promptModal(penTitle(w), fields, 'Save', function (form) {
+        var raw = $('#uw-price', form).value.trim(), n = parseNum(raw);
+        if (raw && (n === null || n < 0)) { toast('Enter a valid target price.', true); return false; }
+        var link = $('#uw-link', form).value.trim();
+        if (link && !safeLink(link)) { toast('Enter a link starting with http:// or https://.', true); return false; }
+        return saveAction(form.querySelector('button[type="submit"]'), function () {
+          return dataApi().updateWish(w.id, { targetPrice: n === null ? '' : n, priority: $('#uw-priority', form).value, link: link, notes: $('#uw-notes', form).value.trim() })
+            .then(reloadData);
+        }).then(function (r) { return isOnline(); });
+      });
+    }
   }
+
+  var uxWishConversion = null;
 
   function convertWishToPen(w, btn) {
     var newId = M.nextId('P-', state.data.pens.map(function (p) { return p.id; }), 3);
@@ -3122,7 +4188,7 @@
     }
     var price = w.targetPrice === null || w.targetPrice === undefined ? '' : w.targetPrice;
     var api = dataApi();
-    saveAction(btn, function () {
+    uxWishConversion = saveAction(btn, function () {
       return api.addPen({
         id: newId, maker: w.maker, model: w.model, variant: w.variant || '',
         material: '', mechanism: '', catalogId: wishCatalogId,
@@ -3141,7 +4207,7 @@
         location.hash = '#pen/' + encodeURIComponent(newId);
         return reloadData();
       });
-    }).catch(function () {});
+    }).catch(function () { if (btn) btn.disabled = false; });
   }
 
   /* ================================================================== settings */

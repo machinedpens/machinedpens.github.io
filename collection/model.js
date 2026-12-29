@@ -408,10 +408,16 @@
       if (!maker) maker = 'Unknown';
       makerSpend.set(maker, (makerSpend.get(maker) || 0) + spend);
 
-      if (t.date) {
+      var precision = t.datePrecision || '';
+      if (!precision && t.notes) {
+        if (/Purchase month:/i.test(t.notes)) precision = 'month';
+        else if (/Purchase year:/i.test(t.notes)) precision = 'year';
+        else if (/Purchase: long ago/i.test(t.notes)) precision = 'longago';
+      }
+      if (t.date && precision !== 'longago') {
         var mk = t.date.slice(0, 7);
         var yr = t.date.slice(0, 4);
-        monthSpend.set(mk, (monthSpend.get(mk) || 0) + spend);
+        if (precision !== 'year') monthSpend.set(mk, (monthSpend.get(mk) || 0) + spend);
         yearSpend.set(yr, (yearSpend.get(yr) || 0) + spend);
       }
     });

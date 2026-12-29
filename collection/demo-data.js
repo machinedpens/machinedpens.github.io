@@ -115,6 +115,13 @@
     },
     deleteTxn: function (id) { remove(db.txns, id); return later(); },
     addUsage: function (u) { db.usage.push(clone(u)); return later({ id: u.id }); },
+    updateUsage: function (id, fields) {
+      var u = find(db.usage, id);
+      if (!u) return Promise.reject(new Error('Usage entry not found.'));
+      if (fields && 'refill' in fields) u.refill = fields.refill;
+      if (fields && 'note' in fields) u.note = fields.note;
+      return later({ id: id });
+    },
     deleteUsage: function (id) { remove(db.usage, id); return later(); },
     addWish: function (w) { db.wishlist.push(clone(w)); return later({ id: w.id }); },
     updateWish: function (id, fields) {

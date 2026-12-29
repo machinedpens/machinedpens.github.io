@@ -1018,7 +1018,7 @@
       quoteSheet('Usage') + '!A2:E1000',
       quoteSheet('Wishlist') + '!A2:J1000',
       quoteSheet('Snapshots') + '!A2:E1000',
-      quoteSheet('Settings') + '!A1:B10'
+      quoteSheet('Settings') + '!A1:B100'
     ];
     var url = sheetsUrl('spreadsheets/' + sheetId + '/values:batchGet', {
       ranges: ranges,
@@ -1304,6 +1304,10 @@
     });
   }
 
+  function updateUsage(id, fields) {
+    return updateFields('Usage', { refill: 'D', note: 'E' }, id, fields, 'Usage entry not found.');
+  }
+
   function deleteUsage(id) {
     return findRowById('Usage', 'A', id).then(function (row) {
       if (!row) return;
@@ -1534,6 +1538,7 @@
     deleteTxn: deleteTxn,
     deleteTxns: function (ids) { return bulkQueue('Transactions', 'L', ids); },
     addUsage: addUsage,
+    updateUsage: updateUsage,
     deleteUsage: deleteUsage,
     deleteUsages: function (ids) { return bulkQueue('Usage', 'E', ids); },
     addWish: addWish,
@@ -1551,10 +1556,24 @@
     // helpers exposed for app.js
     nextIdFromRows: nextIdFromRows,
     toDateString: toDateString,
-    quoteSheet: quoteSheet
+    quoteSheet: quoteSheet,
+    // Raw access for next-store.js (optional appended columns).
+    __raw: {
+      getSheetId: getSheetId,
+      batchGet: function (sheetId, ranges, render) {
+        return batchGet(sheetId, ranges, render).then(function (rows) {
+          return { valueRanges: rows.map(function (v) { return { values: v }; }) };
+        });
+      },
+      batchWrite: batchWrite,
+      spreadsheetMeta: getMeta,
+      batchUpdateSpreadsheet: function (sheetId, requests) {
+        return apiJson('POST', sheetsUrl('spreadsheets/' + sheetId) + ':batchUpdate', { requests: requests });
+      }
+    }
   };
   ['addPen', 'updatePen', 'deletePenRow', 'addTxn', 'updateTxn', 'deleteTxn',
-    'addUsage', 'deleteUsage', 'addWish', 'updateWish', 'deleteWish',
+    'addUsage', 'updateUsage', 'deleteUsage', 'addWish', 'updateWish', 'deleteWish',
     'addSnapshot', 'setSetting', 'setPenPhotos'].forEach(function (name) {
     window.MPStore[name] = serialized(window.MPStore[name]);
   });
