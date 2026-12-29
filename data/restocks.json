@@ -15085,7 +15085,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T21:03:25.603Z",
+      "changed_at": "2026-12-29T21:18:57.535Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15972,7 +15972,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T21:03:25.603Z",
+      "changed_at": "2026-12-29T21:18:57.535Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16727,7 +16727,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T21:03:25.603Z",
+      "changed_at": "2026-12-29T21:18:57.535Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17677,7 +17677,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T21:03:25.603Z",
+      "changed_at": "2026-12-29T21:18:57.535Z",
       "in_stock": 247,
       "total": 524,
       "items": [
@@ -20680,7 +20680,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T21:03:25.603Z",
+      "changed_at": "2026-12-29T21:18:57.535Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23299,7 +23299,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T21:03:25.603Z",
+      "changed_at": "2026-12-29T21:18:57.535Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24515,7 +24515,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T21:03:25.603Z",
+      "changed_at": "2026-12-29T21:18:57.535Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25514,7 +25514,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T21:03:25.603Z",
+      "changed_at": "2026-12-29T21:18:57.535Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -36059,39 +36059,6 @@
       "product": "Fellhoelter TiBolt Pen - Brass Tumbled ISO",
       "in_stock_since": "2026-12-13T20:45:58.195Z",
       "sold_out_in_ms": 177317084
-    },
-    {
-      "id": "new-grimsmo-68105892200536-20261215T211537",
-      "type": "new",
-      "maker_slug": "grimsmo",
-      "watch_id": "grimsmo",
-      "product_name": "Saga #9496",
-      "product_url": "https://grimsmoknives.com/products/saga-9496",
-      "detected_at": "2026-12-15T21:15:37.766Z",
-      "price": {
-        "amount": 330,
-        "currency": "USD"
-      },
-      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
-      "product": "Saga #9496"
-    },
-    {
-      "id": "soldout-arizona-custom-knives-1160841-20261215T211632",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": "fellhoelter",
-      "watch_id": "arizona-custom-knives",
-      "product_name": "Quick-Release Cap Keychain",
-      "product_url": "https://www.arizonacustomknives.com/products/1160841/",
-      "detected_at": "2026-12-15T21:16:32.511Z",
-      "price": {
-        "amount": 195,
-        "currency": "USD"
-      },
-      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
-      "product": "Quick-Release Cap Keychain",
-      "in_stock_since": "2026-12-14T20:31:31.166Z",
-      "sold_out_in_ms": 89101345
     }
   ]
 }
