@@ -5590,7 +5590,7 @@
           },
           "product": "Brass basik.001+COMPAKT.bxx1 Limited Bundle",
           "product_url": "https://everydaykaras.com/products/brass-basik-001-compakt-bxx1-limited-bundle",
-          "qty": 30,
+          "qty": 29,
           "qty_variants": 1
         },
         {
@@ -15037,7 +15037,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T17:33:15.124Z",
+      "changed_at": "2026-12-29T17:48:27.640Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15924,7 +15924,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T17:33:15.124Z",
+      "changed_at": "2026-12-29T17:48:27.640Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16679,7 +16679,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T17:33:15.124Z",
+      "changed_at": "2026-12-29T17:48:27.640Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17629,7 +17629,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T17:33:15.124Z",
+      "changed_at": "2026-12-29T17:48:27.640Z",
       "in_stock": 245,
       "total": 522,
       "items": [
@@ -20610,7 +20610,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T17:33:15.124Z",
+      "changed_at": "2026-12-29T17:48:27.640Z",
       "in_stock": 141,
       "total": 176,
       "items": [
@@ -23238,7 +23238,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T17:33:15.124Z",
+      "changed_at": "2026-12-29T17:48:27.640Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24454,7 +24454,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T17:33:15.124Z",
+      "changed_at": "2026-12-29T17:48:27.640Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25453,7 +25453,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T17:33:15.124Z",
+      "changed_at": "2026-12-29T17:48:27.640Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -35988,24 +35988,6 @@
       },
       "source_url": "https://www.billetspin.com/fusion",
       "product": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose"
-    },
-    {
-      "id": "soldout-urbanedc-44965570084957-20261215T174655",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": "q3d",
-      "watch_id": "urbanedc",
-      "product_name": "URBAN x Q3D Bolt Action Pen - Full Polished Zirconium & Machined Clip w/ Chaos Seigaiha™ – Parker",
-      "product_url": "https://urbanedc.com/products/q3d-x-urban-bolt-action-pen-full-polished-zirconium-machined-clip-w-chaos-seigaiha",
-      "detected_at": "2026-12-15T17:46:55.030Z",
-      "price": {
-        "amount": 699,
-        "currency": "USD"
-      },
-      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
-      "product": "URBAN x Q3D Bolt Action Pen - Full Polished Zirconium & Machined Clip w/ Chaos Seigaiha™",
-      "in_stock_since": "2026-12-14T23:02:07.536Z",
-      "sold_out_in_ms": 67487494
     }
   ]
 }
