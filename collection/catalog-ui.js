@@ -86,7 +86,7 @@
   function resultRowHtml(item) {
     var thumb = item.image
       ? '<img class="mc-cat-thumb" src="' + esc(item.image) + '" alt="" loading="lazy">'
-      : '<span class="mc-cat-thumb mc-cat-thumb-empty" aria-hidden="true"></span>';
+      : '<span class="mc-cat-thumb mc-cat-thumb-empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 20l4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/></svg></span>';
     var name = esc(item.name || item.title || '');
     var sub = [];
     if (item.maker) sub.push(esc(item.maker));
