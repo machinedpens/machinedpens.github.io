@@ -9684,7 +9684,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-29T14:17:56.924Z",
+      "changed_at": "2026-12-29T15:18:45.224Z",
       "in_stock": 11,
       "total": 21,
       "items": [
@@ -9706,7 +9706,7 @@
           "name": "Journeyman Pen - Titanium",
           "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
           "price": {
-            "amount": 363,
+            "amount": 362,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Titanium",
@@ -9790,7 +9790,7 @@
           "name": "Mechanical Pen - World Explorer",
           "url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
           "price": {
-            "amount": 276,
+            "amount": 275,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - World Explorer",
@@ -10838,7 +10838,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-29T09:18:02.519Z",
+      "changed_at": "2026-12-29T15:18:45.224Z",
       "in_stock": 13,
       "total": 19,
       "items": [
@@ -10990,7 +10990,7 @@
           "name": "Pulsar Polycarbonate",
           "url": "https://www.namisu.com/products/pulsar-polycarbonate-petrol",
           "price": {
-            "amount": 64,
+            "amount": 63,
             "currency": "GBP"
           },
           "product": "Pulsar Polycarbonate",
@@ -15037,7 +15037,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-29T15:03:04.639Z",
+      "changed_at": "2026-12-29T15:18:45.224Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15924,7 +15924,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-29T15:03:04.639Z",
+      "changed_at": "2026-12-29T15:18:45.224Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16679,7 +16679,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-29T15:03:04.639Z",
+      "changed_at": "2026-12-29T15:18:45.224Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17629,7 +17629,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-29T15:03:04.639Z",
+      "changed_at": "2026-12-29T15:18:45.224Z",
       "in_stock": 249,
       "total": 522,
       "items": [
@@ -20654,7 +20654,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-29T15:03:04.639Z",
+      "changed_at": "2026-12-29T15:18:45.224Z",
       "in_stock": 141,
       "total": 176,
       "items": [
@@ -23282,7 +23282,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-29T15:03:04.639Z",
+      "changed_at": "2026-12-29T15:18:45.224Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24498,7 +24498,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-29T15:03:04.639Z",
+      "changed_at": "2026-12-29T15:18:45.224Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25497,7 +25497,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-29T15:03:04.639Z",
+      "changed_at": "2026-12-29T15:18:45.224Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -36091,23 +36091,6 @@
       },
       "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
       "product": "Satin Olive Bolt Pen"
-    },
-    {
-      "id": "soldout-machinewise-45669340839995-20261215T151541",
-      "type": "sold_out",
-      "maker_slug": "machinewise",
-      "watch_id": "machinewise",
-      "product_name": "ROTA 0532 - Twist",
-      "product_url": "https://machinewise.com/products/rota-0532-twist",
-      "detected_at": "2026-12-15T15:15:41.738Z",
-      "price": {
-        "amount": 300,
-        "currency": "USD"
-      },
-      "source_url": "https://machinewise.com/collections/pen-inventory",
-      "product": "ROTA 0532 - Twist",
-      "in_stock_since": "2026-12-12T19:00:03.000Z",
-      "sold_out_in_ms": 245738738
     }
   ]
 }
