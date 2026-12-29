@@ -2220,7 +2220,7 @@
     if (!qaScriptPromise) {
       qaScriptPromise = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/collection/quick-suggestions.js?v=20261228g';
+        script.src = '/collection/quick-suggestions.js?v=20261228h';
         script.onload = resolve;
         script.onerror = function () { script.remove(); reject(new Error('Could not load suggestions.')); };
         document.head.appendChild(script);
@@ -2336,6 +2336,8 @@
         '</div>' +
       '</div>' +
       (wish || !window.MPNextForm ? '' : window.MPNextForm.boughtHtml(esc)) +
+      (wish || !window.MPNextForm ? '' : window.MPNextForm.compactRowHtml(esc)) +
+      (wish || !window.MPNextForm ? '' : '<div id="next-qty-extra"></div>') +
       '<details class="mc-qa-more" id="pf-more">' +
         '<summary>More details</summary>' +
         '<div class="mc-qa-more-body">' +
@@ -2356,7 +2358,7 @@
           (wish ? '<div class="mc-field"><label for="pf-priority">Priority</label><select id="pf-priority"><option value=""></option>' +
               PRIORITIES.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select></div>' +
             '<div class="mc-field"><label for="pf-link">Link</label><input id="pf-link" type="url" inputmode="url" placeholder="https://"></div>' : '') +
-          (wish || !window.MPNextForm ? '' : window.MPNextForm.marketHtml(esc) + window.MPNextForm.quantityHtml(esc) + '<div id="next-maker-slot"></div>') +
+          (wish || !window.MPNextForm ? '' : '<div id="next-maker-slot"></div>') +
           '<div class="mc-field"><label for="pf-notes">Notes</label><textarea id="pf-notes"></textarea></div>' +
           '<div class="mc-field"><label for="pf-photo">Photo</label><input id="pf-photo" type="file" accept="image/*"></div>' +
         '</div>' +
@@ -2385,7 +2387,44 @@
     return '<span class="mc-qa-status is-past">Past catalog</span>';
   }
 
+  // Typical price for a model family. Family prices only counted USD listings, so
+  // makers priced in other currencies (e.g. Autmog in CAD) had none. Use the median
+  // of the family's listing prices, converted to USD when rates are available.
+  function qaFamilyPrice(f) {
+    if (!f || f.kind !== 'family') return null;
+    if (f.price != null && f.price !== '') return { amount: Number(f.price), currency: String(f.currency || 'USD').toUpperCase() };
+    var items = Array.isArray(f.items) ? f.items : [];
+    var usdVals = [], byCur = {};
+    items.forEach(function (it) {
+      if (!it || it.price == null || it.price === '') return;
+      var n = Number(it.price);
+      if (!isFinite(n) || n <= 0) return;
+      var c = String(it.currency || 'USD').toUpperCase();
+      (byCur[c] = byCur[c] || []).push(n);
+      if (window.MPCurrency) {
+        var u = window.MPCurrency.convert(n, c, 'USD');
+        if (u != null && isFinite(u)) usdVals.push(u);
+      } else if (c === 'USD') usdVals.push(n);
+    });
+    function med(a) {
+      a = a.slice().sort(function (x, y) { return x - y; });
+      if (!a.length) return null;
+      var i = Math.floor(a.length / 2);
+      return a.length % 2 ? a[i] : Math.round((a[i - 1] + a[i]) * 50) / 100;
+    }
+    var priced = Object.keys(byCur).reduce(function (t, c) { return t + byCur[c].length; }, 0);
+    if (usdVals.length && usdVals.length === priced) return { amount: Math.round(med(usdVals) * 100) / 100, currency: 'USD' };
+    var curs = Object.keys(byCur);
+    if (curs.length === 1) return { amount: med(byCur[curs[0]]), currency: curs[0] };
+    return null;
+  }
+
   function qaPrice(item) {
+    if (item && item.kind === 'family' && (item.price == null || item.price === '')) {
+      var fp = qaFamilyPrice(item);
+      if (!fp) return '';
+      item = { price: fp.amount, currency: fp.currency };
+    }
     if (!item || item.price == null || item.price === '') return '';
     var n = Number(item.price);
     if (!isFinite(n)) return '';
@@ -2502,7 +2541,7 @@
         x.searchModels(q, name, 8).forEach(function (it) {
           var info = it.maker || '';
           if (it.kind === 'family') {
-            info += (info ? ' · ' : '') + (it.stockCount ? 'Stock Watch' : 'Model family');
+            info += (info ? ' · ' : '') + (it.stockCount ? 'Stock Watch' : 'Several versions');
           } else if (it.stockSource) {
             var shop = it.stockShop || it.shop || it.maker;
             info = shop === it.maker ? shop : (it.maker + ' · ' + shop);
@@ -2582,7 +2621,7 @@
       var statusBox = el('stock-status');
       var badge = qaStatus(picked);
       if (badge) {
-        var pickedShop = picked.kind === 'family' ? 'Model family' : picked.stockSource ? (picked.stockShop || picked.shop || picked.maker) : 'Model History';
+        var pickedShop = picked.kind === 'family' ? 'Several versions' : picked.stockSource ? (picked.stockShop || picked.shop || picked.maker) : 'Model History';
         statusBox.innerHTML = badge + '<span>' + esc(pickedShop) + '</span>';
         statusBox.hidden = false;
       } else {
@@ -2591,7 +2630,7 @@
       }
       if (!picked) { box.hidden = true; box.innerHTML = ''; return; }
       box.innerHTML = qaThumb(picked.image);
-      box.title = picked.kind === 'family' ? 'Model family' : 'Linked to catalog';
+      box.title = picked.kind === 'family' ? 'Several versions' : 'Linked to catalog';
       box.hidden = false;
       bindImages(box);
     }
@@ -2607,10 +2646,16 @@
     }
 
     function nextRetailSuggestion() {
-      if (!picked || picked.price == null || picked.price === '') return null;
-      var n = Number(picked.price);
+      if (!picked) return null;
+      var basePrice = picked.price, baseCur = picked.currency;
+      if (picked.kind === 'family' && (basePrice == null || basePrice === '')) {
+        var fp = qaFamilyPrice(picked);
+        if (fp) { basePrice = fp.amount; baseCur = fp.currency; }
+      }
+      if (basePrice == null || basePrice === '') return null;
+      var n = Number(basePrice);
       if (!isFinite(n) || n <= 0) return null;
-      var from = String(picked.currency || 'USD').toUpperCase();
+      var from = String(baseCur || 'USD').toUpperCase();
       var target = window.MPCurrency ? window.MPCurrency.defaultCode() : 'USD';
       if (from === target) return { amount: n, from: from, converted: false };
       if (!window.MPCurrency) return null;
@@ -2625,7 +2670,8 @@
       var sug = nextRetailSuggestion();
       var priceEl = el('price');
       if (sug && sug.amount != null && priceEl.value === '' && !touched.price) {
-        priceEl.value = String(sug.amount);
+        var dc = window.MPCurrency ? window.MPCurrency.defaultCode() : 'USD';
+        priceEl.value = dc === 'JPY' ? String(Math.round(sug.amount)) : Number(sug.amount).toFixed(2);
         priceEl.setAttribute('data-retail-filled', '1');
       }
       if (sug && sug.amount != null && priceEl.getAttribute('data-retail-filled') === '1' && priceEl.value !== '') {
@@ -3064,6 +3110,23 @@
     if (el('seller')) el('seller').addEventListener('change', nextSuggestMarket);
     maker.addEventListener('change', function () { nextRefreshMakerFields(); nextSuggestMarket(); });
     var qty = form.querySelector('#next-qty');
+    var qtyExtra = form.querySelector('#next-qty-extra');
+    if (qty && qtyExtra && window.MPNextForm) {
+      qtyExtra.innerHTML =
+        '<div role="group" aria-label="Price is" class="next-qty-basis" id="next-qty-basis" hidden>' +
+        '<button type="button" class="ux-chip" data-next-basis="each" aria-pressed="true">Price is per pen</button>' +
+        '<button type="button" class="ux-chip" data-next-basis="total" aria-pressed="false">Price is the total</button>' +
+        '</div><span class="mc-qa-hint" id="next-qty-hint"></span>';
+    }
+    $all('[data-next-step]', form).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!qty) return;
+        var n = parseInt(qty.value, 10) || 1;
+        n = Math.max(1, Math.min(50, n + Number(b.getAttribute('data-next-step'))));
+        qty.value = String(n);
+        qty.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
     if (qty) qty.addEventListener('input', function () {
       var n = parseInt(qty.value, 10) || 1;
       var basis = form.querySelector('#next-qty-basis');

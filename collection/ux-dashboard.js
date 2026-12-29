@@ -440,9 +440,16 @@
           nextGlanceMode = nextGlanceMode === 'spend' ? 'count' : 'spend';
           ctx.render();
         },
+        set: function (mode) {
+          nextGlanceMode = mode === 'spend' ? 'spend' : 'count';
+          ctx.render();
+        },
         maker: function (maker, mode) {
           var pens = window.MPNextDash.pensForMaker(ctx.model(), maker, mode);
-          window.MPNextDash.showPens(ctx, maker, pens.map(function (p) { return { pen: p }; }));
+          var spend = mode === 'spend';
+          window.MPNextDash.showPens(ctx, maker, pens.map(function (p) {
+            return spend ? { pen: p, amount: p._nextSpend != null ? p._nextSpend : 0 } : { pen: p };
+          }), { subtitle: spend ? 'Spent by maker' : 'Pens by maker' });
         }
       });
     }

@@ -120,19 +120,21 @@
     var target = maker == null || maker === '' ? '(no maker)' : String(maker);
     if (mode === 'spend') {
       var spendPens = {};
+      var spendAmt = {};
       var txns = txnsOf(model);
       for (var i = 0; i < txns.length; i++) {
         var t = txns[i];
         if (!t || !isSpending(t)) continue;
         if (t.penId == null) continue;
         spendPens[String(t.penId)] = true;
+        spendAmt[String(t.penId)] = (spendAmt[String(t.penId)] || 0) + txnSpendAmount(t);
       }
       var outSpend = [];
       for (var j = 0; j < pens.length; j++) {
         var p = pens[j];
         if (!p) continue;
         if (makerName(p) !== target) continue;
-        if (spendPens[String(p.id)]) outSpend.push(p);
+        if (spendPens[String(p.id)]) { try { Object.defineProperty(p, '_nextSpend', { value: spendAmt[String(p.id)] || 0, configurable: true, enumerable: false, writable: true }); } catch (e) {} outSpend.push(p); }
       }
       return outSpend;
     }
@@ -187,21 +189,20 @@
   }
 
   function makerSectionHtml(ctx, mode) {
+    injectDashStyles();
     var m = mode === 'spend' ? 'spend' : 'count';
     var model = ctx && typeof ctx.model === 'function' ? ctx.model() : null;
     var esc = function (s) { return safeEsc(ctx, s); };
 
-    var label = m === 'spend' ? 'Spent by maker' : 'Pens by maker';
-    var hint = m === 'spend' ? 'Tap to switch to Pens by maker' : 'Tap to switch to Spent by maker';
-
     var html = '<section class="ux-card" data-ux-section="makers" data-next-glance="1">';
     html += '<div class="next-glance-head">';
-    html += '<h3 class="ux-card-title">At a glance</h3>';
-    html += '<button type="button" class="ux-chip" data-next-glance-toggle aria-pressed="' + (m === 'spend' ? 'true' : 'false') + '">';
-    html += '<span class="next-glance-label">' + esc(label) + '</span>';
-    html += '</button>';
-    html += '<div class="next-glance-hint" data-next-glance-hint>' + esc(hint) + '</div>';
+    html += '<h3 class="ux-card-title next-glance-title" data-next-glance-head="1" title="Tap to switch between pens and spent">At a glance</h3>';
+    html += '<span class="ux-seg next-glance-seg" role="group" aria-label="At a glance view" data-next-glance-toggle="1">';
+    html += '<button type="button" data-next-glance-set="count" aria-pressed="' + (m === 'count' ? 'true' : 'false') + '">Pens</button>';
+    html += '<button type="button" data-next-glance-set="spend" aria-pressed="' + (m === 'spend' ? 'true' : 'false') + '">Spent</button>';
+    html += '</span>';
     html += '</div>';
+    html += '<div class="next-glance-sub">' + (m === 'spend' ? 'Spent by maker' : 'Pens by maker') + ' \u00b7 tap a bar to see its pens</div>';
 
     if (m === 'count') {
       var pens = pensOf(model);
@@ -219,9 +220,9 @@
             var row = top[i];
             var pct = maxCount > 0 ? Math.max(2, Math.round((row.count / maxCount) * 100)) : 0;
             html += '<button type="button" class="ux-maker-row next-maker-row" data-next-maker="' + esc(row.maker) + '" data-next-mode="count">';
-            html += '<span class="ux-maker-name">' + esc(row.maker) + '</span>';
-            html += '<span class="ux-maker-barwrap"><span class="ux-maker-bar" style="width:' + pct + '%"></span></span>';
-            html += '<span class="ux-maker-amt">' + esc(String(row.count)) + '</span>';
+            html += '<span class="next-maker-top"><span class="ux-maker-name">' + esc(row.maker) + '</span>';
+            html += '<span class="ux-maker-amt">' + esc(String(row.count)) + '</span></span>';
+            html += '<span class="ux-maker-barwrap" aria-hidden="true"><span class="ux-maker-bar" style="width:' + pct + '%"></span></span>';
             html += '</button>';
           }
           html += '</div>';
@@ -242,9 +243,9 @@
           var sr = topS[j];
           var pctS = maxS > 0 ? Math.max(2, Math.round((Math.abs(sr.spend) / maxS) * 100)) : 0;
           html += '<button type="button" class="ux-maker-row next-maker-row" data-next-maker="' + esc(sr.maker) + '" data-next-mode="spend">';
-          html += '<span class="ux-maker-name">' + esc(sr.maker) + '</span>';
-          html += '<span class="ux-maker-barwrap"><span class="ux-maker-bar" style="width:' + pctS + '%"></span></span>';
-          html += '<span class="ux-maker-amt">' + esc(safeMoney(ctx, sr.spend)) + '</span>';
+          html += '<span class="next-maker-top"><span class="ux-maker-name">' + esc(sr.maker) + '</span>';
+          html += '<span class="ux-maker-amt">' + esc(safeMoney(ctx, sr.spend)) + '</span></span>';
+          html += '<span class="ux-maker-barwrap" aria-hidden="true"><span class="ux-maker-bar" style="width:' + pctS + '%"></span></span>';
           html += '</button>';
         }
         html += '</div>';
@@ -261,17 +262,29 @@
   function bindMakerSection(root, ctx, handlers) {
     if (!root) return;
     handlers = handlers || {};
-    var toggle = root.querySelector('[data-next-glance-toggle]');
-    if (toggle) {
-      if (toggle.__nextBound) {
-        toggle.removeEventListener('click', toggle.__nextBound);
-      }
-      var onToggle = function (ev) {
+    var segBtns = root.querySelectorAll('[data-next-glance-set]');
+    for (var t = 0; t < segBtns.length; t++) {
+      (function (btn) {
+        if (btn.__nextBound) btn.removeEventListener('click', btn.__nextBound);
+        var onSet = function (ev) {
+          if (ev) ev.preventDefault();
+          if (btn.getAttribute('aria-pressed') === 'true') return;
+          if (typeof handlers.set === 'function') handlers.set(btn.getAttribute('data-next-glance-set'));
+          else if (typeof handlers.toggle === 'function') handlers.toggle();
+        };
+        btn.__nextBound = onSet;
+        btn.addEventListener('click', onSet);
+      })(segBtns[t]);
+    }
+    var head = root.querySelector('[data-next-glance-head]');
+    if (head) {
+      if (head.__nextBound) head.removeEventListener('click', head.__nextBound);
+      var onHead = function (ev) {
         if (ev) ev.preventDefault();
         if (typeof handlers.toggle === 'function') handlers.toggle();
       };
-      toggle.__nextBound = onToggle;
-      toggle.addEventListener('click', onToggle);
+      head.__nextBound = onHead;
+      head.addEventListener('click', onHead);
     }
     var rows = root.querySelectorAll('[data-next-maker]');
     for (var i = 0; i < rows.length; i++) {
@@ -397,15 +410,42 @@
     if (document.getElementById('next-dash-style')) return;
     var st = document.createElement('style');
     st.id = 'next-dash-style';
-    st.textContent = '.next-pens-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.next-pen-link{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--paper,#1c1c1c);border:1px solid var(--line,#333);border-radius:12px;padding:8px 10px;color:inherit;font:inherit;min-height:52px}.next-pen-photo{flex:0 0 44px;width:44px;height:44px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}.next-pen-photo img{width:100%;height:100%;object-fit:cover}.next-pen-info{display:flex;flex-direction:column;gap:2px;min-width:0}.next-pen-title{font-weight:600}.next-pen-amount{opacity:.8;font-size:13px}.modal-pens .modal-title{margin:0 0 10px}.modal-foot{margin-top:12px}';
+    st.textContent = '.next-pens-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}' +
+      '.next-pen-link{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;text-align:left;background:var(--paper,var(--chip));border:1px solid var(--line,#333);border-radius:12px;padding:8px 10px;color:inherit;font:inherit;min-height:60px;cursor:pointer}' +
+      '.next-pen-photo{flex:0 0 48px;width:48px;height:48px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--chip)}' +
+      '.next-pen-photo .ux-photo{width:48px;height:48px;border-radius:8px}' +
+      '.next-pen-photo img{width:100%;height:100%;object-fit:contain}' +
+      '.next-pen-info{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;flex:1 1 auto;text-align:left}' +
+      '.next-pen-title{font-weight:600;text-align:left}' +
+      '.next-pen-sub{opacity:.75;font-size:13px;text-align:left}' +
+      '.next-pen-amount{flex:0 0 auto;font-weight:600;font-variant-numeric:tabular-nums;margin-left:auto;padding-left:8px}' +
+      '.modal-pens .modal-title{margin:0 0 4px;text-align:left}.modal-pens .next-pens-note{margin:0 0 10px;font-size:13px;opacity:.75;text-align:left}.modal-foot{margin-top:12px;text-align:left}' +
+      '.next-glance-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}' +
+      '.next-glance-head .ux-card-title{margin:0}' +
+      '.next-glance-title{cursor:pointer}' +
+      '.next-glance-seg button{min-width:64px}' +
+      '.next-glance-sub{font-size:13px;color:var(--ink-2);margin:6px 0 10px}' +
+      '.next-maker-row{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 8px}' +
+      '.next-maker-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%}' +
+      '.next-maker-row .ux-maker-name{flex:1 1 auto;min-width:0;max-width:none;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;line-height:1.25}' +
+      '.next-maker-row .ux-maker-barwrap{display:block;width:100%;flex:none;height:10px}' +
+      '.next-maker-row .ux-maker-bar{display:block;height:100%;min-width:6px;background:var(--accent,#c8642a)}' +
+      '.ux-maker-bar{display:block}' +
+      '.next-more-makers{font-size:13px;color:var(--ink-2);margin-top:6px}';
     document.head.appendChild(st);
   }
-  function showPens(ctx, title, rows) {
+  function showPens(ctx, title, rows, opts) {
+    opts = opts || {};
     var esc = function (s) { return safeEsc(ctx, s); };
     var html = '<div class="modal-pens" data-next-pens="1">';
     html += '<div class="modal-head">';
     html += '<h3 class="modal-title">' + esc(title || '') + '</h3>';
     html += '</div>';
+    if (rows && rows.length) {
+      var note = rows.length + (rows.length === 1 ? ' pen' : ' pens');
+      if (opts.subtitle) note = opts.subtitle + ' \u00b7 ' + note;
+      html += '<p class="next-pens-note">' + esc(note) + '</p>';
+    }
     html += '<div class="modal-body">';
     if (!rows || !rows.length) {
       html += '<div class="next-empty">No pens behind this bar.</div>';
@@ -414,17 +454,20 @@
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i] || {};
         var pen = r.pen || {};
-        var showAmount = r.amount != null && r.amount !== 0;
+        var showAmount = r.amount != null && r.amount !== '';
         html += '<li class="next-pens-item">';
         html += '<button type="button" class="next-pen-link" data-next-pen-go="#pen/' + esc(pen.id != null ? pen.id : '') + '">';
         html += '<span class="next-pen-photo">' + safePhoto(ctx, pen, 'next-pen-thumb') + '</span>';
         html += '<span class="next-pen-info">';
         html += '<span class="next-pen-title">' + esc(safeTitle(ctx, pen)) + '</span>';
-        
+        var sub = [];
+        if (pen.status && pen.status !== 'Owned') sub.push(pen.status);
+        if (pen.material) sub.push(pen.material);
+        if (sub.length) html += '<span class="next-pen-sub">' + esc(sub.join(' \u00b7 ')) + '</span>';
+        html += '</span>';
         if (showAmount) {
           html += '<span class="next-pen-amount">' + esc(safeMoney(ctx, r.amount)) + '</span>';
         }
-        html += '</span>';
         html += '</button>';
         html += '</li>';
       }
@@ -443,6 +486,7 @@
     var bind = function () {
       var modal = document.querySelector('[data-next-pens="1"]');
       if (!modal) return;
+      if (ctx && typeof ctx.watch === 'function') { try { ctx.watch(modal); } catch (e) {} }
       var closeBtn = modal.querySelector('[data-next-close]');
       if (closeBtn && !closeBtn.__nextBound) {
         var onClose = function (ev) {

@@ -172,6 +172,28 @@
       '</div>';
   }
 
+  function compactRowHtml(esc) {
+    var e = esc || function (s) { return String(s == null ? '' : s); };
+    return '<div class="next-compact" id="next-compact">' +
+      '<div class="next-compact-group">' +
+      '<span class="next-compact-label" id="next-market-label">' + e('Bought') + '</span>' +
+      '<span role="group" aria-labelledby="next-market-label" class="ux-seg next-compact-seg">' +
+      '<button type="button" data-next-market="' + e('Primary') + '" aria-pressed="false">' + e('Primary') + '</button>' +
+      '<button type="button" data-next-market="' + e('Secondary') + '" aria-pressed="false">' + e('Secondary') + '</button>' +
+      '</span>' +
+      '</div>' +
+      '<div class="next-compact-group next-compact-qty">' +
+      '<label class="next-compact-label" for="next-qty">' + e('Qty') + '</label>' +
+      '<span class="next-stepper">' +
+      '<button type="button" class="next-step" data-next-step="-1" aria-label="' + e('Fewer pens') + '">&minus;</button>' +
+      '<input id="next-qty" type="number" inputmode="numeric" min="1" max="50" step="1" value="1">' +
+      '<button type="button" class="next-step" data-next-step="1" aria-label="' + e('More pens') + '">+</button>' +
+      '</span>' +
+      '</div>' +
+      '<span class="mc-qa-hint next-compact-hint" id="next-market-hint"></span>' +
+      '</div>';
+  }
+
   function splitAmount(total, n) {
     var count = Math.max(1, parseInt(n, 10) || 1);
     var cents = Math.round((Number(total) || 0) * 100);
@@ -305,11 +327,24 @@
     '}',
     '.next-label { display: block; margin-bottom: 4px; }',
     '.next-maker-fields .mc-field { margin-bottom: 8px; }',
-    '.next-custom-add input { flex: 1 1 12rem; min-height: 44px; }',
+    '.next-custom-add input { flex: 1 1 10rem; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; }',
     '.next-qty-basis[hidden] { display: none; }',
     '.next-details-list { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }',
     '.next-details-list dt { font-weight: 600; }',
-    '.next-details-list dd { margin: 0; }'
+    '.next-details-list dd { margin: 0; }',
+    '.next-compact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; margin: 10px 0 4px; }',
+    '.next-compact-group { display: flex; align-items: center; gap: 6px; }',
+    '.next-compact-qty { margin-left: auto; }',
+    '.next-compact-label { font-size: 13px; color: var(--ink-2); font-weight: 600; }',
+    '.next-compact-seg button { min-height: 40px; padding: 4px 10px; font-size: 13px; }',
+    '.next-stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--paper); }',
+    '.next-step { min-width: 36px; min-height: 40px; border: 0; background: var(--chip); color: var(--ink); font-size: 18px; cursor: pointer; }',
+    '.next-stepper input { width: 36px; min-height: 40px; border: 0; text-align: center; background: transparent; color: var(--ink); font: inherit; -moz-appearance: textfield; padding: 0; }',
+    '.next-stepper input::-webkit-outer-spin-button, .next-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }',
+    '.next-compact-hint { flex: 1 0 100%; }',
+    '.next-compact-hint:empty { display: none; }',
+    '#next-qty-extra:empty { display: none; }',
+    '#next-qty-extra { margin: 4px 0 8px; }'
   ].join('\n');
 
   function injectStyles() {
@@ -329,6 +364,7 @@
     marketHtml: marketHtml,
     suggestMarket: suggestMarket,
     quantityHtml: quantityHtml,
+    compactRowHtml: compactRowHtml,
     splitAmount: splitAmount,
     fieldsForMaker: fieldsForMaker,
     makerFieldsHtml: makerFieldsHtml,
