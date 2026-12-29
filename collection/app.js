@@ -1280,14 +1280,15 @@
   /* ================================================================== render router */
 
   function render() {
-    if (state.loading) { renderLoading(); return; }
-    if (state.error) { renderError(); return; }
+    if (state.loading) { renderLoading(); if (window.MPStitch && window.MPStitch.active) { try { window.MPStitch.afterRender(ux); } catch (e) { console.error(e); } } return; }
+    if (state.error) { renderError(); if (window.MPStitch && window.MPStitch.active) { try { window.MPStitch.afterRender(ux); } catch (e) { console.error(e); } } return; }
     if (!state.signedIn) {
       renderSignedOut(false);
       if (window.MPUXDesktop) window.MPUXDesktop.afterRender(ux);
+      if (window.MPStitch && window.MPStitch.active) { try { window.MPStitch.afterRender(ux); } catch (e) { console.error(e); } }
       return;
     }
-    if (!state.model) { renderLoading(); return; }
+    if (!state.model) { renderLoading(); if (window.MPStitch && window.MPStitch.active) { try { window.MPStitch.afterRender(ux); } catch (e) { console.error(e); } } return; }
 
     uxApplyPending();
     updateNav();
@@ -1314,6 +1315,7 @@
     }
     uxWatch(appEl);
     if (window.MPUXDesktop) window.MPUXDesktop.afterRender(ux);
+    if (window.MPStitch && window.MPStitch.active) { try { window.MPStitch.afterRender(ux); } catch (e) { console.error(e); } }
   }
 
   function updateNav() {
@@ -2220,7 +2222,7 @@
     if (!qaScriptPromise) {
       qaScriptPromise = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/collection/quick-suggestions.js?v=20261228h';
+        script.src = '/collection/quick-suggestions.js?v=20261229a';
         script.onload = resolve;
         script.onerror = function () { script.remove(); reject(new Error('Could not load suggestions.')); };
         document.head.appendChild(script);
@@ -2436,7 +2438,7 @@
   function bindPenForm() {
     var form = $('#mc-pen-form');
     var wishMode = form.classList.contains('is-wish');
-    function el(id) { return form.querySelector('#pf-' + id); }
+    function el(id) { return form.querySelector('#pf-' + id) || document.getElementById('pf-' + id); }
     var maker = el('maker'), model = el('model');
     var touched = {};
     var picked = null;
