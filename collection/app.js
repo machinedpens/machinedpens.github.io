@@ -269,6 +269,11 @@
       var btn = e.target.closest('button[data-view]');
       if (!btn) return;
       var v = btn.getAttribute('data-view');
+      if (v === 'add' && !qaSaving) {
+        var wasTxn = state.addTab === 'txn';
+        state.addTab = 'pen';
+        if (wasTxn && location.hash === '#add') { renderAdd(); return; }
+      }
       location.hash = '#' + v;
     });
   }
@@ -1634,21 +1639,43 @@
 
   /* ================================================================== add view */
 
+  var qaRecentMakers = [];
+  var qaScriptPromise = null;
+  var qaSaving = false;
+  var qaCleanup = null;
+
+  function loadQuickAdd() {
+    if (window.MPSuggest) return window.MPSuggest.load();
+    if (!qaScriptPromise) {
+      qaScriptPromise = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = '/collection/quick-suggestions.js?v=20261228d';
+        script.onload = resolve;
+        script.onerror = function () { script.remove(); reject(new Error('Could not load suggestions.')); };
+        document.head.appendChild(script);
+      }).catch(function (e) { qaScriptPromise = null; throw e; });
+    }
+    return qaScriptPromise.then(function () { return window.MPSuggest.load(); });
+  }
+
   function renderAdd() {
-    var html = '<div class="mc-segmented" role="group" aria-label="Add what">' +
-      '<button type="button" data-addtab="pen" aria-pressed="' + (state.addTab === 'pen') + '">Pen</button>' +
-      '<button type="button" data-addtab="txn" aria-pressed="' + (state.addTab === 'txn') + '">Transaction</button>' +
-    '</div>';
-
-    if (state.addTab === 'txn') html += txnFormHtml();
-    else html += penFormHtml();
-
+    if (qaCleanup) { qaCleanup(); qaCleanup = null; }
+    var html;
+    if (state.addTab === 'txn') {
+      html = '<div class="mc-qa-head"><h1>Add transaction</h1>' +
+        '<button type="button" class="mc-qa-link" data-addtab="pen">Add a pen instead</button></div>' + txnFormHtml();
+    } else {
+      html = '<div class="mc-qa-head"><h1>Add pen</h1></div>' + penFormHtml() +
+        '<div class="mc-qa-secondary"><button type="button" class="mc-qa-link" data-addtab="txn">Log a sale, trade or other transaction</button></div>';
+    }
     appEl.innerHTML = html;
-
     $all('[data-addtab]', appEl).forEach(function (b) {
-      b.addEventListener('click', function () { state.addTab = b.getAttribute('data-addtab'); renderAdd(); });
+      b.addEventListener('click', function () {
+        if (qaSaving) return;
+        state.addTab = b.getAttribute('data-addtab');
+        renderAdd();
+      });
     });
-
     if (state.addTab === 'pen') bindPenForm();
     else bindTxnForm();
   }
@@ -1681,139 +1708,752 @@
   }
 
   function penFormHtml() {
-    var t = todayStr();
     addPick = null;
-    return '<form class="mc-form" id="mc-pen-form">' +
-      (window.MPCatalogUI ? '<div class="mc-cat-box">' + window.MPCatalogUI.pickerHtml('add') + '<div id="pf-cat-chip"></div></div>' : '') +
-      '<div class="mc-field"><label for="pf-maker">Maker</label><input id="pf-maker" list="dl-makers" autocomplete="off" required></div>' +
-      '<div class="mc-field"><label for="pf-model">Model</label><input id="pf-model" list="dl-models" autocomplete="off" required></div>' +
-      '<div class="mc-grid-2">' +
-        '<div class="mc-field"><label for="pf-variant">Variant / finish</label><input id="pf-variant"></div>' +
-        '<div class="mc-field"><label for="pf-material">Material</label><input id="pf-material" list="dl-materials"></div>' +
+    var now = new Date();
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var years = '';
+    for (var y = now.getFullYear(); y >= 1990; y--) years += '<option value="' + y + '">' + y + '</option>';
+
+    function text(id, label, placeholder) {
+      return '<div class="mc-field mc-ac" data-ac="' + id + '"><label for="' + id + '">' + label + '</label>' +
+        '<input id="' + id + '" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="' + id + '-list"' +
+        ' autocomplete="off" autocapitalize="' + (id === 'pf-maker' ? 'words' : 'sentences') + '" spellcheck="false"' +
+        (id === 'pf-maker' || id === 'pf-model' ? ' required' : '') +
+        ' placeholder="' + placeholder + '">' +
+        (id === 'pf-model' ? '<div id="pf-selected" class="mc-qa-selected" hidden></div>' : '') +
+        '<div class="mc-ac-list" id="' + id + '-list" role="listbox" aria-label="' + label + ' suggestions" hidden></div></div>' +
+        (id === 'pf-model' ? '<div id="pf-stock-status" class="mc-qa-picked-status" hidden></div>' : '');
+    }
+
+    return '<form class="mc-form mc-qa" id="mc-pen-form" novalidate>' +
+      text('pf-maker', 'Maker', 'Type a maker') +
+      text('pf-model', 'Model', 'Type a model') +
+      '<div class="mc-qa-pair">' +
+        '<div class="mc-field"><label for="pf-price">Price paid</label>' +
+          '<input id="pf-price" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="pf-price-hint">' +
+          '<span class="mc-qa-hint" id="pf-price-hint"></span></div>' +
+        '<div class="mc-field"><label for="pf-date" id="pf-date-label">Date bought <span>(optional)</span></label>' +
+          '<input id="pf-date" type="date" value="">' +
+          '<div class="mc-qa-month" id="pf-month-box" hidden>' +
+            '<select id="pf-month" aria-label="Month bought"><option value="">Month</option>' +
+              months.map(function (m, i) { return '<option value="' + pad2(i + 1) + '">' + m.slice(0, 3) + '</option>'; }).join('') +
+            '</select>' +
+            '<select id="pf-year" aria-label="Year bought"><option value="">Year</option>' + years + '</select>' +
+          '</div>' +
+          '<div class="mc-qa-date-actions">' +
+            '<button type="button" class="mc-qa-link" id="pf-today">Today</button>' +
+            '<button type="button" class="mc-qa-link" id="pf-month-toggle" aria-pressed="false">Month / year</button>' +
+            '<button type="button" class="mc-qa-link" id="pf-date-clear" hidden>Clear</button>' +
+          '</div>' +
+        '</div>' +
       '</div>' +
-      '<div class="mc-field"><label for="pf-date">Date bought</label><input id="pf-date" type="date" value="' + t + '"></div>' +
-      '<div class="mc-grid-2">' +
-        '<div class="mc-field"><label for="pf-price">Price paid</label><input id="pf-price" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
-        '<div class="mc-field"><label for="pf-shipping">Shipping</label><input id="pf-shipping" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
+      '<details class="mc-qa-more" id="pf-more">' +
+        '<summary>More details</summary>' +
+        '<div class="mc-qa-more-body">' +
+          '<div class="mc-qa-pair">' +
+            text('pf-variant', 'Variant / finish', 'Optional') +
+            text('pf-material', 'Material', 'Optional') +
+          '</div>' +
+          '<div class="mc-qa-pair">' +
+            '<div class="mc-field"><label for="pf-shipping">Shipping</label><input id="pf-shipping" type="text" inputmode="decimal" placeholder="0.00"></div>' +
+            '<div class="mc-field"><label for="pf-tax">Tax / fees</label><input id="pf-tax" type="text" inputmode="decimal" placeholder="0.00"></div>' +
+          '</div>' +
+          '<div class="mc-qa-pair">' +
+            text('pf-seller', 'Seller', 'Optional') +
+            '<div class="mc-field"><label for="pf-payment">Payment method</label><select id="pf-payment"><option value=""></option>' +
+              PAYMENTS.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('') +
+            '</select></div>' +
+          '</div>' +
+          '<div class="mc-field"><label for="pf-notes">Notes</label><textarea id="pf-notes"></textarea></div>' +
+          '<div class="mc-field"><label for="pf-photo">Photo</label><input id="pf-photo" type="file" accept="image/*"></div>' +
+        '</div>' +
+      '</details>' +
+      '<p class="mc-qa-error" id="pf-error" role="alert" hidden></p>' +
+      '<div class="mc-qa-actions">' +
+        '<button type="submit" class="mc-btn mc-btn-primary" id="pf-save">Add pen</button>' +
+        '<button type="submit" class="mc-btn" id="pf-next">Add &amp; next</button>' +
       '</div>' +
-      '<div class="mc-grid-2">' +
-        '<div class="mc-field"><label for="pf-tax">Tax / fees</label><input id="pf-tax" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div>' +
-        '<div class="mc-field"><label for="pf-seller">Seller</label><input id="pf-seller"></div>' +
-      '</div>' +
-      '<div class="mc-field"><label for="pf-payment">Payment method</label><select id="pf-payment"><option value=""></option>' +
-        PAYMENTS.map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('') +
-      '</select></div>' +
-      '<div class="mc-field"><label for="pf-notes">Notes</label><textarea id="pf-notes"></textarea></div>' +
-      '<button type="submit" class="mc-btn mc-btn-primary mc-btn-block">Save pen</button>' +
-      datalistsHtml() +
     '</form>';
+  }
+
+  function qaThumb(image) {
+    var placeholder = '<span class="mc-qa-thumb mc-qa-placeholder" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 20l4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/></svg></span>';
+    if (!image) return placeholder;
+    return '<span class="mc-qa-thumb"><img src="' + esc(image) + '" alt="" loading="lazy" decoding="async"></span>';
+  }
+
+  function qaStatus(it) {
+    if (!it || !it.label) return '';
+    if (it.kind === 'family' && it.inStockCount) return '<span class="mc-qa-status is-current">' + it.inStockCount + ' in stock</span>';
+    if (it.label === 'current') return '<span class="mc-qa-status is-current">In stock</span>';
+    if (it.label === 'soldout') return '<span class="mc-qa-status is-soldout">Sold out</span>';
+    return '<span class="mc-qa-status is-past">Past catalog</span>';
+  }
+
+  function qaPrice(item) {
+    if (!item || item.price == null || item.price === '') return '';
+    var n = Number(item.price);
+    if (!isFinite(n)) return '';
+    var c = String(item.currency || 'USD').toUpperCase();
+    var s = Number.isInteger(n) ? String(n) : n.toFixed(2);
+    return c === 'USD' ? '$' + s : s + ' ' + c;
   }
 
   function bindPenForm() {
     var form = $('#mc-pen-form');
-    var makerInput = $('#pf-maker');
-    var modelInput = $('#pf-model');
-    var dlModels = $('#dl-models');
+    function el(id) { return form.querySelector('#pf-' + id); }
+    var maker = el('maker'), model = el('model');
+    var touched = {};
+    var picked = null;
+    var monthMode = false;
+    var controls = {};
+    var progress = null;
+    var autoFields = ['price', 'variant', 'material', 'seller'];
 
-    // Refresh model datalist as maker changes.
-    function refreshModels() {
-      var list = modelsForMaker(makerInput.value);
-      dlModels.innerHTML = list.map(function (m) { return '<option value="' + esc(m) + '">'; }).join('');
+    function idx() { return window.MPSuggest ? window.MPSuggest.ready() : null; }
+    function nk(s) {
+      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
     }
-    makerInput.addEventListener('change', refreshModels);
-    makerInput.addEventListener('input', refreshModels);
+    function canonical(s) {
+      var m = idx() && idx().findMaker(s);
+      return m ? m.name : String(s || '').trim();
+    }
+    function mk(s) {
+      var m = idx() && idx().findMaker(s);
+      return m ? m.key : nk(s);
+    }
+    function pens() { return state.model ? state.model.pens : []; }
+    function desktop() { return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 700px)').matches); }
 
-    if (window.MPCatalogUI && $('[data-cat-picker="add"]', form)) {
-      var chipEl = $('#pf-cat-chip', form);
-      var clearPick = function () { if (addPick) { addPick = null; chipEl.innerHTML = ''; } };
-      makerInput.addEventListener('input', clearPick);
-      modelInput.addEventListener('input', clearPick);
-      chipEl.addEventListener('click', function (e) {
-        if (e.target.closest && e.target.closest('[data-cat-unlink]')) clearPick();
+    function personalMakers() {
+      var out = [];
+      function push(name) {
+        if (!name) return;
+        var k = mk(name);
+        if (!out.some(function (x) { return x.key === k; })) out.push({ key: k, name: canonical(name) });
+      }
+      qaRecentMakers.forEach(push);
+      pens().slice().reverse().forEach(function (p) { push(p.maker); });
+      return out;
+    }
+
+    function textOptions(list, query) {
+      var q = String(query || '').trim().toLowerCase();
+      var seen = new Set(), out = [];
+      list.forEach(function (v) {
+        if (!v) return;
+        var n = String(v).toLowerCase();
+        if (seen.has(n)) return;
+        seen.add(n);
+        if (!q || n.indexOf(q) >= 0) out.push({ value: String(v), title: String(v) });
       });
-      window.MPCatalogUI.bindPicker(form, 'add', {
-        onPick: function (item) {
-          addPick = item;
-          makerInput.value = item.maker || makerInput.value;
-          modelInput.value = item.name || modelInput.value;
-          refreshModels();
-          var priceEl = form.querySelector('#pf-price');
-          if (item.source === 'sw' && item.price !== null && item.price !== undefined && !priceEl.value &&
-              (!item.currency || String(item.currency).toUpperCase() === 'USD')) {
-            priceEl.value = item.price;
+      if (q) out.sort(function (a, b) {
+        return (a.value.toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b.value.toLowerCase().indexOf(q) === 0 ? 0 : 1);
+      });
+      return out.slice(0, 7);
+    }
+
+    function ownPens() {
+      var name = maker.value.trim();
+      if (!name) return pens().slice().reverse();
+      return pens().filter(function (p) { return mk(p.maker) === mk(name); }).reverse();
+    }
+
+    function makerOptions(q) {
+      var personal = personalMakers();
+      var x = idx();
+      var out = [], seen = new Set();
+      if (x) {
+        var keys = personal.map(function (p) { return p.key; });
+        personal.forEach(function (p) {
+          if (!x.findMaker(p.name) && (!q || p.name.toLowerCase().indexOf(q.toLowerCase()) >= 0)) {
+            out.push({ value: p.name, title: p.name, sub: 'In your collection' });
           }
-          var q = $('#mc-cat-q-add', form);
-          if (q) { q.value = ''; q.dispatchEvent(new Event('input')); }
-          chipEl.innerHTML = window.MPCatalogUI.chipHtml(item.catalogId);
+        });
+        x.searchMakers(q, keys, 8).forEach(function (m) {
+          seen.add(m.key);
+          out.push({ value: m.name, title: m.name, sub: keys.indexOf(m.key) >= 0 ? 'In your collection' : (m.items.length ? m.items.length + (m.items.length === 1 ? ' listing' : ' listings') : '') , order: keys.indexOf(m.key) });
+        });
+        // Custom makers from the user's collection belong with their own makers.
+        out.sort(function (a, b) {
+          function pos(o) { var i = keys.indexOf(mk(o.value)); return i < 0 ? 10000 : i; }
+          var aq = q && nk(a.value) === nk(q), bq = q && nk(b.value) === nk(q);
+          if (aq !== bq) return aq ? -1 : 1;
+          return pos(a) - pos(b);
+        });
+      } else {
+        out = textOptions(personal.map(function (p) { return p.name; }).concat(makersFromHistory()), q);
+      }
+      return out.slice(0, 8);
+    }
+
+    function modelOptions(q) {
+      var x = idx();
+      var name = maker.value.trim();
+      var out = [];
+      if (x) {
+        x.searchModels(q, name, 8).forEach(function (it) {
+          var info = it.maker || '';
+          if (it.kind === 'family') {
+            info += (info ? ' · ' : '') + (it.stockCount ? 'Stock Watch' : 'Model family');
+          } else if (it.stockSource) {
+            var shop = it.stockShop || it.shop || it.maker;
+            info = shop === it.maker ? shop : (it.maker + ' · ' + shop);
+          }
+          out.push({
+            value: it.name, title: it.name, rich: true, image: it.image,
+            badge: qaStatus(it), sub: info,
+            price: qaPrice(it), item: it
+          });
+        });
+      }
+      var words = String(q || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+      var extra = [];
+      ownPens().forEach(function (p) {
+        var hay = (p.maker + ' ' + p.model).toLowerCase();
+        if (words.every(function (w) { return hay.indexOf(w) >= 0; })) {
+          extra.push({ value: p.model, title: p.model, sub: p.maker + ' · In your collection', rich: true, image: p.officialPhoto || '', own: p });
         }
       });
+      if (!x) {
+        var list = name ? modelsForMaker(name) : [];
+        list.forEach(function (m) {
+          if (words.length && words.every(function (w) { return m.toLowerCase().indexOf(w) >= 0; })) {
+            extra.push({ value: m, title: m, sub: name, rich: true });
+          }
+        });
+      }
+      // Empty model field searches all makers only after the user starts typing.
+      if (!name && !q) extra = [];
+      extra.forEach(function (o) {
+        if (out.length >= 8) return;
+        var om = o.own ? o.own.maker : name;
+        if (!out.some(function (v) { return nk(v.value) === nk(o.value) && (!v.item || mk(v.item.maker) === mk(om)); })) out.push(o);
+      });
+      return out;
+    }
+
+    function detailOptions(kind, q) {
+      var x = idx(), name = maker.value.trim();
+      var m = x && name ? x.findMaker(name) : null;
+      var list = [];
+      var related = picked;
+      if (kind === 'material') {
+        if (related) {
+          list.push(related.material);
+          list = list.concat(related.materialList || (related.family ? related.family.materialList : []));
+        }
+        if (m) list = list.concat(m.materialList);
+        ownPens().forEach(function (p) { list.push(p.material); });
+        list = list.concat(MATERIALS_LIST());
+      } else if (kind === 'variant') {
+        if (related) {
+          list.push(related.variant);
+          list = list.concat(related.variantList || (related.family ? related.family.variantList : []));
+        }
+        ownPens().forEach(function (p) { list.push(p.variant); });
+        if (m) list = list.concat(m.variantList);
+        else if (x) {
+          for (var i = 0; i < x.makers.length && list.length < 300; i++) list = list.concat(x.makers[i].variantList.slice(0, 10));
+        }
+      } else if (kind === 'seller') {
+        if (related) list.push(related.seller);
+        if (m) list = list.concat(m.sellerList);
+        else if (name) list.push(canonical(name));
+        var ids = new Set(ownPens().map(function (p) { return p.id; }));
+        (state.model ? state.model.txns : []).forEach(function (t) {
+          if (t.type === 'Buy' && t.counterparty && (!name || ids.has(t.penId))) list.push(t.counterparty);
+        });
+        if (x) list = list.concat(x.retailers);
+      }
+      return textOptions(list, q);
+    }
+
+    function renderSelected() {
+      var box = el('selected');
+      model.classList.toggle('has-thumb', !!picked);
+      var statusBox = el('stock-status');
+      var badge = qaStatus(picked);
+      if (badge) {
+        var pickedShop = picked.kind === 'family' ? 'Model family' : picked.stockSource ? (picked.stockShop || picked.shop || picked.maker) : 'Model History';
+        statusBox.innerHTML = badge + '<span>' + esc(pickedShop) + '</span>';
+        statusBox.hidden = false;
+      } else {
+        statusBox.hidden = true;
+        statusBox.innerHTML = '';
+      }
+      if (!picked) { box.hidden = true; box.innerHTML = ''; return; }
+      box.innerHTML = qaThumb(picked.image);
+      box.title = picked.kind === 'family' ? 'Model family' : 'Linked to catalog';
+      box.hidden = false;
+      bindImages(box);
+    }
+
+    function bindImages(root) {
+      $all('img', root).forEach(function (img) {
+        img.addEventListener('error', function () {
+          var parent = img.parentNode;
+          parent.classList.add('mc-qa-placeholder');
+          img.remove();
+        });
+      });
+    }
+
+    function updatePriceHint() {
+      var hint = el('price-hint');
+      var suggested = picked ? window.MPSuggest.usd(picked) : null;
+      if (!touched.price && suggested != null && el('price').value !== '') {
+        hint.textContent = picked.kind === 'family' ? 'Typical retail price, suggested' : 'Retail price, suggested';
+      } else if (picked && picked.price != null && suggested == null && !el('price').value) {
+        hint.textContent = 'Listed at ' + qaPrice(picked) + '. Enter USD.';
+      } else hint.textContent = '';
+    }
+
+    function setAuto(values) {
+      autoFields.forEach(function (f) {
+        if (touched[f]) return;
+        var v = values ? values[f] : '';
+        el(f).value = v == null ? '' : String(v);
+      });
+      updatePriceHint();
+    }
+
+    function detach() {
+      picked = null;
+      addPick = null;
+      setAuto(null);
+      renderSelected();
+    }
+
+    function pickModel(o) {
+      if (o.item) {
+        picked = o.item;
+        addPick = picked.catalogId ? picked : null;
+        maker.value = picked.maker;
+        model.value = picked.name;
+        setAuto({
+          price: window.MPSuggest.usd(picked),
+          variant: picked.variant || '',
+          material: picked.material || '',
+          seller: picked.seller || ''
+        });
+      } else if (o.own) {
+        detach();
+        maker.value = o.own.maker;
+        model.value = o.own.model;
+        var p = o.own;
+        if (!touched.variant) el('variant').value = p.variant || '';
+        if (!touched.material) el('material').value = p.material || '';
+        if (p.catalogId || p.officialPhoto) {
+          picked = { kind: 'item', name: p.model, maker: p.maker, catalogId: p.catalogId || '', image: p.officialPhoto || '' };
+          addPick = picked.catalogId ? picked : null;
+        }
+      } else {
+        detach();
+        model.value = o.value;
+      }
+      renderSelected();
+      controls.maker.close();
+    }
+
+    function combo(id, options, choose) {
+      var input = el(id);
+      var wrap = input.closest('.mc-ac');
+      var list = document.getElementById('pf-' + id + '-list');
+      var opts = [], active = -1, timer = null, suppressBlur = false;
+
+      function close() {
+        clearTimeout(timer);
+        list.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
+        wrap.classList.remove('is-open');
+        active = -1;
+      }
+      function setActive(i) {
+        active = i;
+        $all('[role="option"]', list).forEach(function (row, j) {
+          row.setAttribute('aria-selected', j === i ? 'true' : 'false');
+          if (j === i) {
+            input.setAttribute('aria-activedescendant', row.id);
+            var top = row.offsetTop, bottom = top + row.offsetHeight;
+            if (top < list.scrollTop) list.scrollTop = top;
+            else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+          }
+        });
+        if (i < 0) input.removeAttribute('aria-activedescendant');
+      }
+      function open() {
+        if (!form.isConnected || qaSaving) return;
+        Object.keys(controls).forEach(function (k) { if (k !== id) controls[k].close(); });
+        var query = input.value.trim();
+        // When a detail is already filled automatically, show alternatives on opening.
+        if ((id === 'variant' || id === 'material' || id === 'seller') && !touched[id]) query = '';
+        opts = options(query);
+        if (!opts.length) { list.innerHTML = ''; close(); return; }
+        list.innerHTML = opts.map(function (o, i) {
+          return '<div class="mc-ac-option" role="option" id="pf-' + id + '-opt-' + i + '" data-index="' + i + '" aria-selected="false">' +
+            (o.rich ? qaThumb(o.image) : '') +
+            '<span class="mc-ac-text"><span class="mc-ac-title">' + esc(o.title) + '</span>' +
+            (o.badge ? '<span class="mc-ac-sub mc-ac-statusline">' + o.badge + '<span class="mc-ac-shop">' + esc(o.sub || '') + '</span></span>' :
+              (o.sub ? '<span class="mc-ac-sub">' + esc(o.sub) + '</span>' : '')) + '</span>' +
+            (o.price ? '<span class="mc-ac-price">' + esc(o.price) + '</span>' : '') + '</div>';
+        }).join('');
+        bindImages(list);
+        list.hidden = false;
+        list.scrollTop = 0;
+        wrap.classList.add('is-open');
+        input.setAttribute('aria-expanded', 'true');
+        setActive(-1);
+      }
+      function select(i) {
+        var o = opts[i];
+        if (!o) return;
+        close();
+        choose(o);
+      }
+      input.addEventListener('focus', function () {
+        if (initialFocus) return;
+        open();
+      });
+      input.addEventListener('click', function () { if (list.hidden) open(); });
+      input.addEventListener('input', function () {
+        if (autoFields.indexOf(id) >= 0) touched[id] = true;
+        open();
+      });
+      input.addEventListener('keydown', function (e) {
+        if (e.isComposing) return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (list.hidden) open();
+          if (!opts.length || list.hidden) return;
+          var next = e.key === 'ArrowDown' ? active + 1 : active - 1;
+          if (next >= opts.length) next = 0;
+          if (next < 0) next = opts.length - 1;
+          setActive(next);
+        } else if (e.key === 'Enter') {
+          if (!list.hidden) {
+            e.preventDefault();
+            if (active >= 0) select(active);
+            else {
+              close();
+              // Move on without accidentally saving an unfinished pen.
+              if (id === 'maker') {
+                initialFocus = true;
+                model.focus();
+                initialFocus = false;
+              }
+            }
+          }
+        } else if (e.key === 'Escape') {
+          if (!list.hidden) { e.preventDefault(); close(); }
+        } else if (e.key === 'Tab') {
+          close();
+        }
+      });
+      // Keep focus in the text box while tapping or clicking a suggestion.
+      list.addEventListener('pointerdown', function (e) {
+        suppressBlur = true;
+        if (e.pointerType === 'mouse') e.preventDefault();
+      });
+      list.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      list.addEventListener('pointercancel', function () { suppressBlur = false; });
+      list.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressBlur = false;
+        var row = e.target.closest('[role="option"]');
+        if (row) select(Number(row.getAttribute('data-index')));
+      });
+      input.addEventListener('blur', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          suppressBlur = false;
+          if (document.activeElement !== input) close();
+        }, 300);
+      });
+      controls[id] = {
+        close: close,
+        refresh: function () { if (document.activeElement === input && !initialFocus && !suppressBlur) open(); }
+      };
+    }
+
+    var initialFocus = false;
+
+    combo('maker', makerOptions, function (o) {
+      var changed = mk(maker.value) !== mk(o.value);
+      if (changed && picked) {
+        if (nk(model.value) === nk(picked.name)) model.value = '';
+        detach();
+      }
+      maker.value = o.value;
+      // Focusing during the tap keeps the mobile keyboard available.
+      initialFocus = true;
+      model.focus({ preventScroll: true });
+      initialFocus = false;
+      controls.model.refresh();
+    });
+    combo('model', modelOptions, function (o) {
+      pickModel(o);
+      model.blur();
+    });
+    ['variant', 'material', 'seller'].forEach(function (id) {
+      combo(id, function (q) { return detailOptions(id, q); }, function (o) {
+        el(id).value = o.value;
+        touched[id] = true;
+        if (id === 'material') renderSelected();
+      });
+    });
+
+    maker.addEventListener('input', function () {
+      if (picked && mk(maker.value) !== mk(picked.maker)) {
+        if (nk(model.value) === nk(picked.name)) model.value = '';
+        detach();
+      }
+    });
+    model.addEventListener('input', function () {
+      if (picked && model.value !== picked.name) detach();
+    });
+    autoFields.forEach(function (id) {
+      el(id).addEventListener('input', function () {
+        touched[id] = true;
+        if (id === 'price') updatePriceHint();
+      });
+    });
+    el('selected').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-qa-material]');
+      if (!b) return;
+      el('material').value = b.getAttribute('data-qa-material');
+      touched.material = true;
+      renderSelected();
+    });
+
+    function outside(e) {
+      if (!form.isConnected) { cleanup(); return; }
+      Object.keys(controls).forEach(function (id) {
+        var wrap = el(id).closest('.mc-ac');
+        if (!wrap.contains(e.target)) controls[id].close();
+      });
+    }
+    function cleanup() { document.removeEventListener('pointerdown', outside, true); }
+    document.addEventListener('pointerdown', outside, true);
+    qaCleanup = cleanup;
+
+    function syncDate() {
+      var has = monthMode ? !!(el('month').value || el('year').value) : !!el('date').value;
+      el('date-clear').hidden = !has;
+      el('date').hidden = monthMode;
+      el('month-box').hidden = !monthMode;
+      el('month-toggle').setAttribute('aria-pressed', monthMode ? 'true' : 'false');
+      el('month-toggle').textContent = monthMode ? 'Exact date' : 'Month / year';
+      el('date-label').setAttribute('for', monthMode ? 'pf-month' : 'pf-date');
+    }
+    el('today').addEventListener('click', function () {
+      monthMode = false;
+      el('month').value = '';
+      el('year').value = '';
+      el('date').value = todayStr();
+      syncDate();
+    });
+    el('month-toggle').addEventListener('click', function () {
+      monthMode = !monthMode;
+      if (monthMode) {
+        var d = el('date').value;
+        el('month').value = d ? d.slice(5, 7) : '';
+        el('year').value = d ? d.slice(0, 4) : '';
+      } else {
+        var mm = el('month').value, yy = el('year').value;
+        el('date').value = mm && yy ? yy + '-' + mm + '-01' : '';
+      }
+      syncDate();
+    });
+    el('date-clear').addEventListener('click', function () {
+      el('date').value = '';
+      el('month').value = '';
+      el('year').value = '';
+      syncDate();
+    });
+    ['date', 'month', 'year'].forEach(function (id) {
+      el(id).addEventListener('input', syncDate);
+      el(id).addEventListener('change', syncDate);
+    });
+
+    function showError(msg, focus) {
+      el('error').textContent = msg;
+      el('error').hidden = !msg;
+      if (focus) focus.focus();
     }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var btn = form.querySelector('button[type="submit"]');
-      var maker = makerInput.value.trim();
-      var model = modelInput.value.trim();
-      if (!maker || !model) { toast('Maker and model are required.', true); return; }
+      if (qaSaving) return;
+      Object.keys(controls).forEach(function (k) { controls[k].close(); });
+      var next = e.submitter && e.submitter.id === 'pf-next';
+      // Older Safari may not provide submitter; the button click also records this.
+      if (!e.submitter && lastSubmit) next = lastSubmit === 'pf-next';
+      lastSubmit = '';
 
-      var date = form.querySelector('#pf-date').value;
-      var price = parseNum(form.querySelector('#pf-price').value);
-      var shipping = parseNum(form.querySelector('#pf-shipping').value);
-      var tax = parseNum(form.querySelector('#pf-tax').value);
-      var seller = form.querySelector('#pf-seller').value.trim();
-      var payment = form.querySelector('#pf-payment').value;
-      var notes = form.querySelector('#pf-notes').value.trim();
-      var variant = form.querySelector('#pf-variant').value.trim();
-      var material = form.querySelector('#pf-material').value.trim();
-      var match = matchCatalog(maker, model);
-      var pick = addPick;
+      var makerV = canonical(maker.value);
+      var modelV = model.value.trim();
+      if (!makerV) { showError('Enter a maker.', maker); return; }
+      if (!modelV) { showError('Enter a model.', model); return; }
+
+      var date = el('date').value;
+      var approx = false;
+      if (monthMode) {
+        var mm = el('month').value, yy = el('year').value;
+        if ((mm && !yy) || (!mm && yy)) { showError('Choose both a month and a year, or clear the date.', el('month')); return; }
+        date = mm && yy ? yy + '-' + mm + '-01' : '';
+        approx = !!date;
+      }
+
+      var amounts = {};
+      var bad = false;
+      ['price', 'shipping', 'tax'].forEach(function (f) {
+        var raw = el(f).value.trim();
+        var n = parseNum(raw);
+        amounts[f] = n;
+        if (!bad && raw && (n === null || n < 0 || !/^\$?\s*(\d+|\d{1,3}(,\d{3})+)?(\.\d+)?$/.test(raw))) {
+          bad = true;
+          if (f !== 'price') el('more').open = true;
+          showError('Enter a valid amount for ' + (f === 'price' ? 'price paid' : f === 'shipping' ? 'shipping' : 'tax / fees') + '.', el(f));
+        }
+      });
+      if (bad) return;
+      if (!isOnline()) { showError("You're offline. Changes can't be saved right now."); return; }
+      showError('');
 
       var api = dataApi();
-      var newId = M.nextId('P-', state.data.pens.map(function (p) { return p.id; }), 3);
-      var pen = {
-        id: newId,
-        maker: maker,
-        model: model,
-        variant: variant,
-        material: material,
-        mechanism: '',
-        catalogId: pick ? pick.catalogId : (match ? histId(match.catalogId) : ''),
-        officialPhoto: pick ? (pick.image || (match ? match.officialPhoto : '')) : (match ? match.officialPhoto : ''),
-        photoIds: [],
-        photoLink: '',
-        estValue: null,
-        valueDate: '',
-        condition: '',
-        storage: '',
-        notes: notes
-      };
+      var seller = el('seller').value.trim();
+      var payment = el('payment').value;
+      var photo = el('photo').files && el('photo').files[0];
 
-      saveAction(btn, function () {
-        return api.addPen(pen).then(function () {
-          if (date || price !== null || shipping !== null || tax !== null) {
-            var txnId = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }), 4);
-            return api.addTxn({
-              id: txnId,
-              date: date || todayStr(),
-              penId: newId,
-              type: 'Buy',
-              counterparty: seller,
-              amount: price === null ? '' : price,
-              shipping: shipping === null ? '' : shipping,
-              fees: tax === null ? '' : tax,
-              tradeValue: '',
-              payment: payment,
-              tradeId: '',
-              notes: ''
-            });
-          }
-        }).then(function () {
-          addPick = null;
-          state.addTab = 'pen';
-          location.hash = '#pen/' + encodeURIComponent(newId);
-          return reloadData();
+      if (!progress) progress = { penSaved: false, txnSaved: false, photoId: '' };
+      var newId = progress.id || M.nextId('P-', state.data.pens.map(function (p) { return p.id; }), 3);
+      progress.id = newId;
+
+      var exact = null;
+      if (!picked && idx()) {
+        // Free text still links automatically only when it exactly matches a public listing.
+        var x = idx(), m = x.findMaker(makerV);
+        if (m) exact = m.items.find(function (it) { return it.catalogId && it.n === window.MPSuggest.norm(modelV); }) || null;
+      }
+      var link = picked || exact;
+      var pen = {
+        id: newId, maker: makerV, model: modelV,
+        variant: el('variant').value.trim(),
+        material: el('material').value.trim(),
+        mechanism: '',
+        catalogId: link ? (link.catalogId || '') : '',
+        officialPhoto: link ? (link.image || '') : '',
+        photoIds: [], photoLink: '', estValue: null, valueDate: '',
+        condition: '', storage: '', notes: el('notes').value.trim()
+      };
+      // Preserve the previous automatic match for an exact Model History title if suggestions haven't loaded.
+      if (!link && !idx()) {
+        var legacy = state.historyByMaker[normMaker(makerV)];
+        var found = legacy && legacy.pens.find(function (p) { return p.title && normMaker(p.title) === normMaker(modelV); });
+        if (found) {
+          pen.catalogId = histId((legacy.maker || '') + '/' + found.id);
+          pen.officialPhoto = found.thumb || found.img || '';
+        }
+      }
+
+      qaSaving = true;
+      var save = el('save'), nextBtn = el('next');
+      save.disabled = true;
+      nextBtn.disabled = true;
+      var activeBtn = next ? nextBtn : save;
+      setBusy(activeBtn, true);
+      form.setAttribute('aria-busy', 'true');
+
+      var job = Promise.resolve();
+      if (photo && !progress.photoId && !progress.penSaved) {
+        job = resizeImage(photo).then(function (blob) {
+          return api.uploadPhoto(blob, 'pen-' + newId + '-' + Date.now() + (blob.type === 'image/webp' ? '.webp' : '.jpg'));
+        }).then(function (fid) {
+          if (!fid) throw new Error('Could not upload the photo.');
+          progress.photoId = fid;
         });
-      }).catch(function () {});
+      }
+      job.then(function () {
+        if (progress.photoId) pen.photoIds = [progress.photoId];
+        if (progress.penSaved) return;
+        return api.addPen(pen).then(function () { progress.penSaved = true; });
+      }).then(function () {
+        if (progress.txnSaved) return;
+        if (date || amounts.price !== null || amounts.shipping !== null || amounts.tax !== null || seller || payment) {
+          var txnId = M.nextId('T-', state.data.txns.map(function (t) { return t.id; }), 4);
+          return api.addTxn({
+            id: txnId, date: date || '', penId: newId, type: 'Buy',
+            counterparty: seller,
+            amount: amounts.price === null ? '' : amounts.price,
+            shipping: amounts.shipping === null ? '' : amounts.shipping,
+            fees: amounts.tax === null ? '' : amounts.tax,
+            tradeValue: '', payment: payment, tradeId: '',
+            notes: approx ? 'Purchase month: ' + date.slice(0, 7) : ''
+          }).then(function () { progress.txnSaved = true; });
+        }
+      }).then(function () {
+        progress.done = true;
+        qaRecentMakers = [makerV].concat(qaRecentMakers.filter(function (m) { return mk(m) !== mk(makerV); })).slice(0, 8);
+        addPick = null;
+        return api.loadAll().then(function (data) {
+          state.data = data;
+          state.model = M.build(data, todayStr());
+        }, function () {
+          // The write succeeded. Keep local state usable even if the refresh failed.
+          state.data.pens.push(pen);
+          throw new Error('Saved, but the collection could not refresh. Reload the page to see it.');
+        });
+      }).then(function () {
+        qaSaving = false;
+        toast(next ? 'Added ' + penTitle(pen) : 'Saved');
+        if (next) {
+          state.addTab = 'pen';
+          if (state.view === 'add') {
+            window.scrollTo(0, 0);
+            renderAdd();
+          } else render();
+        } else {
+          location.hash = '#pen/' + encodeURIComponent(newId);
+          state.penId = newId;
+          state.view = 'pen';
+          render();
+        }
+      }).catch(function (err) {
+        qaSaving = false;
+        form.removeAttribute('aria-busy');
+        setBusy(activeBtn, false);
+        save.disabled = false;
+        nextBtn.disabled = false;
+        var msg = err && err.message ? err.message : 'Could not save the pen.';
+        if (progress && progress.done) {
+          save.disabled = true;
+          nextBtn.disabled = true;
+        } else if (progress && progress.penSaved) {
+          msg = 'The pen was saved, but its purchase details were not. Try again to finish saving. ' + msg;
+        }
+        showError(msg);
+      });
+    });
+    var lastSubmit = '';
+    el('save').addEventListener('click', function () { lastSubmit = 'pf-save'; });
+    el('next').addEventListener('click', function () { lastSubmit = 'pf-next'; });
+
+    initialFocus = true;
+    if (desktop()) maker.focus({ preventScroll: true });
+    initialFocus = false;
+
+    loadQuickAdd().then(function () {
+      if (!form.isConnected) return;
+      ['maker', 'model', 'variant', 'material', 'seller'].forEach(function (id) { controls[id].refresh(); });
+    }).catch(function () {
+      // The form remains usable as free text when public suggestions can't load.
+      if (form.isConnected) {
+        ['maker', 'model'].forEach(function (id) { el(id).setAttribute('title', 'Suggestions are unavailable. You can still type your pen.'); });
+      }
     });
   }
 
@@ -1881,10 +2521,53 @@
     var std = $('#tf-standard');
     var trade = $('#tf-trade');
 
+    // Group secondary transaction fields behind a disclosure.
+    function wrapField(id) {
+      var input = $('#' + id, form);
+      return input ? input.closest('.mc-field') : null;
+    }
+    var more = document.createElement('details');
+    more.className = 'mc-qa-more';
+    more.innerHTML = '<summary>More details</summary><div class="mc-qa-more-body"><div class="mc-qa-pair" id="tf-costs"></div></div>';
+    var costs = more.querySelector('#tf-costs');
+    var moreBody = more.querySelector('.mc-qa-more-body');
+    ['tf-shipping', 'tf-fees', 'tf-counterparty', 'tf-payment', 'tf-notes'].forEach(function (id) {
+      var field = wrapField(id);
+      if (id === 'tf-shipping' || id === 'tf-fees') costs.appendChild(field);
+      else moreBody.appendChild(field);
+    });
+    std.appendChild(more);
+    $all('.mc-grid-2', std).forEach(function (grid) {
+      if (!grid.children.length) grid.remove();
+      else grid.classList.add('mc-qa-single');
+    });
+    var tradeMore = document.createElement('details');
+    tradeMore.className = 'mc-qa-more';
+    tradeMore.innerHTML = '<summary>More details</summary><div class="mc-qa-more-body"></div>';
+    ['tf-in-variant', 'tf-trade-notes'].forEach(function (id) {
+      tradeMore.querySelector('.mc-qa-more-body').appendChild(wrapField(id));
+    });
+    trade.appendChild(tradeMore);
+
     function syncMode() {
-      var isTrade = typeSel.value === 'Trade Out';
+      var type = typeSel.value;
+      var isTrade = type === 'Trade Out';
       std.hidden = isTrade;
       trade.hidden = !isTrade;
+      var gift = type === 'Gift Received' || type === 'Gift Given';
+      wrapField('tf-tradeval').hidden = type !== 'Trade In';
+      wrapField('tf-payment').hidden = gift;
+      wrapField('tf-shipping').hidden = type === 'Refund';
+      wrapField('tf-fees').hidden = type === 'Refund' || type === 'Gift Given';
+      var labels = {
+        'Buy': 'Seller', 'Sell': 'Buyer', 'Trade In': 'Received from',
+        'Refund': 'Refund from', 'Return': 'Returned to', 'Upgrade/Part': 'Seller',
+        'Gift Received': 'Gift from', 'Gift Given': 'Gift to'
+      };
+      var counter = form.querySelector('label[for="tf-counterparty"]');
+      if (counter) counter.textContent = labels[type] || 'Counterparty / seller';
+      var amount = form.querySelector('label[for="tf-amount"]');
+      if (amount) amount.textContent = gift ? 'Value (optional)' : 'Amount';
     }
     typeSel.addEventListener('change', syncMode);
     syncMode();
@@ -1989,10 +2672,10 @@
         type: type,
         counterparty: $('#tf-counterparty').value.trim(),
         amount: parseNum($('#tf-amount').value) === null ? '' : parseNum($('#tf-amount').value),
-        shipping: parseNum($('#tf-shipping').value) === null ? '' : parseNum($('#tf-shipping').value),
-        fees: parseNum($('#tf-fees').value) === null ? '' : parseNum($('#tf-fees').value),
-        tradeValue: parseNum($('#tf-tradeval').value) === null ? '' : parseNum($('#tf-tradeval').value),
-        payment: $('#tf-payment').value,
+        shipping: wrapField('tf-shipping').hidden || parseNum($('#tf-shipping').value) === null ? '' : parseNum($('#tf-shipping').value),
+        fees: wrapField('tf-fees').hidden || parseNum($('#tf-fees').value) === null ? '' : parseNum($('#tf-fees').value),
+        tradeValue: wrapField('tf-tradeval').hidden || parseNum($('#tf-tradeval').value) === null ? '' : parseNum($('#tf-tradeval').value),
+        payment: wrapField('tf-payment').hidden ? '' : $('#tf-payment').value,
         tradeId: '',
         notes: $('#tf-notes').value.trim()
       };

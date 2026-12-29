@@ -416,7 +416,7 @@
       tx + '$C$2:$C$' + LAST + '=$A' + r + ',REGEXMATCH(' + tx + '$D$2:$D$' + LAST + ',"^(Sell|Trade Out|Gift Given|Return)$")),1,FALSE),' +
       'SWITCH(INDEX(d,1,2),"Sell","Sold","Trade Out","Traded","Gift Given","Gifted","Return","Returned","Owned")),"Owned"))';
     var acquired = '=IF($A' + r + '="","",IFERROR(MIN(FILTER(' + tx + '$B$2:$B$' + LAST + ',' + tx + '$C$2:$C$' + LAST + '=$A' + r +
-      ',REGEXMATCH(' + tx + '$D$2:$D$' + LAST + ',"^(Buy|Trade In|Gift Received)$"))),""))';
+      ',REGEXMATCH(' + tx + '$D$2:$D$' + LAST + ',"^(Buy|Trade In|Gift Received)$"),' + tx + '$B$2:$B$' + LAST + '<>"")),""))';
     function sumM(type) { return 'SUMIFS(' + tx + '$M$2:$M$' + LAST + ',' + tx + '$C$2:$C$' + LAST + ',$A' + r + ',' + tx + '$D$2:$D$' + LAST + ',"' + type + '")'; }
     function sumI(type) { return 'SUMIFS(' + tx + '$I$2:$I$' + LAST + ',' + tx + '$C$2:$C$' + LAST + ',$A' + r + ',' + tx + '$D$2:$D$' + LAST + ',"' + type + '")'; }
     var landed = '=IF($A' + r + '="","",' + sumM('Buy') + '+' + sumM('Upgrade/Part') + '+' + sumM('Trade In') + '+' + sumM('Gift Received') +
@@ -824,8 +824,11 @@
     return row[c || 0] === undefined ? '' : row[c || 0];
   }
 
+  function previousAcquiredFormula(r) {
+    return pensFormulas(r)[1].replace(',Transactions!$B$2:$B$' + LAST + '<>""','');
+  }
   function oldAcquiredFormula(r) {
-    var f = pensFormulas(r)[1];
+    var f = previousAcquiredFormula(r);
     return f.slice(0, -1);
   }
 
@@ -908,7 +911,7 @@
         var q = [];
         for (var r = 2; r <= LAST; r++) {
           var current = cell(acquired, r - 2);
-          if (current === oldAcquiredFormula(r) || current === '') {
+          if (current === oldAcquiredFormula(r) || current === previousAcquiredFormula(r) || current === '') {
             q.push([pensFormulas(r)[1]]);
             changed = true;
           } else {

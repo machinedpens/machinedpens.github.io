@@ -67,6 +67,13 @@
 
   function roundWhole(n) { return Math.round(n); }
 
+  function compact(v) { return normalize(v).replace(/ /g, ''); }
+
+  function looseUrl(u) {
+    return String(u || '').split('#')[0].split('?')[0].replace(/\/+$/, '')
+      .replace(/^https?:\/\/(www\.)?/i, '').toLowerCase();
+  }
+
   function buildCatalog(raw) {
     var restockState = asObj(raw.restockState);
     var restocks = asObj(raw.restocks);
@@ -85,6 +92,27 @@
     asArray(makersRaw.makers).forEach(function (v) {
       if (v && v.slug) makerNames[v.slug] = v.name || v.slug;
     });
+    // Model History carries the makers' own spelling (for example, BilletSPIN).
+    SLUGS.forEach(function (slug) {
+      var h = asObj(historyBySlug[slug]);
+      if (h.name) makerNames[slug] = h.name;
+    });
+    var brandNames = Object.create(null);
+    Object.keys(makerNames).forEach(function (slug) {
+      brandNames[compact(slug)] = slug;
+      brandNames[compact(makerNames[slug])] = slug;
+    });
+    asArray(makersRaw.makers).forEach(function (v) {
+      if (v && v.slug && v.name) brandNames[compact(v.name)] = v.slug;
+    });
+    var aliases = asObj(asObj(raw.aliases).aliases);
+    Object.keys(aliases).forEach(function (a) {
+      if (aliases[a] && makerNames[aliases[a]]) brandNames[compact(a)] = aliases[a];
+    });
+    function canonical(name) {
+      var slug = brandNames[compact(name)];
+      return slug ? makerNames[slug] : name;
+    }
 
     var swItems = [];
     var swById = {};
@@ -99,7 +127,7 @@
 
       Object.keys(products).forEach(function (pid) {
         var p = asObj(products[pid]);
-        var maker = p.brand || makerNames[watchSlug] || watchLabel || '';
+        var maker = canonical(p.brand || makerNames[watchSlug] || watchLabel || '');
         var available = !!p.available;
         var priceObj = asObj(p.price);
         var price = priceObj.amount != null ? (typeof priceObj.amount === 'number' ? priceObj.amount : parsePrice(priceObj.amount)) : null;
@@ -129,6 +157,8 @@
           _watchId: watchId,
           _pid: pid,
           _productUrl: p.product_url || p.url || '',
+          _altUrl: p.url || '',
+          _product: p.product || p.name || '',
           _preorder: !!p.preorder
         };
         swItems.push(item);
@@ -149,6 +179,7 @@
         if (!id) return;
         var catalogId = 'hist:' + slug + ':' + id;
         var date = isoDate(entry.date);
+        var histCurrency = entry.currency || (/^\s*CA\$/i.test(String(entry.price || '')) ? 'CAD' : 'USD');
         var item = {
           catalogId: catalogId,
           source: 'hist',
@@ -159,7 +190,7 @@
           shop: '',
           isRetailer: false,
           price: parsePrice(entry.price),
-          currency: entry.currency || 'USD',
+          currency: histCurrency,
           image: entry.thumb || entry.img || entry.image || '',
           date: date,
           dateApprox: !!entry.date_approx,
@@ -175,6 +206,74 @@
         histItems.push(item);
         histById[catalogId] = item;
       });
+    });
+
+    // Keep products that only remain in public restock events.
+    var swUrls = Object.create(null);
+    var swNamed = Object.create(null);
+    swItems.forEach(function (it) {
+      if (it.url) swUrls[it._watchId + '|' + looseUrl(it.url)] = it;
+      swNamed[it._watchId + '|' + normalize(it.name)] = it;
+    });
+    asArray(restocks.restocks).concat(asArray(archive.events)).forEach(function (ev) {
+      if (!ev || !ev.watch_id) return;
+      var wid = String(ev.watch_id);
+      var name = ev.product_name || ev.product || '';
+      if (!name) return;
+      var url = ev.product_url || '';
+      var existing = swNamed[wid + '|' + normalize(name)] || (url && swUrls[wid + '|' + looseUrl(url)]);
+      if (existing) {
+        // Different variants can share a product URL; keep distinct variant names.
+        if (normalize(existing.name) === normalize(name) || !existing._product) {
+          if (existing.price == null && ev.price != null) {
+            existing.price = parsePrice(ev.price);
+            existing.currency = (ev.price && ev.price.currency) || 'USD';
+          }
+          return;
+        }
+      }
+      var m = String(ev.id || '').match(/^[a-z]+-(.+)-(\d{8}T\d{6})$/);
+      var pid = '';
+      if (m && m[1].indexOf(wid + '-') === 0) pid = m[1].slice(wid.length + 1);
+      if (!pid) return;
+      var id = 'sw:' + wid + ':' + pid;
+      if (swById[id]) return;
+      var meta = asObj(watchMeta[wid]);
+      var slug = ev.maker_slug || (!meta.retailer && meta.maker_slug) || '';
+      var maker = canonical(ev.brand || ev.maker || makerNames[slug] || meta.label || '');
+      var item = {
+        catalogId: id, source: 'sw', label: 'soldout', name: name,
+        maker: maker, makerSlug: slug, shop: meta.label || '',
+        isRetailer: !!meta.retailer,
+        price: parsePrice(ev.price),
+        currency: (ev.price && typeof ev.price === 'object' && ev.price.currency) || 'USD',
+        image: imageMap[url] || '', date: '', dateApprox: false, dateKind: 'listed',
+        url: url, inStock: false, _watchId: wid, _pid: pid, _productUrl: url,
+        _preorder: !!ev.preorder, _product: ev.product || name
+      };
+      swItems.push(item);
+      swById[id] = item;
+      if (url) swUrls[wid + '|' + looseUrl(url)] = item;
+      swNamed[wid + '|' + normalize(name)] = item;
+    });
+
+    // Fill missing thumbnails from the same URL or the same product elsewhere.
+    var imageUrls = Object.create(null), imageNames = Object.create(null);
+    Object.keys(imageMap).forEach(function (u) {
+      if (imageMap[u]) imageUrls[looseUrl(u)] = imageMap[u];
+    });
+    histItems.concat(swItems).forEach(function (it) {
+      if (!it.image) return;
+      var k = compact(it.maker);
+      if (k) {
+        var nk = k + '|' + normalize(it.name);
+        if (!imageNames[nk]) imageNames[nk] = it.image;
+      }
+    });
+    swItems.forEach(function (it) {
+      if (it.image) return;
+      it.image = imageUrls[looseUrl(it.url)] || imageUrls[looseUrl(it._altUrl)] ||
+        imageNames[compact(it.maker) + '|' + normalize(it.name)] || '';
     });
 
     var allItems = swItems.concat(histItems);
@@ -210,6 +309,7 @@
     SLUGS.forEach(function (slug) {
       urls.push('/data/history/' + slug + '.json');
     });
+    urls.push('/data/retailer-brand-aliases.json');
 
     var p = Promise.all(urls.map(fetchJson)).then(function (results) {
       var raw = {
@@ -223,6 +323,7 @@
       SLUGS.forEach(function (slug, i) {
         raw.historyBySlug[slug] = results[5 + i] || {};
       });
+      raw.aliases = results[5 + SLUGS.length] || {};
       var catalog = buildCatalog(raw);
       state.catalog = catalog;
       return catalog;
@@ -654,8 +755,28 @@
     return (approx ? '~' : '') + label;
   }
 
+  var publicPromise = null;
+  function publicData() {
+    if (!publicPromise) {
+      publicPromise = load().then(function (c) {
+        var raw = c._raw;
+        return {
+          makers: asArray(asObj(raw.makers).makers),
+          history: raw.historyBySlug,
+          aliases: asObj(asObj(raw.aliases).aliases),
+          watches: c._watchMeta,
+          stockNow: asObj(c._restocks.stock_now),
+          images: asObj(asObj(raw.stockImages).images),
+          items: c._histItems.concat(c._swItems)
+        };
+      }).catch(function (e) { publicPromise = null; throw e; });
+    }
+    return publicPromise;
+  }
+
   window.MPCatalog = {
     load: load,
+    publicData: publicData,
     search: search,
     parseId: parseId,
     get: get,
