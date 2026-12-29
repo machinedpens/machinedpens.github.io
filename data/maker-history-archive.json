@@ -18001,6 +18001,21 @@
     "amount": 345,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-urbanedc-68313249906781-20261229T070225",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "q3d",
+   "watch_id": "urbanedc",
+   "product_name": "Drop Date (01/06): URBAN x Q3D Bolt Action Pen - Wave Ti Damascus & Machined Clip w/ Chaos Seigaiha™ - Parker",
+   "product": "Drop Date (01/06): URBAN x Q3D Bolt Action Pen - Wave Ti Damascus & Machined Clip w/ Chaos Seigaiha™ - Parker",
+   "product_url": "https://urbanedc.com/products/urban-x-q3d-bolt-action-pen-wave-ti-damascus-machined-clip-w-chaos-seigaiha-parker",
+   "detected_at": "2026-12-29T07:02:25.318Z",
+   "price": {
+    "amount": 1200,
+    "currency": "USD"
+   }
   }
  ]
 }
