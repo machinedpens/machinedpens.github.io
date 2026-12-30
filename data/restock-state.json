@@ -88497,7 +88497,7 @@
           "listed_at": "2026-12-09T08:47:20-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-29T07:03:26.991Z",
+          "qty_cart_at": "2026-12-30T16:58:53.287Z",
           "qty_cart": 5,
           "qty_cart_status": "ok"
         },
@@ -88542,9 +88542,9 @@
           "listed_at": "2026-11-20T08:52:10-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-28T22:24:58.536Z",
-          "qty_cart": 11,
-          "qty_cart_status": "blocked"
+          "qty_cart_at": "2026-12-30T16:58:53.287Z",
+          "qty_cart": 9,
+          "qty_cart_status": "ok"
         },
         "55367658799476": {
           "name": "TiButton Pen RH SL Topo TAD Edition – Midnight Bronze",
@@ -88559,7 +88559,7 @@
           "listed_at": "2026-09-11T08:56:36-07:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-28T22:24:58.536Z",
+          "qty_cart_at": "2026-12-30T16:58:53.287Z",
           "qty_cart": 13,
           "qty_cart_status": "ok"
         },
@@ -88803,7 +88803,7 @@
         }
       },
       "cart_meta": {
-        "blocks": 1,
+        "blocks": 0,
         "backoff_until": "2026-12-30T07:03:26.991Z"
       }
     },
