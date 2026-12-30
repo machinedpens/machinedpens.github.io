@@ -2,7 +2,7 @@
   "watches": {
     "billetspin-fusion": {
       "baselined_at": "2026-12-09T21:44:22.519Z",
-      "checked_at": "2026-12-30T17:15:27.418Z",
+      "checked_at": "2026-12-30T22:30:32.549Z",
       "products": {
         "6b196b4877d80671a302e526": {
           "name": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
@@ -411,17 +411,14 @@
         "6b2414a360d597208e277cf5": {
           "name": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
           "url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
-          "available": true,
+          "available": false,
           "price": {
             "amount": 280,
             "currency": "USD"
           },
           "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
           "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
-          "qty": 1,
-          "qty_variants": 1,
-          "first_seen": "2026-12-17T17:15:24.536Z",
-          "in_stock_since": "2026-12-17T17:15:24.536Z"
+          "first_seen": "2026-12-17T17:15:24.536Z"
         },
         "6b254afeb3422f79415d2029": {
           "name": "BilletSPIN Fusion - Parker Zirc/Titanium (Forward Balance Point)",
@@ -13661,8 +13658,8 @@
           "product": "XVIII Anniversary Limited Edition Bundle",
           "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
           "listed_at": "2026-12-04T00:00:05-07:00",
-          "qty_checked_at": "2026-12-30T21:48:25.886Z",
-          "qty_ok_at": "2026-12-30T21:48:25.886Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 9,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -13679,8 +13676,8 @@
           "product": "XVIII Anniversary Limited Edition Bundle",
           "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
           "listed_at": "2026-12-04T00:00:05-07:00",
-          "qty_checked_at": "2026-12-30T21:48:25.886Z",
-          "qty_ok_at": "2026-12-30T21:48:25.886Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 7,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -13697,8 +13694,8 @@
           "product": "XVIII Anniversary Limited Edition Bundle",
           "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
           "listed_at": "2026-12-04T00:00:05-07:00",
-          "qty_checked_at": "2026-12-30T21:48:25.886Z",
-          "qty_ok_at": "2026-12-30T21:48:25.886Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -15515,8 +15512,8 @@
           "product": "Satin Olive Bolt Pen",
           "product_url": "https://karaskustoms.com/products/olive-bolt-pen",
           "listed_at": "2026-08-26T13:07:48-07:00",
-          "qty_checked_at": "2026-12-30T21:48:25.886Z",
-          "qty_ok_at": "2026-12-30T21:48:25.886Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 5,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -15534,8 +15531,8 @@
           "product": "Satin Olive Bolt Pen",
           "product_url": "https://karaskustoms.com/products/olive-bolt-pen",
           "listed_at": "2026-08-26T13:07:48-07:00",
-          "qty_checked_at": "2026-12-30T21:48:25.886Z",
-          "qty_ok_at": "2026-12-30T21:48:25.886Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -15553,8 +15550,8 @@
           "product": "Satin Olive Bolt Pen",
           "product_url": "https://karaskustoms.com/products/olive-bolt-pen",
           "listed_at": "2026-08-26T13:07:48-07:00",
-          "qty_checked_at": "2026-12-30T21:48:25.886Z",
-          "qty_ok_at": "2026-12-30T21:48:25.886Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-10T15:51:45.561Z",
@@ -19280,8 +19277,8 @@
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
           "listed_at": "2021-04-05T10:36:19-05:00",
-          "qty_checked_at": "2026-12-30T20:48:01.351Z",
-          "qty_ok_at": "2026-12-30T20:48:01.351Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true,
           "in_stock_since": "2026-12-20T22:00:38.097Z"
@@ -19297,8 +19294,8 @@
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
           "listed_at": "2021-04-05T10:36:19-05:00",
-          "qty_checked_at": "2026-12-30T20:48:01.351Z",
-          "qty_ok_at": "2026-12-30T20:48:01.351Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true,
           "in_stock_since": "2026-12-20T22:00:38.097Z"
@@ -19314,8 +19311,8 @@
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
           "listed_at": "2021-04-05T10:36:19-05:00",
-          "qty_checked_at": "2026-12-30T20:48:01.351Z",
-          "qty_ok_at": "2026-12-30T20:48:01.351Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true,
           "in_stock_since": "2026-12-20T22:00:38.097Z"
@@ -19345,8 +19342,8 @@
           "product": "ADJUSTABLE BOLT ACTION PEN",
           "product_url": "https://modernfuel.com/products/the-bolt-action",
           "listed_at": "2021-04-05T10:36:19-05:00",
-          "qty_checked_at": "2026-12-30T20:48:01.351Z",
-          "qty_ok_at": "2026-12-30T20:48:01.351Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true,
           "in_stock_since": "2026-12-26T20:00:37.293Z"
@@ -19510,8 +19507,8 @@
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
           "listed_at": "2026-12-13T23:51:55-06:00",
-          "qty_checked_at": "2026-12-30T20:48:01.351Z",
-          "qty_ok_at": "2026-12-30T20:48:01.351Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "first_seen": "2026-12-14T06:00:35.363Z",
           "in_stock_since": "2026-12-14T05:51:55.000Z"
         },
@@ -24323,8 +24320,8 @@
           "product": "Clickshift™ \"Skelly 1000\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-1000-custom-titanium-pen-matte",
           "listed_at": "2026-09-28T12:01:05+13:00",
-          "qty_checked_at": "2026-12-30T21:33:22.898Z",
-          "qty_ok_at": "2026-12-30T21:33:22.898Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 79,
           "qty_variants": 1,
           "first_seen": "2026-12-10T21:32:04.740Z",
@@ -24341,8 +24338,8 @@
           "product": "Clickshift™ \"Skelly Helix\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-helix-custom-titanium-pen-matte",
           "listed_at": "2026-09-25T20:26:02+12:00",
-          "qty_checked_at": "2026-12-30T21:18:09.582Z",
-          "qty_ok_at": "2026-12-30T21:18:09.582Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 88,
           "qty_variants": 1,
           "first_seen": "2026-12-10T21:32:04.740Z",
@@ -31004,80 +31001,77 @@
         }
       },
       "supplemental_handles": [
-        "pl-760-w-clickshift™-skelly-hex",
-        "pl-761-w-clickshift™-skelly-hex",
-        "pl-759-w-clickshift™-skelly-hex",
         "pl-709-x-clickshift™-skelly-dragon",
-        "pl-756-w-clickshift™-skelly-helix",
-        "pl-757-w-clickshift™-skelly-helix",
-        "pl-730-y-clickshift™-skelly-helix",
+        "pl-760-w-clickshift™-skelly-hex",
+        "pl-759-w-clickshift™-skelly-hex",
+        "pl-761-w-clickshift™-skelly-hex",
         "pl-729-y-clickshift™-skelly-helix",
+        "pl-756-w-clickshift™-skelly-helix",
+        "pl-730-y-clickshift™-skelly-helix",
+        "pl-757-w-clickshift™-skelly-helix",
         "pl-735-y-clickshift™-dart-segment",
-        "pl-796-x-clickshift™-intake",
-        "pl-717-y-clickshift™-blade-clean",
         "pl-738-y-clickshift™-snake",
-        "pl-705-y-clickshift™-moon",
+        "pl-717-y-clickshift™-blade-clean",
+        "pl-796-x-clickshift™-intake",
         "pl-739-y-clickshift™-snake",
         "pl-719-y-clickshift™-shard",
+        "pl-705-y-clickshift™-moon",
         "pl-739-y-clickshift™-moon",
-        "pl-707-y-clickshift™-skelly-1000",
         "pl-706-y-clickshift™-skelly-1000",
+        "pl-707-y-clickshift™-skelly-1000",
         "pl-710-y-clickshift™-skelly-1000",
         "pl-708-y-clickshift™-skelly-1000",
-        "pl-709-y-clickshift™-skelly-1000",
         "pl-704-y-clickshift™-mort",
+        "pl-709-y-clickshift™-skelly-1000",
         "pl-725-y-clickshift™-mort",
         "pl-726-y-clickshift™-mort",
         "pl-727-y-clickshift™-mort-blem",
-        "pl-740-y-clickshift™-mort-blem",
         "pl-728-y-clickshift™-mort-blem",
         "pl-741-y-clickshift™-mort-blem",
+        "pl-740-y-clickshift™-mort-blem",
         "pl-734-y-clickshift™-scale-blem",
-        "pl-733-y-clickshift™-vortex",
         "pl-717-x-clickshift™-silencer",
+        "pl-733-y-clickshift™-vortex",
         "pl-720-x-clickshift™-silencer",
         "pl-714-x-clickshift™-grip-fine-golf",
         "pl-723-x-clickshift™-double-hex"
       ],
       "supplemental_variants": {
+        "pl-709-x-clickshift™-skelly-dragon": [
+          "72075831083261"
+        ],
         "pl-760-w-clickshift™-skelly-hex": [
           "71969823228157"
-        ],
-        "pl-761-w-clickshift™-skelly-hex": [
-          "71969877524733"
         ],
         "pl-759-w-clickshift™-skelly-hex": [
           "71969804222717"
         ],
-        "pl-709-x-clickshift™-skelly-dragon": [
-          "72075831083261"
-        ],
-        "pl-756-w-clickshift™-skelly-helix": [
-          "71969701626109"
-        ],
-        "pl-757-w-clickshift™-skelly-helix": [
-          "71969703952637"
-        ],
-        "pl-730-y-clickshift™-skelly-helix": [
-          "72504231067901"
+        "pl-761-w-clickshift™-skelly-hex": [
+          "71969877524733"
         ],
         "pl-729-y-clickshift™-skelly-helix": [
           "72504218222845"
         ],
+        "pl-756-w-clickshift™-skelly-helix": [
+          "71969701626109"
+        ],
+        "pl-730-y-clickshift™-skelly-helix": [
+          "72504231067901"
+        ],
+        "pl-757-w-clickshift™-skelly-helix": [
+          "71969703952637"
+        ],
         "pl-735-y-clickshift™-dart-segment": [
           "72523884626173"
-        ],
-        "pl-796-x-clickshift™-intake": [
-          "72422533529853"
-        ],
-        "pl-717-y-clickshift™-blade-clean": [
-          "72505667715325"
         ],
         "pl-738-y-clickshift™-snake": [
           "72523987976445"
         ],
-        "pl-705-y-clickshift™-moon": [
-          "72502907404541"
+        "pl-717-y-clickshift™-blade-clean": [
+          "72505667715325"
+        ],
+        "pl-796-x-clickshift™-intake": [
+          "72422533529853"
         ],
         "pl-739-y-clickshift™-snake": [
           "72523989385469"
@@ -31085,14 +31079,17 @@
         "pl-719-y-clickshift™-shard": [
           "72524405571837"
         ],
+        "pl-705-y-clickshift™-moon": [
+          "72502907404541"
+        ],
         "pl-739-y-clickshift™-moon": [
           "72523992629501"
         ],
-        "pl-707-y-clickshift™-skelly-1000": [
-          "72503794565373"
-        ],
         "pl-706-y-clickshift™-skelly-1000": [
           "72503049814269"
+        ],
+        "pl-707-y-clickshift™-skelly-1000": [
+          "72503794565373"
         ],
         "pl-710-y-clickshift™-skelly-1000": [
           "72504137089277"
@@ -31100,11 +31097,11 @@
         "pl-708-y-clickshift™-skelly-1000": [
           "72503960273149"
         ],
-        "pl-709-y-clickshift™-skelly-1000": [
-          "72504136466685"
-        ],
         "pl-704-y-clickshift™-mort": [
           "72502884040957"
+        ],
+        "pl-709-y-clickshift™-skelly-1000": [
+          "72504136466685"
         ],
         "pl-725-y-clickshift™-mort": [
           "72502908289277"
@@ -31115,23 +31112,23 @@
         "pl-727-y-clickshift™-mort-blem": [
           "72502917988605"
         ],
-        "pl-740-y-clickshift™-mort-blem": [
-          "72523985387773"
-        ],
         "pl-728-y-clickshift™-mort-blem": [
           "72504154816765"
         ],
         "pl-741-y-clickshift™-mort-blem": [
           "72523985748221"
         ],
+        "pl-740-y-clickshift™-mort-blem": [
+          "72523985387773"
+        ],
         "pl-734-y-clickshift™-scale-blem": [
           "72523880988925"
         ],
-        "pl-733-y-clickshift™-vortex": [
-          "72523872927997"
-        ],
         "pl-717-x-clickshift™-silencer": [
           "72131656548605"
+        ],
+        "pl-733-y-clickshift™-vortex": [
+          "72523872927997"
         ],
         "pl-720-x-clickshift™-silencer": [
           "72178787811581"
@@ -31479,8 +31476,8 @@
           "product": "COMPAKT.001 ballpoint pen",
           "product_url": "https://everydaykaras.com/products/cmpkt_001_alum",
           "listed_at": "2026-06-15T13:28:02-07:00",
-          "qty_checked_at": "2026-12-30T21:33:22.898Z",
-          "qty_ok_at": "2026-12-30T21:33:22.898Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 4,
           "qty_variants": 1,
           "first_seen": "2026-12-12T03:56:41.454Z",
@@ -31551,8 +31548,8 @@
           "product": "Festive Fuchsia COMPAKT.bxx9 Cerakote release",
           "product_url": "https://everydaykaras.com/products/compakt-bxx9-limited-release-copy",
           "listed_at": "2026-12-14T12:48:35-07:00",
-          "qty_checked_at": "2026-12-30T21:18:09.582Z",
-          "qty_ok_at": "2026-12-30T21:18:09.582Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 9,
           "qty_variants": 1,
           "first_seen": "2026-12-14T20:00:38.767Z",
@@ -38078,8 +38075,8 @@
           "product": "TiBolt Pen the \"Original Bolt Action Pen\"",
           "product_url": "https://fellhoelter.com/products/fellhoelter-tibolt-pen-standard",
           "listed_at": "2023-09-28T12:43:08-05:00",
-          "qty_checked_at": "2026-12-30T21:33:22.898Z",
-          "qty_ok_at": "2026-12-30T21:33:22.898Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 7,
           "qty_variants": 1,
           "first_seen": "2026-12-12T06:48:59.772Z",
@@ -47401,8 +47398,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-icebreaker-damask-engraved/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-30T10:32:58.199Z",
-          "qty_ok_at": "2026-12-30T10:32:58.199Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -47420,8 +47417,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-amelia-titanium-damask-ink-splatter-bronze-blue-engraved/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2026-12-30T10:32:58.199Z",
-          "qty_ok_at": "2026-12-30T10:32:58.199Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -54524,8 +54521,8 @@
           "product_url": "https://ncblade.com/products/tactile-turn-titanium-off-grid-seasonal-release-side-click-pen-standard-5-8",
           "listed_at": "2026-05-01T15:40:40-04:00",
           "brand": "Tactile Turn",
-          "qty_checked_at": "2026-12-30T10:32:58.199Z",
-          "qty_ok_at": "2026-12-30T10:32:58.199Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:26.317Z",
@@ -54899,8 +54896,8 @@
           "product_url": "https://ncblade.com/products/nottingham-tactical-tibutton-titanium-parker-trifecta-rh-dl-tumbled",
           "listed_at": "2025-11-18T09:05:40-05:00",
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-30T10:17:45.949Z",
-          "qty_ok_at": "2026-12-30T10:17:45.949Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:26.317Z",
@@ -59830,8 +59827,8 @@
           "product": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - ISO",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-brass-bolt-action-pen-5-5-iso/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-30T10:32:58.199Z",
-          "qty_ok_at": "2026-12-30T10:32:58.199Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -59880,8 +59877,8 @@
           "product": "Fellhoelter TiBolt Titanium Bolt Action Pen 4.75\" G2 - Stars",
           "product_url": "https://www.edclifestyle.com/fellhoelter-tibolt-titanium-bolt-action-pen-4-75-g2-stars/",
           "listed_at": null,
-          "qty_checked_at": "2026-12-30T10:32:58.199Z",
-          "qty_ok_at": "2026-12-30T10:32:58.199Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -63621,8 +63618,8 @@
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-standard-pen",
           "listed_at": "2021-12-10T11:26:02-06:00",
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-30T10:17:45.949Z",
-          "qty_ok_at": "2026-12-30T10:17:45.949Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 3,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:48.899Z",
@@ -64620,8 +64617,8 @@
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-parker-full-carved-blasted-titanium-pen",
           "listed_at": "2023-12-13T08:25:42-06:00",
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-30T10:32:58.199Z",
-          "qty_ok_at": "2026-12-30T10:32:58.199Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:48.899Z",
@@ -68103,8 +68100,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-killer-beez-blackened",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-30T10:32:58.199Z",
-          "qty_ok_at": "2026-12-30T10:32:58.199Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -68167,8 +68164,8 @@
           "product_url": "https://www.dlttrading.com/nottingham-tactical-tibutton-titanium-single-lock-pilot-g2-full-size-yknott-tumbled",
           "listed_at": null,
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2026-12-30T10:32:58.199Z",
-          "qty_ok_at": "2026-12-30T10:32:58.199Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -83411,8 +83408,8 @@
           "product_url": "https://pvk.com/tactile-turn-clip-action-pen-machined-titanium-standard-size-5-6/",
           "listed_at": null,
           "brand": "Tactile",
-          "qty_checked_at": "2026-12-30T10:32:58.199Z",
-          "qty_ok_at": "2026-12-30T10:32:58.199Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-14T19:32:10.421Z",
@@ -83430,8 +83427,8 @@
           "product_url": "https://pvk.com/tactile-turn-clip-action-pen-machined-titanium-short-size-5-1/",
           "listed_at": null,
           "brand": "Tactile",
-          "qty_checked_at": "2026-12-30T10:32:58.199Z",
-          "qty_ok_at": "2026-12-30T10:32:58.199Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-14T19:32:10.421Z",
@@ -84189,8 +84186,8 @@
           "product": "Contrail Pocket Pen",
           "product_url": "https://aerocrafted.com/products/contrail-pocket-pen",
           "listed_at": "2021-12-02T10:50:22-08:00",
-          "qty_checked_at": "2026-12-30T21:18:09.582Z",
-          "qty_ok_at": "2026-12-30T21:18:09.582Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 26,
           "qty_variants": 1,
           "first_seen": "2026-12-15T00:45:59.442Z",
@@ -85055,8 +85052,8 @@
           "listed_at": "2026-09-03T18:55:54+01:00",
           "variants_in_stock": 4,
           "variants_total": 4,
-          "qty_checked_at": "2026-12-30T21:33:22.898Z",
-          "qty_ok_at": "2026-12-30T21:33:22.898Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "first_seen": "2026-12-15T00:46:00.858Z",
           "baseline": true
         },
@@ -85202,8 +85199,8 @@
           "listed_at": "2024-12-12T17:15:32+00:00",
           "variants_in_stock": 4,
           "variants_total": 4,
-          "qty_checked_at": "2026-12-30T21:18:09.582Z",
-          "qty_ok_at": "2026-12-30T21:18:09.582Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "first_seen": "2026-12-15T00:46:00.858Z",
           "baseline": true
         },
@@ -88455,8 +88452,8 @@
           "listed_at": "2024-04-16T19:41:49+02:00",
           "variants_in_stock": 1,
           "variants_total": 1,
-          "qty_checked_at": "2026-12-30T21:33:22.898Z",
-          "qty_ok_at": "2026-12-30T21:33:22.898Z",
+          "qty_checked_at": "2026-12-30T22:33:37.492Z",
+          "qty_ok_at": "2026-12-30T22:33:37.492Z",
           "qty": 13,
           "qty_variants": 1,
           "first_seen": "2026-12-15T00:46:03.105Z",
