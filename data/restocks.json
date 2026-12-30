@@ -15067,7 +15067,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T21:18:16.626Z",
+      "changed_at": "2026-12-30T21:33:29.454Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15954,7 +15954,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T21:18:16.626Z",
+      "changed_at": "2026-12-30T21:33:29.454Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16709,7 +16709,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T21:18:16.626Z",
+      "changed_at": "2026-12-30T21:33:29.454Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17659,7 +17659,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T21:18:16.626Z",
+      "changed_at": "2026-12-30T21:33:29.454Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20643,7 +20643,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T21:18:16.626Z",
+      "changed_at": "2026-12-30T21:33:29.454Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23249,7 +23249,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T21:18:16.626Z",
+      "changed_at": "2026-12-30T21:33:29.454Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24465,7 +24465,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T21:18:16.626Z",
+      "changed_at": "2026-12-30T21:33:29.454Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25453,7 +25453,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T21:18:16.626Z",
+      "changed_at": "2026-12-30T21:33:29.454Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -35406,21 +35406,6 @@
       },
       "source_url": "https://www.knifejoy.com/collections/pens",
       "product": "Tactile Turn SHORT Copper Bolt Action Pen / Short Bolt"
-    },
-    {
-      "id": "soldout-matthew-martin-makes-6b00b9424b5ce648fa660372-20261216T213039",
-      "type": "sold_out",
-      "maker_slug": "matthew-martin-makes",
-      "watch_id": "matthew-martin-makes",
-      "product_name": "OG1 #383 - Titanium, Crystal Ti",
-      "product_url": "https://www.matthewmartinmakes.com/shop/p/og1-304-z3ffm-y83w6-sjs3w-7flkp-cykgk-z6dh5-9j6sk-jfjnz-l4ele-fn8m5-r3a8h",
-      "detected_at": "2026-12-16T21:30:39.382Z",
-      "price": {
-        "amount": 575,
-        "currency": "USD"
-      },
-      "source_url": "https://www.matthewmartinmakes.com/shop",
-      "product": "OG1 #383 - Titanium, Crystal Ti"
     }
   ]
 }
