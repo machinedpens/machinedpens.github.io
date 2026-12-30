@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -4970,7 +4970,7 @@
           },
           "product": "Clickshift™ \"Skelly Dragon\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-dragon-custom-titanium-pen-matte-1",
-          "qty": 83,
+          "qty": 82,
           "qty_variants": 1
         },
         {
@@ -15089,7 +15089,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T00:03:33.334Z",
+      "changed_at": "2026-12-30T00:18:19.532Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15976,7 +15976,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T00:03:33.334Z",
+      "changed_at": "2026-12-30T00:18:19.532Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16731,7 +16731,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T00:03:33.334Z",
+      "changed_at": "2026-12-30T00:18:19.532Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17681,7 +17681,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T00:03:33.334Z",
+      "changed_at": "2026-12-30T00:18:19.532Z",
       "in_stock": 247,
       "total": 524,
       "items": [
@@ -20684,7 +20684,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T00:03:33.334Z",
+      "changed_at": "2026-12-30T00:18:19.532Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23159,8 +23159,8 @@
       "baselined_at": "2026-12-14T19:32:01.560Z",
       "short": "UE",
       "short_label": "UE",
-      "changed_at": "2026-12-29T18:18:28.831Z",
-      "in_stock": 10,
+      "changed_at": "2026-12-30T00:18:19.532Z",
+      "in_stock": 9,
       "total": 84,
       "items": [
         {
@@ -23279,19 +23279,6 @@
           "maker": "magnus-pens",
           "qty": 20,
           "qty_variants": 1
-        },
-        {
-          "name": "URBAN x Q3D Bolt Action Pen - Twist Ti Damascus & Machined Clip w/ Chaos Seigaiha™",
-          "url": "https://urbanedc.com/products/drop-date-10-28-q3d-x-urban-bolt-action-pen-twist-ti-damascus-machined-clip-w-chaos-seigaiha",
-          "price": {
-            "amount": 1200,
-            "currency": "USD"
-          },
-          "product": "URBAN x Q3D Bolt Action Pen - Twist Ti Damascus & Machined Clip w/ Chaos Seigaiha™",
-          "product_url": "https://urbanedc.com/products/drop-date-10-28-q3d-x-urban-bolt-action-pen-twist-ti-damascus-machined-clip-w-chaos-seigaiha",
-          "maker": "q3d",
-          "qty": 1,
-          "qty_variants": 1
         }
       ]
     },
@@ -23303,7 +23290,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T00:03:33.334Z",
+      "changed_at": "2026-12-30T00:18:19.532Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24519,7 +24506,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T00:03:33.334Z",
+      "changed_at": "2026-12-30T00:18:19.532Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25518,7 +25505,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T00:03:33.334Z",
+      "changed_at": "2026-12-30T00:18:19.532Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26551,6 +26538,24 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-urbanedc-67634484084829-20261230T001721",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "q3d",
+      "watch_id": "urbanedc",
+      "product_name": "URBAN x Q3D Bolt Action Pen - Twist Ti Damascus & Machined Clip w/ Chaos Seigaiha™",
+      "product_url": "https://urbanedc.com/products/drop-date-10-28-q3d-x-urban-bolt-action-pen-twist-ti-damascus-machined-clip-w-chaos-seigaiha",
+      "detected_at": "2026-12-30T00:17:21.414Z",
+      "price": {
+        "amount": 1200,
+        "currency": "USD"
+      },
+      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
+      "product": "URBAN x Q3D Bolt Action Pen - Twist Ti Damascus & Machined Clip w/ Chaos Seigaiha™",
+      "in_stock_since": "2026-12-29T18:17:30.391Z",
+      "sold_out_in_ms": 21591023
+    },
     {
       "id": "soldout-eknives-40625-20261229T200202",
       "type": "sold_out",

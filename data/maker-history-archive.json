@@ -18303,6 +18303,23 @@
    "price": null,
    "in_stock_since": "2026-12-23T00:46:58.683Z",
    "sold_out_in_ms": 587703392
+  },
+  {
+   "id": "soldout-urbanedc-67634484084829-20261230T001721",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "q3d",
+   "watch_id": "urbanedc",
+   "product_name": "URBAN x Q3D Bolt Action Pen - Twist Ti Damascus & Machined Clip w/ Chaos Seigaiha™",
+   "product": "URBAN x Q3D Bolt Action Pen - Twist Ti Damascus & Machined Clip w/ Chaos Seigaiha™",
+   "product_url": "https://urbanedc.com/products/drop-date-10-28-q3d-x-urban-bolt-action-pen-twist-ti-damascus-machined-clip-w-chaos-seigaiha",
+   "detected_at": "2026-12-30T00:17:21.414Z",
+   "price": {
+    "amount": 1200,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-29T18:17:30.391Z",
+   "sold_out_in_ms": 21591023
   }
  ]
 }
