@@ -5770,10 +5770,21 @@
       "baselined_at": "2026-12-12T03:56:41.867Z",
       "short": "AUT",
       "short_label": "AUT",
-      "changed_at": "2026-12-30T14:03:02.104Z",
-      "in_stock": 0,
+      "changed_at": "2026-12-30T20:33:38.636Z",
+      "in_stock": 1,
       "total": 150,
-      "items": []
+      "items": [
+        {
+          "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
+          "price": {
+            "amount": 221,
+            "currency": "CAD"
+          },
+          "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5"
+        }
+      ]
     },
     "tuff-writer": {
       "label": "Tuff Writer",
@@ -7668,7 +7679,7 @@
       "baselined_at": "2026-12-15T01:30:46.588Z",
       "short": "BID",
       "short_label": "BID",
-      "changed_at": "2026-12-30T18:48:22.417Z",
+      "changed_at": "2026-12-30T20:33:38.636Z",
       "in_stock": 16,
       "total": 27,
       "items": [
@@ -7681,7 +7692,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 93,
+          "qty": 92,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -7721,9 +7732,9 @@
           },
           "product": "Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/bolt-action-pen",
-          "qty": 200,
-          "qty_variants": 4,
-          "variants_in_stock": 4,
+          "qty": 202,
+          "qty_variants": 5,
+          "variants_in_stock": 5,
           "variants_total": 6
         },
         {
@@ -7777,9 +7788,9 @@
           },
           "product": "Mini Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/mini-bolt-action-pen",
-          "qty": 150,
-          "qty_variants": 3,
-          "variants_in_stock": 3,
+          "qty": 152,
+          "qty_variants": 4,
+          "variants_in_stock": 4,
           "variants_total": 6
         },
         {
@@ -15087,7 +15098,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T20:18:59.848Z",
+      "changed_at": "2026-12-30T20:33:38.636Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15974,7 +15985,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T20:18:59.848Z",
+      "changed_at": "2026-12-30T20:33:38.636Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16729,7 +16740,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T20:18:59.848Z",
+      "changed_at": "2026-12-30T20:33:38.636Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17679,7 +17690,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T20:18:59.848Z",
+      "changed_at": "2026-12-30T20:33:38.636Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20663,7 +20674,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T20:18:59.848Z",
+      "changed_at": "2026-12-30T20:33:38.636Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23280,7 +23291,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T20:18:59.848Z",
+      "changed_at": "2026-12-30T20:33:38.636Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24496,8 +24507,8 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T20:18:59.848Z",
-      "in_stock": 59,
+      "changed_at": "2026-12-30T20:33:38.636Z",
+      "in_stock": 58,
       "total": 270,
       "items": [
         {
@@ -24600,17 +24611,6 @@
           },
           "product": "Maverick Customs Flipper Universal Pen Purple Cerakote Aluminum Purple G10 Flipper 94",
           "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-purple-cerakote-aluminum-purple-g10-flipper-94/",
-          "maker": "maverick-customs"
-        },
-        {
-          "name": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 102",
-          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-102/",
-          "price": {
-            "amount": 125,
-            "currency": "USD"
-          },
-          "product": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 102",
-          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-102/",
           "maker": "maverick-customs"
         },
         {
@@ -25495,7 +25495,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T20:18:59.848Z",
+      "changed_at": "2026-12-30T20:33:38.636Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26528,6 +26528,37 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-autmog-68865339392187-20261230T203048",
+      "type": "restock",
+      "maker_slug": "autmog",
+      "watch_id": "autmog",
+      "product_name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+      "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
+      "detected_at": "2026-12-30T20:30:48.362Z",
+      "price": {
+        "amount": 221,
+        "currency": "CAD"
+      },
+      "source_url": "https://www.autmog.com/collections/currently-available",
+      "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5"
+    },
+    {
+      "id": "soldout-american-edge-20023-20261230T203319",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "maverick-customs",
+      "watch_id": "american-edge",
+      "product_name": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 102",
+      "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-brass-w-brass-flipper-102/",
+      "detected_at": "2026-12-30T20:33:19.592Z",
+      "price": {
+        "amount": 125,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Maverick Customs Flipper Universal Pen Ringed Brass w/ Brass Flipper 102"
+    },
     {
       "id": "restock-tactile-turn-p:14632996209008-20261230T200037",
       "type": "restock",
@@ -35381,38 +35412,6 @@
       "product": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
       "in_stock_since": "2026-12-16T20:17:00.336Z",
       "sold_out_in_ms": 1794339
-    },
-    {
-      "id": "restock-urbanedc-42949550538845-20261216T203159",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": "nottingham-tactical",
-      "watch_id": "urbanedc",
-      "product_name": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
-      "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
-      "detected_at": "2026-12-16T20:31:59.096Z",
-      "price": {
-        "amount": 395,
-        "currency": "USD"
-      },
-      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
-      "product": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip"
-    },
-    {
-      "id": "restock-urbanedc-42949550506077-20261216T203159",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": "nottingham-tactical",
-      "watch_id": "urbanedc",
-      "product_name": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – Parker",
-      "product_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
-      "detected_at": "2026-12-16T20:31:59.096Z",
-      "price": {
-        "amount": 395,
-        "currency": "USD"
-      },
-      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
-      "product": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip"
     }
   ]
 }
