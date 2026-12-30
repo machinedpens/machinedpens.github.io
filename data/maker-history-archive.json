@@ -18334,6 +18334,21 @@
     "amount": 70,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-monkey-edge-58611-20261230T063138",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "fellhoelter",
+   "watch_id": "monkey-edge",
+   "product_name": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Warthog",
+   "product": "Fellhoelter TiBolt G2 Pen - Titanium Tumbled Warthog",
+   "product_url": "https://monkeyedge.com/fellhoelter-tibolt-g2-pen-titanium-tumbled-warthog/",
+   "detected_at": "2026-12-30T06:31:38.516Z",
+   "price": {
+    "amount": 250,
+    "currency": "USD"
+   }
   }
  ]
 }
