@@ -889,6 +889,7 @@ export async function fastTick(env, now, deps = {}) {
   const safeDeps = deps || {};
   const nowSec = Number.isFinite(Number(now)) ? Math.floor(Number(now)) : Math.floor(Date.now() / 1000);
   const fetchImpl = safeDeps.fetch || globalThis.fetch;
+  const { fetch: _fastFetch, ...alertDeps } = safeDeps;
   let config;
   try {
     config = (await loadConfig(env)).config;
@@ -995,7 +996,7 @@ export async function fastTick(env, now, deps = {}) {
         if (state.pending && Array.isArray(state.pending.variants) && state.pending.variants.length > 0) {
           try {
             const sender304 = safeDeps.sendFastAlert || sendFastAlert;
-            const r304 = await sender304(env, watch, state.pending.variants, nowSec, state, safeDeps);
+            const r304 = await sender304(env, watch, state.pending.variants, nowSec, state, alertDeps);
             if (r304) {
               alertCounts304 = { sent: r304.sent || 0, failed: r304.failed || 0, skipped: r304.skipped || 0, dead: r304.dead || 0 };
               alertAttempted304 = true;
@@ -1096,7 +1097,7 @@ export async function fastTick(env, now, deps = {}) {
       if (prevPending) {
         let rPrev = null;
         try {
-          rPrev = await sender(env, watch, prevPending.variants, nowSec, state, safeDeps);
+          rPrev = await sender(env, watch, prevPending.variants, nowSec, state, alertDeps);
         } catch {
           addEvent(state, nowSec, "alert_error");
         }
@@ -1123,7 +1124,7 @@ export async function fastTick(env, now, deps = {}) {
           } else {
             let rNew = null;
             try {
-              rNew = await sender(env, watch, newVariants, nowSec, state, safeDeps);
+              rNew = await sender(env, watch, newVariants, nowSec, state, alertDeps);
             } catch {
               addEvent(state, nowSec, "alert_error");
             }
@@ -1141,7 +1142,7 @@ export async function fastTick(env, now, deps = {}) {
       } else if (restocks.length > 0) {
         let rRestock = null;
         try {
-          rRestock = await sender(env, watch, alertVariantsFor(restocks), nowSec, state, safeDeps);
+          rRestock = await sender(env, watch, alertVariantsFor(restocks), nowSec, state, alertDeps);
         } catch {
           addEvent(state, nowSec, "alert_error");
         }
