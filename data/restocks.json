@@ -5770,21 +5770,10 @@
       "baselined_at": "2026-12-12T03:56:41.867Z",
       "short": "AUT",
       "short_label": "AUT",
-      "changed_at": "2026-12-30T20:33:38.636Z",
-      "in_stock": 1,
+      "changed_at": "2026-12-30T20:48:07.753Z",
+      "in_stock": 0,
       "total": 150,
-      "items": [
-        {
-          "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
-          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
-          "price": {
-            "amount": 221,
-            "currency": "CAD"
-          },
-          "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
-          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5"
-        }
-      ]
+      "items": []
     },
     "tuff-writer": {
       "label": "Tuff Writer",
@@ -15098,7 +15087,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T20:33:38.636Z",
+      "changed_at": "2026-12-30T20:48:07.753Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15985,7 +15974,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T20:33:38.636Z",
+      "changed_at": "2026-12-30T20:48:07.753Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16740,7 +16729,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T20:33:38.636Z",
+      "changed_at": "2026-12-30T20:48:07.753Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17690,7 +17679,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T20:33:38.636Z",
+      "changed_at": "2026-12-30T20:48:07.753Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20674,7 +20663,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T20:33:38.636Z",
+      "changed_at": "2026-12-30T20:48:07.753Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -22219,8 +22208,8 @@
       "baselined_at": "2026-12-13T04:43:59.097Z",
       "short": "ACK",
       "short_label": "ACK",
-      "changed_at": "2026-12-30T18:18:23.712Z",
-      "in_stock": 47,
+      "changed_at": "2026-12-30T20:48:07.753Z",
+      "in_stock": 46,
       "total": 54,
       "items": [
         {
@@ -22672,17 +22661,6 @@
           },
           "product": "TiBolt Pen - Engraved Circles",
           "product_url": "https://www.arizonacustomknives.com/products/1140994/",
-          "maker": "fellhoelter"
-        },
-        {
-          "name": "TiBolt Pen - Fellhoelter x Strider FWP",
-          "url": "https://www.arizonacustomknives.com/products/1161002/",
-          "price": {
-            "amount": 450,
-            "currency": "USD"
-          },
-          "product": "TiBolt Pen - Fellhoelter x Strider FWP",
-          "product_url": "https://www.arizonacustomknives.com/products/1161002/",
           "maker": "fellhoelter"
         },
         {
@@ -23291,7 +23269,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T20:33:38.636Z",
+      "changed_at": "2026-12-30T20:48:07.753Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24507,7 +24485,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T20:33:38.636Z",
+      "changed_at": "2026-12-30T20:48:07.753Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25495,7 +25473,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T20:33:38.636Z",
+      "changed_at": "2026-12-30T20:48:07.753Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26528,6 +26506,41 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-arizona-custom-knives-1161002-20261230T204658",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "arizona-custom-knives",
+      "product_name": "TiBolt Pen - Fellhoelter x Strider FWP",
+      "product_url": "https://www.arizonacustomknives.com/products/1161002/",
+      "detected_at": "2026-12-30T20:46:58.241Z",
+      "price": {
+        "amount": 450,
+        "currency": "USD"
+      },
+      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
+      "product": "TiBolt Pen - Fellhoelter x Strider FWP",
+      "in_stock_since": "2026-12-30T11:47:00.771Z",
+      "sold_out_in_ms": 32397470
+    },
+    {
+      "id": "soldout-autmog-68865339392187-20261230T204540",
+      "type": "sold_out",
+      "maker_slug": "autmog",
+      "watch_id": "autmog",
+      "product_name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+      "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
+      "detected_at": "2026-12-30T20:45:40.822Z",
+      "price": {
+        "amount": 221,
+        "currency": "CAD"
+      },
+      "source_url": "https://www.autmog.com/collections/currently-available",
+      "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+      "in_stock_since": "2026-12-30T20:30:48.362Z",
+      "sold_out_in_ms": 892460
+    },
     {
       "id": "restock-autmog-68865339392187-20261230T203048",
       "type": "restock",
@@ -35394,24 +35407,6 @@
       },
       "source_url": "https://www.matthewmartinmakes.com/shop",
       "product": "OG1 #383 - Titanium, Crystal Ti"
-    },
-    {
-      "id": "soldout-urbanedc-48900469129309-20261216T204654",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": "magnus-pens",
-      "watch_id": "urbanedc",
-      "product_name": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
-      "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-dark-matter-titanium-w-rainbow-ti-chaos-seigaiha",
-      "detected_at": "2026-12-16T20:46:54.675Z",
-      "price": {
-        "amount": 299,
-        "currency": "USD"
-      },
-      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
-      "product": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
-      "in_stock_since": "2026-12-16T20:17:00.336Z",
-      "sold_out_in_ms": 1794339
     }
   ]
 }
