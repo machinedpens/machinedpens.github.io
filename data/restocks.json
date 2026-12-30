@@ -4947,8 +4947,8 @@
       "baselined_at": "2026-12-10T21:32:04.740Z",
       "short": "MAG",
       "short_label": "MAG",
-      "changed_at": "2026-12-28T21:03:19.341Z",
-      "in_stock": 57,
+      "changed_at": "2026-12-30T21:03:30.059Z",
+      "in_stock": 55,
       "total": 625,
       "items": [
         {
@@ -4972,7 +4972,7 @@
           },
           "product": "Clickshift™ \"Skelly Dragon\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-dragon-custom-titanium-pen-matte-1",
-          "qty": 82,
+          "qty": 81,
           "qty_variants": 1
         },
         {
@@ -5108,16 +5108,6 @@
           },
           "product": "PL-717-Y: Clickshift™ \"Blade Clean\"",
           "product_url": "https://magnuspens.com/products/pl-717-y-clickshift™-blade-clean"
-        },
-        {
-          "name": "PL-719-Y: Clickshift™ \"Shard\"",
-          "url": "https://magnuspens.com/products/pl-719-y-clickshift™-shard",
-          "price": {
-            "amount": 377,
-            "currency": "USD"
-          },
-          "product": "PL-719-Y: Clickshift™ \"Shard\"",
-          "product_url": "https://magnuspens.com/products/pl-719-y-clickshift™-shard"
         },
         {
           "name": "PL-720-W: Bolty \"Box\"",
@@ -5388,16 +5378,6 @@
           },
           "product": "PL-755-V:  Clickshift™ \"Small Frag\"",
           "product_url": "https://magnuspens.com/products/pl-755-v-clickshift™-small-frag"
-        },
-        {
-          "name": "PL-759-W: Clickshift™ \"Skelly Hex\"",
-          "url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex",
-          "price": {
-            "amount": 477,
-            "currency": "USD"
-          },
-          "product": "PL-759-W: Clickshift™ \"Skelly Hex\"",
-          "product_url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex"
         },
         {
           "name": "PL-760-X: Clickshift™ \"Suppressor\"",
@@ -7681,7 +7661,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 92,
+          "qty": 91,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -7777,7 +7757,7 @@
           },
           "product": "Mini Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/mini-bolt-action-pen",
-          "qty": 152,
+          "qty": 151,
           "qty_variants": 4,
           "variants_in_stock": 4,
           "variants_total": 6
@@ -9831,7 +9811,7 @@
           },
           "product": "Mechanical Pen - Titanium",
           "product_url": "https://wingback.co.uk/products/mechanical-pen-titanium",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -15087,7 +15067,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T20:48:07.753Z",
+      "changed_at": "2026-12-30T21:03:30.059Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15974,7 +15954,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T20:48:07.753Z",
+      "changed_at": "2026-12-30T21:03:30.059Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16729,7 +16709,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T20:48:07.753Z",
+      "changed_at": "2026-12-30T21:03:30.059Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17679,7 +17659,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T20:48:07.753Z",
+      "changed_at": "2026-12-30T21:03:30.059Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20663,7 +20643,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T20:48:07.753Z",
+      "changed_at": "2026-12-30T21:03:30.059Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23269,7 +23249,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T20:48:07.753Z",
+      "changed_at": "2026-12-30T21:03:30.059Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24485,7 +24465,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T20:48:07.753Z",
+      "changed_at": "2026-12-30T21:03:30.059Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25473,7 +25453,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T20:48:07.753Z",
+      "changed_at": "2026-12-30T21:03:30.059Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26506,6 +26486,40 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-magnus-pens-72524405571837-20261230T210049",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-719-Y: Clickshift™ \"Shard\"",
+      "product_url": "https://magnuspens.com/products/pl-719-y-clickshift™-shard",
+      "detected_at": "2026-12-30T21:00:49.492Z",
+      "price": {
+        "amount": 377,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-719-Y: Clickshift™ \"Shard\"",
+      "in_stock_since": "2026-12-25T02:40:52.000Z",
+      "sold_out_in_ms": 497997492
+    },
+    {
+      "id": "soldout-magnus-pens-71969804222717-20261230T210049",
+      "type": "sold_out",
+      "maker_slug": "magnus-pens",
+      "watch_id": "magnus-pens",
+      "product_name": "PL-759-W: Clickshift™ \"Skelly Hex\"",
+      "product_url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex",
+      "detected_at": "2026-12-30T21:00:49.492Z",
+      "price": {
+        "amount": 477,
+        "currency": "USD"
+      },
+      "source_url": "https://magnuspens.com/collections/all?filter.v.availability=1&sort_by=created-descending",
+      "product": "PL-759-W: Clickshift™ \"Skelly Hex\"",
+      "in_stock_since": "2026-12-28T20:03:49.570Z",
+      "sold_out_in_ms": 176219922
+    },
     {
       "id": "soldout-arizona-custom-knives-1161002-20261230T204658",
       "type": "sold_out",

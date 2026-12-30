@@ -18590,6 +18590,38 @@
    },
    "in_stock_since": "2026-12-30T11:47:00.771Z",
    "sold_out_in_ms": 32397470
+  },
+  {
+   "id": "soldout-magnus-pens-71969804222717-20261230T210049",
+   "type": "sold_out",
+   "maker_slug": "magnus-pens",
+   "watch_id": "magnus-pens",
+   "product_name": "PL-759-W: Clickshift™ \"Skelly Hex\"",
+   "product": "PL-759-W: Clickshift™ \"Skelly Hex\"",
+   "product_url": "https://magnuspens.com/products/pl-759-w-clickshift™-skelly-hex",
+   "detected_at": "2026-12-30T21:00:49.492Z",
+   "price": {
+    "amount": 477,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-28T20:03:49.570Z",
+   "sold_out_in_ms": 176219922
+  },
+  {
+   "id": "soldout-magnus-pens-72524405571837-20261230T210049",
+   "type": "sold_out",
+   "maker_slug": "magnus-pens",
+   "watch_id": "magnus-pens",
+   "product_name": "PL-719-Y: Clickshift™ \"Shard\"",
+   "product": "PL-719-Y: Clickshift™ \"Shard\"",
+   "product_url": "https://magnuspens.com/products/pl-719-y-clickshift™-shard",
+   "detected_at": "2026-12-30T21:00:49.492Z",
+   "price": {
+    "amount": 377,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-25T02:40:52.000Z",
+   "sold_out_in_ms": 497997492
   }
  ]
 }
