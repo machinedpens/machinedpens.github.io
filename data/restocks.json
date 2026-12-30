@@ -15087,7 +15087,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T20:03:16.288Z",
+      "changed_at": "2026-12-30T20:18:59.848Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15974,7 +15974,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T20:03:16.288Z",
+      "changed_at": "2026-12-30T20:18:59.848Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16729,7 +16729,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T20:03:16.288Z",
+      "changed_at": "2026-12-30T20:18:59.848Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17679,7 +17679,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T20:03:16.288Z",
+      "changed_at": "2026-12-30T20:18:59.848Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20663,7 +20663,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T20:03:16.288Z",
+      "changed_at": "2026-12-30T20:18:59.848Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23280,7 +23280,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T20:03:16.288Z",
+      "changed_at": "2026-12-30T20:18:59.848Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24496,7 +24496,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T20:03:16.288Z",
+      "changed_at": "2026-12-30T20:18:59.848Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25495,7 +25495,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T20:03:16.288Z",
+      "changed_at": "2026-12-30T20:18:59.848Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -35413,22 +35413,6 @@
       },
       "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
       "product": "Drop Date (01/13): URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip"
-    },
-    {
-      "id": "restock-urbanedc-48900469129309-20261216T201700",
-      "type": "restock",
-      "maker_slug": null,
-      "maker": "magnus-pens",
-      "watch_id": "urbanedc",
-      "product_name": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)",
-      "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-dark-matter-titanium-w-rainbow-ti-chaos-seigaiha",
-      "detected_at": "2026-12-16T20:17:00.336Z",
-      "price": {
-        "amount": 299,
-        "currency": "USD"
-      },
-      "source_url": "https://urbanedc.com/collections/in-stock-pens-pencils",
-      "product": "URBAN x Magnus Titanium ClickShift™ Pen - Dark Matter Titanium w/ Rainbow Ti Chaos Seigaiha™ (Limited Edition)"
     }
   ]
 }
