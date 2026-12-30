@@ -18349,6 +18349,21 @@
     "amount": 250,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-arizona-custom-knives-1161002-20261230T114700",
+   "type": "restock",
+   "maker_slug": null,
+   "maker": "fellhoelter",
+   "watch_id": "arizona-custom-knives",
+   "product_name": "TiBolt Pen - Fellhoelter x Strider FWP",
+   "product": "TiBolt Pen - Fellhoelter x Strider FWP",
+   "product_url": "https://www.arizonacustomknives.com/products/1161002/",
+   "detected_at": "2026-12-30T11:47:00.771Z",
+   "price": {
+    "amount": 450,
+    "currency": "USD"
+   }
   }
  ]
 }
