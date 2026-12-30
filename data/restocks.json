@@ -7656,8 +7656,8 @@
       "baselined_at": "2026-12-15T01:30:46.588Z",
       "short": "BID",
       "short_label": "BID",
-      "changed_at": "2026-12-28T21:33:13.070Z",
-      "in_stock": 17,
+      "changed_at": "2026-12-30T18:48:22.417Z",
+      "in_stock": 16,
       "total": 27,
       "items": [
         {
@@ -7867,20 +7867,6 @@
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 2
-        },
-        {
-          "name": "USA Bolt Action Pen",
-          "url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "price": {
-            "amount": 140,
-            "currency": "USD"
-          },
-          "product": "USA Bolt Action Pen",
-          "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "qty": 1,
-          "qty_variants": 1,
-          "variants_in_stock": 1,
-          "variants_total": 1
         },
         {
           "name": "USA Ti Pocket Pro",
@@ -15089,7 +15075,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T18:33:31.518Z",
+      "changed_at": "2026-12-30T18:48:22.417Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15976,7 +15962,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T18:33:31.518Z",
+      "changed_at": "2026-12-30T18:48:22.417Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16731,7 +16717,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T18:33:31.518Z",
+      "changed_at": "2026-12-30T18:48:22.417Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17681,7 +17667,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T18:33:31.518Z",
+      "changed_at": "2026-12-30T18:48:22.417Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20665,7 +20651,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T18:33:31.518Z",
+      "changed_at": "2026-12-30T18:48:22.417Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23282,7 +23268,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T18:33:31.518Z",
+      "changed_at": "2026-12-30T18:48:22.417Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24498,7 +24484,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T18:33:31.518Z",
+      "changed_at": "2026-12-30T18:48:22.417Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25497,7 +25483,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T18:33:31.518Z",
+      "changed_at": "2026-12-30T18:48:22.417Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26530,6 +26516,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-big-idea-design-p:10322752209210-20261230T184557",
+      "type": "sold_out",
+      "maker_slug": "big-idea-design",
+      "watch_id": "big-idea-design",
+      "product_name": "USA Bolt Action Pen",
+      "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
+      "detected_at": "2026-12-30T18:45:57.755Z",
+      "price": {
+        "amount": 140,
+        "currency": "USD"
+      },
+      "source_url": "https://bigidesign.com/collections/pens",
+      "product": "USA Bolt Action Pen",
+      "in_stock_since": "2026-12-22T16:31:03.247Z",
+      "sold_out_in_ms": 699294508
+    },
     {
       "id": "restock-monkey-edge-58953-20261230T183147",
       "type": "restock",
