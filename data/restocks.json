@@ -5756,10 +5756,21 @@
       "baselined_at": "2026-12-12T03:56:41.867Z",
       "short": "AUT",
       "short_label": "AUT",
-      "changed_at": "2026-12-24T22:17:31.509Z",
-      "in_stock": 0,
+      "changed_at": "2026-12-30T13:33:04.361Z",
+      "in_stock": 1,
       "total": 150,
-      "items": []
+      "items": [
+        {
+          "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
+          "price": {
+            "amount": 221,
+            "currency": "CAD"
+          },
+          "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5"
+        }
+      ]
     },
     "tuff-writer": {
       "label": "Tuff Writer",
@@ -15064,7 +15075,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T13:18:07.710Z",
+      "changed_at": "2026-12-30T13:33:04.361Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15951,7 +15962,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T13:18:07.710Z",
+      "changed_at": "2026-12-30T13:33:04.361Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16706,7 +16717,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T13:18:07.710Z",
+      "changed_at": "2026-12-30T13:33:04.361Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17656,7 +17667,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T13:18:07.710Z",
+      "changed_at": "2026-12-30T13:33:04.361Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20597,9 +20608,7 @@
           },
           "product": "Tuff Writer Precision Press Pen - Black Aluminum",
           "product_url": "https://www.dlttrading.com/tuff-writer-precision-press-pen-black",
-          "maker": "tuff-writer",
-          "qty": 9,
-          "qty_variants": 1
+          "maker": "tuff-writer"
         },
         {
           "name": "Tuff Writer Precision Press Pen - Netrunner V-Spec",
@@ -20644,7 +20653,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T13:18:07.710Z",
+      "changed_at": "2026-12-30T13:33:04.361Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23261,7 +23270,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T13:18:07.710Z",
+      "changed_at": "2026-12-30T13:33:04.361Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24477,7 +24486,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T13:18:07.710Z",
+      "changed_at": "2026-12-30T13:33:04.361Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25476,7 +25485,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T13:18:07.710Z",
+      "changed_at": "2026-12-30T13:33:04.361Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26509,6 +26518,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-autmog-68865339392187-20261230T133046",
+      "type": "restock",
+      "maker_slug": "autmog",
+      "watch_id": "autmog",
+      "product_name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+      "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
+      "detected_at": "2026-12-30T13:30:46.609Z",
+      "price": {
+        "amount": 221,
+        "currency": "CAD"
+      },
+      "source_url": "https://www.autmog.com/collections/currently-available",
+      "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5"
+    },
     {
       "id": "soldout-dlttrading-131254-20261230T120212",
       "type": "sold_out",

@@ -18379,6 +18379,20 @@
     "amount": 150,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-autmog-68865339392187-20261230T133046",
+   "type": "restock",
+   "maker_slug": "autmog",
+   "watch_id": "autmog",
+   "product_name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+   "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+   "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
+   "detected_at": "2026-12-30T13:30:46.609Z",
+   "price": {
+    "amount": 221,
+    "currency": "CAD"
+   }
   }
  ]
 }
