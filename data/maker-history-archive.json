@@ -18454,6 +18454,20 @@
     "amount": 2445,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-nottingham-tactical-p:10549074166048-20261230T171553",
+   "type": "restock",
+   "maker_slug": "nottingham-tactical",
+   "watch_id": "nottingham-tactical",
+   "product_name": "America's 250th Collection Pen",
+   "product": "America's 250th Collection Pen",
+   "product_url": "https://nottinghamtactical.com/products/americas-250th-collection-pen",
+   "detected_at": "2026-12-30T17:15:53.326Z",
+   "price": {
+    "amount": 345,
+    "currency": "USD"
+   }
   }
  ]
 }

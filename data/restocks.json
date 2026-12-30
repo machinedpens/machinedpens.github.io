@@ -1916,7 +1916,7 @@
           },
           "product": "Titanium CamPen - Right and Left Hand",
           "product_url": "https://www.billetspin.com/campen/p/full-titanium",
-          "qty": 16,
+          "qty": 15,
           "qty_variants": 2
         },
         {
@@ -7039,10 +7039,22 @@
       "baselined_at": "2026-12-15T01:30:38.806Z",
       "short": "NT",
       "short_label": "NT",
-      "changed_at": "2026-12-19T00:32:50.922Z",
-      "in_stock": 22,
+      "changed_at": "2026-12-30T17:18:44.624Z",
+      "in_stock": 23,
       "total": 41,
       "items": [
+        {
+          "name": "America's 250th Collection Pen",
+          "url": "https://nottinghamtactical.com/products/americas-250th-collection-pen",
+          "price": {
+            "amount": 345,
+            "currency": "USD"
+          },
+          "product": "America's 250th Collection Pen",
+          "product_url": "https://nottinghamtactical.com/products/americas-250th-collection-pen",
+          "variants_in_stock": 22,
+          "variants_total": 33
+        },
         {
           "name": "Custom Cerakote Pen & Pencil Set",
           "url": "https://nottinghamtactical.com/products/custom-cerakote-pen-pencil-set",
@@ -7861,7 +7873,7 @@
           },
           "product": "USA Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/usa-bolt-action-pen",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -9734,7 +9746,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-30T16:18:16.255Z",
+      "changed_at": "2026-12-30T17:18:44.624Z",
       "in_stock": 10,
       "total": 21,
       "items": [
@@ -9742,7 +9754,7 @@
           "name": "Journeyman Pen - Brass",
           "url": "https://wingback.co.uk/products/journeyman-pen-brass",
           "price": {
-            "amount": 261,
+            "amount": 260,
             "currency": "GBP"
           },
           "product": "Journeyman Pen - Brass",
@@ -9784,7 +9796,7 @@
           "name": "Mechanical Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "price": {
-            "amount": 370,
+            "amount": 369,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -10874,7 +10886,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-30T15:18:40.473Z",
+      "changed_at": "2026-12-30T17:18:44.624Z",
       "in_stock": 13,
       "total": 19,
       "items": [
@@ -11002,7 +11014,7 @@
           "name": "Nova Titanium Beadblasted",
           "url": "https://www.namisu.com/products/nova-titanium-beadblasted",
           "price": {
-            "amount": 88,
+            "amount": 87,
             "currency": "GBP"
           },
           "product": "Nova Titanium Beadblasted",
@@ -15060,7 +15072,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T17:03:24.725Z",
+      "changed_at": "2026-12-30T17:18:44.624Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15947,7 +15959,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T17:03:24.725Z",
+      "changed_at": "2026-12-30T17:18:44.624Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16702,7 +16714,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T17:03:24.725Z",
+      "changed_at": "2026-12-30T17:18:44.624Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17652,7 +17664,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T17:03:24.725Z",
+      "changed_at": "2026-12-30T17:18:44.624Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20636,7 +20648,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T17:03:24.725Z",
+      "changed_at": "2026-12-30T17:18:44.624Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23242,7 +23254,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T17:03:24.725Z",
+      "changed_at": "2026-12-30T17:18:44.624Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24458,7 +24470,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T17:03:24.725Z",
+      "changed_at": "2026-12-30T17:18:44.624Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25457,7 +25469,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T17:03:24.725Z",
+      "changed_at": "2026-12-30T17:18:44.624Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26490,6 +26502,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-nottingham-tactical-p:10549074166048-20261230T171553",
+      "type": "restock",
+      "maker_slug": "nottingham-tactical",
+      "watch_id": "nottingham-tactical",
+      "product_name": "America's 250th Collection Pen",
+      "product_url": "https://nottinghamtactical.com/products/americas-250th-collection-pen",
+      "detected_at": "2026-12-30T17:15:53.326Z",
+      "price": {
+        "amount": 345,
+        "currency": "USD"
+      },
+      "source_url": "https://nottinghamtactical.com/collections/pens",
+      "product": "America's 250th Collection Pen"
+    },
     {
       "id": "soldout-arizona-custom-knives-1146856-20261230T163213",
       "type": "sold_out",
