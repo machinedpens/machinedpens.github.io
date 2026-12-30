@@ -8649,10 +8649,22 @@
       "baselined_at": "2026-12-12T06:49:01.012Z",
       "short": "KYU",
       "short_label": "KYU",
-      "changed_at": "2026-12-12T06:49:01.674Z",
-      "in_stock": 2,
+      "changed_at": "2026-12-30T16:18:16.255Z",
+      "in_stock": 3,
       "total": 8,
       "items": [
+        {
+          "name": "Kyuseido Kosumi FS Titanium",
+          "url": "https://www.kyuseidotokyo.com/shop-all/p/kosumi-fs",
+          "price": {
+            "amount": 650,
+            "currency": "USD"
+          },
+          "product": "Kyuseido Kosumi FS Titanium",
+          "product_url": "https://www.kyuseidotokyo.com/shop-all/p/kosumi-fs",
+          "qty": 15,
+          "qty_variants": 3
+        },
         {
           "name": "Mokume-gane Kyuseido Kakari FS",
           "url": "https://www.kyuseidotokyo.com/shop-all/p/mokumegane-kakari-fs",
@@ -8674,8 +8686,8 @@
           },
           "product": "Mokume-gane Kyuseido Kosumi FS",
           "product_url": "https://www.kyuseidotokyo.com/shop-all/p/mokumegane-kosumi-fs",
-          "qty": 12,
-          "qty_variants": 4
+          "qty": 27,
+          "qty_variants": 7
         }
       ]
     },
@@ -9724,8 +9736,8 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-30T13:18:07.710Z",
-      "in_stock": 11,
+      "changed_at": "2026-12-30T16:18:16.255Z",
+      "in_stock": 10,
       "total": 21,
       "items": [
         {
@@ -9738,20 +9750,6 @@
           "product": "Journeyman Pen - Brass",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-brass",
           "qty": 9,
-          "qty_variants": 1,
-          "variants_in_stock": 1,
-          "variants_total": 1
-        },
-        {
-          "name": "Journeyman Pen - Titanium",
-          "url": "https://wingback.co.uk/products/journeyman-pen-titanium",
-          "price": {
-            "amount": 361,
-            "currency": "GBP"
-          },
-          "product": "Journeyman Pen - Titanium",
-          "product_url": "https://wingback.co.uk/products/journeyman-pen-titanium",
-          "qty": 1,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -9788,7 +9786,7 @@
           "name": "Mechanical Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "price": {
-            "amount": 369,
+            "amount": 370,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -15064,7 +15062,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T16:03:48.757Z",
+      "changed_at": "2026-12-30T16:18:16.255Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15951,7 +15949,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T16:03:48.757Z",
+      "changed_at": "2026-12-30T16:18:16.255Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16706,7 +16704,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T16:03:48.757Z",
+      "changed_at": "2026-12-30T16:18:16.255Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17656,7 +17654,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T16:03:48.757Z",
+      "changed_at": "2026-12-30T16:18:16.255Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20640,7 +20638,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T16:03:48.757Z",
+      "changed_at": "2026-12-30T16:18:16.255Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23257,7 +23255,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T16:03:48.757Z",
+      "changed_at": "2026-12-30T16:18:16.255Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24473,7 +24471,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T16:03:48.757Z",
+      "changed_at": "2026-12-30T16:18:16.255Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25472,7 +25470,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T16:03:48.757Z",
+      "changed_at": "2026-12-30T16:18:16.255Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26505,6 +26503,38 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-kyuseido-669554f0ddb8745d15a651fb-20261230T161608",
+      "type": "restock",
+      "maker_slug": "kyuseido",
+      "watch_id": "kyuseido",
+      "product_name": "Kyuseido Kosumi FS Titanium",
+      "product_url": "https://www.kyuseidotokyo.com/shop-all/p/kosumi-fs",
+      "detected_at": "2026-12-30T16:16:08.384Z",
+      "price": {
+        "amount": 650,
+        "currency": "USD"
+      },
+      "source_url": "https://www.kyuseidotokyo.com/shop-all",
+      "product": "Kyuseido Kosumi FS Titanium"
+    },
+    {
+      "id": "soldout-wingback-p:8867268657382-20261230T161626",
+      "type": "sold_out",
+      "maker_slug": "wingback",
+      "watch_id": "wingback",
+      "product_name": "Journeyman Pen - Titanium",
+      "product_url": "https://wingback.co.uk/products/journeyman-pen-titanium",
+      "detected_at": "2026-12-30T16:16:26.070Z",
+      "price": {
+        "amount": 361,
+        "currency": "GBP"
+      },
+      "source_url": "https://wingback.co.uk/collections/ballpoint-pens",
+      "product": "Journeyman Pen - Titanium",
+      "in_stock_since": "2026-12-17T17:01:29.136Z",
+      "sold_out_in_ms": 1120496934
+    },
     {
       "id": "soldout-autmog-68865339392187-20261230T140049",
       "type": "sold_out",
