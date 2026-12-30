@@ -3507,7 +3507,7 @@
           },
           "product": "XVIII Anniversary Limited Edition Bundle",
           "product_url": "https://karaskustoms.com/products/xviii-anniversary-limited-edition-bundle",
-          "qty": 8,
+          "qty": 7,
           "qty_variants": 1
         },
         {
@@ -15062,7 +15062,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T16:33:37.484Z",
+      "changed_at": "2026-12-30T16:48:34.728Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15949,7 +15949,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T16:33:37.484Z",
+      "changed_at": "2026-12-30T16:48:34.728Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16704,7 +16704,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T16:33:37.484Z",
+      "changed_at": "2026-12-30T16:48:34.728Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17654,7 +17654,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T16:33:37.484Z",
+      "changed_at": "2026-12-30T16:48:34.728Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20638,7 +20638,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T16:33:37.484Z",
+      "changed_at": "2026-12-30T16:48:34.728Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23231,7 +23231,7 @@
           "product": "URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Rainbow Ti Chaos Seigaiha™",
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-rainbow-ti-chaos-seigaiha",
           "maker": "magnus-pens",
-          "qty": 20,
+          "qty": 19,
           "qty_variants": 1
         }
       ]
@@ -23244,7 +23244,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T16:33:37.484Z",
+      "changed_at": "2026-12-30T16:48:34.728Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24460,7 +24460,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T16:33:37.484Z",
+      "changed_at": "2026-12-30T16:48:34.728Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25459,7 +25459,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T16:33:37.484Z",
+      "changed_at": "2026-12-30T16:48:34.728Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -35944,23 +35944,6 @@
       },
       "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
       "product": "Slim Side Click Pen"
-    },
-    {
-      "id": "soldout-grimsmo-68105892200536-20261216T164542",
-      "type": "sold_out",
-      "maker_slug": "grimsmo",
-      "watch_id": "grimsmo",
-      "product_name": "Saga #9496",
-      "product_url": "https://grimsmoknives.com/products/saga-9496",
-      "detected_at": "2026-12-16T16:45:42.073Z",
-      "price": {
-        "amount": 330,
-        "currency": "USD"
-      },
-      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
-      "product": "Saga #9496",
-      "in_stock_since": "2026-12-15T21:15:37.766Z",
-      "sold_out_in_ms": 70204307
     }
   ]
 }
