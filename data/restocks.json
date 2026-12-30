@@ -2987,7 +2987,7 @@
           },
           "product": "Copper Bolt",
           "product_url": "https://karaskustoms.com/products/copper-bolt-qb",
-          "qty": 14,
+          "qty": 12,
           "qty_variants": 1
         },
         {
@@ -2999,7 +2999,7 @@
           },
           "product": "Copper Bolt",
           "product_url": "https://karaskustoms.com/products/copper-bolt-qb",
-          "qty": 11,
+          "qty": 9,
           "qty_variants": 1
         },
         {
@@ -3128,7 +3128,9 @@
             "currency": "USD"
           },
           "product": "Green Apple Vertex Fountain Pen Day Special Release",
-          "product_url": "https://karaskustoms.com/products/green-apple-vertex-fountain-pen-day-special-release"
+          "product_url": "https://karaskustoms.com/products/green-apple-vertex-fountain-pen-day-special-release",
+          "qty": 12,
+          "qty_variants": 1
         },
         {
           "name": "Ochre Vertex Limited Edition",
@@ -3462,7 +3464,9 @@
             "currency": "USD"
           },
           "product": "Snow Flurry Pocket Modal Limited Release",
-          "product_url": "https://karaskustoms.com/products/snow-flurry-pocket-modal-limited-release"
+          "product_url": "https://karaskustoms.com/products/snow-flurry-pocket-modal-limited-release",
+          "qty": 20,
+          "qty_variants": 1
         },
         {
           "name": "Ultra Black Wide-Boy Bolt Experimental Limited Release",
@@ -5548,7 +5552,7 @@
           },
           "product": "basik.001 rollerball pen",
           "product_url": "https://everydaykaras.com/products/basik-001-rollerball-pen",
-          "qty": 32,
+          "qty": 31,
           "qty_variants": 1
         },
         {
@@ -15072,7 +15076,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-30T18:06:12.697Z",
+      "changed_at": "2026-12-30T18:18:23.712Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15959,7 +15963,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-30T18:06:12.697Z",
+      "changed_at": "2026-12-30T18:18:23.712Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16714,7 +16718,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-30T18:06:12.697Z",
+      "changed_at": "2026-12-30T18:18:23.712Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17664,7 +17668,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-30T18:06:12.697Z",
+      "changed_at": "2026-12-30T18:18:23.712Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20648,7 +20652,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-30T18:06:12.697Z",
+      "changed_at": "2026-12-30T18:18:23.712Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -22193,9 +22197,9 @@
       "baselined_at": "2026-12-13T04:43:59.097Z",
       "short": "ACK",
       "short_label": "ACK",
-      "changed_at": "2026-12-30T16:33:37.484Z",
-      "in_stock": 46,
-      "total": 53,
+      "changed_at": "2026-12-30T18:18:23.712Z",
+      "in_stock": 47,
+      "total": 54,
       "items": [
         {
           "name": "9TiBolt Prototype (Slender)",
@@ -22613,6 +22617,17 @@
           },
           "product": "TiBolt Damasteel Fluted",
           "product_url": "https://www.arizonacustomknives.com/products/1151597/",
+          "maker": "fellhoelter"
+        },
+        {
+          "name": "TiBolt Deluxe Pen",
+          "url": "https://www.arizonacustomknives.com/products/1140982/",
+          "price": {
+            "amount": 165,
+            "currency": "USD"
+          },
+          "product": "TiBolt Deluxe Pen",
+          "product_url": "https://www.arizonacustomknives.com/products/1140982/",
           "maker": "fellhoelter"
         },
         {
@@ -23254,7 +23269,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-30T18:06:12.697Z",
+      "changed_at": "2026-12-30T18:18:23.712Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24470,7 +24485,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-30T18:06:12.697Z",
+      "changed_at": "2026-12-30T18:18:23.712Z",
       "in_stock": 59,
       "total": 270,
       "items": [
@@ -25469,7 +25484,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-30T18:06:12.697Z",
+      "changed_at": "2026-12-30T18:18:23.712Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26502,6 +26517,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "new-arizona-custom-knives-1140982-20261230T181714",
+      "type": "new",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "arizona-custom-knives",
+      "product_name": "TiBolt Deluxe Pen",
+      "product_url": "https://www.arizonacustomknives.com/products/1140982/",
+      "detected_at": "2026-12-30T18:17:14.141Z",
+      "price": {
+        "amount": 165,
+        "currency": "USD"
+      },
+      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
+      "product": "TiBolt Deluxe Pen"
+    },
     {
       "id": "restock-nottingham-tactical-p:10549074166048-20261230T171553",
       "type": "restock",
