@@ -18514,6 +18514,20 @@
    },
    "in_stock_since": "2026-12-22T16:31:03.247Z",
    "sold_out_in_ms": 699294508
+  },
+  {
+   "id": "restock-tactile-turn-p:14632996209008-20261230T200037",
+   "type": "restock",
+   "maker_slug": "tactile-turn",
+   "watch_id": "tactile-turn",
+   "product_name": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
+   "product": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
+   "product_url": "https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen",
+   "detected_at": "2026-12-30T20:00:37.909Z",
+   "price": {
+    "amount": 159,
+    "currency": "USD"
+   }
   }
  ]
 }
