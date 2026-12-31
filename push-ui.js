@@ -1100,6 +1100,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
   var changingKey = false;  // "Change key" shows the key field even when a key is saved
   var lastStatusP = null;
   var rejectedCode = "";     // last refused code, to prefill the field
+  var linkedKey = null;      // unsaved key from a ?key= link
   var makersList = [];
   var selectionReady = false;
   var detectPromise = null;
@@ -1156,6 +1157,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       if (msClose.pushed) { pendingSkipPop = true; try { history.back(); } catch (e) { pendingSkipPop = false; } }
     }
     formError = ""; rejectedCode = ""; formErrorEl = null; changingKey = false;
+    if (linkedKey !== null && loadAccessCode()) changingKey = true;
     document.documentElement.classList.remove("alerts-open");
     document.removeEventListener("keydown", trapFocus);
     if (sheet._closeOnEscape) {
@@ -1359,6 +1361,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         changeBtn.style.cssText = "background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit";
         changeBtn.addEventListener("click", function () {
           changingKey = true;
+          linkedKey = null;
           var b = sheet && sheet.querySelector(".alerts-body");
           if (b) decideAndRender(lastStatusP || statusP, b);
           if (accessCodeInput) { accessCodeInput.value = ""; accessCodeInput.focus(); }
@@ -1430,7 +1433,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     // Shown until a code has been accepted. A saved code is reused for later maker changes.
     accessCodeInput = null;
     formErrorEl = null;
-    if (!loadAccessCode() || changingKey) {
+    if (!loadAccessCode() || changingKey || linkedKey !== null) {
       var codeLabel = document.createElement("label");
       codeLabel.className = "alerts-code";
       var codeName = document.createElement("span");
@@ -1442,15 +1445,34 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       accessCodeInput.autocomplete = "off";
       accessCodeInput.spellcheck = false;
       if (rejectedCode) accessCodeInput.value = rejectedCode;
+      else if (linkedKey !== null) accessCodeInput.value = linkedKey;
       var codeNote = document.createElement("span");
       codeNote.id = "alerts-code-note";
       codeNote.className = "alerts-note";
       codeNote.textContent = "Alerts are for subscribers — enter the access key.";
-      accessCodeInput.setAttribute("aria-describedby", "alerts-code-note alerts-form-error");
+      var keyHelp = document.createElement("span");
+      keyHelp.id = "alerts-key-help";
+      keyHelp.className = "alerts-note";
+      keyHelp.style.display = "block";
+      keyHelp.style.margin = "2px 0";
+      var keyLink = document.createElement("a");
+      keyLink.href = "https://machinedpens.substack.com/subscribe";
+      keyLink.target = "_blank";
+      keyLink.rel = "noopener";
+      keyLink.style.color = "inherit";
+      keyLink.style.textDecoration = "underline";
+      keyLink.textContent = "subscribe on Substack";
+      keyLink.addEventListener("click", function () {
+        mpTrack("push-key-help", "Access key help clicked");
+      });
+      keyHelp.appendChild(document.createTextNode("Get your free key \u2192 "));
+      keyHelp.appendChild(keyLink);
+      accessCodeInput.setAttribute("aria-describedby", "alerts-key-help alerts-code-note alerts-form-error");
       if (formError) accessCodeInput.setAttribute("aria-invalid", "true");
       codeLabel.appendChild(codeName);
       codeLabel.appendChild(accessCodeInput);
       body.appendChild(codeLabel);
+      body.appendChild(keyHelp);
       body.appendChild(codeNote);
     }
 
@@ -1611,6 +1633,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     });
     if (accessCodeInput) {
       accessCodeInput.addEventListener("input", function () {
+        if (linkedKey !== null) linkedKey = accessCodeInput.value;
         clearFormError();
         updateActions();
       });
@@ -1739,6 +1762,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         formError = "";
         rejectedCode = "";
         changingKey = false;
+        linkedKey = null;
         if (sheet) {
           var body = sheet.querySelector(".alerts-body");
           if (body) {
@@ -1840,6 +1864,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         formError = "";
         rejectedCode = "";
         changingKey = false;
+        linkedKey = null;
         if (fieldWasShowing && sheet) {
           var body = sheet.querySelector(".alerts-body");
           if (body) decideAndRender(statusP, body);
@@ -2012,6 +2037,12 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
   function init() {
     if (!toggleBtn) return; // no bell on page, do nothing
 
+    if (window.MPKeyLink) {
+      linkedKey = window.MPKeyLink;
+      if (loadAccessCode()) changingKey = true;
+    }
+    delete window.MPKeyLink;
+
     // Detect existing subscription (runs regardless of PUSH_WORKER_URL or prefs age)
     detectPromise = detectSubscription();
     prefetchPushSetup();
@@ -2037,6 +2068,11 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         openSheet();
       }
     });
+
+    if (linkedKey !== null) {
+      openSheet();
+      mpTrack("opened-key-link", "Opened key link");
+    }
 
     // Background resync (only if PUSH_WORKER_URL is set)
     if (document.readyState === "loading") {
