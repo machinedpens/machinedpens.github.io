@@ -7003,7 +7003,7 @@
       "baselined_at": "2026-12-15T01:30:38.806Z",
       "short": "NT",
       "short_label": "NT",
-      "changed_at": "2026-12-31T02:48:06.393Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 23,
       "total": 41,
       "items": [
@@ -7016,7 +7016,7 @@
           },
           "product": "America's 250th Collection Pen",
           "product_url": "https://nottinghamtactical.com/products/americas-250th-collection-pen",
-          "variants_in_stock": 18,
+          "variants_in_stock": 17,
           "variants_total": 33
         },
         {
@@ -7616,7 +7616,7 @@
       "baselined_at": "2026-12-15T01:30:46.588Z",
       "short": "BID",
       "short_label": "BID",
-      "changed_at": "2026-12-31T07:33:10.062Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 16,
       "total": 27,
       "items": [
@@ -7669,9 +7669,9 @@
           },
           "product": "Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/bolt-action-pen",
-          "qty": 201,
-          "qty_variants": 5,
-          "variants_in_stock": 5,
+          "qty": 200,
+          "qty_variants": 4,
+          "variants_in_stock": 4,
           "variants_total": 6
         },
         {
@@ -9696,7 +9696,7 @@
       "baselined_at": "2026-12-15T00:46:01.180Z",
       "short": "WING",
       "short_label": "WING",
-      "changed_at": "2026-12-31T14:18:01.119Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 10,
       "total": 21,
       "items": [
@@ -9718,7 +9718,7 @@
           "name": "Mechanical Pen - Black Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-black-steel",
           "price": {
-            "amount": 314,
+            "amount": 313,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Black Steel",
@@ -9732,7 +9732,7 @@
           "name": "Mechanical Pen - Brass",
           "url": "https://wingback.co.uk/products/mechanical-pen-brass",
           "price": {
-            "amount": 214,
+            "amount": 213,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Brass",
@@ -9746,7 +9746,7 @@
           "name": "Mechanical Pen - Jet Fuel",
           "url": "https://wingback.co.uk/products/mechanical-pen-jet-fuel",
           "price": {
-            "amount": 369,
+            "amount": 368,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Jet Fuel",
@@ -9760,7 +9760,7 @@
           "name": "Mechanical Pen - Steel",
           "url": "https://wingback.co.uk/products/mechanical-pen-steel",
           "price": {
-            "amount": 214,
+            "amount": 213,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Steel",
@@ -9774,7 +9774,7 @@
           "name": "Mechanical Pen - Titanium",
           "url": "https://wingback.co.uk/products/mechanical-pen-titanium",
           "price": {
-            "amount": 314,
+            "amount": 313,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - Titanium",
@@ -9788,7 +9788,7 @@
           "name": "Mechanical Pen - World Explorer",
           "url": "https://wingback.co.uk/products/mechanical-pen-world-explorer",
           "price": {
-            "amount": 274,
+            "amount": 273,
             "currency": "GBP"
           },
           "product": "Mechanical Pen - World Explorer",
@@ -9802,7 +9802,7 @@
           "name": "Pocket Pen - Black Steel",
           "url": "https://wingback.co.uk/products/pocket-pen-black-steel",
           "price": {
-            "amount": 234,
+            "amount": 233,
             "currency": "GBP"
           },
           "product": "Pocket Pen - Black Steel",
@@ -10836,7 +10836,7 @@
       "baselined_at": "2026-12-15T00:46:02.366Z",
       "short": "NAMISU",
       "short_label": "NAMISU",
-      "changed_at": "2026-12-31T12:18:06.690Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 13,
       "total": 19,
       "items": [
@@ -10868,7 +10868,7 @@
           "name": "Ixion Pocket Titanium",
           "url": "https://www.namisu.com/products/ixion-pocket-titanium",
           "price": {
-            "amount": 83,
+            "amount": 82,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Titanium",
@@ -10880,7 +10880,7 @@
           "name": "Ixion Pocket Titanium Ballpoint",
           "url": "https://www.namisu.com/products/ixion-pocket-titanium-ballpoint",
           "price": {
-            "amount": 83,
+            "amount": 82,
             "currency": "GBP"
           },
           "product": "Ixion Pocket Titanium Ballpoint",
@@ -15035,7 +15035,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T17:03:01.431Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15922,7 +15922,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T17:03:01.431Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16677,7 +16677,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T17:03:01.431Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17627,7 +17627,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T17:03:01.431Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20611,7 +20611,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T17:03:01.431Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23206,7 +23206,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T17:03:01.431Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24422,7 +24422,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T17:03:01.431Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25410,7 +25410,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T17:03:01.431Z",
+      "changed_at": "2026-12-31T17:18:19.387Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -35445,38 +35445,6 @@
       },
       "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
       "product": "Black Widow Wide-Boy Modal Experimental Limited Release"
-    },
-    {
-      "id": "new-billetspin-fusion-6b2414a360d597208e277cf5-20261217T171524",
-      "type": "new",
-      "maker_slug": "billetspin",
-      "watch_id": "billetspin-fusion",
-      "product_name": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)",
-      "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance",
-      "detected_at": "2026-12-17T17:15:24.536Z",
-      "price": {
-        "amount": 280,
-        "currency": "USD"
-      },
-      "source_url": "https://www.billetspin.com/fusion",
-      "product": "BilletSPIN Fusion - EnerGel Zirc/Titanium (Forward Balance Point)"
-    },
-    {
-      "id": "soldout-q3d-54111248875715-20261217T171539",
-      "type": "sold_out",
-      "maker_slug": "q3d",
-      "watch_id": "q3d",
-      "product_name": "Tides – Reverse Tux",
-      "product_url": "https://www.shopq3d.com/products/tides",
-      "detected_at": "2026-12-17T17:15:39.751Z",
-      "price": {
-        "amount": 425.99,
-        "currency": "USD"
-      },
-      "source_url": "https://www.shopq3d.com",
-      "product": "Tides",
-      "in_stock_since": "2026-12-17T17:01:09.249Z",
-      "sold_out_in_ms": 870502
     }
   ]
 }
