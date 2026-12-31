@@ -9106,7 +9106,7 @@
       "baselined_at": "2026-12-15T00:45:59.650Z",
       "short": "CWT",
       "short_label": "CWT",
-      "changed_at": "2026-12-31T16:48:05.969Z",
+      "changed_at": "2026-12-31T17:33:08.151Z",
       "in_stock": 3,
       "total": 4,
       "items": [
@@ -9128,14 +9128,14 @@
           "name": "Pen Type-C",
           "url": "https://cwandt.com/products/pen-type-c",
           "price": {
-            "amount": 60,
+            "amount": 70,
             "currency": "USD"
           },
           "product": "Pen Type-C",
           "product_url": "https://cwandt.com/products/pen-type-c",
-          "qty": 117,
-          "qty_variants": 9,
-          "variants_in_stock": 9,
+          "qty": 115,
+          "qty_variants": 8,
+          "variants_in_stock": 8,
           "variants_total": 22
         },
         {
@@ -15035,7 +15035,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T17:18:19.387Z",
+      "changed_at": "2026-12-31T17:33:08.151Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15922,7 +15922,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T17:18:19.387Z",
+      "changed_at": "2026-12-31T17:33:08.151Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16677,7 +16677,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T17:18:19.387Z",
+      "changed_at": "2026-12-31T17:33:08.151Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17627,7 +17627,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T17:18:19.387Z",
+      "changed_at": "2026-12-31T17:33:08.151Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20611,7 +20611,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T17:18:19.387Z",
+      "changed_at": "2026-12-31T17:33:08.151Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23206,7 +23206,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T17:18:19.387Z",
+      "changed_at": "2026-12-31T17:33:08.151Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24422,7 +24422,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T17:18:19.387Z",
+      "changed_at": "2026-12-31T17:33:08.151Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25410,7 +25410,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T17:18:19.387Z",
+      "changed_at": "2026-12-31T17:33:08.151Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -35415,36 +35415,6 @@
       },
       "source_url": "https://focusworksedc.com/collections/sideswipe",
       "product": "Sideswipe Tips"
-    },
-    {
-      "id": "new-karas-pen-co-69591904845924-20261217T173030",
-      "type": "new",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Black Widow Wide-Boy Bolt Experimental Limited Release",
-      "product_url": "https://karaskustoms.com/products/black-widow-wide-boy-bolt-experimental-limited-release-copy",
-      "detected_at": "2026-12-17T17:30:30.901Z",
-      "price": {
-        "amount": 60,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Black Widow Wide-Boy Bolt Experimental Limited Release"
-    },
-    {
-      "id": "new-karas-pen-co-69591904288868-20261217T173030",
-      "type": "new",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Black Widow Wide-Boy Modal Experimental Limited Release",
-      "product_url": "https://karaskustoms.com/products/black-widow-wide-boy-modal-experimental-limited-release",
-      "detected_at": "2026-12-17T17:30:30.901Z",
-      "price": {
-        "amount": 75,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Black Widow Wide-Boy Modal Experimental Limited Release"
     }
   ]
 }
