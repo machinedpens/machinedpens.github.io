@@ -18766,6 +18766,86 @@
     "amount": 221,
     "currency": "CAD"
    }
+  },
+  {
+   "id": "soldout-tactile-turn-p:14632996209008-20261231T034529",
+   "type": "sold_out",
+   "maker_slug": "tactile-turn",
+   "watch_id": "tactile-turn",
+   "product_name": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
+   "product": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
+   "product_url": "https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen",
+   "detected_at": "2026-12-31T03:45:29.202Z",
+   "price": {
+    "amount": 159,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-30T20:00:37.909Z",
+   "sold_out_in_ms": 27891293
+  },
+  {
+   "id": "soldout-modern-fuel-47441534812451-20261231T034531",
+   "type": "sold_out",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "Fountain Pen – Copper",
+   "product": "Fountain Pen",
+   "product_url": "https://modernfuel.com/products/fountain-pen",
+   "detected_at": "2026-12-31T03:45:31.638Z",
+   "price": {
+    "amount": 119,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-31T02:00:44.703Z",
+   "sold_out_in_ms": 6286935
+  },
+  {
+   "id": "soldout-modern-fuel-50828390990115-20261231T034531",
+   "type": "sold_out",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "Modern Fuel Fountain Pen – Copper",
+   "product": "Modern Fuel Fountain Pen",
+   "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+   "detected_at": "2026-12-31T03:45:31.638Z",
+   "price": {
+    "amount": 119,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-31T02:00:44.703Z",
+   "sold_out_in_ms": 6286935
+  },
+  {
+   "id": "soldout-modern-fuel-54965889990947-20261231T034531",
+   "type": "sold_out",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "The Fountain Pen – Copper",
+   "product": "The Fountain Pen",
+   "product_url": "https://modernfuel.com/products/the-fountain-pen",
+   "detected_at": "2026-12-31T03:45:31.638Z",
+   "price": {
+    "amount": 119,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-31T02:00:44.703Z",
+   "sold_out_in_ms": 6286935
+  },
+  {
+   "id": "soldout-autmog-68865339392187-20261231T034543",
+   "type": "sold_out",
+   "maker_slug": "autmog",
+   "watch_id": "autmog",
+   "product_name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+   "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+   "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
+   "detected_at": "2026-12-31T03:45:43.165Z",
+   "price": {
+    "amount": 221,
+    "currency": "CAD"
+   },
+   "in_stock_since": "2026-12-31T03:30:55.714Z",
+   "sold_out_in_ms": 887451
   }
  ]
 }

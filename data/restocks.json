@@ -2314,8 +2314,8 @@
       "baselined_at": "2026-12-15T01:30:27.652Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-30T20:03:16.288Z",
-      "in_stock": 19,
+      "changed_at": "2026-12-31T03:47:57.977Z",
+      "in_stock": 18,
       "total": 200,
       "items": [
         {
@@ -2541,18 +2541,6 @@
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-26T17:40:19.144Z"
-        },
-        {
-          "name": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
-          "url": "https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen",
-          "price": {
-            "amount": 159,
-            "currency": "USD"
-          },
-          "product": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
-          "product_url": "https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen",
-          "variants_in_stock": 1,
-          "variants_total": 1
         },
         {
           "name": "Titanium Bolt Action Pen",
@@ -3597,7 +3585,7 @@
           },
           "product": "Field Pen | Bolt",
           "product_url": "https://www.machine-era.com/products/bolt",
-          "qty": 15,
+          "qty": 14,
           "qty_variants": 1
         },
         {
@@ -3609,7 +3597,7 @@
           },
           "product": "Field Pen Bolt | Draftsman",
           "product_url": "https://www.machine-era.com/products/field-pen-bolt-draftsman-edition",
-          "qty": 23,
+          "qty": 22,
           "qty_variants": 1
         },
         {
@@ -3670,8 +3658,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-31T02:33:19.330Z",
-      "in_stock": 36,
+      "changed_at": "2026-12-31T03:47:57.977Z",
+      "in_stock": 35,
       "total": 174,
       "items": [
         {
@@ -3949,16 +3937,6 @@
           "url": "https://modernfuel.com/products/the-fountain-pen",
           "price": {
             "amount": 79,
-            "currency": "USD"
-          },
-          "product": "The Fountain Pen",
-          "product_url": "https://modernfuel.com/products/the-fountain-pen"
-        },
-        {
-          "name": "The Fountain Pen – Copper",
-          "url": "https://modernfuel.com/products/the-fountain-pen",
-          "price": {
-            "amount": 119,
             "currency": "USD"
           },
           "product": "The Fountain Pen",
@@ -5758,21 +5736,10 @@
       "baselined_at": "2026-12-12T03:56:41.867Z",
       "short": "AUT",
       "short_label": "AUT",
-      "changed_at": "2026-12-31T03:33:18.704Z",
-      "in_stock": 1,
+      "changed_at": "2026-12-31T03:47:57.977Z",
+      "in_stock": 0,
       "total": 150,
-      "items": [
-        {
-          "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
-          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
-          "price": {
-            "amount": 221,
-            "currency": "CAD"
-          },
-          "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
-          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5"
-        }
-      ]
+      "items": []
     },
     "tuff-writer": {
       "label": "Tuff Writer",
@@ -7680,7 +7647,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 88,
+          "qty": 89,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -15086,7 +15053,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T03:33:18.704Z",
+      "changed_at": "2026-12-31T03:47:57.977Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15973,7 +15940,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T03:33:18.704Z",
+      "changed_at": "2026-12-31T03:47:57.977Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16728,7 +16695,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T03:33:18.704Z",
+      "changed_at": "2026-12-31T03:47:57.977Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17678,7 +17645,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T03:33:18.704Z",
+      "changed_at": "2026-12-31T03:47:57.977Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20662,7 +20629,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T03:33:18.704Z",
+      "changed_at": "2026-12-31T03:47:57.977Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23268,7 +23235,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T03:33:18.704Z",
+      "changed_at": "2026-12-31T03:47:57.977Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24484,7 +24451,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T03:33:18.704Z",
+      "changed_at": "2026-12-31T03:47:57.977Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25472,7 +25439,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T03:33:18.704Z",
+      "changed_at": "2026-12-31T03:47:57.977Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26505,6 +26472,91 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-autmog-68865339392187-20261231T034543",
+      "type": "sold_out",
+      "maker_slug": "autmog",
+      "watch_id": "autmog",
+      "product_name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+      "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
+      "detected_at": "2026-12-31T03:45:43.165Z",
+      "price": {
+        "amount": 221,
+        "currency": "CAD"
+      },
+      "source_url": "https://www.autmog.com/collections/currently-available",
+      "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+      "in_stock_since": "2026-12-31T03:30:55.714Z",
+      "sold_out_in_ms": 887451
+    },
+    {
+      "id": "soldout-modern-fuel-47441534812451-20261231T034531",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Fountain Pen – Copper",
+      "product_url": "https://modernfuel.com/products/fountain-pen",
+      "detected_at": "2026-12-31T03:45:31.638Z",
+      "price": {
+        "amount": 119,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Fountain Pen",
+      "in_stock_since": "2026-12-31T02:00:44.703Z",
+      "sold_out_in_ms": 6286935
+    },
+    {
+      "id": "soldout-modern-fuel-50828390990115-20261231T034531",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Modern Fuel Fountain Pen – Copper",
+      "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+      "detected_at": "2026-12-31T03:45:31.638Z",
+      "price": {
+        "amount": 119,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Modern Fuel Fountain Pen",
+      "in_stock_since": "2026-12-31T02:00:44.703Z",
+      "sold_out_in_ms": 6286935
+    },
+    {
+      "id": "soldout-modern-fuel-54965889990947-20261231T034531",
+      "type": "sold_out",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "The Fountain Pen – Copper",
+      "product_url": "https://modernfuel.com/products/the-fountain-pen",
+      "detected_at": "2026-12-31T03:45:31.638Z",
+      "price": {
+        "amount": 119,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "The Fountain Pen",
+      "in_stock_since": "2026-12-31T02:00:44.703Z",
+      "sold_out_in_ms": 6286935
+    },
+    {
+      "id": "soldout-tactile-turn-p:14632996209008-20261231T034529",
+      "type": "sold_out",
+      "maker_slug": "tactile-turn",
+      "watch_id": "tactile-turn",
+      "product_name": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
+      "product_url": "https://tactileturn.com/products/tactile-turn-x-carryology-essentials-slim-bolt-action-pen",
+      "detected_at": "2026-12-31T03:45:29.202Z",
+      "price": {
+        "amount": 159,
+        "currency": "USD"
+      },
+      "source_url": "https://tactileturn.com/collections/all?sort_by=created-descending",
+      "product": "Tactile Turn x Carryology Essentials Slim Bolt Action Pen",
+      "in_stock_since": "2026-12-30T20:00:37.909Z",
+      "sold_out_in_ms": 27891293
+    },
     {
       "id": "restock-autmog-68865339392187-20261231T033055",
       "type": "restock",
