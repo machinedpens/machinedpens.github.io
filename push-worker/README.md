@@ -88,15 +88,17 @@ Available admin endpoints:
 - `GET /admin/keys` — list tier key states.
 - `POST /admin/keys/rotate` — rotate a tier key.
 - `POST /admin/keys/set` — set a tier key.
+- `POST /admin/keys/extend` — extend a tier key's expiry without changing the key. Body `{tier, days}` (days 1–365). Adds `days` to the current expiry, or to now if the key has already expired. Only `expires` changes; version, source, hash and salt stay the same, so existing subscriptions keep receiving alerts. Works for the public tier while it is `src:"env"`.
 - `GET /admin/stats` — subscription stats.
 - `POST /admin/test-push` — send a test push.
 - `GET /admin/fast` — fast path state.
+- `GET /admin/fast/state?watch=autmog` — read-only alert bookkeeping for one fast watch: `alerted`, `delivered` (per variant: time, id count and subscriber ids), `pending` summary and `alertHistory`. Subscriber ids only, never endpoints or keys.
 - `POST /admin/fast/resume` — resume a paused fast watch. Body `{id}`.
 - `GET /admin/private-sources` — each configured restricted source plus check state (last status, refusal count, pause, robots, item counts). The body includes the configured URLs. Do not paste it into the repo, chat or a public page.
 - `PUT /admin/private-sources` or `POST /admin/private-sources` — replace the whole list. Body is an array, or `{sources: [...]}`. At most 20. Each source needs a unique slug (`^[a-z0-9-]{1,60}$`), a display name (defaults to the slug, cut at 80 characters), https `url` and `feed`, a `format` id from `FORMATS` in `src/private.js`, a non-empty `tiers` list drawn from `public`, `friend` and `admin`, and an `interval` in seconds. A missing interval is stored as 300. A number below 120 is raised to 120. `enabled` defaults to true and is false only when set to false.
 - `POST /admin/private-sources/resume` — body `{slug}`. Clears disabled, the refusal count, the pause and the robots check. Unknown slug is `404` `{error:"unknown source"}`.
 
-`node tools/push-admin.mjs` calls the key, config and fast routes. It reads `PUSH_ADMIN_URL` and `PUSH_ADMIN_SECRET` from the environment only. `key-rotate <tier> [days]` prints the new key once. `key-set <tier> [days]` reads the key from a prompt or from `NEW_TIER_KEY` and does not print it. The CLI does not take a key as an argument.
+`node tools/push-admin.mjs` calls the key, config and fast routes. It reads `PUSH_ADMIN_URL` and `PUSH_ADMIN_SECRET` from the environment only. `key-rotate <tier> [days]` prints the new key once. `key-set <tier> [days]` reads the key from a prompt or from `NEW_TIER_KEY` and does not print it. `key-extend <tier> <days>` pushes a tier key's expiry out by `days` without changing the key or its version, so existing subscriptions stay live (unlike `key-set`/`key-rotate`, which bump the version). The CLI does not take a key as an argument.
 
 ### Restricted retailer sources
 

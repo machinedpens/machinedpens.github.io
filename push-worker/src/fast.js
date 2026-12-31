@@ -306,7 +306,10 @@ function buildFastPayload(watch, norm) {
     const base = String((watch && (watch.pageUrlBase || watch.origin)) || "").replace(/\/$/, "");
     url = base ? `${base}/${String(first.handle).replace(/^\//, "")}` : `/${first.handle}`;
   } else url = String((watch && (watch.pageUrlBase || watch.origin)) || "/");
-  const tag = typeof rawFirst.tag === "string" && rawFirst.tag ? rawFirst.tag : `fast-${(watch && watch.maker) || "stock"}`;
+  // Unique per alert (maker + variants + time) so a phone shows each restock
+  // instead of silently replacing the previous notification with the same tag.
+  const tagIds = norm.map((v) => String(v && v.id !== undefined ? v.id : "")).filter(Boolean).join("-");
+  const tag = typeof rawFirst.tag === "string" && rawFirst.tag ? rawFirst.tag : `fast-${(watch && watch.maker) || "stock"}-${tagIds}-${Date.now()}`;
   return {
     title: String(title || "Back in stock").slice(0, 120),
     body: String(bodyText).slice(0, 300),

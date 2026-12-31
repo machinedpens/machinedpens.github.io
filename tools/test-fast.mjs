@@ -484,7 +484,7 @@ test("sendFastAlert sends only to friend/admin, legacy index is public", async (
   assert.equal(res.sent, 2);
   assert.deepEqual(calls.map((c) => c.id).sort(), ["admin1", "friend1"]);
   assert.equal(state.alerted["1002"], NOW);
-  assert.equal(calls[0].payload.tag, "fast-autmog");
+  assert.match(calls[0].payload.tag, /^fast-autmog-1002-\d+$/);
   assert.ok(await kv.get("sub:pub1"));
   assert.ok(await kv.get("sub:legacy1"));
 });
@@ -732,7 +732,7 @@ async function seedNotifySubs(kv, keys) {
   await seedSub(kv, "admin1", { tier: "admin", kver: 1, keys });
 }
 
-test("notify variants already alerted skips friend/admin but sends to public", async () => {
+test("notify variants already alerted but not confirmed delivered sends to everyone", async () => {
   const kv = createKv();
   await seedConfig(kv, true);
   await seedFast(kv, baseState({ alerted: { "1002": Math.floor(Date.now() / 1000) } }));
@@ -743,10 +743,9 @@ test("notify variants already alerted skips friend/admin but sends to public", a
     const res = await notifyRequest(env, { batches: [notifyBatch({ variants: ["1002"] })], cursor: null });
     assert.equal(res.status, 200);
     const json = await res.json();
-    assert.equal(json.skipped, 2);
-    assert.equal(json.sent + json.pruned, 1);
+    assert.equal(json.skipped, 0);
+    assert.equal(json.sent + json.pruned, 3);
     assert.equal(calls.length, json.sent);
-    if (json.sent === 1) assert.ok(calls[0].url.includes("pub1"));
   });
 });
 
@@ -796,7 +795,7 @@ test("notify variants alerted more than 6h ago still sends to friend/admin", asy
   });
 });
 
-test("notify pending variants count as alerted for friend/admin", async () => {
+test("notify pending variants are not skipped without confirmed delivery", async () => {
   const kv = createKv();
   await seedConfig(kv, true);
   await seedFast(kv, baseState({ alerted: {}, pending: { variants: ["1002"], cursor: "friend1" } }));
@@ -806,8 +805,8 @@ test("notify pending variants count as alerted for friend/admin", async () => {
   await withFetchStub(async (calls) => {
     const res = await notifyRequest(env, { batches: [notifyBatch({ variants: ["1002"] })], cursor: null });
     const json = await res.json();
-    assert.equal(json.skipped, 2);
-    assert.equal(json.sent + json.pruned, 1);
+    assert.equal(json.skipped, 0);
+    assert.equal(json.sent + json.pruned, 3);
     assert.equal(calls.length, json.sent);
   });
 });
