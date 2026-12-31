@@ -19028,6 +19028,20 @@
     "amount": 149,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-karas-pen-co-69141894889572-20261231T201529",
+   "type": "sold_out",
+   "maker_slug": "karas-pen-co",
+   "watch_id": "karas-pen-co",
+   "product_name": "Cerakote & Copper Retrakt Limited Releases – Liberty Blue",
+   "product": "Cerakote & Copper Retrakt Limited Releases",
+   "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+   "detected_at": "2026-12-31T20:15:29.878Z",
+   "price": {
+    "amount": 100,
+    "currency": "USD"
+   }
   }
  ]
 }

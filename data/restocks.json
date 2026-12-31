@@ -2014,7 +2014,7 @@
           },
           "product": "Titanium bolt pens",
           "product_url": "https://therightchoicepaintingcompany.com/products/titanium-bolt-action-pens",
-          "qty": 5,
+          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -2596,8 +2596,8 @@
       "baselined_at": "2026-12-10T15:51:45.561Z",
       "short": "KPC",
       "short_label": "KPC",
-      "changed_at": "2026-12-30T03:48:41.900Z",
-      "in_stock": 83,
+      "changed_at": "2026-12-31T20:18:03.399Z",
+      "in_stock": 82,
       "total": 183,
       "items": [
         {
@@ -2917,16 +2917,6 @@
           "product_url": "https://karaskustoms.com/products/camo-chip-vertex-special-release"
         },
         {
-          "name": "Cerakote & Copper Retrakt Limited Releases – Liberty Blue",
-          "url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
-          "price": {
-            "amount": 100,
-            "currency": "USD"
-          },
-          "product": "Cerakote & Copper Retrakt Limited Releases",
-          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy"
-        },
-        {
           "name": "Cerakote & Copper Retrakt Limited Releases – Mardi Gras",
           "url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
           "price": {
@@ -2934,7 +2924,9 @@
             "currency": "USD"
           },
           "product": "Cerakote & Copper Retrakt Limited Releases",
-          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy"
+          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+          "qty": 15,
+          "qty_variants": 1
         },
         {
           "name": "Cerakote & Copper Retrakt Limited Releases – SIG® PINK",
@@ -2944,7 +2936,9 @@
             "currency": "USD"
           },
           "product": "Cerakote & Copper Retrakt Limited Releases",
-          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy"
+          "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+          "qty": 12,
+          "qty_variants": 1
         },
         {
           "name": "Copper Bolt – Monteverde P42BK Fine Gel - Black",
@@ -15037,7 +15031,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T20:03:09.114Z",
+      "changed_at": "2026-12-31T20:18:03.399Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15924,7 +15918,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T20:03:09.114Z",
+      "changed_at": "2026-12-31T20:18:03.399Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16679,7 +16673,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T20:03:09.114Z",
+      "changed_at": "2026-12-31T20:18:03.399Z",
       "in_stock": 74,
       "total": 310,
       "items": [
@@ -17655,7 +17649,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T20:03:09.114Z",
+      "changed_at": "2026-12-31T20:18:03.399Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20639,7 +20633,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T20:03:09.114Z",
+      "changed_at": "2026-12-31T20:18:03.399Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23234,7 +23228,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T20:03:09.114Z",
+      "changed_at": "2026-12-31T20:18:03.399Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24450,7 +24444,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T20:03:09.114Z",
+      "changed_at": "2026-12-31T20:18:03.399Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25438,7 +25432,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T20:03:09.114Z",
+      "changed_at": "2026-12-31T20:18:03.399Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26482,6 +26476,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-karas-pen-co-69141894889572-20261231T201529",
+      "type": "sold_out",
+      "maker_slug": "karas-pen-co",
+      "watch_id": "karas-pen-co",
+      "product_name": "Cerakote & Copper Retrakt Limited Releases – Liberty Blue",
+      "product_url": "https://karaskustoms.com/products/turquoise-retrakt-limited-release-copy",
+      "detected_at": "2026-12-31T20:15:29.878Z",
+      "price": {
+        "amount": 100,
+        "currency": "USD"
+      },
+      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
+      "product": "Cerakote & Copper Retrakt Limited Releases"
+    },
     {
       "id": "restock-knifejoy-41265139646635-20261231T194700",
       "type": "restock",
