@@ -2040,22 +2040,12 @@
       "stock_label": "preorder",
       "short": "FW",
       "short_label": "FW Sideswipe",
-      "changed_at": "2026-12-31T06:03:15.688Z",
-      "in_stock": 25,
+      "changed_at": "2026-12-31T06:33:25.448Z",
+      "in_stock": 24,
       "total": 580,
       "items": [
         {
           "name": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium – Blue Frost / Energel / Black Ultem",
-          "url": "https://focusworksedc.com/products/copy-sideswipe-gen-2-edc-pen-dragonskin-titanium",
-          "price": {
-            "amount": 365,
-            "currency": "USD"
-          },
-          "product": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium",
-          "product_url": "https://focusworksedc.com/products/copy-sideswipe-gen-2-edc-pen-dragonskin-titanium"
-        },
-        {
-          "name": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium – Blue Frost / Energel / Titanium",
           "url": "https://focusworksedc.com/products/copy-sideswipe-gen-2-edc-pen-dragonskin-titanium",
           "price": {
             "amount": 365,
@@ -15033,7 +15023,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T06:18:42.716Z",
+      "changed_at": "2026-12-31T06:33:25.448Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15920,7 +15910,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T06:18:42.716Z",
+      "changed_at": "2026-12-31T06:33:25.448Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16675,7 +16665,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T06:18:42.716Z",
+      "changed_at": "2026-12-31T06:33:25.448Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17625,7 +17615,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T06:18:42.716Z",
+      "changed_at": "2026-12-31T06:33:25.448Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20609,7 +20599,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T06:18:42.716Z",
+      "changed_at": "2026-12-31T06:33:25.448Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23215,7 +23205,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T06:18:42.716Z",
+      "changed_at": "2026-12-31T06:33:25.448Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24431,7 +24421,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T06:18:42.716Z",
+      "changed_at": "2026-12-31T06:33:25.448Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25419,7 +25409,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T06:18:42.716Z",
+      "changed_at": "2026-12-31T06:33:25.448Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26452,6 +26442,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-focusworks-sideswipe-67616196755588-20261231T063048",
+      "type": "sold_out",
+      "maker_slug": "focusworks",
+      "watch_id": "focusworks-sideswipe",
+      "product_name": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium – Blue Frost / Energel / Titanium",
+      "product_url": "https://focusworksedc.com/products/copy-sideswipe-gen-2-edc-pen-dragonskin-titanium",
+      "detected_at": "2026-12-31T06:30:48.126Z",
+      "price": {
+        "amount": 365,
+        "currency": "USD"
+      },
+      "source_url": "https://focusworksedc.com/collections/sideswipe",
+      "product": "Sideswipe Gen 2 EDC Pen Dragonskin- Titanium"
+    },
     {
       "id": "soldout-focusworks-sideswipe-67616226017412-20261231T060032",
       "type": "sold_out",
