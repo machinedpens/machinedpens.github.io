@@ -3609,7 +3609,7 @@
           },
           "product": "Machine Era Pen | Original Brass",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-solid-brass",
-          "qty": 23,
+          "qty": 22,
           "qty_variants": 1
         },
         {
@@ -4649,8 +4649,8 @@
       "short": "MMM",
       "short_label": "MMM",
       "hide_qty": true,
-      "changed_at": "2026-12-31T15:48:07.659Z",
-      "in_stock": 21,
+      "changed_at": "2026-12-31T21:03:19.047Z",
+      "in_stock": 20,
       "total": 25,
       "items": [
         {
@@ -4806,18 +4806,6 @@
           },
           "product": "OG1 #396 - Crystal Ti, Gem Bronze",
           "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "OG1 #398 - Titanium, Gem Bronze",
-          "url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86",
-          "price": {
-            "amount": 575,
-            "currency": "USD"
-          },
-          "product": "OG1 #398 - Titanium, Gem Bronze",
-          "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86",
           "qty": 1,
           "qty_variants": 1
         },
@@ -8814,7 +8802,7 @@
           },
           "product": "Sunderland mk1 - Nickel",
           "product_url": "https://www.sunderlandmw.com/products/sunderland-mk1",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 1
         },
         {
@@ -15031,7 +15019,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T20:48:18.345Z",
+      "changed_at": "2026-12-31T21:03:19.047Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15918,7 +15906,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T20:48:18.345Z",
+      "changed_at": "2026-12-31T21:03:19.047Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16673,7 +16661,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T20:48:18.345Z",
+      "changed_at": "2026-12-31T21:03:19.047Z",
       "in_stock": 74,
       "total": 310,
       "items": [
@@ -17649,7 +17637,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T20:48:18.345Z",
+      "changed_at": "2026-12-31T21:03:19.047Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20633,7 +20621,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T20:48:18.345Z",
+      "changed_at": "2026-12-31T21:03:19.047Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23228,7 +23216,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T20:48:18.345Z",
+      "changed_at": "2026-12-31T21:03:19.047Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24444,7 +24432,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T20:48:18.345Z",
+      "changed_at": "2026-12-31T21:03:19.047Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25421,7 +25409,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T20:48:18.345Z",
+      "changed_at": "2026-12-31T21:03:19.047Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26465,6 +26453,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-matthew-martin-makes-6b0628ebf1303b6cfe49cc3f-20261231T210039",
+      "type": "sold_out",
+      "maker_slug": "matthew-martin-makes",
+      "watch_id": "matthew-martin-makes",
+      "product_name": "OG1 #398 - Titanium, Gem Bronze",
+      "product_url": "https://www.matthewmartinmakes.com/shop/p/pxknjrznbn7fft8-besx6-ktnfh-252z4-d38j5-p5s32-f8j86",
+      "detected_at": "2026-12-31T21:00:39.904Z",
+      "price": {
+        "amount": 575,
+        "currency": "USD"
+      },
+      "source_url": "https://www.matthewmartinmakes.com/shop",
+      "product": "OG1 #398 - Titanium, Gem Bronze",
+      "in_stock_since": "2026-12-31T15:45:36.978Z",
+      "sold_out_in_ms": 18902926
+    },
     {
       "id": "soldout-american-edge-20036-20261231T204801",
       "type": "sold_out",
@@ -35252,22 +35257,6 @@
       },
       "source_url": "https://www.machine-era.com/collections/catalog",
       "product": "Field Pen Bolt | Draftsman"
-    },
-    {
-      "id": "soldout-arizona-custom-knives-1148728-20261217T210136",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": "dmitry-streltsov",
-      "watch_id": "arizona-custom-knives",
-      "product_name": "Reaper Titanium Pen",
-      "product_url": "https://www.arizonacustomknives.com/products/1148728/",
-      "detected_at": "2026-12-17T21:01:36.074Z",
-      "price": {
-        "amount": 700,
-        "currency": "USD"
-      },
-      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
-      "product": "Reaper Titanium Pen"
     }
   ]
 }
