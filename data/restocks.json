@@ -3537,7 +3537,7 @@
           },
           "product": "Field Pen | Bolt",
           "product_url": "https://www.machine-era.com/products/bolt",
-          "qty": 14,
+          "qty": 13,
           "qty_variants": 1
         },
         {
@@ -9079,7 +9079,7 @@
           },
           "product": "Pen Type-A ®",
           "product_url": "https://cwandt.com/products/pen-type-a",
-          "qty": 36,
+          "qty": 35,
           "qty_variants": 4,
           "variants_in_stock": 4,
           "variants_total": 4
@@ -14995,7 +14995,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T22:03:11.617Z",
+      "changed_at": "2026-12-31T22:18:08.069Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15882,7 +15882,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T22:03:11.617Z",
+      "changed_at": "2026-12-31T22:18:08.069Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16637,7 +16637,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T22:03:11.617Z",
+      "changed_at": "2026-12-31T22:18:08.069Z",
       "in_stock": 74,
       "total": 310,
       "items": [
@@ -17613,7 +17613,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T22:03:11.617Z",
+      "changed_at": "2026-12-31T22:18:08.069Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20597,7 +20597,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T22:03:11.617Z",
+      "changed_at": "2026-12-31T22:18:08.069Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23192,7 +23192,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T22:03:11.617Z",
+      "changed_at": "2026-12-31T22:18:08.069Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24408,7 +24408,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T22:03:11.617Z",
+      "changed_at": "2026-12-31T22:18:08.069Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25385,7 +25385,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T22:03:11.617Z",
+      "changed_at": "2026-12-31T22:18:08.069Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -35241,36 +35241,6 @@
       },
       "source_url": "https://www.knifejoy.com/collections/pens",
       "product": "Fellhoelter Tibolt Full Size Engraved Standard Broken Heart Titanium Pen"
-    },
-    {
-      "id": "restock-machine-era-46238032560324-20261217T221524",
-      "type": "restock",
-      "maker_slug": "machine-era",
-      "watch_id": "machine-era",
-      "product_name": "Field Pen Bolt | Draftsman – Matte Ti",
-      "product_url": "https://www.machine-era.com/products/field-pen-bolt-draftsman-edition",
-      "detected_at": "2026-12-17T22:15:24.739Z",
-      "price": {
-        "amount": 79,
-        "currency": "USD"
-      },
-      "source_url": "https://www.machine-era.com/collections/catalog",
-      "product": "Field Pen Bolt | Draftsman"
-    },
-    {
-      "id": "restock-machine-era-46238046781636-20261217T221524",
-      "type": "restock",
-      "maker_slug": "machine-era",
-      "watch_id": "machine-era",
-      "product_name": "Field Pen Bolt | Draftsman – Blue Anodized Ti",
-      "product_url": "https://www.machine-era.com/products/field-pen-bolt-draftsman-edition",
-      "detected_at": "2026-12-17T22:15:24.739Z",
-      "price": {
-        "amount": 79,
-        "currency": "USD"
-      },
-      "source_url": "https://www.machine-era.com/collections/catalog",
-      "product": "Field Pen Bolt | Draftsman"
     }
   ]
 }
