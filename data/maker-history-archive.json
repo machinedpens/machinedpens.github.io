@@ -18954,6 +18954,21 @@
    },
    "in_stock_since": "2026-12-30T18:17:14.141Z",
    "sold_out_in_ms": 74699466
+  },
+  {
+   "id": "restock-monkey-edge-54139-20261231T153134",
+   "type": "restock",
+   "maker_slug": null,
+   "maker": "nottingham-tactical",
+   "watch_id": "monkey-edge",
+   "product_name": "Nottingham Tactical: G2 Mini Pen - ZircuTi w/Machined Clip - Carved Grip - Single Lock",
+   "product": "Nottingham Tactical: G2 Mini Pen - ZircuTi w/Machined Clip - Carved Grip - Single Lock",
+   "product_url": "https://monkeyedge.com/nottingham-tactical-g2-mini-pen-zircuti-w-machined-clip-carved-grip-single-lock/",
+   "detected_at": "2026-12-31T15:31:34.197Z",
+   "price": {
+    "amount": 1410,
+    "currency": "USD"
+   }
   }
  ]
 }
