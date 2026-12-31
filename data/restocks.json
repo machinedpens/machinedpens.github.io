@@ -5758,10 +5758,21 @@
       "baselined_at": "2026-12-12T03:56:41.867Z",
       "short": "AUT",
       "short_label": "AUT",
-      "changed_at": "2026-12-30T20:48:07.753Z",
-      "in_stock": 0,
+      "changed_at": "2026-12-31T03:33:18.704Z",
+      "in_stock": 1,
       "total": 150,
-      "items": []
+      "items": [
+        {
+          "name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+          "url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
+          "price": {
+            "amount": 221,
+            "currency": "CAD"
+          },
+          "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+          "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5"
+        }
+      ]
     },
     "tuff-writer": {
       "label": "Tuff Writer",
@@ -7669,7 +7680,7 @@
           },
           "product": "Base Line Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/base-line-bolt-action-pen",
-          "qty": 89,
+          "qty": 88,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 5
@@ -9749,7 +9760,7 @@
           },
           "product": "Journeyman Pen - Brass",
           "product_url": "https://wingback.co.uk/products/journeyman-pen-brass",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1,
           "variants_in_stock": 1,
           "variants_total": 1
@@ -15075,7 +15086,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T03:18:42.848Z",
+      "changed_at": "2026-12-31T03:33:18.704Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15962,7 +15973,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T03:18:42.848Z",
+      "changed_at": "2026-12-31T03:33:18.704Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16717,7 +16728,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T03:18:42.848Z",
+      "changed_at": "2026-12-31T03:33:18.704Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17667,7 +17678,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T03:18:42.848Z",
+      "changed_at": "2026-12-31T03:33:18.704Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20651,7 +20662,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T03:18:42.848Z",
+      "changed_at": "2026-12-31T03:33:18.704Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23257,7 +23268,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T03:18:42.848Z",
+      "changed_at": "2026-12-31T03:33:18.704Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24473,7 +24484,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T03:18:42.848Z",
+      "changed_at": "2026-12-31T03:33:18.704Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25461,7 +25472,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T03:18:42.848Z",
+      "changed_at": "2026-12-31T03:33:18.704Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26494,6 +26505,21 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-autmog-68865339392187-20261231T033055",
+      "type": "restock",
+      "maker_slug": "autmog",
+      "watch_id": "autmog",
+      "product_name": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5",
+      "product_url": "https://www.autmog.com/products/38-clipless-click-pen-6al-4v-titanium-triple-bevel-nose-recessed-body-c360-brass-mechanism-uniball-sxr-5",
+      "detected_at": "2026-12-31T03:30:55.714Z",
+      "price": {
+        "amount": 221,
+        "currency": "CAD"
+      },
+      "source_url": "https://www.autmog.com/collections/currently-available",
+      "product": "38 Clipless Click Pen - 6Al-4V Titanium - Triple Bevel Nose - Recessed Body - C360 Brass Mechanism - UniBall SXR-5"
+    },
     {
       "id": "restock-modern-fuel-47441534779683-20261231T023034",
       "type": "restock",
