@@ -19089,6 +19089,22 @@
    },
    "in_stock_since": "2026-12-16T17:00:40.715Z",
    "sold_out_in_ms": 1311282600
+  },
+  {
+   "id": "soldout-billetspin-fusion-6b254afeb3422f79415d2029-20261231T213027",
+   "type": "sold_out",
+   "maker_slug": "billetspin",
+   "watch_id": "billetspin-fusion",
+   "product_name": "BilletSPIN Fusion - Parker Zirc/Titanium (Forward Balance Point)",
+   "product": "BilletSPIN Fusion - Parker Zirc/Titanium (Forward Balance Point)",
+   "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance-parker",
+   "detected_at": "2026-12-31T21:30:27.368Z",
+   "price": {
+    "amount": 280,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-18T15:15:30.525Z",
+   "sold_out_in_ms": 1145696843
   }
  ]
 }

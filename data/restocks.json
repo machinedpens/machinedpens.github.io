@@ -1459,8 +1459,8 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS",
-      "changed_at": "2026-12-30T22:33:51.115Z",
-      "in_stock": 43,
+      "changed_at": "2026-12-31T21:33:21.226Z",
+      "in_stock": 42,
       "total": 145,
       "items": [
         {
@@ -1485,18 +1485,6 @@
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Stepped Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose",
           "qty": 4,
-          "qty_variants": 1
-        },
-        {
-          "name": "BilletSPIN Fusion - Parker Zirc/Titanium (Forward Balance Point)",
-          "url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance-parker",
-          "price": {
-            "amount": 280,
-            "currency": "USD"
-          },
-          "product": "BilletSPIN Fusion - Parker Zirc/Titanium (Forward Balance Point)",
-          "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance-parker",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -2294,7 +2282,7 @@
       "baselined_at": "2026-12-15T01:30:27.652Z",
       "short": "TT",
       "short_label": "TT",
-      "changed_at": "2026-12-31T03:47:57.977Z",
+      "changed_at": "2026-12-31T21:33:21.226Z",
       "in_stock": 18,
       "total": 200,
       "items": [
@@ -2339,7 +2327,7 @@
           },
           "product": "Bronze Slim Bolt Action Pen",
           "product_url": "https://tactileturn.com/products/bronze-slim-bolt-action-pen",
-          "variants_in_stock": 1,
+          "variants_in_stock": 2,
           "variants_total": 3,
           "qty": 11,
           "qty_variants": 1,
@@ -5472,7 +5460,7 @@
           },
           "product": "Autumn Breeze basik.000 Cerakote Limited Release",
           "product_url": "https://everydaykaras.com/products/autumn-breeze-basik-000-cerakote-limited-release",
-          "qty": 19,
+          "qty": 18,
           "qty_variants": 1
         },
         {
@@ -9507,7 +9495,7 @@
           },
           "product": "Squire Classic Pen",
           "product_url": "https://baronfig.com/products/squire",
-          "qty": 209,
+          "qty": 208,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 4
@@ -15007,7 +14995,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T21:18:25.407Z",
+      "changed_at": "2026-12-31T21:33:21.226Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15894,7 +15882,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T21:18:25.407Z",
+      "changed_at": "2026-12-31T21:33:21.226Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16649,7 +16637,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T21:18:25.407Z",
+      "changed_at": "2026-12-31T21:33:21.226Z",
       "in_stock": 74,
       "total": 310,
       "items": [
@@ -17625,7 +17613,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T21:18:25.407Z",
+      "changed_at": "2026-12-31T21:33:21.226Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20609,7 +20597,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T21:18:25.407Z",
+      "changed_at": "2026-12-31T21:33:21.226Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23204,7 +23192,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T21:18:25.407Z",
+      "changed_at": "2026-12-31T21:33:21.226Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24420,7 +24408,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T21:18:25.407Z",
+      "changed_at": "2026-12-31T21:33:21.226Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25397,7 +25385,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T21:18:25.407Z",
+      "changed_at": "2026-12-31T21:33:21.226Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26445,6 +26433,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-billetspin-fusion-6b254afeb3422f79415d2029-20261231T213027",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "BilletSPIN Fusion - Parker Zirc/Titanium (Forward Balance Point)",
+      "product_url": "https://www.billetspin.com/fusion-pen/p/zirc-titanium-forward-balance-parker",
+      "detected_at": "2026-12-31T21:30:27.368Z",
+      "price": {
+        "amount": 280,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "BilletSPIN Fusion - Parker Zirc/Titanium (Forward Balance Point)",
+      "in_stock_since": "2026-12-18T15:15:30.525Z",
+      "sold_out_in_ms": 1145696843
+    },
     {
       "id": "soldout-karas-pen-co-67694822850660-20261231T211523",
       "type": "sold_out",
