@@ -18937,6 +18937,23 @@
     "amount": 1410,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-arizona-custom-knives-1140982-20261231T150213",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "fellhoelter",
+   "watch_id": "arizona-custom-knives",
+   "product_name": "TiBolt Deluxe Pen",
+   "product": "TiBolt Deluxe Pen",
+   "product_url": "https://www.arizonacustomknives.com/products/1140982/",
+   "detected_at": "2026-12-31T15:02:13.607Z",
+   "price": {
+    "amount": 165,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-30T18:17:14.141Z",
+   "sold_out_in_ms": 74699466
   }
  ]
 }
