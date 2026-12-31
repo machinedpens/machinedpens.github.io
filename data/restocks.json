@@ -1472,7 +1472,7 @@
           },
           "product": "BilletSPIN Fusion - Energel Distressed Zirc - Bullet Nose",
           "product_url": "https://www.billetspin.com/fusion-pen/p/energel-distressed-zirc-stepped-nose-xc46a",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -5896,7 +5896,7 @@
           },
           "product": "BOLT Retractable Nib Fountain Pen - Titanium",
           "product_url": "https://www.ensso.com/products/bolt-retractable-fountain-pen-titanium",
-          "qty": 2,
+          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -7743,7 +7743,7 @@
           },
           "product": "Mini Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/mini-bolt-action-pen",
-          "qty": 150,
+          "qty": 149,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 6
@@ -15053,7 +15053,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T04:03:40.431Z",
+      "changed_at": "2026-12-31T04:18:11.605Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15940,7 +15940,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T04:03:40.431Z",
+      "changed_at": "2026-12-31T04:18:11.605Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16695,7 +16695,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T04:03:40.431Z",
+      "changed_at": "2026-12-31T04:18:11.605Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17645,7 +17645,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T04:03:40.431Z",
+      "changed_at": "2026-12-31T04:18:11.605Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20629,7 +20629,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T04:03:40.431Z",
+      "changed_at": "2026-12-31T04:18:11.605Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23235,7 +23235,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T04:03:40.431Z",
+      "changed_at": "2026-12-31T04:18:11.605Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24451,7 +24451,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T04:03:40.431Z",
+      "changed_at": "2026-12-31T04:18:11.605Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25439,7 +25439,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T04:03:40.431Z",
+      "changed_at": "2026-12-31T04:18:11.605Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -35455,91 +35455,6 @@
       },
       "source_url": "https://www.penchetta.com/collections/writing-all",
       "product": "MachineWise ROTA Titanium Ballpoint Pen"
-    },
-    {
-      "id": "soldout-spoke-design-47597318471892-20261217T041552",
-      "type": "sold_out",
-      "maker_slug": "spoke-design",
-      "watch_id": "spoke-design",
-      "product_name": "LeadStream / Aluminum - 0.9mm – Black/Black",
-      "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
-      "detected_at": "2026-12-17T04:15:52.903Z",
-      "price": {
-        "amount": 59,
-        "currency": "USD"
-      },
-      "source_url": "https://spokedesign.com",
-      "product": "LeadStream / Aluminum - 0.9mm",
-      "in_stock_since": "2026-12-16T20:01:19.404Z",
-      "sold_out_in_ms": 29673499
-    },
-    {
-      "id": "soldout-spoke-design-47493810520276-20261217T041552",
-      "type": "sold_out",
-      "maker_slug": "spoke-design",
-      "watch_id": "spoke-design",
-      "product_name": "LeadStream / Aluminum - 0.9mm – Graphite/Black",
-      "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
-      "detected_at": "2026-12-17T04:15:52.903Z",
-      "price": {
-        "amount": 59,
-        "currency": "USD"
-      },
-      "source_url": "https://spokedesign.com",
-      "product": "LeadStream / Aluminum - 0.9mm",
-      "in_stock_since": "2026-12-16T20:01:19.404Z",
-      "sold_out_in_ms": 29673499
-    },
-    {
-      "id": "soldout-spoke-design-47244565414100-20261217T041552",
-      "type": "sold_out",
-      "maker_slug": "spoke-design",
-      "watch_id": "spoke-design",
-      "product_name": "LeadStream / Aluminum - 0.9mm – Black/Red Slot",
-      "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
-      "detected_at": "2026-12-17T04:15:52.903Z",
-      "price": {
-        "amount": 59,
-        "currency": "USD"
-      },
-      "source_url": "https://spokedesign.com",
-      "product": "LeadStream / Aluminum - 0.9mm",
-      "in_stock_since": "2026-12-16T20:01:19.404Z",
-      "sold_out_in_ms": 29673499
-    },
-    {
-      "id": "soldout-spoke-design-47244565381332-20261217T041552",
-      "type": "sold_out",
-      "maker_slug": "spoke-design",
-      "watch_id": "spoke-design",
-      "product_name": "LeadStream / Aluminum - 0.9mm – Purple/Black Slot",
-      "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
-      "detected_at": "2026-12-17T04:15:52.903Z",
-      "price": {
-        "amount": 59,
-        "currency": "USD"
-      },
-      "source_url": "https://spokedesign.com",
-      "product": "LeadStream / Aluminum - 0.9mm",
-      "in_stock_since": "2026-12-16T20:01:19.404Z",
-      "sold_out_in_ms": 29673499
-    },
-    {
-      "id": "soldout-spoke-design-47244565348564-20261217T041552",
-      "type": "sold_out",
-      "maker_slug": "spoke-design",
-      "watch_id": "spoke-design",
-      "product_name": "LeadStream / Aluminum - 0.9mm – Orange/Black Slot",
-      "product_url": "https://spokedesign.com/products/leadstream-aluminum-0-9mm",
-      "detected_at": "2026-12-17T04:15:52.903Z",
-      "price": {
-        "amount": 59,
-        "currency": "USD"
-      },
-      "source_url": "https://spokedesign.com",
-      "product": "LeadStream / Aluminum - 0.9mm",
-      "in_stock_since": "2026-12-16T20:01:19.404Z",
-      "sold_out_in_ms": 29673499
     }
   ]
 }
