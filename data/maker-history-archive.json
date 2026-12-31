@@ -18998,6 +18998,36 @@
     "amount": 325,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-knifejoy-41265139646635-20261231T194700",
+   "type": "restock",
+   "maker_slug": null,
+   "maker": "nottingham-tactical",
+   "watch_id": "knifejoy",
+   "product_name": "Nottingham Tactical TiButton Right Hand Double Lock Parker Full Straight Flute Pen",
+   "product": "Nottingham Tactical TiButton Right Hand Double Lock Parker Full Straight Flute Pen",
+   "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-single-lock-parker-full-straight-flute-pen",
+   "detected_at": "2026-12-31T19:47:00.128Z",
+   "price": {
+    "amount": 200,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "restock-knifejoy-42946612691115-20261231T194700",
+   "type": "restock",
+   "maker_slug": null,
+   "maker": "tactile-turn",
+   "watch_id": "knifejoy",
+   "product_name": "Tactile Turn Limited Edition Ember Red Gradient Titanium Bolt Action Pen / Mini (4.4\") Overall",
+   "product": "Tactile Turn Limited Edition Ember Red Gradient Titanium Bolt Action Pen / Mini (4.4\") Overall",
+   "product_url": "https://www.knifejoy.com/products/tactile-turn-limited-edition-ember-red-gradient-titanium-bolt-action-pen-mini-4-4-overall",
+   "detected_at": "2026-12-31T19:47:00.128Z",
+   "price": {
+    "amount": 149,
+    "currency": "USD"
+   }
   }
  ]
 }
