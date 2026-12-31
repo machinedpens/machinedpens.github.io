@@ -777,6 +777,33 @@ export default {
         return json({ ok: true, result: r ? { status: r.status, skipped: r.skipped, refused: r.refused, disabled: r.disabled, pauseUntil: r.pauseUntil, baseline: r.baseline, restocks: Array.isArray(r.restocks) ? r.restocks.length : undefined, avail: Array.isArray(r.avail) ? r.avail.length : undefined, alertSent: r.alertSent, alertFailed: r.alertFailed, alertSkipped: r.alertSkipped, alertDead: r.alertDead, error: r.error } : null });
       }
 
+      if (method === "GET" && path === "/fast/windows") {
+        // Server-to-server: only completed stock windows, no alert or subscriber data.
+        const authHeader = request.headers.get("Authorization");
+        if (!env.NOTIFY_SECRET) return json({ error: "not configured" }, 503);
+        if (!authHeader || !authHeader.startsWith("Bearer ")) return json({ error: "unauthorized" }, 401);
+        if (!(await constantTimeEquals(authHeader.slice(7), env.NOTIFY_SECRET))) return json({ error: "unauthorized" }, 401);
+        const windows = [];
+        for (const id of Object.keys(FAST_REGISTRY)) {
+          const raw = await env.SUBS.get("fast:" + id);
+          let st = null;
+          try { st = raw ? JSON.parse(raw) : null; } catch {}
+          if (!st || !Array.isArray(st.windows)) continue;
+          for (const w of st.windows) {
+            if (!w || w.variant == null || typeof w.in_stock_since !== "string" || typeof w.sold_out_at !== "string") continue;
+            const start = Date.parse(w.in_stock_since), end = Date.parse(w.sold_out_at);
+            if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) continue;
+            windows.push({
+              watch_id: id,
+              variant_id: String(w.variant),
+              in_stock_since: new Date(start).toISOString(),
+              sold_out_at: new Date(end).toISOString()
+            });
+          }
+        }
+        return json({ windows });
+      }
+
       if (method === "POST" && path === "/notify") {
         // Server-to-server: no CORS headers
         const authHeader = request.headers.get("Authorization");
