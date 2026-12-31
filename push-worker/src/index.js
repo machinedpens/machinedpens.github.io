@@ -431,66 +431,26 @@ function validateNotifyBody(body) {
   return { batches, cursor: cursor || "" };
 }
 
-function pendingVariantIds(state) {
-  const ids = new Set();
-  const pending = state && typeof state === "object" ? state.pending : null;
-  if (!pending || typeof pending !== "object") return ids;
-  const lists = [pending.variants, pending.variantIds, pending.ids];
-  for (const list of lists) {
-    if (!Array.isArray(list)) continue;
-    for (const item of list) {
-      if (typeof item === "string" || typeof item === "number") ids.add(String(item));
-      else if (item && typeof item === "object" && item.id !== undefined) ids.add(String(item.id));
-    }
+function pendingVariantIdsFor(state) {
+  const ids = [];
+  const list = state && state.pending && Array.isArray(state.pending.variants) ? state.pending.variants : [];
+  for (const item of list) {
+    if (typeof item === "string" || typeof item === "number") ids.push(String(item));
+    else if (item && typeof item === "object" && item.id !== undefined) ids.push(String(item.id));
   }
-  if (typeof pending.variantId === "string" || typeof pending.variantId === "number") ids.add(String(pending.variantId));
-  if (typeof pending.id === "string" || typeof pending.id === "number") ids.add(String(pending.id));
   return ids;
 }
 
-function variantsAllAlerted(variants, state, now) {
-  if (!Array.isArray(variants) || variants.length === 0) return false;
-  if (!state || typeof state !== "object") return false;
-  const pendingIds = pendingVariantIds(state);
-  const alerted = state.alerted;
-  return variants.every(function (variantId) {
-    const id = String(variantId);
-    if (pendingIds.has(id)) return true;
-    if (Array.isArray(alerted) && alerted.includes(id)) return true;
-    if (alerted && typeof alerted === "object") {
-      const ts = alerted[id];
-      if (ts === true) return true;
-      if (typeof ts === "number" && ts > now - 21600) return true;
-    }
-    return false;
-  });
-}
-
-function shouldSkipSubscriber(subscriberId, variantId, fastState, nowS) {
-  const vid = String(variantId);
-  const sid = String(subscriberId);
+// A subscriber is skipped by /notify only when the fast path recorded a confirmed
+// delivery to that subscriber for the variant. "alerted" timestamps and pending
+// state say the fast path tried, not that this person received it.
+function fastDeliveredTo(subscriberId, variantId, fastState) {
   const delivered = fastState && fastState.delivered;
-  if (delivered && typeof delivered === "object" && !Array.isArray(delivered)) {
-    const rec = delivered[vid];
-    if (rec && Array.isArray(rec.ids) && rec.ids.includes(sid)) {
-      return true;
-    }
-  }
-  const alerted = fastState && fastState.alerted;
-  if (alerted) {
-    if (Array.isArray(alerted) && alerted.includes(vid)) return true;
-    if (typeof alerted === "object") {
-      const ts = alerted[vid];
-      if (ts === true) return true;
-      if (typeof ts === "number" && ts > nowS - 21600) return true;
-    }
-  }
-  const pending = fastState && fastState.pending;
-  if (pending && typeof pending === "object" && !Array.isArray(pending) && pending.mode !== "retry") {
-    const pendingIds = pendingVariantIds(fastState);
-    if (pendingIds.has(vid)) return true;
-  }
-  return false;
+  if (!delivered || typeof delivered !== "object" || Array.isArray(delivered)) return false;
+  // A sold-out variant ends the episode, including legacy records kept from before.
+  if (fastState && Array.isArray(fastState.avail) && !fastState.avail.map(String).includes(String(variantId))) return false;
+  const rec = delivered[String(variantId)];
+  return !!(rec && Array.isArray(rec.ids) && rec.ids.includes(String(subscriberId)));
 }
 
 export async function readSub(env, id) {
@@ -883,7 +843,6 @@ export default {
         const keys = await loadKeys(env);
         const nowS = Math.floor(Date.now() / 1000);
 
-        const batchFastDeduped = new Map();
         const fastCache = new Map();
         if (batches.some(function (b) { return Array.isArray(b.variants) && b.variants.length > 0; })) {
           const fastCfg = await loadConfig(env);
@@ -912,10 +871,6 @@ export default {
               }
               fastCache.set(maker, fastState);
             }
-            const fastState = fastCache.get(maker);
-            if (fastState && variantsAllAlerted(batch.variants, fastState, nowS)) {
-              batchFastDeduped.set(batchIndex, true);
-            }
           }
         }
 
@@ -933,29 +888,12 @@ export default {
           }
           const batchVariants = Array.isArray(batch.variants) ? batch.variants : [];
           let skipFast = false;
-          if (batchVariants.length > 0) {
+          if (batchVariants.length > 0 && batch.source === "direct") {
             const fastState = fastCache.get(batch.maker);
             if (fastState) {
-              if (!fastState.delivered || typeof fastState.delivered !== "object" || Array.isArray(fastState.delivered)) {
-                if (batchFastDeduped.get(delivery.batchIndex)) {
-                  const indexTier = delivery.t === "f" ? "friend" : delivery.t === "a" ? "admin" : "public";
-                  const effectiveTier = record.tier || indexTier;
-                  if (effectiveTier) {
-                    skipFast = true;
-                  }
-                }
-              } else {
-                const allSkipped = batchVariants.every(function (variantId) {
-                  return shouldSkipSubscriber(delivery.id, variantId, fastState, nowS);
-                });
-                if (allSkipped) {
-                  const indexTier = delivery.t === "f" ? "friend" : delivery.t === "a" ? "admin" : "public";
-                  const effectiveTier = record.tier || indexTier;
-                  if (effectiveTier) {
-                    skipFast = true;
-                  }
-                }
-              }
+              skipFast = batchVariants.every(function (variantId) {
+                return fastDeliveredTo(delivery.id, variantId, fastState);
+              });
             }
           }
           if (skipFast) {
@@ -1115,6 +1053,35 @@ export default {
           await env.SUBS.put("keys", JSON.stringify(next));
           return json({ ok: true, tier, version, expires });
         }
+        if (method === "POST" && path === "/admin/keys/extend") {
+          // Moves only `expires`. version, src, hash and salt stay as they are, so
+          // subscriptions saved under the current key keep receiving alerts.
+          const text = await request.text();
+          if (text.length > MAX_BODY_CHARS) return json({ error: "body too large" }, 413);
+          let body;
+          try { body = JSON.parse(text); } catch { return json({ error: "invalid json" }, 400); }
+          if (!body || typeof body !== "object" || Array.isArray(body)) {
+            return json({ error: "invalid tier" }, 400);
+          }
+          const tier = body.tier;
+          if (!TIER_NAMES.includes(tier)) return json({ error: "invalid tier" }, 400);
+          const days = body.days;
+          if (!Number.isInteger(days) || days < 1 || days > 365) {
+            return json({ error: "invalid days" }, 400);
+          }
+          const now = Math.floor(Date.now() / 1000);
+          const { config } = await loadConfig(env);
+          const keys = await ensureKeys(env, config, now);
+          if (keys === false) return json({ error: "keys corrupt" }, 500);
+          const prev = keys.tiers[tier];
+          if (!prev) return json({ error: "tier not set" }, 404);
+          const base = prev.expires > now ? prev.expires : now;
+          const expires = base + days * 86400;
+          const next = JSON.parse(JSON.stringify(keys));
+          next.tiers[tier] = { ...prev, expires };
+          await env.SUBS.put("keys", JSON.stringify(next));
+          return json({ ok: true, tier, version: prev.version, source: prev.src, previousExpires: prev.expires, expires });
+        }
         if (method === "GET" && path === "/admin/stats") {
           const cursorParam = url.searchParams.get("cursor");
           let totalSubscriptions = null;
@@ -1250,6 +1217,64 @@ export default {
             remaining,
             next_cursor: nextCursor,
             total: ids.length
+          });
+        }
+        if (method === "GET" && path === "/admin/fast/state") {
+          // Read-only view of one fast watch's alert bookkeeping. Subscriber ids only;
+          // never endpoints or keys.
+          const watch = url.searchParams.get("watch") || "";
+          if (!/^[a-z0-9-]{1,40}$/.test(watch)) return json({ error: "invalid watch" }, 400);
+          if (!Object.prototype.hasOwnProperty.call(FAST_REGISTRY, watch)) return json({ error: "unknown watch" }, 404);
+          let parsed = null;
+          const raw = await env.SUBS.get(`fast:${watch}`);
+          if (raw) {
+            try { parsed = JSON.parse(raw); } catch { parsed = null; }
+          }
+          const st = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+          const alerted = {};
+          if (st.alerted && typeof st.alerted === "object" && !Array.isArray(st.alerted)) {
+            for (const [k, v] of Object.entries(st.alerted)) alerted[k] = v;
+          } else if (Array.isArray(st.alerted)) {
+            for (const k of st.alerted) alerted[String(k)] = true;
+          }
+          const delivered = {};
+          if (st.delivered && typeof st.delivered === "object" && !Array.isArray(st.delivered)) {
+            for (const [k, v] of Object.entries(st.delivered)) {
+              const ids = v && typeof v === "object" && Array.isArray(v.ids) ? v.ids.map(String) : [];
+              delivered[k] = { t: v && typeof v === "object" && v.t !== undefined ? v.t : null, idsCount: ids.length, ids };
+            }
+          }
+          let pending = null;
+          if (st.pending && typeof st.pending === "object" && !Array.isArray(st.pending)) {
+            const pv = st.pending;
+            pending = {
+              mode: pv.mode === "retry" ? "retry" : "chunk",
+              variants: pendingVariantIdsFor({ pending: pv }),
+              attempts: Number.isFinite(Number(pv.attempts)) ? Number(pv.attempts) : 0,
+              cursor: typeof pv.cursor === "string" ? pv.cursor : null,
+              retryIdsCount: Array.isArray(pv.retryIds) ? pv.retryIds.length : 0,
+              failedIdsCount: Array.isArray(pv.failedIds) ? pv.failedIds.length : 0
+            };
+          }
+          const alertHistory = Array.isArray(st.alertHistory) ? st.alertHistory.slice(-10).map(function (e) {
+            if (!e || typeof e !== "object") return null;
+            return {
+              time: e.time,
+              itemIds: Array.isArray(e.itemIds) ? e.itemIds.map(String) : [],
+              sent: e.sent, failed: e.failed, skipped: e.skipped, dead: e.dead
+            };
+          }).filter(Boolean) : [];
+          return json({
+            ok: true,
+            watch,
+            found: !!parsed,
+            lastOk: st.lastOk !== undefined ? st.lastOk : null,
+            alerted,
+            delivered,
+            deliveredVariants: Object.keys(delivered).length,
+            pending,
+            alertHistory,
+            recentEvents: Array.isArray(st.events) ? st.events.slice(-10) : []
           });
         }
         if (method === "GET" && path === "/admin/fast") {

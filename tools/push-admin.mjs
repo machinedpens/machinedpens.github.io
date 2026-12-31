@@ -345,6 +345,18 @@ export async function run(argv, env, fetchImpl, io) {
     return 0;
   }
 
+  if (command === 'key-extend') {
+    const tier = args[1];
+    if (!tier || args[2] === undefined || args.length > 3) return usageError();
+    const parsedDays = parseDays(args[2]);
+    if (parsedDays.error || !(parsedDays.days >= 1)) { emitters.error('Error: invalid days'); return 2; }
+    const res = await api('POST', '/admin/keys/extend', { tier, days: parsedDays.days });
+    if (res.error) return 1;
+    const outTier = res.data.tier || tier;
+    emitters.log(`Extended ${outTier} key version=${res.data.version} (unchanged) expires=${formatExpiresValue(res.data.expires)}`);
+    return 0;
+  }
+
   if (command === 'config') {
     const res = await api('GET', '/admin/config');
     if (res.error) return 1;

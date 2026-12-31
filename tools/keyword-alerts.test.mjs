@@ -299,5 +299,6 @@ test('Autmog fast path: no matching pens = no push; no-keyword payload unchanged
   const c2 = [];
   await sendFastAlert({ SUBS: kv2, CHUNK_SIZE: '15' }, FAST_REGISTRY.autmog, variants, now, { alerted: {}, delivered: {} }, { sendOne: async (e, r, p) => { c2.push(p); return 'sent'; } });
   assert.equal(c2.length, 1);
-  assert.deepEqual(c2[0], { title: 'Step – Titanium', body: 'Step – Titanium, Clipless – Brass back in stock', tag: 'fast-autmog', url: 'https://www.autmog.com/step-ti' });
+  assert.deepEqual({ ...c2[0], tag: undefined }, { title: 'Step – Titanium', body: 'Step – Titanium, Clipless – Brass back in stock', url: 'https://www.autmog.com/step-ti', tag: undefined });
+  assert.match(c2[0].tag, /^fast-autmog-\d+-\d+-\d+$/);
 });
