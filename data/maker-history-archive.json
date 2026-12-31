@@ -18983,6 +18983,21 @@
     "amount": 575,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-tripleaughtdesign-57211206861172-20261231T193311",
+   "type": "restock",
+   "maker_slug": null,
+   "maker": "nottingham-tactical",
+   "watch_id": "tripleaughtdesign",
+   "product_name": "TiClicker Topo TAD Edition – Blue",
+   "product": "TiClicker Topo TAD Edition",
+   "product_url": "https://tripleaughtdesign.com/products/ticlicker-topo-tad-edition",
+   "detected_at": "2026-12-31T19:33:11.808Z",
+   "price": {
+    "amount": 325,
+    "currency": "USD"
+   }
   }
  ]
 }

@@ -3422,7 +3422,9 @@
             "currency": "USD"
           },
           "product": "Snow Flurry Modal Cerakote Limited Release",
-          "product_url": "https://karaskustoms.com/products/snow-flurry-modal-cerakote-limited-release"
+          "product_url": "https://karaskustoms.com/products/snow-flurry-modal-cerakote-limited-release",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Snow Flurry Pocket Modal Limited Release",
@@ -15035,7 +15037,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T19:18:05.030Z",
+      "changed_at": "2026-12-31T19:33:20.400Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15922,7 +15924,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T19:18:05.030Z",
+      "changed_at": "2026-12-31T19:33:20.400Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16677,7 +16679,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T19:18:05.030Z",
+      "changed_at": "2026-12-31T19:33:20.400Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17627,7 +17629,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T19:18:05.030Z",
+      "changed_at": "2026-12-31T19:33:20.400Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20611,7 +20613,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T19:18:05.030Z",
+      "changed_at": "2026-12-31T19:33:20.400Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23206,7 +23208,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T19:18:05.030Z",
+      "changed_at": "2026-12-31T19:33:20.400Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24422,7 +24424,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T19:18:05.030Z",
+      "changed_at": "2026-12-31T19:33:20.400Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25410,7 +25412,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T19:18:05.030Z",
+      "changed_at": "2026-12-31T19:33:20.400Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -25725,8 +25727,8 @@
       "baselined_at": "2026-12-15T00:47:12.269Z",
       "short": "TAD",
       "short_label": "TAD",
-      "changed_at": "2026-12-15T13:32:12.443Z",
-      "in_stock": 3,
+      "changed_at": "2026-12-31T19:33:20.400Z",
+      "in_stock": 4,
       "total": 24,
       "items": [
         {
@@ -25773,6 +25775,17 @@
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-31T14:38:44.781Z"
+        },
+        {
+          "name": "TiClicker Topo TAD Edition – Blue",
+          "url": "https://tripleaughtdesign.com/products/ticlicker-topo-tad-edition",
+          "price": {
+            "amount": 325,
+            "currency": "USD"
+          },
+          "product": "TiClicker Topo TAD Edition",
+          "product_url": "https://tripleaughtdesign.com/products/ticlicker-topo-tad-edition",
+          "maker": "nottingham-tactical"
         }
       ]
     },
@@ -26443,6 +26456,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-tripleaughtdesign-57211206861172-20261231T193311",
+      "type": "restock",
+      "maker_slug": null,
+      "maker": "nottingham-tactical",
+      "watch_id": "tripleaughtdesign",
+      "product_name": "TiClicker Topo TAD Edition – Blue",
+      "product_url": "https://tripleaughtdesign.com/products/ticlicker-topo-tad-edition",
+      "detected_at": "2026-12-31T19:33:11.808Z",
+      "price": {
+        "amount": 325,
+        "currency": "USD"
+      },
+      "source_url": "https://tripleaughtdesign.com/collections/writing-instruments",
+      "product": "TiClicker Topo TAD Edition"
+    },
     {
       "id": "new-matthew-martin-makes-6b0628ebf1303b6cfe49cc3f-20261231T154536",
       "type": "new",
