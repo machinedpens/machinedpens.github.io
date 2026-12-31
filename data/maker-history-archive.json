@@ -18710,6 +18710,48 @@
     "amount": 119,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-modern-fuel-47441534779683-20261231T023034",
+   "type": "restock",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "Fountain Pen – Stainless",
+   "product": "Fountain Pen",
+   "product_url": "https://modernfuel.com/products/fountain-pen",
+   "detected_at": "2026-12-31T02:30:34.277Z",
+   "price": {
+    "amount": 99,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "restock-modern-fuel-50828390957347-20261231T023034",
+   "type": "restock",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "Modern Fuel Fountain Pen – Stainless",
+   "product": "Modern Fuel Fountain Pen",
+   "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+   "detected_at": "2026-12-31T02:30:34.277Z",
+   "price": {
+    "amount": 99,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "restock-modern-fuel-54965889958179-20261231T023034",
+   "type": "restock",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "The Fountain Pen – Stainless Steel",
+   "product": "The Fountain Pen",
+   "product_url": "https://modernfuel.com/products/the-fountain-pen",
+   "detected_at": "2026-12-31T02:30:34.277Z",
+   "price": {
+    "amount": 99,
+    "currency": "USD"
+   }
   }
  ]
 }

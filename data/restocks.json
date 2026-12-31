@@ -3670,8 +3670,8 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2026-12-31T02:03:45.492Z",
-      "in_stock": 35,
+      "changed_at": "2026-12-31T02:33:19.330Z",
+      "in_stock": 36,
       "total": 174,
       "items": [
         {
@@ -3959,6 +3959,16 @@
           "url": "https://modernfuel.com/products/the-fountain-pen",
           "price": {
             "amount": 119,
+            "currency": "USD"
+          },
+          "product": "The Fountain Pen",
+          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+        },
+        {
+          "name": "The Fountain Pen – Stainless Steel",
+          "url": "https://modernfuel.com/products/the-fountain-pen",
+          "price": {
+            "amount": 99,
             "currency": "USD"
           },
           "product": "The Fountain Pen",
@@ -15065,7 +15075,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T02:18:49.710Z",
+      "changed_at": "2026-12-31T02:33:19.330Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15952,7 +15962,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T02:18:49.710Z",
+      "changed_at": "2026-12-31T02:33:19.330Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16707,7 +16717,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T02:18:49.710Z",
+      "changed_at": "2026-12-31T02:33:19.330Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17657,7 +17667,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T02:18:49.710Z",
+      "changed_at": "2026-12-31T02:33:19.330Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -18227,7 +18237,7 @@
           "product": "Fellhoelter TiBolt Pen - Full Size - Random Aliens Engraved Brass",
           "product_url": "https://www.dlttrading.com/fellhoelter-tibolt-pen-full-size-random-aliens-engraved-brass-1221",
           "maker": "fellhoelter",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -20641,7 +20651,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T02:18:49.710Z",
+      "changed_at": "2026-12-31T02:33:19.330Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23247,7 +23257,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T02:18:49.710Z",
+      "changed_at": "2026-12-31T02:33:19.330Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24463,7 +24473,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T02:18:49.710Z",
+      "changed_at": "2026-12-31T02:33:19.330Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25451,7 +25461,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T02:18:49.710Z",
+      "changed_at": "2026-12-31T02:33:19.330Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26484,6 +26494,51 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-modern-fuel-47441534779683-20261231T023034",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Fountain Pen – Stainless",
+      "product_url": "https://modernfuel.com/products/fountain-pen",
+      "detected_at": "2026-12-31T02:30:34.277Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Fountain Pen"
+    },
+    {
+      "id": "restock-modern-fuel-50828390957347-20261231T023034",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Modern Fuel Fountain Pen – Stainless",
+      "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+      "detected_at": "2026-12-31T02:30:34.277Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Modern Fuel Fountain Pen"
+    },
+    {
+      "id": "restock-modern-fuel-54965889958179-20261231T023034",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "The Fountain Pen – Stainless Steel",
+      "product_url": "https://modernfuel.com/products/the-fountain-pen",
+      "detected_at": "2026-12-31T02:30:34.277Z",
+      "price": {
+        "amount": 99,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "The Fountain Pen"
+    },
     {
       "id": "restock-modern-fuel-47441534812451-20261231T020044",
       "type": "restock",
