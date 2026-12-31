@@ -25729,7 +25729,7 @@
           "qty": 5,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-31T14:38:44.781Z"
+          "qty_at": "2026-12-31T21:23:30.746Z"
         },
         {
           "name": "NT Ti Clicker TB360 Topo TAD Edition – Stonewash",
@@ -25744,7 +25744,7 @@
           "qty": 8,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-31T14:38:44.781Z"
+          "qty_at": "2026-12-31T21:23:30.746Z"
         },
         {
           "name": "TiButton Pen RH SL Topo TAD Edition – Midnight Bronze",
@@ -25756,10 +25756,10 @@
           "product": "TiButton Pen RH SL Topo TAD Edition",
           "product_url": "https://tripleaughtdesign.com/products/tibutton-pen-rh-sl-topo-tad-edition",
           "maker": "nottingham-tactical",
-          "qty": 12,
+          "qty": 11,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-31T14:38:44.781Z"
+          "qty_at": "2026-12-31T21:23:30.746Z"
         },
         {
           "name": "TiClicker Topo TAD Edition – Blue",
@@ -25770,7 +25770,11 @@
           },
           "product": "TiClicker Topo TAD Edition",
           "product_url": "https://tripleaughtdesign.com/products/ticlicker-topo-tad-edition",
-          "maker": "nottingham-tactical"
+          "maker": "nottingham-tactical",
+          "qty": 1,
+          "qty_variants": 1,
+          "qty_source": "cart",
+          "qty_at": "2026-12-31T21:23:30.746Z"
         }
       ]
     },

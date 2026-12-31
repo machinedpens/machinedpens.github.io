@@ -88522,7 +88522,7 @@
           "listed_at": "2026-12-09T08:47:20-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-31T14:38:44.781Z",
+          "qty_cart_at": "2026-12-31T21:23:30.746Z",
           "qty_cart": 5,
           "qty_cart_status": "ok"
         },
@@ -88553,7 +88553,10 @@
           "listed_at": "2026-12-07T08:49:55-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "in_stock_since": "2026-12-31T19:33:11.808Z"
+          "in_stock_since": "2026-12-31T19:33:11.808Z",
+          "qty_cart": 1,
+          "qty_cart_at": "2026-12-31T21:23:30.746Z",
+          "qty_cart_status": "ok"
         },
         "56933425217908": {
           "name": "NT Ti Clicker TB360 Topo TAD Edition – Stonewash",
@@ -88568,7 +88571,7 @@
           "listed_at": "2026-11-20T08:52:10-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-31T14:38:44.781Z",
+          "qty_cart_at": "2026-12-31T21:23:30.746Z",
           "qty_cart": 8,
           "qty_cart_status": "ok"
         },
@@ -88585,8 +88588,8 @@
           "listed_at": "2026-09-11T08:56:36-07:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-31T14:38:44.781Z",
-          "qty_cart": 12,
+          "qty_cart_at": "2026-12-31T21:23:30.746Z",
+          "qty_cart": 11,
           "qty_cart_status": "ok"
         },
         "53372951626100": {
