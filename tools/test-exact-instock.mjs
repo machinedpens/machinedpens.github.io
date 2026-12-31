@@ -152,8 +152,8 @@ test('repeated restocks keep their own windows and render one exact card each', 
     const evening = cards.find(c => c.detected_at === r2.detected_at);
     const afternoon = cards.find(c => c.watch_id === 'autmog' && c.detected_at === r1.detected_at);
     const other = cards.find(c => c.watch_id === 'shop-one');
-    assert.match(plain(sw.cardRowHtml(evening)), /In stock 10:29:59 – 10:44:44 PM · 14m 45s/);
-    assert.match(plain(sw.cardRowHtml(afternoon)), /In stock 3:30:46 – 3:45:11 PM · 14m 25s/);
+    assert.match(plain(sw.cardRowHtml(evening)), /In stock 10:29 – 10:44 PM · 15m/);
+    assert.match(plain(sw.cardRowHtml(afternoon)), /In stock 3:30 – 3:45 PM · 14m/);
     for (const render of [sw.cardRowHtml, sw.rowHtml]) {
       const html = plain(render(other));
       assert.match(html, /sold out in 14m/i);

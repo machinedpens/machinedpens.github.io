@@ -1916,7 +1916,7 @@
     if (!w) return '';
     var start = new Date(w.start), end = new Date(w.end);
     function clock(d) {
-      return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }).replace(/[\u202f\u00a0]/g, ' ');
+      return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/[\u202f\u00a0]/g, ' ');
     }
     function day(d) {
       return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ';
@@ -1930,16 +1930,15 @@
       if ((pa === 'AM' || pa === 'PM') && pa === pb) a = a.slice(0, -3);
       if (start.toDateString() !== new Date().toDateString()) a = day(start) + a;
     }
-    var total = Math.round((w.end - w.start) / 1000);
-    var days = Math.floor(total / 86400);
-    var hours = Math.floor((total % 86400) / 3600);
-    var mins = Math.floor((total % 3600) / 60);
-    var secs = total % 60;
+    var total = Math.round((w.end - w.start) / 60000);
+    var days = Math.floor(total / 1440);
+    var hours = Math.floor((total % 1440) / 60);
+    var mins = total % 60;
     var parts = [];
     if (days) parts.push(days + 'd');
     if (hours) parts.push(hours + 'h');
     if (mins) parts.push(mins + 'm');
-    if (secs || !parts.length) parts.push(secs + 's');
+    if (!parts.length) parts.push('<1m');
     return escapeHtml('In stock ' + a + ' \u2013 ' + b + ' \u00b7 ' + parts.join(' '));
   }
 
