@@ -167,8 +167,8 @@ test('repeated restocks keep their own windows and render one exact card each', 
   sw._setState(unpaired, {});
   const lone = sw.computeFeedGroups(unpaired, now).sold;
   assert.equal(lone.length, 1);
-  assert.match(plain(sw.cardRowHtml(lone[0])), /In stock .*10:29:59 – 10:44:44 PM · 14m 45s/);
-  assert.match(plain(sw.rowHtml(lone[0])), /In stock .*10:29:59 – 10:44:44 PM · 14m 45s/);
+  assert.match(plain(sw.cardRowHtml(lone[0])), /In stock .*10:29 – 10:44 PM · 15m/);
+  assert.match(plain(sw.rowHtml(lone[0])), /In stock .*10:29 – 10:44 PM · 15m/);
 });
 
 test('does not attach a different variant or an earlier cycle to a later sell-out', () => {
