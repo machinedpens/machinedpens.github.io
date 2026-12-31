@@ -3609,7 +3609,7 @@
           },
           "product": "Machine Era Pen | Original Brass",
           "product_url": "https://www.machine-era.com/products/machine-era-pen-solid-brass",
-          "qty": 24,
+          "qty": 23,
           "qty_variants": 1
         },
         {
@@ -15031,7 +15031,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T20:33:20.607Z",
+      "changed_at": "2026-12-31T20:48:18.345Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15918,7 +15918,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T20:33:20.607Z",
+      "changed_at": "2026-12-31T20:48:18.345Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16673,7 +16673,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T20:33:20.607Z",
+      "changed_at": "2026-12-31T20:48:18.345Z",
       "in_stock": 74,
       "total": 310,
       "items": [
@@ -17649,7 +17649,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T20:33:20.607Z",
+      "changed_at": "2026-12-31T20:48:18.345Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20633,7 +20633,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T20:33:20.607Z",
+      "changed_at": "2026-12-31T20:48:18.345Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23228,7 +23228,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T20:33:20.607Z",
+      "changed_at": "2026-12-31T20:48:18.345Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24444,8 +24444,8 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T20:33:20.607Z",
-      "in_stock": 58,
+      "changed_at": "2026-12-31T20:48:18.345Z",
+      "in_stock": 57,
       "total": 270,
       "items": [
         {
@@ -24625,17 +24625,6 @@
           },
           "product": "Maverick Customs Flipper Universal Pen Ringed Titanium w/ Brass Flipper 111",
           "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-titanium-w-brass-flipper-111/",
-          "maker": "maverick-customs"
-        },
-        {
-          "name": "Maverick Customs Flipper Universal Pen Ringed Titanium w/ Brass Flipper 115",
-          "url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-titanium-w-brass-flipper-115/",
-          "price": {
-            "amount": 175,
-            "currency": "USD"
-          },
-          "product": "Maverick Customs Flipper Universal Pen Ringed Titanium w/ Brass Flipper 115",
-          "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-titanium-w-brass-flipper-115/",
           "maker": "maverick-customs"
         },
         {
@@ -25432,7 +25421,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T20:33:20.607Z",
+      "changed_at": "2026-12-31T20:48:18.345Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26476,6 +26465,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-american-edge-20036-20261231T204801",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "maverick-customs",
+      "watch_id": "american-edge",
+      "product_name": "Maverick Customs Flipper Universal Pen Ringed Titanium w/ Brass Flipper 115",
+      "product_url": "https://www.americanedgeknives.com/maverick-customs-flipper-universal-pen-ringed-titanium-w-brass-flipper-115/",
+      "detected_at": "2026-12-31T20:48:01.669Z",
+      "price": {
+        "amount": 175,
+        "currency": "USD"
+      },
+      "source_url": "https://www.americanedgeknives.com/merch/pens/",
+      "product": "Maverick Customs Flipper Universal Pen Ringed Titanium w/ Brass Flipper 115"
+    },
     {
       "id": "soldout-karas-pen-co-69141894889572-20261231T201529",
       "type": "sold_out",
