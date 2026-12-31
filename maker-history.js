@@ -2,8 +2,8 @@
  *
  * Any maker page with <section data-maker-history="<slug>"> loads /data/history/<slug>.json
  * ({ name, pens: [{ id, title, date, date_approx, price, line, img, thumb, photoCredit?, photoCreditUrl? }] }) after the page has loaded,
- * so the first paint is not affected. SPP instead loads /collection/spp-catalog.json.
- * SPP entries remain visible without photos, using a "No photo" placeholder. photoCredit names a third-party photo source (review blog, YouTube,
+ * so the first paint is not affected. SPP and Q3D instead load /collection/<slug>-catalog.json.
+ * Catalog entries remain visible without photos, using a "No photo" placeholder. photoCredit names a third-party photo source (review blog, YouTube,
  * Reddit); maker photos have none and are covered by the footer line. tools/build-maker-pages.mjs adds that section whenever the file exists.
  */
 (function () {
@@ -32,10 +32,13 @@
   // SPP has items without photos; collection/ uses the same "No photo" wording.
   var NO_PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><text x="150" y="100" fill="#8a8178" font-family="sans-serif" font-size="24" text-anchor="middle" dominant-baseline="middle">No photo</text></svg>');
 
-  // SPP reads the shared past catalog directly; collection/spp-catalog.json stays the source of truth.
-  function fromSppCatalog(cat) {
+  // These makers read the shared past catalogs directly; collection/<slug>-catalog.json stays the source of truth.
+  var CATALOG_NAMES = { 'spp': 'SPP (formerly Urban Survival Gear)', 'q3d': 'Q3D' };
+  function hasCatalog(slug) { return Object.prototype.hasOwnProperty.call(CATALOG_NAMES, slug); }
+
+  function fromCatalog(cat, slug) {
     return {
-      name: 'SPP (formerly Urban Survival Gear)',
+      name: CATALOG_NAMES[slug],
       pens: ((cat && cat.items) || []).map(function (it) {
         var img = it.image || NO_PHOTO;
         var era = it.brand === 'Urban Survival Gear' ? 0 : 1;
@@ -44,7 +47,7 @@
           id: it.id, title: it.title, model: it.model || '', material: it.material || '',
           date: it.published || '', date_approx: false,
           price: hasPrice ? (it.currency === 'USD' ? '$' : (it.currency ? it.currency + ' ' : '')) + it.price : '',
-          line: SPP_ERAS[era], era: era, img: img, thumb: img
+          line: slug === 'spp' ? SPP_ERAS[era] : '', era: slug === 'spp' ? era : 0, img: img, thumb: img
         };
       }).sort(function (a, b) { return a.era - b.era; })
     };
@@ -53,10 +56,10 @@
   function init(section) {
     var slug = section.getAttribute('data-maker-history');
     if (!slug || !/^[a-z0-9-]+$/.test(slug)) return;
-    fetch(slug === 'spp' ? '/collection/spp-catalog.json' : '/data/history/' + slug + '.json', { credentials: 'same-origin' })
+    fetch(hasCatalog(slug) ? '/collection/' + slug + '-catalog.json' : '/data/history/' + slug + '.json', { credentials: 'same-origin' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
-        if (slug === 'spp') data = fromSppCatalog(data);
+        if (hasCatalog(slug)) data = fromCatalog(data, slug);
         var pens = (Array.isArray(data) ? data : (data && data.pens) || []).filter(function (p) {
           return p && p.id && p.title && p.img;
         });
@@ -115,7 +118,7 @@
           '<figcaption class="mh-caption">' +
             '<span class="mh-title" data-mh-title></span>' +
             '<span class="mh-meta"><span data-mh-date></span><span class="mh-dot" aria-hidden="true">&middot;</span><span class="mh-price" data-mh-price></span>' +
-            (slug === 'spp' ? '<span class="mh-material" data-mh-material></span>' : '') +'<span class="mh-line" data-mh-linetag></span></span>' +
+            (hasCatalog(slug) ? '<span class="mh-material" data-mh-material></span>' : '') +'<span class="mh-line" data-mh-linetag></span></span>' +
             '<span class="mh-pos" data-mh-pos aria-live="polite"></span>' +
             '<span class="mh-credit" data-mh-credit hidden></span>' +
           '</figcaption>' +
@@ -139,7 +142,7 @@
         return true;
       });
       view.sort(function (a, b) {
-        if (slug === 'spp') {
+        if (hasCatalog(slug)) {
           // Keep eras together; undated pens go to the end of their era.
           var dir = state.sort === 'newest' ? -1 : 1;
           if (a.era !== b.era) return dir * (a.era - b.era);
@@ -165,7 +168,7 @@
         return '<button type="button" class="mh-card" data-mh-i="' + i + '">' +
           '<img src="' + esc(p.thumb || p.img) + '" alt="" loading="lazy" decoding="async">' +
           '<span class="mh-card-title">' + esc(p.title) + '</span>' +
-          '<span class="mh-card-meta">' + (slug === 'spp'
+          '<span class="mh-card-meta">' + (hasCatalog(slug)
             ? esc([fmtDate(p), p.price, p.material].filter(Boolean).join(' \u00b7 '))
             : esc(fmtDate(p)) + (p.price ? ' &middot; ' + esc(p.price) : '')) + '</span>' +
           (p.photoCredit ? '<span class="mh-card-credit">' + creditHtml(p, false) + '</span>' : '') + '</button>';
@@ -192,7 +195,7 @@
       else dateEl.removeAttribute('title');
       dateEl.classList.toggle('mh-approx', !!p.date_approx);
       $('[data-mh-price]').textContent = p.price || '';
-      if (slug === 'spp') {
+      if (hasCatalog(slug)) {
         $('[data-mh-material]').textContent = p.material ? ((p.date || p.price ? '\u00b7 ' : '') + p.material) : '';
         $('.mh-dot').style.display = p.date && p.price ? '' : 'none';
       }
@@ -251,7 +254,7 @@
       var sortBtn = $('[data-mh-sort]');
       sortBtn.textContent = state.sort === 'newest' ? 'Newest first' : 'Oldest first';
       var idx = 0;
-      if (slug === 'spp') {
+      if (hasCatalog(slug)) {
         idx = Math.max(0, view.findIndex(function (p) { return p.img && p.img !== NO_PHOTO; }));
       }
       if (keepId) {
@@ -288,7 +291,7 @@
         var yearIdx = -1;
         for (var i = 0; i < view.length; i++) {
           if (yearOf(view[i]) !== yr) continue;
-          if (slug !== 'spp' || (view[i].img && view[i].img !== NO_PHOTO)) { yearIdx = i; break; }
+          if (!hasCatalog(slug) || (view[i].img && view[i].img !== NO_PHOTO)) { yearIdx = i; break; }
           if (yearIdx < 0) yearIdx = i;
         }
         if (yearIdx >= 0) show(yearIdx);
