@@ -26,8 +26,8 @@ for (const it of cat.items) {
   if (it.price !== null) assert.equal(it.currency, 'USD', `${it.id}: price without USD`);
   if (it.published) assert.match(it.published, /^\d{4}-\d{2}-\d{2}$/, `${it.id}: bad date`);
   assert.ok(['SPP', 'Urban Survival Gear'].includes(it.brand), `${it.id}: bad brand ${it.brand}`);
-  assert.ok(/^https:\/\/web\.archive\.org\/web\/\d{14}\//.test(it.source_url), `${it.id}: source is not an archived snapshot`);
-  if (it.image) assert.ok(/^https:\/\/web\.archive\.org\/web\/\d{14}id_\//.test(it.image) || (it.id.startsWith('ks-') && /^https:\/\/i\.kickstarter\.com\/assets\//.test(it.image)) || (['copy-of-titanium-smooth-bolt-action-pen-2-1--v2-1', 'copy-of-copper-smooth-bolt-action-pen-2-1--v2-1'].includes(it.id) && /^https:\/\/cdn\.shopify\.com\/s\/files\/1\/2189\/4191\/products\//.test(it.image)), `${it.id}: image is not an archived copy or an allowed maker product image`);
+  assert.ok(/^https:\/\/web\.archive\.org\/web\/\d{14}\//.test(it.source_url) || (it.source === 'Instagram (@verrett_engineering)' && /^https:\/\/www\.instagram\.com\/(?:p|reel)\/[A-Za-z0-9_-]+\/$/.test(it.source_url)), `${it.id}: source is not an archived snapshot`);
+  if (it.image) assert.ok(/^https:\/\/web\.archive\.org\/web\/\d{14}id_\//.test(it.image) || (it.id.startsWith('ks-') && /^https:\/\/i\.kickstarter\.com\/assets\//.test(it.image)) || (['copy-of-titanium-smooth-bolt-action-pen-2-1--v2-1', 'copy-of-copper-smooth-bolt-action-pen-2-1--v2-1'].includes(it.id) && /^https:\/\/cdn\.shopify\.com\/s\/files\/1\/2189\/4191\/products\//.test(it.image)) || (/^\/collection\/img\/spp\/[a-z0-9-]+\.jpg$/.test(it.image) && fs.existsSync(path.join(root, it.image.slice(1)))), `${it.id}: image is not an archived copy or an allowed maker product image`);
   assert.ok(Array.isArray(it.traits), `${it.id}: traits not array`);
 }
 const brands = new Set(cat.items.map((i) => i.brand));

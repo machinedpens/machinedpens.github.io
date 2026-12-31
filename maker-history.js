@@ -28,7 +28,7 @@
 
   function yearOf(p) { return String(p.date || '').slice(0, 4); }
 
-  var SPP_ERAS = ['Urban Survival Gear 2015–2018', 'SPP 2022–2023'];
+  var SPP_ERAS = ['Urban Survival Gear 2015–2021', 'SPP 2022–2023'];
   // SPP has items without photos; collection/ uses the same "No photo" wording.
   var NO_PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><text x="150" y="100" fill="#8a8178" font-family="sans-serif" font-size="24" text-anchor="middle" dominant-baseline="middle">No photo</text></svg>');
 
