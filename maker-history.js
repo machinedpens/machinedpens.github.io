@@ -251,6 +251,9 @@
       var sortBtn = $('[data-mh-sort]');
       sortBtn.textContent = state.sort === 'newest' ? 'Newest first' : 'Oldest first';
       var idx = 0;
+      if (slug === 'spp') {
+        idx = Math.max(0, view.findIndex(function (p) { return p.img && p.img !== NO_PHOTO; }));
+      }
       if (keepId) {
         for (var i = 0; i < view.length; i++) if (view[i].id === keepId) { idx = i; break; }
       }
@@ -282,7 +285,13 @@
       if (t.hasAttribute('data-mh-sort')) { var id = currentId(); state.sort = state.sort === 'newest' ? 'oldest' : 'newest'; refresh(id); return; }
       if (t.hasAttribute('data-mh-year')) {
         var yr = t.getAttribute('data-mh-year');
-        for (var i = 0; i < view.length; i++) if (yearOf(view[i]) === yr) { show(i); break; }
+        var yearIdx = -1;
+        for (var i = 0; i < view.length; i++) {
+          if (yearOf(view[i]) !== yr) continue;
+          if (slug !== 'spp' || (view[i].img && view[i].img !== NO_PHOTO)) { yearIdx = i; break; }
+          if (yearIdx < 0) yearIdx = i;
+        }
+        if (yearIdx >= 0) show(yearIdx);
         return;
       }
       if (t.hasAttribute('data-mh-viewall')) {
