@@ -67,6 +67,6 @@ test('real Dec 30 Autmog data renders three restocks with their sell-outs merged
   const cards = sw.groupSerialized(g.landed);
   assert.equal(cards.length, restocks.length);
   for (const c of cards) {
-    assert.match(sw.cardRowHtml(c), /Restocked .*?<time[^>]*>\d{1,2}:\d{2} [AP]M<\/time> · sold out in \d+m/);
+    assert.match(sw.cardRowHtml(c), /Restocked .*?<time[^>]*>(?:[A-Z][a-z]{2} \d{1,2}, )?\d{1,2}:\d{2} [AP]M<\/time> · sold out in \d+m/);
   }
 });
