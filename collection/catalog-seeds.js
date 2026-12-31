@@ -6,7 +6,8 @@
   // (items with id, title, model, variant, material, mechanism, size, price,
   // currency, available, published, url, image, traits), plus optional brand/source.
   var CATALOGS = [
-    { url: '/collection/spp-catalog.json', maker: 'SPP', slug: 'spp', watchId: 'spp' }
+    { url: '/collection/spp-catalog.json', maker: 'SPP', slug: 'spp', watchId: 'spp' },
+    { url: '/collection/q3d-catalog.json', maker: 'Q3D', slug: 'q3d', watchId: 'q3d' }
   ];
 
   var promises = {};

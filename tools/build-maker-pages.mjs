@@ -833,11 +833,11 @@ ${about}
 }
 
 // Model History timeline: included on a maker page only when data/history/<slug>.json exists
-// (SPP uses collection/spp-catalog.json).
+// (SPP and Q3D use collection/<slug>-catalog.json).
 // The section starts hidden; maker-history.js fills it after fetching that file.
-const HISTORY_ASSET_V = "20261231spp3";
+const HISTORY_ASSET_V = "20261231q3d";
 function hasModelHistory(m) {
-  if (m.slug === "spp") return existsSync(join(ROOT, "collection", "spp-catalog.json"));
+  if (m.slug === "spp" || m.slug === "q3d") return existsSync(join(ROOT, "collection", m.slug + "-catalog.json"));
   return existsSync(join(ROOT, "data", "history", `${m.slug}.json`));
 }
 function historySection(m) {
