@@ -3097,7 +3097,7 @@
           },
           "product": "Green Apple Vertex Fountain Pen Day Special Release",
           "product_url": "https://karaskustoms.com/products/green-apple-vertex-fountain-pen-day-special-release",
-          "qty": 12,
+          "qty": 11,
           "qty_variants": 1
         },
         {
@@ -6162,7 +6162,7 @@
           },
           "product": "Alpha Executive Pens",
           "product_url": "https://darksucks.com/products/alpha-pen-ti",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -7725,7 +7725,7 @@
           },
           "product": "Mini Bolt Action Pen",
           "product_url": "https://bigidesign.com/products/mini-bolt-action-pen",
-          "qty": 149,
+          "qty": 148,
           "qty_variants": 3,
           "variants_in_stock": 3,
           "variants_total": 6
@@ -15035,7 +15035,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T19:06:56.386Z",
+      "changed_at": "2026-12-31T19:18:05.030Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15922,7 +15922,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T19:06:56.386Z",
+      "changed_at": "2026-12-31T19:18:05.030Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16677,7 +16677,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T19:06:56.386Z",
+      "changed_at": "2026-12-31T19:18:05.030Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17627,7 +17627,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T19:06:56.386Z",
+      "changed_at": "2026-12-31T19:18:05.030Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20611,7 +20611,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T19:06:56.386Z",
+      "changed_at": "2026-12-31T19:18:05.030Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23206,7 +23206,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T19:06:56.386Z",
+      "changed_at": "2026-12-31T19:18:05.030Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24422,7 +24422,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T19:06:56.386Z",
+      "changed_at": "2026-12-31T19:18:05.030Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25410,7 +25410,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T19:06:56.386Z",
+      "changed_at": "2026-12-31T19:18:05.030Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -35199,40 +35199,6 @@
       "product": "BilletSPIN Fusion - Energel Ringed Tumbled Titanium",
       "in_stock_since": "2026-12-17T17:00:56.468Z",
       "sold_out_in_ms": 9868763
-    },
-    {
-      "id": "soldout-billetspin-fusion-6a8da74a0a85fb63b4129347-20261217T191003",
-      "type": "sold_out",
-      "maker_slug": "billetspin",
-      "watch_id": "billetspin-fusion",
-      "product_name": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
-      "product_url": "https://www.billetspin.com/fusion-pen/p/energel-thunderstorm-stepped-nose",
-      "detected_at": "2026-12-17T19:10:03.669Z",
-      "price": {
-        "amount": 180,
-        "currency": "USD"
-      },
-      "source_url": "https://www.billetspin.com/fusion",
-      "product": "BilletSPIN Fusion - Energel Thunderstorm Titanium - Stepped Nose",
-      "in_stock_since": "2026-12-15T18:00:32.209Z",
-      "sold_out_in_ms": 176971460
-    },
-    {
-      "id": "soldout-billetspin-fusion-6b217d8f9ec3e4700e6fb4c9-20261217T191003",
-      "type": "sold_out",
-      "maker_slug": "billetspin",
-      "watch_id": "billetspin-fusion",
-      "product_name": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
-      "product_url": "https://www.billetspin.com/fusion-pen/p/pilot-g2-thunderstorm-titanium-stepped-nose",
-      "detected_at": "2026-12-17T19:10:03.669Z",
-      "price": {
-        "amount": 180,
-        "currency": "USD"
-      },
-      "source_url": "https://www.billetspin.com/fusion",
-      "product": "BilletSPIN Fusion - Pilot G2 Thunderstorm Titanium - Stepped Nose",
-      "in_stock_since": "2026-12-15T18:00:32.209Z",
-      "sold_out_in_ms": 176971460
     }
   ]
 }
