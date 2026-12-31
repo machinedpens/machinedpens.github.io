@@ -832,10 +832,12 @@ ${about}
 `;
 }
 
-// Model History timeline: included on a maker page only when data/history/<slug>.json exists.
+// Model History timeline: included on a maker page only when data/history/<slug>.json exists
+// (SPP uses collection/spp-catalog.json).
 // The section starts hidden; maker-history.js fills it after fetching that file.
-const HISTORY_ASSET_V = "20261227a";
+const HISTORY_ASSET_V = "20261231spp2";
 function hasModelHistory(m) {
+  if (m.slug === "spp") return existsSync(join(ROOT, "collection", "spp-catalog.json"));
   return existsSync(join(ROOT, "data", "history", `${m.slug}.json`));
 }
 function historySection(m) {

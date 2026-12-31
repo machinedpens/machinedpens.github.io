@@ -2,7 +2,8 @@
  *
  * Any maker page with <section data-maker-history="<slug>"> loads /data/history/<slug>.json
  * ({ name, pens: [{ id, title, date, date_approx, price, line, img, thumb, photoCredit?, photoCreditUrl? }] }) after the page has loaded,
- * so the first paint is not affected. photoCredit names a third-party photo source (review blog, YouTube,
+ * so the first paint is not affected. SPP instead loads /collection/spp-catalog.json.
+ * SPP entries remain visible without photos, using a "No photo" placeholder. photoCredit names a third-party photo source (review blog, YouTube,
  * Reddit); maker photos have none and are covered by the footer line. tools/build-maker-pages.mjs adds that section whenever the file exists.
  */
 (function () {
@@ -27,12 +28,35 @@
 
   function yearOf(p) { return String(p.date || '').slice(0, 4); }
 
+  var SPP_ERAS = ['Urban Survival Gear 2015–2018', 'SPP 2022–2023'];
+  // SPP has items without photos; collection/ uses the same "No photo" wording.
+  var NO_PHOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><text x="150" y="100" fill="#8a8178" font-family="sans-serif" font-size="24" text-anchor="middle" dominant-baseline="middle">No photo</text></svg>');
+
+  // SPP reads the shared past catalog directly; collection/spp-catalog.json stays the source of truth.
+  function fromSppCatalog(cat) {
+    return {
+      name: 'SPP (formerly Urban Survival Gear)',
+      pens: ((cat && cat.items) || []).map(function (it) {
+        var img = it.image || NO_PHOTO;
+        var era = it.brand === 'Urban Survival Gear' ? 0 : 1;
+        var hasPrice = it.price != null && it.price !== '';
+        return {
+          id: it.id, title: it.title, model: it.model || '', material: it.material || '',
+          date: it.published || '', date_approx: false,
+          price: hasPrice ? (it.currency === 'USD' ? '$' : (it.currency ? it.currency + ' ' : '')) + it.price : '',
+          line: SPP_ERAS[era], era: era, img: img, thumb: img
+        };
+      }).sort(function (a, b) { return a.era - b.era; })
+    };
+  }
+
   function init(section) {
     var slug = section.getAttribute('data-maker-history');
     if (!slug || !/^[a-z0-9-]+$/.test(slug)) return;
-    fetch('/data/history/' + slug + '.json', { credentials: 'same-origin' })
+    fetch(slug === 'spp' ? '/collection/spp-catalog.json' : '/data/history/' + slug + '.json', { credentials: 'same-origin' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
+        if (slug === 'spp') data = fromSppCatalog(data);
         var pens = (Array.isArray(data) ? data : (data && data.pens) || []).filter(function (p) {
           return p && p.id && p.title && p.img;
         });
@@ -51,10 +75,11 @@
   }
 
   function render(section, all, makerName) {
+    var slug = section.getAttribute('data-maker-history');
     var state = { line: 'All', sort: 'oldest', index: 0, grid: false, gridBuilt: false, q: '' };
     // Search text per pen: title, line, date (ISO, year and written-out month) and price, lowercased.
     all.forEach(function (p) {
-      p._search = [p.title, p.line, p.date, yearOf(p), fmtDate(p).replace('~', ''), p.price, String(p.price || '').replace(/,/g, '')].join(' ').toLowerCase();
+      p._search = [p.title, p.line, p.material || '', p.model || '', p.date, yearOf(p), fmtDate(p).replace('~', ''), p.price, String(p.price || '').replace(/,/g, '')].join(' ').toLowerCase();
     });
     var lines = [];
     all.forEach(function (p) { if (p.line && lines.indexOf(p.line) < 0) lines.push(p.line); });
@@ -90,7 +115,7 @@
           '<figcaption class="mh-caption">' +
             '<span class="mh-title" data-mh-title></span>' +
             '<span class="mh-meta"><span data-mh-date></span><span class="mh-dot" aria-hidden="true">&middot;</span><span class="mh-price" data-mh-price></span>' +
-            '<span class="mh-line" data-mh-linetag></span></span>' +
+            (slug === 'spp' ? '<span class="mh-material" data-mh-material></span>' : '') +'<span class="mh-line" data-mh-linetag></span></span>' +
             '<span class="mh-pos" data-mh-pos aria-live="polite"></span>' +
             '<span class="mh-credit" data-mh-credit hidden></span>' +
           '</figcaption>' +
@@ -114,6 +139,12 @@
         return true;
       });
       view.sort(function (a, b) {
+        if (slug === 'spp') {
+          // Keep eras together; undated pens go to the end of their era.
+          var dir = state.sort === 'newest' ? -1 : 1;
+          if (a.era !== b.era) return dir * (a.era - b.era);
+          if (!a.date !== !b.date) return a.date ? -1 : 1;
+        }
         var c = String(a.date).localeCompare(String(b.date)) || String(a.title).localeCompare(String(b.title));
         return state.sort === 'newest' ? -c : c;
       });
@@ -134,7 +165,9 @@
         return '<button type="button" class="mh-card" data-mh-i="' + i + '">' +
           '<img src="' + esc(p.thumb || p.img) + '" alt="" loading="lazy" decoding="async">' +
           '<span class="mh-card-title">' + esc(p.title) + '</span>' +
-          '<span class="mh-card-meta">' + esc(fmtDate(p)) + (p.price ? ' &middot; ' + esc(p.price) : '') + '</span>' +
+          '<span class="mh-card-meta">' + (slug === 'spp'
+            ? esc([fmtDate(p), p.price, p.material].filter(Boolean).join(' \u00b7 '))
+            : esc(fmtDate(p)) + (p.price ? ' &middot; ' + esc(p.price) : '')) + '</span>' +
           (p.photoCredit ? '<span class="mh-card-credit">' + creditHtml(p, false) + '</span>' : '') + '</button>';
       }).join('');
       state.gridBuilt = true;
@@ -159,6 +192,10 @@
       else dateEl.removeAttribute('title');
       dateEl.classList.toggle('mh-approx', !!p.date_approx);
       $('[data-mh-price]').textContent = p.price || '';
+      if (slug === 'spp') {
+        $('[data-mh-material]').textContent = p.material ? ((p.date || p.price ? '\u00b7 ' : '') + p.material) : '';
+        $('.mh-dot').style.display = p.date && p.price ? '' : 'none';
+      }
       $('[data-mh-linetag]').textContent = p.line || '';
       $('[data-mh-pos]').textContent = (state.index + 1) + ' / ' + view.length;
       var creditEl = $('[data-mh-credit]');
@@ -214,6 +251,9 @@
       var sortBtn = $('[data-mh-sort]');
       sortBtn.textContent = state.sort === 'newest' ? 'Newest first' : 'Oldest first';
       var idx = 0;
+      if (slug === 'spp') {
+        idx = Math.max(0, view.findIndex(function (p) { return p.img && p.img !== NO_PHOTO; }));
+      }
       if (keepId) {
         for (var i = 0; i < view.length; i++) if (view[i].id === keepId) { idx = i; break; }
       }
@@ -245,7 +285,13 @@
       if (t.hasAttribute('data-mh-sort')) { var id = currentId(); state.sort = state.sort === 'newest' ? 'oldest' : 'newest'; refresh(id); return; }
       if (t.hasAttribute('data-mh-year')) {
         var yr = t.getAttribute('data-mh-year');
-        for (var i = 0; i < view.length; i++) if (yearOf(view[i]) === yr) { show(i); break; }
+        var yearIdx = -1;
+        for (var i = 0; i < view.length; i++) {
+          if (yearOf(view[i]) !== yr) continue;
+          if (slug !== 'spp' || (view[i].img && view[i].img !== NO_PHOTO)) { yearIdx = i; break; }
+          if (yearIdx < 0) yearIdx = i;
+        }
+        if (yearIdx >= 0) show(yearIdx);
         return;
       }
       if (t.hasAttribute('data-mh-viewall')) {
