@@ -1705,8 +1705,8 @@
         var price = priceText(lead.price);
 
         // Duration text
-        var durText = '';
-        if (typeof lead.sold_out_in_ms === 'number' && isFinite(lead.sold_out_in_ms) && lead.sold_out_in_ms >= 0) {
+        var durText = exactWindowHtml(lead);
+        if (!durText && typeof lead.sold_out_in_ms === 'number' && isFinite(lead.sold_out_in_ms) && lead.sold_out_in_ms >= 0) {
           durText = 'Sold out in ' + formatDuration(lead.sold_out_in_ms);
         }
 
@@ -1717,7 +1717,9 @@
         var metaParts = [];
         if (atHtml) metaParts.push(atHtml);
         if (durText) {
-          if (typeof lead.sold_out_in_ms === 'number' && isFinite(lead.sold_out_in_ms) && lead.sold_out_in_ms < 86400000) {
+          if (lead.exactWindow) {
+            metaParts.push(durText);
+          } else if (typeof lead.sold_out_in_ms === 'number' && isFinite(lead.sold_out_in_ms) && lead.sold_out_in_ms < 86400000) {
             metaParts.push('<span class="sw-sellfast">' + escapeHtml(durText) + '</span>');
           } else {
             metaParts.push(escapeHtml(durText));
@@ -1779,8 +1781,8 @@
             }
 
             var gPrice = priceText(g.price);
-            var gDurText = '';
-            if (typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
+            var gDurText = exactWindowHtml(g);
+            if (!gDurText && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
               gDurText = 'Sold out in ' + formatDuration(g.sold_out_in_ms);
             }
             var gTimeStr = timeAgo(new Date(Date.parse(g.detected_at)));
@@ -1788,7 +1790,9 @@
             var gMetaParts = [];
             if (gAtHtml) gMetaParts.push(gAtHtml);
             if (gDurText) {
-              if (typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms < 86400000) {
+              if (g.exactWindow) {
+                gMetaParts.push(gDurText);
+              } else if (typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms < 86400000) {
                 gMetaParts.push('<span class="sw-sellfast">' + escapeHtml(gDurText) + '</span>');
               } else {
                 gMetaParts.push(escapeHtml(gDurText));
@@ -1889,6 +1893,54 @@
       }
     }
     return '$' + (p.amount % 1 ? p.amount.toFixed(2) : String(p.amount));
+  }
+
+  function exactWindow(e) {
+    if (!e || e.exact !== true || !e.exact_window) return null;
+    var start = Date.parse(e.exact_window.in_stock_since);
+    var end = Date.parse(e.exact_window.sold_out_at);
+    if (!isFinite(start) || !isFinite(end) || end < start) return null;
+    return { start: start, end: end };
+  }
+
+  function combineExactWindows(windows) {
+    if (!windows.length || windows.some(function (w) { return !w; })) return null;
+    return {
+      start: Math.min.apply(null, windows.map(function (w) { return w.start; })),
+      end: Math.max.apply(null, windows.map(function (w) { return w.end; }))
+    };
+  }
+
+  function exactWindowHtml(g) {
+    var w = g && g.exactWindow;
+    if (!w) return '';
+    var start = new Date(w.start), end = new Date(w.end);
+    function clock(d) {
+      return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }).replace(/[\u202f\u00a0]/g, ' ');
+    }
+    function day(d) {
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ';
+    }
+    var a = clock(start), b = clock(end);
+    if (start.toDateString() !== end.toDateString()) {
+      a = day(start) + a;
+      b = day(end) + b;
+    } else {
+      var pa = a.slice(-2), pb = b.slice(-2);
+      if ((pa === 'AM' || pa === 'PM') && pa === pb) a = a.slice(0, -3);
+      if (start.toDateString() !== new Date().toDateString()) a = day(start) + a;
+    }
+    var total = Math.round((w.end - w.start) / 1000);
+    var days = Math.floor(total / 86400);
+    var hours = Math.floor((total % 86400) / 3600);
+    var mins = Math.floor((total % 3600) / 60);
+    var secs = total % 60;
+    var parts = [];
+    if (days) parts.push(days + 'd');
+    if (hours) parts.push(hours + 'h');
+    if (mins) parts.push(mins + 'm');
+    if (secs || !parts.length) parts.push(secs + 's');
+    return escapeHtml('In stock ' + a + ' \u2013 ' + b + ' \u00b7 ' + parts.join(' '));
   }
 
   function formatDuration(ms) {
@@ -2423,6 +2475,7 @@
         goneCount: goneCount,
         pairedSoldOut: everySoldAfter && sorted.every(function (m) { return m.pairedSoldOut; }),
         sold_after_ms: everySoldAfter && sorted.every(function (m) { return m.pairedSoldOut; }) ? first.sold_after_ms : undefined,
+        exactWindow: sorted.some(function (m) { return m.exactWindow; }) ? combineExactWindows(sorted.map(function (m) { return m.exactWindow; })) : null,
         sold_out_in_ms: minSoldOutMs,
         listed_at: null,
         partialSold: 0
@@ -2576,7 +2629,9 @@
         soldAfter: allSold,
         sold_at: lastSold ? lastSold.detected_at : null,
         sold_after_ms: minDuration,
-        pairedSoldOut: !!lastSold
+        pairedSoldOut: !!lastSold,
+        exactWindow: allSold && list.some(function (e) { return !!exactWindow(e.paired_sold_out); })
+          ? combineExactWindows(list.map(function (e) { return exactWindow(e.paired_sold_out); })) : null
       });
     });
 
@@ -2801,6 +2856,7 @@
           min_price: minPriceOf(soldEvents)
         };
         g.kind = 'sold';
+        if (exactWindow(latest)) g.exactWindow = exactWindow(latest);
         sold.push(g);
         if (landedEntry) {
           landedEntry.soldAfter = true;
@@ -3019,6 +3075,7 @@
   }
 
   function pairedRestockTimeHtml(g) {
+    if (g.exactWindow) return exactWindowHtml(g);
     var date = new Date(Date.parse(g.detected_at));
     var opts = { hour: 'numeric', minute: '2-digit' };
     var today = new Date();
@@ -3101,7 +3158,9 @@
       }
     }
 
-    if (g.kind === 'sold' && !g.fast && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
+    if (g.kind === 'sold' && g.exactWindow) {
+      parts.push(exactWindowHtml(g));
+    } else if (g.kind === 'sold' && !g.fast && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
       if (g.sold_out_in_ms < 86400000) {
         parts.push('<span class="sw-sellfast">Sold out in ' + formatDuration(g.sold_out_in_ms) + '</span>');
       } else {
@@ -3194,7 +3253,9 @@
         meta.push('<span title="Listed ' + escapeHtml(listedDate.toLocaleString()) + '">Listed ' + escapeHtml(display) + ' \u00b7 gone by next check</span>');
       }
     }
-    if (g.kind === 'sold' && !g.fast && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
+    if (g.kind === 'sold' && g.exactWindow) {
+      meta.push(exactWindowHtml(g));
+    } else if (g.kind === 'sold' && !g.fast && typeof g.sold_out_in_ms === 'number' && isFinite(g.sold_out_in_ms) && g.sold_out_in_ms >= 0) {
       var dur = 'Sold out in ' + formatDuration(g.sold_out_in_ms);
       meta.push(g.sold_out_in_ms < 86400000 ? '<span class="sw-sellfast">' + dur + '</span>' : dur);
     }

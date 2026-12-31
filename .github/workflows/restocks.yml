@@ -51,6 +51,13 @@ jobs:
           WEB_BOT_AUTH_PRIVATE_KEY: ${{ secrets.WEB_BOT_AUTH_PRIVATE_KEY }}
         run: node tools/check-restocks.mjs
 
+      - name: Add exact stock times
+        continue-on-error: true
+        env:
+          PUSH_NOTIFY_URL: ${{ secrets.PUSH_NOTIFY_URL }}
+          PUSH_NOTIFY_SECRET: ${{ secrets.PUSH_NOTIFY_SECRET }}
+        run: node tools/sync-exact-times.mjs
+
       - name: Rebuild maker pages
         run: node tools/build-maker-pages.mjs
 
@@ -97,6 +104,7 @@ jobs:
             echo "main moved since this run started (attempt $attempt); discarding this run's results and rerunning on latest main."
             git reset -q --hard origin/main
             node tools/check-restocks.mjs
+            node tools/sync-exact-times.mjs || echo "Exact stock times unavailable (ignored)."
             node tools/build-maker-pages.mjs
             node tools/notify-discord.mjs
             node tools/notify-push.mjs || echo "Push alerts failed (ignored)."

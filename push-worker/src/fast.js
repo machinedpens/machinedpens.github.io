@@ -1105,6 +1105,30 @@ export async function fastTick(env, now, deps = {}) {
           }
         }
       }
+      if (availChanged) {
+        const at = new Date(nowSec * 1000).toISOString();
+        const before = new Set(prevAvail.map(String));
+        let windows = Array.isArray(state.windows) ? state.windows.filter(w => w && typeof w === "object") : [];
+        for (const vid of before) {
+          if (currentAvail.has(vid)) continue;
+          windows = windows.filter(w => {
+            if (String(w.variant) !== vid || w.sold_out_at != null) return true;
+            // Transitions observed after a gap or pause have uncertain times.
+            if (isBaseline) return false;
+            w.sold_out_at = at;
+            return true;
+          });
+        }
+        if (!isBaseline) {
+          for (const vid of returning) {
+            windows.push({ variant: vid, in_stock_since: at, sold_out_at: null });
+          }
+        }
+        const retentionCutoff = nowSec * 1000 - 14 * 86400000;
+        windows = windows.filter(w => w.sold_out_at == null || Date.parse(w.sold_out_at) >= retentionCutoff);
+        state.windows = windows.slice(-300);
+      }
+
       const prevPending = state.pending && Array.isArray(state.pending.variants) && state.pending.variants.length > 0 ? state.pending : null;
       state.avail = nowAvail;
       state.lastOk = nowSec;
