@@ -2355,6 +2355,16 @@
         return;
       }
       var key = g.kind + '|' + (g.watch_id || '') + '|' + modelKey(makersOf(g) || g.watch_id, g.title);
+      // Keep repeated restocks of the same product as separate cards.
+      if (g.feedEvent) {
+        var baseKey = key;
+        var suffix = 0;
+        while (Object.prototype.hasOwnProperty.call(bucketMembers, key) &&
+               bucketMembers[key].some(function (m) { return (m.url || m.title) === (g.url || g.title); })) {
+          suffix++;
+          key = baseKey + '|repeat' + suffix;
+        }
+      }
       if (!Object.prototype.hasOwnProperty.call(bucketIndex, key)) {
         bucketIndex[key] = output.length;
         bucketMembers[key] = [g];
@@ -2411,6 +2421,8 @@
         fast: everyFast,
         soldAfter: everySoldAfter,
         goneCount: goneCount,
+        pairedSoldOut: everySoldAfter && sorted.every(function (m) { return m.pairedSoldOut; }),
+        sold_after_ms: everySoldAfter && sorted.every(function (m) { return m.pairedSoldOut; }) ? first.sold_after_ms : undefined,
         sold_out_in_ms: minSoldOutMs,
         listed_at: null,
         partialSold: 0
@@ -2419,7 +2431,186 @@
     return output;
   }
 
-  function computeRecentGroups(d, nowMs) {
+  // Display only: pair each sell-out with the restock/new event that started that stock period.
+  function feedVariantKey(e) {
+    var variant = e.variant_id != null ? String(e.variant_id) : null;
+    if (variant == null) {
+      var id = String(e.id || '');
+      var prefix = (e.type === 'sold_out' ? 'soldout' : e.type) + '-' + (e.watch_id || '') + '-';
+      if (id.indexOf(prefix) === 0) {
+        var m = /^(.+)-\d{8}T\d{6}$/.exec(id.slice(prefix.length));
+        if (m) variant = m[1];
+      }
+    }
+    if (variant != null) return JSON.stringify([e.watch_id || '', 'variant', variant]);
+    return JSON.stringify([e.watch_id || '', 'product', e.product_url || '', e.product_name || e.product || '']);
+  }
+
+  function pairRestockEvents(input) {
+    var events = Array.isArray(input) ? input : [];
+    var buckets = new Map();
+    var soldForLand = new Map();
+    var merged = new Set();
+    events.forEach(function (e, i) {
+      if (!e || (e.type !== 'new' && e.type !== 'restock' && e.type !== 'sold_out')) return;
+      if (isNaN(Date.parse(e.detected_at))) return;
+      var key = feedVariantKey(e);
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push({ e: e, i: i });
+    });
+    buckets.forEach(function (list) {
+      list.sort(function (a, b) {
+        var diff = Date.parse(a.e.detected_at) - Date.parse(b.e.detected_at);
+        if (diff) return diff;
+        if ((a.e.type === 'sold_out') !== (b.e.type === 'sold_out')) return a.e.type === 'sold_out' ? 1 : -1;
+        // The data file lists newest events first.
+        return b.i - a.i;
+      });
+      var used = new Set();
+      // Exact in_stock_since matches take priority.
+      list.forEach(function (item, idx) {
+        var s = item.e;
+        if (s.type !== 'sold_out' || !s.in_stock_since) return;
+        var since = Date.parse(s.in_stock_since);
+        if (isNaN(since)) return;
+        for (var j = idx - 1; j >= 0; j--) {
+          var r = list[j];
+          if (r.e.type === 'sold_out' || used.has(r.i)) continue;
+          if (Date.parse(r.e.detected_at) === since || (r.e.in_stock_since && Date.parse(r.e.in_stock_since) === since)) {
+            used.add(r.i);
+            soldForLand.set(r.i, s);
+            merged.add(item.i);
+            break;
+          }
+        }
+      });
+      // Some "new" events are detected after their in_stock_since time.
+      list.forEach(function (item, idx) {
+        var s = item.e;
+        if (s.type !== 'sold_out' || merged.has(item.i)) return;
+        for (var j = idx - 1; j >= 0; j--) {
+          var r = list[j];
+          if (r.e.type === 'sold_out') break;
+          if (!used.has(r.i)) {
+            used.add(r.i);
+            soldForLand.set(r.i, s);
+            merged.add(item.i);
+          }
+          break;
+        }
+      });
+    });
+    var out = [];
+    events.forEach(function (e, i) {
+      if (merged.has(i)) return;
+      if (soldForLand.has(i)) {
+        var copy = Object.assign({}, e, { paired_sold_out: soldForLand.get(i) });
+        out.push(copy);
+      } else {
+        out.push(e);
+      }
+    });
+    return out;
+  }
+
+  function buildPairedFeed(d, events, legacySold) {
+    var paired = pairRestockEvents(events);
+    var buckets = new Map();
+    var mergedSold = new Set();
+    var remainingSold = new Set();
+    paired.forEach(function (e) {
+      if (e.paired_sold_out) mergedSold.add(e.paired_sold_out);
+      if (e.type === 'sold_out') remainingSold.add(e);
+      if (e.type !== 'new' && e.type !== 'restock') return;
+      if (!(e.product_url || e.product_name)) return;
+      // Keep variants that landed together in one card; separate repeated restocks.
+      var key = JSON.stringify([e.watch_id || '', e.product_url || e.product_name, e.type, Date.parse(e.detected_at)]);
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(e);
+    });
+
+    var landed = [];
+    buckets.forEach(function (list) {
+      var first = list[0];
+      var names = {};
+      var options = 0;
+      var minPrice = null;
+      var soldCount = 0;
+      var lastSold = null;
+      var minDuration = null;
+      list.forEach(function (e) {
+        var name = e.product_name || '';
+        if (!Object.prototype.hasOwnProperty.call(names, name)) { names[name] = true; options++; }
+        var amt = e.price && e.price.amount;
+        if (typeof amt === 'number' && amt > 0 && (minPrice === null || amt < minPrice)) minPrice = amt;
+        var s = e.paired_sold_out;
+        if (s) {
+          soldCount++;
+          if (!lastSold || Date.parse(s.detected_at) > Date.parse(lastSold.detected_at)) lastSold = s;
+          var duration = typeof s.sold_out_in_ms === 'number' && isFinite(s.sold_out_in_ms) && s.sold_out_in_ms >= 0
+            ? s.sold_out_in_ms : Math.max(0, Date.parse(s.detected_at) - Date.parse(e.detected_at));
+          if (minDuration === null || duration < minDuration) minDuration = duration;
+        }
+      });
+      var allSold = soldCount === list.length;
+      landed.push({
+        feedEvent: true,
+        title: productTitle(first),
+        trpcOption: isTrpcWatch(first) ? trpcVariantName(first) : undefined,
+        url: first.product_url,
+        maker_slug: first.maker_slug,
+        maker: first.maker || null,
+        watch_id: first.watch_id,
+        price: first.price,
+        detected_at: first.detected_at,
+        options: options,
+        wasNew: first.type === 'new',
+        partial: false,
+        fast: first.fast === true,
+        listed_at: first.listed_at || null,
+        source_url: first.source_url || null,
+        sold_out_in_ms: minDuration,
+        min_price: minPrice,
+        kind: first.type === 'new' ? 'new' : 'back',
+        partialSold: allSold ? 0 : soldCount,
+        soldAfter: allSold,
+        sold_at: lastSold ? lastSold.detected_at : null,
+        sold_after_ms: minDuration,
+        pairedSoldOut: !!lastSold
+      });
+    });
+
+    function productOf(e) { return e.product_url || e.url || e.product_name; }
+    function hasUnpaired(g) {
+      var found = false;
+      remainingSold.forEach(function (e) {
+        if ((e.product_url || e.product_name) === (g.url || productOf(e)) &&
+            (!g.watch_id || e.watch_id === g.watch_id) &&
+            Date.parse(e.detected_at) === Date.parse(g.detected_at)) found = true;
+      });
+      return found;
+    }
+    var sold = [];
+    legacySold.forEach(function (g) {
+      if (g.batch) {
+        // A batch represents several products; retain it only if it contains an unpaired sell-out.
+        var keepBatch = false;
+        remainingSold.forEach(function (e) {
+          if (e.fast && (e.watch_id || e.maker_slug) === (g.watch_id || g.maker_slug) &&
+              e.detected_at === g.detected_at && g.batchUrls.indexOf(e.product_url) !== -1) keepBatch = true;
+        });
+        if (keepBatch) sold.push(g);
+      } else if (hasUnpaired(g)) {
+        sold.push(g);
+      }
+    });
+
+    function newest(a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); }
+    landed.sort(newest);
+    return { landed: landed, sold: sold };
+  }
+
+  function computeRecentGroups(d, nowMs, pairedFeed) {
     if (!d || !d.restocks) return { landed: [], sold: [] };
     var cutoff = nowMs - RECENT_DAYS * 86400000;
 
@@ -2664,8 +2855,11 @@
     landed.sort(function (a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); });
     sold.sort(function (a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); });
 
+    if (pairedFeed) return buildPairedFeed(d, events, sold);
     return { landed: landed, sold: sold };
   }
+
+  function computeFeedGroups(d, nowMs) { return computeRecentGroups(d, nowMs, true); }
 
   function recentGroups() { return computeRecentGroups(data, Date.now()); }
 
@@ -2824,6 +3018,19 @@
     return g.watch_id || makersOf(g) || 'unknown';
   }
 
+  function pairedRestockTimeHtml(g) {
+    var date = new Date(Date.parse(g.detected_at));
+    var opts = { hour: 'numeric', minute: '2-digit' };
+    var today = new Date();
+    if (date.toDateString() !== today.toDateString()) {
+      opts.month = 'short';
+      opts.day = 'numeric';
+    }
+    return (g.kind === 'new' ? 'New ' : 'Restocked ') +
+      '<time datetime="' + escapeHtml(g.detected_at) + '" title="' + escapeHtml(date.toLocaleString()) + '">' +
+      escapeHtml(date.toLocaleString('en-US', opts)) + '</time> \u00b7 sold out in ' + formatDuration(g.sold_after_ms);
+  }
+
   function rowHtml(g, opts) {
     opts = opts || {};
     var preorder = false;
@@ -2905,6 +3112,10 @@
     if (qtyBadge) parts.push(qtyBadge);
     var timeStr = timeAgo(new Date(Date.parse(g.detected_at)));
     var timeHtml = '<time datetime="' + escapeHtml(g.detected_at) + '" title="' + escapeHtml(new Date(Date.parse(g.detected_at)).toLocaleString()) + '">' + escapeHtml(timeStr) + '</time>';
+    if (g.pairedSoldOut && g.soldAfter && (g.kind === 'new' || g.kind === 'back')) {
+      timeHtml = pairedRestockTimeHtml(g);
+      tag = tagHtml(g, preorder).replace('class="', 'class="sw-tag-dim ');
+    }
     parts.push(timeHtml);
     var meta = parts.join(' \u00b7 ');
     var rowClass = 'sw-row' + (g.kind === 'sold' ? ' is-sold' : '') + ((g.kind === 'new' || g.kind === 'back') && g.soldAfter ? ' is-gone' : '');
@@ -2989,7 +3200,12 @@
     }
     var qtyBadge = activityQtyHtml(g);
     if (qtyBadge) meta.push(qtyBadge);
-    meta.push('<time datetime="' + escapeHtml(g.detected_at) + '" title="' + escapeHtml(new Date(Date.parse(g.detected_at)).toLocaleString()) + '">' + escapeHtml(timeAgo(new Date(Date.parse(g.detected_at)))) + '</time>');
+    if (g.pairedSoldOut && gone) {
+      meta.unshift(pairedRestockTimeHtml(g));
+      tag = '';
+    } else {
+      meta.push('<time datetime="' + escapeHtml(g.detected_at) + '" title="' + escapeHtml(new Date(Date.parse(g.detected_at)).toLocaleString()) + '">' + escapeHtml(timeAgo(new Date(Date.parse(g.detected_at)))) + '</time>');
+    }
     var out = g.kind === 'sold' || gone;
     return PC.html({
       state: out ? 'out' : 'in',
@@ -3191,6 +3407,8 @@
   if (typeof module === 'object' && module && module.exports) {
     module.exports = {
       computeRecentGroups: computeRecentGroups,
+      pairRestockEvents: pairRestockEvents,
+      computeFeedGroups: computeFeedGroups,
       modelKey: modelKey,
       modelDisplayTitle: modelDisplayTitle,
       groupSerialized: groupSerialized,
@@ -3720,7 +3938,8 @@
     }
 
     // Merged feed
-    var feed = (feedFilter === 'sold' ? [] : landed).concat(feedFilter === 'new' ? [] : sold);
+    var soldLanded = landed.filter(function (g) { return g.pairedSoldOut && g.soldAfter; });
+    var feed = (feedFilter === 'sold' ? soldLanded : landed).concat(feedFilter === 'new' ? [] : sold);
     feed.sort(function (a, b) { return Date.parse(b.detected_at) - Date.parse(a.detected_at); });
     if (sinceOnly && sinceRes && sinceRes.total) feed = favFirst(feed);
     if (swFeed) {
@@ -3942,7 +4161,7 @@
     // Combine landed and sold for this maker, sort by detected_at desc
     var landedGoneUrls = {};
     groups.landed.forEach(function (g) {
-      if (g.soldAfter && g.url) landedGoneUrls[g.url] = true;
+      if (g.soldAfter && g.url && !g.feedEvent) landedGoneUrls[g.url] = true;
     });
     var soldFiltered = groups.sold.filter(function (g) {
       if (g.url && landedGoneUrls[g.url]) return false;
@@ -3970,11 +4189,11 @@
 
     // Decide mode
     if (swFeed && swStock && swNote) {
-      renderPageMode(groups);
+      renderPageMode(computeFeedGroups(data, Date.now()));
     } else if (toggle && isCompact) {
       renderHomepageMode(groups);
     } else if (makerRecent) {
-      renderMakerMode(groups);
+      renderMakerMode(computeFeedGroups(data, Date.now()));
     }
     // If none of the above, we still have data loaded for API (forMaker, etc.)
     if (!(swFeed && swStock && swNote) && document.getElementById('sw-headline')) {
