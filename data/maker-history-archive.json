@@ -18668,6 +18668,48 @@
     "amount": 275,
     "currency": "USD"
    }
+  },
+  {
+   "id": "restock-modern-fuel-47441534812451-20261231T020044",
+   "type": "restock",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "Fountain Pen – Copper",
+   "product": "Fountain Pen",
+   "product_url": "https://modernfuel.com/products/fountain-pen",
+   "detected_at": "2026-12-31T02:00:44.703Z",
+   "price": {
+    "amount": 119,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "restock-modern-fuel-50828390990115-20261231T020044",
+   "type": "restock",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "Modern Fuel Fountain Pen – Copper",
+   "product": "Modern Fuel Fountain Pen",
+   "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+   "detected_at": "2026-12-31T02:00:44.703Z",
+   "price": {
+    "amount": 119,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "restock-modern-fuel-54965889990947-20261231T020044",
+   "type": "restock",
+   "maker_slug": "modern-fuel",
+   "watch_id": "modern-fuel",
+   "product_name": "The Fountain Pen – Copper",
+   "product": "The Fountain Pen",
+   "product_url": "https://modernfuel.com/products/the-fountain-pen",
+   "detected_at": "2026-12-31T02:00:44.703Z",
+   "price": {
+    "amount": 119,
+    "currency": "USD"
+   }
   }
  ]
 }
