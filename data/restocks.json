@@ -15035,7 +15035,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T17:33:08.151Z",
+      "changed_at": "2026-12-31T17:47:59.874Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15922,7 +15922,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T17:33:08.151Z",
+      "changed_at": "2026-12-31T17:47:59.874Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16677,7 +16677,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T17:33:08.151Z",
+      "changed_at": "2026-12-31T17:47:59.874Z",
       "in_stock": 72,
       "total": 310,
       "items": [
@@ -17627,7 +17627,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T17:33:08.151Z",
+      "changed_at": "2026-12-31T17:47:59.874Z",
       "in_stock": 246,
       "total": 524,
       "items": [
@@ -20611,7 +20611,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T17:33:08.151Z",
+      "changed_at": "2026-12-31T17:47:59.874Z",
       "in_stock": 139,
       "total": 176,
       "items": [
@@ -23180,7 +23180,7 @@
           "product": "URBAN x Magnus Titanium ClickShift™ Pen - Matte Titanium w/ Blue Ti Chaos Seigaiha™",
           "product_url": "https://urbanedc.com/products/magnus-x-urban-titanium-clickshift-pen-matte-titanium-w-blue-ti-chaos-seigaiha",
           "maker": "magnus-pens",
-          "qty": 38,
+          "qty": 37,
           "qty_variants": 1
         },
         {
@@ -23206,7 +23206,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T17:33:08.151Z",
+      "changed_at": "2026-12-31T17:47:59.874Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24422,7 +24422,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T17:33:08.151Z",
+      "changed_at": "2026-12-31T17:47:59.874Z",
       "in_stock": 58,
       "total": 270,
       "items": [
@@ -25410,7 +25410,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T17:33:08.151Z",
+      "changed_at": "2026-12-31T17:47:59.874Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -35340,81 +35340,6 @@
       },
       "source_url": "https://www.dlttrading.com/pens",
       "product": "Tactile Turn Slim Bolt Action Short - Stonewashed Titanium"
-    },
-    {
-      "id": "new-everyday-karas-46915847454969-20261217T174533",
-      "type": "new",
-      "maker_slug": "everyday-karas",
-      "watch_id": "everyday-karas",
-      "product_name": "Blue Titanium basik.001 Limited Release",
-      "product_url": "https://everydaykaras.com/products/blue-titanium-basik-001",
-      "detected_at": "2026-12-17T17:45:33.107Z",
-      "price": {
-        "amount": 55,
-        "currency": "USD"
-      },
-      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
-      "product": "Blue Titanium basik.001 Limited Release"
-    },
-    {
-      "id": "new-everyday-karas-68229861703929-20261217T174533",
-      "type": "new",
-      "maker_slug": "everyday-karas",
-      "watch_id": "everyday-karas",
-      "product_name": "Blue Titanium COMPAKT.bxx1 Limited Release",
-      "product_url": "https://everydaykaras.com/products/blue-titanium-compakt-bxx1-limited-release",
-      "detected_at": "2026-12-17T17:45:33.107Z",
-      "price": {
-        "amount": 55,
-        "currency": "USD"
-      },
-      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
-      "product": "Blue Titanium COMPAKT.bxx1 Limited Release"
-    },
-    {
-      "id": "restock-karas-pen-co-67695651192932-20261217T174527",
-      "type": "restock",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Olive & Black Modal Pen Special Release – Mk II (Frag) - Olive / Pilot G2 Refill",
-      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-      "detected_at": "2026-12-17T17:45:27.990Z",
-      "price": {
-        "amount": 75,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Olive & Black Modal Pen Special Release"
-    },
-    {
-      "id": "restock-karas-pen-co-67695651094628-20261217T174527",
-      "type": "restock",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Olive & Black Modal Pen Special Release – Fluted - Olive / Pilot G2 Refill",
-      "product_url": "https://karaskustoms.com/products/black-olive-modal-pen-special-release",
-      "detected_at": "2026-12-17T17:45:27.990Z",
-      "price": {
-        "amount": 75,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Olive & Black Modal Pen Special Release"
-    },
-    {
-      "id": "new-focusworks-sideswipe-68857416220804-20261217T174526",
-      "type": "new",
-      "maker_slug": "focusworks",
-      "watch_id": "focusworks-sideswipe",
-      "product_name": "Sideswipe Tips – Titanium / Satin / Parker",
-      "product_url": "https://focusworksedc.com/products/energel-tips",
-      "detected_at": "2026-12-17T17:45:26.486Z",
-      "price": {
-        "amount": 40,
-        "currency": "USD"
-      },
-      "source_url": "https://focusworksedc.com/collections/sideswipe",
-      "product": "Sideswipe Tips"
     }
   ]
 }
