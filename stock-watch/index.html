@@ -2,6 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script id="access-key-link">
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        if (params.has("key")) {
+          var val = params.get("key") || "";
+          window.MPKeyLink = val.trim();
+          params.delete("key");
+          var remaining = params.toString();
+          var newUrl = location.pathname + (remaining ? "?" + remaining : "") + location.hash;
+          history.replaceState(history.state, "", newUrl);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="/behavior.js?v=20261216a"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Stock Watch · Machined Pens Maker Map</title>
@@ -387,7 +402,7 @@
   <script src="/stock-search.js?v=20261224g" defer></script>
   <script src="/restocks.js?v=20261227s" defer></script>
   <script src="/keyword-match.js?v=20261224h" defer></script>
-  <script src="/push-ui.js?v=20261224h" defer></script>
+  <script src="/push-ui.js?v=20261230k" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
   <script>
   /* Terminal animations: load terminal-play.js only while the Terminal theme is on. */
