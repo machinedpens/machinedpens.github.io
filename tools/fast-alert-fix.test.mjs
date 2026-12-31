@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FAST_REGISTRY, sendFastAlert } from "../push-worker/src/fast.js";
+import { FAST_REGISTRY, sendFastAlert, fastTick, etagMap } from "../push-worker/src/fast.js";
 import worker from "../push-worker/src/index.js";
 import { createKv, makeEnv, ADMIN } from "./test-harness.mjs";
 
@@ -171,4 +171,119 @@ test("POST /admin/keys/extend moves only expires for public src env, keeps versi
   const body2 = await res2.json();
   assert.ok(body2.expires >= now + 10 * 86400 && body2.expires <= now + 10 * 86400 + 5);
   assert.equal(JSON.parse(await kv.get("keys")).tiers.public.version, 1);
+});
+
+
+async function episodeSetup() {
+  etagMap.clear();
+  const kv = createKv();
+  const { env, keys } = await vapidEnv(kv);
+  // Use current time for KV records so write-time pruning keeps them.
+  await seedSubs(kv, keys);
+  let now = Math.floor(Date.now() / 1000);
+  await kv.put("fast:autmog", JSON.stringify({
+    rev: 1, avail: [], lastOk: now, lastHeartbeat: now,
+    pause: { until: 0, n: 0 }, robots: { checked: now, ok: true },
+    disabled: false, alerted: {}, delivered: {}, events: [], alertHistory: [],
+  }));
+  const failing = new Set();
+  const attempts = [];
+  const delivered = [];
+  async function tick(inStock) {
+    now += 60;
+    const body = { products: [{ id: 111, handle: "pen-a", title: "Pen A", variants: [{ id: 1002, title: "Default Title", available: inStock }] }] };
+    return fastTick(env, now, {
+      fetch: async () => new Response(JSON.stringify(body), { status: 200 }),
+      sendOne: async (e, record) => {
+        attempts.push(record.id);
+        if (failing.has(record.id)) return "failed";
+        delivered.push(record.id);
+        return "sent";
+      },
+    });
+  }
+  const state = async () => JSON.parse(await kv.get("fast:autmog"));
+  const reset = () => { attempts.length = 0; delivered.length = 0; };
+  return { kv, env, failing, attempts, delivered, tick, state, reset };
+}
+
+const everyone = ["admin1", "friend1", "pub1"];
+
+test("restock, sellout, restock again alerts everyone in each episode", async () => {
+  const x = await episodeSetup();
+  await x.tick(true);
+  assert.deepEqual([...x.delivered].sort(), everyone);
+  const same = await notify(x.env, batch);
+  assert.equal(same.json.skipped, 3);
+  assert.equal(same.json.sent, 0);
+
+  x.reset();
+  await x.tick(true);
+  assert.deepEqual(x.attempts, []);
+
+  await x.tick(false);
+  let st = await x.state();
+  assert.equal(st.delivered["1002"], undefined);
+  assert.equal(st.alerted["1002"], undefined);
+
+  // The regular run sees the second restock before the fast checker does.
+  const beforeFast = await notify(x.env, batch);
+  assert.equal(beforeFast.json.sent, 3);
+  assert.equal(beforeFast.json.skipped, 0);
+
+  await x.tick(true);
+  assert.deepEqual([...x.delivered].sort(), everyone);
+  const after = await notify(x.env, batch);
+  assert.equal(after.json.skipped, 3);
+
+  // Legacy state: sold out before this fix, old delivery record still stored.
+  await x.tick(false);
+  st = await x.state();
+  st.delivered["1002"] = { ids: ["friend1", "pub1"], t: Math.floor(Date.now() / 1000) };
+  await x.kv.put("fast:autmog", JSON.stringify(st));
+  const legacy = await notify(x.env, batch);
+  assert.equal(legacy.json.sent, 3);
+  x.reset();
+  await x.tick(true);
+  assert.deepEqual([...x.delivered].sort(), everyone);
+});
+
+test("same-episode retry sends only to failed subscribers; a new episode starts fresh", async () => {
+  const x = await episodeSetup();
+  x.failing.add("admin1");
+  await x.tick(true);
+  assert.deepEqual([...x.delivered].sort(), ["friend1", "pub1"]);
+  assert.equal((await x.state()).pending.mode, "retry");
+
+  x.reset();
+  await x.tick(true);
+  assert.deepEqual(x.attempts, ["admin1"]);
+  let n = await notify(x.env, batch);
+  assert.equal(n.json.skipped, 2);
+  assert.equal(n.json.sent, 1);
+
+  // Sells out while the retry is still pending, then comes back.
+  await x.tick(false);
+  assert.equal((await x.state()).pending, undefined);
+  x.failing.clear();
+  x.reset();
+  await x.tick(true);
+  assert.deepEqual([...x.delivered].sort(), everyone);
+
+  x.reset();
+  await x.tick(true);
+  assert.deepEqual(x.attempts, []);
+});
+
+test("same-episode retry that succeeds does not resend to earlier recipients", async () => {
+  const x = await episodeSetup();
+  x.failing.add("pub1");
+  await x.tick(true);
+  x.failing.clear();
+  x.reset();
+  await x.tick(true);
+  assert.deepEqual(x.attempts, ["pub1"]);
+  assert.deepEqual([...(await x.state()).delivered["1002"].ids].sort(), everyone);
+  const n = await notify(x.env, batch);
+  assert.equal(n.json.skipped, 3);
 });

@@ -447,6 +447,8 @@ function pendingVariantIdsFor(state) {
 function fastDeliveredTo(subscriberId, variantId, fastState) {
   const delivered = fastState && fastState.delivered;
   if (!delivered || typeof delivered !== "object" || Array.isArray(delivered)) return false;
+  // A sold-out variant ends the episode, including legacy records kept from before.
+  if (fastState && Array.isArray(fastState.avail) && !fastState.avail.map(String).includes(String(variantId))) return false;
   const rec = delivered[String(variantId)];
   return !!(rec && Array.isArray(rec.ids) && rec.ids.includes(String(subscriberId)));
 }

@@ -1070,6 +1070,41 @@ export async function fastTick(env, now, deps = {}) {
       const availChanged = !arraysEqual(prevAvail, nowAvail);
       const heartbeatDue = nowSec - state.lastHeartbeat >= 3600;
       const needsReset = state.pause.n !== 0;
+      // A delivery record belongs to one restock episode. Sold-out variants end that
+      // episode, and a variant that comes back starts a new one. Unchanged availability
+      // keeps the records so retries and chunk continuations don't double-send.
+      const currentAvail = new Set(nowAvail.map(String));
+      const returning = new Set(rawRestocks.map(String));
+      const staleEpisode = (vid) => !currentAvail.has(String(vid)) || returning.has(String(vid));
+      for (const map of [state.delivered, state.alerted]) {
+        for (const vid of Object.keys(map)) {
+          if (staleEpisode(vid)) {
+            delete map[vid];
+            dirty = true;
+          }
+        }
+      }
+      if (state.pending && Array.isArray(state.pending.variants)) {
+        const idOf = (v) => String(v && typeof v === "object" ? (v.id ?? v.variantId ?? v.variant_id ?? v.variantID ?? "") : v);
+        const kept = state.pending.variants.filter((v) => !staleEpisode(idOf(v)));
+        if (kept.length !== state.pending.variants.length) {
+          dirty = true;
+          if (kept.length === 0) {
+            delete state.pending;
+          } else {
+            state.pending.variants = kept;
+            if (state.pending.mode === "retry" && Array.isArray(state.pending.retryItems) && state.pending.retryItems.length > 0) {
+              const retryLeft = state.pending.retryItems.filter((v) => !staleEpisode(v));
+              if (retryLeft.length > 0) {
+                state.pending.retryItems = retryLeft;
+              } else {
+                // Only queued new items remain; send those to everyone.
+                state.pending = { mode: "chunk", variants: kept, retryItems: [], cursor: null, attempts: 0, failedIds: [], retryIds: [] };
+              }
+            }
+          }
+        }
+      }
       const prevPending = state.pending && Array.isArray(state.pending.variants) && state.pending.variants.length > 0 ? state.pending : null;
       state.avail = nowAvail;
       state.lastOk = nowSec;
