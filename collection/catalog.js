@@ -326,15 +326,29 @@
       raw.aliases = results[5 + SLUGS.length] || {};
       var catalog = buildCatalog(raw);
       var seeded = Promise.resolve();
-      if (window.MPCatalogAutmog) {
-        seeded = window.MPCatalogAutmog.load().then(function (seed) {
-          var extra = window.MPCatalogAutmog.merge(catalog._swItems.concat(catalog._histItems), seed);
-          extra.forEach(function (it) {
-            catalog._swItems.push(it);
-            catalog._swById[it.catalogId] = it;
-          });
-        }).catch(function () {});
+      function addSeeded(extra) {
+        extra.forEach(function (it) {
+          catalog._swItems.push(it);
+          catalog._swById[it.catalogId] = it;
+          // Seed items arrive after the search index is built, so index them here too.
+          var hay = normalize([it.maker, it.shop, it.name, it._line || ''].join(' '));
+          catalog._searchIndex.push({ item: it, hay: hay, words: hay ? hay.split(' ') : [] });
+        });
       }
+      var seedJobs = [];
+      if (window.MPCatalogAutmog) {
+        seedJobs.push(window.MPCatalogAutmog.load().then(function (seed) {
+          addSeeded(window.MPCatalogAutmog.merge(catalog._swItems.concat(catalog._histItems), seed));
+        }).catch(function () {}));
+      }
+      if (window.MPCatalogSeeds) {
+        seedJobs.push(window.MPCatalogSeeds.load().then(function (loaded) {
+          loaded.forEach(function (entry) {
+            addSeeded(window.MPCatalogSeeds.merge(entry.cfg, catalog._swItems.concat(catalog._histItems), entry.items));
+          });
+        }).catch(function () {}));
+      }
+      seeded = Promise.all(seedJobs);
       return seeded.then(function () {
         state.catalog = catalog;
         return catalog;
