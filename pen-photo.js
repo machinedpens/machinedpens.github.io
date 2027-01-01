@@ -38,6 +38,19 @@
   }
 
   function cardMeta(card) {
+    // Strip cards (e.g. Selling Fast / Drops) carry their data as attributes.
+    if (card.classList.contains('sw-strip-card')) {
+      var stripImg = card.getAttribute('data-photo');
+      if (!stripImg) return null;
+      return {
+        card: card,
+        url: card.getAttribute('data-url') || '',
+        img: stripImg,
+        title: (card.getAttribute('data-title') || '').trim(),
+        maker: (card.getAttribute('data-maker') || '').trim(),
+        price: (card.getAttribute('data-price') || '').trim()
+      };
+    }
     // Maker-first summary cards are not a pen themselves (their nested rows are).
     if (card.classList.contains('sw-mf')) return null;
     var link = card.querySelector('a.pen-card-name');
@@ -408,6 +421,11 @@
   }
 
   function collectListItems(triggerCard) {
+    // Strip cards: step only through the photo cards in the same strip, in DOM order.
+    var strip = triggerCard.closest('#sw-selling-fast-top, #drops');
+    if (strip) {
+      return buildList(strip.querySelectorAll('.sw-strip-card'), triggerCard, false);
+    }
     // Maker pages (/makers/<slug>/) are already a single maker: keep the page's visible cards.
     var makerPage = triggerCard.closest('[data-maker-cards]');
     if (!makerPage && triggerCard.closest('#sw-feed, #sw-stock')) {
@@ -449,11 +467,10 @@
   }
 
   function openPreview(btn) {
-    var fast = btn.closest('.sw-fast');
-    var card = fast || btn.closest('.pen-card');
+    var banner = btn.closest('.sw-fast:not(.sw-strip-card)');
+    var card = btn.closest('.pen-card, .sw-strip-card') || (typeof fastStripList === 'function' ? banner : null);
     if (!card) return;
-    // Strip banners: Next/Prev step through the pens in that strip only.
-    var res = fast ? fastStripList(fast) : collectListItems(card);
+    var res = card === banner && typeof fastStripList === 'function' ? fastStripList(card) : collectListItems(card);
     if (!res.list.length) return;
     items = res.list;
     openerBtn = btn;
