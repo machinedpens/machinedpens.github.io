@@ -882,7 +882,7 @@ function cardsAssets(m, restocksHtml, kind) {
   if (!restocksHtml || !restocksHtml.includes("data-maker-cards")) return "";
   return kind === "css"
     ? `<link rel="stylesheet" href="/pen-card.css?v=20261218c">\n<link rel="stylesheet" href="/maker-cards.css?v=20261224f">\n<link rel="stylesheet" href="/pen-photo.css?v=20270101a">\n`
-    : `<script src="/maker-cards.js?v=20261224f" defer><\/script>\n  <script src="/pen-photo.js?v=20270101a" defer><\/script>\n  `;
+    : `<script src="/maker-cards.js?v=20261224f" defer><\/script>\n  <script src="/pen-photo.js?v=20270101d" defer><\/script>\n  `;
 }
 
 function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerNames = new Map(), qtyHistory = {}, retailerDrops = []) {
@@ -987,7 +987,7 @@ ${retailerDropsHtml ? retailerDropsHtml + "\n" : ""}    ${stockHtml}
   </footer>${upcomingRetailerDrops.length ? "\n  " + STATE_SCRIPT : ""}
   <button type="button" id="alerts-toggle" hidden aria-label="Stock Watch alerts" aria-haspopup="dialog" aria-expanded="false"></button>
   <script src="/restocks.js?v=20261231m" defer><\/script>
-  <script src="/pen-photo.js?v=20261226d" defer><\/script>
+  <script src="/pen-photo.js?v=20270101d" defer><\/script>
   <script src="/push-ui.js?v=20261230k" defer><\/script>
   <script src="/track.js?v=20261214e" defer><\/script>
   <script src="/xmas.js?v=20261224x" defer><\/script>

@@ -203,6 +203,9 @@
     var div = document.createElement('div');
     div.className = a.className + ' sw-strip-card';
     while (a.firstChild) div.appendChild(a.firstChild);
+    // Drop any photo icon moved in from the old banner so we end up with exactly one.
+    var stale = div.querySelectorAll('.pen-photo-btn');
+    for (var i = 0; i < stale.length; i++) stale[i].remove();
     div.setAttribute('data-url', href);
     div.setAttribute('data-title', name);
     div.setAttribute('data-maker', maker);

@@ -120,7 +120,20 @@
   }
 
   function enhanceFastBanner(banner) {
-    if (!banner || banner.querySelector('.pen-photo-btn')) return;
+    if (!banner) return;
+    if (banner.classList.contains('sw-strip-card')) {
+      // Converted strip cards own their icon; drop any legacy icon moved in from the old banner.
+      var legacy = banner.querySelectorAll('.sw-fast-photo');
+      for (var j = 0; j < legacy.length; j++) legacy[j].remove();
+      var btns = banner.querySelectorAll('.pen-photo-btn');
+      for (var k = 1; k < btns.length; k++) btns[k].remove();
+      return;
+    }
+    var existing = banner.querySelectorAll('.pen-photo-btn');
+    if (existing.length) {
+      for (var m = 1; m < existing.length; m++) existing[m].remove();
+      return;
+    }
     var meta = fastMeta(banner);
     if (!meta) return;
     var btn = document.createElement('span');
