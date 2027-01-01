@@ -69,11 +69,14 @@ export async function checkPublic(root = ROOT) {
       if (dir !== 'retailers') continue;
       const watch = watchById[sub] || { id: sub, retailer: true };
       // Walk groups in order so each item is checked with its group maker.
-      const re = /<details class="sw-maker-group" data-maker="([^"]+)"|<li class="restock-item(?: pen-card[^"]*)?"([\s\S]*?)<\/li>/g;
+      const re = /<details class="sw-maker-group" data-maker="([^"]+)"|<li class="restock-item(?: pen-card[^"]*)?"([^>]*)>([\s\S]*?)<\/li>/g;
       let group = null;
       for (const m of html.matchAll(re)) {
         if (m[1]) { group = m[1]; continue; }
-        const li = m[2];
+        const li = m[3];
+        // Retailer pen cards carry their maker slug directly (single-maker retailer pages have no group).
+        const cardMaker = /data-maker-slug="([^"]+)"/.exec(m[2] || '');
+        if (cardMaker && cardMaker[1] && !onMapSlugs.has(cardMaker[1])) problems.push('page: retailers/' + sub + ' card has off-map maker ' + cardMaker[1]);
         const t = /title="([^"]*)"/.exec(li);
         const title = decode(t ? t[1] : li.replace(/<[^>]+>/g, ' '));
         // The page shows the checker's maker as the item's group. A group that isn't an on-map maker fails
@@ -81,7 +84,7 @@ export async function checkPublic(root = ROOT) {
         const byTitle = policy.resolve({ product: title, name: title }, watch);
         const href = /href="([^"]*)"/.exec(li);
         const urlMaker = href ? makerByUrl.get(decode(href[1])) : null;
-        const known = (group && onMapSlugs.has(group)) || (urlMaker && onMapSlugs.has(urlMaker));
+        const known = (group && onMapSlugs.has(group)) || (urlMaker && onMapSlugs.has(urlMaker)) || (cardMaker && onMapSlugs.has(cardMaker[1]));
         if (!known || byTitle.status === 'off') {
           problems.push('page: retailers/' + sub + ' item ' + (group ? byTitle.status : 'ungrouped') + ': ' + title);
         }
