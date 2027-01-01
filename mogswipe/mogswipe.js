@@ -815,7 +815,7 @@
     ctx.fillStyle = '#6f6358';
     ctx.font = '40px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('MogSwipe · machinedpens.github.io/mogswipe', SHARE_CANVAS_WIDTH / 2, SHARE_CANVAS_HEIGHT - 110);
+    ctx.fillText('MogSwipe · machinedpenshq.com/mogswipe', SHARE_CANVAS_WIDTH / 2, SHARE_CANVAS_HEIGHT - 110);
 
     return new Promise((resolve, reject) => {
       try {

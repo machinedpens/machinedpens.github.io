@@ -736,7 +736,7 @@ PenView.prototype.exportCard = function (meta) {
   wrapText(ctx, this.recipe.note, 56, 630, 1080, 26);
   ctx.fillStyle = "#e07a3d";
   ctx.font = "700 16px ui-sans-serif, system-ui, sans-serif";
-  ctx.fillText("machinedpens.github.io/pattern-forge  ·  not a real drop, sadly", 56, 728);
+  ctx.fillText("machinedpenshq.com/pattern-forge  ·  not a real drop, sadly", 56, 728);
   return card;
 };
 

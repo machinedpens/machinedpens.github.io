@@ -3182,7 +3182,7 @@
       .attr("font-family", SHARE_FONT).attr("font-weight", 700)
       .attr("font-size", kind === "story" ? 20 : 18);
     secondary.append("tspan").attr("fill", T.ink3).text("Make yours  →  ");
-    secondary.append("tspan").attr("fill", T.ink2).text("machinedpens.github.io");
+    secondary.append("tspan").attr("fill", T.ink2).text("machinedpenshq.com");
 
     // Sticker well (~1080x220 on stories) stays visually quiet for the link sticker.
     // A small footer at the bottom of the well balances the frame without filling it.

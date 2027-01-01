@@ -5,7 +5,7 @@
  * so the site's ?v= cache-busting continues to work normally.
  */
 
-const SW_VERSION = '20261217-alert-click';
+const SW_VERSION = '20270101-domain';
 
 self.addEventListener('install', function(event) {
   event.waitUntil(self.skipWaiting());
@@ -76,6 +76,12 @@ self.addEventListener('notificationclick', function(event) {
   // Allow http: or https: targets; anything else falls back
   if (target.protocol !== 'http:' && target.protocol !== 'https:') {
     target = new URL('/stock-watch/', self.location.origin);
+  }
+
+  // Old-domain links (machinedpens.github.io) and www redirect to the new domain.
+  var onNewDomain = self.location.hostname === 'machinedpenshq.com' || self.location.hostname === 'www.machinedpenshq.com';
+  if (onNewDomain && (target.hostname === 'machinedpens.github.io' || target.hostname === 'www.machinedpenshq.com')) {
+    target = new URL(target.pathname + target.search + target.hash, 'https://machinedpenshq.com');
   }
 
   var isSameOrigin = target.origin === self.location.origin;

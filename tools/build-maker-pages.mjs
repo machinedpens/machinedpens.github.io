@@ -31,7 +31,7 @@ let allRestocksForCards = [];
 let restocksData0 = { watch: [] };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DOMAIN = "https://machinedpens.github.io";
+const DOMAIN = "https://machinedpenshq.com";
 const VERSION = "20261209b";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
 const STOCK_ASSET_V = "20261224h";
@@ -839,7 +839,7 @@ ${about}
   </footer>
   ${upcoming.length ? STATE_SCRIPT : ""}
   ${restocksHtml ? `<script src="/restocks.js?v=20261231m" defer><\/script>` : ""}
-  ${cardsAssets(m, restocksHtml, "js")}${historyAssets(m, "js")}<script src="/track.js?v=20261214e" defer><\/script>
+  ${cardsAssets(m, restocksHtml, "js")}${historyAssets(m, "js")}<script src="/track.js?v=20270101m" defer><\/script>
   <script src="/xmas.js?v=20261224x" defer><\/script>
   <script>
     (function () {
@@ -989,7 +989,7 @@ ${retailerDropsHtml ? retailerDropsHtml + "\n" : ""}    ${stockHtml}
   <script src="/restocks.js?v=20261231m" defer><\/script>
   <script src="/pen-photo.js?v=20270101d" defer><\/script>
   <script src="/push-ui.js?v=20261230k" defer><\/script>
-  <script src="/track.js?v=20261214e" defer><\/script>
+  <script src="/track.js?v=20270101m" defer><\/script>
   <script src="/xmas.js?v=20261224x" defer><\/script>
   <script>
     (function () {

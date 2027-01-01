@@ -46,7 +46,7 @@ function getMakerName(makers, slug) {
 function makerPageLink(slug) {
   const makerDir = resolve(ROOT, 'makers', slug);
   if (existsSync(makerDir)) {
-    return ` | Maker Map: https://machinedpens.github.io/makers/${slug}/`;
+    return ` | Maker Map: https://machinedpenshq.com/makers/${slug}/`;
   }
   return '';
 }

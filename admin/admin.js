@@ -556,8 +556,8 @@
 
     try {
       const [restocksRes, qtyRes] = await Promise.all([
-        fetch("https://machinedpens.github.io/data/restocks.json"),
-        fetch("https://machinedpens.github.io/data/qty-history.json")
+        fetch("/data/restocks.json"),
+        fetch("/data/qty-history.json")
       ]);
       const restocks = await restocksRes.json();
       const qtyHistory = await qtyRes.json();

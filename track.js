@@ -146,6 +146,14 @@
   // ---------- init ----------
   handlePushOpen();
 
+  // Load the "we moved" note for installed apps (skipped in screenshot mode).
+  if (!STILL) {
+    var moveNote = document.createElement("script");
+    moveNote.src = "/move-note.js";
+    moveNote.defer = true;
+    (document.head || document.documentElement).appendChild(moveNote);
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       document.addEventListener("click", onThemeModeClick);

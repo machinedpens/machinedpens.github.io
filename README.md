@@ -2,7 +2,7 @@
 
 A directory of machined pen makers, shown as a map and a list. It is not a comprehensive catalog — it covers makers Teja follows and ones that come up most in the community. Some are featured in [The Maker Index](https://machinedpens.substack.com/p/the-maker-index-all-makers); many are not.
 
-- Live site: https://machinedpens.github.io
+- Live site: https://machinedpenshq.com (old links at https://machinedpens.github.io forward here)
 - Repo: [machinedpens/machinedpens.github.io](https://github.com/machinedpens/machinedpens.github.io)
 - Static site (D3 v7 + topojson-client, vendored) on GitHub Pages
 - Keep the empty `.nojekyll` file in the repo root so Pages does not run Jekyll

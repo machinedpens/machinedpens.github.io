@@ -50,7 +50,7 @@ export function validateSources(input) {
 // Optional generic fields. Search sources (format "json-search") poll a search URL template
 // once per maker-map term; JSON API search sources (format "json-api-search") POST a JSON body
 // template to an API endpoint once per term instead. matchMakers keeps only listings whose title names an on-map maker.
-const MAP_BASE = "https://machinedpens.github.io";
+const MAP_BASE = "https://machinedpenshq.com";
 const DEFAULT_ITEMS_PATH = "props.initialState.searchState.search.result.items";
 
 function httpsTemplate(v, token) {

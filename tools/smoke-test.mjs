@@ -339,7 +339,7 @@ function checks(byName) {
   return checks;
 }
 
-const ROOT_URL = "https://machinedpens.github.io/";
+const ROOT_URL = "https://machinedpenshq.com/";
 
 /* Files crawlers read before any JavaScript runs: they cannot be checked in the iframe
    harness, so they are checked over HTTP here. */
