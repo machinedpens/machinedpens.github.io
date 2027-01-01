@@ -14944,9 +14944,9 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-01T14:47:48.822Z",
+      "changed_at": "2027-01-01T15:03:05.239Z",
       "in_stock": 67,
-      "total": 305,
+      "total": 212,
       "items": [
         {
           "name": "Blackside Customs Starlingear Click Tank Pen",
@@ -15831,9 +15831,9 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-01T14:47:48.822Z",
+      "changed_at": "2027-01-01T15:03:05.239Z",
       "in_stock": 57,
-      "total": 180,
+      "total": 122,
       "items": [
         {
           "name": "Fellhoelter TiBolt Brass Bolt Action Pen 5.5\" - Anarchy",
@@ -16588,7 +16588,7 @@
       "short_label": "KJ",
       "changed_at": "2027-01-01T14:47:48.822Z",
       "in_stock": 74,
-      "total": 310,
+      "total": 282,
       "items": [
         {
           "name": "Fellhoelter Tibolt 2 Tone Anarchy Engraved Titanium Pen",
@@ -17564,7 +17564,7 @@
       "short_label": "DLT",
       "changed_at": "2027-01-01T14:47:48.822Z",
       "in_stock": 245,
-      "total": 524,
+      "total": 412,
       "items": [
         {
           "name": "Big Idea Design - Lil Sancho Bolt Action Pen - Brass",
@@ -20535,9 +20535,9 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-01T14:47:48.822Z",
+      "changed_at": "2027-01-01T15:03:05.239Z",
       "in_stock": 138,
-      "total": 176,
+      "total": 153,
       "items": [
         {
           "name": "Big Idea Design Base Line Bolt Action Pen 4.59\" Brass",
@@ -22071,7 +22071,7 @@
       "short_label": "ACK",
       "changed_at": "2026-12-31T15:03:10.879Z",
       "in_stock": 45,
-      "total": 54,
+      "total": 53,
       "items": [
         {
           "name": "9TiBolt Prototype (Slender)",
@@ -22580,7 +22580,7 @@
       "short_label": "PEN",
       "changed_at": "2026-12-27T23:33:22.489Z",
       "in_stock": 32,
-      "total": 179,
+      "total": 178,
       "items": [
         {
           "name": "*Consignment* Tactile Turn Fallout Side-Click Mini Ballpoint Pen",
@@ -22990,7 +22990,7 @@
       "short_label": "UE",
       "changed_at": "2027-01-01T06:03:07.299Z",
       "in_stock": 9,
-      "total": 84,
+      "total": 82,
       "items": [
         {
           "name": "Drop Date (01/06): URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip – G2 Full Size",
@@ -23121,7 +23121,7 @@
       "short_label": "PVK",
       "changed_at": "2027-01-01T14:47:48.822Z",
       "in_stock": 70,
-      "total": 100,
+      "total": 72,
       "items": [
         {
           "name": "Blackside Customs Pen - Aircraft Aluminum, Black , Ti Clip",
@@ -24335,7 +24335,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-01T14:47:48.822Z",
+      "changed_at": "2027-01-01T15:03:05.239Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25312,7 +25312,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-01T14:47:48.822Z",
+      "changed_at": "2027-01-01T15:03:05.239Z",
       "in_stock": 21,
       "total": 61,
       "items": [
@@ -34777,21 +34777,6 @@
       },
       "source_url": "https://www.billetspin.com/fusion",
       "product": "BilletSPIN Fusion - Parker Zirc/Titanium (Forward Balance Point)"
-    },
-    {
-      "id": "new-karas-pen-co-69613206044772-20261218T150047",
-      "type": "new",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Winter Wonderland Vertex Limited Edition",
-      "product_url": "https://karaskustoms.com/products/winter-wonderland-vertex-limited-edition",
-      "detected_at": "2026-12-18T15:00:47.879Z",
-      "price": {
-        "amount": 140,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Winter Wonderland Vertex Limited Edition"
     }
   ]
 }
