@@ -9439,7 +9439,7 @@
           },
           "product": "Squire Hex Pen",
           "product_url": "https://baronfig.com/products/squire-hex-pen",
-          "qty": 671,
+          "qty": 670,
           "qty_variants": 8,
           "variants_in_stock": 8,
           "variants_total": 8
@@ -14884,7 +14884,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-01T17:33:25.929Z",
+      "changed_at": "2027-01-01T17:47:59.588Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15771,7 +15771,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-01T17:33:25.929Z",
+      "changed_at": "2027-01-01T17:47:59.588Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -20475,7 +20475,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-01T17:33:25.929Z",
+      "changed_at": "2027-01-01T17:47:59.588Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -24275,7 +24275,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-01T17:33:25.929Z",
+      "changed_at": "2027-01-01T17:47:59.588Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25252,7 +25252,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-01T17:33:25.929Z",
+      "changed_at": "2027-01-01T17:47:59.588Z",
       "in_stock": 21,
       "total": 61,
       "items": [
@@ -34576,22 +34576,6 @@
       "source_url": "https://www.ensso.com/collections/frontpage",
       "product": "PREORDER - PIUMA Fountain Pen - URUSHI Ebonite - Kuro Tame-nuri",
       "preorder": true
-    },
-    {
-      "id": "soldout-northwestknives-42980957126741-20261218T174753",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": "nottingham-tactical",
-      "watch_id": "northwestknives",
-      "product_name": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - Parker - Tumbled",
-      "product_url": "https://northwestknives.com/products/nottingham-tactical-tb360-double-lock-pen-right-hand-parker-tumbled",
-      "detected_at": "2026-12-18T17:47:53.516Z",
-      "price": {
-        "amount": 175,
-        "currency": "USD"
-      },
-      "source_url": "https://northwestknives.com/collections/pens-pencils",
-      "product": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - Parker - Tumbled"
     }
   ]
 }
