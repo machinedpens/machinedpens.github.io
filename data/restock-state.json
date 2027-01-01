@@ -34316,9 +34316,9 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-30T23:37:12.440Z",
+          "qty_cart_at": "2027-01-01T17:22:12.778Z",
           "qty_cart": 23,
-          "qty_cart_status": "blocked"
+          "qty_cart_status": "ok"
         },
         "43247050915891": {
           "name": "Precision Press Pen - Aluminum – Plasma Purple",
@@ -34333,7 +34333,7 @@
           "listed_at": "2024-07-30T17:09:07-07:00",
           "first_seen": "2026-12-12T06:30:28.508Z",
           "baseline": true,
-          "qty_cart_at": "2026-12-30T23:37:12.440Z",
+          "qty_cart_at": "2027-01-01T17:22:12.778Z",
           "qty_cart": 25,
           "qty_cart_status": "ok"
         },
@@ -34366,7 +34366,7 @@
           "baseline": true,
           "qty_cart_at": "2026-12-30T23:37:12.440Z",
           "qty_cart": 2,
-          "qty_cart_status": "ok"
+          "qty_cart_status": "blocked"
         },
         "44345825525811": {
           "name": "Precision Press Pen - NETRUNNER V-SPEC",
@@ -34525,7 +34525,7 @@
       },
       "cart_meta": {
         "blocks": 1,
-        "backoff_until": "2027-01-01T14:38:44.781Z"
+        "backoff_until": "2027-01-02T17:22:12.778Z"
       }
     },
     "ensso": {
@@ -82996,7 +82996,7 @@
           "listed_at": "2026-12-09T08:47:20-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2027-01-01T06:50:03.766Z",
+          "qty_cart_at": "2027-01-01T17:22:12.778Z",
           "qty_cart": 5,
           "qty_cart_status": "ok"
         },
@@ -83028,7 +83028,7 @@
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
           "in_stock_since": "2026-12-31T19:33:11.808Z",
-          "qty_cart_at": "2027-01-01T06:50:03.766Z",
+          "qty_cart_at": "2027-01-01T17:22:12.778Z",
           "qty_cart": 1,
           "qty_cart_status": "ok"
         },
@@ -83045,7 +83045,7 @@
           "listed_at": "2026-11-20T08:52:10-08:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2027-01-01T06:50:03.766Z",
+          "qty_cart_at": "2027-01-01T17:22:12.778Z",
           "qty_cart": 8,
           "qty_cart_status": "ok"
         },
@@ -83062,7 +83062,7 @@
           "listed_at": "2026-09-11T08:56:36-07:00",
           "first_seen": "2026-12-15T00:47:12.269Z",
           "baseline": true,
-          "qty_cart_at": "2027-01-01T06:50:03.766Z",
+          "qty_cart_at": "2027-01-01T17:22:12.778Z",
           "qty_cart": 11,
           "qty_cart_status": "ok"
         },
