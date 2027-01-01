@@ -16399,8 +16399,8 @@
           "product": "Snow Flurry Modal Cerakote Limited Release",
           "product_url": "https://karaskustoms.com/products/snow-flurry-modal-cerakote-limited-release",
           "listed_at": "2026-12-18T08:01:25-07:00",
-          "qty_checked_at": "2027-01-01T19:03:13.877Z",
-          "qty_ok_at": "2027-01-01T19:03:13.877Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-18T15:15:32.314Z",
@@ -18861,8 +18861,8 @@
           "product": "Two Bolt Action Pens",
           "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
           "listed_at": "2021-10-19T09:56:32-05:00",
-          "qty_checked_at": "2027-01-01T18:18:32.866Z",
-          "qty_ok_at": "2027-01-01T18:18:32.866Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "first_seen": "2026-12-10T15:51:46.283Z",
           "baseline": true,
           "in_stock_since": "2026-12-20T22:00:38.097Z"
@@ -19486,8 +19486,8 @@
           "product": "Money Clip",
           "product_url": "https://modernfuel.com/products/money-clip",
           "listed_at": "2026-12-13T23:51:55-06:00",
-          "qty_checked_at": "2027-01-01T18:18:32.866Z",
-          "qty_ok_at": "2027-01-01T18:18:32.866Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "first_seen": "2026-12-14T06:00:35.363Z",
           "in_stock_since": "2026-12-14T05:51:55.000Z"
         },
@@ -24309,8 +24309,8 @@
           "product": "Clickshift™ \"Skelly 1000\" - Custom Titanium Pen (Matte)",
           "product_url": "https://magnuspens.com/products/clickshift™-skelly-1000-custom-titanium-pen-matte",
           "listed_at": "2026-09-28T12:01:05+13:00",
-          "qty_checked_at": "2027-01-01T18:18:32.866Z",
-          "qty_ok_at": "2027-01-01T18:18:32.866Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 79,
           "qty_variants": 1,
           "first_seen": "2026-12-10T21:32:04.740Z",
@@ -30991,37 +30991,37 @@
       },
       "supplemental_handles": [
         "pl-709-x-clickshift™-skelly-dragon",
-        "pl-760-w-clickshift™-skelly-hex",
-        "pl-759-w-clickshift™-skelly-hex",
         "pl-761-w-clickshift™-skelly-hex",
+        "pl-759-w-clickshift™-skelly-hex",
+        "pl-760-w-clickshift™-skelly-hex",
         "pl-756-w-clickshift™-skelly-helix",
         "pl-757-w-clickshift™-skelly-helix",
         "pl-730-y-clickshift™-skelly-helix",
         "pl-729-y-clickshift™-skelly-helix",
         "pl-717-y-clickshift™-blade-clean",
         "pl-735-y-clickshift™-dart-segment",
-        "pl-738-y-clickshift™-snake",
         "pl-796-x-clickshift™-intake",
+        "pl-738-y-clickshift™-snake",
         "pl-705-y-clickshift™-moon",
         "pl-739-y-clickshift™-snake",
-        "pl-739-y-clickshift™-moon",
         "pl-719-y-clickshift™-shard",
+        "pl-739-y-clickshift™-moon",
         "pl-706-y-clickshift™-skelly-1000",
         "pl-710-y-clickshift™-skelly-1000",
         "pl-707-y-clickshift™-skelly-1000",
         "pl-708-y-clickshift™-skelly-1000",
         "pl-709-y-clickshift™-skelly-1000",
         "pl-704-y-clickshift™-mort",
-        "pl-725-y-clickshift™-mort",
         "pl-726-y-clickshift™-mort",
+        "pl-725-y-clickshift™-mort",
         "pl-727-y-clickshift™-mort-blem",
         "pl-728-y-clickshift™-mort-blem",
         "pl-740-y-clickshift™-mort-blem",
         "pl-741-y-clickshift™-mort-blem",
         "pl-734-y-clickshift™-scale-blem",
-        "pl-717-x-clickshift™-silencer",
         "pl-733-y-clickshift™-vortex",
         "pl-720-x-clickshift™-silencer",
+        "pl-717-x-clickshift™-silencer",
         "pl-714-x-clickshift™-grip-fine-golf",
         "pl-723-x-clickshift™-double-hex"
       ],
@@ -31029,14 +31029,14 @@
         "pl-709-x-clickshift™-skelly-dragon": [
           "72075831083261"
         ],
-        "pl-760-w-clickshift™-skelly-hex": [
-          "71969823228157"
+        "pl-761-w-clickshift™-skelly-hex": [
+          "71969877524733"
         ],
         "pl-759-w-clickshift™-skelly-hex": [
           "71969804222717"
         ],
-        "pl-761-w-clickshift™-skelly-hex": [
-          "71969877524733"
+        "pl-760-w-clickshift™-skelly-hex": [
+          "71969823228157"
         ],
         "pl-756-w-clickshift™-skelly-helix": [
           "71969701626109"
@@ -31056,11 +31056,11 @@
         "pl-735-y-clickshift™-dart-segment": [
           "72523884626173"
         ],
-        "pl-738-y-clickshift™-snake": [
-          "72523987976445"
-        ],
         "pl-796-x-clickshift™-intake": [
           "72422533529853"
+        ],
+        "pl-738-y-clickshift™-snake": [
+          "72523987976445"
         ],
         "pl-705-y-clickshift™-moon": [
           "72502907404541"
@@ -31068,11 +31068,11 @@
         "pl-739-y-clickshift™-snake": [
           "72523989385469"
         ],
-        "pl-739-y-clickshift™-moon": [
-          "72523992629501"
-        ],
         "pl-719-y-clickshift™-shard": [
           "72524405571837"
+        ],
+        "pl-739-y-clickshift™-moon": [
+          "72523992629501"
         ],
         "pl-706-y-clickshift™-skelly-1000": [
           "72503049814269"
@@ -31092,11 +31092,11 @@
         "pl-704-y-clickshift™-mort": [
           "72502884040957"
         ],
-        "pl-725-y-clickshift™-mort": [
-          "72502908289277"
-        ],
         "pl-726-y-clickshift™-mort": [
           "72502914744573"
+        ],
+        "pl-725-y-clickshift™-mort": [
+          "72502908289277"
         ],
         "pl-727-y-clickshift™-mort-blem": [
           "72502917988605"
@@ -31113,14 +31113,14 @@
         "pl-734-y-clickshift™-scale-blem": [
           "72523880988925"
         ],
-        "pl-717-x-clickshift™-silencer": [
-          "72131656548605"
-        ],
         "pl-733-y-clickshift™-vortex": [
           "72523872927997"
         ],
         "pl-720-x-clickshift™-silencer": [
           "72178787811581"
+        ],
+        "pl-717-x-clickshift™-silencer": [
+          "72131656548605"
         ],
         "pl-714-x-clickshift™-grip-fine-golf": [
           "72115370033405"
@@ -31465,8 +31465,8 @@
           "product": "COMPAKT.001 ballpoint pen",
           "product_url": "https://everydaykaras.com/products/cmpkt_001_alum",
           "listed_at": "2026-06-15T13:28:02-07:00",
-          "qty_checked_at": "2027-01-01T18:18:32.866Z",
-          "qty_ok_at": "2027-01-01T18:18:32.866Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 4,
           "qty_variants": 1,
           "first_seen": "2026-12-12T03:56:41.454Z",
@@ -38064,8 +38064,8 @@
           "product": "TiBolt Pen the \"Original Bolt Action Pen\"",
           "product_url": "https://fellhoelter.com/products/fellhoelter-tibolt-pen-standard",
           "listed_at": "2023-09-28T12:43:08-05:00",
-          "qty_checked_at": "2027-01-01T18:18:32.866Z",
-          "qty_ok_at": "2027-01-01T18:18:32.866Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 4,
           "qty_variants": 1,
           "first_seen": "2026-12-12T06:48:59.772Z",
@@ -42047,7 +42047,7 @@
     },
     "big-idea-design": {
       "baselined_at": "2026-12-15T01:30:46.588Z",
-      "checked_at": "2027-01-01T19:15:55.867Z",
+      "checked_at": "2027-01-01T19:31:01.377Z",
       "products": {
         "p:10322752209210": {
           "name": "USA Bolt Action Pen",
@@ -42216,7 +42216,7 @@
           "listed_at": "2021-08-12T16:23:09-04:00",
           "variants_in_stock": 3,
           "variants_total": 6,
-          "qty": 142,
+          "qty": 141,
           "qty_variants": 3,
           "first_seen": "2026-12-15T01:30:46.588Z",
           "baseline": true
@@ -49718,8 +49718,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear-jg0o/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -49737,8 +49737,8 @@
           "product_url": "https://monkeyedge.com/dmitry-streltsov-pen-zeppelin-titanium-polar-bear-0pn0/",
           "listed_at": null,
           "brand": "Dmitry Streltsov",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T13:42:17.351Z",
@@ -53147,8 +53147,8 @@
           "product_url": "https://recon1.com/products/tactile-turn-bolt-action-short-copper",
           "listed_at": "2023-07-08T05:07:34-07:00",
           "brand": "Tactile Turn",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:25.727Z",
@@ -53223,8 +53223,8 @@
           "product_url": "https://recon1.com/products/tactile-turn-slim-bolt-action-short-bronze",
           "listed_at": "2023-07-08T04:34:45-07:00",
           "brand": "Tactile Turn",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:25.727Z",
@@ -54379,8 +54379,8 @@
           "product_url": "https://ncblade.com/products/nottingham-tactical-tb360-titanium-g2-full-size-straight-flute-with-dots-rh-dl-tumbled",
           "listed_at": "2025-11-18T08:50:57-05:00",
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:26.317Z",
@@ -54398,8 +54398,8 @@
           "product_url": "https://ncblade.com/products/nottingham-tactical-tb360-titanium-g2-full-size-straight-flute-with-dots-rh-sl-tumbled",
           "listed_at": "2025-11-18T08:44:13-05:00",
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:26.317Z",
@@ -57107,8 +57107,8 @@
           "product": "Ti2 Brass Techliner Galaxy LE Acid Washed/Brunished Shorty 5\" Pen",
           "product_url": "https://www.edclifestyle.com/ti2-brass-techliner-galaxy-le-acid-washed-brunished-shorty-5-pen/",
           "listed_at": null,
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -57185,8 +57185,8 @@
           "product": "Ti2 Titanium Techliner Ladetta Light Blue Shorty 5\" Pen",
           "product_url": "https://www.edclifestyle.com/ti2-titanium-techliner-ladetta-light-blue-shorty-5-pen/",
           "listed_at": null,
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:27:40.142Z",
@@ -60992,8 +60992,8 @@
           "product_url": "https://www.knifejoy.com/products/nottingham-tactical-tibutton-right-hand-double-lock-full-straight-flute-pilot-g2-full-size-pen",
           "listed_at": "2021-12-10T11:40:31-06:00",
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:48.899Z",
@@ -62479,8 +62479,8 @@
           "product_url": "https://www.knifejoy.com/products/tactile-turn-short-dlc-titanium-clip-action-pen",
           "listed_at": "2026-11-03T11:33:38-06:00",
           "brand": "Tactile Turn",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:48.899Z",
@@ -67966,8 +67966,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-7-616",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -67985,8 +67985,8 @@
           "product_url": "https://www.dlttrading.com/maverick-customs-fu-pen-antique-brass-8-616",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-12T15:48:49.228Z",
@@ -77596,8 +77596,8 @@
           "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-red-white-cerakoted-aluminum-sw-titanium-clip-black-gray-g10-flipper/",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-14T19:32:10.421Z",
@@ -77615,8 +77615,8 @@
           "product_url": "https://pvk.com/maverick-customs-full-size-fu-flipper-universal-pen-orange-white-cerakoted-aluminum-sw-titanium-clip-black-purple-g10-flipper/",
           "listed_at": null,
           "brand": "Maverick Customs",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 1,
           "qty_variants": 1,
           "first_seen": "2026-12-14T19:32:10.421Z",
@@ -78678,8 +78678,8 @@
           "product": "Contrail Pocket Pen",
           "product_url": "https://aerocrafted.com/products/contrail-pocket-pen",
           "listed_at": "2021-12-02T10:50:22-08:00",
-          "qty_checked_at": "2027-01-01T18:18:32.866Z",
-          "qty_ok_at": "2027-01-01T18:18:32.866Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 26,
           "qty_variants": 1,
           "first_seen": "2026-12-15T00:45:59.442Z",
@@ -79307,7 +79307,7 @@
     },
     "baronfig": {
       "baselined_at": "2026-12-15T00:46:00.355Z",
-      "checked_at": "2027-01-01T18:01:25.807Z",
+      "checked_at": "2027-01-01T19:31:30.591Z",
       "products": {
         "p:4485264539731": {
           "name": "Squire Classic Precious Metals Pens",
@@ -79340,7 +79340,7 @@
           "listed_at": "2024-06-10T09:50:34-04:00",
           "variants_in_stock": 7,
           "variants_total": 8,
-          "qty": 669,
+          "qty": 668,
           "qty_variants": 7,
           "first_seen": "2026-12-15T00:46:00.355Z",
           "baseline": true
@@ -79544,8 +79544,8 @@
           "listed_at": "2026-09-03T18:55:54+01:00",
           "variants_in_stock": 4,
           "variants_total": 4,
-          "qty_checked_at": "2027-01-01T18:18:32.866Z",
-          "qty_ok_at": "2027-01-01T18:18:32.866Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "first_seen": "2026-12-15T00:46:00.858Z",
           "baseline": true
         },
@@ -82944,8 +82944,8 @@
           "listed_at": "2024-04-16T19:41:49+02:00",
           "variants_in_stock": 1,
           "variants_total": 1,
-          "qty_checked_at": "2027-01-01T18:18:32.866Z",
-          "qty_ok_at": "2027-01-01T18:18:32.866Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 13,
           "qty_variants": 1,
           "first_seen": "2026-12-15T00:46:03.105Z",
@@ -83776,8 +83776,8 @@
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-full-carved-tumbled",
           "listed_at": "2026-09-03T10:48:27-06:00",
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-15T00:47:12.599Z",
@@ -83795,8 +83795,8 @@
           "product_url": "https://northwestknives.com/products/nottingham-tactical-tibutton-single-lock-pen-right-hand-g2-full-size-trifecta-tumbled",
           "listed_at": "2026-09-03T11:10:00-06:00",
           "brand": "Nottingham Tactical",
-          "qty_checked_at": "2027-01-01T07:18:06.685Z",
-          "qty_ok_at": "2027-01-01T07:18:06.685Z",
+          "qty_checked_at": "2027-01-01T19:33:35.231Z",
+          "qty_ok_at": "2027-01-01T19:33:35.231Z",
           "qty": 2,
           "qty_variants": 1,
           "first_seen": "2026-12-15T00:47:12.599Z",
