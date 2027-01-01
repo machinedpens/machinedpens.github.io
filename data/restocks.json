@@ -7289,7 +7289,7 @@
           },
           "product": "Anodized Aluminum Faceted \"Pocket Six\" Fountain Pen",
           "product_url": "https://www.schondsgn.com/products/faceted-multicolor-anodized-aluminum-pocket-six",
-          "qty": 520,
+          "qty": 519,
           "qty_variants": 44,
           "variants_in_stock": 44,
           "variants_total": 44
@@ -14944,7 +14944,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-01T16:03:18.406Z",
+      "changed_at": "2027-01-01T16:18:22.762Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15831,7 +15831,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-01T16:03:18.406Z",
+      "changed_at": "2027-01-01T16:18:22.762Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -20535,7 +20535,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-01T16:03:18.406Z",
+      "changed_at": "2027-01-01T16:18:22.762Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -24335,7 +24335,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-01T16:03:18.406Z",
+      "changed_at": "2027-01-01T16:18:22.762Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25312,7 +25312,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-01T16:03:18.406Z",
+      "changed_at": "2027-01-01T16:18:22.762Z",
       "in_stock": 21,
       "total": 61,
       "items": [
@@ -34594,51 +34594,6 @@
       "product": "Saga #9307",
       "in_stock_since": "2026-12-18T15:15:47.119Z",
       "sold_out_in_ms": 4501719
-    },
-    {
-      "id": "new-billetspin-fusion-6b254d10d65668778d0640d8-20261218T161529",
-      "type": "new",
-      "maker_slug": "billetspin",
-      "watch_id": "billetspin-fusion",
-      "product_name": "BilletSPIN Fusion - Energel Titanium with Titanium Clip",
-      "product_url": "https://www.billetspin.com/fusion-pen/p/energel-titanium",
-      "detected_at": "2026-12-18T16:15:29.481Z",
-      "price": {
-        "amount": 170,
-        "currency": "USD"
-      },
-      "source_url": "https://www.billetspin.com/fusion",
-      "product": "BilletSPIN Fusion - Energel Titanium with Titanium Clip"
-    },
-    {
-      "id": "soldout-everyday-karas-67673935511801-20261218T161541",
-      "type": "sold_out",
-      "maker_slug": "everyday-karas",
-      "watch_id": "everyday-karas",
-      "product_name": "Prospector COMPAKT.003 ballpoint pen",
-      "product_url": "https://everydaykaras.com/products/prospector-compakt-003-ballpoint-pen",
-      "detected_at": "2026-12-18T16:15:41.318Z",
-      "price": {
-        "amount": 42,
-        "currency": "USD"
-      },
-      "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
-      "product": "Prospector COMPAKT.003 ballpoint pen"
-    },
-    {
-      "id": "soldout-karas-pen-co-67822337720420-20261218T161531",
-      "type": "sold_out",
-      "maker_slug": "karas-pen-co",
-      "watch_id": "karas-pen-co",
-      "product_name": "Neon Pumpkin Dragonskin Cerakote EDK Limited Release",
-      "product_url": "https://karaskustoms.com/products/neon-pumpkin-dragonskin-cerakote-edk-limited-release",
-      "detected_at": "2026-12-18T16:15:31.653Z",
-      "price": {
-        "amount": 75,
-        "currency": "USD"
-      },
-      "source_url": "https://karaskustoms.com/collections/all?sort_by=created-descending",
-      "product": "Neon Pumpkin Dragonskin Cerakote EDK Limited Release"
     }
   ]
 }
