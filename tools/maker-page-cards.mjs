@@ -19,6 +19,25 @@ const LINE_PREFIX = {
 const LINE_TRACKING_NOTES = {
   billetspin: "Soul Pen and CamPen have been tracked since Dec 24, 2026.",
 };
+// Pens whose shop record and events have no product link (removed from the shop's saved list).
+// Verified against the shop's own product page.
+const KNOWN_MISSING_URLS = {
+  "monkey-edge|58780": "https://monkeyedge.com/tuff-writer-precision-press-series-scrib-doon/",
+};
+// Sold-out events recorded without a price, where the shop still lists the pen's price.
+// Keyed by watch id and product id; used only when neither the events nor the saved record has a price.
+const KNOWN_LAST_PRICES = {
+  "eknives|38196": { amount: 185, currency: "USD" },
+  "eknives|37318": { amount: 1560, currency: "USD" },
+  "eknives|38426": { amount: 1785, currency: "USD" },
+  "eknives|38434": { amount: 1435, currency: "USD" },
+  "eknives|38445": { amount: 1760, currency: "USD" },
+  "eknives|38453": { amount: 1760, currency: "USD" },
+  "eknives|38455": { amount: 1135, currency: "USD" },
+  "eknives|39045": { amount: 180, currency: "USD" },
+  "eknives|40046": { amount: 895, currency: "USD" },
+  "eknives|40049": { amount: 895, currency: "USD" },
+};
 const GROUP_PREVIEW = 4;
 const FLAT_PREVIEW = 6;
 const RETAILER_PREVIEW = 4;
@@ -217,11 +236,17 @@ export function buildHistory({ slug, ownWatchIds, retailerWatchIds, events, stat
     const sp = pid && st && st.products ? st.products[pid] : null;
     const backInStock = !!(sp && sp.available === true);
     const name = latest.product_name || latest.product || "";
+    // Some older retailer events were recorded without a product link. Recover it from the
+    // shop's saved product record, or from another event for the same pen that has one.
+    let url = latest.product_url || "";
+    if (!url && sp) url = sp.product_url || sp.url || "";
+    if (!url) { const withUrl = list.find((e) => e.product_url); if (withUrl) url = withUrl.product_url; }
+    if (!url && pid) url = KNOWN_MISSING_URLS[latest.watch_id + "|" + pid] || "";
     out.push({
-      key: "v-" + (pid || urlSlug(latest.product_url, name)),
+      key: "v-" + (pid || urlSlug(url, name)),
       pid, watchId: latest.watch_id, retailer: ret.has(latest.watch_id),
       retailerLabel: ret.has(latest.watch_id) ? ((watchLabels && watchLabels.get(latest.watch_id)) || "") : "",
-      url: latest.product_url || "", name, product: latest.product || "",
+      url, name, product: latest.product || "", statePrice: sp && sp.price && sp.price.amount != null ? sp.price : null,
       latest, solds, events: list, backInStock,
     });
   }
@@ -406,7 +431,16 @@ export function renderCardsSection(opts) {
       if (pieces != null) meta.push('<span class="sw-qty">0 of ' + pieces + " left</span>");
       if (h.retailer && h.retailerLabel) meta.push("at " + esc(h.retailerLabel));
       if (h.backInStock) meta.push('<span class="mp-back">Back in stock</span>');
-      const price = e.price && e.price.amount != null ? esc(money(e.price.amount, e.price.currency)) : "";
+      // Sold-out cards keep the last known price: this event, an earlier event for the same pen,
+      // the shop's saved record, then a verified price for pens recorded without one.
+      let priceObj = e.price && e.price.amount != null ? e.price : null;
+      if (!priceObj) {
+        const pe = h.events.slice().reverse().find((x) => x.price && x.price.amount != null);
+        if (pe) priceObj = pe.price;
+      }
+      if (!priceObj && h.statePrice) priceObj = h.statePrice;
+      if (!priceObj && h.pid) priceObj = KNOWN_LAST_PRICES[h.watchId + "|" + h.pid] || null;
+      const price = priceObj ? esc(money(priceObj.amount, priceObj.currency)) : "";
       let extraHtml = "";
       const earlier = h.events.filter((x) => x !== e && String(x.detected_at) < String(e.detected_at));
       if (earlier.length) {

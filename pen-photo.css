@@ -363,3 +363,9 @@
 :root[data-family="terminal"] .pp-shop {
   border-radius: 4px;
 }
+
+/* Sold fast / Selling fast strip: same photo icon as stock cards, between the name and the count */
+.sw-fast > .pen-photo-btn.sw-fast-photo {
+  margin: -6px -4px;
+  cursor: pointer;
+}
