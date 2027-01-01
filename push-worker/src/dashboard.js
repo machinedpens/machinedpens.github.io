@@ -97,14 +97,9 @@ async function healthFastChecker(env) {
   }
 }
 
-async function healthRestrictedSource(env) {
+async function healthOneSource(env, src) {
   try {
-    const sources = await loadSources(env);
-    if (!sources || sources.length === 0) {
-      return { status: "unknown", detail: "No restricted sources configured" };
-    }
-    const slug = sources[0].slug;
-    const raw = await env.SUBS.get(`psrc:state:${slug}`);
+    const raw = await env.SUBS.get(`psrc:state:${src.slug}`);
     if (!raw) return { status: "unknown", detail: "No state recorded" };
     const state = JSON.parse(raw);
     const now = Date.now();
@@ -116,6 +111,25 @@ async function healthRestrictedSource(env) {
     return { status: "problem", detail: `Last OK ${Math.round(lastOk / 3600000)}h ago` };
   } catch {
     return { status: "unknown", detail: "Error reading restricted source" };
+  }
+}
+
+async function healthRestrictedSource(env) {
+  try {
+    const sources = await loadSources(env);
+    if (!sources || sources.length === 0) {
+      return { status: "unknown", detail: "No restricted sources configured", sources: [] };
+    }
+    const rows = [];
+    for (const src of sources) {
+      const label = String(src.name || src.slug || "");
+      const h = await healthOneSource(env, src);
+      rows.push({ label, status: h.status, detail: h.detail });
+    }
+    const first = rows[0];
+    return { label: first.label, status: first.status, detail: first.detail, sources: rows };
+  } catch {
+    return { status: "unknown", detail: "Error reading restricted source", sources: [] };
   }
 }
 
@@ -312,17 +326,12 @@ async function analyticsSection(env, start, end) {
   };
 }
 
-async function salesPrivateSection(env) {
+async function salesOneSource(env, src) {
+  const label = String(src.name || src.slug || "");
+  const empty = { sold_out: 0, restock: 0, new: 0, data_window_days: 3, items: [], label };
   try {
-    const sources = await loadSources(env);
-    if (!sources || sources.length === 0) {
-      return { restricted_source: { sold_out: 0, restock: 0, new: 0, data_window_days: 3, items: [] } };
-    }
-    const slug = sources[0].slug;
-    const raw = await env.SUBS.get(`psrc:state:${slug}`);
-    if (!raw) {
-      return { restricted_source: { sold_out: 0, restock: 0, new: 0, data_window_days: 3, items: [] } };
-    }
+    const raw = await env.SUBS.get(`psrc:state:${src.slug}`);
+    if (!raw) return empty;
     const state = JSON.parse(raw);
     const recent = Array.isArray(state.recent) ? state.recent : [];
     const counts = { sold_out: 0, restock: 0, new: 0 };
@@ -341,23 +350,50 @@ async function salesPrivateSection(env) {
         type: type || "unknown",
         t: ev.t ? new Date(Number(ev.t) * 1000).toISOString() : "",
         title: ev.title || "Restricted source item",
-        price: ev.price == null || ev.price === "" ? "" : (String(ev.price).trim().startsWith("$") ? String(ev.price) : `$${ev.price}`)
+        price: ev.price == null || ev.price === "" ? "" : (String(ev.price).trim().startsWith("$") ? String(ev.price) : `$${ev.price}`),
+        source_label: label
       });
     }
 
     items.sort((a, b) => (b.t || "").localeCompare(a.t || ""));
 
     return {
+      sold_out: counts.sold_out,
+      restock: counts.restock,
+      new: counts.new,
+      data_window_days: 3,
+      items,
+      label
+    };
+  } catch {
+    return empty;
+  }
+}
+
+async function salesPrivateSection(env) {
+  try {
+    const sources = await loadSources(env);
+    if (!sources || sources.length === 0) {
+      return { restricted_source: { sold_out: 0, restock: 0, new: 0, data_window_days: 3, items: [], sources: [] } };
+    }
+    const rows = [];
+    for (const src of sources) {
+      rows.push(await salesOneSource(env, src));
+    }
+    const first = rows[0];
+    return {
       restricted_source: {
-        sold_out: counts.sold_out,
-        restock: counts.restock,
-        new: counts.new,
-        data_window_days: 3,
-        items
+        label: first.label,
+        sold_out: first.sold_out,
+        restock: first.restock,
+        new: first.new,
+        data_window_days: first.data_window_days,
+        items: first.items,
+        sources: rows
       }
     };
   } catch {
-    return { restricted_source: { sold_out: 0, restock: 0, new: 0, data_window_days: 3, items: [] } };
+    return { restricted_source: { sold_out: 0, restock: 0, new: 0, data_window_days: 3, items: [], sources: [] } };
   }
 }
 

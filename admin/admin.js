@@ -388,7 +388,14 @@
     html += `</table>`;
 
     html += `<h3>Fast checker</h3>${badgeHtml(fc.status)} ${escapeHtml(fc.detail || "")}<br>`;
-    html += `<h3>Restricted source</h3>${badgeHtml(rs.status)} ${escapeHtml(rs.detail || "")}<br>`;
+    const rsSources = Array.isArray(rs.sources) && rs.sources.length ? rs.sources : null;
+    if (rsSources) {
+      for (const src of rsSources) {
+        html += `<h3>${escapeHtml(src.label || "Restricted source")}</h3>${badgeHtml(src.status)} ${escapeHtml(src.detail || "")}<br>`;
+      }
+    } else {
+      html += `<h3>Restricted source</h3>${badgeHtml(rs.status)} ${escapeHtml(rs.detail || "")}<br>`;
+    }
     html += `<h3>Alert sending</h3>${escapeHtml(h.alert_sending?.note || "not recorded")}<br>`;
     html += `<h3>Site deploy</h3>${escapeHtml(h.site_deploy?.note || "")}<br>`;
     html += `<h3>Stock data freshness</h3><div id="stock-freshness">Loading...</div>`;
@@ -513,12 +520,29 @@
   function renderSalesPrivate(s) {
     const el = document.getElementById("sales-content");
     const rs = s.restricted_source || {};
-    let html = `<p class="estimate-note"><strong>Estimated sales (Restricted source, 3-day window)</strong> &mdash; stock changes are not confirmed orders.</p>`;
-    html += `<p>Sold out: ${escapeHtml(String(rs.sold_out ?? 0))}, Restock: ${escapeHtml(String(rs.restock ?? 0))}, New: ${escapeHtml(String(rs.new ?? 0))}</p>`;
-    if (rs.items && rs.items.length) {
+    const rsSources = Array.isArray(rs.sources) && rs.sources.length ? rs.sources : null;
+    let html = `<p class="estimate-note"><strong>Estimated sales (${rsSources ? escapeHtml(rsSources.map(src => src.label || "Restricted source").join(", ")) : "Restricted source"}, 3-day window)</strong> &mdash; stock changes are not confirmed orders.</p>`;
+    if (rsSources) {
+      for (const src of rsSources) {
+        html += `<p><strong>${escapeHtml(src.label || "Restricted source")}</strong> &mdash; Sold out: ${escapeHtml(String(src.sold_out ?? 0))}, Restock: ${escapeHtml(String(src.restock ?? 0))}, New: ${escapeHtml(String(src.new ?? 0))}</p>`;
+      }
+    } else {
+      html += `<p>Sold out: ${escapeHtml(String(rs.sold_out ?? 0))}, Restock: ${escapeHtml(String(rs.restock ?? 0))}, New: ${escapeHtml(String(rs.new ?? 0))}</p>`;
+    }
+    const allItems = [];
+    if (rsSources) {
+      for (const src of rsSources) {
+        for (const it of (src.items || [])) allItems.push(it);
+      }
+    } else if (rs.items) {
+      for (const it of rs.items) allItems.push(it);
+    }
+    allItems.sort((a, b) => (b.t || "").localeCompare(a.t || ""));
+    if (allItems.length) {
       html += `<table><tr><th>Type</th><th>Time</th><th>Title</th><th>Price</th></tr>`;
-      for (const it of rs.items.slice(0, 50)) {
-        html += `<tr><td>${escapeHtml(it.type)}</td><td>${escapeHtml(it.t)}</td><td>${escapeHtml(it.title)}</td><td>${escapeHtml(it.price)}</td></tr>`;
+      for (const it of allItems.slice(0, 50)) {
+        const label = it.source_label ? `<br><small class="source-label">${escapeHtml(it.source_label)}</small>` : "";
+        html += `<tr><td>${escapeHtml(it.type)}</td><td>${escapeHtml(it.t)}</td><td>${escapeHtml(it.title)}${label}</td><td>${escapeHtml(it.price)}</td></tr>`;
       }
       html += `</table>`;
     }
