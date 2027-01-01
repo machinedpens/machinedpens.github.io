@@ -11,6 +11,7 @@
 <div class="admin-shell">
   <header class="admin-header">
     <h1>Admin Dashboard</h1>
+    <button id="theme-toggle" type="button" aria-label="Toggle light or dark mode">Dark</button>
     <div id="auth-box">
       <input type="password" id="access-code" placeholder="Admin access code">
       <button id="verify-btn">Verify</button>
@@ -20,6 +21,16 @@
   </header>
 
   <div class="admin-content">
+    <section id="panel-overview" class="panel overview-panel hidden">
+      <h2>Overview</h2>
+      <div class="controls" id="overview-controls">
+        <label>Range: </label>
+        <button class="ac-range-btn active" data-range="7d">7 days</button>
+        <button class="ac-range-btn" data-range="30d">30 days</button>
+      </div>
+      <div id="overview-content">Loading...</div>
+    </section>
+
     <section id="panel-health" class="panel health-panel hidden">
       <h2>System health</h2>
       <div id="health-content">Verifying...</div>
@@ -64,6 +75,7 @@
     </section>
   </div>
 </div>
+<script src="/admin/admin-charts.js"></script>
 <script src="/admin/admin.js"></script>
 </body>
 </html>
