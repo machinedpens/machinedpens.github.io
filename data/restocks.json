@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -1940,7 +1940,7 @@
           },
           "product": "Zirc CamPen w/Titanium Accents - Right and Left Hand",
           "product_url": "https://www.billetspin.com/campen/p/right-hand-zirc",
-          "qty": 5,
+          "qty": 4,
           "qty_variants": 1
         },
         {
@@ -6938,7 +6938,7 @@
           },
           "product": "TiBolt Pen the \"Original Bolt Action Pen\"",
           "product_url": "https://fellhoelter.com/products/fellhoelter-tibolt-pen-standard",
-          "qty": 6,
+          "qty": 5,
           "qty_variants": 1
         }
       ]
@@ -14983,7 +14983,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2026-12-31T23:48:17.634Z",
+      "changed_at": "2027-01-01T00:03:25.039Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15870,7 +15870,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2026-12-31T23:48:17.634Z",
+      "changed_at": "2027-01-01T00:03:25.039Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16625,7 +16625,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2026-12-31T23:48:17.634Z",
+      "changed_at": "2027-01-01T00:03:25.039Z",
       "in_stock": 74,
       "total": 310,
       "items": [
@@ -17601,8 +17601,8 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2026-12-31T23:48:17.634Z",
-      "in_stock": 246,
+      "changed_at": "2027-01-01T00:03:25.039Z",
+      "in_stock": 245,
       "total": 524,
       "items": [
         {
@@ -18387,17 +18387,6 @@
           "product": "Fellhoelter TinyBolt Pen - Warthog Engraved Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tiny-bolt-pen-titanium-warthog-engraved",
           "maker": "fellhoelter"
-        },
-        {
-          "name": "MachineWise ROTA Pen - Aqua Fade Dimple Titanium - Click Mechanism - #0423",
-          "url": "https://www.dlttrading.com/machinewise-rota-pen-aqua-fade-dimple-titanium-click-mechanism-0423-818",
-          "price": {
-            "amount": 350,
-            "currency": "USD"
-          },
-          "product": "MachineWise ROTA Pen - Aqua Fade Dimple Titanium - Click Mechanism - #0423",
-          "product_url": "https://www.dlttrading.com/machinewise-rota-pen-aqua-fade-dimple-titanium-click-mechanism-0423-818",
-          "maker": "machinewise"
         },
         {
           "name": "Maverick Customs FU Pen - Aluminum Cerakote #22",
@@ -20585,7 +20574,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2026-12-31T23:48:17.634Z",
+      "changed_at": "2027-01-01T00:03:25.039Z",
       "in_stock": 138,
       "total": 176,
       "items": [
@@ -23169,7 +23158,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2026-12-31T23:48:17.634Z",
+      "changed_at": "2027-01-01T00:03:25.039Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24385,7 +24374,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2026-12-31T23:48:17.634Z",
+      "changed_at": "2027-01-01T00:03:25.039Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25362,7 +25351,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2026-12-31T23:48:17.634Z",
+      "changed_at": "2027-01-01T00:03:25.039Z",
       "in_stock": 23,
       "total": 61,
       "items": [
@@ -26410,6 +26399,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-dlttrading-180044-20270101T000208",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "machinewise",
+      "watch_id": "dlttrading",
+      "product_name": "MachineWise ROTA Pen - Aqua Fade Dimple Titanium - Click Mechanism - #0423",
+      "product_url": "https://www.dlttrading.com/machinewise-rota-pen-aqua-fade-dimple-titanium-click-mechanism-0423-818",
+      "detected_at": "2027-01-01T00:02:08.193Z",
+      "price": {
+        "amount": 350,
+        "currency": "USD"
+      },
+      "source_url": "https://www.dlttrading.com/pens",
+      "product": "MachineWise ROTA Pen - Aqua Fade Dimple Titanium - Click Mechanism - #0423"
+    },
     {
       "id": "soldout-eknives-38445-20261231T234650",
       "type": "sold_out",
