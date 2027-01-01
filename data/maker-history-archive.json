@@ -19317,6 +19317,20 @@
     "amount": 79,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-karas-pen-co-68499691372644-20270101T164526",
+   "type": "sold_out",
+   "maker_slug": "karas-pen-co",
+   "watch_id": "karas-pen-co",
+   "product_name": "Bankers \"Illuminated\" Dragonskin Bolt – Monteverde P41BK Extra Fine Gel - Black",
+   "product": "Bankers \"Illuminated\" Dragonskin Bolt",
+   "product_url": "https://karaskustoms.com/products/bankers-illuminated-bolt",
+   "detected_at": "2027-01-01T16:45:26.710Z",
+   "price": {
+    "amount": 85,
+    "currency": "USD"
+   }
   }
  ]
 }
