@@ -225,14 +225,17 @@ function renderDrop(d, now) {
   }
 
   const actions = [];
-  if (d.official_url) actions.push(`<a class="drop-btn" href="${esc(d.official_url)}" rel="noopener">Official page</a>`);
-  if (d.source_url) actions.push(`<a class="${d.official_url ? "drop-src" : "drop-btn"}" href="${esc(d.source_url)}" rel="noopener">${esc(sourceLabel(d.source_url))}</a>`);
+  if (d.official_url) actions.push(`<a class="drop-btn" href="${esc(d.official_url)}" rel="noopener">${d.retailer_id === "urbanedc" ? "View at Urban EDC" : "Official page"}</a>`);
+  if (d.source_url && d.source_url !== d.official_url) actions.push(`<a class="${d.official_url ? "drop-src" : "drop-btn"}" href="${esc(d.source_url)}" rel="noopener">${esc(sourceLabel(d.source_url))}</a>`);
+  const imageHtml = typeof d.image === "string" && d.image.startsWith("https://")
+    ? '<a href="' + esc(d.official_url || d.source_url || "#") + '" rel="noopener"><img class="drop-image" src="' + esc(d.image) + '" alt="' + esc(d.product_name || "Pen") + '" width="160" height="160" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:160px;max-width:100%;height:auto;object-fit:contain;border-radius:8px;margin:0 0 12px"></a>'
+    : "";
   const caveat = d.status === "confirmed" ? "" :
     `<p class="drop-caveat">Not confirmed by the maker yet. Dates and prices can change.</p>`;
 
   const upcoming = state === "Upcoming";
   return `<article class="drop-card${state === "Live" ? " is-open" : ""}${upcoming ? " is-upcoming" : ""}" data-starts="${esc(d.starts_at || "")}" data-ends="${esc(d.ends_at || "")}" data-lifecycle="${esc(d.lifecycle || "")}">
-        <h3 class="drop-title">${esc(d.product_name || TYPE_DISPLAY[d.drop_type] || "Drop")}</h3>
+        ${imageHtml ? imageHtml + "\n        " : ""}<h3 class="drop-title">${esc(d.product_name || TYPE_DISPLAY[d.drop_type] || "Drop")}</h3>
         <p class="drop-line">${head.join(' <span class="drop-sep" aria-hidden="true">\u00b7</span> ')}</p>
         <dl class="drop-facts">
 ${facts.map(([k, v]) => `          <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
@@ -861,7 +864,7 @@ function cardsAssets(m, restocksHtml, kind) {
     : `<script src="/maker-cards.js?v=20261224f" defer><\/script>\n  <script src="/pen-photo.js?v=20261226b" defer><\/script>\n  `;
 }
 
-function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerNames = new Map(), qtyHistory = {}) {
+function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerNames = new Map(), qtyHistory = {}, retailerDrops = []) {
   const now = Date.now();
   const label = w.label || w.id;
   const description = `${label} is a pen retailer tracked on Machined Pens Stock Watch.`;
@@ -909,6 +912,13 @@ ${itemsHtml}
     </section>`;
   }
 
+  const upcomingRetailerDrops = retailerDrops
+    .filter((d) => d.retailer_id === w.id && makerNames.has(d.maker_slug) && dropBucket(d, now) === "upcoming")
+    .sort((a, b) => (a.starts_at || "").localeCompare(b.starts_at || ""));
+  const retailerDropsHtml = upcomingRetailerDrops.length
+    ? '<section class="maker-section maker-drops" aria-labelledby="drops-h"><h2 class="maker-kicker" id="drops-h">Upcoming drops</h2>' + upcomingRetailerDrops.map((d) => renderDrop(d, now)).join("") + "</section>"
+    : "";
+
   // Links section
   const linksHtml = `<section class="maker-section" aria-labelledby="links-h">
       <h2 class="maker-kicker" id="links-h">Links</h2>
@@ -944,13 +954,13 @@ ${itemsHtml}
     <h1 class="maker-name">${esc(label)}</h1>
     <p class="maker-loc">Retailer · Machined Pens Stock Watch</p>
 
-    ${stockHtml}
+${retailerDropsHtml ? retailerDropsHtml + "\n" : ""}    ${stockHtml}
     ${linksHtml}
   </main>
 
   <footer class="site-footer maker-foot">
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
-  </footer>
+  </footer>${upcomingRetailerDrops.length ? "\n  " + STATE_SCRIPT : ""}
   <script src="/restocks.js?v=20261231m" defer><\/script>
   <script src="/track.js?v=20261214e" defer><\/script>
   <script src="/xmas.js?v=20261224x" defer><\/script>
@@ -1177,7 +1187,7 @@ async function main() {
     const dir = join(retailersDir, w.id);
     await mkdir(dir, { recursive: true });
     const snapshot = (restocksData.stock_now || {})[w.id] || { items: [] };
-    await writeFile(join(dir, "index.html"), renderRetailerPage(w, snapshot, themeScriptAbs, favicon, header, makerNames, qtyHistoryByWatch), "utf8");
+    await writeFile(join(dir, "index.html"), renderRetailerPage(w, snapshot, themeScriptAbs, favicon, header, makerNames, qtyHistoryByWatch, drops), "utf8");
   }
   // Clean up old retailer directories
   const onDiskRetailers = await readdir(retailersDir).catch(() => []);

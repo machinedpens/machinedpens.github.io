@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2027-01-01",
   "drops": [
     {
       "id": "drop-modern-fuel-zr-side-click",
@@ -172,6 +172,167 @@
       "first_seen": "2026-12-07",
       "last_checked": "2026-12-09",
       "approved_at": "2026-12-09"
+    },
+    {
+      "id": "drop-84e45cc584",
+      "maker_slug": "tactile-turn",
+      "product_name": "Draftsman",
+      "drop_type": "release",
+      "status": "confirmed",
+      "lifecycle": "upcoming",
+      "starts_at": "2027-01-05T12:00:00-06:00",
+      "ends_at": null,
+      "timezone": "America/Chicago",
+      "date_text": null,
+      "prices": [
+        {
+          "amount": 159,
+          "currency": "USD",
+          "label": null
+        }
+      ],
+      "price_note": "Options: Standard, Short",
+      "source_url": "https://tactileturn.com/products/draftsman",
+      "official_url": "https://tactileturn.com/products/draftsman",
+      "image": "https://cdn.shopify.com/s/files/1/0082/2840/5353/files/10-S11-SEA-DFM.jpg?v=1794930961&width=400",
+      "first_seen": "2027-01-01",
+      "last_checked": "2027-01-01",
+      "approved_at": "2027-01-01"
+    },
+    {
+      "id": "drop-32e7959b21",
+      "maker_slug": "nottingham-tactical",
+      "product_name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Tumbled Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+      "drop_type": "release",
+      "status": "confirmed",
+      "lifecycle": "upcoming",
+      "starts_at": "2027-01-06T12:00:00-08:00",
+      "ends_at": null,
+      "timezone": "America/Los_Angeles",
+      "date_text": null,
+      "prices": [
+        {
+          "amount": 345,
+          "currency": "USD",
+          "label": null
+        }
+      ],
+      "price_note": "At Urban EDC · Options: G2 Mini, Parker, G2 Full Size",
+      "source_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-tumbled-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+      "official_url": "https://urbanedc.com/products/nottingham-tactical-x-urban-tibutton-single-lock-pen-tumbled-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip",
+      "image": "https://cdn.shopify.com/s/files/1/0990/8672/files/drop-date-0106-urban-x-nottingham-tactical-tibutton-single-lock-pen-tumbled-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-urban-edc-4363867.jpg?v=1798564273&width=400",
+      "first_seen": "2027-01-01",
+      "last_checked": "2027-01-01",
+      "approved_at": "2027-01-01",
+      "retailer_id": "urbanedc"
+    },
+    {
+      "id": "drop-3f33f24416",
+      "maker_slug": "q3d",
+      "product_name": "URBAN x Q3D Bolt Action Pen - Wave Ti Damascus & Machined Clip w/ Chaos Seigaiha™ - Parker",
+      "drop_type": "release",
+      "status": "confirmed",
+      "lifecycle": "upcoming",
+      "starts_at": "2027-01-06T12:00:00-08:00",
+      "ends_at": null,
+      "timezone": "America/Los_Angeles",
+      "date_text": null,
+      "prices": [
+        {
+          "amount": 1200,
+          "currency": "USD",
+          "label": null
+        }
+      ],
+      "price_note": "At Urban EDC",
+      "source_url": "https://urbanedc.com/products/urban-x-q3d-bolt-action-pen-wave-ti-damascus-machined-clip-w-chaos-seigaiha-parker",
+      "official_url": "https://urbanedc.com/products/urban-x-q3d-bolt-action-pen-wave-ti-damascus-machined-clip-w-chaos-seigaiha-parker",
+      "image": "https://cdn.shopify.com/s/files/1/0990/8672/files/drop-date-0106-urban-x-q3d-bolt-action-pen-wave-ti-damascus-machined-clip-w-chaos-seigaiha-parker-urban-edc-7396153.jpg?v=1798564272&width=400",
+      "first_seen": "2027-01-01",
+      "last_checked": "2027-01-01",
+      "approved_at": "2027-01-01",
+      "retailer_id": "urbanedc"
+    },
+    {
+      "id": "drop-665050e0a4",
+      "maker_slug": "nottingham-tactical",
+      "product_name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Battle Ground Two-Tone Ti Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+      "drop_type": "release",
+      "status": "confirmed",
+      "lifecycle": "upcoming",
+      "starts_at": "2027-01-13T12:00:00-08:00",
+      "ends_at": null,
+      "timezone": "America/Los_Angeles",
+      "date_text": null,
+      "prices": [
+        {
+          "amount": 395,
+          "currency": "USD",
+          "label": null
+        }
+      ],
+      "price_note": "At Urban EDC · Options: Parker, G2 Full Size",
+      "source_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+      "official_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+      "image": "https://cdn.shopify.com/s/files/1/0990/8672/files/drop-date-0618-nottingham-tactical-x-urban-tibutton-single-lock-pen-battle-ground-two-tone-ti-chaos-seigaiha-w-milled-chaos-seigaiha-clip-urban-edc-810387.jpg?v=1750180782&width=400",
+      "first_seen": "2027-01-01",
+      "last_checked": "2027-01-01",
+      "approved_at": "2027-01-01",
+      "retailer_id": "urbanedc"
+    },
+    {
+      "id": "drop-717280eb1b",
+      "maker_slug": "novel-carry",
+      "product_name": "URBAN x Novel Carry Axial Spinner Pen - Blurple Titanium w/ Blurple Titanium Chaos Seigaiha™ Bead",
+      "drop_type": "release",
+      "status": "confirmed",
+      "lifecycle": "upcoming",
+      "starts_at": "2027-01-13T12:00:00-08:00",
+      "ends_at": null,
+      "timezone": "America/Los_Angeles",
+      "date_text": null,
+      "prices": [
+        {
+          "amount": 169,
+          "currency": "USD",
+          "label": null
+        }
+      ],
+      "price_note": "At Urban EDC",
+      "source_url": "https://urbanedc.com/products/novel-carry-x-urban-axial-spinner-pen-blurple-titanium-w-blackwashed-chaos-seigaiha-bead",
+      "official_url": "https://urbanedc.com/products/novel-carry-x-urban-axial-spinner-pen-blurple-titanium-w-blackwashed-chaos-seigaiha-bead",
+      "image": "https://cdn.shopify.com/s/files/1/0990/8672/files/drop-date-0729-novel-carry-x-urban-axial-spinner-pen-blurple-titanium-w-blurple-titanium-chaos-seigaiha-bead-urban-edc-8338043.jpg?v=1784739319&width=400",
+      "first_seen": "2027-01-01",
+      "last_checked": "2027-01-01",
+      "approved_at": "2027-01-01",
+      "retailer_id": "urbanedc"
+    },
+    {
+      "id": "drop-921f1908d1",
+      "maker_slug": "nottingham-tactical",
+      "product_name": "URBAN x Nottingham Tactical TiButton Single Lock Pen - Black Ti Cerakote Chaos Seigaiha™ w/ Milled Chaos Seigaiha™ Clip",
+      "drop_type": "release",
+      "status": "confirmed",
+      "lifecycle": "upcoming",
+      "starts_at": "2027-02-10T12:00:00-08:00",
+      "ends_at": null,
+      "timezone": "America/Los_Angeles",
+      "date_text": null,
+      "prices": [
+        {
+          "amount": 445,
+          "currency": "USD",
+          "label": null
+        }
+      ],
+      "price_note": "At Urban EDC · Options: Parker, G2 Full Size",
+      "source_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-black-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+      "official_url": "https://urbanedc.com/products/nottingham-tactical-tibutton-single-lock-pen-black-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip-exclusive",
+      "image": "https://cdn.shopify.com/s/files/1/0990/8672/files/nottingham-tactical-x-urban-tibutton-single-lock-pen-black-ti-cerakote-chaos-seigaiha-w-milled-chaos-seigaiha-clip-urban-edc-923178.jpg?v=1749578985&width=400",
+      "first_seen": "2027-01-01",
+      "last_checked": "2027-01-01",
+      "approved_at": "2027-01-01",
+      "retailer_id": "urbanedc"
     }
   ]
 }
