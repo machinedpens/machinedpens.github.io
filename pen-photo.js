@@ -91,11 +91,62 @@
     }
   }
 
+  // Sold fast / Selling fast strip banners: same small photo icon as the stock cards (no inline photo).
+  // The banner itself is a link, so the icon is a span with role=button placed inside it.
+  function fastMeta(banner) {
+    var url = banner.getAttribute('href') || '';
+    if (!url || url === '#') return null;
+    var img = lookupImage(url);
+    if (!img) return null;
+    var nameEl = banner.querySelector('.sw-fast-name');
+    var title = ((nameEl ? nameEl.textContent : banner.textContent) || '').trim();
+    var labelEl = banner.querySelector('.sw-fast-label');
+    var label = labelEl ? (labelEl.textContent || '') : '';
+    var maker = label.indexOf('·') >= 0 ? label.split('·').slice(1).join('·').trim() : '';
+    return { card: banner, url: url, img: img, title: title, maker: maker, price: '' };
+  }
+
+  function enhanceFastBanner(banner) {
+    if (!banner || banner.querySelector('.pen-photo-btn')) return;
+    var meta = fastMeta(banner);
+    if (!meta) return;
+    var btn = document.createElement('span');
+    btn.className = 'pen-photo-btn sw-fast-photo';
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('tabindex', '0');
+    btn.setAttribute('aria-label', 'Show photo of ' + (meta.title || 'pen'));
+    btn.setAttribute('title', 'Show photo');
+    btn.innerHTML = CAMERA_SVG;
+    var dur = banner.querySelector('.sw-fast-dur');
+    banner.insertBefore(btn, dur || null);
+  }
+
+  function enhanceFastStrip() {
+    var banners = document.querySelectorAll('.sw-fast-stack .sw-fast');
+    for (var i = 0; i < banners.length; i++) enhanceFastBanner(banners[i]);
+  }
+
+  function fastStripList(banner) {
+    var strip = banner.closest('.sw-fast-stack') || document;
+    var banners = strip.querySelectorAll('.sw-fast');
+    var list = [], startIdx = 0;
+    for (var i = 0; i < banners.length; i++) {
+      var b = banners[i];
+      if (!b.querySelector('.pen-photo-btn')) continue;
+      var meta = fastMeta(b);
+      if (!meta) continue;
+      if (b === banner) startIdx = list.length;
+      list.push(meta);
+    }
+    return { list: list, startIdx: startIdx };
+  }
+
   function enhanceAll(root) {
     if (!imageMap) return;
     var scope = root && root.querySelectorAll ? root : document;
     var cards = scope.querySelectorAll('.pen-card');
     for (var i = 0; i < cards.length; i++) enhanceCard(cards[i]);
+    enhanceFastStrip();
     updateMakerPhotoButtons();
   }
 
@@ -398,9 +449,11 @@
   }
 
   function openPreview(btn) {
-    var card = btn.closest('.pen-card');
+    var fast = btn.closest('.sw-fast');
+    var card = fast || btn.closest('.pen-card');
     if (!card) return;
-    var res = collectListItems(card);
+    // Strip banners: Next/Prev step through the pens in that strip only.
+    var res = fast ? fastStripList(fast) : collectListItems(card);
     if (!res.list.length) return;
     items = res.list;
     openerBtn = btn;
@@ -437,6 +490,16 @@
     openerBtn = null;
   }
 
+  // Keyboard activation for the span photo icon on strip banners.
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var btn = ev.target && ev.target.closest ? ev.target.closest('.pen-photo-btn[role="button"]') : null;
+    if (!btn) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    openPreview(btn);
+  });
+
   document.addEventListener('click', function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest('.pen-photo-btn') : null;
     if (!btn) return;
@@ -447,7 +510,7 @@
 
   function observeDynamicLists() {
     if (typeof MutationObserver === 'undefined') return;
-    var targets = [document.getElementById('sw-feed'), document.getElementById('sw-stock')];
+    var targets = [document.getElementById('sw-feed'), document.getElementById('sw-stock'), document.getElementById('sw-selling-fast-top')];
     targets.forEach(function (el) {
       if (!el) return;
       var mo = new MutationObserver(function () { enhanceAll(el); });

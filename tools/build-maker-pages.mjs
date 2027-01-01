@@ -857,8 +857,8 @@ function historyAssets(m, kind) {
 function cardsAssets(m, restocksHtml, kind) {
   if (!restocksHtml || !restocksHtml.includes("data-maker-cards")) return "";
   return kind === "css"
-    ? `<link rel="stylesheet" href="/pen-card.css?v=20261218c">\n<link rel="stylesheet" href="/maker-cards.css?v=20261224f">\n<link rel="stylesheet" href="/pen-photo.css?v=20261226a">\n`
-    : `<script src="/maker-cards.js?v=20261224f" defer><\/script>\n  <script src="/pen-photo.js?v=20261226b" defer><\/script>\n  `;
+    ? `<link rel="stylesheet" href="/pen-card.css?v=20261218c">\n<link rel="stylesheet" href="/maker-cards.css?v=20261224f">\n<link rel="stylesheet" href="/pen-photo.css?v=20270101a">\n`
+    : `<script src="/maker-cards.js?v=20261224f" defer><\/script>\n  <script src="/pen-photo.js?v=20270101a" defer><\/script>\n  `;
 }
 
 function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerNames = new Map(), qtyHistory = {}) {

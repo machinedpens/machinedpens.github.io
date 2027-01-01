@@ -472,7 +472,9 @@ async function fetchEknivesStyleItems(watch) {
         const brandMatch = card.match(/data-test-info-type="brandName"[^>]*>([^<]*)</);
         const brand = brandMatch ? decodeEntities(brandMatch[1]).trim() : '';
         const priceMatch = card.match(/data-product-price-without-tax[^>]*>([^<]*)</i);
-        const priceValue = priceMatch ? parseFloat(priceMatch[1].replace(/[^0-9.]/g, '')) : NaN;
+        // Sold-out cards drop the price element but keep the price in the title link's aria-label ("..., $430.00").
+        const ariaPrice = priceMatch ? null : card.match(/aria-label="[^"]*,\s*\$([0-9][0-9,]*(?:\.[0-9]+)?)/i);
+        const priceValue = priceMatch ? parseFloat(priceMatch[1].replace(/[^0-9.]/g, '')) : (ariaPrice ? parseFloat(ariaPrice[1].replace(/,/g, '')) : NaN);
         const price = priceValue > 0 ? { amount: priceValue, currency: 'USD' } : null;
         const buttonMatch = card.match(/<a\b[^>]*class="[^"]*ek__cart__btn[^"]*"[^>]*>([\s\S]*?)<\/a>/i);
         const buttonText = buttonMatch ? decodeEntities(buttonMatch[1].replace(/<[^>]+>/g, '').trim()) : '';
@@ -1812,6 +1814,10 @@ async function main() {
     // Check for restocks, sold-outs, and new products, and update products
     for (const [pid, product] of Object.entries(products)) {
       const savedProduct = savedProducts[pid];
+      // Keep the last known price when a shop stops showing the price of a sold-out pen.
+      if (savedProduct && !(product.price && product.price.amount != null) && savedProduct.price && savedProduct.price.amount != null) {
+        product.price = savedProduct.price;
+      }
       const wasAvailable = savedProduct?.available === true;
       const isAvailable = product.available === true;
 
