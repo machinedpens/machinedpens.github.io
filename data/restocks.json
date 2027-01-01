@@ -14944,7 +14944,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-01T14:18:03.071Z",
+      "changed_at": "2027-01-01T14:33:04.597Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15831,7 +15831,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-01T14:18:03.071Z",
+      "changed_at": "2027-01-01T14:33:04.597Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16586,7 +16586,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2027-01-01T14:18:03.071Z",
+      "changed_at": "2027-01-01T14:33:04.597Z",
       "in_stock": 74,
       "total": 310,
       "items": [
@@ -17562,7 +17562,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2027-01-01T14:18:03.071Z",
+      "changed_at": "2027-01-01T14:33:04.597Z",
       "in_stock": 245,
       "total": 524,
       "items": [
@@ -20535,7 +20535,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-01T14:18:03.071Z",
+      "changed_at": "2027-01-01T14:33:04.597Z",
       "in_stock": 138,
       "total": 176,
       "items": [
@@ -23119,7 +23119,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2027-01-01T14:18:03.071Z",
+      "changed_at": "2027-01-01T14:33:04.597Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24335,7 +24335,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-01T14:18:03.071Z",
+      "changed_at": "2027-01-01T14:33:04.597Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25312,7 +25312,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-01T14:18:03.071Z",
+      "changed_at": "2027-01-01T14:33:04.597Z",
       "in_stock": 21,
       "total": 61,
       "items": [
@@ -34807,396 +34807,6 @@
       },
       "source_url": "https://everydaykaras.com/collections/all?sort_by=created-descending",
       "product": "Snow Flurry basik.000 Cerakote Limited Release"
-    },
-    {
-      "id": "soldout-modern-fuel-39300590272609-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "ADJUSTABLE BOLT ACTION PEN – Titanium / Smooth",
-      "product_url": "https://modernfuel.com/products/the-bolt-action",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 109,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "ADJUSTABLE BOLT ACTION PEN"
-    },
-    {
-      "id": "soldout-modern-fuel-48745861579043-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "ADJUSTABLE BOLT ACTION PEN – Bronze / Grooved",
-      "product_url": "https://modernfuel.com/products/the-bolt-action",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 99,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "ADJUSTABLE BOLT ACTION PEN"
-    },
-    {
-      "id": "soldout-modern-fuel-39300590174305-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "ADJUSTABLE BOLT ACTION PEN – Bronze / Smooth",
-      "product_url": "https://modernfuel.com/products/the-bolt-action",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 99,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "ADJUSTABLE BOLT ACTION PEN"
-    },
-    {
-      "id": "soldout-modern-fuel-48745861611811-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "ADJUSTABLE BOLT ACTION PEN – Copper / Grooved",
-      "product_url": "https://modernfuel.com/products/the-bolt-action",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 79,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "ADJUSTABLE BOLT ACTION PEN"
-    },
-    {
-      "id": "soldout-modern-fuel-39587713351777-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Two Bolt Action Pens – Titanium / Titanium",
-      "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 375,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Two Bolt Action Pens"
-    },
-    {
-      "id": "soldout-modern-fuel-39587713253473-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Two Bolt Action Pens – Titanium / Bronze",
-      "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 325,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Two Bolt Action Pens"
-    },
-    {
-      "id": "soldout-modern-fuel-39587712958561-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Two Bolt Action Pens – Bronze / Titanium",
-      "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 325,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Two Bolt Action Pens"
-    },
-    {
-      "id": "soldout-modern-fuel-39587712860257-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Two Bolt Action Pens – Bronze / Bronze",
-      "product_url": "https://modernfuel.com/products/two-bolt-action-pens",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 275,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Two Bolt Action Pens"
-    },
-    {
-      "id": "soldout-modern-fuel-39616190513249-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "THE BOLT ACTION WITH LEGENDS – Titanium",
-      "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 200,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "THE BOLT ACTION WITH LEGENDS"
-    },
-    {
-      "id": "soldout-modern-fuel-39616190447713-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "THE BOLT ACTION WITH LEGENDS – Bronze",
-      "product_url": "https://modernfuel.com/products/the-bolt-action-with-legends",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 150,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "THE BOLT ACTION WITH LEGENDS"
-    },
-    {
-      "id": "soldout-modern-fuel-54305004618019-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Adjustable Bolt Action Pen – Titanium / Smooth / Clipless",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 109,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Adjustable Bolt Action Pen"
-    },
-    {
-      "id": "soldout-modern-fuel-47206959972643-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Adjustable Bolt Action Pen – Titanium / Smooth / Clip",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 149,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Adjustable Bolt Action Pen"
-    },
-    {
-      "id": "soldout-modern-fuel-54305004585251-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Adjustable Bolt Action Pen – Bronze / Grooved / Clipless",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 99,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Adjustable Bolt Action Pen"
-    },
-    {
-      "id": "soldout-modern-fuel-49111522902307-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Adjustable Bolt Action Pen – Bronze / Grooved / Clip",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 119,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Adjustable Bolt Action Pen"
-    },
-    {
-      "id": "soldout-modern-fuel-54305004552483-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Adjustable Bolt Action Pen – Bronze / Smooth / Clipless",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 99,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Adjustable Bolt Action Pen"
-    },
-    {
-      "id": "soldout-modern-fuel-47206959874339-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Adjustable Bolt Action Pen – Bronze / Smooth / Clip",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 119,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Adjustable Bolt Action Pen"
-    },
-    {
-      "id": "soldout-modern-fuel-54305004519715-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Adjustable Bolt Action Pen – Copper / Grooved / Clipless",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 79,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Adjustable Bolt Action Pen"
-    },
-    {
-      "id": "soldout-modern-fuel-49111522869539-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Adjustable Bolt Action Pen – Copper / Grooved / Clip",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 139,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Adjustable Bolt Action Pen"
-    },
-    {
-      "id": "soldout-modern-fuel-49111522804003-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Adjustable Bolt Action Pen – Stainless Steel / Grooved / Clip",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 99,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Adjustable Bolt Action Pen"
-    },
-    {
-      "id": "soldout-modern-fuel-47206959677731-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "Adjustable Bolt Action Pen – Stainless Steel / Smooth / Clip",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 99,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "Adjustable Bolt Action Pen"
-    },
-    {
-      "id": "soldout-modern-fuel-54294225289507-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Titanium / Smooth",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 149,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP"
-    },
-    {
-      "id": "soldout-modern-fuel-54294225256739-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Bronze / Smooth",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 119,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP"
-    },
-    {
-      "id": "soldout-modern-fuel-54294227091747-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Bronze / Grooved",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 119,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP"
-    },
-    {
-      "id": "soldout-modern-fuel-54294227058979-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Copper / Grooved",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 139,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP"
-    },
-    {
-      "id": "soldout-modern-fuel-54294225191203-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Stainless Steel / Smooth",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 99,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP"
-    },
-    {
-      "id": "soldout-modern-fuel-54294227026211-20261218T143038",
-      "type": "sold_out",
-      "maker_slug": "modern-fuel",
-      "watch_id": "modern-fuel",
-      "product_name": "ADJUSTABLE BOLT ACTION PEN WITH CLIP – Stainless Steel / Grooved",
-      "product_url": "https://modernfuel.com/products/adjustable-bolt-action-pen-clip",
-      "detected_at": "2026-12-18T14:30:38.456Z",
-      "price": {
-        "amount": 99,
-        "currency": "USD"
-      },
-      "source_url": "https://modernfuel.com/",
-      "product": "ADJUSTABLE BOLT ACTION PEN WITH CLIP"
     }
   ]
 }
