@@ -19247,6 +19247,20 @@
     "amount": 209,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-magnus-pens-71876558946557-20270101T050047",
+   "type": "sold_out",
+   "maker_slug": "magnus-pens",
+   "watch_id": "magnus-pens",
+   "product_name": "PL-720-W: Bolty \"Box\"",
+   "product": "PL-720-W: Bolty \"Box\"",
+   "product_url": "https://magnuspens.com/products/pl-7185-l-bolty-box",
+   "detected_at": "2027-01-01T05:00:47.268Z",
+   "price": {
+    "amount": 247,
+    "currency": "USD"
+   }
   }
  ]
 }
