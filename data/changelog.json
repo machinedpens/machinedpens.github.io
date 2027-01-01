@@ -18,8 +18,13 @@
         },
         {
           "title": "Browse by retailer.",
-          "text": "You can now browse by retailer and get alerts from your favorite retailers.",
+          "text": "Tap At retailers on Stock Watch to see each retailer's in-stock pens from makers on the map, filter by maker, and get alerts from up to three favorite retailers.",
           "tag": "Stock Watch"
+        },
+        {
+          "title": "Maker page fixes.",
+          "text": "Sold-out pens on maker pages, including Tuff Writer, now link to the right pen and have the photo button, and sold-out pens show their last known price.",
+          "tag": "Map"
         }
       ]
     },
