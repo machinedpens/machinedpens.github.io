@@ -2966,6 +2966,18 @@
     if (!host) return;
     var liveCards = sellingFastCards;
     var historyCards = soldFastHistoryCards;
+    if (document.querySelector('script[data-dropping-soon]')) {
+      var stripNow = Date.now();
+      historyCards = historyCards.filter(function (c) {
+        var age = stripNow - Number(c.soldAtMs);
+        if (!(age >= 0 && age <= 72 * 60 * 60 * 1000)) return false;
+        if (!makerFilter || !makerFilter.ready || !makerFilter.onMap(c.maker)) return false;
+        var wid = String(c.watch_id || '');
+        var w = ((data && data.watch) || []).filter(function (x) { return x.id === wid; })[0];
+        var snap = data && data.stock_now && data.stock_now[wid];
+        return !/^private-/.test(wid) && !(w && (w.private || w.restricted)) && !(snap && (snap.private || snap.restricted));
+      });
+    }
     if (!liveCards.length && !historyCards.length) {
       host.innerHTML = '';
       host.hidden = true;
@@ -4830,6 +4842,14 @@
     });
     window.addEventListener('pageshow', function (e) { if (e.persisted) { checkAndRefresh(); checkStaleApp(true); } });
     setInterval(checkAndRefresh, PERIODIC_MS);
+    if (document.querySelector('script[data-dropping-soon]')) {
+      setInterval(function () {
+        if (loaded && soldFastHistoryCards.some(function (c) { return Date.now() - Number(c.soldAtMs) > 72 * 60 * 60 * 1000; })) {
+          soldFastHistoryCards = soldFastHistoryCards.filter(function (c) { return Date.now() - Number(c.soldAtMs) <= 72 * 60 * 60 * 1000; });
+          renderSellingFastTop();
+        }
+      }, 30000);
+    }
 
     // Service Worker message listener for push notification deep links
     if (navigator.serviceWorker) {
