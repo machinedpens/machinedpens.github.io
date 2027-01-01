@@ -168,7 +168,7 @@
   }
 
   Promise.all([
-    getJson('/data/drops.json?v=20261209d').catch(function () { return { drops: [] }; }),
+    getJson('/data/drops.json?v=20270101a').catch(function () { return { drops: [] }; }),
     getJson('/makers.json?v=20261209d').catch(function () { return { makers: [] }; }),
     getJson('/data/retailer-brand-aliases.json?v=20261216t').catch(function () { return null; })
   ]).then(function (res) {

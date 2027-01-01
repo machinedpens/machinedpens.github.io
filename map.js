@@ -93,7 +93,7 @@
 
   // drops.json is optional: a missing or invalid file logs an error and the map
   // simply shows no drops. It must never take the map down with it.
-  var dropsPromise = d3.json("data/drops.json?v=20261209b").catch(function (err) {
+  var dropsPromise = d3.json("data/drops.json?v=20270101a").catch(function (err) {
     console.error("drops.json unavailable; showing no drops", err);
     return { drops: [] };
   });
