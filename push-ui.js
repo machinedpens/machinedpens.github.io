@@ -108,6 +108,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
   function savePrefs(prefs) {
     if (prefs && typeof prefs === "object") prefs.retailerSources = selectedRetailerSources.slice();
+    if (prefs && typeof prefs === "object" && followedRetailersKnown) prefs.followedRetailers = selectedFollowedRetailers.slice();
     // Keyword alerts: a save that does not mention keywords keeps the stored ones.
     if (prefs && typeof prefs === "object" && prefs.keywords === undefined) {
       var prevPrefs = loadPrefs();
@@ -228,6 +229,33 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       return p && Array.isArray(p.retailerSources) ? p.retailerSources.filter(function (x) { return typeof x === "string"; }) : [];
     } catch (e) { return []; }
   })();
+  // ---------- RETAILERS YOU FOLLOW (public retailers only) ----------
+  var MAX_FOLLOWED_RETAILERS = 3;
+  var publicRetailers = []; // [{id,label}] from /data/restocks.json, retailer watches only
+  var followedRetailersKnown = false;
+  var selectedFollowedRetailers = (function () {
+    try {
+      var raw = localStorage.getItem(PREFS_KEY);
+      var p = raw ? JSON.parse(raw) : null;
+      if (p && Array.isArray(p.followedRetailers)) {
+        followedRetailersKnown = true;
+        return p.followedRetailers.filter(function (x) { return typeof x === "string"; });
+      }
+    } catch (e) {}
+    return [];
+  })();
+  var pendingRetailer = null;
+  function loadPublicRetailers() {
+    return fetch("/data/restocks.json").then(function (res) { return res.ok ? res.json() : null; }).then(function (d) {
+      publicRetailers = ((d && d.watch) || []).filter(function (w) { return w && w.retailer === true && !w.private; })
+        .map(function (w) { return { id: w.id, label: w.label || w.id }; })
+        .sort(function (a, b) { return a.label.localeCompare(b.label); });
+      var ids = publicRetailers.map(function (r) { return r.id; });
+      selectedFollowedRetailers = selectedFollowedRetailers.filter(function (id) { return ids.indexOf(id) !== -1; });
+      if (sheet && !sheet.querySelector(".alerts-retailers") && publicRetailers.length) { closeSheet(); openSheet(); }
+    }).catch(function () {});
+  }
+
   function privateSlugs() { return privateSources.map(function (s) { return s.slug; }); }
   function loadPrivateSources(code) {
     if (!PUSH_WORKER_URL || !code) return;
@@ -292,6 +320,8 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
         retailerSources: selectedRetailerSources.filter(function (s) { return privateSlugs().indexOf(s) !== -1 || !privateLoaded; }),
         accessCode: accessCode
     };
+    // Only send the followed-retailer list once this browser knows it, so older saved choices are kept.
+    if (followedRetailersKnown) body.followedRetailers = selectedFollowedRetailers.slice(0, MAX_FOLLOWED_RETAILERS);
     if (KW_SEND_TO_SERVER) {
       var kw = keywordsForSave((makers || []).concat(body.retailerSources || []));
       if (kw) body.keywords = kw;
@@ -1144,6 +1174,19 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     toggleBtn.setAttribute("aria-expanded", "true");
   }
 
+  function applyPendingRetailer() {
+    if (!pendingRetailer) return;
+    var rid = pendingRetailer;
+    loadPublicRetailers().then(function () {
+      if (publicRetailers.some(function (r) { return r.id === rid; }) && selectedFollowedRetailers.indexOf(rid) === -1 && selectedFollowedRetailers.length < MAX_FOLLOWED_RETAILERS) {
+        selectedFollowedRetailers.push(rid);
+        followedRetailersKnown = true;
+      }
+      pendingRetailer = null;
+      if (sheet) { closeSheet(); openSheet(); }
+    });
+  }
+
   function closeSheet() {
     if (!sheet) return;
     if (makerScreen) {
@@ -1399,6 +1442,38 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     optLabel.appendChild(optNote);
     body.appendChild(optLabel);
 
+    // Retailers section
+    if (publicRetailers.length) {
+      var rtWrap = document.createElement("div");
+      rtWrap.className = "alerts-retailers";
+      var rtHead = document.createElement("p");
+      rtHead.className = "alerts-note";
+      rtHead.textContent = "Retailers: get alerts when pens from makers on the map are new or back in stock at a retailer (up to " + MAX_FOLLOWED_RETAILERS + ").";
+      rtWrap.appendChild(rtHead);
+      publicRetailers.forEach(function (rt) {
+        var l = document.createElement("label");
+        l.className = "alerts-opt";
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = rt.id;
+        cb.checked = selectedFollowedRetailers.indexOf(rt.id) !== -1;
+        cb.addEventListener("change", function () {
+          var i = selectedFollowedRetailers.indexOf(rt.id);
+          if (cb.checked && i === -1) {
+            if (selectedFollowedRetailers.length >= MAX_FOLLOWED_RETAILERS) { cb.checked = false; return; }
+            selectedFollowedRetailers.push(rt.id);
+          }
+          if (!cb.checked && i !== -1) selectedFollowedRetailers.splice(i, 1);
+          followedRetailersKnown = true;
+          updateActions();
+        });
+        l.appendChild(cb);
+        l.appendChild(document.createTextNode(" " + rt.label));
+        rtWrap.appendChild(l);
+      });
+      body.appendChild(rtWrap);
+    }
+
     if (privateSources.length) {
       var privWrap = document.createElement("div");
       privWrap.className = "alerts-private";
@@ -1573,7 +1648,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
 
     function updateActions() {
       actions.innerHTML = "";
-      var canAct = selectedMakers.length > 0 || selectedRetailerSources.length > 0;
+      var canAct = selectedMakers.length > 0 || selectedRetailerSources.length > 0 || selectedFollowedRetailers.length > 0;
       var codeReady = !accessCodeInput || String(accessCodeInput.value || "").trim().length > 0;
       if (isSubscribed) {
         // Save button
@@ -2059,6 +2134,19 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       .catch(function () {
         // leave makersList empty and selectionReady unchanged; sheet will retry
       });
+
+    loadPublicRetailers();
+
+    // Retailer page button: open the alerts dialog with this retailer selected.
+    var rtBtn = document.querySelector("[data-retailer-alert]");
+    if (rtBtn) {
+      rtBtn.addEventListener("click", function () {
+        var rid = rtBtn.getAttribute("data-retailer-alert");
+        pendingRetailer = rid;
+        if (!sheet) openSheet();
+        applyPendingRetailer();
+      });
+    }
 
     // Toggle button
     toggleBtn.addEventListener("click", function () {

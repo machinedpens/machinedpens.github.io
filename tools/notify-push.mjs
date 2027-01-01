@@ -347,6 +347,40 @@ async function main() {
     });
   }
 
+  // Followed-retailer alerts: one batch per public retailer with new/restock pens in this run.
+  // The Worker sends them to people who follow that retailer, skipping pen events they
+  // already get through a maker alert (matched by event id).
+  {
+    const byRetailer = new Map();
+    for (const e of candidates) {
+      const watch = watchById.get(e.watch_id);
+      if (!watch || !watch.retailer || watch.private) continue;
+      if (!byRetailer.has(watch.id)) byRetailer.set(watch.id, { label: watch.label || watch.id, events: [], names: [] });
+      const rb = byRetailer.get(watch.id);
+      rb.events.push(e.id);
+      const name = String(e.product || e.product_name || '').replace(/^undefined\s+-\s+/i, '');
+      if (name && !rb.names.includes(name)) rb.names.push(name);
+    }
+    for (const [rid, rb] of byRetailer) {
+      const n = rb.names.length;
+      const title = n === 1 ? rb.label + ': new pen in stock' : rb.label + ': ' + n + ' pens in stock';
+      let body = rb.names.slice(0, 3).join(', ');
+      if (n > 3) body += ' +' + (n - 3) + ' more';
+      batches.push({
+        key: rid + '|followed_retailer',
+        maker: rid,
+        source: 'followed_retailer',
+        has_direct_shop: false,
+        title: title.slice(0, 120),
+        body: truncate((body || '').trim(), 200) || 'In stock',
+        url: safePushUrl('/retailers/' + rid + '/'),
+        tag: 'retailer-' + rid,
+        events: rb.events.slice(0, 200),
+        event_ids: rb.events,
+      });
+    }
+  }
+
   // Sort by maker then source
   batches.sort((a, b) => {
     if (a.maker !== b.maker) return a.maker.localeCompare(b.maker);
@@ -379,7 +413,8 @@ async function main() {
   let remaining = 0;
 
   // Prepare batches without event_ids for sending
-  const sendBatches = batches.map(({ event_ids, ...b }) => b);
+  // events (ids) go to the Worker so followed-retailer alerts can skip pens already sent as maker alerts.
+  const sendBatches = batches.map(({ event_ids, ...b }) => ({ ...b, ...(b.events ? {} : { events: (event_ids || []).slice(0, 200) }) }));
 
   do {
     loops++;

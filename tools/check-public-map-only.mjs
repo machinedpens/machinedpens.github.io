@@ -69,7 +69,7 @@ export async function checkPublic(root = ROOT) {
       if (dir !== 'retailers') continue;
       const watch = watchById[sub] || { id: sub, retailer: true };
       // Walk groups in order so each item is checked with its group maker.
-      const re = /<details class="sw-maker-group" data-maker="([^"]+)"|<li class="restock-item">([\s\S]*?)<\/li>/g;
+      const re = /<details class="sw-maker-group" data-maker="([^"]+)"|<li class="restock-item(?: pen-card[^"]*)?"([\s\S]*?)<\/li>/g;
       let group = null;
       for (const m of html.matchAll(re)) {
         if (m[1]) { group = m[1]; continue; }
