@@ -122,6 +122,8 @@ async function healthRestrictedSource(env) {
 async function subscribersSection(env) {
   let total = 0;
   const byTier = { public: 0, friend: 0, admin: 0 };
+  const signupByDate = {};
+  const retailerCounts = {};
   let subCursor;
   for (;;) {
     const page = await env.SUBS.list({ prefix: "sub:", limit: 1000, cursor: subCursor });
@@ -131,8 +133,23 @@ async function subscribersSection(env) {
         const raw = await env.SUBS.get(keyObj.name);
         const rec = raw ? JSON.parse(raw) : null;
         const tier = rec && rec.tier ? rec.tier : "public";
-        if (byTier[tier] !== undefined) byTier[tier]++;
-        else byTier.public++;
+        const t = byTier[tier] !== undefined ? tier : "public";
+        byTier[t]++;
+        if (rec && rec.created) {
+          const d = new Date(Number(rec.created) * 1000);
+          if (!isNaN(d.getTime())) {
+            const date = d.toISOString().slice(0, 10);
+            if (!signupByDate[date]) signupByDate[date] = { public: 0, friend: 0, admin: 0 };
+            signupByDate[date][t]++;
+          }
+        }
+        if (rec && Array.isArray(rec.followedRetailers)) {
+          for (const r of rec.followedRetailers) {
+            if (r == null) continue;
+            const name = String(r);
+            retailerCounts[name] = (retailerCounts[name] || 0) + 1;
+          }
+        }
       } catch {
         byTier.public++;
       }
@@ -163,10 +180,23 @@ async function subscribersSection(env) {
 
   follows.sort((a, b) => b.count - a.count);
 
+  const signup_history = Object.keys(signupByDate).sort().map(date => ({
+    date,
+    public: signupByDate[date].public,
+    friend: signupByDate[date].friend,
+    admin: signupByDate[date].admin
+  }));
+
+  const retailer_follows = Object.keys(retailerCounts)
+    .map(name => ({ name, count: retailerCounts[name] }))
+    .sort((a, b) => b.count - a.count);
+
   return {
     total,
     by_tier: byTier,
     follows,
+    signup_history,
+    retailer_follows,
     note: "Read-only. No subscriber ids, push endpoints, or push keys returned."
   };
 }
@@ -227,6 +257,7 @@ async function analyticsSection(env, start, end) {
   const topPages = [];
   const events = [];
   const eventsByPrefix = {};
+  const alertOpensByDate = {};
 
   const hits = hitsRes && Array.isArray(hitsRes.hits) ? [...hitsRes.hits] : [];
   let moreHits = !!(hitsRes && hitsRes.more);
@@ -250,6 +281,14 @@ async function analyticsSection(env, start, end) {
         const prefix = String(eventName).split("/")[0].replace(/-/g, "_");
         eventsByPrefix[prefix] = (eventsByPrefix[prefix] || 0) + (hit.count || 0);
         events.push({ event: eventName, count: hit.count || 0 });
+        if (String(eventName).startsWith("push-open/") && Array.isArray(hit.stats)) {
+          for (const s of hit.stats) {
+            const date = s.day || s.date || "";
+            if (!date) continue;
+            const val = s.daily != null ? s.daily : (s.weekly != null ? s.weekly : (s.monthly != null ? s.monthly : 0));
+            alertOpensByDate[date] = (alertOpensByDate[date] || 0) + (Number(val) || 0);
+          }
+        }
       }
     }
   }
@@ -259,6 +298,7 @@ async function analyticsSection(env, start, end) {
     range: { start: startStr, end: endStr },
     total: totalRes || { total: 0, total_events: 0, total_utc: new Date().toISOString().split("T")[0], stats: [] },
     views_over_time: totalRes && Array.isArray(totalRes.stats) ? totalRes.stats.map(d => ({ date: d.day || d.date || "", count: d.daily ?? d.count ?? 0 })) : [],
+    alert_opens_over_time: Object.keys(alertOpensByDate).sort().map(date => ({ date, count: alertOpensByDate[date] })),
     top_pages: topPages,
     events: events,
     events_by_prefix: eventsByPrefix,

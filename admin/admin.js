@@ -10,6 +10,108 @@
   const authStatus = document.getElementById("auth-status");
   const panelHealth = document.getElementById("panel-health");
   const panelNotHealth = document.getElementById("panel-not-health");
+  const panelOverview = document.getElementById("panel-overview");
+
+  // ---- Theme (reuse site palette from /style.css) ----
+  const THEME_KEY = "maker-map-theme";
+  const MODE_KEY = "maker-map-mode";
+
+  function safeGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
+  function safeSet(key, val) { try { localStorage.setItem(key, val); } catch {} }
+
+  function resolveTheme() {
+    let theme = safeGet(THEME_KEY) || "default";
+    let mode = safeGet(MODE_KEY);
+    if (theme === "light" || theme === "dark") { mode = theme; theme = "default"; }
+    if (!mode) {
+      mode = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    }
+    let urlMode = null;
+    try { urlMode = new URLSearchParams(location.search).get("mode"); } catch {}
+    if (urlMode) {
+      const m = String(urlMode);
+      if (m === "light" || m === "dark") { theme = "default"; mode = m; }
+      else if (m.endsWith("-light")) { theme = m.slice(0, -6); mode = "light"; }
+      else if (m.endsWith("-dark")) { theme = m.slice(0, -5); mode = "dark"; }
+      else { theme = m; }
+    }
+    return { theme, mode };
+  }
+
+  function applyTheme() {
+    const { theme, mode } = resolveTheme();
+    const html = document.documentElement;
+    html.setAttribute("data-mode", mode);
+    html.setAttribute("data-family", theme);
+    html.setAttribute("data-theme", theme === "default" ? mode : theme);
+    if (theme === "default") html.removeAttribute("data-fun");
+    else html.setAttribute("data-fun", "1");
+    const btn = document.getElementById("theme-toggle");
+    if (btn) btn.textContent = mode === "dark" ? "Light" : "Dark";
+  }
+
+  async function injectThemeVars() {
+    try {
+      const res = await fetch("/style.css", { cache: "force-cache" });
+      if (!res.ok) return;
+      let css = await res.text();
+      css = css.replace(/\/\*[\s\S]*?\*\//g, "");
+      const rules = [];
+      const re = /([^{}]+)\{([^{}]*)\}/g;
+      let m;
+      while ((m = re.exec(css))) {
+        const selector = m[1].trim();
+        const body = m[2].trim();
+        if (!body) continue;
+        const parts = selector.split(",").map(s => s.trim()).filter(Boolean);
+        if (!parts.length) continue;
+        const ok = parts.every(p => p.startsWith(":root") && !/[\s>+~]/.test(p.slice(5)));
+        if (ok) rules.push(selector + "{" + body + "}");
+      }
+      if (rules.length) {
+        const style = document.createElement("style");
+        style.id = "admin-theme-vars";
+        style.textContent = rules.join("\n");
+        document.head.appendChild(style);
+      }
+    } catch {}
+  }
+
+  applyTheme();
+  injectThemeVars();
+
+  const themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const { mode } = resolveTheme();
+      safeSet(MODE_KEY, mode === "dark" ? "light" : "dark");
+      try {
+        const url = new URL(location.href);
+        if (url.searchParams.has("mode")) {
+          url.searchParams.delete("mode");
+          history.replaceState(null, "", url.pathname + url.search + url.hash);
+        }
+      } catch {}
+      applyTheme();
+    });
+  }
+  window.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY || e.key === MODE_KEY) applyTheme();
+  });
+  if (window.matchMedia) {
+    try {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+        if (!safeGet(MODE_KEY)) applyTheme();
+      });
+    } catch {}
+  }
+
+  // ---- Overview state ----
+  let locked = false;
+  let overviewRequestId = 0;
+  let overviewLoading = false;
+  let overviewError = "";
+  const overviewState = { rangeDays: 7, analytics: null, subscribers: null, restocks: null, stockError: false };
 
   function escapeHtml(text) {
     if (text == null) return "";
@@ -22,12 +124,14 @@
     if (show) {
       panelHealth.classList.remove("hidden");
       panelNotHealth.classList.remove("hidden");
+      panelOverview.classList.remove("hidden");
       lockBtn.style.display = "inline-block";
       verifyBtn.style.display = "none";
       accessCodeInput.style.display = "none";
     } else {
       panelHealth.classList.add("hidden");
       panelNotHealth.classList.add("hidden");
+      panelOverview.classList.add("hidden");
       lockBtn.style.display = "none";
       verifyBtn.style.display = "inline-block";
       accessCodeInput.style.display = "inline-block";
@@ -35,13 +139,16 @@
   }
 
   lockBtn.addEventListener("click", () => {
+    locked = true;
     sessionStorage.removeItem(ACCESS_CODE_KEY);
     showPanels(false);
     authStatus.textContent = "Locked.";
+    resetOverviewState();
     document.getElementById("health-content").innerHTML = "";
     document.getElementById("analytics-content").innerHTML = "";
     document.getElementById("sales-content").innerHTML = "";
     document.getElementById("subscribers-content").innerHTML = "";
+    document.getElementById("overview-content").innerHTML = "";
     const freshClear = document.getElementById("stock-freshness");
     const watchClear = document.getElementById("watch-table");
     if (freshClear) freshClear.innerHTML = "";
@@ -51,6 +158,7 @@
   const saved = sessionStorage.getItem(ACCESS_CODE_KEY);
   if (saved) {
     accessCodeInput.value = saved;
+    locked = false;
     showPanels(true);
     loadDashboard(saved);
   }
@@ -82,6 +190,7 @@
       }
       const data = await res.json();
       sessionStorage.setItem(ACCESS_CODE_KEY, code);
+      locked = false;
       showPanels(true);
       authStatus.textContent = "";
       renderDashboard(data);
@@ -111,13 +220,108 @@
   }
 
   function renderDashboard(data) {
+    if (locked) return;
     const sections = data.sections || {};
     if (sections.health) renderHealth(sections.health);
-    if (sections.subscribers) renderSubscribers(sections.subscribers);
-    if (sections.analytics) renderAnalytics(sections.analytics);
+    if (sections.subscribers) { overviewState.subscribers = sections.subscribers; renderSubscribers(sections.subscribers); }
+    if (sections.analytics) { overviewState.analytics = sections.analytics; renderAnalytics(sections.analytics); }
     if (sections.sales_private) renderSalesPrivate(sections.sales_private);
+    renderOverview();
     loadPublicSales();
   }
+
+  function renderOverview() {
+    const el = document.getElementById("overview-content");
+    if (!el) return;
+    if (locked) { el.innerHTML = ""; return; }
+    if (overviewLoading) { el.innerHTML = "<p>Loading\u2026</p>"; return; }
+    if (!window.AdminCharts) { el.innerHTML = "<p>Charts unavailable.</p>"; return; }
+    el.innerHTML = "";
+    if (overviewError) {
+      const err = document.createElement("p");
+      err.className = "ac-note";
+      err.textContent = overviewError;
+      el.appendChild(err);
+    }
+    const chartEl = document.createElement("div");
+    el.appendChild(chartEl);
+    window.AdminCharts.render(chartEl, {
+      rangeDays: overviewState.rangeDays,
+      analytics: overviewState.analytics,
+      subscribers: overviewState.subscribers,
+      restocks: overviewState.restocks,
+      stockError: overviewState.stockError
+    });
+  }
+
+  function setOverviewRangeButtons(rangeDays) {
+    overviewRangeBtns.forEach(b => {
+      const r = b.getAttribute("data-range") === "30d" ? 30 : 7;
+      b.classList.toggle("active", r === rangeDays);
+    });
+  }
+
+  function resetOverviewState() {
+    overviewRequestId++;
+    overviewLoading = false;
+    overviewError = "";
+    overviewState.rangeDays = 7;
+    overviewState.analytics = null;
+    overviewState.subscribers = null;
+    overviewState.restocks = null;
+    overviewState.stockError = false;
+    setOverviewRangeButtons(7);
+  }
+
+  async function loadOverviewAnalytics(rangeDays) {
+    const code = sessionStorage.getItem(ACCESS_CODE_KEY);
+    if (!code || locked) return;
+    const reqId = ++overviewRequestId;
+    overviewLoading = true;
+    overviewError = "";
+    setOverviewRangeButtons(rangeDays);
+    renderOverview();
+    const end = new Date();
+    end.setUTCHours(23, 59, 59, 999);
+    const start = new Date(end);
+    start.setUTCDate(start.getUTCDate() - (rangeDays - 1));
+    start.setUTCHours(0, 0, 0, 0);
+    const body = { accessCode: code, sections: ["analytics"], start: start.toISOString(), end: end.toISOString() };
+    try {
+      const res = await fetch(`${API_BASE}/dashboard/data`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Origin: "https://machinedpens.github.io" },
+        body: JSON.stringify(body)
+      });
+      if (locked || reqId !== overviewRequestId) return;
+      if (!res.ok) throw new Error("request failed");
+      const data = await res.json();
+      if (locked || reqId !== overviewRequestId) return;
+      if (!data.sections || !data.sections.analytics) throw new Error("no analytics");
+      overviewState.analytics = data.sections.analytics;
+      overviewState.rangeDays = rangeDays;
+      overviewLoading = false;
+      overviewError = "";
+      setOverviewRangeButtons(rangeDays);
+      renderOverview();
+    } catch (e) {
+      if (locked || reqId !== overviewRequestId) return;
+      overviewLoading = false;
+      overviewError = "Could not load the selected range. Showing the previous range.";
+      setOverviewRangeButtons(overviewState.rangeDays);
+      renderOverview();
+    }
+  }
+
+  const overviewRangeBtns = document.querySelectorAll("#overview-controls .ac-range-btn");
+  overviewRangeBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const rangeDays = btn.getAttribute("data-range") === "30d" ? 30 : 7;
+      if (rangeDays === overviewState.rangeDays) return;
+      loadOverviewAnalytics(rangeDays);
+    });
+  });
+  setOverviewRangeButtons(overviewState.rangeDays);
 
   function badgeHtml(status) {
     const cls = "badge-" + (status || "unknown");
@@ -288,6 +492,10 @@
       const restocks = await restocksRes.json();
       const qtyHistory = await qtyRes.json();
 
+      overviewState.restocks = restocks;
+      overviewState.stockError = false;
+      renderOverview();
+
       // Stock data freshness: use newest detected_at among restocks events
       let newestDetected = 0;
       const events = restocks.restocks || [];
@@ -339,6 +547,8 @@
     } catch (e) {
       freshEl.textContent = "Unable to load public stock data.";
       tableEl.textContent = "Unable to load watch data.";
+      overviewState.stockError = true;
+      renderOverview();
     }
   }
 
