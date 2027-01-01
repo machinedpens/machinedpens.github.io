@@ -543,7 +543,7 @@ test('grouping, silent skips, a chunked loop, and a failed post that can be retr
   assert.equal(posts.length, 2);
   assert.equal(posts[0].url, '/notify');
   assert.equal(posts[0].auth, 'Bearer secret');
-  assert.equal(posts[0].body.batches.length, 3);
+  assert.equal(posts[0].body.batches.filter((b) => b.source !== 'followed_retailer').length, 3);
   const state = await readState(dir);
   for (const id of ['b1', 'b2', 'r1', 'old', 'blank']) {
     assert.ok(state.announced.includes(id), id);

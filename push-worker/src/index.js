@@ -43,6 +43,7 @@ const MAX_NOTIFY_BODY_CHARS = 200000;
 const MAX_ENDPOINT_LEN = 1000;
 const MAX_KEY_LEN = 200;
 const MAX_MAKERS = 70;
+const MAX_FOLLOWED_RETAILERS = 3;
 const MAX_URL_LEN = 500;
 const MAX_TAG_LEN = 80;
 const TEST_COOLDOWN_SEC = 30;
@@ -185,9 +186,16 @@ function validateSubscriptionBody(body) {
   if (!validateKeys(keys)) return { error: "invalid keys" };
   const retailerSources = body.retailerSources === undefined ? [] : body.retailerSources;
   if (!validateMakers(retailerSources, true) || retailerSources.length > 20) return { error: "invalid makers" };
-  if (!validateMakers(makers, retailerSources.length > 0)) return { error: "invalid makers" };
+  if (!validateMakers(makers, retailerSources.length > 0 || (Array.isArray(body.followedRetailers) && body.followedRetailers.length > 0))) return { error: "invalid makers" };
   if (typeof retailers !== "boolean") return { error: "retailers must be boolean" };
-  return { endpoint, keys, makers, retailers, retailerSources };
+  // followedRetailers (optional): public retailers this person wants alerts from.
+  // Omitted (older pages, background resync) keeps the saved list.
+  const followedRetailers = body.followedRetailers;
+  if (followedRetailers !== undefined && (!validateMakers(followedRetailers, true) || followedRetailers.length > MAX_FOLLOWED_RETAILERS)) {
+    return { error: "invalid retailers" };
+  }
+  return { endpoint, keys, makers, retailers, retailerSources, followedRetailers };
+
 }
 
 function accessCodeConfigured(env) {
@@ -410,7 +418,12 @@ function validateNotifyBody(body) {
     const { key, maker, source, has_direct_shop, title, body: bodyText, url, tag } = batch;
     if (typeof key !== "string" || key.length === 0) return { error: "batch missing key" };
     if (typeof maker !== "string" || !MAKER_SLUG_RE.test(maker)) return { error: "invalid maker" };
-    if (source !== "direct" && source !== "retailer") return { error: "invalid source" };
+    if (source !== "direct" && source !== "retailer" && source !== "followed_retailer") return { error: "invalid source" };
+    if (batch.events !== undefined) {
+      if (!Array.isArray(batch.events) || batch.events.length > 200 || batch.events.some((e) => typeof e !== "string" || e.length > 200)) {
+        return { error: "invalid events" };
+      }
+    }
     if (typeof has_direct_shop !== "boolean") return { error: "has_direct_shop must be boolean" };
     if (typeof title !== "string") return { error: "title must be string" };
     const trimmedTitle = title.trim();
@@ -471,6 +484,29 @@ export async function readIndex(env, maker) {
   return val ? JSON.parse(val) : [];
 }
 
+async function readRetailerIndex(env, retailer) {
+  const val = await env.SUBS.get("ridx:" + retailer);
+  return val ? JSON.parse(val) : [];
+}
+
+async function writeRetailerIndex(env, retailer, arr) {
+  if (arr.length === 0) await env.SUBS.delete("ridx:" + retailer);
+  else await env.SUBS.put("ridx:" + retailer, JSON.stringify(arr));
+}
+
+async function addToRetailerIndex(env, retailer, id) {
+  const arr = await readRetailerIndex(env, retailer);
+  if (arr.includes(id)) return;
+  arr.push(id);
+  await writeRetailerIndex(env, retailer, arr);
+}
+
+async function removeFromRetailerIndex(env, retailer, id) {
+  const arr = await readRetailerIndex(env, retailer);
+  const filtered = arr.filter((x) => x !== id);
+  if (filtered.length !== arr.length) await writeRetailerIndex(env, retailer, filtered);
+}
+
 async function writeIndex(env, maker, arr) {
   if (arr.length === 0) {
     await env.SUBS.delete(`idx:${maker}`);
@@ -504,6 +540,9 @@ async function removeFromIndex(env, maker, id) {
 async function removeFromAllIndexes(env, record) {
   for (const maker of [...(record.makers || []), ...(Array.isArray(record.retailerSources) ? record.retailerSources : [])]) {
     await removeFromIndex(env, maker, record.id);
+  }
+  for (const retailer of (Array.isArray(record.followedRetailers) ? record.followedRetailers : [])) {
+    await removeFromRetailerIndex(env, retailer, record.id);
   }
 }
 
@@ -579,11 +618,16 @@ export default {
         // Private sources are never counted as makers; ones this key can't see are dropped.
         const makers = validated.makers.filter((m) => !privAll.has(m));
         const retailerSources = validated.retailerSources.filter((m) => privOk.has(m));
-        if (makers.length === 0 && retailerSources.length === 0) return json({ error: "invalid makers" }, 400, cors);
+        const id0 = (await sha256Base64Url(endpoint)).slice(0, 22);
+        const existingEarly = await readSub(env, id0);
+        const followedRetailers = validated.followedRetailers === undefined
+          ? (Array.isArray(existingEarly?.followedRetailers) ? existingEarly.followedRetailers : [])
+          : validated.followedRetailers;
+        if (makers.length === 0 && retailerSources.length === 0 && followedRetailers.length === 0) return json({ error: "invalid makers" }, 400, cors);
         const countable = makers;
 
-        const id = (await sha256Base64Url(endpoint)).slice(0, 22);
-        const existing = await readSub(env, id);
+        const id = id0;
+        const existing = existingEarly;
 
         if (countable.length > config.tiers[tier].maxMakers) {
           const canKeep = !!existing && Array.isArray(existing.makers) && countable.every((m) => existing.makers.includes(m));
@@ -615,6 +659,7 @@ export default {
           retailers,
           ...(hasKeywords ? { keywords } : {}),
           ...(retailerSources.length ? { retailerSources } : {}),
+          ...(followedRetailers.length ? { followedRetailers } : {}),
           tier,
           kver: version,
           created: existing?.created ?? now,
@@ -633,6 +678,7 @@ export default {
             JSON.stringify(existing.makers) === JSON.stringify(makers) &&
             JSON.stringify(existing.retailerSources || []) === JSON.stringify(retailerSources) &&
             JSON.stringify(readStoredKeywords(existing.keywords)) === JSON.stringify(keywords) &&
+            JSON.stringify(existing.followedRetailers || []) === JSON.stringify(followedRetailers) &&
             existing.retailers === retailers) {
           return json({ ok: true, id, changed: false, access }, 200, cors);
         }
@@ -658,6 +704,11 @@ export default {
             await addToIndex(env, maker, id, newR, letter);
           }
         }
+
+        const oldFollowed = new Set(Array.isArray(existing?.followedRetailers) ? existing.followedRetailers : []);
+        const newFollowed = new Set(followedRetailers);
+        for (const retailer of newFollowed) if (!oldFollowed.has(retailer)) await addToRetailerIndex(env, retailer, id);
+        for (const retailer of oldFollowed) if (!newFollowed.has(retailer)) await removeFromRetailerIndex(env, retailer, id);
 
         await writeSub(env, id, newRecord);
         return json({ ok: true, id, changed: true, access }, 200, cors);
@@ -834,6 +885,11 @@ export default {
             idx = await readIndex(env, maker);
             indexCache.set(maker, idx);
           }
+          if (source === "followed_retailer") {
+            const ridx = await readRetailerIndex(env, maker);
+            for (const id of ridx) deliveries.push({ batchIndex, id, t: "p" });
+            continue;
+          }
           for (const entry of idx) {
             const { id, r, t } = parseIndexEntry(entry);
             const matches = source === "direct" || (source === "retailer" && (r || !has_direct_shop));
@@ -849,6 +905,26 @@ export default {
         const deduped = deliveries.filter(function (d) { const b = batches[d.batchIndex]; return !(b.source === "retailer" && directKeys.has(b.maker + "|" + d.id)); });
         // Plain code-unit comparison, the same comparison the cursor check below uses.
         deduped.sort(function (a, b) { if (a.batchIndex !== b.batchIndex) return a.batchIndex - b.batchIndex; return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
+
+        // Followed-retailer alerts: skip a pen event this person already gets through a maker alert
+        // in the same request. Events already covered are removed; if none remain, skip the delivery.
+        if (batches.some(function (b) { return b.source === "followed_retailer"; })) {
+          const covered = new Map();
+          for (const d of deduped) {
+            const b = batches[d.batchIndex];
+            if (b.source === "followed_retailer" || !Array.isArray(b.events)) continue;
+            if (!covered.has(d.id)) covered.set(d.id, new Set());
+            for (const e of b.events) covered.get(d.id).add(e);
+          }
+          for (let i = deduped.length - 1; i >= 0; i--) {
+            const d = deduped[i];
+            const b = batches[d.batchIndex];
+            if (b.source !== "followed_retailer" || !Array.isArray(b.events) || !covered.has(d.id)) continue;
+            const left = b.events.filter(function (e) { return !covered.get(d.id).has(e); });
+            if (left.length === 0) deduped.splice(i, 1);
+            else d.events = left;
+          }
+        }
 
         // Apply cursor
         let startIdx = 0;

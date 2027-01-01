@@ -271,8 +271,10 @@
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
   <link rel="stylesheet" href="/restocks.css?v=20261224h">
+  <link rel="stylesheet" href="/pen-card.css?v=20261226d">
+  <link rel="stylesheet" href="/pen-photo.css?v=20261226a">
 </head>
-<body class="maker-page">
+<body class="maker-page retailer-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header maker-header">
     <div class="header-row">
@@ -329,6 +331,7 @@
     <a class="maker-back" href="/stock-watch/"><span aria-hidden="true">←</span> Stock Watch</a>
     <h1 class="maker-name">African Sporting Creations</h1>
     <p class="maker-loc">Retailer · Machined Pens Stock Watch</p>
+    <button type="button" class="rt-alert-btn" data-retailer-alert="asc">Alert me about this retailer</button>
 
     <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
       <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
@@ -337,7 +340,7 @@
       <details class="maker-stock-details">
         <summary>In stock now (2 models)</summary>
       <ul class="restock-items">
-<li class="restock-item"><a class="restock-link" href="https://www.africansportingcreations.com/assegai-mini-j-lock-titanium-pen.html" rel="noopener" title="Assegai Mini &quot;J-Lock&quot; Titanium Pen"><span class="sw-t">Assegai Mini &quot;J-Lock&quot; Titanium Pen</span></a><span class="restock-price">$190</span></li><li class="restock-item"><a class="restock-link" href="https://www.africansportingcreations.com/full-size-assegai-bolt-action-titanium-pen.html" rel="noopener" title="Full-Size Assegai Bolt Action Titanium Pen"><span class="sw-t">Full-Size Assegai Bolt Action Titanium Pen</span></a><span class="restock-price">$190</span></li>
+<li class="restock-item pen-card pen-card--in" data-maker-slug="arno-bernard-pens"><div class="pen-card-main"><div class="pen-card-head"><span class="mk-makerwrap"><a class="pen-card-maker" href="/makers/arno-bernard-pens/">Arno Bernard Pens</a></span><span class="pen-card-head-side"><span class="pen-card-price">$190</span></span></div><a class="pen-card-name restock-link" href="https://www.africansportingcreations.com/assegai-mini-j-lock-titanium-pen.html" rel="noopener" title="Assegai Mini &quot;J-Lock&quot; Titanium Pen">Assegai Mini &quot;J-Lock&quot; Titanium Pen</a><div class="pen-card-meta">In stock</div></div><div class="pen-card-actions"></div></li><li class="restock-item pen-card pen-card--in" data-maker-slug="arno-bernard-pens"><div class="pen-card-main"><div class="pen-card-head"><span class="mk-makerwrap"><a class="pen-card-maker" href="/makers/arno-bernard-pens/">Arno Bernard Pens</a></span><span class="pen-card-head-side"><span class="pen-card-price">$190</span></span></div><a class="pen-card-name restock-link" href="https://www.africansportingcreations.com/full-size-assegai-bolt-action-titanium-pen.html" rel="noopener" title="Full-Size Assegai Bolt Action Titanium Pen">Full-Size Assegai Bolt Action Titanium Pen</a><div class="pen-card-meta">In stock</div></div><div class="pen-card-actions"></div></li>
       </ul>
       </details>
       <p class="maker-dr-link"><a href="/stock-watch/#asc">See all stock activity →</a></p>
@@ -351,7 +354,10 @@
   <footer class="site-footer maker-foot">
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
+  <button type="button" id="alerts-toggle" hidden aria-label="Stock Watch alerts" aria-haspopup="dialog" aria-expanded="false"></button>
   <script src="/restocks.js?v=20261231m" defer></script>
+  <script src="/pen-photo.js?v=20261226d" defer></script>
+  <script src="/push-ui.js?v=20261230k" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
   <script src="/xmas.js?v=20261224x" defer></script>
   <script>

@@ -499,6 +499,27 @@ function renderStockRow(g, stripName, productHistory = []) {
 }
 
 // Rows for one bucket. In the "Other brands" bucket rows are ordered by brand and each brand run gets a sw-brand-label line.
+// Retailer page: stacked pen cards (no inline photos; the shared photo icon opens the preview).
+function renderRetailerCards(bucket, watchHistory = {}, hideQty = false) {
+  let html = "";
+  for (const g of bucket.groups) {
+    const priceStr = groupPrice(g);
+    const productHistory = watchHistory[g.product] || [];
+    const meta = [];
+    if (g.count > 1) meta.push('<span class="sw-opts">' + g.count + " options</span>");
+    if (!hideQty && typeof g.qty === 'number' && g.qty > 0) meta.push('<span class="' + (g.qty <= 2 ? "sw-qty sw-qty--low" : "sw-qty") + '">' + g.qty + " left</span>");
+    const hist = historyLine(productHistory, Date.now());
+    if (hist) meta.push('<span class="sw-hist">' + esc(hist) + "</span>");
+    html += '<li class="restock-item pen-card pen-card--in" data-maker-slug="' + esc(bucket.slug || "") + '">' +
+      '<div class="pen-card-main"><div class="pen-card-head"><span class="mk-makerwrap"><a class="pen-card-maker" href="' + (bucket.slug ? "/makers/" + esc(bucket.slug) + "/" : "#") + '">' + esc(bucket.slug ? bucket.name : "") + '</a></span>' +
+      '<span class="pen-card-head-side">' + (priceStr ? '<span class="pen-card-price">' + esc(priceStr) + "</span>" : "") + "</span></div>" +
+      '<a class="pen-card-name restock-link" href="' + esc(g.url) + '" rel="noopener" title="' + esc(g.product) + '">' + esc(g.product) + "</a>" +
+      '<div class="pen-card-meta">' + (meta.length ? meta.join(" \u00b7 ") : "In stock") + "</div></div>" +
+      '<div class="pen-card-actions"></div></li>';
+  }
+  return html;
+}
+
 function renderStockRows(bucket, watchHistory = {}, hideQty = false) {
   const isOther = !bucket.slug;
   const stripName = isOther ? "" : bucket.name;
@@ -884,10 +905,10 @@ function renderRetailerPage(w, snapshot, themeScript, favicon, header, makerName
         itemsHtml = buckets.map(b => {
           const openAttr = (N <= 40 || b.count <= 8) ? " open" : "";
           const dataMaker = b.slug ? esc(b.slug) : "other";
-          return `      <details class="sw-maker-group" data-maker="${dataMaker}"${openAttr}>\n        <summary><span class="sw-mg-name">${esc(b.name)}</span><span class="sw-mg-n">${b.count}</span></summary>\n        <ul class="restock-items">\n${renderStockRows(b, snapshot.hide_qty ? {} : qtyHistory[w.id] || {}, snapshot.hide_qty === true)}\n        </ul>\n      </details>`;
+          return `      <details class="sw-maker-group" data-maker="${dataMaker}"${openAttr}>\n        <summary><span class="sw-mg-name">${esc(b.name)}</span><span class="sw-mg-n">${b.count}</span></summary>\n        <ul class="restock-items">\n${renderRetailerCards(b, snapshot.hide_qty ? {} : qtyHistory[w.id] || {}, snapshot.hide_qty === true)}\n        </ul>\n      </details>`;
         }).join("\n");
       } else {
-        itemsHtml = '      <ul class="restock-items">\n' + renderStockRows(buckets[0], snapshot.hide_qty ? {} : qtyHistory[w.id] || {}, snapshot.hide_qty === true) + '\n      </ul>';
+        itemsHtml = '      <ul class="restock-items">\n' + renderRetailerCards(buckets[0], snapshot.hide_qty ? {} : qtyHistory[w.id] || {}, snapshot.hide_qty === true) + '\n      </ul>';
       }
     } else {
       itemsHtml = `      <p class="maker-empty">Nothing in stock right now.</p>`;
@@ -944,8 +965,10 @@ ${itemsHtml}
   ${themeScript}
   <link rel="stylesheet" href="../../style.css?v=${VERSION}">
   <link rel="stylesheet" href="/restocks.css?v=${STOCK_ASSET_V}">
+  <link rel="stylesheet" href="/pen-card.css?v=20261226d">
+  <link rel="stylesheet" href="/pen-photo.css?v=20261226a">
 </head>
-<body class="maker-page">
+<body class="maker-page retailer-page">
   <a class="skip" href="#main">Skip to content</a>
   ${header}
 
@@ -953,6 +976,7 @@ ${itemsHtml}
     <a class="maker-back" href="/stock-watch/"><span aria-hidden="true">\u2190</span> Stock Watch</a>
     <h1 class="maker-name">${esc(label)}</h1>
     <p class="maker-loc">Retailer · Machined Pens Stock Watch</p>
+    <button type="button" class="rt-alert-btn" data-retailer-alert="${esc(w.id)}">Alert me about this retailer</button>
 
 ${retailerDropsHtml ? retailerDropsHtml + "\n" : ""}    ${stockHtml}
     ${linksHtml}
@@ -961,7 +985,10 @@ ${retailerDropsHtml ? retailerDropsHtml + "\n" : ""}    ${stockHtml}
   <footer class="site-footer maker-foot">
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>${upcomingRetailerDrops.length ? "\n  " + STATE_SCRIPT : ""}
+  <button type="button" id="alerts-toggle" hidden aria-label="Stock Watch alerts" aria-haspopup="dialog" aria-expanded="false"></button>
   <script src="/restocks.js?v=20261231m" defer><\/script>
+  <script src="/pen-photo.js?v=20261226d" defer><\/script>
+  <script src="/push-ui.js?v=20261230k" defer><\/script>
   <script src="/track.js?v=20261214e" defer><\/script>
   <script src="/xmas.js?v=20261224x" defer><\/script>
   <script>

@@ -3917,6 +3917,81 @@
     btn.textContent = (all.length && !anyClosed) ? 'Collapse all' : 'Expand all';
   }
 
+
+  // "At retailers": one row per public retailer, with how many of its pens (from map makers) are in stock.
+  function retailerBrowseListHtml() {
+    var stockNow = (data && data.stock_now) || {};
+    var rows = ((data && data.watch) || []).filter(function (w) { return w && w.retailer && !w.private; }).map(function (w) {
+      var items = (stockNow[w.id] && Array.isArray(stockNow[w.id].items)) ? stockNow[w.id].items : [];
+      var makers = [];
+      var seen = {};
+      items.forEach(function (it) {
+        var key = it.product_url || it.url || it.name;
+        if (key) seen[key] = true;
+        if (it.maker && makers.indexOf(it.maker) === -1) makers.push(it.maker);
+      });
+      var names = makers.map(function (slug) { return (makersInfo[slug] && makersInfo[slug].name) || slug; });
+      var sub = names.slice(0, 2).join(', ') + (names.length > 2 ? ' + more' : '');
+      var n = Object.keys(seen).length;
+      return { id: w.id, label: w.label || w.id, sub: sub, n: n };
+    }).sort(function (a, b) { return a.label.localeCompare(b.label); });
+    if (!rows.length) return '<p class="restocks-empty">No retailers to show.</p>';
+    return '<ul class="sw-retailer-list">' + rows.map(function (r) {
+      return '<li><a class="sw-retailer-row" href="/retailers/' + escapeHtml(r.id) + '/"><span class="sw-retailer-main"><b>' + escapeHtml(r.label) + '</b>' +
+        (r.sub ? '<small>' + escapeHtml(r.sub) + '</small>' : '') +
+        '<small>' + r.n + (r.n === 1 ? ' pen' : ' pens') + ' in stock</small></span><span class="sw-retailer-arrow" aria-hidden="true">\u203a</span></a></li>';
+    }).join('') + '</ul>';
+  }
+
+
+  // Retailer page: maker dropdown above the in-stock list.
+  function setupRetailerPageFilter() {
+    var main = document.querySelector('body.retailer-page main');
+    if (!main || document.getElementById('rt-maker-filter')) return;
+    var details = main.querySelector('.maker-stock-details');
+    if (!details) return;
+    var groups = details.querySelectorAll('.sw-maker-group[data-maker]');
+    var cards = details.querySelectorAll('.pen-card[data-maker-slug]');
+    var opts = [];
+    var seen = {};
+    function add(slug, name) {
+      if (!slug || seen[slug]) return;
+      seen[slug] = true;
+      opts.push({ slug: slug, name: name || slug });
+    }
+    for (var i = 0; i < groups.length; i++) {
+      var nm = groups[i].querySelector('.sw-mg-name');
+      add(groups[i].getAttribute('data-maker'), nm ? nm.textContent.trim() : '');
+    }
+    for (var j = 0; j < cards.length; j++) {
+      var mk = cards[j].querySelector('.pen-card-maker');
+      add(cards[j].getAttribute('data-maker-slug'), mk ? mk.textContent.trim() : '');
+    }
+    if (opts.length < 2) return;
+    opts.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    var sel = document.createElement('select');
+    sel.id = 'rt-maker-filter';
+    sel.className = 'rt-maker-filter';
+    sel.setAttribute('aria-label', 'Filter by maker');
+    sel.innerHTML = '<option value="">All makers</option>' + opts.map(function (o) {
+      return '<option value="' + escapeHtml(o.slug) + '">' + escapeHtml(o.name) + '</option>';
+    }).join('');
+    sel.addEventListener('change', function () {
+      var v = sel.value;
+      details.open = true;
+      for (var k = 0; k < groups.length; k++) {
+        groups[k].hidden = !!v && groups[k].getAttribute('data-maker') !== v;
+        if (v && !groups[k].hidden) groups[k].open = true;
+      }
+      if (!groups.length) {
+        for (var m = 0; m < cards.length; m++) cards[m].hidden = !!v && cards[m].getAttribute('data-maker-slug') !== v;
+      }
+    });
+    details.parentNode.insertBefore(sel, details);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupRetailerPageFilter);
+  else setupRetailerPageFilter();
+
   function renderPageMode(groups) {
     var soldOutResult = null;
     // Sold out filter: replace in-stock decks with sold-out decks
@@ -4061,7 +4136,10 @@
         filteredWatchList = byFav(watchList);
       }
       computeSellingFast();
-      if (swState.stockFilter !== 'sold') {
+      if (swState.stockFilter === 'retailers') {
+        swStock.innerHTML = retailerBrowseListHtml();
+        renderStockChips();
+      } else if (swState.stockFilter !== 'sold') {
         var built = buildMakerDecksHtml(filteredWatchList, stockNow, hasFavs);
         if (stockCountEl) stockCountEl.textContent = String(built.models);
         var searching = tokens.length > 0;

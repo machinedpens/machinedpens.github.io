@@ -271,8 +271,10 @@
   </script>
   <link rel="stylesheet" href="../../style.css?v=20261209b">
   <link rel="stylesheet" href="/restocks.css?v=20261224h">
+  <link rel="stylesheet" href="/pen-card.css?v=20261226d">
+  <link rel="stylesheet" href="/pen-photo.css?v=20261226a">
 </head>
-<body class="maker-page">
+<body class="maker-page retailer-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header maker-header">
     <div class="header-row">
@@ -329,6 +331,7 @@
     <a class="maker-back" href="/stock-watch/"><span aria-hidden="true">←</span> Stock Watch</a>
     <h1 class="maker-name">Southern Blades</h1>
     <p class="maker-loc">Retailer · Machined Pens Stock Watch</p>
+    <button type="button" class="rt-alert-btn" data-retailer-alert="southernblades">Alert me about this retailer</button>
 
     <section class="maker-section maker-restocks" aria-labelledby="restocks-h">
       <h2 class="maker-kicker" id="restocks-h">Stock Watch</h2>
@@ -337,7 +340,7 @@
       <details class="maker-stock-details">
         <summary>In stock now (2 models)</summary>
       <ul class="restock-items">
-<li class="restock-item"><a class="restock-link" href="https://southernblades.com/products/blackside-customs-pen-titanium-matte-finish" rel="noopener" title="Blackside Customs Pen Titanium Matte Finish"><span class="sw-t">Titanium Matte Finish</span></a><span class="restock-price">$350</span> <span class="sw-qty sw-qty--low">1 left</span></li><li class="restock-item"><a class="restock-link" href="https://southernblades.com/products/blackside-customs-pen-titanium-polished-finish" rel="noopener" title="Blackside Customs Pen Titanium Polished Finish"><span class="sw-t">Titanium Polished Finish</span></a><span class="restock-price">$350</span> <span class="sw-qty">3 left</span></li>
+<li class="restock-item pen-card pen-card--in" data-maker-slug="blackside-customs"><div class="pen-card-main"><div class="pen-card-head"><span class="mk-makerwrap"><a class="pen-card-maker" href="/makers/blackside-customs/">Blackside Customs</a></span><span class="pen-card-head-side"><span class="pen-card-price">$350</span></span></div><a class="pen-card-name restock-link" href="https://southernblades.com/products/blackside-customs-pen-titanium-matte-finish" rel="noopener" title="Blackside Customs Pen Titanium Matte Finish">Blackside Customs Pen Titanium Matte Finish</a><div class="pen-card-meta"><span class="sw-qty sw-qty--low">1 left</span></div></div><div class="pen-card-actions"></div></li><li class="restock-item pen-card pen-card--in" data-maker-slug="blackside-customs"><div class="pen-card-main"><div class="pen-card-head"><span class="mk-makerwrap"><a class="pen-card-maker" href="/makers/blackside-customs/">Blackside Customs</a></span><span class="pen-card-head-side"><span class="pen-card-price">$350</span></span></div><a class="pen-card-name restock-link" href="https://southernblades.com/products/blackside-customs-pen-titanium-polished-finish" rel="noopener" title="Blackside Customs Pen Titanium Polished Finish">Blackside Customs Pen Titanium Polished Finish</a><div class="pen-card-meta"><span class="sw-qty">3 left</span></div></div><div class="pen-card-actions"></div></li>
       </ul>
       </details>
       <p class="maker-dr-link"><a href="/stock-watch/#southernblades">See all stock activity →</a></p>
@@ -351,7 +354,10 @@
   <footer class="site-footer maker-foot">
     <p>From <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> by Machined Pens. · <a href="/changelog/">What's new</a></p>
   </footer>
+  <button type="button" id="alerts-toggle" hidden aria-label="Stock Watch alerts" aria-haspopup="dialog" aria-expanded="false"></button>
   <script src="/restocks.js?v=20261231m" defer></script>
+  <script src="/pen-photo.js?v=20261226d" defer></script>
+  <script src="/push-ui.js?v=20261230k" defer></script>
   <script src="/track.js?v=20261214e" defer></script>
   <script src="/xmas.js?v=20261224x" defer></script>
   <script>

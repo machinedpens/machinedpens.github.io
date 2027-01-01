@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { loadAliases, resolveMaker } from './brand-match.mjs';
 import { gateRestocks, MapOnlyError, loadPolicy } from './map-only.mjs';
+import { keepRetailerListing } from './retailer-pen-filter.mjs';
 import { extractShopifyImage, extractSquarespaceImage, extractBigCommerceImage, extractDltImage, extractAckImage, extractMivaCategoryImages, buildPublicStockImages } from './stock-images.mjs';
 import { carryOverQty, runHtmlQtyPass } from './qty-extractors.mjs';
 import { runCartPass, appendQtyHistory, HEARTBEAT_MS } from './cart-qty.mjs';
@@ -31,6 +32,7 @@ const ALIASES_FILE = resolve(DATA_DIR, 'retailer-brand-aliases.json');
 const SOLD_FAST_HISTORY_FILE = resolve(DATA_DIR, 'sold-fast-history.json');
 
 const DRY_RUN = process.argv.includes('--dry');
+let retailerPenPolicy = null;
 
 // Item-level preorder: reliable title wording ("PREORDER - ...", "Pre-order", "Pre Order").
 export function titleIsPreorder(name) {
@@ -1676,6 +1678,23 @@ async function main() {
       inStockNow[watchId] = inStockCount;
     }
 
+    // Retailer listings: keep only pens whose maker is on the Maker Map, for every retailer watch.
+    // Dropped ids go to excludedIds so saved copies are removed quietly (no sold-out event).
+    if (watch.retailer) {
+      let penPolicy = null;
+      try { penPolicy = await loadPolicy(); } catch { penPolicy = null; }
+      if (!penPolicy) throw new MapOnlyError('maker list unavailable for retailer filtering');
+      for (const [pid, p] of Object.entries(products)) {
+        if (!keepRetailerListing(penPolicy, p, watch)) {
+          excludedIds.add(pid);
+          if (p.available === true) inStockCount = Math.max(0, inStockCount - 1);
+          delete products[pid];
+        }
+      }
+      inStockNow[watchId] = inStockCount;
+      retailerPenPolicy = penPolicy;
+    }
+
     if (needsCollapseRebaseline(watch, savedWatch)) {
       for (const p of Object.values(products)) {
         p.first_seen = checkedAt;
@@ -1754,6 +1773,7 @@ async function main() {
     // Drop if id was excluded in current feed, or if saved name matches exclude substrings (without product type).
     for (const [pid, sp] of Object.entries(savedProducts)) {
       if (excludedIds.has(pid) || isExcluded(sp.name)) delete savedProducts[pid];
+      else if (watch.retailer && retailerPenPolicy && !keepRetailerListing(retailerPenPolicy, sp, watch)) delete savedProducts[pid];
     }
     // Normalise old saved entries: ensure first_seen and baseline
     for (const sp of Object.values(savedProducts)) {
