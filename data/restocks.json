@@ -7774,8 +7774,8 @@
       "baselined_at": "2026-12-12T06:49:00.949Z",
       "short": "SPOKE",
       "short_label": "SPOKE",
-      "changed_at": "2027-01-01T06:03:07.299Z",
-      "in_stock": 64,
+      "changed_at": "2027-01-01T16:32:56.275Z",
+      "in_stock": 60,
       "total": 179,
       "items": [
         {
@@ -8287,54 +8287,6 @@
           "product": "Roady (v3) Titanium - Silver Accents",
           "product_url": "https://spokedesign.com/products/roady-v3-shiny-titanium-silver-hardware",
           "qty": 7,
-          "qty_variants": 1
-        },
-        {
-          "name": "Roady XL (v3) - Black Accents – Blue / Black / Black Titanium - Milligroove",
-          "url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Roady XL (v3) - Black Accents",
-          "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Roady XL (v3) - Black Accents – Graphite / Black / Black Titanium - Milligroove",
-          "url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Roady XL (v3) - Black Accents",
-          "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Roady XL (v3) - Black Accents – Orange / Black / Black Titanium - Milligroove",
-          "url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Roady XL (v3) - Black Accents",
-          "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "qty": 1,
-          "qty_variants": 1
-        },
-        {
-          "name": "Roady XL (v3) - Black Accents – Purple / Black / Black Titanium - Milligroove",
-          "url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "price": {
-            "amount": 79,
-            "currency": "USD"
-          },
-          "product": "Roady XL (v3) - Black Accents",
-          "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -14944,7 +14896,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-01T16:18:22.762Z",
+      "changed_at": "2027-01-01T16:32:56.275Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15831,7 +15783,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-01T16:18:22.762Z",
+      "changed_at": "2027-01-01T16:32:56.275Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -20535,7 +20487,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-01T16:18:22.762Z",
+      "changed_at": "2027-01-01T16:32:56.275Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -24335,7 +24287,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-01T16:18:22.762Z",
+      "changed_at": "2027-01-01T16:32:56.275Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25312,7 +25264,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-01T16:18:22.762Z",
+      "changed_at": "2027-01-01T16:32:56.275Z",
       "in_stock": 21,
       "total": 61,
       "items": [
@@ -26334,6 +26286,66 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-spoke-design-67583466111188-20270101T163101",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "Roady XL (v3) - Black Accents – Graphite / Black / Black Titanium - Milligroove",
+      "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
+      "detected_at": "2027-01-01T16:31:01.611Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "Roady XL (v3) - Black Accents"
+    },
+    {
+      "id": "soldout-spoke-design-67583466045652-20270101T163101",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "Roady XL (v3) - Black Accents – Purple / Black / Black Titanium - Milligroove",
+      "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
+      "detected_at": "2027-01-01T16:31:01.611Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "Roady XL (v3) - Black Accents"
+    },
+    {
+      "id": "soldout-spoke-design-67583465980116-20270101T163101",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "Roady XL (v3) - Black Accents – Orange / Black / Black Titanium - Milligroove",
+      "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
+      "detected_at": "2027-01-01T16:31:01.611Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "Roady XL (v3) - Black Accents"
+    },
+    {
+      "id": "soldout-spoke-design-67583465914580-20270101T163101",
+      "type": "sold_out",
+      "maker_slug": "spoke-design",
+      "watch_id": "spoke-design",
+      "product_name": "Roady XL (v3) - Black Accents – Blue / Black / Black Titanium - Milligroove",
+      "product_url": "https://spokedesign.com/products/roady-xl-black-hardware",
+      "detected_at": "2027-01-01T16:31:01.611Z",
+      "price": {
+        "amount": 79,
+        "currency": "USD"
+      },
+      "source_url": "https://spokedesign.com",
+      "product": "Roady XL (v3) - Black Accents"
+    },
     {
       "id": "soldout-magnus-pens-71876558946557-20270101T050047",
       "type": "sold_out",
@@ -34577,23 +34589,6 @@
       },
       "source_url": "https://northwestknives.com/collections/pens-pencils",
       "product": "Nottingham Tactical TB360 Double Lock Pen - Right Hand - Parker - Tumbled"
-    },
-    {
-      "id": "soldout-grimsmo-68251034517592-20261218T163048",
-      "type": "sold_out",
-      "maker_slug": "grimsmo",
-      "watch_id": "grimsmo",
-      "product_name": "Saga #9307",
-      "product_url": "https://grimsmoknives.com/products/saga-9307",
-      "detected_at": "2026-12-18T16:30:48.838Z",
-      "price": {
-        "amount": 390,
-        "currency": "USD"
-      },
-      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
-      "product": "Saga #9307",
-      "in_stock_since": "2026-12-18T15:15:47.119Z",
-      "sold_out_in_ms": 4501719
     }
   ]
 }
