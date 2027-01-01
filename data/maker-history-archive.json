@@ -19331,6 +19331,22 @@
     "amount": 85,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-karas-pen-co-69613367099492-20270101T194525",
+   "type": "sold_out",
+   "maker_slug": "karas-pen-co",
+   "watch_id": "karas-pen-co",
+   "product_name": "Snow Flurry Modal Cerakote Limited Release",
+   "product": "Snow Flurry Modal Cerakote Limited Release",
+   "product_url": "https://karaskustoms.com/products/snow-flurry-modal-cerakote-limited-release",
+   "detected_at": "2027-01-01T19:45:25.607Z",
+   "price": {
+    "amount": 120,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-18T15:01:25.000Z",
+   "sold_out_in_ms": 1226640607
   }
  ]
 }
