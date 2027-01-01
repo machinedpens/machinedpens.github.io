@@ -14983,7 +14983,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-01T01:32:55.772Z",
+      "changed_at": "2027-01-01T01:48:50.016Z",
       "in_stock": 67,
       "total": 305,
       "items": [
@@ -15870,7 +15870,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-01T01:32:55.772Z",
+      "changed_at": "2027-01-01T01:48:50.016Z",
       "in_stock": 57,
       "total": 180,
       "items": [
@@ -16625,7 +16625,7 @@
       "baselined_at": "2026-12-12T15:48:48.899Z",
       "short": "KJ",
       "short_label": "KJ",
-      "changed_at": "2027-01-01T01:32:55.772Z",
+      "changed_at": "2027-01-01T01:48:50.016Z",
       "in_stock": 74,
       "total": 310,
       "items": [
@@ -17601,7 +17601,7 @@
       "baselined_at": "2026-12-12T15:48:49.228Z",
       "short": "DLT",
       "short_label": "DLT",
-      "changed_at": "2027-01-01T01:32:55.772Z",
+      "changed_at": "2027-01-01T01:48:50.016Z",
       "in_stock": 245,
       "total": 524,
       "items": [
@@ -20574,7 +20574,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-01T01:32:55.772Z",
+      "changed_at": "2027-01-01T01:48:50.016Z",
       "in_stock": 138,
       "total": 176,
       "items": [
@@ -23158,7 +23158,7 @@
       "baselined_at": "2026-12-14T19:32:10.421Z",
       "short": "PVK",
       "short_label": "PVK",
-      "changed_at": "2027-01-01T01:32:55.772Z",
+      "changed_at": "2027-01-01T01:48:50.016Z",
       "in_stock": 70,
       "total": 100,
       "items": [
@@ -24374,7 +24374,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-01T01:32:55.772Z",
+      "changed_at": "2027-01-01T01:48:50.016Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25351,8 +25351,8 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-01T01:32:55.772Z",
-      "in_stock": 23,
+      "changed_at": "2027-01-01T01:48:50.016Z",
+      "in_stock": 21,
       "total": 61,
       "items": [
         {
@@ -25626,32 +25626,6 @@
           },
           "product": "Ti2 Design TechLiner Grid Pen - Galaxy LE, Titanium, Matte TRD and Bronze Anodized (TI2-GRID-GALAXY-TI-MATTETRD)",
           "product_url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-galaxy-le-titanium-matte-trd-and-bronze-anodized-ti2-grid-galaxy-ti-mattetrd",
-          "maker": "ti2-design",
-          "variants_in_stock": 1,
-          "variants_total": 1
-        },
-        {
-          "name": "Ti2 Design TechLiner Grid Pen - Ladetta, Titanium, Blue and Bronze Anodized (TI2-GRID-LADETTA-TI-BLUEBRONZE)",
-          "url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-ladetta-titanium-blue-and-bronze-anodized-ti2-grid-ladetta-ti-bluebronze",
-          "price": {
-            "amount": 190,
-            "currency": "USD"
-          },
-          "product": "Ti2 Design TechLiner Grid Pen - Ladetta, Titanium, Blue and Bronze Anodized (TI2-GRID-LADETTA-TI-BLUEBRONZE)",
-          "product_url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-ladetta-titanium-blue-and-bronze-anodized-ti2-grid-ladetta-ti-bluebronze",
-          "maker": "ti2-design",
-          "variants_in_stock": 1,
-          "variants_total": 1
-        },
-        {
-          "name": "Ti2 Design TechLiner Grid Pen - Tech Pirate LE, Titanium, Matte TRD and Bronze Anodized (TI2-GRID-TECHPIRATE-TI-MATTETRD)",
-          "url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-tech-pirate-le-titanium-matte-trd-and-bronze-anodized-ti2-grid-techpirate-ti-mattetrd",
-          "price": {
-            "amount": 190,
-            "currency": "USD"
-          },
-          "product": "Ti2 Design TechLiner Grid Pen - Tech Pirate LE, Titanium, Matte TRD and Bronze Anodized (TI2-GRID-TECHPIRATE-TI-MATTETRD)",
-          "product_url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-tech-pirate-le-titanium-matte-trd-and-bronze-anodized-ti2-grid-techpirate-ti-mattetrd",
           "maker": "ti2-design",
           "variants_in_stock": 1,
           "variants_total": 1
@@ -26399,6 +26373,38 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-lone-star-knife-p:15407899017396-20270101T014838",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "ti2-design",
+      "watch_id": "lone-star-knife",
+      "product_name": "Ti2 Design TechLiner Grid Pen - Tech Pirate LE, Titanium, Matte TRD and Bronze Anodized (TI2-GRID-TECHPIRATE-TI-MATTETRD)",
+      "product_url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-tech-pirate-le-titanium-matte-trd-and-bronze-anodized-ti2-grid-techpirate-ti-mattetrd",
+      "detected_at": "2027-01-01T01:48:38.611Z",
+      "price": {
+        "amount": 190,
+        "currency": "USD"
+      },
+      "source_url": "https://lonestarknife.com/",
+      "product": "Ti2 Design TechLiner Grid Pen - Tech Pirate LE, Titanium, Matte TRD and Bronze Anodized (TI2-GRID-TECHPIRATE-TI-MATTETRD)"
+    },
+    {
+      "id": "soldout-lone-star-knife-p:15407899082932-20270101T014838",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "ti2-design",
+      "watch_id": "lone-star-knife",
+      "product_name": "Ti2 Design TechLiner Grid Pen - Ladetta, Titanium, Blue and Bronze Anodized (TI2-GRID-LADETTA-TI-BLUEBRONZE)",
+      "product_url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-ladetta-titanium-blue-and-bronze-anodized-ti2-grid-ladetta-ti-bluebronze",
+      "detected_at": "2027-01-01T01:48:38.611Z",
+      "price": {
+        "amount": 190,
+        "currency": "USD"
+      },
+      "source_url": "https://lonestarknife.com/",
+      "product": "Ti2 Design TechLiner Grid Pen - Ladetta, Titanium, Blue and Bronze Anodized (TI2-GRID-LADETTA-TI-BLUEBRONZE)"
+    },
     {
       "id": "soldout-dlttrading-180044-20270101T000208",
       "type": "sold_out",

@@ -19188,6 +19188,36 @@
     "amount": 350,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-lone-star-knife-p:15407899017396-20270101T014838",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "ti2-design",
+   "watch_id": "lone-star-knife",
+   "product_name": "Ti2 Design TechLiner Grid Pen - Tech Pirate LE, Titanium, Matte TRD and Bronze Anodized (TI2-GRID-TECHPIRATE-TI-MATTETRD)",
+   "product": "Ti2 Design TechLiner Grid Pen - Tech Pirate LE, Titanium, Matte TRD and Bronze Anodized (TI2-GRID-TECHPIRATE-TI-MATTETRD)",
+   "product_url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-tech-pirate-le-titanium-matte-trd-and-bronze-anodized-ti2-grid-techpirate-ti-mattetrd",
+   "detected_at": "2027-01-01T01:48:38.611Z",
+   "price": {
+    "amount": 190,
+    "currency": "USD"
+   }
+  },
+  {
+   "id": "soldout-lone-star-knife-p:15407899082932-20270101T014838",
+   "type": "sold_out",
+   "maker_slug": null,
+   "maker": "ti2-design",
+   "watch_id": "lone-star-knife",
+   "product_name": "Ti2 Design TechLiner Grid Pen - Ladetta, Titanium, Blue and Bronze Anodized (TI2-GRID-LADETTA-TI-BLUEBRONZE)",
+   "product": "Ti2 Design TechLiner Grid Pen - Ladetta, Titanium, Blue and Bronze Anodized (TI2-GRID-LADETTA-TI-BLUEBRONZE)",
+   "product_url": "https://lonestarknife.com/products/ti2-design-techliner-grid-pen-ladetta-titanium-blue-and-bronze-anodized-ti2-grid-ladetta-ti-bluebronze",
+   "detected_at": "2027-01-01T01:48:38.611Z",
+   "price": {
+    "amount": 190,
+    "currency": "USD"
+   }
   }
  ]
 }
