@@ -113,6 +113,49 @@
   let overviewError = "";
   const overviewState = { rangeDays: 7, analytics: null, subscribers: null, restocks: null, stockError: false };
 
+  // ---- Name resolution (makers / retailers) ----
+  let makerNames = {};
+  let retailerNames = {};
+  let namesLoaded = false;
+  let namesRequestId = 0;
+
+  function titleCaseSlug(slug) {
+    return String(slug == null ? "" : slug)
+      .replace(/[-_]+/g, " ")
+      .replace(/\//g, " ")
+      .split(" ")
+      .filter(Boolean)
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+  }
+
+  function resolveName(slug, kind) {
+    if (slug == null || slug === "") return "";
+    const s = String(slug);
+    if (kind === "retailer") return retailerNames[s] || makerNames[s] || titleCaseSlug(s);
+    if (kind === "maker") return makerNames[s] || retailerNames[s] || titleCaseSlug(s);
+    return makerNames[s] || retailerNames[s] || titleCaseSlug(s);
+  }
+
+  async function loadNames() {
+    if (namesLoaded) return;
+    const reqId = ++namesRequestId;
+    try {
+      const res = await fetch("/makers.json");
+      if (!res.ok) return;
+      const data = await res.json();
+      if (locked || reqId !== namesRequestId) return;
+      const makers = {};
+      for (const m of (data.makers || [])) {
+        if (m && m.slug) makers[m.slug] = m.name || m.slug;
+      }
+      makerNames = makers;
+      namesLoaded = true;
+      renderOverview();
+      if (overviewState.subscribers) renderSubscribers(overviewState.subscribers);
+    } catch {}
+  }
+
   function escapeHtml(text) {
     if (text == null) return "";
     const div = document.createElement("div");
@@ -226,6 +269,7 @@
     if (sections.subscribers) { overviewState.subscribers = sections.subscribers; renderSubscribers(sections.subscribers); }
     if (sections.analytics) { overviewState.analytics = sections.analytics; renderAnalytics(sections.analytics); }
     if (sections.sales_private) renderSalesPrivate(sections.sales_private);
+    loadNames();
     renderOverview();
     loadPublicSales();
   }
@@ -250,7 +294,8 @@
       analytics: overviewState.analytics,
       subscribers: overviewState.subscribers,
       restocks: overviewState.restocks,
-      stockError: overviewState.stockError
+      stockError: overviewState.stockError,
+      names: { makers: makerNames, retailers: retailerNames }
     });
   }
 
@@ -263,6 +308,7 @@
 
   function resetOverviewState() {
     overviewRequestId++;
+    namesRequestId++;
     overviewLoading = false;
     overviewError = "";
     overviewState.rangeDays = 7;
@@ -359,7 +405,7 @@
       const sorted = [...s.follows].sort((a, b) => b.count - a.count);
       html += `<table><tr><th onclick="sortFollows()">Maker/Shop</th><th>Followers</th></tr>`;
       for (const f of sorted) {
-        html += `<tr><td>${escapeHtml(f.name)}</td><td>${escapeHtml(String(f.count))}</td></tr>`;
+        html += `<tr><td>${escapeHtml(resolveName(f.name))}</td><td>${escapeHtml(String(f.count))}</td></tr>`;
       }
       html += `</table>`;
     }
@@ -491,6 +537,13 @@
       ]);
       const restocks = await restocksRes.json();
       const qtyHistory = await qtyRes.json();
+
+      const retailers = {};
+      for (const w of (restocks.watch || [])) {
+        if (w && w.retailer && w.id) retailers[w.id] = w.label || w.id;
+      }
+      retailerNames = retailers;
+      if (!locked && overviewState.subscribers) renderSubscribers(overviewState.subscribers);
 
       overviewState.restocks = restocks;
       overviewState.stockError = false;

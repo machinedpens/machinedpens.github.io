@@ -2,6 +2,27 @@
   "use strict";
 
   let trafficMetric = "views";
+  let nameMaps = { makers: {}, retailers: {} };
+
+  function titleCaseSlug(slug) {
+    return String(slug == null ? "" : slug)
+      .replace(/[-_]+/g, " ")
+      .replace(/\//g, " ")
+      .split(" ")
+      .filter(Boolean)
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+  }
+
+  function resolveName(slug, kind) {
+    if (slug == null || slug === "") return "";
+    const s = String(slug);
+    const makers = nameMaps.makers || {};
+    const retailers = nameMaps.retailers || {};
+    if (kind === "retailer") return retailers[s] || makers[s] || titleCaseSlug(s);
+    if (kind === "maker") return makers[s] || retailers[s] || titleCaseSlug(s);
+    return makers[s] || retailers[s] || titleCaseSlug(s);
+  }
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -203,7 +224,10 @@
   }
 
   function penLabel(slug) {
-    return String(slug).replace(/\//g, " \u2014 ").replace(/-/g, " ");
+    const parts = String(slug).split("/");
+    const shop = resolveName(parts[0], "maker");
+    const rest = parts.slice(1).map(p => p.replace(/-/g, " ")).join(" \u2014 ");
+    return rest ? shop + " \u2014 " + rest : shop;
   }
 
   function subscribersByTier(subs, rangeDays) {
@@ -333,18 +357,19 @@
     if (!Array.isArray(subs.retailer_follows)) {
       return '<h4>Most followed retailers</h4><p class="ac-empty">\u2014</p>';
     }
-    return topBars("Most followed retailers", subs.retailer_follows.map(f => ({ name: f.name, count: f.count })), "No retailer follows yet.");
+    return topBars("Most followed retailers", subs.retailer_follows.map(f => ({ name: resolveName(f.name, "retailer"), count: f.count })), "No retailer follows yet.");
   }
 
   function render(el, data) {
     data = data || {};
+    nameMaps = data.names || { makers: {}, retailers: {} };
     const subs = data.subscribers || {};
     const analytics = data.analytics || {};
     const rangeDays = data.rangeDays === 30 ? 30 : 7;
 
     let html = '<div class="ac-grid">';
     html += '<div class="ac-chart">' + subscribersByTier(subs, rangeDays) + '</div>';
-    html += '<div class="ac-chart">' + topBars("Most followed makers / shops", (subs.follows || []).map(f => ({ name: f.name, count: f.count })), "No follows yet.") + '</div>';
+    html += '<div class="ac-chart">' + topBars("Most followed makers / shops", (subs.follows || []).map(f => ({ name: resolveName(f.name), count: f.count })), "No follows yet.") + '</div>';
     html += '<div class="ac-chart">' + retailerFollows(subs) + '</div>';
     html += '<div class="ac-chart">' + trafficChart(analytics, rangeDays, trafficMetric) + '</div>';
     html += '<div class="ac-chart">' + topPens(analytics) + '</div>';

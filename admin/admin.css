@@ -53,3 +53,14 @@ h3 { margin-top: 0; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .ac-axis-label { font-size: 9px; fill: var(--ink-2); }
 .ac-axis-line { stroke: var(--line); }
 .ac-toggle { display: flex; gap: 6px; margin-bottom: 8px; }
+
+/* Keep the unlocked header (title, theme toggle, Lock) on one row on narrow phones */
+@media (max-width: 480px) {
+  .admin-shell { padding: 10px; }
+  .admin-header { gap: 6px; margin-bottom: 16px; }
+  .admin-header h1 { font-size: 1rem; margin: 0; }
+  #theme-toggle { padding: 4px 8px; font-size: 0.8rem; }
+  #lock-btn { padding: 4px 10px; font-size: 0.8rem; }
+  #auth-box { gap: 6px; }
+  #auth-status { font-size: 0.75rem; }
+}
