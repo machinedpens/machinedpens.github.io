@@ -14872,7 +14872,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-02T00:48:03.467Z",
+      "changed_at": "2027-01-02T01:02:49.921Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15759,7 +15759,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-02T00:48:03.467Z",
+      "changed_at": "2027-01-02T01:02:49.921Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -17618,7 +17618,9 @@
           },
           "product": "Big Idea Design Click EDC Pen - Red Tone Copper",
           "product_url": "https://www.dlttrading.com/big-idea-design-click-edc-pen-red-tone-copper",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Dual Side Click Pen - Black Titanium",
@@ -17799,7 +17801,9 @@
           },
           "product": "Big Idea Design Ti Click EDC Pen - Stonewashed",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-click-edc-pen-stonewashed",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Ti Mini Pen - Black DLC Titanium",
@@ -17821,7 +17825,9 @@
           },
           "product": "Big Idea Design Ti Mini Pen - Machined Raw Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-mini-pen-machined-raw-titanium",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter G2 TiBolt Pen - Deluxe Titanium",
@@ -19851,7 +19857,9 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Darkwash Titanium - Blue Accents",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-darkwash-titanium-blue-accents",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 49,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Desert Camo Cerakote Titanium",
@@ -20471,7 +20479,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-02T00:48:03.467Z",
+      "changed_at": "2027-01-02T01:02:49.921Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -24271,7 +24279,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-02T00:48:03.467Z",
+      "changed_at": "2027-01-02T01:02:49.921Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25248,7 +25256,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-02T00:48:03.467Z",
+      "changed_at": "2027-01-02T01:02:49.921Z",
       "in_stock": 21,
       "total": 61,
       "items": [
