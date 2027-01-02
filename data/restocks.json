@@ -6038,7 +6038,7 @@
           },
           "product": "Alpha Executive Pens",
           "product_url": "https://darksucks.com/products/alpha-pen-ti",
-          "qty": 7,
+          "qty": 6,
           "qty_variants": 1
         },
         {
@@ -14862,7 +14862,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-02T06:33:09.545Z",
+      "changed_at": "2027-01-02T06:47:50.097Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15749,7 +15749,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-02T06:33:09.545Z",
+      "changed_at": "2027-01-02T06:47:50.097Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -20481,7 +20481,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-02T06:33:09.545Z",
+      "changed_at": "2027-01-02T06:47:50.097Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -24270,7 +24270,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-02T06:33:09.545Z",
+      "changed_at": "2027-01-02T06:47:50.097Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25247,7 +25247,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-02T06:33:09.545Z",
+      "changed_at": "2027-01-02T06:47:50.097Z",
       "in_stock": 21,
       "total": 61,
       "items": [
@@ -34444,22 +34444,6 @@
       },
       "source_url": "https://www.dlttrading.com/pens",
       "product": "Fellhoelter TiBolt Pen - Full Size - Laserwork Captain Axel Custom - 006"
-    },
-    {
-      "id": "soldout-bladeandbeam-68161039040808-20261219T064627",
-      "type": "sold_out",
-      "maker_slug": null,
-      "maker": "fellhoelter",
-      "watch_id": "bladeandbeam",
-      "product_name": "TiCkler - Titanium Spiral Fluted + Fap Cap",
-      "product_url": "https://www.bladeandbeam.com/products/tickler-spiral-fluted",
-      "detected_at": "2026-12-19T06:46:27.385Z",
-      "price": {
-        "amount": 350,
-        "currency": "USD"
-      },
-      "source_url": "https://www.bladeandbeam.com/collections/pens",
-      "product": "TiCkler - Titanium Spiral Fluted + Fap Cap"
     }
   ]
 }
