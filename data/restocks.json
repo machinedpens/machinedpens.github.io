@@ -1459,8 +1459,8 @@
       "baselined_at": "2026-12-09T21:44:22.519Z",
       "short": "BS",
       "short_label": "BS",
-      "changed_at": "2026-12-31T21:33:21.226Z",
-      "in_stock": 42,
+      "changed_at": "2027-01-02T10:48:04.132Z",
+      "in_stock": 41,
       "total": 145,
       "items": [
         {
@@ -1569,18 +1569,6 @@
           "product": "Full Mithril Dragon's Breath w/Titanium Clip CamPen",
           "product_url": "https://www.billetspin.com/campen/p/full-mithril-dragons-breath-titanium",
           "qty": 6,
-          "qty_variants": 1
-        },
-        {
-          "name": "Full Mithril Full-Flamed Zirc CamPen",
-          "url": "https://www.billetspin.com/campen/p/mithril-full-zirc",
-          "price": {
-            "amount": 380,
-            "currency": "USD"
-          },
-          "product": "Full Mithril Full-Flamed Zirc CamPen",
-          "product_url": "https://www.billetspin.com/campen/p/mithril-full-zirc",
-          "qty": 1,
           "qty_variants": 1
         },
         {
@@ -14862,7 +14850,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-02T10:32:55.073Z",
+      "changed_at": "2027-01-02T10:48:04.132Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15749,7 +15737,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-02T10:32:55.073Z",
+      "changed_at": "2027-01-02T10:48:04.132Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -20495,7 +20483,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-02T10:32:55.073Z",
+      "changed_at": "2027-01-02T10:48:04.132Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -24284,7 +24272,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-02T10:32:55.073Z",
+      "changed_at": "2027-01-02T10:48:04.132Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25261,7 +25249,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-02T10:32:55.073Z",
+      "changed_at": "2027-01-02T10:48:04.132Z",
       "in_stock": 21,
       "total": 61,
       "items": [
@@ -26283,6 +26271,23 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-billetspin-fusion-697a1be78f44902622ea980b-20270102T104521",
+      "type": "sold_out",
+      "maker_slug": "billetspin",
+      "watch_id": "billetspin-fusion",
+      "product_name": "Full Mithril Full-Flamed Zirc CamPen",
+      "product_url": "https://www.billetspin.com/campen/p/mithril-full-zirc",
+      "detected_at": "2027-01-02T10:45:21.410Z",
+      "price": {
+        "amount": 380,
+        "currency": "USD"
+      },
+      "source_url": "https://www.billetspin.com/fusion",
+      "product": "Full Mithril Full-Flamed Zirc CamPen",
+      "in_stock_since": "2026-12-24T17:33:23.015Z",
+      "sold_out_in_ms": 753118395
+    },
     {
       "id": "restock-modern-fuel-47441534877987-20270102T051808",
       "type": "restock",

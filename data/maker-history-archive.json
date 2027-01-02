@@ -19420,6 +19420,22 @@
     "amount": 149,
     "currency": "USD"
    }
+  },
+  {
+   "id": "soldout-billetspin-fusion-697a1be78f44902622ea980b-20270102T104521",
+   "type": "sold_out",
+   "maker_slug": "billetspin",
+   "watch_id": "billetspin-fusion",
+   "product_name": "Full Mithril Full-Flamed Zirc CamPen",
+   "product": "Full Mithril Full-Flamed Zirc CamPen",
+   "product_url": "https://www.billetspin.com/campen/p/mithril-full-zirc",
+   "detected_at": "2027-01-02T10:45:21.410Z",
+   "price": {
+    "amount": 380,
+    "currency": "USD"
+   },
+   "in_stock_since": "2026-12-24T17:33:23.015Z",
+   "sold_out_in_ms": 753118395
   }
  ]
 }
