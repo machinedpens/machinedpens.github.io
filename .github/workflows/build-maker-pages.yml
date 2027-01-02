@@ -36,6 +36,10 @@ jobs:
       - name: Generate maker pages
         run: node tools/build-maker-pages.mjs
 
+      - name: Rebuild homepage
+        continue-on-error: true
+        run: node tools/build-homepage.mjs
+
       - name: Check only Maker Map makers are public
         run: node tools/check-public-map-only.mjs
 
@@ -44,7 +48,7 @@ jobs:
           if [ -n "$(git status --porcelain makers/ sitemap.xml data/maker-history-archive.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add makers/ sitemap.xml data/maker-history-archive.json
+            git add makers/ sitemap.xml data/maker-history-archive.json index.html data/homepage-substack.json
             git commit -m "build-maker-pages: regenerate maker pages and sitemap"
             # If main moved meanwhile, rebuild on the latest main so the history archive keeps every side's events.
             if ! git push; then
@@ -52,7 +56,7 @@ jobs:
               git reset --hard origin/main
               node tools/build-maker-pages.mjs
               node tools/check-public-map-only.mjs
-              git add makers/ sitemap.xml data/maker-history-archive.json
+              git add makers/ sitemap.xml data/maker-history-archive.json index.html data/homepage-substack.json
               git commit -m "build-maker-pages: regenerate maker pages and sitemap"
               git push
             fi

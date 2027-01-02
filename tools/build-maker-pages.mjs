@@ -815,7 +815,7 @@ ${cardsAssets(m, restocksHtml, "css")}${historyAssets(m, "css")}</head>
   ${header}
 
   <main class="maker-wrap" id="main">
-    <a class="maker-back" href="/?maker=${esc(m.slug)}"><span aria-hidden="true">\u2190</span> Maker Map</a>
+    <a class="maker-back" href="/map/?maker=${esc(m.slug)}"><span aria-hidden="true">\u2190</span> Maker Map</a>
     <h1 class="maker-name">${esc(m.name)}</h1>
     ${loc ? `<p class="maker-loc">${esc(loc)}</p>` : ""}
 ${machining ? `    <p class="maker-machining"><span class="maker-machining-k">Machining</span> <span class="maker-machining-pill">${esc(machining.pill)}</span></p>
@@ -1008,6 +1008,7 @@ ${retailerDropsHtml ? retailerDropsHtml + "\n" : ""}    ${stockHtml}
 
 function sitemapXml(slugs, lastmod, retailerIds = []) {
   const urls = [`<url><loc>${DOMAIN}/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`];
+  urls.push(`<url><loc>${DOMAIN}/map/</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>`);
   urls.push(`<url><loc>${DOMAIN}/changelog/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>`);
   urls.push(`<url><loc>${DOMAIN}/pattern-forge/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>`);
   for (const slug of slugs) {
@@ -1158,7 +1159,7 @@ async function main() {
   }
 
   // Reuse the theme head script and favicon from index.html (single source of truth).
-  const idxHtml = await readFile(join(ROOT, "index.html"), "utf8");
+  const idxHtml = await readFile(join(ROOT, "map", "index.html"), "utf8");
   const themeScript = (idxHtml.match(/<script>\s*\/\* Themes\.[\s\S]*?<\/script>/) || [])[0];
   // Pages live two levels down, so the theme script's font preloads need root paths.
   const themeScriptAbs = themeScript && themeScript.replace(/(["'])vendor\//g, "$1/vendor/");

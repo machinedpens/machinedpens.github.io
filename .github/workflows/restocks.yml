@@ -61,6 +61,10 @@ jobs:
       - name: Rebuild maker pages
         run: node tools/build-maker-pages.mjs
 
+      - name: Rebuild homepage
+        continue-on-error: true
+        run: node tools/build-homepage.mjs
+
       - name: Discord alerts
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

@@ -68,6 +68,7 @@ test("track.js handles src=push", () => {
 test("every GoatCounter page (except drops-restocks) also loads track.js", () => {
   const pages = [
     "index.html",
+    "map/index.html",
     "stock-watch/index.html",
     "changelog/index.html",
     "mogswipe/index.html",
