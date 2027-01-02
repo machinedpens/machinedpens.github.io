@@ -14850,7 +14850,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-02T13:03:28.811Z",
+      "changed_at": "2027-01-02T13:17:52.486Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15737,7 +15737,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-02T13:03:28.811Z",
+      "changed_at": "2027-01-02T13:17:52.486Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -18289,7 +18289,9 @@
           },
           "product": "Fellhoelter TinyBolt Pen - Warthog Engraved Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tiny-bolt-pen-titanium-warthog-engraved",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 9,
+          "qty_variants": 1
         },
         {
           "name": "Maverick Customs FU Pen - Aluminum Cerakote #22",
@@ -19828,7 +19830,9 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Abstract - Yellow",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-abstract-yellow",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Arcade Pen",
@@ -19852,7 +19856,9 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Camo Cerakote Titanium - Orange Bolt",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-camo-cerakote-titanium-orange-bolt-611",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 3,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Darkwash Titanium - Blue Accents",
@@ -20451,7 +20457,9 @@
           },
           "product": "Tuff Writer Precision Press Pen - Netrunner V-Spec",
           "product_url": "https://www.dlttrading.com/tuff-writer-precision-press-pen-netrunner-v-spec-611",
-          "maker": "tuff-writer"
+          "maker": "tuff-writer",
+          "qty": 2,
+          "qty_variants": 1
         },
         {
           "name": "Tuff Writer Precision Press Pen - Olive Drab Aluminum",
@@ -20485,7 +20493,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-02T13:03:28.811Z",
+      "changed_at": "2027-01-02T13:17:52.486Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -24274,7 +24282,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-02T13:03:28.811Z",
+      "changed_at": "2027-01-02T13:17:52.486Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25251,7 +25259,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-02T13:03:28.811Z",
+      "changed_at": "2027-01-02T13:17:52.486Z",
       "in_stock": 21,
       "total": 61,
       "items": [
