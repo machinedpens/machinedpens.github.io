@@ -1904,7 +1904,7 @@
           },
           "product": "Tumbled Titanium CamPen - Right and Left Hand",
           "product_url": "https://www.billetspin.com/campen/p/tumbledtitanium",
-          "qty": 4,
+          "qty": 3,
           "qty_variants": 1
         },
         {
@@ -3039,7 +3039,7 @@
           },
           "product": "Green Apple Vertex Fountain Pen Day Special Release",
           "product_url": "https://karaskustoms.com/products/green-apple-vertex-fountain-pen-day-special-release",
-          "qty": 9,
+          "qty": 8,
           "qty_variants": 1
         },
         {
@@ -3353,7 +3353,7 @@
           },
           "product": "Snow Flurry Pocket Modal Limited Release",
           "product_url": "https://karaskustoms.com/products/snow-flurry-pocket-modal-limited-release",
-          "qty": 20,
+          "qty": 18,
           "qty_variants": 1
         },
         {
@@ -14872,7 +14872,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-02T02:20:34.281Z",
+      "changed_at": "2027-01-02T02:32:50.331Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15759,7 +15759,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-02T02:20:34.281Z",
+      "changed_at": "2027-01-02T02:32:50.331Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -17768,7 +17768,9 @@
           },
           "product": "Big Idea Design Ti Arto EDC Pen - Machined Raw Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-arto-edc-pen-machined-raw-titanium",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Ti Arto EDC Pen - Stonewashed",
@@ -17779,7 +17781,9 @@
           },
           "product": "Big Idea Design Ti Arto EDC Pen - Stonewashed",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-arto-edc-pen-stonewashed",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 8,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Ti Click EDC Pen - Machined Raw Titanium",
@@ -18206,7 +18210,9 @@
           },
           "product": "Fellhoelter TiCkler Pen - Deluxe Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-tickler-pen-deluxe-titanium",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 7,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter TiCkler Pen - Spiral Fluted Titanium",
@@ -20481,7 +20487,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-02T02:20:34.281Z",
+      "changed_at": "2027-01-02T02:32:50.331Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -24281,7 +24287,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-02T02:20:34.281Z",
+      "changed_at": "2027-01-02T02:32:50.331Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25258,7 +25264,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-02T02:20:34.281Z",
+      "changed_at": "2027-01-02T02:32:50.331Z",
       "in_stock": 21,
       "total": 61,
       "items": [
