@@ -3463,7 +3463,7 @@
           },
           "product": "Field Pen | Bolt",
           "product_url": "https://www.machine-era.com/products/bolt",
-          "qty": 13,
+          "qty": 12,
           "qty_variants": 1
         },
         {
@@ -6184,7 +6184,7 @@
       "baselined_at": "2026-12-12T06:37:42.184Z",
       "short": "TI2",
       "short_label": "TI2",
-      "changed_at": "2027-01-01T07:02:57.250Z",
+      "changed_at": "2027-01-02T13:47:52.537Z",
       "in_stock": 44,
       "total": 58,
       "items": [
@@ -6211,7 +6211,7 @@
           },
           "product": "Brass TechLiner Die Cap Pen -- (Acid Washed)",
           "product_url": "https://ti2design.com/products/brass-techliner-die-cap-pen-acid-washed-copy",
-          "qty": 2,
+          "qty": 7,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-30T23:37:12.440Z"
@@ -6407,10 +6407,10 @@
           },
           "product": "TechLiner Grid -- Copper (Acid Washed)",
           "product_url": "https://ti2design.com/products/techliner-grid-copper-acid-washed",
-          "qty": 4,
+          "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-26T17:40:19.144Z"
+          "qty_at": "2026-12-29T23:34:40.435Z"
         },
         {
           "name": "TechLiner Grid -- Copper (Acid Washed) – Shorty 5.0\" (Pilot G2)",
@@ -6575,10 +6575,10 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-blasted-and-tumbled",
-          "qty": 10,
+          "qty": 13,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-30T23:37:12.440Z"
+          "qty_at": "2026-12-29T23:34:40.435Z"
         },
         {
           "name": "Titanium TechLiner Grid Pen -- (Blasted and Tumbled) – Shorty 5.0\" (Pilot G2)",
@@ -6606,7 +6606,7 @@
           "qty": 2,
           "qty_variants": 1,
           "qty_source": "cart",
-          "qty_at": "2026-12-25T10:27:41.758Z"
+          "qty_at": "2026-12-24T01:27:06.002Z"
         },
         {
           "name": "Titanium TechLiner Grid Pen -- (Burnished) – Super Shorty 4.0\" (Pilot G2 Mini)",
@@ -6631,7 +6631,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- (Space Gray)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-space-gray",
-          "qty": 1,
+          "qty": 6,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-24T01:27:06.002Z"
@@ -6659,7 +6659,7 @@
           },
           "product": "Titanium TechLiner Grid Pen -- Anodized (Blue / Bronze)",
           "product_url": "https://ti2design.com/products/titanium-techliner-grid-pen-anodized-blue-bronze",
-          "qty": 5,
+          "qty": 12,
           "qty_variants": 1,
           "qty_source": "cart",
           "qty_at": "2026-12-25T10:27:41.758Z"
@@ -14850,7 +14850,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-02T13:33:16.884Z",
+      "changed_at": "2027-01-02T13:47:52.537Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15737,7 +15737,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-02T13:33:16.884Z",
+      "changed_at": "2027-01-02T13:47:52.537Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -17800,7 +17800,9 @@
           },
           "product": "Big Idea Design Ti Mini Pen - Black DLC Titanium",
           "product_url": "https://www.dlttrading.com/big-idea-design-ti-mini-pen-black-dlc-titanium",
-          "maker": "big-idea-design"
+          "maker": "big-idea-design",
+          "qty": 10,
+          "qty_variants": 1
         },
         {
           "name": "Big Idea Design Ti Mini Pen - Machined Raw Titanium",
@@ -20493,7 +20495,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-02T13:33:16.884Z",
+      "changed_at": "2027-01-02T13:47:52.537Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -24282,7 +24284,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-02T13:33:16.884Z",
+      "changed_at": "2027-01-02T13:47:52.537Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25259,7 +25261,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-02T13:33:16.884Z",
+      "changed_at": "2027-01-02T13:47:52.537Z",
       "in_stock": 21,
       "total": 61,
       "items": [
