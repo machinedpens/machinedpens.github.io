@@ -3548,7 +3548,7 @@
       "baselined_at": "2026-12-10T15:51:46.283Z",
       "short": "MF",
       "short_label": "MF",
-      "changed_at": "2027-01-01T06:03:07.299Z",
+      "changed_at": "2027-01-02T05:20:28.250Z",
       "in_stock": 34,
       "total": 174,
       "items": [
@@ -3783,16 +3783,6 @@
           "product_url": "https://modernfuel.com/products/carbon-fiber-rfid-blocking-card"
         },
         {
-          "name": "Fountain Pen, Polymer and Titanium – Frosted Polycarbonate",
-          "url": "https://modernfuel.com/products/polymer-titanium-fountain-pen",
-          "price": {
-            "amount": 99,
-            "currency": "USD"
-          },
-          "product": "Fountain Pen, Polymer and Titanium",
-          "product_url": "https://modernfuel.com/products/polymer-titanium-fountain-pen"
-        },
-        {
           "name": "Money Clip – Stainless Steel",
           "url": "https://modernfuel.com/products/money-clip",
           "price": {
@@ -3847,6 +3837,16 @@
           "url": "https://modernfuel.com/products/the-fountain-pen",
           "price": {
             "amount": 139,
+            "currency": "USD"
+          },
+          "product": "The Fountain Pen",
+          "product_url": "https://modernfuel.com/products/the-fountain-pen"
+        },
+        {
+          "name": "The Fountain Pen – Titanium",
+          "url": "https://modernfuel.com/products/the-fountain-pen",
+          "price": {
+            "amount": 149,
             "currency": "USD"
           },
           "product": "The Fountain Pen",
@@ -14862,7 +14862,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-02T05:03:05.405Z",
+      "changed_at": "2027-01-02T05:20:28.250Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15749,7 +15749,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-02T05:03:05.405Z",
+      "changed_at": "2027-01-02T05:20:28.250Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -20481,7 +20481,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-02T05:03:05.405Z",
+      "changed_at": "2027-01-02T05:20:28.250Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -24270,7 +24270,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-02T05:03:05.405Z",
+      "changed_at": "2027-01-02T05:20:28.250Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25247,7 +25247,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-02T05:03:05.405Z",
+      "changed_at": "2027-01-02T05:20:28.250Z",
       "in_stock": 21,
       "total": 61,
       "items": [
@@ -26269,6 +26269,51 @@
     }
   },
   "restocks": [
+    {
+      "id": "restock-modern-fuel-47441534877987-20270102T051808",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Fountain Pen – Titanium",
+      "product_url": "https://modernfuel.com/products/fountain-pen",
+      "detected_at": "2027-01-02T05:18:08.713Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Fountain Pen"
+    },
+    {
+      "id": "restock-modern-fuel-50828391055651-20270102T051808",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "Modern Fuel Fountain Pen – Titanium",
+      "product_url": "https://modernfuel.com/products/modern-fuel-fountain-pen",
+      "detected_at": "2027-01-02T05:18:08.713Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "Modern Fuel Fountain Pen"
+    },
+    {
+      "id": "restock-modern-fuel-54965889925411-20270102T051808",
+      "type": "restock",
+      "maker_slug": "modern-fuel",
+      "watch_id": "modern-fuel",
+      "product_name": "The Fountain Pen – Titanium",
+      "product_url": "https://modernfuel.com/products/the-fountain-pen",
+      "detected_at": "2027-01-02T05:18:08.713Z",
+      "price": {
+        "amount": 149,
+        "currency": "USD"
+      },
+      "source_url": "https://modernfuel.com/",
+      "product": "The Fountain Pen"
+    },
     {
       "id": "soldout-trc-titanium-bolt-action-pens-45201949982874-20270102T043024",
       "type": "sold_out",
