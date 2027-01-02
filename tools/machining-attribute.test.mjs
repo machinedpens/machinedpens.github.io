@@ -74,7 +74,7 @@ test("map.js: machining filter is wired into state, matching, drawer, active chi
   const quick = js.slice(js.indexOf("function quickChipsData"), js.indexOf("function chipLabelHtml"));
   assert.ok(quick.includes('group: "machining", value: "in-house"'));
   assert.ok(!quick.includes("unconfirmed"));
-  const html = await read("index.html");
+  const html = await read("map/index.html");
   assert.ok(html.includes('id="machining-chips"'), "drawer has machining chips");
 });
 

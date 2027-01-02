@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="/behavior.js?v=20261216a"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Machined Pens Maker Map</title>
+  <meta name="description" content="A map of the machined pen makers featured in The Maker Index, a series from Machined Pens on Substack.">
+  <meta name="theme-color" content="#f5ecdc">
+  <meta property="og:title" content="Machined Pens Maker Map">
+  <meta property="og:description" content="Machined pen makers around the world, from The Maker Index.">
+  <meta property="og:image" content="https://machinedpenshq.com/maker-map-still.png">
+  <meta property="og:url" content="https://machinedpenshq.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Machined Pens Maker Map">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Machined Pens Maker Map">
+  <meta name="twitter:description" content="Machined pen makers around the world, from The Maker Index.">
+  <meta name="twitter:image" content="https://machinedpenshq.com/maker-map-still.png">
+  <!-- Every ?maker= / ?country= view is this same document, so they all point at the root. -->
+  <link rel="canonical" href="https://machinedpenshq.com/map/">
+  <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg?v=20270101logo">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20270101logo">
+  <script>
+    /* Themes. There are four themes (Default, Terminal, Notebook, Coffee) and each has a Light and a Dark mode.
+       The picker in the header has two controls: Theme and Mode (Auto, Light, Dark; Auto follows the
+       device's prefers-color-scheme).
+
+       Saved choices: localStorage "maker-map-theme" = default | terminal | notebook | coffee, and
+       "maker-map-mode" = light | dark (missing = Auto). Older saved values are migrated once:
+       light -> default + light, dark -> default + dark, terminal -> terminal + dark, notebook -> notebook + light
+       (the mode each of those always had, so nobody's look changes). Stale Notebook "pen & paper" keys are removed.
+
+       URL override (for screenshots and links), wins over anything saved and is never saved:
+         ?mode=light | dark                       Default theme in that mode
+         ?mode=terminal | notebook | coffee | default   that theme, mode from saved/device
+         ?mode=terminal-light, ?mode=notebook-dark, ?mode=default-dark ...   both at once
+       Do not use ?theme= here: that query is reserved for the seasonal theme (?theme=off turns it off).
+
+       On the page: data-theme is the palette CSS keys on (light | dark for Default, else terminal | notebook),
+       data-family is the theme id, data-mode is light | dark, and data-fun is set for Terminal and Notebook.
+       To add a theme: add an entry to THEMES, add a :root[data-theme="<id>"] block to style.css and its
+       dark (or light) counterpart as :root[data-theme="<id>"][data-mode="dark"]. See README, "Themes". */
+    (function () {
+      var KEY = "maker-map-theme", MODE_KEY = "maker-map-mode";
+      var THEMES = [
+        { id: "default", label: "Default",
+          light: { color: "#f5ecdc", sw: { bg: "#f5ecdc", fg: "#a8390c", glyph: "Aa" } },
+          dark:  { color: "#0d0d0d", sw: { bg: "#0d0d0d", fg: "#ff7a1a", glyph: "Aa" } } },
+        { id: "terminal", label: "Terminal", fun: true,
+          light: { color: "#f5efdf", sw: { bg: "#f5efdf", fg: "#a84300", glyph: ">_" } },
+          dark:  { color: "#141414", sw: { bg: "#141414", fg: "#ff8a1f", glyph: ">_" } } },
+        { id: "notebook", label: "Notebook", fun: true,
+          light: { color: "#f3efe3", sw: { bg: "#fbf9f1", fg: "#1b2352", glyph: "Nb" } },
+          dark:  { color: "#0a0a0a", sw: { bg: "#0a0a0a", fg: "#ff8f3a", glyph: "Nb" } } },
+        { id: "coffee", label: "Coffee", fun: true, fonts: ["vendor/fraunces-latin-600-normal.woff2?v=20261209b"],
+          light: { color: "#efe6d6", sw: { bg: "linear-gradient(160deg, #e6d3b3, #d6bd94)", fg: "#3a2114", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } },
+          dark:  { color: "#0f0a07", sw: { bg: "radial-gradient(circle at 50% 35%, #3a2a1e, #150e0a)", fg: "#e7ab5c", glyph: "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"6.2\" transform=\"rotate(-32 12 12)\" fill=\"currentColor\"/><path d=\"M6.9 15.6C9.4 13.2 9.6 10.6 12 9.7s3.6-.9 5.1-1.4\" fill=\"none\" stroke=\"var(--cf-sw-crease, #f3e6cf)\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>" } } },
+      ];
+      var MODES = [
+        { id: "auto", label: "Auto" },
+        { id: "light", label: "Light" },
+        { id: "dark", label: "Dark" }
+      ];
+      var ICONS = {
+        auto: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
+        light: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+        dark: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.2 3.1a8.6 8.6 0 1 0 5.7 15.3A8.4 8.4 0 0 1 15.2 3.1z" fill="currentColor"/></svg>'
+      };
+      var root = document.documentElement;
+
+      function find(id) {
+        for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+        return null;
+      }
+      function isMode(m) { return m === "light" || m === "dark"; }
+
+      /* one-time migration of the old single-choice values, and cleanup of retired Notebook options */
+      try {
+        var old = localStorage.getItem(KEY);
+        if (isMode(old)) {
+          localStorage.setItem(KEY, "default");
+          if (!isMode(localStorage.getItem(MODE_KEY))) localStorage.setItem(MODE_KEY, old);
+        } else if ((old === "terminal" || old === "notebook") && localStorage.getItem("maker-map-mode-migrated") !== "1") {
+          if (!isMode(localStorage.getItem(MODE_KEY))) localStorage.setItem(MODE_KEY, old === "terminal" ? "dark" : "light");
+        }
+        localStorage.setItem("maker-map-mode-migrated", "1");
+        localStorage.removeItem("maker-map-nb-font");
+        localStorage.removeItem("maker-map-nb-paper");
+        localStorage.removeItem("maker-map-nb-margin");
+      } catch (e) {}
+
+      /* ?mode= parsing: returns { theme, mode } with either part possibly null */
+      function urlChoice() {
+        var out = { theme: null, mode: null };
+        try {
+          var m = (new URLSearchParams(location.search).get("mode") || "").toLowerCase();
+          if (!m) return out;
+          if (isMode(m)) { out.theme = "default"; out.mode = m; return out; }
+          var parts = m.split(/[-_ ]/);
+          if (find(parts[0])) out.theme = parts[0];
+          if (parts.length > 1 && isMode(parts[1])) out.mode = parts[1];
+          if (!out.theme) out.mode = null;
+        } catch (e) {}
+        return out;
+      }
+      function savedTheme() {
+        try { var s = localStorage.getItem(KEY); if (find(s)) return s; } catch (e) {}
+        return null;
+      }
+      function savedMode() {
+        try { var s = localStorage.getItem(MODE_KEY); if (isMode(s)) return s; } catch (e) {}
+        return null;
+      }
+      function systemMode() {
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+        } catch (e) {}
+        return "light";
+      }
+      /* The still image and the print view always use the plain Default light look. */
+      function paperView() { return /[?&](still|print)=1\b/.test(location.search); }
+      function current() {
+        if (paperView()) return { theme: "default", mode: "light" };
+        var u = urlChoice();
+        return { theme: u.theme || savedTheme() || "default", mode: u.mode || savedMode() || systemMode() };
+      }
+      /* what the picker shows as chosen (Auto when no mode is fixed) */
+      function choice() {
+        var u = urlChoice();
+        return { theme: u.theme || savedTheme() || "default", mode: u.mode || savedMode() || "auto" };
+      }
+
+      function apply() {
+        var c = current(), def = find(c.theme) || THEMES[0], look = def[c.mode];
+        root.setAttribute("data-theme", def.id === "default" ? c.mode : def.id);
+        root.setAttribute("data-family", def.id);
+        root.setAttribute("data-mode", c.mode);
+        root.style.colorScheme = c.mode;
+        if (def.fun) root.setAttribute("data-fun", "1"); else root.removeAttribute("data-fun");
+        if (def.fonts) def.fonts.forEach(function (href) {
+          if (document.querySelector('link[rel="preload"][href="' + href + '"]')) return;
+          var l = document.createElement("link");
+          l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "anonymous"; l.href = href;
+          document.head.appendChild(l);
+        });
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", look.color);
+        var b = document.getElementById("theme-toggle");
+        if (b) {
+          var label = def.label + ", " + (c.mode === "dark" ? "Dark" : "Light") + (choice().mode === "auto" ? " (Auto)" : "");
+          b.setAttribute("aria-label", "Theme: " + label + ". Change theme or mode");
+          b.setAttribute("title", "Theme: " + label);
+        }
+        markMenu();
+      }
+
+      /* ---- picker menu ---- */
+      var menu, btn;
+      function markMenu() {
+        if (!menu) return;
+        var ch = choice(), mode = current().mode;
+        var items = menu.querySelectorAll("[data-theme-choice], [data-mode-choice]");
+        for (var i = 0; i < items.length; i++) {
+          var el = items[i], on;
+          if (el.hasAttribute("data-theme-choice")) {
+            on = el.getAttribute("data-theme-choice") === ch.theme;
+            var sw = el.querySelector(".theme-sw"), s = find(el.getAttribute("data-theme-choice"))[mode].sw;
+            if (sw) { sw.style.background = s.bg; sw.style.color = s.fg; }
+          } else on = el.getAttribute("data-mode-choice") === ch.mode;
+          el.setAttribute("aria-checked", on ? "true" : "false");
+        }
+      }
+      function buildMenu() {
+        var html = '<div class="theme-group" role="group" aria-labelledby="theme-lab-theme">' +
+          '<span class="theme-lab" id="theme-lab-theme">Theme</span>';
+        THEMES.forEach(function (t) {
+          html += '<button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-choice="' + t.id + '">' +
+            '<span class="theme-sw" aria-hidden="true">' + t.light.sw.glyph + '</span>' +
+            '<span class="theme-opt-label">' + t.label + '</span>' +
+            '<span class="theme-opt-check" aria-hidden="true"></span></button>';
+        });
+        html += '</div><div class="theme-sep" role="separator"></div>' +
+          '<div class="theme-group" role="group" aria-labelledby="theme-lab-mode">' +
+          '<span class="theme-lab" id="theme-lab-mode">Mode</span><div class="mode-row">';
+        MODES.forEach(function (m) {
+          html += '<button type="button" class="mode-opt" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode-choice="' + m.id + '"' +
+            (m.id === "auto" ? ' title="Follow the device setting"' : "") + '>' +
+            '<span class="mode-ico">' + ICONS[m.id] + '</span><span class="mode-cup" aria-hidden="true"></span><span class="mode-opt-label">' + m.label + '</span></button>';
+        });
+        html += '</div></div>';
+        menu.innerHTML = html;
+      }
+      function items() { return Array.prototype.slice.call(menu.querySelectorAll("[data-theme-choice], [data-mode-choice]")); }
+      function isOpen() { return !menu.hidden; }
+      function openMenu() {
+        menu.hidden = false;
+        btn.setAttribute("aria-expanded", "true");
+        markMenu();
+        var cur = menu.querySelector('.theme-opt[aria-checked="true"]') || menu.querySelector(".theme-opt");
+        if (cur) cur.focus();
+      }
+      function closeMenu(refocus) {
+        if (menu.hidden) return;
+        menu.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+        if (refocus) btn.focus();
+      }
+      /* A choice applies at once and is saved; any ?mode= override is dropped from the address. */
+      function choose(kind, id) {
+        var u = urlChoice();
+        try {
+          if (kind === "theme") {
+            localStorage.setItem(KEY, id);
+            /* keep a mode that only came from the URL, so the look does not jump */
+            if (u.mode) localStorage.setItem(MODE_KEY, u.mode);
+          } else {
+            if (id === "auto") localStorage.removeItem(MODE_KEY); else localStorage.setItem(MODE_KEY, id);
+            if (u.theme) localStorage.setItem(KEY, u.theme);
+          }
+        } catch (e) {}
+        try {
+          var url = new URL(location.href);
+          if (url.searchParams.has("mode")) {
+            url.searchParams.delete("mode");
+            history.replaceState(null, "", url.pathname + url.search + url.hash);
+          }
+        } catch (e) {}
+        apply();
+      }
+
+      apply();
+      document.addEventListener("DOMContentLoaded", function () {
+        btn = document.getElementById("theme-toggle");
+        menu = document.getElementById("theme-menu");
+        if (btn && menu) {
+          buildMenu();
+          apply();
+          btn.addEventListener("click", function () { if (isOpen()) closeMenu(false); else openMenu(); });
+          menu.addEventListener("click", function (e) {
+            var t = e.target.closest ? e.target.closest("[data-theme-choice], [data-mode-choice]") : null;
+            if (!t) return;
+            /* the menu stays open so a theme and a mode can be picked in one go */
+            if (t.hasAttribute("data-theme-choice")) choose("theme", t.getAttribute("data-theme-choice"));
+            else {
+              choose("mode", t.getAttribute("data-mode-choice"));
+              /* Coffee shows a one-shot steam puff over the cup just picked (CSS only; off under reduced motion) */
+              t.classList.remove("is-puff"); void t.offsetWidth; t.classList.add("is-puff");
+              setTimeout(function () { t.classList.remove("is-puff"); }, 1200);
+            }
+            t.focus();
+          });
+          menu.addEventListener("keydown", function (e) {
+            var list = items(), i = list.indexOf(document.activeElement), k = e.key;
+            if (k === "ArrowRight") k = "ArrowDown"; else if (k === "ArrowLeft") k = "ArrowUp";
+            if (k === "ArrowDown") { list[(i + 1) % list.length].focus(); e.preventDefault(); }
+            else if (k === "ArrowUp") { list[(i - 1 + list.length) % list.length].focus(); e.preventDefault(); }
+            else if (k === "Home") { list[0].focus(); e.preventDefault(); }
+            else if (k === "End") { list[list.length - 1].focus(); e.preventDefault(); }
+            else if (k === "Escape") { closeMenu(true); e.preventDefault(); }
+            else if (k === "Tab") { closeMenu(false); }
+          });
+          document.addEventListener("click", function (e) {
+            if (isOpen() && !e.target.closest("#theme-picker")) closeMenu(false);
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && isOpen() && !menu.contains(document.activeElement)) closeMenu(true);
+          });
+        }
+        try {
+          var mq = window.matchMedia("(prefers-color-scheme: dark)");
+          var onChange = function () { apply(); };
+          if (mq.addEventListener) mq.addEventListener("change", onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        } catch (e) {}
+      });
+    })();
+  </script>
+  <!-- === Seasonal: Thanksgiving 2026 (removable) === -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var theme = (params.get("theme") || "").toLowerCase();
+        if (theme === "off") return;
+        if (params.get("still") === "1" || params.get("print") === "1") return;
+        var on = theme === "thanksgiving";
+        if (!on) {
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/New_York",
+            year: "numeric",
+            month: "numeric",
+            day: "numeric"
+          }).formatToParts(new Date());
+          var val = function (type) {
+            var p = parts.find(function (x) { return x.type === type; });
+            return p ? +p.value : 0;
+          };
+          on = val("year") === 2026 && val("month") === 11 && (val("day") === 25 || val("day") === 26 || val("day") === 27);
+        }
+        if (!on) return;
+        document.documentElement.setAttribute("data-season", "thanksgiving");
+        try {
+          if (localStorage.getItem("maker-map-thanks-2026") === "1") {
+            document.documentElement.setAttribute("data-thanks-banner", "off");
+          }
+        } catch (e) {}
+      } catch (e) {}
+      document.addEventListener("DOMContentLoaded", function () {
+        var btn = document.getElementById("thanks-banner-dismiss");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          document.documentElement.setAttribute("data-thanks-banner", "off");
+          try { localStorage.setItem("maker-map-thanks-2026", "1"); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+  <!-- === End seasonal block === -->
+  <link rel="stylesheet" href="/style.css?v=20270101logo">
+  <link rel="stylesheet" href="/restocks.css?v=20270101logo">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Machined Pens Maker Map",
+    "alternateName": "Machined Pens \u2014 Maker Map",
+    "url": "https://machinedpenshq.com/",
+    "description": "A map of the machined pen makers featured in The Maker Index, a series from Machined Pens on Substack.",
+    "inLanguage": "en",
+    "image": "https://machinedpenshq.com/maker-map-still.png",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Machined Pens",
+      "url": "https://machinedpens.substack.com"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#maker-list">Skip to the list of makers</a>
+
+  <!-- Shared SVG paint for fun themes (unused by light and dark): t-dots (Terminal), t-hatch (Notebook), cf-roast (Coffee land). -->
+  <svg class="theme-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="t-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+        <rect width="6" height="6" fill="var(--land)"/>
+        <rect x="2" y="2" width="1.6" height="1.6" fill="var(--land-dot, var(--land))"/>
+      </pattern>
+      <radialGradient id="cf-roast" gradientUnits="userSpaceOnUse" cx="512" cy="430" r="557">
+        <stop offset="0" style="stop-color: var(--cf-land-1, var(--land))"/>
+        <stop offset=".62" style="stop-color: var(--cf-land-2, var(--land))"/>
+        <stop offset="1" style="stop-color: var(--cf-land-3, var(--land))"/>
+      </radialGradient>
+      <pattern id="t-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="6" height="6" fill="var(--land)"/>
+        <rect width="1" height="6" fill="var(--land-dot, var(--land))"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- === Seasonal: Thanksgiving 2026 (removable) === -->
+  <div class="thanks-banner" id="thanks-banner" role="region" aria-label="Thanksgiving greeting">
+    <p class="thanks-banner-text">Happy Thanksgiving from Machined Pens 🦃</p>
+    <button type="button" class="thanks-banner-dismiss" id="thanks-banner-dismiss" aria-label="Dismiss greeting">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="thanks-leaves" aria-hidden="true">
+    <span class="thanks-leaf thanks-leaf-1"></span>
+    <span class="thanks-leaf thanks-leaf-2"></span>
+    <span class="thanks-leaf thanks-leaf-3"></span>
+  </div>
+  <!-- === End seasonal block === -->
+
+  <header class="site-header">
+    <div class="header-row">
+      <h1 class="title"><span class="title-live"><img class="brand-logo brand-logo-light" src="/icons/wordmark-light.svg?v=20270101logo" alt="machinedpensHQ"><img class="brand-logo brand-logo-dark" src="/icons/wordmark-dark.svg?v=20270101logo" alt="machinedpensHQ"></span><span class="title-cup" aria-hidden="true"></span><span class="title-print">My Machined Pens Makers</span></h1>
+      <div class="header-actions">
+      <a class="theme-toggle header-sw-link nav-new" id="stock-watch-bell" href="/stock-watch/" aria-label="Stock Watch" title="Stock Watch">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8.5a6 6 0 0 1 12 0c0 4 1.2 5.6 2 6.5H4c.8-.9 2-2.5 2-6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M10 18.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <script>
+      (function () {
+        var bell = document.getElementById("stock-watch-bell"), KEY = "mp-stockwatch-bell-seen";
+        if (!bell) return;
+        try { if (localStorage.getItem(KEY) === "1") bell.classList.add("nav-new--seen"); } catch (e) {}
+        bell.addEventListener("click", function () {
+          bell.classList.add("nav-new--seen");
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        });
+      })();
+      </script>
+      <div class="theme-picker" id="theme-picker">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Choose a theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15.2 3.1a8.6 8.6 0 1 0 5.7 15.3A8.4 8.4 0 0 1 15.2 3.1z" fill="currentColor"/>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon theme-icon-palette" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.4-.6-.4-1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.4-4-7.6-9-7.6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="7.6" cy="11.4" r="1.3" fill="currentColor"/><circle cx="10.4" cy="7.4" r="1.3" fill="currentColor"/><circle cx="15" cy="7.6" r="1.3" fill="currentColor"/>
+          </svg>
+          <svg class="theme-icon theme-icon-cup" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 10h12v3.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z" fill="currentColor"/>
+            <path d="M16 11.5h1.2a2.3 2.3 0 0 1 0 4.6H15.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 7.5c-1-1.2 1-2.2 0-3.6M12 7.5c-1-1.2 1-2.2 0-3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <svg class="theme-icon theme-icon-fun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 7l6 5-6 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 18h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden></div>
+      </div>
+      </div>
+    </div>
+    <a class="subtitle" href="https://machinedpens.substack.com/p/the-maker-index-all-makers">Machined Pens · The Maker Index</a>
+  </header>
+
+  <div class="fav-banner" id="fav-banner" hidden>
+    <p class="fav-banner-text">Viewing shared favorites</p>
+    <div class="fav-banner-actions">
+      <button type="button" class="fav-banner-save" id="fav-save">Save as mine</button>
+      <button type="button" class="fav-banner-exit" id="fav-exit">Show all makers</button>
+    </div>
+  </div>
+
+  <div class="print-toolbar" id="print-toolbar" hidden>
+    <button type="button" class="print-now" id="print-now">Print</button>
+    <a class="print-back" id="print-back" href="/map/">Back to map</a>
+  </div>
+
+  <main>
+    <section class="map-panel" aria-label="Map of makers">
+      <div class="discover-bar" id="discover-bar">
+        <div class="discover-main">
+          <div class="discover-search-row">
+            <div class="discover-search-box" id="discover-search-box">
+              <svg class="discover-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.5-3.5"/>
+              </svg>
+              <label class="sr-only" for="filter-search">Search makers and filters</label>
+              <input type="search" id="filter-search" class="discover-search-input" placeholder="Try “fountain under 100” or “pp top 10”" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="filter-suggest">
+              <button type="button" class="discover-search-clear" id="discover-search-clear" aria-label="Clear search" hidden>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </button>
+              <ul class="filter-suggest" id="filter-suggest" role="listbox" hidden></ul>
+            </div>
+            <button type="button" class="filters-btn" id="filters-btn" aria-expanded="false" aria-controls="filter-panel" aria-label="Filters">
+              <svg class="funnel" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 5h16l-6.2 7.4V19l-3.6 2v-8.6L4 5z"/>
+              </svg>
+              <span class="filters-label">Filters</span>
+              <span class="filters-badge" id="filters-badge" hidden>0</span>
+            </button>
+          </div>
+          <div class="discover-chip-scroll" id="discover-chips" role="group" aria-label="Quick filters"></div>
+        </div>
+        <div class="discover-status" id="discover-status" aria-live="polite">
+          <span class="discover-hint" id="discover-hint"></span>
+          <div class="discover-showing" id="discover-showing" hidden>
+            <span class="showing-count" id="showing-count"></span>
+            <span class="showing-dot" id="showing-dot" aria-hidden="true">·</span>
+            <div class="af-chips" id="af-chips"></div>
+            <button type="button" class="showing-offmap" id="showing-offmap" hidden>
+              <span class="offmap-full">· <span class="offmap-count">0</span> outside US &amp; Canada · See World</span>
+              <span class="offmap-short">+<span class="offmap-count">0</span> abroad · World</span>
+            </button>
+            <span class="showing-dot showing-dot-clear" id="showing-dot-clear" aria-hidden="true">·</span>
+            <button type="button" class="showing-clear" id="showing-clear">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="drops-panel" id="drops-panel" aria-label="Drops" hidden>
+        <button type="button" class="drops-toggle" id="drops-toggle" aria-expanded="false" aria-controls="drops-body">
+          <span class="drops-count" id="drops-count" aria-hidden="true" hidden></span>
+          <span class="drops-toggle-label" id="drops-toggle-label">Drops</span>
+          <span class="drops-toggle-sub" id="drops-toggle-sub" hidden></span>
+          <svg class="drops-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="drops-scrim" id="drops-scrim" hidden></div>
+        <div class="drops-body" id="drops-body" hidden>
+          <div class="drops-sheet-head">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <h2 class="drops-sheet-title" id="drops-sheet-title">Drops</h2>
+            <button type="button" class="icon-btn drops-close" id="drops-close" aria-label="Close drops">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <ul class="drops-list" id="drops-upcoming-list"></ul>
+          <p class="dr-see-all"><a href="/stock-watch/#drops">See all drops →</a></p>
+        </div>
+      </section>
+
+      <div class="map-wrap" id="map-wrap">
+        <svg id="map" role="group" aria-label="Map of the United States and Canada with one marker per maker"></svg>
+
+        <div class="still-tag" aria-hidden="true">Machined Pens Maker Map</div>
+        <button type="button" class="world-btn" id="world-btn">World</button>
+        <button type="button" class="world-btn" id="usca-btn" hidden>US &amp; Canada</button>
+        <button type="button" class="world-back" id="world-back" hidden>← World</button>
+
+        <div class="legend" id="legend" aria-label="Legend">
+          <div class="legend-row">
+            <svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="var(--pin)"/></svg>
+            <span>Maker</span>
+          </div>
+          <div class="legend-row">
+            <svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="var(--pin)"/><circle cx="12" cy="12" r="9" fill="none" stroke="var(--ring)" stroke-width="1.6"/></svg>
+            <span>Featured in The Maker Index</span>
+          </div>
+          <div class="legend-row">
+            <svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="var(--paper)" stroke="var(--pin)" stroke-width="1.8"/></svg>
+            <span>Inactive or closed</span>
+          </div>
+          <div class="legend-row" id="legend-drop" hidden>
+            <svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="13" r="5" fill="var(--pin)"/><circle class="legend-drop-dot" cx="16.5" cy="6.5" r="3.25" stroke="var(--paper)" stroke-width="1.5"/></svg>
+            <span>Live</span>
+          </div>
+        </div>
+
+        <div class="map-empty" id="map-empty" hidden>
+          <p class="map-empty-text">No makers match</p>
+          <button type="button" class="map-empty-reset" id="map-empty-reset">Reset</button>
+        </div>
+
+        <div class="card" id="card" role="dialog" aria-modal="false" aria-labelledby="card-name" hidden>
+          <button class="card-star" id="card-star" type="button" aria-pressed="false" aria-label="Add to favorites">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.47 5.01 5.53.8-4 3.9.94 5.5L12 16.2l-4.94 2.6.94-5.5-4-3.9 5.53-.8z"/></svg>
+          </button>
+          <button class="card-close" id="card-close" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <h2 class="card-name" id="card-name"></h2>
+          <p class="card-tag" id="card-tag" hidden></p>
+          <!-- Coffee only: the card reads as an order ticket. Both are decoration. -->
+          <p class="card-order" id="card-order" aria-hidden="true"><span>Order</span><b id="card-order-no">№ 000</b></p>
+          <p class="card-stamp" id="card-stamp" aria-hidden="true" hidden></p>
+          <div class="card-meta" id="card-meta"></div>
+          <p class="card-note" id="card-note" hidden></p>
+          <div class="card-links" id="card-links"></div>
+          <p class="card-update" id="card-update" hidden></p>
+          <p class="fav-limit-note card-fav-limit" id="card-fav-limit" hidden>You can pick up to 5 favorites. Remove one to add another.</p>
+        </div>
+      </div>
+
+      <div class="map-controls" id="map-controls">
+        <div class="timeline" id="timeline">
+          <button class="play" id="play" type="button" aria-label="Play timeline">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+          </button>
+          <div class="slider-wrap">
+            <label class="sr-only" for="year">Show makers founded by year</label>
+            <input type="range" id="year" min="2008" max="2026" step="1" value="2026">
+            <div class="slider-ends" aria-hidden="true"><span id="year-min"></span><span id="year-max"></span></div>
+          </div>
+          <div class="year-readout" aria-live="polite">
+            <span class="year-value" id="year-value">2026</span>
+            <span class="year-count" id="year-count"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fav-bar" id="fav-bar">
+        <button class="fav-toggle" id="fav-toggle" type="button" aria-pressed="false">
+          <svg class="fav-star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.47 5.01 5.53.8-4 3.9.94 5.5L12 16.2l-4.94 2.6.94-5.5-4-3.9 5.53-.8z"/></svg>
+          <span id="fav-toggle-label">Favorites (0/5)</span>
+        </button>
+
+        <p class="fav-limit-note" id="fav-limit-note" hidden role="status">You can pick up to 5 favorites. Remove one to add another.</p>
+        <div class="fav-panel" id="fav-panel" hidden role="dialog" aria-label="Manage favorites">
+          <p class="fav-panel-empty" id="fav-panel-empty">No favorites yet. Tap the star on a maker’s card to add one.</p>
+          <ul class="fav-panel-list" id="fav-panel-list"></ul>
+          <button class="fav-clear" id="fav-clear" type="button">Clear favorites</button>
+        </div>
+      </div>
+
+      <div class="filter-scrim" id="filter-scrim" hidden></div>
+      <aside class="filter-panel" id="filter-panel" role="dialog" aria-modal="true" aria-labelledby="filter-panel-title" hidden>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="drawer-head">
+          <h2 class="drawer-title" id="filter-panel-title">Filters</h2>
+          <button type="button" class="icon-btn" id="filters-close" aria-label="Close filters">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="drawer-sub">
+          <span class="drawer-count" id="drawer-count">44 of 44 makers</span>
+          <button type="button" class="clear-btn" id="filters-reset" disabled>Reset</button>
+        </div>
+        <p class="untagged-note" id="drawer-untagged" hidden></p>
+        <div class="drawer-body">
+          <section class="fg">
+            <h3 class="fg-label" id="price-filter-label">Price</h3>
+            <div class="fg-chips" id="price-chips" role="group" aria-labelledby="price-filter-label"></div>
+          </section>
+          <section class="fg" id="drop-filter">
+            <h3 class="fg-label" id="drop-filter-label">Drops</h3>
+            <div class="fg-chips" id="drop-chips" role="group" aria-labelledby="drop-filter-label"></div>
+          </section>
+          <section class="fg" id="type-filter">
+            <h3 class="fg-label" id="type-filter-label">Pen type</h3>
+            <div class="fg-chips" id="type-chips" role="group" aria-labelledby="type-filter-label"></div>
+          </section>
+          <section class="fg" id="mech-filter">
+            <h3 class="fg-label" id="mech-filter-label">Mechanism</h3>
+            <div class="fg-chips" id="mech-chips" role="group" aria-labelledby="mech-filter-label"></div>
+          </section>
+          <section class="fg" id="material-filter">
+            <h3 class="fg-label" id="material-filter-label">Material</h3>
+            <div class="fg-chips" id="material-chips" role="group" aria-labelledby="material-filter-label"></div>
+            <h4 class="fg-sublabel" id="material-more-label">More</h4>
+            <div class="fg-chips" id="material-more-chips" role="group" aria-labelledby="material-more-label"></div>
+          </section>
+          <section class="fg" id="country-filter">
+            <h3 class="fg-label" id="country-filter-label">Country</h3>
+            <div class="fg-chips" id="country-chips" role="group" aria-labelledby="country-filter-label"></div>
+          </section>
+          <section class="fg" id="machining-filter">
+            <h3 class="fg-label" id="machining-filter-label">Machining</h3>
+            <div class="fg-chips" id="machining-chips" role="group" aria-labelledby="machining-filter-label"></div>
+          </section>
+          <section class="fg" id="list-filter">
+            <h3 class="fg-label" id="list-filter-label">Lists</h3>
+            <div class="fg-chips" id="list-chips" role="group" aria-labelledby="list-filter-label"></div>
+          </section>
+        </div>
+      </aside>
+    </section>
+
+    <section class="list-panel" id="maker-list" aria-labelledby="list-title">
+      <h2 class="list-title" id="list-title">All makers</h2>
+      <div class="list-controls" id="list-controls">
+        <label class="list-search-wrap" for="list-search">
+          <span class="sr-only">Find a maker</span>
+          <input type="search" id="list-search" class="list-search" placeholder="Find a maker" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        </label>
+        <div class="list-sort" id="list-sort" role="group" aria-label="Sort makers">
+          <button type="button" class="list-sort-btn" data-sort="state" aria-pressed="true">By state</button>
+          <button type="button" class="list-sort-btn" data-sort="az" aria-pressed="false">A–Z</button>
+          <button type="button" class="list-sort-btn" data-sort="newest" aria-pressed="false">Newest</button>
+          <button type="button" class="list-sort-btn" data-sort="price" aria-pressed="false">Price</button>
+        </div>
+      </div>
+      <p class="untagged-note" id="list-untagged" hidden></p>
+      <div id="list"></div>
+            <p class="list-empty" id="list-empty" hidden>
+        No makers match
+        <button type="button" class="list-empty-reset" id="list-empty-reset">Reset</button>
+      </p>
+
+      <!-- The one subscribe prompt: it sits after the last maker, where browsing ends.
+           Hidden with the rest of the list panel in ?still=1 and the print view, and while
+           the list is showing "No makers match". -->
+      <aside class="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+        <p class="subscribe-kicker">Machined Pens</p>
+        <h3 class="subscribe-title" id="subscribe-title">New makers, every month</h3>
+        <p class="subscribe-what">One post a month on machined pens, the people who make them, and what just shipped. Makers reach this map when they are written about.</p>
+        <p class="card-links subscribe-actions">
+          <a class="primary" id="subscribe-btn" href="https://machinedpens.substack.com/subscribe?utm_source=maker-map&amp;utm_medium=cta&amp;utm_campaign=list_end" rel="noopener">Subscribe for new makers &amp; reviews</a>
+        </p>
+      </aside>
+    </section>
+
+    <section class="print-list" id="print-list" aria-label="Favorite makers" hidden></section>
+  </main>
+
+  <p class="print-footer" id="print-footer" hidden>machinedpenshq.com</p>
+
+  <footer class="site-footer">
+    <p>From <a href="https://machinedpens.substack.com">Machined Pens</a>, a Substack about machined pens and the people who make them. Cities when known, never addresses.</p>
+    <p class="suggest-wrap">
+      <a href="https://machinedpens.substack.com">Read Machined Pens on Substack</a>
+      <a href="/changelog/">What's new</a>
+      <a href="/pattern-forge/">Pattern Forge</a>
+      <a class="suggest-maker" id="suggest-maker" href="https://github.com/machinedpens/machinedpens.github.io/issues/new">Suggest a maker</a>
+    </p>
+    <!-- Filled by map.js from the asset stamp and the page's Last-Modified, so neither
+         value is maintained by hand. -->
+    <p class="site-version">
+      <span id="site-version">v—</span>
+      <span class="site-version-sep" aria-hidden="true">·</span>
+      <span>site updated <time id="site-updated">—</time></span>
+      <span class="site-version-sep" aria-hidden="true">·</span>
+      <span id="site-data">maker data —</span>
+    </p>
+  </footer>
+
+  <p class="share-toast" id="share-toast" hidden role="status"></p>
+
+  <noscript><p class="noscript">The map needs JavaScript. You can read <a href="https://machinedpens.substack.com/p/the-maker-index-all-makers">The Maker Index</a> on <a href="https://machinedpens.substack.com">Machined Pens</a>.</p></noscript>
+
+  <script src="/vendor/d3.min.js?v=20261209b"></script>
+  <script src="/vendor/topojson-client.min.js?v=20261209b"></script>
+  <script src="/vendor/qrcode-generator.js?v=20261209b"></script>
+  <script src="/vendor/fuse.min.js?v=20261209b"></script>
+  <script src="/map.js?v=20270101a"></script>
+  <script src="/track.js?v=20270101m" defer></script>
+  <script>
+  /* Playable Terminal: load terminal-play.js only while the Terminal theme is on. */
+  (function () {
+    var root = document.documentElement, loaded = false;
+    function check() {
+      if (loaded || root.getAttribute("data-family") !== "terminal") return;
+      if (/[?&](still|print)=1\b/.test(location.search)) return;
+      loaded = true;
+      var s = document.createElement("script");
+      s.src = "/terminal-play.js?v=20261225b"; s.defer = true;
+      document.head.appendChild(s);
+    }
+    check();
+    if (window.MutationObserver) new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ["data-family"] });
+  })();
+  </script>
+  <script src="/xmas.js?v=20261224x" defer></script>
+  <script>
+    (function () {
+      if (/[?&]still=1\b/.test(location.search)) return;
+      var s = document.createElement("script");
+      s.setAttribute("data-goatcounter", "https://machinedpens.goatcounter.com/count");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

@@ -11,7 +11,7 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
 <pre id="out">{"done":false}</pre>
 <iframe id="f" src="about:blank" title="scenario frame"></iframe>
 <script>
-/* Runs fixed scenarios against ../index.html and reports what the page looks like
+/* Runs fixed scenarios against ../map/index.html and reports what the page looks like
    after each load. Assertions live in tools/smoke-test.mjs; this file only observes.
    Opened directly in a browser it also works, if the folder is served over HTTP. */
 (function () {
@@ -208,51 +208,51 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
   }
 
   var SCENARIOS = [
-    { name: "baseline", url: "../index.html" },
-    { name: "deep-mech", url: "../index.html?mech=side-click" },
-    { name: "deep-combo", url: "../index.html?mat=titanium&mech=side-click&price=under-250" },
-    { name: "deep-price-composite", url: "../index.html?price=under-250" },
-    { name: "deep-maker-us", url: "../index.html?maker=autmog" },
-    { name: "deep-maker-jp", url: "../index.html?maker=araki-f-machine" },
-    { name: "deep-maker-bad", url: "../index.html?maker=no-such-maker" },
-    { name: "deep-values-bad", url: "../index.html?mech=zzz&mat=qqq" },
-    { name: "deep-alias-keys", url: "../index.html?mechanism=side-click&material=titanium" },
-    { name: "deep-forgiving", url: "../index.html?mech=Side%20Click" },
-    { name: "deep-query", url: "../index.html?q=fountain%20under%20100" },
-    { name: "deep-query-ambiguous", url: "../index.html?q=pp%20top%2010" },
-    { name: "deep-query-mech", url: "../index.html?q=bolt%20titanium" },
-    { name: "deep-query-material-synonym", url: "../index.html?q=zirc" },
-    { name: "deep-query-typo", url: "../index.html?q=fountian%20pens%20over%20250" },
-    { name: "deep-year", url: "../index.html?year=2015" },
-    { name: "deep-sort", url: "../index.html?sort=price" },
-    { name: "deep-country-jp", url: "../index.html?country=JP" },
-    { name: "deep-country-eu", url: "../index.html?country=EU" },
-    { name: "deep-country-us", url: "../index.html?country=US" },
-    { name: "deep-country-multi", url: "../index.html?country=JP,PH" },
-    { name: "deep-country-and", url: "../index.html?country=EU&type=fountain" },
-    { name: "deep-country-label", url: "../index.html?country=japan" },
-    { name: "deep-country-alias", url: "../index.html?in=NZ" },
-    { name: "q-country", url: "../index.html?q=japan" },
-    { name: "q-country-europe", url: "../index.html?q=europe" },
-    { name: "q-country-and", url: "../index.html?q=fountain%20europe" },
-    { name: "q-country-price", url: "../index.html?q=japan%20under%20250" },
-    { name: "shared-favorites", url: "../index.html#fav=autmog,spoke-design" },
-    { name: "shared-favorites-plus-filter", url: "../index.html?mech=side-click#fav=autmog,spoke-design" },
-    { name: "still", url: "../index.html?still=1" },
-    { name: "still-ignores-deep-link", url: "../index.html?still=1&mech=side-click" },
-    { name: "print", url: "../index.html?print=1" },
-    { name: "drops-soon", url: "../index.html?drop=soon" },
-    { name: "drops-bad", url: "../index.html?drop=zzz" },
-    { name: "theme-terminal", url: "../index.html?mode=terminal" },
-    { name: "theme-notebook-dark", url: "../index.html?mode=notebook-dark" },
-    { name: "theme-coffee", url: "../index.html?mode=coffee" },
-    { name: "card-default", url: "../index.html?maker=tactile-turn" },
-    { name: "card-coffee", url: "../index.html?mode=coffee&maker=tactile-turn" },
-    { name: "card-terminal", url: "../index.html?mode=terminal&maker=tactile-turn" },
-    { name: "card-notebook", url: "../index.html?mode=notebook&maker=tactile-turn" },
-    { name: "coffee-ticket", url: "../index.html?mode=coffee&maker=tactile-turn" },
-    { name: "coffee-stamp-closed", url: "../index.html?mode=coffee&maker=spp" },
-    { name: "default-ticket-hidden", url: "../index.html?maker=spp" }
+    { name: "baseline", url: "../map/index.html" },
+    { name: "deep-mech", url: "../map/index.html?mech=side-click" },
+    { name: "deep-combo", url: "../map/index.html?mat=titanium&mech=side-click&price=under-250" },
+    { name: "deep-price-composite", url: "../map/index.html?price=under-250" },
+    { name: "deep-maker-us", url: "../map/index.html?maker=autmog" },
+    { name: "deep-maker-jp", url: "../map/index.html?maker=araki-f-machine" },
+    { name: "deep-maker-bad", url: "../map/index.html?maker=no-such-maker" },
+    { name: "deep-values-bad", url: "../map/index.html?mech=zzz&mat=qqq" },
+    { name: "deep-alias-keys", url: "../map/index.html?mechanism=side-click&material=titanium" },
+    { name: "deep-forgiving", url: "../map/index.html?mech=Side%20Click" },
+    { name: "deep-query", url: "../map/index.html?q=fountain%20under%20100" },
+    { name: "deep-query-ambiguous", url: "../map/index.html?q=pp%20top%2010" },
+    { name: "deep-query-mech", url: "../map/index.html?q=bolt%20titanium" },
+    { name: "deep-query-material-synonym", url: "../map/index.html?q=zirc" },
+    { name: "deep-query-typo", url: "../map/index.html?q=fountian%20pens%20over%20250" },
+    { name: "deep-year", url: "../map/index.html?year=2015" },
+    { name: "deep-sort", url: "../map/index.html?sort=price" },
+    { name: "deep-country-jp", url: "../map/index.html?country=JP" },
+    { name: "deep-country-eu", url: "../map/index.html?country=EU" },
+    { name: "deep-country-us", url: "../map/index.html?country=US" },
+    { name: "deep-country-multi", url: "../map/index.html?country=JP,PH" },
+    { name: "deep-country-and", url: "../map/index.html?country=EU&type=fountain" },
+    { name: "deep-country-label", url: "../map/index.html?country=japan" },
+    { name: "deep-country-alias", url: "../map/index.html?in=NZ" },
+    { name: "q-country", url: "../map/index.html?q=japan" },
+    { name: "q-country-europe", url: "../map/index.html?q=europe" },
+    { name: "q-country-and", url: "../map/index.html?q=fountain%20europe" },
+    { name: "q-country-price", url: "../map/index.html?q=japan%20under%20250" },
+    { name: "shared-favorites", url: "../map/index.html#fav=autmog,spoke-design" },
+    { name: "shared-favorites-plus-filter", url: "../map/index.html?mech=side-click#fav=autmog,spoke-design" },
+    { name: "still", url: "../map/index.html?still=1" },
+    { name: "still-ignores-deep-link", url: "../map/index.html?still=1&mech=side-click" },
+    { name: "print", url: "../map/index.html?print=1" },
+    { name: "drops-soon", url: "../map/index.html?drop=soon" },
+    { name: "drops-bad", url: "../map/index.html?drop=zzz" },
+    { name: "theme-terminal", url: "../map/index.html?mode=terminal" },
+    { name: "theme-notebook-dark", url: "../map/index.html?mode=notebook-dark" },
+    { name: "theme-coffee", url: "../map/index.html?mode=coffee" },
+    { name: "card-default", url: "../map/index.html?maker=tactile-turn" },
+    { name: "card-coffee", url: "../map/index.html?mode=coffee&maker=tactile-turn" },
+    { name: "card-terminal", url: "../map/index.html?mode=terminal&maker=tactile-turn" },
+    { name: "card-notebook", url: "../map/index.html?mode=notebook&maker=tactile-turn" },
+    { name: "coffee-ticket", url: "../map/index.html?mode=coffee&maker=tactile-turn" },
+    { name: "coffee-stamp-closed", url: "../map/index.html?mode=coffee&maker=spp" },
+    { name: "default-ticket-hidden", url: "../map/index.html?maker=spp" }
   ];
 
   function emit(done) {
@@ -274,7 +274,7 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
 
     // Interactive: does the address bar follow clicks, and does Reset undo a deep link?
     try {
-      ctx = await load("../index.html?mech=side-click");
+      ctx = await load("../map/index.html?mech=side-click");
       var doc = ctx.doc, win = ctx.win;
       var steps = { afterLoad: win.location.search };
       var priceChip = doc.querySelector("#price-chips .filter-chip");
@@ -339,14 +339,14 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
       steps.afterReset = win.location.search;
       steps.badgeAfterReset = text(doc, "#filters-badge");
       steps.countAfterReset = text(doc, "#drawer-count");
-      results.push({ name: "interactive-url-sync", url: "../index.html?mech=side-click", ok: true, steps: steps });
+      results.push({ name: "interactive-url-sync", url: "../map/index.html?mech=side-click", ok: true, steps: steps });
     } catch (e) {
       results.push({ name: "interactive-url-sync", ok: false, error: e.message });
     }
 
     // The Coffee chalkboard drawer: computed colours, so contrast can be judged for real.
     try {
-      ctx = await load("../index.html?mode=coffee-dark");
+      ctx = await load("../map/index.html?mode=coffee-dark");
       var dd = ctx.doc, ww = ctx.win;
       var fbtn = dd.getElementById("filters-btn");
       if (fbtn) fbtn.click();
@@ -382,7 +382,7 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
 
     // ---- motion: does each interaction actually start an animation? ----
     try {
-      ctx = await load("../index.html");
+      ctx = await load("../map/index.html");
       var md = ctx.doc, mw = ctx.win;
       var m = {};
       function anims(el) { return el && el.getAnimations ? el.getAnimations().length : 0; }
@@ -475,7 +475,7 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
     // ---- motion-in-themes: the CSS-only ambient pieces ----
     try {
       var themes = {};
-      await load("../index.html?mode=terminal");
+      await load("../map/index.html?mode=terminal");
       var td = frame.contentDocument, tw = frame.contentWindow;
       var tchip = td.querySelector("#price-chips .filter-chip");
       if (tchip) tchip.click();
@@ -483,11 +483,11 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
       var tPressed = td.querySelector("#price-chips .filter-chip[aria-pressed='true']");
       themes.terminalCatch = tw.getComputedStyle(tPressed, "::before").animationName;
 
-      await load("../index.html?mode=notebook");
+      await load("../map/index.html?mode=notebook");
       var nd = frame.contentDocument, nw = frame.contentWindow;
       themes.notebookDraw = nw.getComputedStyle(nd.querySelector(".list-title"), "::after").animationName;
 
-      await load("../index.html?mode=coffee&maker=tactile-turn");
+      await load("../map/index.html?mode=coffee&maker=tactile-turn");
       var cd = frame.contentDocument, cw = frame.contentWindow;
       themes.coffeeSteam = cw.getComputedStyle(cd.querySelector(".card-name"), "::after").animationName;
 
@@ -519,7 +519,7 @@ iframe{position:fixed;top:0;left:0;width:1200px;height:900px;border:0;z-index:-1
         pbtn.click();
       }
 
-      await load("../index.html?mode=default&maker=tactile-turn");
+      await load("../map/index.html?mode=default&maker=tactile-turn");
       var xd = frame.contentDocument, xw = frame.contentWindow;
       themes.defaultHasSteam = xw.getComputedStyle(xd.querySelector(".card-name"), "::after").animationName;
       // entering Coffee should set down the mug and bloom the roast

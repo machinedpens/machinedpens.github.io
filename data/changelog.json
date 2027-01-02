@@ -7,6 +7,11 @@
       "date": "2027-01-01",
       "entries": [
         {
+          "title": "A new homepage.",
+          "text": "machinedpenshq.com now opens on a new homepage with pens in stock, upcoming drops, the maker map and the latest Machined Pens article at a glance, plus a quick way to turn on free alerts. The interactive Maker Map has moved to machinedpenshq.com/map/, and older links to the map still open it.",
+          "tag": "Map"
+        },
+        {
           "title": "New home: machinedpenshq.com.",
           "text": "The Maker Map and Stock Watch now have a short, memorable address of their own, machinedpenshq.com. It's easy to remember and share, and it makes the Maker Map easier to discover, including in search. Old machinedpens.github.io links forward to the new address automatically, and alerts keep working.",
           "tag": "Map"
