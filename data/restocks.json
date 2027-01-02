@@ -14862,7 +14862,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-02T09:27:06.911Z",
+      "changed_at": "2027-01-02T09:32:55.419Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15749,7 +15749,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-02T09:27:06.911Z",
+      "changed_at": "2027-01-02T09:32:55.419Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -17978,7 +17978,9 @@
           },
           "product": "Fellhoelter G2 TiCkler Pen - Straight Fluted Titanium",
           "product_url": "https://www.dlttrading.com/fellhoelter-g2-tickler-straight-flutes",
-          "maker": "fellhoelter"
+          "maker": "fellhoelter",
+          "qty": 5,
+          "qty_variants": 1
         },
         {
           "name": "Fellhoelter G2 TiCkler Pen - Twisted Flutes Titanium",
@@ -19795,7 +19797,9 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Abstract - Black",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-abstract-black",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Abstract - Blue",
@@ -19806,7 +19810,9 @@
           },
           "product": "Tactile Turn Bolt Action Standard - Abstract - Blue",
           "product_url": "https://www.dlttrading.com/tactile-turn-bolt-action-standard-abstract-blue",
-          "maker": "tactile-turn"
+          "maker": "tactile-turn",
+          "qty": 6,
+          "qty_variants": 1
         },
         {
           "name": "Tactile Turn Bolt Action Standard - Abstract - Red",
@@ -20485,7 +20491,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-02T09:27:06.911Z",
+      "changed_at": "2027-01-02T09:32:55.419Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -24274,7 +24280,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-02T09:27:06.911Z",
+      "changed_at": "2027-01-02T09:32:55.419Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25251,7 +25257,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-02T09:27:06.911Z",
+      "changed_at": "2027-01-02T09:32:55.419Z",
       "in_stock": 21,
       "total": 61,
       "items": [
@@ -34399,23 +34405,6 @@
       "product": "PL-778-W :  Clickshift™ \"Double Hex\"",
       "in_stock_since": "2026-12-12T18:14:59.000Z",
       "sold_out_in_ms": 590439424
-    },
-    {
-      "id": "soldout-grimsmo-68251030421592-20261219T093050",
-      "type": "sold_out",
-      "maker_slug": "grimsmo",
-      "watch_id": "grimsmo",
-      "product_name": "Saga #9505",
-      "product_url": "https://grimsmoknives.com/products/saga-9505",
-      "detected_at": "2026-12-19T09:30:50.548Z",
-      "price": {
-        "amount": 380,
-        "currency": "USD"
-      },
-      "source_url": "https://grimsmoknives.com/collections/saga-inventory",
-      "product": "Saga #9505",
-      "in_stock_since": "2026-12-18T15:30:55.581Z",
-      "sold_out_in_ms": 64794967
     }
   ]
 }
