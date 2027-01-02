@@ -1171,7 +1171,7 @@ async function main() {
   if (!headerSrc) { console.error("build-maker-pages: could not extract the site header from index.html"); process.exit(1); }
   const header = headerSrc
     .replace('<header class="site-header">', '<header class="site-header maker-header">')
-    .replace(/<h1 class="title">([\s\S]*?)<\/h1>/, '<p class="title"><a class="title-link" href="/">$1</a></p>');
+    .replace(/<h1 class="title">([\s\S]*?)<\/h1>/, (_, inner) => '<p class="title">' + (/class="title-link"/.test(inner) ? inner : '<a class="title-link" href="/">' + inner + '</a>') + '</p>');
 
   const dropsBySlug = new Map();
   for (const d of drops) {
