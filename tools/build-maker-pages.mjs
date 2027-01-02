@@ -32,9 +32,9 @@ let restocksData0 = { watch: [] };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOMAIN = "https://machinedpenshq.com";
-const VERSION = "20261209b";
+const VERSION = "20270101logo";
 const STILL_IMAGE = `${DOMAIN}/maker-map-still.png`;
-const STOCK_ASSET_V = "20261224h";
+const STOCK_ASSET_V = "20270101logo";
 
 // --- display helpers (mirror map.js wording) --------------------------------
 const COUNTRY_NAMES = {
@@ -1162,7 +1162,7 @@ async function main() {
   const themeScript = (idxHtml.match(/<script>\s*\/\* Themes\.[\s\S]*?<\/script>/) || [])[0];
   // Pages live two levels down, so the theme script's font preloads need root paths.
   const themeScriptAbs = themeScript && themeScript.replace(/(["'])vendor\//g, "$1/vendor/");
-  const favicon = (idxHtml.match(/<link rel="icon"[^>]*>/) || [])[0];
+  const favicon = (idxHtml.match(/<link rel="(?:icon|apple-touch-icon)"[^>]*>/g) || []).join("\n  ");
   if (!themeScript) { console.error("build-maker-pages: could not extract theme script from index.html"); process.exit(1); }
   // The map's own header (title, Substack link, theme picker), with the site title as a
   // link home instead of the page's h1 (the maker name is the h1 here).

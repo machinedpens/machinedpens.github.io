@@ -3730,3 +3730,29 @@ body.still .header-sw-link, body.print .header-sw-link { display: none !importan
 }
 :root[data-theme="terminal"] .maker-machining-k { font-weight: 400; letter-spacing: 0; text-transform: lowercase; }
 :root[data-theme="terminal"] .maker-machining-pill { border-radius: 0; background: transparent; }
+
+/* Wordmark logo */
+.brand-logo { display: inline-block; vertical-align: middle; }
+.brand-logo-dark { display: none; }
+:root[data-mode="dark"] .brand-logo-light { display: none; }
+:root[data-mode="dark"] .brand-logo-dark { display: inline-block; }
+:root:not([data-mode])[data-theme="dark"] .brand-logo-light { display: none; }
+:root:not([data-mode])[data-theme="dark"] .brand-logo-dark { display: inline-block; }
+
+/* Site title wordmark. The inline-flex box is exactly one line box tall and top
+   aligned, so the header keeps its current height; max-width lets it shrink to
+   fit beside the header buttons on narrow phones. */
+.title-live { display: inline-flex; align-items: center; height: 1lh; max-width: 100%; vertical-align: top; }
+.title-live .brand-logo { width: 324px; max-width: 100%; min-width: 0; height: auto; }
+:root body.maker-page .site-header .title-live .brand-logo { width: 190px; }
+
+/* Coffee theme: reserve room for the cup so it stays on the wordmark's line. */
+:root[data-theme="coffee"] .title-live:has(+ .title-cup) { max-width: calc(100% - 1em); }
+
+/* Stock Watch compact header: wordmark stacked above a tiny "Stock Watch" caption.
+   Selectors are more specific than restocks.css, which loads after style.css. */
+.sw-c-row .sw-c-title:has(.sw-c-logo) { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; flex: 0 1 auto; min-width: 0; max-width: 156px; }
+.sw-c-row .sw-c-title:has(.sw-c-logo) .sw-c-logo { display: inline-flex; align-items: center; max-width: 100%; }
+.sw-c-row .sw-c-title:has(.sw-c-logo) .brand-logo { width: 156px; max-width: 100%; min-width: 0; height: auto; }
+.sw-c-row .sw-c-title:has(.sw-c-logo) .sw-c-caption { font-size: 9px; line-height: 1; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+@media (max-width: 480px) { .sw-c-row .sw-c-back-label { display: none; } }

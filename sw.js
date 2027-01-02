@@ -53,7 +53,7 @@ self.addEventListener('push', function(event) {
     body: body,
     tag: tag,
     renotify: !!tag,
-    icon: '/icons/icon-192.png',
+    icon: '/icons/icon-192.png?v=20270101logo',
     data: { url: url }
   };
 
