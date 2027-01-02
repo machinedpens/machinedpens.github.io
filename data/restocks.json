@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "tracking_since": "2026-12-09T21:44:22.519Z",
   "watch": [
     {
@@ -7868,7 +7868,7 @@
           },
           "product": "LeadStream / Aluminum - 0.3mm",
           "product_url": "https://spokedesign.com/products/leadstream-0-3mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7892,7 +7892,7 @@
           },
           "product": "LeadStream / Aluminum - 0.3mm",
           "product_url": "https://spokedesign.com/products/leadstream-0-3mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7904,7 +7904,7 @@
           },
           "product": "LeadStream / Aluminum - 0.3mm",
           "product_url": "https://spokedesign.com/products/leadstream-0-3mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -7916,7 +7916,7 @@
           },
           "product": "LeadStream / Aluminum - 0.3mm",
           "product_url": "https://spokedesign.com/products/leadstream-0-3mm",
-          "qty": 3,
+          "qty": 2,
           "qty_variants": 1
         },
         {
@@ -8288,7 +8288,7 @@
           },
           "product": "Roady XL (v3) - Silver Accents",
           "product_url": "https://spokedesign.com/products/roady-xl-v3-silver-hardware",
-          "qty": 12,
+          "qty": 11,
           "qty_variants": 1
         },
         {
@@ -14874,7 +14874,7 @@
       "baselined_at": "2026-12-12T15:27:26.317Z",
       "short": "NCB",
       "short_label": "NCB",
-      "changed_at": "2027-01-02T03:03:39.765Z",
+      "changed_at": "2027-01-02T03:18:16.600Z",
       "in_stock": 67,
       "total": 212,
       "items": [
@@ -15761,7 +15761,7 @@
       "baselined_at": "2026-12-12T15:27:40.142Z",
       "short": "EDC",
       "short_label": "EDC",
-      "changed_at": "2027-01-02T03:03:39.765Z",
+      "changed_at": "2027-01-02T03:18:16.600Z",
       "in_stock": 57,
       "total": 122,
       "items": [
@@ -20489,7 +20489,7 @@
       "baselined_at": "2026-12-12T15:48:51.034Z",
       "short": "EK",
       "short_label": "EK",
-      "changed_at": "2027-01-02T03:03:39.765Z",
+      "changed_at": "2027-01-02T03:18:16.600Z",
       "in_stock": 138,
       "total": 153,
       "items": [
@@ -22023,8 +22023,8 @@
       "baselined_at": "2026-12-13T04:43:59.097Z",
       "short": "ACK",
       "short_label": "ACK",
-      "changed_at": "2026-12-31T15:03:10.879Z",
-      "in_stock": 45,
+      "changed_at": "2027-01-02T03:18:16.600Z",
+      "in_stock": 44,
       "total": 53,
       "items": [
         {
@@ -22223,17 +22223,6 @@
           },
           "product": "Full ZircuTi Fluted TiBolt G2",
           "product_url": "https://www.arizonacustomknives.com/products/1161004/",
-          "maker": "fellhoelter"
-        },
-        {
-          "name": "G2 TiCkler Click Pen - Plain",
-          "url": "https://www.arizonacustomknives.com/products/1141020/",
-          "price": {
-            "amount": 225,
-            "currency": "USD"
-          },
-          "product": "G2 TiCkler Click Pen - Plain",
-          "product_url": "https://www.arizonacustomknives.com/products/1141020/",
           "maker": "fellhoelter"
         },
         {
@@ -24289,7 +24278,7 @@
       "baselined_at": "2026-12-26T18:46:15.474Z",
       "short": "AE",
       "short_label": "AE",
-      "changed_at": "2027-01-02T03:03:39.765Z",
+      "changed_at": "2027-01-02T03:18:16.600Z",
       "in_stock": 57,
       "total": 270,
       "items": [
@@ -25266,7 +25255,7 @@
       "baselined_at": "2026-12-26T18:46:21.708Z",
       "short": "LSK",
       "short_label": "LSK",
-      "changed_at": "2027-01-02T03:03:39.765Z",
+      "changed_at": "2027-01-02T03:18:16.600Z",
       "in_stock": 21,
       "total": 61,
       "items": [
@@ -26288,6 +26277,22 @@
     }
   },
   "restocks": [
+    {
+      "id": "soldout-arizona-custom-knives-1141020-20270102T031656",
+      "type": "sold_out",
+      "maker_slug": null,
+      "maker": "fellhoelter",
+      "watch_id": "arizona-custom-knives",
+      "product_name": "G2 TiCkler Click Pen - Plain",
+      "product_url": "https://www.arizonacustomknives.com/products/1141020/",
+      "detected_at": "2027-01-02T03:16:56.716Z",
+      "price": {
+        "amount": 225,
+        "currency": "USD"
+      },
+      "source_url": "https://www.arizonacustomknives.com/advanced-search/?gears%5B%5D=127&availability=1&limit=50&sortBy=recently_added",
+      "product": "G2 TiCkler Click Pen - Plain"
+    },
     {
       "id": "soldout-karas-pen-co-69613367099492-20270101T194525",
       "type": "sold_out",
