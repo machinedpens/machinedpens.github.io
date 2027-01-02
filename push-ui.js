@@ -1330,7 +1330,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
     if (Notification.permission === "denied") {
       currentState = "denied";
       statusP.textContent =
-        "Alerts are blocked for this site. Turn them on in your browser or phone settings, then come back.";
+        (isIOS() ? "Alerts can't turn on here. If you added this app before Jan 1, 2027, delete it from your Home Screen, open machinedpenshq.com in Safari, tap Share, then Add to Home Screen, and turn on alerts in the new app." : "Alerts are blocked for this site. Turn them on in your browser or phone settings, then come back.");
       updateBell();
       return;
     }
@@ -1767,7 +1767,7 @@ var PUSH_WORKER_URL = "https://stock-watch-push.machinedpens.workers.dev"; // de
       .then(function (perm) {
         if (perm !== "granted") {
           if (perm === "denied") {
-            showFormError(statusP, "Alerts are blocked for this site. Turn them on in your browser or phone settings, then come back.", false);
+            showFormError(statusP, (isIOS() ? "Alerts can't turn on here. If you added this app before Jan 1, 2027, delete it from your Home Screen, open machinedpenshq.com in Safari, tap Share, then Add to Home Screen, and turn on alerts in the new app." : "Alerts are blocked for this site. Turn them on in your browser or phone settings, then come back."), false);
           } else {
             showFormError(statusP, "Alerts were not allowed.", false);
           }
